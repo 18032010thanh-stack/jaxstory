@@ -4,7 +4,7 @@ from PIL import Image,ImageFont,ImageDraw,ImageFilter
 import numpy as np, moderngl as gl
 from math import *
 from functools import lru_cache
-ctx=gl.create_standalone_context(backend='egl')
+ctx=gl.create_standalone_context(backend='egl',libegl='libEGL.so.1',libgl='libGL.so.1')
 W,H=810,1440
 ctx.enable(gl.DEPTH_TEST)
 pr=ctx.program(vertex_shader="""#version 330
@@ -108,7 +108,7 @@ def decorate(im,num,i):
     y=(random.random()*1630+650*(t-tm))%1630
     d.line((x,y,x+sin(t*15+j)*14,y+cos(j+t*8)*14),fill=random.choice(['#fff748','#ff3756','#2feaff','#fc89cb','white']),width=7)
  return im
-DRAFT=True
+DRAFT=len(sys.argv)>1
 keyframes=[3,17,34,61,92,119,151,186,227,265,292,333,365,391,411,449,465,502,541,584,612,649,676,703,719,746,772,795,820,888,917,950,987,1034,1066,1083,1117,1148,1181,1214]
 sheet=Image.new('RGB',(1080,2240))
 if not DRAFT:
