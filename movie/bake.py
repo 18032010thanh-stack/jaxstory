@@ -92,7 +92,10 @@ def move(i):
   p.rotation_euler.x-=radians(75*(1-rise));p.rotation_euler.y+=radians(7*sin(34*t)*pulse(4.9,.55))
   pose('mia',0,20*pulse(3.93,1.02),-.78*pulse(3.87,1.09),27*give,-22,x=walk*3,roll=-8*pulse(3.9,1.05),run=.56*sin(18*t)*walk)
   pose('jax',-22+30*give,22-25*give,0,0,30*give)
-  if t>5.05:face('jax','alert');face('mia','relieved')
+  if t>5.05:
+   face('jax','alert');face('mia','relieved')
+   for ob in actors['jax']['parts']['Head'].children:
+    if ob.name.startswith('Bead'):ob.hide_render=True
   if t<4.48:shot(.05,-1.6,.76+1.8*rise,4.6,7,dz=5.5)
   elif t<5.71:shot(.02,-.3,2.79,8.42-.42*(t-4.5))
   else:shot(-1.27,0,3.04,4.53-.35*(t-5.71),dx=.6)
@@ -107,6 +110,10 @@ def move(i):
   pose('jax',20-24*E(10.1,10.4),12*sin(t*6)+14-24*jump,jump*.83,-101+96*B(15.21,.34),-112+108*B(15.21,.34))
   pose('mia',-10,13,0,17*pulse(13.03,.34),46*jump)
   if t<13.23:showphone('Jax0')
+  if 12.53<t<13.65:
+   showphone('subdone' if t>=13.23 else 'sub')
+   pose('mia',0,0,0,-33,0,x=-.25)
+   p.rotation_euler.y*=.28
   if t<15.17:face('jax','alert' if t<10.3 or t>13.32 else 'stung' if t<11.65 else 'embarrassed')
   if t<10.45:shot(-.89,0,4.47,3.94-.56*(t-9.55))
   elif t<11.87:shot(-.36,-.78,4.05,5.49)
@@ -115,19 +122,19 @@ def move(i):
   elif t<15.3:shot(-.91,0,4.6,3.82)
   else:shot(-.1,-.6,4.6,9.33)
  elif i==235:
-  H=8.54
+  H=9.59
   for k,name in enumerate(['jax','mia']):
    v=E(16.65+.16*k,17.83)+1.33*E(18.16,19.34)
    scalegum(k,v,(0,-.19*v,-.08*v));pose(name,0,7*sin(t*8),0,21*pulse(16.62),20*pulse(16.64))
   if t>17.88:shot(-1.72,0,4.13,4.12+.8*E(18,19.4));face('jax','effort')
  elif i==544:
-  H=9.12
+  H=10.05
   pose('mia',0,-7,.12*sin(21*t),35*sin(13*t),13)
   if t>20.01:shot(-1.64,0,4.25,4.65-.69*E(20,21),dz=-.61)
   for ob in pieces:
    ob.location.z-=2.6*(t-19.4)**2
  elif i==626:
-  H=8.77;v=E(21.09,22.76);rush=E(22.74,23.49)
+  H=9.52;v=E(21.09,22.76);rush=E(22.74,23.49)
   scalegum(0,.11+.89*v+2.21*rush,(-1.22*(1-v)-rush*.35,2.4*(1-v)-2.2*rush,1.03*(1-v)+.65*rush))
   for ob in tube:ob.hide_render=v<.54 or rush>.3
   if t<22.21:face('jax','effort')
@@ -135,13 +142,13 @@ def move(i):
   pose('jax',0,9*(1-v),0,-76*(1-v),0)
   H-=rush*3
  elif i in (655,691):
-  H=9.15
+  H=10.34
   if i==655:
    pose('jax',0,14*pulse(24.31,.39),0,0,18*pulse(24.33,.31))
    if t>24.61:faces[bpy.data.objects['Display']]='out/completed.png'
-   if t>24.15:shot(-.62,-1.36,4.02,6.45-.75*B(24.62,.35),dz=.7)
+   if t>24.15:shot(-.43,-1.36,4.02,7.42-.45*B(24.62,.35),dz=.7)
   else:
-   pose('jax',-21+21*E(25.38,25.72),-9,.42*pulse(26.04,.52),72*B(25.55,.3),-73+78*B(25.54,.3))
+   pose('jax',-21+21*E(25.38,25.72),-9,.42*pulse(26.04,.52),13*B(25.55,.3),-73+78*B(25.54,.3))
    if t>26.09:shot(1.99,-3.95,4.58,4.44)
  elif i==8:
   up=B(29.36,.35);reveal=B(32.56,.32)
@@ -151,19 +158,20 @@ def move(i):
   for k,name in enumerate(['kai','red']):
    pose(name,0,9*(1-reveal),(.93+.09*sin(t*18))*(1-reveal),-40+60*reveal,18*reveal,roll=(-1)**k*6*pulse(32.6,.4))
    if t<32.55:face(name,'laugh' if t<28.5 or t>31.3 else 'smirk')
-  if t<28.54:shot(0,0,4.3,9.28,11,dz=-.9)
+  if t<28.54:shot(0,0,4.3,9.96,11,dz=-.9)
   elif t<29.5:shot(0,.6,4.72,3.94-.45*E(28.6,29.39))
   elif t<33.63:shot(0,-1.26,2.67,4.46-.52*E(29.53,31.7)+.48*pulse(32.56),8,dz=.23)
   elif t>34.95:shot(-1.72 if t<35.68 else 1.72,0,3.43,4.36-.6*pulse(35 if t<35.68 else 35.72,.64))
  elif i==9:
   v=E(36.5,37.51);run=E(38.03,40.6)
   for k,name in enumerate(['jax','mia']):
-   scalegum(k,v*(1+.15*sin(11*t))+.52*run,(0,-run*.73,0))
+   scalegum(k,(v*(.83+.09*sin(11*t))+.36*run)*(1-E(39.82,39.95)),(0,-run*.36,.16-.44*v))
+   if t>39.89:pose(name,(-1)**k*19,-8,.28*pulse(40,.48),28,24)
    pose(name,0,0,.09*sin(t*15),-60*(1-v),-50*(1-v))
   for k,name in enumerate(['kai','red']):
    pose(name,(-1)**k*41*(1-E(37.76,38.28)),0,.26*abs(sin(15*t))*run+.57*pulse(37.94,.46),x=(-1)**(1+k)*2.8*run,y=1.14-6.8*run,run=.95*sin(16*t+k)*E(38,38.18))
   if t<37.82:shot(0,2.1,4.31,9,dx=.86,dz=1)
-  if t>40.0:shot(0,2,4.36,8.85-1.1*E(40,40.8))
+  if t>40.0:shot(0,2,4.36,9.38-.57*E(40,40.8))
 cuts=[(1,0),(2,3.52),(3,6.55),(4,9.55),(235,16.24),(544,19.40),(626,21.08),(655,23.5),(691,25.38),(8,26.83),(9,36.49),(0,40.8)]
 for (i,a),(_,b) in zip(cuts,cuts[1:]):
  actors.clear();bubbles.clear()
@@ -181,11 +189,36 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
   t=num/30
   for x,loc,rot,sc in initial:x.location=loc;x.rotation_euler=rot;x.scale=sc
   faces={};move(i);bpy.context.view_layer.update()
+  if i==8:
+   for k,name in enumerate(['kai','red']):
+    a0=actors[name]
+    a0['root'].location.z=0
+    a0['joints']['Torso'].rotation_euler.y*=.32
+    a0['root'].location.x+=.14 if k==0 else -.14
+    a0['joints']['Head'].rotation_euler.y+=.21*(-1)**k*E(32.6,32.85)
+    a0['joints']['Head'].rotation_euler.x+=.27*pulse(32.6,.6)
+   if t>34.95:target.z+=1.04;eye.z+=1.04
+   if 33.63<=t<=34.95:target.z+=.34;eye.z+=.34;H=10.09
+   bpy.context.view_layer.update()
+  if i in [1,2,8,9]:
+   for name,ac in actors.items():
+    if name=='jax' and (i==2 or i==1 and t>.52):continue
+    low=min((ac['parts'][side+' Leg'].matrix_world@V(pt)).z for side in ('Right ','Left ') for pt in ac['parts'][side+' Leg'].bound_box)
+    jump=(.19*abs(sin(t*15))+.47*pulse(37.94,.46)) if i==9 and t>38 and name in ['kai','red'] else 0
+    ac['root'].location.z+=jump-low
+   bpy.context.view_layer.update()
   H*=1+.079*exp(-6*(t-a))-.029*sin((t-a)*2.1)
   frame=[]
+  if i in (235,544,626) and not (i==626 and t>23.05):
+   from mathutils import Vector
+   q=V(e.marks['preview'])-eye
+   v=(target-eye).normalized();right=v.cross(V((0,0,1))).normalized()
+   r=1440*(target-eye).length/(H*q.dot(v))
+   framecoord=(405+r*q.dot(right),720-r*q.dot(right.cross(v)),r*.85)
+  else:framecoord=None
   for ob,(_,tex) in zip(objs,models):
    file=faces.get(ob) or (bpy.path.abspath(tex.image.filepath) if tex else '')
    frame.append((np.array(ob.matrix_world,'f') if not ob.hide_render else None,file))
-  frames.append((num,list(eye),list(target),H,bank,frame))
+  frames.append((num,list(eye),list(target),H,bank,frame,framecoord))
  with open('out/scene%d.pkl'%i,'wb') as out:pickle.dump(([m[0] for m in models],frames),out,protocol=5)
  print('Baked',i,len(frames),flush=True)

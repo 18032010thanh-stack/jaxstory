@@ -1,6 +1,6 @@
 import subprocess,os
 assert os.environ.get('GITHUB_ACTIONS')=='true'
-fx=[('ui_pop_0',19.4,1.05,1),('ui_maximize_0',22.76,.46,.8),('ui_toggle_1',24.48,.8,1),('ui_confirm_0',24.64,.76,1.04),('ui_drop_0',23.38,.58,.65),('ui_pop_0',37.45,.55,.75),('ui_pop_0',37.67,.48,1.12)]
+fx=[('ui_pop_0',39.9,.76,.85),('ui_pop_0',19.4,1.05,1),('ui_maximize_0',22.76,.46,.8),('ui_toggle_1',24.48,.8,1),('ui_confirm_0',24.64,.76,1.04),('ui_drop_0',23.38,.58,.65),('ui_pop_0',37.45,.55,.75),('ui_pop_0',37.67,.48,1.12)]
 for k in range(13):fx.append(('step_tile_'+str(1+2*(k%2)),38.15+k*.15,.26+k*.021,1.04+.06*(k%3)))
 cmd=['ffmpeg','-y','-loglevel','error','-i','out/silent.mp4','-i','input/track.m4a']
 fs=['[1:a]aresample=48000,volume=0.89[bed]'];streams='[bed]'

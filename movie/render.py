@@ -66,7 +66,7 @@ def vertex(v):
  b=ctx.buffer(v.tobytes())
  return ctx.vertex_array(pr,[(b,'3f 3f 2f 3f 2f','vp','vn','vt','vc','vr')]),ctx.vertex_array(dp,[(b,'3f 40x','vp')])
 def frame(data,va):
- num,eye,target,h,bank,poses=data;target=np.array(target)
+ num,eye,target,h,bank,poses,preview=data;target=np.array(target)
  k=2*np.linalg.norm(eye-target)/h
  cam=np.array([[k*H/W,0,0,0],[0,k,0,0],[0,0,-1.003,-.2],[0,0,-1,0.]])@view(eye,target,radians(bank))
  sf.use();sf.clear()
@@ -76,10 +76,23 @@ def frame(data,va):
  send(pr,'cam',cam);pr['eye']=tuple(eye)
  for (a,_),(m,path) in zip(va,poses):
   if m is not None:send(pr,'world',m);texture(path).use(0);a.render()
- return Image.frombytes('RGB',(W,H),fb.read(components=3,alignment=1),'raw','RGB',0,-1)
+ pic=Image.frombytes('RGB',(W,H),fb.read(components=3,alignment=1),'raw','RGB',0,-1)
+ if preview:
+  x,y,w=map(int,preview);h=int(w*.58)
+  pic.paste(pic.resize((w,h)),(x-w//2,y-h//2))
+ return pic
 for k in range(100):
  img=Image.open('assets/sub-v2/ring'+str(min([0,8,16,25,34,42,50,58,65,72,79,84,89,93,96,98,99],key=lambda i:abs(k-i)))+'.png')
+ from PIL import ImageOps
+ av=ImageOps.fit(Image.open('out/Jax-portrait.png'),(273,273))
+ mask=Image.new('L',av.size);ImageDraw.Draw(mask).ellipse((0,0,272,272),255)
+ img.paste(av,(150,140),mask)
  img.save('out/load%d.png'%k)
+for done in [0,1]:
+ pic=Image.open('out/Jax'+str(done)+'.png').convert('RGB');p=ImageDraw.Draw(pic)
+ p.rounded_rectangle((61,586,921,719),radius=60,fill='#141425' if not done else '#c7bdb1')
+ p.text((491,647),'SUBSCRIBED' if done else 'SUBSCRIBE',font=ImageFont.truetype('input/Montserrat-800.ttf',64),anchor='mm',fill='white' if not done else 'black')
+ pic.save('out/sub'+('done' if done else '')+'.png')
 @lru_cache(None)
 def font(s):return ImageFont.truetype('input/Montserrat-900.ttf',s)
 def decorate(im,num,i):
@@ -96,6 +109,10 @@ def decorate(im,num,i):
    for j in range(52):
     ang=j*2.4;r=min(415/(abs(cos(ang))+.001),734/(abs(sin(ang))+.001))
     d.line((405+cos(ang)*r*.83,720+sin(ang)*r*.83,405+cos(ang)*r*1.15,720+sin(ang)*r*1.15),fill='white',width=3)
+ if 12.87<t<13.53:
+  k=abs(t-13.23);x=int(417+3750*k*k);y=int(623+2300*k*k)
+  d.ellipse((x-22,y-22,x+22,y+22),outline='white',width=5)
+  d.polygon([(x,y),(x+9,y+74),(x+27,y+52),(x+66,y+43)],fill='white',outline='black',width=4)
  if 30.97<t<32.55:
   d.rounded_rectangle((188,1015,622,1125),54,fill='#ed1227',outline='white',width=6);txt(405,1069,'SUBSCRIBE',44)
   d.rounded_rectangle((215,1154,595,1178),11,fill='white')
