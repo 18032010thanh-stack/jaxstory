@@ -1,0 +1,19 @@
+name: Publish revised EP01
+on:
+  push:
+    branches: [publish-ep01-v3]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify and publish revised video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c EP01.sha256
+          gh release create ep01-v3 Jax-EP01-v3.mp4 --title 'Jax EP01 · Bản dựng chuyển động' --notes-file EP01-release.md
