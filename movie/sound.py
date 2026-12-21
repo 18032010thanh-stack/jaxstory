@@ -1,6 +1,7 @@
 """Mix the episode from licensed music, the supplied laugh and recorded effects."""
 import os
 import subprocess
+from blocking import WALKS
 
 assert os.environ.get('GITHUB_ACTIONS') == 'true'
 DURATION = 40.8
@@ -11,8 +12,6 @@ cues = [
     (.48, 'hit_soft_light_1', -10, -.27),
     (1.08, 'metal_1', -12, 0),
     (1.15, 'bodyfall_1', -13, -.40),
-    (3.57, 'step_tile_0', -17, .56),
-    (3.87, 'step_tile_2', -16, .32),
     (4.19, 'cloth_1', -18, .30),
     (4.52, 'ui_toggle_0', -16, .20),
     (5.12, 'cloth_0', -16, -.24),
@@ -39,7 +38,6 @@ cues = [
     (24.38, 'ui_toggle_1', -11, .12),
     (24.62, 'ui_confirm_0', -10, 0),
     (26.08, 'cloth_0', -20, .32),
-    (27.10, 'step_tile_2', -16, .31),
     (29.37, 'whoosh_1', -16, -.07),
     (29.60, 'ui_toggle_0', -14, 0),
     (30.30, 'ui_pop_2', -19, 0),
@@ -53,21 +51,36 @@ cues = [
     (39.86, 'ui_pop_0', -11, -.30),
     (39.94, 'ui_pop_4', -7, .31),
 ]
-for step in range(13):
-    cues.append((38.16 + step*.15, f'step_tile_{1+2*(step%2)}', -13 + step*.18,
-                 -.53 if step%2 == 0 else .54))
+for route in WALKS:
+    samples = ('step_wood_1',) if route.floor == 'wood' else (
+        'step_tile_0', 'step_tile_2', 'step_tile_1', 'step_tile_3')
+    for index, landing in enumerate(route.footfalls()):
+        if landing >= 0:
+            strength = -15 if route.swing >= .30 else -20
+            cues.append((landing, samples[index % len(samples)], strength, route.pan))
+cues.sort()
 
 # Use one input per cue to keep seeks and filters independent.
 command = ['ffmpeg','-y','-loglevel','error','-i','out/silent.mp4',
            '-i','input/score.mp3','-i','input/laugh.mp3','-i','input/laugh.mp3']
-duck = 'min(1,5*max(0,min(t-1.28,3.09-t)))'
-mute_before_reveal = 'min(1,8*max(0,min(t-31.30,32.58-t)))'
-cue_focus = 'min(1,9*max(0,min(t-18.98,19.66-t)))+min(1,8*max(0,min(t-22.43,23.61-t)))'
+# Use separate cuts of Royalty Funk. The reference has a harder opening,
+# a quieter kitchen exchange, and renewed momentum on the classroom reveal.
+duck = 'min(1,8*max(0,min(t-1.27,2.91-t)))'
+pop_space = 'min(1,12*max(0,min(t-9.60,10.48-t)))'
+upload_lift = 'min(1,2*max(0,t-13.95))'
+cta_space = 'min(1,7*max(0,min(t-3.93,5.12-t)))'
 filters = [
-    "[1:a]aresample=48000,aformat=channel_layouts=stereo,"
-    f"volume='0.29-0.20*({duck})-0.19*({mute_before_reveal})-0.11*({cue_focus})':eval=frame[bed]",
+    '[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=3[intro][kitchen][finale]',
+    '[intro]atrim=start=66.01:duration=9.79,asetpts=PTS-STARTPTS,'
+    f"volume='0.62-0.38*({duck})':eval=frame,afade=t=out:st=9.46:d=0.33[music1]",
+    '[kitchen]atrim=start=23.95:duration=18.17,asetpts=PTS-STARTPTS,'
+    f"volume='0.45-0.26*({pop_space})+0.15*({upload_lift})':eval=frame,"
+    'afade=t=in:d=0.31,afade=t=out:st=17.84:d=0.33,adelay=9460:all=1[music2]',
+    '[finale]atrim=start=60.88:duration=13.5,asetpts=PTS-STARTPTS,'
+    f"volume='0.65-0.51*({cta_space})':eval=frame,"
+    'afade=t=in:d=0.25,adelay=27400:all=1[music3]',
 ]
-labels = ['[bed]']
+labels = ['[music1]', '[music2]', '[music3]']
 for index,(start,pan,tempo,db) in enumerate([(1.43,-.33,1.00,17),(1.70,.36,.93,14)]):
     label=f'laugh{index}'
     left=1-max(0,pan)*.62
@@ -86,11 +99,11 @@ for index,(time,name,db,pan) in enumerate(cues):
                    f'pan=stereo|FL={left}*c0|FR={right}*c0,volume={db}dB,'
                    f'adelay={round(time*1000)}:all=1[{label}]')
     labels.append(f'[{label}]')
-filters.append(''.join(labels)+f'amix=inputs={len(labels)}:duration=first:normalize=0,'
-               'alimiter=limit=0.94:level=0:latency=1,afade=t=in:d=0.11,'
+filters.append(''.join(labels)+f'amix=inputs={len(labels)}:duration=longest:normalize=0,'
+               'alimiter=limit=0.90:level=0:latency=1,afade=t=in:d=0.04,'
                'afade=t=out:st=40.38:d=0.42[a]')
 subprocess.run(command+['-filter_complex',';'.join(filters),'-map','0:v','-map','[a]',
                         '-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000',
                         '-t',str(DURATION),'-metadata',
-                        'comment=Music: Monkeys Spinning Monkeys by Kevin MacLeod (incompetech.com), CC BY 4.0. Edited for timing and mixed with additional sound effects.',
+                        'comment=Song: LXNGVX, Maestro Chives - Royalty Funk [NCS Release]. Music provided by NoCopyrightSounds. https://ncs.io/royaltyfunk',
                         '-movflags','+faststart','out/EP01.mp4'],check=True)
