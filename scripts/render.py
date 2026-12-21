@@ -33,11 +33,14 @@ else:
             raise ValueError("Unpacked image: " + img.name)
 if not scene.camera:
     raise ValueError("Camera missing")
-w, samples = {"check": (270, 2), "smoke": (270, 8), "phone": (540, 2), "silent": (540, 8), "preview": (540, 8), "final": (1080, 24)}[mode]
+w, samples = {"check": (270, 2), "smoke": (270, 8), "phone": (540, 8), "silent": (540, 8), "preview": (540, 8), "final": (1080, 24)}[mode]
 r = scene.render
 r.engine = "CYCLES"
 scene.cycles.device, scene.cycles.samples = "CPU", samples
 scene.cycles.use_denoising = False
+if mode == "phone":
+    scene.cycles.pixel_filter_type = "BOX"
+    scene.cycles.use_adaptive_sampling = False
 r.resolution_x, r.resolution_y, r.resolution_percentage = w, w * 16 // 9, 100
 r.pixel_aspect_x = r.pixel_aspect_y = 1
 r.fps, r.fps_base, scene.frame_step = 30, 1, 1
