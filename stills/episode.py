@@ -68,7 +68,7 @@ def actor(name,x,y,face,z=0,turn=0,nod=0,tilt=0,yaw=0,lean=0,bend=0,arms=(0,0),l
  j=a['joints'];j['Torso'].rotation_euler=rot((-lean,-bend,0));j['Head'].rotation_euler=rot((-nod,-tilt,turn))
  for pair,part in [(arms,'Arm'),(legs,'Leg')]:
   for u,s,v in zip(['Right ','Left '],[-1,1],pair):
-   f,l,t=v if isinstance(v,tuple) else (v,0,0)
+   f,l,t=(v+(0,))[:3] if isinstance(v,tuple) else (v,0,0)
    ob=j[u+part];ob.rotation_mode='YXZ';ob.rotation_euler=Euler((rad(f),rad(s*l),rad(s*t)),'YXZ')
  head=a['parts']['Head']
  for ob in head.children:ob.location.z+=.115 if name in ['jax','kai','red'] else .055
@@ -187,21 +187,21 @@ def stage(i):
   actor('kai',1.58,.32,'laugh',yaw=-19,tilt=-7,arms=((84,2,26),(8,35)))
   actor('red',.08,2.72,'smirk',z=.19,arms=((140,15),(70,12)))
   phone(.01,-2.38,2.2,'Jax','0',2.34,-20,-8,9)
-  camera((0,-.63,3.18),8.04,10,-.52,1.16,-5,1.9)
+  camera((0,-.63,3.18),9.32,10,-.52,1.16,-5,1.9)
  elif i==2:
   actor('jax',-1.56,0,'stung',z=-1.47,turn=26,nod=-6,tilt=-8,arms=((2,10),(45,0,-6)),legs=(90,87))
   actor('mia',1.69,.35,'worried',yaw=-19,turn=-15,nod=8,lean=19,bend=-16,arms=((46,0,5),(31,11)))
   phone(.05,-1.41,2.48,'Jax','0',1.73,18,-8,12)
-  camera((0,-.3,2.69),7.49,10,-1.3,1.6,3,1.5)
+  camera((0,-.3,2.69),8.88,10,-1.3,1.6,3,1.5)
  elif i==3:
-  actor('mia',1.13,0,'relieved',turn=-14,tilt=-5,arms=((81,0,-5),(12,14)))
+  actor('mia',1.04,0,'relieved',turn=-14,tilt=-5,arms=((81,0,-5),(12,14)))
   phone(-.67,-1.54,4.02,'Mia','10,000,000',2.71,-6,3,3)
   camera((.19,-.52,4.12),5.69,9,.35,.37,0,2.35)
  elif i==4:
   actor('jax',-.68,.05,'laugh',z=.34,bend=-4,tilt=-9,arms=((146,17),(135,13)))
-  actor('mia',2.62,.2,'relieved',turn=-22,bend=-22,arms=((86,5,12),(8,0)))
+  actor('mia',2.32,.68,'relieved',turn=-22,bend=-22,arms=((86,5,12),(8,0)))
   phone(.4,-2,3.06,'Jax','1',2.35,6,-3,4)
-  camera((0,-.82,4.04),7.0,10,-.4,.99,-2,2)
+  camera((0,-.82,4.04),8.08,10,-.4,.99,-2,2)
  elif i==5:
   a=actor('jax',-1.8,0,'smirk',turn=17,tilt=6,arms=((72,10),(81,0,-17)))
   b=actor('mia',1.84,.07,'relieved',turn=-14,tilt=-6,arms=((81,0,-17),(63,9)))
@@ -210,12 +210,12 @@ def stage(i):
   pepper((0,-2.8,3.03),2.3,'f41f22',86)
   camera((0,-.58,3.95),8.48,11,0,1.23,0,1.5)
  elif i==6:
-  a=actor('jax',-.84,0,'effort',turn=32,nod=-15,bend=-8,arms=((127,18),(64,4)),hot=1)
+  a=actor('jax',-.89,0,'effort',turn=32,nod=-15,bend=-8,arms=((127,18),(64,4)),hot=1)
   marks['fire']=a['mouth']
-  b=actor('mia',2.44,.48,'alert',turn=-32,bend=-12,arms=((59,0),(68,16)))
+  b=actor('mia',2.19,.86,'alert',turn=-32,bend=-12,arms=((59,0),(68,16)))
   pepper((.38,-1.78,3.49),2.08,'3b151b',-75,fire=True)
   lamp((.16,-1.12,4.85),155,'ff6419',.6,kind='POINT')
-  camera((.08,-.52,4.27),6.54,10,.17,.32,-6,1.7)
+  camera((.33,-.52,4.27),7.79,10,.17,.32,-6,1.7)
  elif i==7:
   actor('jax',-1.93,0,'alert',turn=26,tilt=-11,bend=4,arms=((130,18),(68,1)),hot=1)
   actor('mia',1.93,.02,'effort',turn=-27,tilt=9,bend=-4,arms=((67,1),(135,14)),hot=1)
@@ -224,10 +224,10 @@ def stage(i):
   camera((0,-.54,3.98),9.35,11,0,1.5,3,1.8)
  elif i==8:
   actor('jax',0,.7,'smirk',nod=2,tilt=4,arms=((83,0,-40),(82,0,-40)))
-  actor('kai',-2.75,-.2,'alert',z=-1.06,turn=32,nod=-12,tilt=-6,bend=20,arms=((106,23),(62,0)))
-  actor('red',2.75,-.28,'alert',z=-1.16,turn=-29,nod=-12,tilt=7,bend=-22,arms=((54,0),(130,14)))
+  actor('kai',-2.18,-.02,'alert',z=-1.06,turn=32,nod=-12,tilt=-6,bend=20,arms=((106,23),(62,0)))
+  actor('red',2.18,-.08,'alert',z=-1.16,turn=-29,nod=-12,tilt=7,bend=-22,arms=((54,0),(130,14)))
   phone(0,-1.26,3.06,'Jax','10,000,000',2.39,0,0,3)
-  camera((0,-.28,3.59),7.48,10,0,.51,0,1.95)
+  camera((0,-.28,3.59),8.97,10,0,.51,0,1.95)
  elif i==9:
   actor('jax',-1.87,2.4,'laugh',z=.14,bend=9,arms=((132,3),(69,4)))
   actor('mia',1.87,2.41,'laugh',z=.16,bend=-7,arms=((70,4),(132,3)))
