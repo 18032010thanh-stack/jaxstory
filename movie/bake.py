@@ -152,7 +152,7 @@ def move(i):
    if t>26.09:shot(1.99,-3.95,4.58,4.44)
  elif i==8:
   up=B(29.36,.35);reveal=B(32.56,.32)
-  p.location.z-=3.51*(1-up)
+  p.location.y=-2.79; p.location.z-=5.02*(1-up)
   if t<32.55:showphone('load'+str(min(99,int(100*E(29.58,31.34)))))
   pose('jax',15*sin(t*4)*(1-up),6*up,0,-58*(1-up),-58*(1-up))
   for k,name in enumerate(['kai','red']):
@@ -160,18 +160,18 @@ def move(i):
    if t<32.55:face(name,'laugh' if t<28.5 or t>31.3 else 'smirk')
   if t<28.54:shot(0,0,4.3,9.96,11,dz=-.9)
   elif t<29.5:shot(0,.6,4.72,3.94-.45*E(28.6,29.39))
-  elif t<33.63:shot(0,-1.26,2.67,4.46-.52*E(29.53,31.7)+.48*pulse(32.56),8,dz=.23)
+  elif t<33.63:shot(0,-2.79,2.67,4.46-.52*E(29.53,31.7)+.48*pulse(32.56),8,dz=.23)
   elif t>34.95:shot(-1.72 if t<35.68 else 1.72,0,3.43,4.36-.6*pulse(35 if t<35.68 else 35.72,.64))
  elif i==9:
   v=E(36.5,37.51);run=E(38.03,40.6)
   for k,name in enumerate(['jax','mia']):
-   scalegum(k,(v*(.83+.09*sin(11*t))+.36*run)*(1-E(39.82,39.95)),(0,-run*.36,.16-.44*v))
+   scalegum(k,(v*(.83+.09*sin(11*t))+.36*run)*(1-E(39.82,39.95)),(0,-run*.36,.39-.13*v))
    if t>39.89:pose(name,(-1)**k*19,-8,.28*pulse(40,.48),28,24)
    pose(name,0,0,.09*sin(t*15),-60*(1-v),-50*(1-v))
   for k,name in enumerate(['kai','red']):
    pose(name,(-1)**k*41*(1-E(37.76,38.28)),0,.26*abs(sin(15*t))*run+.57*pulse(37.94,.46),x=(-1)**(1+k)*2.8*run,y=1.14-6.8*run,run=.95*sin(16*t+k)*E(38,38.18))
-  if t<37.82:shot(0,2.1,4.31,9,dx=.86,dz=1)
-  if t>40.0:shot(0,2,4.36,9.38-.57*E(40,40.8))
+  if t<37.82:shot(0,2.1,4.31,10.2,dx=.86,dz=1)
+  if t>40.0:shot(0,2,4.36,10.0-.57*E(40,40.8))
 cuts=[(1,0),(2,3.52),(3,6.55),(4,9.55),(235,16.24),(544,19.40),(626,21.08),(655,23.5),(691,25.38),(8,26.83),(9,36.49),(0,40.8)]
 for (i,a),(_,b) in zip(cuts,cuts[1:]):
  actors.clear();bubbles.clear()
@@ -198,7 +198,7 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
     a0['joints']['Head'].rotation_euler.y+=.21*(-1)**k*E(32.6,32.85)
     a0['joints']['Head'].rotation_euler.x+=.27*pulse(32.6,.6)
    if t>34.95:target.z+=1.04;eye.z+=1.04
-   if 33.63<=t<=34.95:target.z+=.34;eye.z+=.34;H=10.09
+   if 33.63<=t<=34.95:target.z+=.18;eye.z+=.18;H=10.62
    bpy.context.view_layer.update()
   if i in [1,2,8,9]:
    for name,ac in actors.items():

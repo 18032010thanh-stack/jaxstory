@@ -79,7 +79,7 @@ def frame(data,va):
  pic=Image.frombytes('RGB',(W,H),fb.read(components=3,alignment=1),'raw','RGB',0,-1)
  if preview:
   x,y,w=map(int,preview);h=int(w*.58)
-  pic.paste(pic.resize((w,h)),(x-w//2,y-h//2))
+  pic.paste(pic.crop((0,469,W,939)).resize((w,h)),(x-w//2,y-h//2))
  return pic
 for k in range(100):
  img=Image.open('assets/sub-v2/ring'+str(min([0,8,16,25,34,42,50,58,65,72,79,84,89,93,96,98,99],key=lambda i:abs(k-i)))+'.png')
