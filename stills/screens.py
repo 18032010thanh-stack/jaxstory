@@ -12,7 +12,7 @@ for name,num in [('Jax','0'),('Jax','1'),('Jax','10,000,000'),('Mia','10,000,000
  im=sub.copy() if low else studio.copy()
  if low:im.paste(studio.crop((0,0,980,223)),(0,0))
  d=ImageDraw.Draw(im)
- fill=im.getpixel((783,345))
+ fill=im.getpixel((921,314))
  def text(x,y,s,sz):
   f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',sz)
   d.text((x,y),s,font=f,fill='#19120f',anchor='lm')
@@ -24,10 +24,11 @@ for name,num in [('Jax','0'),('Jax','1'),('Jax','10,000,000'),('Mia','10,000,000
  img=Image.open('out/'+name+'-portrait.png')
  stamp(852,113,87,87,img,True)
  stamp(48,249,272,272,img,True)
- d.rectangle((333,257,660,338),fill)
+ d.rectangle((333,257,552,338),fill)
  text(351,301,name,53)
  if num!='1':
   d.rectangle((338,339,900,461),fill)
+  if low:d.rectangle((545,286,818,464),fill)
   text(351,398,num,104 if low else 78)
  if low:
   d.rectangle((477,1155,926,1280),fill)

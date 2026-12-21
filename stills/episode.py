@@ -48,9 +48,9 @@ def setup(i):
  global S,marks,idx
  idx=i;marks={};random.seed(42)
  bpy.ops.wm.read_factory_settings(use_empty=True)
- S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=4 if DRAFT else 16
+ S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=6 if DRAFT else 18
  S.cycles.use_denoising=False;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.cycles.sample_clamp_indirect=2
- S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=33 if DRAFT else 100
+ S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=50 if DRAFT else 100
  S.render.image_settings.color_mode='RGB';S.render.image_settings.file_format='PNG'
  S.world=bpy.data.worlds.new('Sky');S.world.use_nodes=True;bg=S.world.node_tree.nodes['Background'];bg.inputs[0].default_value=col('cfddff');bg.inputs[1].default_value=.43
  S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
@@ -140,6 +140,8 @@ def school():
     for dy in [-.58,.58]:box((x+dx,y+dy,1.09),(.14,.14,2.18),'424866')
    box((x,y+.8,2.73),(1.94,.2,1.03),'3882db',.1)
 def cafe():
+ box((0,-2,1.34),(20,3,2.5),'91482a')
+ box((0,0,-.1),(35,35,.2),'b1502f')
  box((0,5.6,5),(25,.35,16),'f8cda1')
  for k in range(16):
   for j in range(-6,7):
@@ -173,7 +175,7 @@ def snapshot(file):
   bpy.ops.render.render(write_still=True)
 def portraits():
  for name in ('Jax','Mia','Red'):
-  setup(0);S.render.resolution_x=480;S.render.resolution_y=720;S.render.resolution_percentage=100;S.cycles.samples=6
+  setup(0);S.render.resolution_x=480;S.render.resolution_y=720;S.render.resolution_percentage=100;S.cycles.samples=14
   S.world.node_tree.nodes['Background'].inputs[0].default_value=col('ffbd37')
   actor(name.lower(),0,0,'laugh' if name=='Mia' else 'smirk',tilt=5,arms=((62,28),(40,22)))
   camera((0,0,4.43),2.94,8,ap=4)
@@ -186,8 +188,8 @@ def stage(i):
   actor('jax',-1.48,.15,'alert',turn=23,nod=14,tilt=-12,bend=-7,arms=((40,30),(76,0,-18)))
   actor('kai',1.58,.32,'laugh',yaw=-19,tilt=-7,arms=((84,2,26),(8,35)))
   actor('red',.08,2.72,'smirk',z=.19,arms=((140,15),(70,12)))
-  phone(.01,-2.38,2.2,'Jax','0',2.34,-20,-8,9)
-  camera((0,-.63,3.18),9.32,10,-.52,1.16,-5,1.9)
+  phone(.01,-2.38,2.28,'Jax','0',2.68,-20,-8,9)
+  camera((0,-.63,3.18),9.58,10,-.52,1.16,-5,1.9)
  elif i==2:
   actor('jax',-1.56,0,'stung',z=-1.47,turn=26,nod=-6,tilt=-8,arms=((2,10),(45,0,-6)),legs=(90,87))
   actor('mia',1.69,.35,'worried',yaw=-19,turn=-15,nod=8,lean=19,bend=-16,arms=((46,0,5),(31,11)))
@@ -195,47 +197,47 @@ def stage(i):
   camera((0,-.3,2.69),8.88,10,-1.3,1.6,3,1.5)
  elif i==3:
   actor('mia',1.04,0,'relieved',turn=-14,tilt=-5,arms=((81,0,-5),(12,14)))
-  phone(-.67,-1.54,4.02,'Mia','10,000,000',2.71,-6,3,3)
-  camera((.19,-.52,4.12),5.69,9,.35,.37,0,2.35)
+  phone(-.43,-1.54,4.02,'Mia','10,000,000',2.71,-6,3,3)
+  camera((.19,-.52,4.12),6.04,9,.35,.37,0,2.35)
  elif i==4:
-  actor('jax',-.68,.05,'laugh',z=.34,bend=-4,tilt=-9,arms=((146,17),(135,13)))
-  actor('mia',2.32,.68,'relieved',turn=-22,bend=-22,arms=((86,5,12),(8,0)))
-  phone(.4,-2,3.06,'Jax','1',2.35,6,-3,4)
-  camera((0,-.82,4.04),8.08,10,-.4,.99,-2,2)
+  actor('jax',-.84,.05,'laugh',z=.34,bend=-4,tilt=-9,arms=((132,20),(174,0)))
+  actor('mia',2.36,.43,'relieved',turn=-15,bend=-7,arms=((86,5,12),(8,0)))
+  phone(.21,-1.89,3.84,'Jax','1',2.31,6,-3,4)
+  camera((0,-.82,4.08),8.7,10,-.4,.99,-2,2)
  elif i==5:
   a=actor('jax',-1.8,0,'smirk',turn=17,tilt=6,arms=((72,10),(81,0,-17)))
   b=actor('mia',1.84,.07,'relieved',turn=-14,tilt=-6,arms=((81,0,-17),(63,9)))
-  pepper(a['right']+V((-.16,-.5,.56)),1.77,'34ce27',-31)
-  pepper(b['left']+V((.16,-.5,.56)),1.77,'38c220',31)
-  pepper((0,-2.8,3.03),2.3,'f41f22',86)
-  camera((0,-.58,3.95),8.48,11,0,1.23,0,1.5)
+  pepper(a['right']+V((.01,-.5,.25)),1.62,'34ce27',24)
+  pepper(b['left']+V((-.01,-.5,.26)),1.62,'38c220',-24)
+  pepper((0,-2.8,3.07),2.1,'f41f22',86)
+  camera((0,-.58,3.93),9.13,11,0,1.23,0,1.5)
  elif i==6:
-  a=actor('jax',-.89,0,'effort',turn=32,nod=-15,bend=-8,arms=((127,18),(64,4)),hot=1)
+  a=actor('jax',-.78,0,'alert',turn=30,nod=-11,bend=-8,arms=((127,18),(64,4)),hot=1)
   marks['fire']=a['mouth']
-  b=actor('mia',2.19,.86,'alert',turn=-32,bend=-12,arms=((59,0),(68,16)))
+  b=actor('mia',2.11,.86,'alert',turn=-32,bend=-12,arms=((59,0),(68,16)))
   pepper((.38,-1.78,3.49),2.08,'3b151b',-75,fire=True)
   lamp((.16,-1.12,4.85),155,'ff6419',.6,kind='POINT')
   camera((.33,-.52,4.27),7.79,10,.17,.32,-6,1.7)
  elif i==7:
   actor('jax',-1.93,0,'alert',turn=26,tilt=-11,bend=4,arms=((130,18),(68,1)),hot=1)
   actor('mia',1.93,.02,'effort',turn=-27,tilt=9,bend=-4,arms=((67,1),(135,14)),hot=1)
-  pepper((0,-1.99,3.43),6.63,'e21320',-87)
+  pepper((0,-1.99,3.35),5.25,'e21320',-87)
   lamp((0,1.4,4.32),740,'ff6515',1,kind='POINT')
-  camera((0,-.54,3.98),9.35,11,0,1.5,3,1.8)
+  camera((0,-.54,3.98),9.72,11,0,1.5,3,1.8)
  elif i==8:
-  actor('jax',0,.7,'smirk',nod=2,tilt=4,arms=((83,0,-40),(82,0,-40)))
+  actor('jax',0,.61,'smirk',z=.14,nod=2,tilt=4,arms=((66,0,-48),(66,0,-48)))
   actor('kai',-2.18,-.02,'alert',z=-1.06,turn=32,nod=-12,tilt=-6,bend=20,arms=((106,23),(62,0)))
   actor('red',2.18,-.08,'alert',z=-1.16,turn=-29,nod=-12,tilt=7,bend=-22,arms=((54,0),(130,14)))
-  phone(0,-1.26,3.06,'Jax','10,000,000',2.39,0,0,3)
+  phone(0,-1.26,2.67,'Jax','10,000,000',2.56,0,0,3)
   camera((0,-.28,3.59),8.97,10,0,.51,0,1.95)
  elif i==9:
   actor('jax',-1.87,2.4,'laugh',z=.14,bend=9,arms=((132,3),(69,4)))
   actor('mia',1.87,2.41,'laugh',z=.16,bend=-7,arms=((70,4),(132,3)))
-  pepper((-2.75,.71,5.55),3.85,'f51a1c',-29)
-  pepper((2.83,.71,5.65),3.84,'fd2818',29)
-  actor('kai',-1.73,-2.24,'alert',yaw=-20,lean=14,tilt=9,z=.06,scale=.8,arms=((117,13),(15,4)),legs=(-57,59))
-  actor('red',1.73,-2.24,'effort',yaw=18,lean=17,tilt=-8,z=.09,scale=.8,arms=((14,5),(114,18)),legs=(58,-62))
-  camera((0,.1,3.57),11.62,12,0,4.6,-3,2.1)
+  pepper((-2.98,.71,5.75),3.66,'f51a1c',23)
+  pepper((2.97,.71,5.72),3.62,'fd2818',-16)
+  actor('kai',-1.73,-2.24,'alert',yaw=-8,lean=10,nod=-32,tilt=8,z=.06,scale=.8,arms=((117,13),(15,4)),legs=(-57,59))
+  actor('red',1.73,-2.24,'alert',yaw=7,lean=12,nod=-33,tilt=-9,z=.09,scale=.8,arms=((14,5),(114,18)),legs=(58,-62))
+  camera((0,.1,3.57),11.62,12,0,3.25,-3,2.1)
  snapshot('EP01-%02d'%i)
 if __name__=='__main__':
  if os.environ.get('GITHUB_ACTIONS')=='true':
