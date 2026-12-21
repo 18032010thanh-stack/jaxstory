@@ -101,10 +101,16 @@ def decorate(im,num,i):
   d.text((x,y+4),s,font=font(size),anchor='mm',fill='#161322',stroke_width=max(2,size//9),stroke_fill='#161322')
   d.text((x,y),s,font=font(size),anchor='mm',fill=col,stroke_width=max(2,size//10),stroke_fill='#140d18')
  txt(405,138,'When you have 0 subscribers',40)
- if 16.24<=t<23.31:
+ if 16.24<=t<23.28:
   d.ellipse((52,209,75,232),fill='#ff1644' if num%26<19 else '#932639');txt(130,219,'REC',32)
   if t<17.98:txt(405,1136,'BUBBLE GUM CHALLENGE',42,'#ffdc35')
-  if 19.4<=t<20.02:txt(588,429,'POP!',int(92-32*(t-19.4)),'#ffdd28')
+  if 19.4<=t<20.02:
+   txt(608,429,'POP!',int(92-32*(t-19.4)),'#ffdd28')
+   if t<19.62:
+    for j in range(12):
+     a=j*2*pi/12
+     r=113+400*(t-19.4)
+     d.line((242+cos(a)*r,601+sin(a)*r,242+cos(a)*(r+31),601+sin(a)*(r+31)),fill='#fff1c3',width=5)
   if t>22.94:
    for j in range(52):
     ang=j*2.4;r=min(415/(abs(cos(ang))+.001),734/(abs(sin(ang))+.001))
@@ -144,6 +150,13 @@ sheet.save('out/check.jpg',quality=92)
 if not DRAFT:
  pipe.stdin.close();assert pipe.wait()==0
  subprocess.run(['python3','movie/sound.py'],check=True)
+if not DRAFT:
+ subprocess.run(['ffmpeg','-v','error','-xerror','-i','out/EP01.mp4','-f','null','-'],check=True)
+ probe=subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json','out/EP01.mp4'])
+ import json
+ video,audio=json.loads(probe)['streams']
+ assert (video['width'],video['height'],video['r_frame_rate'],video['nb_frames'])==(1080,1920,'30/1','1224')
+ assert audio['codec_type']=='audio' and audio['channels']==2 and abs(float(audio['duration'])-40.8)<.03
 with zipfile.ZipFile('frames.zip','w') as z:
  z.write('out/check.jpg','check.jpg')
  if not DRAFT:z.write('out/EP01.mp4','EP01.mp4')

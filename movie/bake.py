@@ -62,6 +62,30 @@ def scalegum(k,f,offset=(0,0,0)):
  p,obs=bubbles[k]
  for ob,m in obs:
   ob.matrix_world=M.Translation(p+V(offset))@M.Scale(max(.001,f),4)@M.Translation(-p)@base[ob]
+def follow_mouth(name, index, radius, size, shift=0):
+ head=actors[name]['parts']['Head']
+ bpy.context.view_layer.update()
+ center=head.matrix_world@V((0,.58,-.216))
+ forward=head.matrix_world.to_3x3()@V((0,1,0))
+ center+=forward.normalized()*(radius*size*.81)+V((shift,0,-.029))
+ scalegum(index,size,center-bubbles[index][0])
+
+def reaction(start, attack=.16, hold=.22, release=.42):
+ return E(start,start+attack)*(1-E(start+attack+hold,start+attack+hold+release))
+
+def track_camera(i, shot_start):
+ # Move the eye and the point of interest separately to preserve real parallax.
+ local=t-shot_start
+ slide=.63*(1-exp(-2.7*local))+.14*local
+ direction=-1 if int(shot_start*2)%2 else 1
+ if i in (235,544,626):
+  return
+ eye.x+=slide*direction
+ eye.z+=.26*(1-exp(-2*local))-.052*local
+ eye.y+=.40*(1-exp(-2.0*local))+.093*local
+ target.x+=.105*direction*sin(local*1.15)
+ target.z+=.09*sin(local*.95)
+ bank+=1.65*direction*(1-exp(-1.8*local))
 def shot(x,y,z,height,dist=10,dx=0,dz=.65,roll=0):
  global eye,target,H,bank
  eye=V((x+dx,y-dist,z+dz));target=V((x,y,z));H=height;bank=roll
@@ -81,10 +105,16 @@ def move(i):
   for leg in ('Left Leg','Right Leg'):actors['jax']['joints'][leg].rotation_euler.x=1.55*E(.55,1.03)
   if t>.73:face('jax','stung')
   if t<.3:face('jax','smirk')
+  laugh1=reaction(1.40,.12,.34,.29)
+  laugh2=reaction(1.64,.13,.33,.34)
+  pose('kai',-17*laugh1,-19*laugh1+9*sin(27*t)*laugh1,0,36*laugh1,13*laugh1,roll=10*laugh1)
+  pose('red',16*laugh2,-13*laugh2+10*sin(28*t)*laugh2,0,25*laugh2,38*laugh2,roll=-9*laugh2)
+  face('kai','laugh' if 1.40<t<2.18 else 'smirk')
+  face('red','laugh' if 1.64<t<2.47 else 'sideeye')
   if t<1.4:shot(-.18,-1.3,3.47-2.4*E(.6,1.27),6.78+1.6*hit,9,dz=1.25+6*f,roll=-6*hit)
   elif t<2.64:
    shot(.64,1,4.38,5.1-.47*(t-1.4),12,dz=-2)
-   face('red','laugh');pose('red',0,-6,.14*sin(22*t),-50,35)
+   pose('red',0,-6,0,-30,11)
   else:shot(-1.52,0,2.85,4.39-.55*(t-2.64),8,dz=1.5)
  elif i==2:
   rise=E(4.12,4.84);walk=1-E(3.5,4.15);give=B(5.08,.4)
@@ -92,8 +122,9 @@ def move(i):
   p.rotation_euler.x-=radians(75*(1-rise));p.rotation_euler.y+=radians(7*sin(34*t)*pulse(4.9,.55))
   pose('mia',0,20*pulse(3.93,1.02),-.78*pulse(3.87,1.09),27*give,-22,x=walk*3,roll=-8*pulse(3.9,1.05),run=.56*sin(18*t)*walk)
   pose('jax',-22+30*give,22-25*give,0,0,30*give)
+  face('mia','worried' if t<4.16 else 'focused' if t<4.78 else 'relieved')
   if t>5.05:
-   face('jax','alert');face('mia','relieved')
+   face('jax','alert' if t<5.42 else 'embarrassed' if t<5.93 else 'relieved')
    for ob in actors['jax']['parts']['Head'].children:
     if ob.name.startswith('Bead'):ob.hide_render=True
   if t<4.48:shot(.05,-1.6,.76+1.8*rise,4.6,7,dz=5.5)
@@ -103,7 +134,7 @@ def move(i):
   up=B(7.31,.4)
   p.location.z-=2.92*(1-up);p.rotation_euler.y+=.32*(1-up)
   pose('mia',10,8*(1-up),.22*pulse(7.25),-76*(1-up),90*pulse(8.35,.7))
-  if t<7.31:face('mia','smirk')
+  face('mia','smirk' if t<7.31 else 'surprise' if 7.65<t<8.15 else 'relieved')
   if t>8.04:shot(-.37,-1.3,4.18,4.04-.38*(t-8.04),8)
  elif i==4:
   jump=pulse(15.24,.53)+.66*pulse(15.84,.43)
@@ -114,7 +145,8 @@ def move(i):
    showphone('subdone' if t>=13.23 else 'sub')
    pose('mia',0,0,0,-33,0,x=-.25)
    p.rotation_euler.y*=.28
-  if t<15.17:face('jax','alert' if t<10.3 or t>13.32 else 'stung' if t<11.65 else 'embarrassed')
+  face('jax','alert' if t<10.3 else 'stung' if t<11.62 else 'embarrassed' if t<13.21 else 'surprise' if t<14.82 else 'laugh' if t<15.79 else 'relieved')
+  face('mia','worried' if t<11.81 else 'smirk' if t<13.23 else 'relieved' if t<14.98 else 'laugh')
   if t<10.45:shot(-.89,0,4.47,3.94-.56*(t-9.55))
   elif t<11.87:shot(-.36,-.78,4.05,5.49)
   elif t<12.6:shot(2.15,0,4.31,3.73);face('mia','smirk')
@@ -122,25 +154,55 @@ def move(i):
   elif t<15.3:shot(-.91,0,4.6,3.82)
   else:shot(-.1,-.6,4.6,9.33)
  elif i==235:
-  H=9.59
-  for k,name in enumerate(['jax','mia']):
-   v=E(16.65+.16*k,17.83)+1.33*E(18.16,19.34)
-   scalegum(k,v,(0,-.19*v,-.08*v));pose(name,0,7*sin(t*8),0,21*pulse(16.62),20*pulse(16.64))
-  if t>17.88:shot(-1.72,0,4.13,4.12+.8*E(18,19.4));face('jax','effort')
+  if t<17.96:
+   drift=E(16.24,17.96)
+   shot(.06,-.67,3.83,11.30-.58*drift,11.3,dx=-1.95+1.4*drift,dz=1.25-.58*drift,roll=-1.75)
+  else:
+   drift=E(17.96,19.4)
+   shot(-.09,-.23,3.8,10.50+.30*drift,10.3,dx=1.65-.94*drift,dz=.30+.25*drift,roll=1.4-2*drift)
+  for k,name in enumerate(('jax','mia')):
+   ready=reaction(16.28+.20*k,.22,.18,.53)
+   strain=reaction(18.09+.27*k,.32,.43,.40)
+   size=(1.00+.15*k)*E(16.87+.21*k,17.71+.09*k)+(1.24-.37*k)*E(17.94+.14*k,19.33)
+   size*=1+.047*sin(20*t+2*k)
+   look=1 if k==0 else -1
+   glance=reaction(17.51+.19*k,.14,.28,.23)
+   pose(name,look*(22*glance+8*ready),-10*ready+11*strain,.12*ready,
+        37*ready+23*strain,24*ready+18*strain,roll=look*(9*ready+9*strain-8*glance))
+   face(name,('smirk' if k==0 else 'sideeye') if t<16.81 else 'focused' if t<18.01 else 'effort' if k==0 else 'alert')
+   follow_mouth(name,k,.338 if k==0 else .416,size)
  elif i==544:
-  H=10.05
-  pose('mia',0,-7,.12*sin(21*t),35*sin(13*t),13)
-  if t>20.01:shot(-1.64,0,4.25,4.65-.69*E(20,21),dz=-.61)
+  shock=reaction(19.4,.085,.29,.48)
+  sticky=reaction(20.10,.31,.30,.44)
+  tilt=reaction(19.66,.22,.13,.47)
+  drift=E(19.4,21.08)
+  shot(.07,-.32,3.9,10.28-.58*drift+.53*pulse(19.4,.24),10.8,
+       dx=-1.55+.78*drift,dz=.65+.39*drift,roll=-3*pulse(19.4,.25))
+  pose('jax',-11*shock+18*sticky,-18*shock+23*sticky,.16*pulse(19.4,.3),
+       29*shock-71*sticky,24*shock-15*sticky,roll=-10*shock+8*sticky)
+  pose('mia',-24*tilt,10*tilt-14*shock,.12*sin((t-19.4)*22)*tilt,
+       -36*(1-shock)+33*tilt,-45*(1-shock)+17*tilt,roll=12*shock-10*tilt)
+  face('jax','alert' if t<19.77 else 'embarrassed' if t<20.29 else 'effort')
+  face('mia','alert' if t<19.72 else 'laugh' if t<20.45 else 'relieved')
   for ob in pieces:
-   ob.location.z-=2.6*(t-19.4)**2
+   dt=t-19.4
+   ob.location.x+=(ob.location.x+1.67)*dt*2.55
+   ob.location.z+=.60*dt-3.9*dt**2
+  # Keep residue on the face as Jax recoils and tries to pull it off.
+  for ob in gum_residue:
+   ob.matrix_world=actors['jax']['parts']['Head'].matrix_world@residue_local[ob]
  elif i==626:
-  H=9.52;v=E(21.09,22.76);rush=E(22.74,23.49)
-  scalegum(0,.11+.89*v+2.21*rush,(-1.22*(1-v)-rush*.35,2.4*(1-v)-2.2*rush,1.03*(1-v)+.65*rush))
-  for ob in tube:ob.hide_render=v<.54 or rush>.3
-  if t<22.21:face('jax','effort')
-  pose('mia',-5,0,.29*pulse(22.48),-72*(1-v),-97*(1-v))
-  pose('jax',0,9*(1-v),0,-76*(1-v),0)
-  H-=rush*3
+  v=E(21.48,22.72);rush=E(22.70,23.49);drift=E(21.08,22.71)
+  shot(-.02,-.19,3.81,10.90-.55*drift-3.65*rush,11.15-1.62*rush,
+       dx=1.57-1.46*drift,dz=.92-.33*drift,roll=1.8*(1-drift))
+  prepare=reaction(21.12,.18,.15,.3)
+  face('jax','focused' if t<21.58 else 'effort' if t<22.25 else 'surprise' if t<22.56 else 'alert')
+  face('mia','smirk' if t<21.62 else 'worried' if t<22.13 else 'surprise' if t<22.62 else 'alert')
+  pose('mia',-11-15*v,-8*prepare-15*v,.18*reaction(22.49),-64*(1-v),-91*(1-v),x=.20*v,roll=-12*v)
+  pose('jax',13*prepare,15*prepare-8*v,0,-80*(1-v),-45*(1-v),roll=10*v-10*prepare)
+  size=.035+.965*v+2.62*rush
+  scalegum(0,size,(-1.29*(1-v)-.18*rush,2.50*(1-v)-2.65*rush,1.01*(1-v)+.66*rush))
+  for ob in tube:ob.hide_render=v<.52 or rush>.21
  elif i in (655,691):
   H=10.34
   if i==655:
@@ -149,6 +211,7 @@ def move(i):
    if t>24.15:shot(-.43,-1.36,4.02,7.42-.45*B(24.62,.35),dz=.7)
   else:
    pose('jax',-21+21*E(25.38,25.72),-9,.42*pulse(26.04,.52),13*B(25.55,.3),-73+78*B(25.54,.3))
+   face('jax','alert' if t<25.58 else 'relieved' if t<25.9 else 'laugh')
    if t>26.09:shot(1.99,-3.95,4.58,4.44)
  elif i==8:
   up=B(29.36,.35);reveal=B(32.56,.32)
@@ -157,7 +220,9 @@ def move(i):
   pose('jax',15*sin(t*4)*(1-up),6*up,0,-58*(1-up),-58*(1-up))
   for k,name in enumerate(['kai','red']):
    pose(name,0,9*(1-reveal),(.93+.09*sin(t*18))*(1-reveal),-40+60*reveal,18*reveal,roll=(-1)**k*6*pulse(32.6,.4))
-   if t<32.55:face(name,'laugh' if t<28.5 or t>31.3 else 'smirk')
+   stagger=.15*k
+   face(name,'smirk' if t<27.30+stagger else 'laugh' if t<28.41+stagger else 'sideeye' if t<32.53+stagger else 'alert' if t<34.0+stagger else 'worried')
+  face('jax','focused' if t<28.47 else 'smirk' if t<32.53 else 'surprise' if t<33.18 else 'relieved')
   if t<28.54:shot(0,0,4.3,9.96,11,dz=-.9)
   elif t<29.5:shot(0,.6,4.72,3.94-.45*E(28.6,29.39))
   elif t<33.63:shot(0,-2.79,2.67,4.46-.52*E(29.53,31.7)+.48*pulse(32.56),8,dz=.23)
@@ -170,8 +235,13 @@ def move(i):
    pose(name,0,0,.09*sin(t*15),-60*(1-v),-50*(1-v))
   for k,name in enumerate(['kai','red']):
    pose(name,(-1)**k*41*(1-E(37.76,38.28)),0,.26*abs(sin(15*t))*run+.57*pulse(37.94,.46),x=(-1)**(1+k)*2.8*run,y=1.14-6.8*run,run=.95*sin(16*t+k)*E(38,38.18))
+  face('jax','smirk' if t<36.86 else 'effort' if t<37.68 else 'alert' if t<39.90 else 'laugh')
+  face('mia','sideeye' if t<36.84 else 'focused' if t<37.91 else 'surprise' if t<39.82 else 'laugh')
+  face('red','sideeye' if t<37.48 else 'alert' if t<38 else 'effort')
+  face('kai','worried' if t<37.48 else 'surprise' if t<38 else 'alert')
   if t<37.82:shot(0,2.1,4.31,10.2,dx=.86,dz=1)
   if t>40.0:shot(0,2,4.36,10.0-.57*E(40,40.8))
+camera_cuts=(0,1.4,2.64,3.52,4.48,5.71,6.55,8.04,9.55,10.45,11.87,12.6,14.53,15.3,16.24,19.4,21.08,23.5,24.15,25.38,26.09,26.83,28.54,29.5,33.63,34.95,35.68,36.49,37.82,40.0)
 cuts=[(1,0),(2,3.52),(3,6.55),(4,9.55),(235,16.24),(544,19.40),(626,21.08),(655,23.5),(691,25.38),(8,26.83),(9,36.49),(0,40.8)]
 for (i,a),(_,b) in zip(cuts,cuts[1:]):
  actors.clear();bubbles.clear()
@@ -181,6 +251,8 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
  base={x:x.matrix_world.copy() for x in objs}
  tube=[o for o in objs if abs(o.location.y+1.83)<.001]
  pieces=[o for o in objs if abs(o.scale.x-.042)<.001]
+ gum_residue=[o for o in objs if abs(o.scale.x-.143)<.001 or abs(o.scale.x-.42)<.001] if i==544 else []
+ residue_local={o:actors['jax']['parts']['Head'].matrix_world.inverted()@o.matrix_world for o in gum_residue}
  roots=list(e.S.objects);initial=[(x,x.location.copy(),x.rotation_euler.copy(),x.scale.copy()) for x in roots]
  dg=bpy.context.evaluated_depsgraph_get()
  models=[mesh(ob,dg) for ob in objs]
@@ -207,7 +279,9 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
     jump=(.19*abs(sin(t*15))+.47*pulse(37.94,.46)) if i==9 and t>38 and name in ['kai','red'] else 0
     ac['root'].location.z+=jump-low
    bpy.context.view_layer.update()
-  H*=1+.079*exp(-6*(t-a))-.029*sin((t-a)*2.1)
+  track_camera(i,max(cut for cut in camera_cuts if t>=cut))
+  assert H>0 and (eye-target).length>1
+  H*=1+.048*exp(-6*(t-a))-.012*sin((t-a)*2.1)
   frame=[]
   if i in (235,544,626) and not (i==626 and t>23.05):
    from mathutils import Vector
