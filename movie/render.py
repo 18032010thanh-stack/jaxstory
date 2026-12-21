@@ -115,14 +115,24 @@ def decorate(im,num,i):
    for j in range(52):
     ang=j*2.4;r=min(415/(abs(cos(ang))+.001),734/(abs(sin(ang))+.001))
     d.line((405+cos(ang)*r*.83,720+sin(ang)*r*.83,405+cos(ang)*r*1.15,720+sin(ang)*r*1.15),fill='white',width=3)
- if 12.87<t<13.53:
-  k=abs(t-13.23);x=int(417+3750*k*k);y=int(623+2300*k*k)
-  d.ellipse((x-22,y-22,x+22,y+22),outline='white',width=5)
-  d.polygon([(x,y),(x+9,y+74),(x+27,y+52),(x+66,y+43)],fill='white',outline='black',width=4)
- if 30.97<t<32.55:
-  d.rounded_rectangle((188,1015,622,1125),54,fill='#ed1227',outline='white',width=6);txt(405,1069,'SUBSCRIBE',44)
+ if 31.18<t<32.55:
+  click=31.82
+  u=max(0,min(1,(t-31.23)/.55))
+  u=u*u*(3-2*u)
+  pressed=click<=t<click+.15
+  d.rounded_rectangle((188,1015,622,1125),54,fill='#af1126' if pressed else '#ed1227',outline='white',width=6)
+  txt(386,1069,'SUBSCRIBE',43)
   d.rounded_rectangle((215,1154,595,1178),11,fill='white')
-  d.rectangle((220,1159,220+370*(t-30.97)/1.58,1172),fill='#ff2f29')
+  if t>=click:
+   d.rounded_rectangle((218,1157,218+373*min(1,(t-click)/.69),1175),8,fill='#ff2f29')
+  x=int(688-166*u);y=int(1322-243*u)
+  if pressed:
+   d.ellipse((x-27,y-33,x+29,y+23),outline='#ffe58e',width=5)
+   y+=7
+  d.polygon([(x,y),(x,y+59),(x+14,y+48),(x+24,y+69),(x+34,y+63),
+             (x+24,y+43),(x+44,y+42)],fill='white',outline='#100c16',width=4)
+  d.polygon([(405,1214),(387,1214),(387,1192),(423,1192),(423,1214),
+             (441,1214),(405,1248)],fill='#ff2135',outline='white',width=4)
  for tm in [13.23,15.24,24.61,32.56,33.64]:
   if 0<t-tm<1.25:
    random.seed(int(tm*100))
@@ -132,7 +142,7 @@ def decorate(im,num,i):
     d.line((x,y,x+sin(t*15+j)*14,y+cos(j+t*8)*14),fill=random.choice(['#fff748','#ff3756','#2feaff','#fc89cb','white']),width=7)
  return im
 DRAFT=len(sys.argv)>1
-keyframes=[3,17,34,61,92,119,151,186,227,265,292,333,365,391,411,449,465,502,541,584,612,649,676,703,719,746,772,795,820,888,917,950,987,1034,1066,1083,1117,1148,1181,1214]
+keyframes=[3,17,34,61,92,119,151,186,227,265,292,333,365,390,397,405,449,465,502,541,584,612,649,676,703,719,746,772,795,820,888,917,950,955,987,1034,1066,1083,1117,1148,1181,1214]
 sheet=Image.new('RGB',(1080,2240))
 if not DRAFT:
  pipe=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','810x1440','-r','30','-i','-','-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','out/silent.mp4'],stdin=subprocess.PIPE)

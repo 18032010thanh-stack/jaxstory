@@ -87,6 +87,45 @@ def track_camera(i, shot_start):
  target.x+=.105*direction*sin(local*1.15)
  target.z+=.09*sin(local*.95)
  bank+=1.65*direction*(1-exp(-1.8*local))
+def point_arm(name, arm, goal, reach):
+ joint=actors[name]['joints'][arm+' Arm']
+ bpy.context.view_layer.update()
+ direction=goal-joint.matrix_world.translation
+ if direction.length<.01:return joint.matrix_world.translation
+ world=direction.to_track_quat('-Z','Y')
+ local=joint.parent.matrix_world.to_quaternion().inverted()@world
+ joint.rotation_euler=joint.rotation_euler.to_quaternion().slerp(local,reach).to_euler(joint.rotation_mode)
+ bpy.context.view_layer.update()
+ return joint.matrix_world@V((0,0,-1.48))
+
+def pickup_phone():
+ phone=bpy.data.objects['Phone']
+ if t<4.38:return
+ # Resolve the grip relative to the phone edge. Once grabbed the prop uses
+ # the arm's solved wrist, including reach limits and the character's rise.
+ offset=phone.matrix_world.to_3x3()@V((.47,.01,-.09))
+ goal=phone.location+offset
+ wrist=point_arm('mia','Right',goal,E(4.38,4.52))
+ if t>=4.52:phone.location=wrist-offset
+
+def press_phone():
+ arm_in=E(12.66,13.21)*(1-E(13.31,13.77))
+ finger=touch_finger
+ finger.hide_render=arm_in<.03
+ if finger.hide_render:return
+ phone=bpy.data.objects['Phone']
+ tap=phone.matrix_world@V((.18,-.104,.354))
+ # The finger extends from the near corner of the R6 hand toward the glass.
+ approach=V((.38,-.44,-.07))*(1-arm_in)+V((.028,-.035,0))
+ tip=tap+approach
+ bend=V((.24,-.065,-.18))
+ wrist=point_arm('mia','Right',tip+bend,arm_in)
+ direction=tip-wrist
+ if direction.length>.61:
+  tip=wrist+direction.normalized()*.61
+ finger.location=wrist.lerp(tip,.53)
+ finger.rotation_euler=(tip-wrist).to_track_quat('Z','Y').to_euler()
+ finger.scale.z=max(.055,(tip-wrist).length*.91)
 def shot(x,y,z,height,dist=10,dx=0,dz=.65,roll=0):
  global eye,target,H,bank
  eye=V((x+dx,y-dist,z+dz));target=V((x,y,z));H=height;bank=roll
@@ -118,19 +157,26 @@ def move(i):
    pose('red',0,-6,0,-30,11)
   else:shot(-1.52,0,2.85,4.39-.55*(t-2.64),8,dz=1.5)
  elif i==2:
-  rise=E(4.12,4.84);walk=1-E(3.5,4.15);give=B(5.08,.4)
-  p.location+=V((-.24*give,-1.51*(1-rise),-2.27*(1-rise)+.14*give))
-  p.rotation_euler.x-=radians(75*(1-rise));p.rotation_euler.y+=radians(7*sin(34*t)*pulse(4.9,.55))
-  pose('mia',0,20*pulse(3.93,1.02),-.78*pulse(3.87,1.09),27*give,-22,x=walk*3,roll=-8*pulse(3.9,1.05),run=.56*sin(18*t)*walk)
-  pose('jax',-22+30*give,22-25*give,0,0,30*give)
-  face('mia','worried' if t<4.16 else 'focused' if t<4.78 else 'relieved')
-  if t>5.05:
+  reach=E(3.55,4.28)
+  rise=E(4.52,5.09)
+  crouch=E(4.09,4.49)*(1-rise)
+  phone_rise=E(4.52,5.21)
+  p.location=(.015+.14*E(5.15,5.61),-1.27, .109+2.32*phone_rise)
+  p.rotation_euler.x=radians(-89+82*phone_rise)
+  p.rotation_euler.y=radians(12*phone_rise)
+  p.rotation_euler.z=radians(8-8*phone_rise)
+  pose('mia',-18*reach,32*crouch,-1.58*crouch,0,7*rise,
+       x=1.72*(1-reach)-.53*reach,y=-.67*reach,roll=-4*crouch,run=.59*sin(19*(t-3.54))*sin(pi*reach))
+  actors['mia']['joints']['Torso'].rotation_euler.x+=radians(26*crouch)
+  pose('jax',-22+29*rise,22-26*rise,0,0,13*rise)
+  face('mia','worried' if t<4.16 else 'focused' if t<4.94 else 'relieved')
+  if t>5.06:
    face('jax','alert' if t<5.42 else 'embarrassed' if t<5.93 else 'relieved')
    for ob in actors['jax']['parts']['Head'].children:
     if ob.name.startswith('Bead'):ob.hide_render=True
-  if t<4.48:shot(.05,-1.6,.76+1.8*rise,4.6,7,dz=5.5)
-  elif t<5.71:shot(.02,-.3,2.79,8.42-.42*(t-4.5))
-  else:shot(-1.27,0,3.04,4.53-.35*(t-5.71),dx=.6)
+  if t<5.81:
+   shot(.25,-.6,2.51+.39*rise,8.95-.78*reach,9.8,dx=-1.24+.38*rise,dz=1.8-.32*rise)
+  else:shot(-1.16,-.24,3.07,5.12,8,dx=.66)
  elif i==3:
   up=B(7.31,.4)
   p.location.z-=2.92*(1-up);p.rotation_euler.y+=.32*(1-up)
@@ -142,16 +188,17 @@ def move(i):
   pose('jax',20-24*E(10.1,10.4),12*sin(t*6)+14-24*jump,jump*.83,-101+96*B(15.21,.34),-112+108*B(15.21,.34))
   pose('mia',-10,13,0,17*pulse(13.03,.34),46*jump)
   if t<13.23:showphone('Jax0')
-  if 12.53<t<13.65:
+  if 12.53<t<13.91:
    showphone('subdone' if t>=13.23 else 'sub')
-   pose('mia',0,0,0,-33,0,x=-.25)
+   ready=E(12.54,12.88)*(1-E(13.42,13.94))
+   pose('mia',-17*ready,13*ready,0,0,0,x=-.66*ready,y=-1.08*ready)
    p.rotation_euler.y*=.28
   face('jax','alert' if t<10.3 else 'stung' if t<11.62 else 'embarrassed' if t<13.21 else 'surprise' if t<14.82 else 'laugh' if t<15.79 else 'relieved')
   face('mia','worried' if t<11.81 else 'smirk' if t<13.23 else 'relieved' if t<14.98 else 'laugh')
   if t<10.45:shot(-.89,0,4.47,3.94-.56*(t-9.55))
   elif t<11.87:shot(-.36,-.78,4.05,5.49)
   elif t<12.6:shot(2.15,0,4.31,3.73);face('mia','smirk')
-  elif t<14.53:shot(.2,-1.89,3.84,3.85-.52*B(13.22,.28),7)
+  elif t<14.53:shot(.34,-1.76,4.02,4.74-.29*B(13.22,.28),8,dx=.41,dz=.63)
   elif t<15.3:shot(-.91,0,4.6,3.82)
   else:shot(-.1,-.6,4.6,9.33)
  elif i==235:
@@ -248,6 +295,9 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
  actors.clear();bubbles.clear()
  (e.stage if i<10 else e.dual)(i)
  bpy.context.view_layer.update()
+ if i==4:
+  touch_finger=e.box((0,0,0),(.138,.16,.58),'ca906c',.047)
+  touch_finger.hide_render=True
  objs=[x for x in e.S.objects if x.type=='MESH']
  base={x:x.matrix_world.copy() for x in objs}
  tube=[o for o in objs if abs(o.location.y+1.83)<.001]
@@ -273,13 +323,22 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
    if t>34.95:target.z+=1.04;eye.z+=1.04
    if 33.63<=t<=34.95:target.z+=.18;eye.z+=.18;H=10.62
    bpy.context.view_layer.update()
+  for name, ac in actors.items():
+   torso=ac['joints']['Torso']
+   if i!=2 or name!='mia' or not 4.09<t<5.09:
+    torso.rotation_euler.x*=.24
+    torso.rotation_euler.y*=.18
+  bpy.context.view_layer.update()
   if i in [1,2,8,9]:
    for name,ac in actors.items():
-    if name=='jax' and (i==2 or i==1 and t>.52):continue
+    if (name=='jax' and (i==2 or i==1 and t>.52)) or (i==2 and name=='mia' and 4.09<t<5.09):continue
     low=min((ac['parts'][side+'Leg'].matrix_world@V(pt)).z for side in ('Right ','Left ') for pt in ac['parts'][side+'Leg'].bound_box)
     jump=(.19*abs(sin(t*15))+.47*pulse(37.94,.46)) if i==9 and t>38 and name in ['kai','red'] else 0
     ac['root'].location.z+=jump-low
    bpy.context.view_layer.update()
+  if i==2:pickup_phone()
+  if i==4:press_phone()
+  bpy.context.view_layer.update()
   track_camera(i,max(cut for cut in camera_cuts if t>=cut))
   assert H>0 and (eye-target).length>1
   H*=1+.048*exp(-6*(t-a))-.012*sin((t-a)*2.1)
