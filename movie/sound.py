@@ -72,12 +72,12 @@ cta_space = 'min(1,7*max(0,min(t-3.93,5.12-t)))'
 filters = [
     '[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=3[intro][kitchen][finale]',
     '[intro]atrim=start=66.01:duration=9.79,asetpts=PTS-STARTPTS,'
-    f"volume='0.62-0.38*({duck})':eval=frame,afade=t=out:st=9.46:d=0.33[music1]",
+    f"volume='0.43-0.24*({duck})':eval=frame,afade=t=out:st=9.46:d=0.33[music1]",
     '[kitchen]atrim=start=23.95:duration=18.17,asetpts=PTS-STARTPTS,'
     f"volume='0.45-0.26*({pop_space})+0.15*({upload_lift})':eval=frame,"
     'afade=t=in:d=0.31,afade=t=out:st=17.84:d=0.33,adelay=9460:all=1[music2]',
     '[finale]atrim=start=60.88:duration=13.5,asetpts=PTS-STARTPTS,'
-    f"volume='0.65-0.51*({cta_space})':eval=frame,"
+    f"volume='0.35-0.21*({cta_space})':eval=frame,"
     'afade=t=in:d=0.25,adelay=27400:all=1[music3]',
 ]
 labels = ['[music1]', '[music2]', '[music3]']
