@@ -7,3 +7,5 @@ input/
 *.mp3
 *.mp4
 .env*
+!public/shot.blend
+!public/mix.wav

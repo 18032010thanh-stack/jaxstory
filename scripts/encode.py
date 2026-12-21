@@ -40,18 +40,24 @@ def meter_check(target):
 
 
 def main(mode):
-    width = {"smoke": 270, "silent": 540, "preview": 540, "final": 1080}[mode]
+    width = {"phone": 540, "smoke": 270, "silent": 540, "preview": 540, "final": 1080}[mode]
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Encoding is reserved for GitHub Actions")
     out = Path("out")
     n = int((out / "count").read_text())
     frames(out / "frames", n)
+    if mode == "phone":
+        if n != 144:
+            raise ValueError("Invalid phone timeline")
+        for f in (53, 77, 103):
+            data = (out / "frames" / f"{f:04d}.png").read_bytes()
+            (out / f"phone-{f}.png").write_bytes(data)
     target = str(out / "video.mp4")
     cmd = ["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-framerate", "30",
            "-start_number", "1", "-i", "out/frames/%04d.png"]
     if mode in ("preview", "final"):
-        check_mix("input/mix.wav", n)
-        cmd.extend(["-i", "input/mix.wav", "-map", "0:v", "-map", "1:a",
+        check_mix("public/mix.wav", n)
+        cmd.extend(["-i", "public/mix.wav", "-map", "0:v", "-map", "1:a",
                     "-c:a", "aac", "-b:a", "192k"])
     subprocess.run(cmd + ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16",
                           "-movflags", "+faststart", target], check=True)

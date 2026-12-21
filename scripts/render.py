@@ -10,16 +10,20 @@ from scene import calibration
 from encode import check_mix
 
 mode = sys.argv[sys.argv.index("--") + 1]
-if mode not in ("check", "smoke", "silent", "preview", "final"):
+if mode not in ("check", "smoke", "phone", "silent", "preview", "final"):
     raise ValueError(mode)
 if mode in ("check", "smoke"):
     scene = calibration()
+elif mode == "phone":
+    from phone import phone_scene, verify
+    scene = phone_scene()
+    verify(scene)
 else:
     scene = bpy.context.scene
     if scene.frame_start != 1 or not 2 <= scene.frame_end <= 1800:
         raise ValueError("Use frames 1..N with N in 2..1800")
     if mode != "silent":
-        check_mix("input/mix.wav", scene.frame_end)
+        check_mix("public/mix.wav", scene.frame_end)
     if scene.render.fps != 30 or scene.render.fps_base != 1:
         raise ValueError("Author at 30 fps")
     if scene.sequence_editor or scene.library or bpy.data.libraries:
@@ -29,7 +33,7 @@ else:
             raise ValueError("Unpacked image: " + img.name)
 if not scene.camera:
     raise ValueError("Camera missing")
-w, samples = {"check": (270, 2), "smoke": (270, 8), "silent": (540, 8), "preview": (540, 8), "final": (1080, 24)}[mode]
+w, samples = {"check": (270, 2), "smoke": (270, 8), "phone": (540, 2), "silent": (540, 8), "preview": (540, 8), "final": (1080, 24)}[mode]
 r = scene.render
 r.engine = "CYCLES"
 scene.cycles.device, scene.cycles.samples = "CPU", samples
@@ -54,6 +58,11 @@ else:
     r.use_persistent_data = True
     for f in range(1, scene.frame_end + 1):
         path = frames / f"{f:04d}.png"
+        # Only copy proven still holds of the locked UI test.
+        if mode == "phone" and (2 <= f <= 36 or 54 <= f <= 60 or 104 <= f <= 144):
+            import shutil
+            shutil.copyfile(frames / f"{f-1:04d}.png", path)
+            continue
         r.filepath = str(path)
         scene.frame_set(f)
         start = time.monotonic()

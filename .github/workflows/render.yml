@@ -5,18 +5,19 @@ on:
     paths:
       - '.github/workflows/render.yml'
       - 'scripts/**'
+      - 'assets/sub-v2/**'
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        description: Synthetic calibration or approved private shot
-        options: [smoke, silent, preview, final]
-        default: smoke
+        description: Public phone demo, calibration or cleared shot
+        options: [phone, smoke, silent, preview, final]
+        default: phone
         required: true
 permissions:
   contents: read
 concurrency:
-  group: render-${{ github.ref }}-${{ inputs.mode || 'smoke' }}
+  group: render-${{ github.ref }}-${{ inputs.mode || 'phone' }}
   cancel-in-progress: false
 jobs:
   render:
@@ -24,21 +25,16 @@ jobs:
     timeout-minutes: ${{ inputs.mode == 'final' && 180 || (inputs.mode == 'preview' || inputs.mode == 'silent') && 45 || 15 }}
     container: debian:13-slim
     env:
-      MODE: ${{ inputs.mode || 'smoke' }}
-      PRIVATE_REPO: ${{ github.event.repository.private }}
+      MODE: ${{ inputs.mode || 'phone' }}
     defaults:
       run:
         shell: bash
     steps:
-      - name: Guard media and install signed Debian packages
+      - name: Install signed Debian packages
         run: |
           set -euo pipefail
-          if [[ "$MODE" != smoke && "$PRIVATE_REPO" != true ]]; then
-            echo "::error::Only calibration is allowed in public repositories"
-            exit 1
-          fi
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg python3 git ca-certificates
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg python3 git ca-certificates fonts-dejavu-core
           blender --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,10 +44,10 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s tests -v
           args=()
-          if [[ "$MODE" != smoke ]]; then
-            test -s input/shot.blend
-            if [[ "$MODE" != silent ]]; then test -s input/mix.wav; fi
-            args+=(input/shot.blend)
+          if [[ "$MODE" != smoke && "$MODE" != phone ]]; then
+            test -s public/shot.blend
+            if [[ "$MODE" != silent ]]; then test -s public/mix.wav; fi
+            args+=(public/shot.blend)
           fi
           blender -b --factory-startup --disable-autoexec "${args[@]}" --python-exit-code 1 -P scripts/render.py -- "$MODE"
       - name: Encode, decode and validate
@@ -63,5 +59,6 @@ jobs:
             out/video.mp4
             out/probe.json
             out/frames/0001.png
+            out/phone-*.png
           if-no-files-found: error
           retention-days: 2
