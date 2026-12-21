@@ -1,0 +1,66 @@
+name: Blender render
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render.yml'
+      - 'scripts/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Synthetic calibration or approved private shot
+        options: [smoke, preview, final]
+        default: smoke
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.mode || 'smoke' }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.mode == 'final' && 180 || inputs.mode == 'preview' && 45 || 15 }}
+    container: debian:13-slim
+    env:
+      MODE: ${{ inputs.mode || 'smoke' }}
+      PRIVATE_REPO: ${{ github.event.repository.private }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Guard media and install signed Debian packages
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" != smoke && "$PRIVATE_REPO" != true ]]; then
+            echo "::error::Only calibration is allowed in public repositories"
+            exit 1
+          fi
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg python3 git ca-certificates
+          blender --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preflight and render
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$MODE" != smoke ]]; then
+            test -s input/shot.blend
+            test -s input/mix.wav
+            args+=(input/shot.blend)
+          fi
+          blender -b --factory-startup --disable-autoexec "${args[@]}" --python-exit-code 1 -P scripts/render.py -- "$MODE"
+      - name: Encode, decode and validate
+        run: python3 scripts/encode.py "$MODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/video.mp4
+            out/probe.json
+            out/frames/0001.png
+          if-no-files-found: error
+          retention-days: 2
