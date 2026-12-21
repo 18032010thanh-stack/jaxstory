@@ -48,7 +48,7 @@ def setup(i):
  global S,marks,idx
  idx=i;marks={};random.seed(42)
  bpy.ops.wm.read_factory_settings(use_empty=True)
- S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=6 if DRAFT else 18
+ S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=6 if DRAFT else 14
  S.cycles.use_denoising=False;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.cycles.sample_clamp_indirect=2
  S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=50 if DRAFT else 100
  S.render.image_settings.color_mode='RGB';S.render.image_settings.file_format='PNG'
@@ -96,25 +96,6 @@ def phone(x,y,z,name,n,h=2.1,tilt=0,yaw=0,back=0):
  uv=plane.data.uv_layers.new()
  for loop,co in zip(uv.data,[(0,0),(1,0),(1,1),(0,1)]):loop.uv=co
  marks['phone']=V((x,y,z))
-def pepper(p,length,c='ee1125',angle=0,roll=0,fire=False):
- o=obj('Chilli',None,p,(roll,angle,0));o.scale=(length,)*3
- def tube(profile,material,wave=0):
-  vs=[];fs=[];N=32
-  for j,(x,z,r) in enumerate(profile):
-   for i in range(N):
-    t=2*pi*i/N;a=r*(1+wave*cos(4*t+j*.23))
-    vs.append((x+a*cos(t),a*sin(t),z))
-    if j:
-     k=(j-1)*N+i;l=(j-1)*N+(i+1)%N;fs.append((k,l,l+N,k+N))
-  ob=geo('Pepper',vs,fs,material,par=o,smooth=True);sub=ob.modifiers.new('soft','SUBSURF');sub.levels=2;sub.render_levels=2
- m=mat(c,.04,.24)
- if fire:
-  m=m.copy();nt=m.node_tree;b=nt.nodes['Principled BSDF']
-  vor=nt.nodes.new('ShaderNodeTexVoronoi');vor.feature='DISTANCE_TO_EDGE';vor.inputs['Scale'].default_value=4.6
-  ramp=nt.nodes.new('ShaderNodeValToRGB');a1,a2=ramp.color_ramp.elements;a1.position=.012;a1.color=col('ffb419');a2.position=.054;a2.color=col('160820')
-  nt.links.new(vor.outputs[0],ramp.inputs[0]);nt.links.new(ramp.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=3.7
- tube([(.19,-.47,0),(.13,-.442,.018),(.038,-.38,.045),(-.052,-.26,.082),(-.087,-.1,.118),(-.09,.09,.147),(-.087,.24,.157),(-.077,.32,.126),(-.075,.348,.062),(-.075,.332,0)],m,.061)
- tube([(-.077,.29,0),(-.075,.314,.122),(-.075,.349,.093),(-.073,.37,.036),(-.066,.44,.025),(-.02,.489,.022),(.016,.494,.02),(.02,.5,0)],mat('46a722',0,.35),.14)
 def school():
  for i in range(-8,9):
   for k in range(-3,6):
@@ -180,6 +161,100 @@ def portraits():
   actor(name.lower(),0,0,'laugh' if name=='Mia' else 'smirk',tilt=5,arms=((62,28),(40,22)))
   camera((0,0,4.43),2.94,8,ap=4)
   snapshot(name+'-portrait')
+def gum(p,r,tone='ff4899',squash=1):
+ m=mat(tone,.09,.165)
+ b=m.node_tree.nodes['Principled BSDF']
+ b.inputs['Coat Weight'].default_value=.48
+ b.inputs['Coat Roughness'].default_value=.134
+ b.inputs['Sheen Weight'].default_value=.28
+ o=ball(p,(r,r*.94,r*squash),m)
+ mod=o.modifiers.new('Smooth','SUBSURF');mod.render_levels=2
+ for u,v,a,h in [(-.45,.57,.174,.065),(-.68,.346,.057,.046),(.68,-.49,.126,.029)]:
+  n=V((u,-math.sqrt(1-u*u-v*v),v))
+  bead=ball(V(p)+V((u,n.y*.94,v*squash))*r*.996,(r*a,r*.027,r*h),mat('ffe8f3',.67,.18))
+  bead.rotation_euler=(n.to_track_quat('-Y','Z').to_matrix()@Matrix.Rotation(-.31,3,'Y')).to_euler()
+ return o
+def v2(f):
+ cfg=json.load(open('input/lenses.json'))[str(f)]
+ S.render.resolution_y=960;cam=bpy.data.cameras.new('SubV2');o=obj(cfg['scene'],cam,(0,0,0))
+ o.matrix_world=Matrix(cfg['m']);cam.sensor_fit='VERTICAL';cam.sensor_height=cfg['sensor'];cam.lens=cfg['lens'];S.camera=o
+ cam.dof.use_dof=True;cam.dof.aperture_fstop=2.1;cam.dof.focus_distance=9.17
+ return o
+def monitor(name,x,y,z,w,h):
+ m=bpy.data.materials.new('screen');m.use_nodes=True;tree=m.node_tree
+ tex=tree.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(Path('out/'+name+'.png').resolve()))
+ e=tree.nodes.new('ShaderNodeEmission');e.inputs[1].default_value=1.48
+ tree.links.new(tex.outputs[0],e.inputs[0]);tree.links.new(e.outputs[0],tree.nodes['Material Output'].inputs[0])
+ plane=geo('Display',[(x-w/2,y,z-h/2),(x+w/2,y,z-h/2),(x+w/2,y,z+h/2),(x-w/2,y,z+h/2)],[(0,1,2,3)],m)
+ uv=plane.data.uv_layers.new()
+ for loop,co in zip(uv.data,[(0,0),(1,0),(1,1),(0,1)]):loop.uv=co
+def gumset():
+ cafe()
+ for j in range(11):
+  p=(random.uniform(-2.3,2.4),random.uniform(-3.04,-2.07),2.84)
+  ball(p,(.145,)*3,mat(random.choice(['ff3999','ff8bc9','35d8ec','ffdb40']),.05,.16))
+ for x in [-2.35,1.67]:
+  box((x,-2.58,2.78),(1.36,.65,.14),'e544a2',.04,(0,0,x*7))
+  for k in [-1,1]:box((x+.48*k,-2.58+.06*x*k,2.86),(.11,.64,.035),'fff2c8',.01,(0,0,x*7))
+def dual(f):
+ setup(f);cam=v2(f)
+ if f<642:
+  gumset()
+  if f==235:
+   a=actor('jax',-1.82,0,'focused',turn=11,arms=((55,16),(69,0,-14)))
+   b=actor('mia',1.81,.13,'sideeye',turn=-12,arms=((66,0,-13),(75,3)))
+   gum(a['mouth']+V((.11,-.49,-.13)),.58)
+   gum(b['mouth']+V((-.14,-.72,-.27)),.82,'ff7ac1')
+  if f==544:
+   a=actor('jax',-1.67,0,'alert',turn=7,nod=3,arms=((134,3),(113,0)))
+   b=actor('mia',2.1,.12,'laugh',tilt=10,bend=6,arms=((85,2,-9),(109,12)))
+   p=a['mouth']
+   for j in range(14):
+    ang=j*2.4;r=.37+random.random()*.29
+    dx=cos(ang)*r;dz=sin(ang)*r*.65-.11
+    if dz>.12 and abs(dx)<.4:continue
+    ball(p+V((dx,-.044+dx*dx*.73,dz)),(.164,.085,.29 if j%3 else .45),mat('ff64ae',.08,.26),r=(3,18*sin(ang),0))
+   ball(p+V((0,-.045,-.055)),(.45,.107,.207),mat('ff75b3',.08,.25))
+   for j in range(22):
+    ang=j*2.4;r=random.uniform(.82,1.58)
+    ball(p+V((cos(ang)*r,-.34,sin(ang)*r)),(.042,.038,.115),mat('ff52a6',.08,.24),r=(0,90-math.degrees(ang),0))
+  if f in (626,637):
+   a=actor('jax',-1.38,.1,'alert',turn=23,tilt=-9,nod=5,arms=((127,11),(78,0)))
+   b=actor('mia',2.02,.16,'alert',turn=-22,tilt=9,arms=((121,1),(149,10)))
+   if f==626:
+    gum((-.51,-2.04,3.08),1.535)
+    ball((-1.05,-.91,4.12),(.19,.47,.21),mat('ff4da3',.15,.2),r=(-18,0,15))
+   else:
+    cam.data.dof.use_dof=False
+    gum((-.24,-5.29,3.46),2.81)
+  x=-1.61 if f==544 else 1.56
+  box((x,-3.839,2.942),(1.14,.265,.7),'141529',.069)
+  box((x,-3.84,3.31),(.395,.23,.094),'22223a')
+  box((x,-3.84,2.55),(.18,.13,.24),'111226')
+  ball((x+.445,-3.983,3.146),(.043,.023,.043),mat('ff1139',3))
+  for k in [-1,1]:box((x+.095*k,-3.84,2.33),(.055,.066,.52),'141528',.012,(0,-21*k,0))
+  marks['preview']=V((x-.09,-3.985,2.944))
+ else:
+  box((0,3,5),(30,.2,12),'7697c9')
+  for x in [-5,4]:
+   box((x,2.7,5.2),(4,.21,3.6),'eefaff')
+   for a in [-1,1]:
+    for b in [-1,1]:box((x+.932*a,2.57,5.2+.838*b),(1.74,.11,1.57),mat('f8bc78' if b<0 else '99d6ff',1.2))
+  for z in [3.2,5.75]:
+   box((-.4,2,z),(4.8,1,.16),'633828')
+   for j in range(11):
+    h=random.uniform(.55,1.43);box((-2.48+j*.305,1.95,z+h/2+.1),(.288,.61,h),random.choice(['fb795e','48b5cd','6353af','ffd146','2f5696']))
+  box((-.8,-2,2.45),(10.9,3.51,.28),'bd7541')
+  box((-.65,-1.357,3.996),(4.67,.193,2.734),'12162a',.09)
+  monitor('completed' if f>=663 else 'upload',-.65,-1.462,3.996,4.48,2.512)
+  box((-.65,-2.193,2.634),(4.719,1.824,.135),'c5c9d8')
+  box((-.65,-2.148,2.71),(3.96,1.08,.045),'263046')
+  for j in range(4):box((-.65,-1.79-j*.24,2.737),(3.83,.027,.016),'98a1b6')
+  for j in range(14):box((-2.47+j*.274,-2.15,2.737),(.017,1,.016),'98a1b6')
+  actor('jax',2.41 if f==655 else 2.09,-3.98,'focused' if f==655 else 'laugh',yaw=-148 if f==655 else -11,tilt=0 if f==655 else 9,arms=((30,0),(59,0,19)) if f==655 else ((108,0,-22),(148,9)))
+  cam.data.dof.aperture_fstop=4.4
+ snapshot('F'+str(f))
+
 def stage(i):
  setup(i)
  if i in [3,4,5,6,7]:cafe()
@@ -204,26 +279,6 @@ def stage(i):
   actor('mia',2.36,.43,'relieved',turn=-15,bend=-7,arms=((86,5,12),(8,0)))
   phone(.21,-1.89,3.84,'Jax','1',2.31,6,-3,4)
   camera((0,-.82,4.08),8.7,10,-.4,.99,-2,2)
- elif i==5:
-  a=actor('jax',-1.8,0,'smirk',turn=17,tilt=6,arms=((72,10),(81,0,-17)))
-  b=actor('mia',1.84,.07,'relieved',turn=-14,tilt=-6,arms=((81,0,-17),(63,9)))
-  pepper(a['right']+V((.01,-.5,.25)),1.62,'34ce27',24)
-  pepper(b['left']+V((-.01,-.5,.26)),1.62,'38c220',-24)
-  pepper((0,-2.8,3.07),2.1,'f41f22',86)
-  camera((0,-.58,3.93),9.13,11,0,1.23,0,1.5)
- elif i==6:
-  a=actor('jax',-.78,0,'alert',turn=30,nod=-11,bend=-8,arms=((127,18),(64,4)),hot=1)
-  marks['fire']=a['mouth']
-  b=actor('mia',2.11,.86,'alert',turn=-32,bend=-12,arms=((59,0),(68,16)))
-  pepper((.38,-1.78,3.49),2.08,'3b151b',-75,fire=True)
-  lamp((.16,-1.12,4.85),155,'ff6419',.6,kind='POINT')
-  camera((.33,-.52,4.27),7.79,10,.17,.32,-6,1.7)
- elif i==7:
-  actor('jax',-1.93,0,'alert',turn=26,tilt=-11,bend=4,arms=((130,18),(68,1)),hot=1)
-  actor('mia',1.93,.02,'effort',turn=-27,tilt=9,bend=-4,arms=((67,1),(135,14)),hot=1)
-  pepper((0,-1.99,3.35),5.25,'e21320',-87)
-  lamp((0,1.4,4.32),740,'ff6515',1,kind='POINT')
-  camera((0,-.54,3.98),9.72,11,0,1.5,3,1.8)
  elif i==8:
   actor('jax',0,.61,'smirk',z=.14,nod=2,tilt=4,arms=((66,0,-48),(66,0,-48)))
   actor('kai',-2.18,-.02,'alert',z=-1.06,turn=32,nod=-12,tilt=-6,bend=20,arms=((106,23),(62,0)))
@@ -233,8 +288,8 @@ def stage(i):
  elif i==9:
   actor('jax',-1.87,2.4,'laugh',z=.14,bend=9,arms=((132,3),(69,4)))
   actor('mia',1.87,2.41,'laugh',z=.16,bend=-7,arms=((70,4),(132,3)))
-  pepper((-2.98,.71,5.75),3.66,'f51a1c',23)
-  pepper((2.97,.71,5.72),3.62,'fd2818',-16)
+  gum((-1.39,1.09,4.03),1.04)
+  gum((1.51,1.08,3.99),1.056,'ff7ec3')
   actor('kai',-1.73,-2.24,'alert',yaw=-8,lean=10,nod=-32,tilt=8,z=.06,scale=.8,arms=((117,13),(15,4)),legs=(-57,59))
   actor('red',1.73,-2.24,'alert',yaw=7,lean=12,nod=-33,tilt=-9,z=.09,scale=.8,arms=((14,5),(114,18)),legs=(58,-62))
   camera((0,.1,3.57),11.62,12,0,3.25,-3,2.1)
@@ -244,4 +299,7 @@ if __name__=='__main__':
   import subprocess
   portraits()
   subprocess.run(['/usr/bin/python3','stills/screens.py'],check=True)
-  for i in range(1,10):stage(i)
+  for f in (235,544,626,637):dual(f)
+  subprocess.run(['/usr/bin/python3','stills/laptop.py'],check=True)
+  for f in (655,691):dual(f)
+  for i in (1,2,3,4,8,9):stage(i)

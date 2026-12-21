@@ -36,6 +36,10 @@ for name,num in [('Jax','0'),('Jax','1'),('Jax','10,000,000'),('Mia','10,000,000
   stamp(55,1141,383,662,img)
  else:
   stamp(77,1283,388,532,img)
+  d.rectangle((86,1146,449,1284),fill='#ffd050')
+  text(132,1216,'SHORTS',54)
+  d.rectangle((473,1141,917,1248),fill)
+  text(489,1191,'New challenge',43)
   if name=='Red':
    d.rectangle((69,820,860,902),fill);text(85,858,'42K',56);text(551,858,'3.6K',56)
  im.save('out/'+name+num+'.png')
