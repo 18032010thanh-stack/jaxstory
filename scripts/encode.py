@@ -23,8 +23,24 @@ def check_mix(path, n):
             raise ValueError("Truncated audio")
 
 
+def meter_check(target):
+    # The bar is centered at y=300 in the 270 x 480 calibration frame.
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-xerror", "-i", target,
+        "-vf", "crop=270:12:0:294", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"
+    ])
+    size = 270 * 12 * 3
+    if len(raw) != 30 * size:
+        raise ValueError("Expected 30 calibration frames")
+    counts = [sum(raw[j] - raw[j+1] > 70 for j in range(k, k+size, 3))
+              for k in range(0, len(raw), size)]
+    if counts[-1] - counts[0] < 500 or sum(b > a for a,b in zip(counts,counts[1:])) < 23:
+        raise ValueError("Calibration motion missing or incorrect")
+    print("Meter motion verified", counts[0], counts[-1])
+
+
 def main(mode):
-    width = {"smoke": 270, "preview": 540, "final": 1080}[mode]
+    width = {"smoke": 270, "silent": 540, "preview": 540, "final": 1080}[mode]
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Encoding is reserved for GitHub Actions")
     out = Path("out")
@@ -33,7 +49,7 @@ def main(mode):
     target = str(out / "video.mp4")
     cmd = ["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-framerate", "30",
            "-start_number", "1", "-i", "out/frames/%04d.png"]
-    if mode != "smoke":
+    if mode in ("preview", "final"):
         check_mix("input/mix.wav", n)
         cmd.extend(["-i", "input/mix.wav", "-map", "0:v", "-map", "1:a",
                     "-c:a", "aac", "-b:a", "192k"])
@@ -46,12 +62,14 @@ def main(mode):
     if (v["codec_name"], v["width"], v["height"], v["avg_frame_rate"], int(v["nb_read_frames"])) != (
             "h264", width, width * 16 // 9, "30/1", n):
         raise ValueError("Bad video stream")
-    if mode != "smoke":
+    if mode in ("preview", "final"):
         a = streams[1]
         if (a["codec_name"], a["sample_rate"], a["channels"]) != ("aac", "48000", 2) or abs(
                 float(a["duration"]) - n / 30) > 1 / 30:
             raise ValueError("Bad audio stream")
     subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", target, "-f", "null", "-"], check=True)
+    if mode == "smoke":
+        meter_check(target)
     (out / "probe.json").write_bytes(raw)
     print(f"PASS {mode}: {width}x{width*16//9}, {n} frames at 30 fps")
 

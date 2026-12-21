@@ -7,9 +7,10 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scene import calibration
+from encode import check_mix
 
 mode = sys.argv[sys.argv.index("--") + 1]
-if mode not in ("check", "smoke", "preview", "final"):
+if mode not in ("check", "smoke", "silent", "preview", "final"):
     raise ValueError(mode)
 if mode in ("check", "smoke"):
     scene = calibration()
@@ -17,6 +18,8 @@ else:
     scene = bpy.context.scene
     if scene.frame_start != 1 or not 2 <= scene.frame_end <= 1800:
         raise ValueError("Use frames 1..N with N in 2..1800")
+    if mode != "silent":
+        check_mix("input/mix.wav", scene.frame_end)
     if scene.render.fps != 30 or scene.render.fps_base != 1:
         raise ValueError("Author at 30 fps")
     if scene.sequence_editor or scene.library or bpy.data.libraries:
@@ -26,7 +29,7 @@ else:
             raise ValueError("Unpacked image: " + img.name)
 if not scene.camera:
     raise ValueError("Camera missing")
-w, samples = {"check": (270, 2), "smoke": (270, 2), "preview": (540, 6), "final": (1080, 24)}[mode]
+w, samples = {"check": (270, 2), "smoke": (270, 8), "silent": (540, 8), "preview": (540, 8), "final": (1080, 24)}[mode]
 r = scene.render
 r.engine = "CYCLES"
 scene.cycles.device, scene.cycles.samples = "CPU", samples

@@ -4,9 +4,9 @@ GitHub Actions → Blender render → Run workflow → smoke. A push to main cha
 
 ## Production boundary
 
-Only use preview and final in a **private** repo with cleared assets. Use a trusted standalone Blender 4.3 scene at input/shot.blend and separately approved stereo PCM input/mix.wav in the checked-out revision. These paths are ignored by default to avoid publishing media. Supply them through an authorized private staging process before running. Never push these files to this public repo. No remote downloads of user assets or automatic publishing.
+Only use silent, preview and final in a **private** repo with cleared assets. Use a trusted standalone Blender 4.3 scene at input/shot.blend and, except for the silent acting review, separately approved stereo PCM input/mix.wav in the checked-out revision. These paths are ignored by default to avoid publishing media. Supply them through an authorized private staging process before running. Never push these files to this public repo. No remote downloads of user assets or automatic publishing.
 
-Start at Blender frame 1 (story frame 0), 30 fps, 2–1800 frames, packed still textures, active camera and baked keyframes. No external libraries, frame handlers, sequence editor, unbaked physics or Python drivers. Provide exactly 1600 stereo sample frames per picture at 48 kHz. Preview uses 540 × 960 and 6 samples. Final uses 1080 × 1920 and 24 samples. These are starting settings, not a quality guarantee. Measure short shots first. This worker runs one shot per job and does not resume partial jobs. Timeouts are 15/45/180 minutes. Verify visuals and sound separately before approving.
+Start at Blender frame 1 (story frame 0), 30 fps, 2–1800 frames, packed still textures, active camera and baked keyframes. No external libraries, frame handlers, sequence editor, unbaked physics or Python drivers. Provide exactly 1600 stereo sample frames per picture at 48 kHz. Silent and preview use 540 × 960 and 8 samples. Final uses 1080 × 1920 and 24 samples. These are starting settings, not a quality guarantee. Measure short shots first. This worker runs one shot per job and does not resume partial jobs. Timeouts are 15/45/180 minutes. Verify visuals and sound separately before approving.
 
 ## Lightweight checks
 
