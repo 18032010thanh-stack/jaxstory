@@ -105,7 +105,13 @@ def pickup_phone():
  # the arm's solved wrist, including reach limits and the character's rise.
  offset=phone.matrix_world.to_3x3()@V((.47,.01,-.09))
  goal=phone.location+offset
- wrist=point_arm('mia','Right',goal,E(4.38,4.52))
+ reach=E(4.38,4.52)
+ mia=actors['mia']
+ shoulder=mia['joints']['Right Arm'].matrix_world.translation
+ direction=goal-shoulder
+ if direction.length>1.48:
+  mia['root'].location+=direction.normalized()*(direction.length-1.48)*reach
+ wrist=point_arm('mia','Right',goal,reach)
  if t>=4.52:phone.location=wrist-offset
 
 def press_phone():
@@ -123,9 +129,9 @@ def press_phone():
  direction=tip-wrist
  if direction.length>.61:
   tip=wrist+direction.normalized()*.61
- finger.location=wrist.lerp(tip,.53)
+ finger.location=wrist.lerp(tip,.5)
  finger.rotation_euler=(tip-wrist).to_track_quat('Z','Y').to_euler()
- finger.scale.z=max(.055,(tip-wrist).length*.91)
+ finger.scale.z=max(.055,(tip-wrist).length/.58)
 def shot(x,y,z,height,dist=10,dx=0,dz=.65,roll=0):
  global eye,target,H,bank
  eye=V((x+dx,y-dist,z+dz));target=V((x,y,z));H=height;bank=roll
