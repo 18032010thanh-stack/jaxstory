@@ -235,17 +235,15 @@ def dual(f):
   for k in [-1,1]:box((x+.095*k,-3.84,2.33),(.055,.066,.52),'141528',.012,(0,-21*k,0))
   marks['preview']=V((x-.09,-3.985,2.944))
  else:
-  box((0,3,5),(30,.2,12),'7697c9')
-  for x in [-5,4]:
-   box((x,2.7,5.2),(4,.21,3.6),'eefaff')
-   for a in [-1,1]:
-    for b in [-1,1]:box((x+.932*a,2.57,5.2+.838*b),(1.74,.11,1.57),mat('f8bc78' if b<0 else '99d6ff',1.2))
-  for z in [3.2,5.75]:
-   box((-.4,2,z),(4.8,1,.16),'633828')
-   for j in range(11):
-    h=random.uniform(.55,1.43);box((-2.48+j*.305,1.95,z+h/2+.1),(.288,.61,h),random.choice(['fb795e','48b5cd','6353af','ffd146','2f5696']))
-  box((-.6,-1.69,1.17),(10.1,2.6,2.35),'93502f')
-  box((-.8,-2,2.45),(10.9,3.51,.28),'bd7541')
+  cafe()
+  for ob in list(S.objects):
+   if ob.type=='MESH' and ob.location.y<0:
+    ob.location.z-=.128
+    ob.location.y+=.85
+  for x,y,tone in [(-3.35,-2.26,'ff3999'),(-3.16,-2.61,'35d8ec'),(-3.54,-2.71,'ffcf40'),(-2.8,-3.31,'ff7ac1'),(-2.48,-3.4,'ff3999'),(-3.55,-1.95,'ff7ac1')]:
+   ball((x,y,2.72),(.154,)*3,mat(tone,.05,.16))
+  box((-1.97,-3.39,2.64),(1.31,.50,.14),'e544a2',.04,(0,0,-9))
+  for k in [-1,1]:box((-1.97+.47*k,-3.39-.075*k,2.714),(.1,.49,.03),'fff2c8',.01,(0,0,-9))
   box((-.65,-1.357,3.996),(4.67,.193,2.734),'12162a',.09)
   monitor('completed' if f>=663 else 'upload',-.65,-1.462,3.996,4.48,2.512)
   box((-.65,-2.193,2.634),(4.719,1.824,.135),'c5c9d8')
@@ -300,7 +298,7 @@ if __name__=='__main__':
   import subprocess
   portraits()
   subprocess.run(['/usr/bin/python3','stills/screens.py'],check=True)
-  for f in (235,544,626,637):dual(f)
+  for f in (626,):dual(f)
   subprocess.run(['/usr/bin/python3','stills/laptop.py'],check=True)
   for f in (655,691):dual(f)
-  for i in (1,2,3,4,8,9):stage(i)
+

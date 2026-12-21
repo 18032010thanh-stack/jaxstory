@@ -103,9 +103,9 @@ def finish(i):
    streak(540,961,r*random.uniform(.7,1.02),r*1.12,a,'white',random.uniform(2,9))
  title(540,186,'When you have 0 subscribers',63,960)
  return im.convert('RGB')
-page=Image.new('RGB',(1232,2160),'#141528')
+page=Image.open('input/previous.jpg').convert('RGB')
 with zipfile.ZipFile('frames.zip','w') as z:
- for i in range(1,10):
+ for i in (7,):
   im=finish(i)
   assert im.size==(1080,1920)
   n=f'EP01-{i:02d}.png'
