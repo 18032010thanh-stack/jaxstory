@@ -1,0 +1,18 @@
+name: Publish EP01
+on:
+  push:
+    branches: [publish-ep01]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'df7ca28e7615b0da10f42bba0f88fc4e80b90821e66f6eb659c98c95f5ab002c  Jax-EP01.mp4' | sha256sum -c -
+          gh release create ep01 Jax-EP01.mp4 --title 'Jax EP01 – When You Have 0 Subscribers' --notes 'Bubble Gum Challenge · 1080 × 1920 · 30 fps · 40.8 s'
