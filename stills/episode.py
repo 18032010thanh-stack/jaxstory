@@ -6,7 +6,7 @@ from mathutils import Vector as V, Euler,Matrix
 from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0,str(Path('input').resolve()))
 import rbx_import as rig
-DRAFT=True
+DRAFT=False
 def col(c):
  if not isinstance(c,str):return c
  return (*rig.lin([i/255 for i in bytes.fromhex(c)]),1)
@@ -48,7 +48,7 @@ def setup(i):
  global S,marks,idx
  idx=i;marks={};random.seed(42)
  bpy.ops.wm.read_factory_settings(use_empty=True)
- S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=6 if DRAFT else 14
+ S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=6 if DRAFT else 12
  S.cycles.use_denoising=False;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.cycles.sample_clamp_indirect=2
  S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=50 if DRAFT else 100
  S.render.image_settings.color_mode='RGB';S.render.image_settings.file_format='PNG'
@@ -203,18 +203,18 @@ def dual(f):
   if f==235:
    a=actor('jax',-1.82,0,'focused',turn=11,arms=((55,16),(69,0,-14)))
    b=actor('mia',1.81,.13,'sideeye',turn=-12,arms=((66,0,-13),(75,3)))
-   gum(a['mouth']+V((.11,-.49,-.13)),.58)
-   gum(b['mouth']+V((-.14,-.72,-.27)),.82,'ff7ac1')
+   gum(a['mouth']+V((.08,-.294,-.193)),.338)
+   gum(b['mouth']+V((-.11,-.336,-.226)),.416,'ff7ac1')
   if f==544:
    a=actor('jax',-1.67,0,'alert',turn=7,nod=3,arms=((134,3),(113,0)))
    b=actor('mia',2.1,.12,'laugh',tilt=10,bend=6,arms=((85,2,-9),(109,12)))
-   p=a['mouth']
+   p=a['mouth']+V((0,0,-.10))
    for j in range(14):
     ang=j*2.4;r=.37+random.random()*.29
     dx=cos(ang)*r;dz=sin(ang)*r*.65-.11
     if dz>.12 and abs(dx)<.4:continue
-    ball(p+V((dx,-.044+dx*dx*.73,dz)),(.164,.085,.29 if j%3 else .45),mat('ff64ae',.08,.26),r=(3,18*sin(ang),0))
-   ball(p+V((0,-.045,-.055)),(.45,.107,.207),mat('ff75b3',.08,.25))
+    ball(p+V((dx,-.044+dx*dx*.73,dz)),(.143,.083,.22 if j%3 else .315),mat('ff64ae',.08,.26),r=(3,18*sin(ang),0))
+   ball(p+V((0,-.045,-.055)),(.42,.107,.168),mat('ff75b3',.08,.25))
    for j in range(22):
     ang=j*2.4;r=random.uniform(.82,1.58)
     ball(p+V((cos(ang)*r,-.34,sin(ang)*r)),(.042,.038,.115),mat('ff52a6',.08,.24),r=(0,90-math.degrees(ang),0))
@@ -222,11 +222,11 @@ def dual(f):
    a=actor('jax',-1.38,.1,'alert',turn=23,tilt=-9,nod=5,arms=((127,11),(78,0)))
    b=actor('mia',2.02,.16,'alert',turn=-22,tilt=9,arms=((121,1),(149,10)))
    if f==626:
-    gum((-.51,-2.04,3.08),1.535)
-    ball((-1.05,-.91,4.12),(.19,.47,.21),mat('ff4da3',.15,.2),r=(-18,0,15))
+    gum((.11,-3.31,3.31),1.06)
+    ball((-.73,-1.83,3.89),(.132,.98,.18),mat('ff4da3',.15,.2),r=(21,0,22))
    else:
     cam.data.dof.use_dof=False
-    gum((-.24,-5.29,3.46),2.81)
+    gum((-.24,-5.29,3.46),3.40)
   x=-1.61 if f==544 else 1.56
   box((x,-3.839,2.942),(1.14,.265,.7),'141529',.069)
   box((x,-3.84,3.31),(.395,.23,.094),'22223a')
@@ -244,6 +244,7 @@ def dual(f):
    box((-.4,2,z),(4.8,1,.16),'633828')
    for j in range(11):
     h=random.uniform(.55,1.43);box((-2.48+j*.305,1.95,z+h/2+.1),(.288,.61,h),random.choice(['fb795e','48b5cd','6353af','ffd146','2f5696']))
+  box((-.6,-1.69,1.17),(10.1,2.6,2.35),'93502f')
   box((-.8,-2,2.45),(10.9,3.51,.28),'bd7541')
   box((-.65,-1.357,3.996),(4.67,.193,2.734),'12162a',.09)
   monitor('completed' if f>=663 else 'upload',-.65,-1.462,3.996,4.48,2.512)
@@ -251,7 +252,7 @@ def dual(f):
   box((-.65,-2.148,2.71),(3.96,1.08,.045),'263046')
   for j in range(4):box((-.65,-1.79-j*.24,2.737),(3.83,.027,.016),'98a1b6')
   for j in range(14):box((-2.47+j*.274,-2.15,2.737),(.017,1,.016),'98a1b6')
-  actor('jax',2.41 if f==655 else 2.09,-3.98,'focused' if f==655 else 'laugh',yaw=-148 if f==655 else -11,tilt=0 if f==655 else 9,arms=((30,0),(59,0,19)) if f==655 else ((108,0,-22),(148,9)))
+  actor('jax',2.41 if f==655 else 2.09,-3.98,'focused' if f==655 else 'laugh',yaw=-148 if f==655 else -11,tilt=0 if f==655 else 9,arms=((30,0),(59,0,19)) if f==655 else ((37,0,-31),(148,9)))
   cam.data.dof.aperture_fstop=4.4
  snapshot('F'+str(f))
 
@@ -288,8 +289,8 @@ def stage(i):
  elif i==9:
   actor('jax',-1.87,2.4,'laugh',z=.14,bend=9,arms=((132,3),(69,4)))
   actor('mia',1.87,2.41,'laugh',z=.16,bend=-7,arms=((70,4),(132,3)))
-  gum((-1.39,1.09,4.03),1.04)
-  gum((1.51,1.08,3.99),1.056,'ff7ec3')
+  gum((-1.49,1.29,3.78),.737)
+  gum((1.51,1.28,3.79),.746,'ff7ec3')
   actor('kai',-1.73,-2.24,'alert',yaw=-8,lean=10,nod=-32,tilt=8,z=.06,scale=.8,arms=((117,13),(15,4)),legs=(-57,59))
   actor('red',1.73,-2.24,'alert',yaw=7,lean=12,nod=-33,tilt=-9,z=.09,scale=.8,arms=((14,5),(114,18)),legs=(58,-62))
   camera((0,.1,3.57),11.62,12,0,3.25,-3,2.1)

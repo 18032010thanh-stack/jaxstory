@@ -33,6 +33,7 @@ def particles(n):
  for _ in range(n):
   x=random.choice([random.randint(-10,230),random.randint(850,1100)])
   y=random.randint(240,1880)
+  if 621<y<1176:continue
   s=random.uniform(6,18);a=random.random()*pi
   col=random.choice(['#ffda23','#38e9ff','#ff385c','#925eff','#ff8a22'])
   d.polygon([(x+s*u*cos(a)-s*v*sin(a),y+s*u*sin(a)+s*v*cos(a)) for u,v in [(-1,-.45),(-1,.45),(1,.45),(1,-.45)]],col)
@@ -51,8 +52,8 @@ def halves(i):
    x,y=pos['preview'];y//=2
    w=167 if frame==235 else 150;h=int(w*.62)
    mini=im.resize((w,h),Image.Resampling.LANCZOS)
-   im.alpha_composite(mini,(x-w//2,y-h//2))
-   d.ellipse((x-w//2+6,y-h//2+6,x-w//2+16,y-h//2+16),fill='#ff0025')
+   if frame!=637:im.alpha_composite(mini,(x-w//2,y-h//2))
+   if frame!=637:d.ellipse((x-w//2+6,y-h//2+6,x-w//2+16,y-h//2+16),fill='#ff0025')
    sy=60 if len(top) else 82
    if frame!=637:
     d.ellipse((64,sy-15,94,sy+15),'#ff1435')
@@ -92,14 +93,14 @@ def finish(i):
  if i in [3,4,8]:
   x,y=pos['phone']
   for sign in [-1,1]:
-   for yy in [-46,251]:
+   for yy in [94,304]:
     star(x+sign*random.randrange(230,288),y+yy+random.randrange(-57,54),random.randint(24,57))
  if i in [4,8]:particles(43 if i==4 else 86)
  if i==9:
   for _ in range(105):
    a=random.random()*2*pi
    r=min(548/max(abs(cos(a)),.001),969/max(abs(sin(a)),.001))
-   streak(540,961,r*random.uniform(.7,1.02),r*1.12,a,random.choice(['#ffe784','#ff9322','white']) if False else 'white',random.uniform(2,9))
+   streak(540,961,r*random.uniform(.7,1.02),r*1.12,a,'white',random.uniform(2,9))
  title(540,186,'When you have 0 subscribers',63,960)
  return im.convert('RGB')
 page=Image.new('RGB',(1232,2160),'#141528')
