@@ -1,0 +1,191 @@
+import os,sys,numpy as np,subprocess,pickle
+from pathlib import Path
+from math import *
+assert os.getenv('GITHUB_ACTIONS')=='true'
+sys.path.insert(0,str(Path('stills').resolve()))
+import episode as e
+import bpy
+from mathutils import Vector as V,Matrix as M
+actors={};bubbles=[];original=e.actor;gum=e.gum
+def cast(name,*args,**kwargs):
+ def capture(*a):
+  body=importer(*a);actors[name]=body;return body
+ importer=e.rig.import_avatar;e.rig.import_avatar=capture
+ try:return original(name,*args,**kwargs)
+ finally:e.rig.import_avatar=importer
+def bubble(p,r,*args):
+ before=set(bpy.data.objects);gum(p,r,*args)
+ bubbles.append((V(p),[(x,x.matrix_world.copy()) for x in set(bpy.data.objects)-before]))
+def noop(*a):pass
+e.portraits()
+subprocess.run(['python3','stills/screens.py'],check=True)
+e.dual(626)
+subprocess.run(['python3','stills/laptop.py'],check=True)
+e.actor=cast;e.gum=bubble;e.snapshot=noop
+def mesh(ob,dg):
+ me=ob.evaluated_get(dg).data;me.calc_loop_triangles()
+ vi=np.array([v.co[:] for v in me.vertices],np.float32)
+ ix=np.array([l.vertex_index for l in me.loops])
+ normals=np.array([n.vector[:] for n in me.corner_normals],np.float32)
+ uv=np.zeros((len(ix),2),'f')
+ if me.uv_layers.active:me.uv_layers.active.data.foreach_get('uv',uv.reshape(-1))
+ tri=np.array([t.loops[:] for t in me.loop_triangles]).flatten()
+ mat=me.materials[0];nodes=mat.node_tree.nodes
+ tex=next((n for n in nodes if n.type=='TEX_IMAGE'),None)
+ mix=next((n for n in nodes if n.type=='MIX'),None)
+ bs=nodes.get('Principled BSDF')
+ color=(mix.inputs[6].default_value[:3] if mix else bs.inputs['Base Color'].default_value[:3] if bs and not tex else (1,1,1))
+ attr=[*np.power(color,1/2.2),bs.inputs['Roughness'].default_value if bs else -1,bs.inputs['Emission Strength'].default_value if bs else 0]
+ data=np.column_stack([vi[ix],normals,uv,np.tile(attr,(len(ix),1))])[tri].astype('f')
+ return data,tex
+def clamp(x):return max(0,min(1,x))
+def E(a,b):
+ x=clamp((t-a)/(b-a));return x*x*(3-2*x)
+def B(a,d=.13):
+ x=max(0,(t-a)/d);return 1-exp(-4*x)*cos(6*x)
+def pulse(a,d=.3):return sin(pi*clamp((t-a)/d))
+def face(name,f):
+ if name in actors:faces[actors[name]['parts']['Head']]='input/faces/JCS_'+f+'.png'
+def pose(w,h=0,n=0,z=0,l=0,r=0,x=0,y=0,roll=0,yaw=0,run=0):
+ if w not in actors:return
+ a=actors[w];rt=a['root'];j=a['joints']
+ rt.location+=V((x,y,z));rt.rotation_euler.z+=radians(yaw)
+ j['Head'].rotation_euler.z+=radians(h);j['Head'].rotation_euler.x-=radians(n)
+ j['Torso'].rotation_euler.y-=radians(roll)
+ j['Right Arm'].rotation_euler.x+=radians(l);j['Left Arm'].rotation_euler.x+=radians(r)
+ if run:
+  for sign,side in [(-1,'Right '),(1,'Left ')]:
+   j[side+'Leg'].rotation_euler.x=sign*run
+   j[side+'Arm'].rotation_euler.x=.57-sign*run*1.12
+def showphone(key):faces[bpy.data.objects['Display']]='out/'+key+'.png'
+def scalegum(k,f,offset=(0,0,0)):
+ p,obs=bubbles[k]
+ for ob,m in obs:
+  ob.matrix_world=M.Translation(p+V(offset))@M.Scale(max(.001,f),4)@M.Translation(-p)@base[ob]
+def shot(x,y,z,height,dist=10,dx=0,dz=.65,roll=0):
+ global eye,target,H,bank
+ eye=V((x+dx,y-dist,z+dz));target=V((x,y,z));H=height;bank=roll
+def move(i):
+ global H,eye,target,bank
+ cam=e.S.camera;eye=cam.location.copy();target=eye+cam.matrix_world.to_quaternion()@V((0,0,-10))
+ H=10*cam.data.sensor_height/cam.data.lens;bank=0
+ p=bpy.data.objects.get('Phone')
+ for k,name in enumerate(actors):
+  pose(name,3*sin(t*4+k),2*sin(t*5+2*k),.035*sin(t*6+k),4*sin(t*5+k),4*cos(t*6+k),roll=1.4*sin(t*4+k))
+ if i==1:
+  f=E(.33,1.08);hit=pulse(.38,.38)
+  p.location+=V((-.65*(1-f),.55-1.5*f,1.34-3.46*f*f+.18*pulse(1.08,.24)))
+  p.rotation_euler.x-=radians(79*E(.66,1.08));p.rotation_euler.y+=radians(20+335*f)
+  pose('kai',-16,13,.1*cos(19*t),-55+78*B(.27,.28)-55*B(.7),25)
+  pose('jax',-12,12*f,-1.44*E(.56,1.01),47*hit,-32*f,x=-.32*hit,roll=-16*hit)
+  for leg in ('Left Leg','Right Leg'):actors['jax']['joints'][leg].rotation_euler.x=1.55*E(.55,1.03)
+  if t>.73:face('jax','stung')
+  if t<.3:face('jax','smirk')
+  if t<1.4:shot(-.18,-1.3,3.47-2.4*E(.6,1.27),6.78+1.6*hit,9,dz=1.25+6*f,roll=-6*hit)
+  elif t<2.64:
+   shot(.64,1,4.38,5.1-.47*(t-1.4),12,dz=-2)
+   face('red','laugh');pose('red',0,-6,.14*sin(22*t),-50,35)
+  else:shot(-1.52,0,2.85,4.39-.55*(t-2.64),8,dz=1.5)
+ elif i==2:
+  rise=E(4.12,4.84);walk=1-E(3.5,4.15);give=B(5.08,.4)
+  p.location+=V((-.24*give,-1.51*(1-rise),-2.27*(1-rise)+.14*give))
+  p.rotation_euler.x-=radians(75*(1-rise));p.rotation_euler.y+=radians(7*sin(34*t)*pulse(4.9,.55))
+  pose('mia',0,20*pulse(3.93,1.02),-.78*pulse(3.87,1.09),27*give,-22,x=walk*3,roll=-8*pulse(3.9,1.05),run=.56*sin(18*t)*walk)
+  pose('jax',-22+30*give,22-25*give,0,0,30*give)
+  if t>5.05:face('jax','alert');face('mia','relieved')
+  if t<4.48:shot(.05,-1.6,.76+1.8*rise,4.6,7,dz=5.5)
+  elif t<5.71:shot(.02,-.3,2.79,8.42-.42*(t-4.5))
+  else:shot(-1.27,0,3.04,4.53-.35*(t-5.71),dx=.6)
+ elif i==3:
+  up=B(7.31,.4)
+  p.location.z-=2.92*(1-up);p.rotation_euler.y+=.32*(1-up)
+  pose('mia',10,8*(1-up),.22*pulse(7.25),-76*(1-up),90*pulse(8.35,.7))
+  if t<7.31:face('mia','smirk')
+  if t>8.04:shot(-.37,-1.3,4.18,4.04-.38*(t-8.04),8)
+ elif i==4:
+  jump=pulse(15.24,.53)+.66*pulse(15.84,.43)
+  pose('jax',20-24*E(10.1,10.4),12*sin(t*6)+14-24*jump,jump*.83,-101+96*B(15.21,.34),-112+108*B(15.21,.34))
+  pose('mia',-10,13,0,17*pulse(13.03,.34),46*jump)
+  if t<13.23:showphone('Jax0')
+  if t<15.17:face('jax','alert' if t<10.3 or t>13.32 else 'stung' if t<11.65 else 'embarrassed')
+  if t<10.45:shot(-.89,0,4.47,3.94-.56*(t-9.55))
+  elif t<11.87:shot(-.36,-.78,4.05,5.49)
+  elif t<12.6:shot(2.15,0,4.31,3.73);face('mia','smirk')
+  elif t<14.53:shot(.2,-1.89,3.84,3.85-.52*B(13.22,.28),7)
+  elif t<15.3:shot(-.91,0,4.6,3.82)
+  else:shot(-.1,-.6,4.6,9.33)
+ elif i==235:
+  H=8.54
+  for k,name in enumerate(['jax','mia']):
+   v=E(16.65+.16*k,17.83)+1.33*E(18.16,19.34)
+   scalegum(k,v,(0,-.19*v,-.08*v));pose(name,0,7*sin(t*8),0,21*pulse(16.62),20*pulse(16.64))
+  if t>17.88:shot(-1.72,0,4.13,4.12+.8*E(18,19.4));face('jax','effort')
+ elif i==544:
+  H=9.12
+  pose('mia',0,-7,.12*sin(21*t),35*sin(13*t),13)
+  if t>20.01:shot(-1.64,0,4.25,4.65-.69*E(20,21),dz=-.61)
+  for ob in pieces:
+   ob.location.z-=2.6*(t-19.4)**2
+ elif i==626:
+  H=8.77;v=E(21.09,22.76);rush=E(22.74,23.49)
+  scalegum(0,.11+.89*v+2.21*rush,(-1.22*(1-v)-rush*.35,2.4*(1-v)-2.2*rush,1.03*(1-v)+.65*rush))
+  for ob in tube:ob.hide_render=v<.54 or rush>.3
+  if t<22.21:face('jax','effort')
+  pose('mia',-5,0,.29*pulse(22.48),-72*(1-v),-97*(1-v))
+  pose('jax',0,9*(1-v),0,-76*(1-v),0)
+  H-=rush*3
+ elif i in (655,691):
+  H=9.15
+  if i==655:
+   pose('jax',0,14*pulse(24.31,.39),0,0,18*pulse(24.33,.31))
+   if t>24.61:faces[bpy.data.objects['Display']]='out/completed.png'
+   if t>24.15:shot(-.62,-1.36,4.02,6.45-.75*B(24.62,.35),dz=.7)
+  else:
+   pose('jax',-21+21*E(25.38,25.72),-9,.42*pulse(26.04,.52),72*B(25.55,.3),-73+78*B(25.54,.3))
+   if t>26.09:shot(1.99,-3.95,4.58,4.44)
+ elif i==8:
+  up=B(29.36,.35);reveal=B(32.56,.32)
+  p.location.z-=3.51*(1-up)
+  if t<32.55:showphone('load'+str(min(99,int(100*E(29.58,31.34)))))
+  pose('jax',15*sin(t*4)*(1-up),6*up,0,-58*(1-up),-58*(1-up))
+  for k,name in enumerate(['kai','red']):
+   pose(name,0,9*(1-reveal),(.93+.09*sin(t*18))*(1-reveal),-40+60*reveal,18*reveal,roll=(-1)**k*6*pulse(32.6,.4))
+   if t<32.55:face(name,'laugh' if t<28.5 or t>31.3 else 'smirk')
+  if t<28.54:shot(0,0,4.3,9.28,11,dz=-.9)
+  elif t<29.5:shot(0,.6,4.72,3.94-.45*E(28.6,29.39))
+  elif t<33.63:shot(0,-1.26,2.67,4.46-.52*E(29.53,31.7)+.48*pulse(32.56),8,dz=.23)
+  elif t>34.95:shot(-1.72 if t<35.68 else 1.72,0,3.43,4.36-.6*pulse(35 if t<35.68 else 35.72,.64))
+ elif i==9:
+  v=E(36.5,37.51);run=E(38.03,40.6)
+  for k,name in enumerate(['jax','mia']):
+   scalegum(k,v*(1+.15*sin(11*t))+.52*run,(0,-run*.73,0))
+   pose(name,0,0,.09*sin(t*15),-60*(1-v),-50*(1-v))
+  for k,name in enumerate(['kai','red']):
+   pose(name,(-1)**k*41*(1-E(37.76,38.28)),0,.26*abs(sin(15*t))*run+.57*pulse(37.94,.46),x=(-1)**(1+k)*2.8*run,y=1.14-6.8*run,run=.95*sin(16*t+k)*E(38,38.18))
+  if t<37.82:shot(0,2.1,4.31,9,dx=.86,dz=1)
+  if t>40.0:shot(0,2,4.36,8.85-1.1*E(40,40.8))
+cuts=[(1,0),(2,3.52),(3,6.55),(4,9.55),(235,16.24),(544,19.40),(626,21.08),(655,23.5),(691,25.38),(8,26.83),(9,36.49),(0,40.8)]
+for (i,a),(_,b) in zip(cuts,cuts[1:]):
+ actors.clear();bubbles.clear()
+ (e.stage if i<10 else e.dual)(i)
+ bpy.context.view_layer.update()
+ objs=[x for x in e.S.objects if x.type=='MESH']
+ base={x:x.matrix_world.copy() for x in objs}
+ tube=[o for o in objs if abs(o.location.y+1.83)<.001]
+ pieces=[o for o in objs if abs(o.scale.x-.042)<.001]
+ roots=list(e.S.objects);initial=[(x,x.location.copy(),x.rotation_euler.copy(),x.scale.copy()) for x in roots]
+ dg=bpy.context.evaluated_depsgraph_get()
+ models=[mesh(ob,dg) for ob in objs]
+ frames=[]
+ for num in range(round(a*30),round(b*30)):
+  t=num/30
+  for x,loc,rot,sc in initial:x.location=loc;x.rotation_euler=rot;x.scale=sc
+  faces={};move(i);bpy.context.view_layer.update()
+  H*=1+.079*exp(-6*(t-a))-.029*sin((t-a)*2.1)
+  frame=[]
+  for ob,(_,tex) in zip(objs,models):
+   file=faces.get(ob) or (bpy.path.abspath(tex.image.filepath) if tex else '')
+   frame.append((np.array(ob.matrix_world,'f') if not ob.hide_render else None,file))
+  frames.append((num,list(eye),list(target),H,bank,frame))
+ with open('out/scene%d.pkl'%i,'wb') as out:pickle.dump(([m[0] for m in models],frames),out,protocol=5)
+ print('Baked',i,len(frames),flush=True)
