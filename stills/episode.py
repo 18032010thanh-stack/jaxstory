@@ -49,7 +49,7 @@ def setup(i):
  idx=i;marks={};random.seed(42)
  bpy.ops.wm.read_factory_settings(use_empty=True)
  S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=4 if DRAFT else 16
- S.cycles.use_denoising=True;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.cycles.sample_clamp_indirect=2
+ S.cycles.use_denoising=False;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.cycles.sample_clamp_indirect=2
  S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=33 if DRAFT else 100
  S.render.image_settings.color_mode='RGB';S.render.image_settings.file_format='PNG'
  S.world=bpy.data.worlds.new('Sky');S.world.use_nodes=True;bg=S.world.node_tree.nodes['Background'];bg.inputs[0].default_value=col('cfddff');bg.inputs[1].default_value=.43
