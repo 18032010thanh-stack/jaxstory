@@ -74,6 +74,7 @@ def reaction(start, attack=.16, hold=.22, release=.42):
  return E(start,start+attack)*(1-E(start+attack+hold,start+attack+hold+release))
 
 def track_camera(i, shot_start):
+ global bank
  # Move the eye and the point of interest separately to preserve real parallax.
  local=t-shot_start
  slide=.63*(1-exp(-2.7*local))+.14*local
