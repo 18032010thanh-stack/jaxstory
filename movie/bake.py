@@ -203,7 +203,7 @@ for (i,a),(_,b) in zip(cuts,cuts[1:]):
   if i in [1,2,8,9]:
    for name,ac in actors.items():
     if name=='jax' and (i==2 or i==1 and t>.52):continue
-    low=min((ac['parts'][side+' Leg'].matrix_world@V(pt)).z for side in ('Right ','Left ') for pt in ac['parts'][side+' Leg'].bound_box)
+    low=min((ac['parts'][side+'Leg'].matrix_world@V(pt)).z for side in ('Right ','Left ') for pt in ac['parts'][side+'Leg'].bound_box)
     jump=(.19*abs(sin(t*15))+.47*pulse(37.94,.46)) if i==9 and t>38 and name in ['kai','red'] else 0
     ac['root'].location.z+=jump-low
    bpy.context.view_layer.update()
