@@ -1,6 +1,6 @@
 # Jax Studio
 
-Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [Production history](studio/history/runs.json) · [Visual fixes](studio/history/quality.md)
+Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
 ## Reuse
 

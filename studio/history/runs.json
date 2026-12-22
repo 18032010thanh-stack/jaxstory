@@ -114,5 +114,30 @@
       "Post Run actions/checkout": 0,
       "Complete job": 0
     }
+  },
+  {
+    "episode": "EP02",
+    "run_id": 51193971298,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51193971298",
+    "revision": "9ca5777a3f17579c460c98d08c1910dc7c03901d",
+    "mode": "full",
+    "status": "success",
+    "start_utc": "2026-12-22T23:07:34Z",
+    "end_utc": "2026-12-22T23:10:41Z",
+    "planned_frames": 743,
+    "total_s": 187,
+    "render_s": 131,
+    "other_s": 56,
+    "steps_s": {
+      "Set up job": 1,
+      "Run actions/checkout": 4,
+      "Install renderer": 33,
+      "Mix approved music and timed reactions": 3,
+      "Render all 743 frames": 131,
+      "Mux and verify": 3,
+      "Run actions/upload-artifact": 4,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
   }
 ]
