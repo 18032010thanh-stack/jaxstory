@@ -1,0 +1,22 @@
+name: Publish Jax episode 02
+on:
+  push:
+    branches: [render/tap-02-nguoi-noi-tieng-doc-lap]
+    paths: ['.github/workflows/star-publish.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Jax-Tap-02-Gan-100-sub
+          run-id: 51135991759
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+      - run: gh release create jax-tap-02-gan-100-sub Jax-Tap-02-Gan-100-sub.mp4 --target 8ff65d8c8aaac5255604f5cfa5d4f7ce05ad6b84 --title 'Jax tập 02 · Gần 100 sub' --notes 'MP4 1080 × 1920, 30 fps, 794 khung hình.' --latest=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
