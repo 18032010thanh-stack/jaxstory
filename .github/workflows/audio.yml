@@ -1,0 +1,38 @@
+name: Jax audio separation
+on:
+  push:
+    branches: ['render/jax-sound-stems']
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: 4
+      MKL_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load the existing soundtrack
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/c8f634a295ecf10c4f31e71fcbb476f3a43cf576/Jax-Donut-v2.mp4 -o clip.mp4
+          echo '4e6ad9344490dbbcfe902745833e14f9b43168893846c04e256ac670634840d6  clip.mp4' | sha256sum -c -
+          pip install -q imageio-ffmpeg soundfile numpy==1.26.4
+          "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" -v error -i clip.mp4 -vn -c:a pcm_f32le mix.wav
+      - name: Separate the sound layers
+        run: |
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs==4.0.1 "numpy<2"
+          python stems.py
+          tar -cf - stems | openssl cms -encrypt -binary -aes256 -stream -outform DER -out layers.cms export.crt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layers
+          path: layers.cms
+          retention-days: 1
+          compression-level: 0
