@@ -26,6 +26,7 @@ def asset_rig(who):
     return {**a['parts'], **{'acc'+str(i): val for i,val in enumerate(a['accessories'])}}
 
 C.rig = asset_rig
+C.objects.setdefault("bucket", [])
 
 @dataclass(frozen=True)
 class Shot:
@@ -132,7 +133,7 @@ CAM_HOME=V(-2.12,1.88,3.34)
 BUCKET_Y=1.66
 
 def bucket():
-    C.add('bucket',T(*BUCKET),(1,1,1),'13a9be')
+    C.add('bucket',T(*BUCKET),(0,0,0),(1,1,1),'13a9be')
     for x in [-1,1]:
         box(T(*BUCKET),(x*1.22,1.15,0),(.31,.14,.55),'1f8fa8',.047)
     orb(I, (2.20,.032,-.22),(2.82,.025,2.5),'634634',2)

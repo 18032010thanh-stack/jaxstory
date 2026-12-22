@@ -331,7 +331,7 @@ def main():
     cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24',
          '-video_size',f'{w}x{h}','-framerate','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
          '-an','-threads','2','-c:v','libx264','-preset','veryfast','-crf','17','-colorspace','bt709',
-         '-color_trc','bt709','-color_primaries','bt709','-g','60',str(output)]
+         '-color_trc','bt709','-color_primaries','bt709','-g','60','-video_track_timescale','30000','-movie_timescale','30000',str(output)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         try:
             for f in range(first,end):
