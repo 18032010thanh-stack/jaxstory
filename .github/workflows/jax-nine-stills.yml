@@ -1,0 +1,44 @@
+name: Jax · nine storyboard stills
+
+on:
+  push:
+    branches: [preview/jax-mot-trieu-chin-anh]
+    paths:
+      - '.github/workflows/jax-nine-stills.yml'
+      - 'scripts/jax_preview/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install image tools
+        run: |
+          python -m pip install 'Pillow==11.3.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+      - name: Render nine 1080 by 1920 review images
+        run: |
+          time python scripts/jax_preview/stills.py output --placeholders
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          jpgs = sorted(Path('output').glob('*.jpg'))
+          assert len(jpgs) == 9, len(jpgs)
+          for path in jpgs:
+              with Image.open(path) as image:
+                  assert image.size == (1080, 1920), path
+                  image.verify()
+              print(path)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jax-storyboard-nine-stills
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
