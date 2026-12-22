@@ -336,11 +336,22 @@ def split():
             xx=k*113
             line(d,[(xx,0),(xx+235,580)],"#c6a579" if index==0 else "#80aca4",2)
         if index==0:
-            person(strip,198,575,1.52,AN,"right","sleep","sleep")
+            poly(d,[(67,437),(76,375),(133,353),(218,376),(275,434),(234,481),(76,477)],AN["shirt"])
             table(strip,430)
-            paper(d,167,461,1)
+            limb(d,(134,418),(283,441),57,AN["shirt"],AN["side"])
+            head = Image.new("RGBA",(260,230))
+            hd=ImageDraw.Draw(head)
+            box(hd,(42,48,215,200),AN["hair"],55,INK,7)
+            box(hd,(76,75,205,187),AN["skin"],35,INK,6)
+            poly(hd,[(52,104),(46,66),(65,48),(120,55),(151,39),(198,61),(211,111),(177,94),(158,108),(149,77),(113,111),(98,89),(75,121)],AN["hair"],INK,5)
+            line(hd,[(135,126),(154,135),(167,128)],INK,5)
+            line(hd,[(180,145),(193,143)],"#8e534f",4)
+            line(hd,[(89,75),(107,68)],"#f5d7a1",6)
+            head=head.rotate(-23,Image.Resampling.BICUBIC,expand=True)
+            strip.paste(head,(98,262),head)
+            paper(d,448,451,1)
             for i,value in enumerate(("z","z","z")):
-                lettering(d,(333+i*31,310-i*33),value,23+i*4,"#576684")
+                lettering(d,(350+i*34,336-i*31),value,26+i*4,"#576684")
         else:
             person(strip,197,663,1.50,JAX,"right","neutral","writing")
             table(strip,493)
@@ -430,10 +441,10 @@ def finale():
         x=357+cos(a)*r
         y=716+sin(a)*r
         burst(d,x,y,14+(i%4)*3,"#f3cd84",4)
-    person(im,172,1133,1.42,DEX,"right","wow","idle")
-    person(im,548,1167,1.49,AN,"left","joy","idle")
-    person(im,343,1185,1.67,JAX,"three","joy","celebrate")
-    display(im,(299,459,323,626),"studio","1000000")
+    person(im,102,1122,1.39,DEX,"right","wow","idle")
+    person(im,547,1171,1.44,AN,"left","joy","idle")
+    person(im,277,1160,1.78,JAX,"three","joy","phone")
+    display(im,(401,442,270,523),"studio","1000000")
     return im
 
 
