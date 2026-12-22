@@ -1,0 +1,126 @@
+name: Jax · Gần 100 sub
+on:
+  push:
+    branches: [render/tap-02-gan-100-sub-doc-lap]
+    paths: ['star-episode/**', '.github/workflows/star.yml']
+permissions:
+  contents: read
+concurrency:
+  group: star-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: star-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install headless renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri libegl-mesa0 fonts-dejavu-core ffmpeg
+          pip install 'numpy<3' 'pillow<14' moderngl glcontext
+      - name: Check shot boundaries and poses
+        run: python validate.py
+      - name: Render 27 review frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '3'
+        run: python render.py --width 540 --proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: star-review
+          path: star-episode/out/proof
+          if-no-files-found: error
+  native:
+    needs: proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
+    defaults:
+      run:
+        working-directory: star-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check reviewed release gate
+        id: gate
+        run: |
+          if test -f FULL_RENDER; then echo 'approved=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install EGL and FFmpeg
+        if: steps.gate.outputs.approved == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri libegl-mesa0 fonts-dejavu-core ffmpeg
+          pip install 'numpy<3' 'pillow<14' moderngl glcontext
+      - name: Render full frame range at 1080 × 1920
+        if: steps.gate.outputs.approved == 'true'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '3'
+        run: python render.py --width 1080 --shard "${{ matrix.part }}" --shards 3
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          name: star-part-${{ matrix.part }}
+          path: star-episode/out/segment-*.mp4
+          if-no-files-found: error
+          compression-level: 0
+  export:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: star-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check reviewed release gate
+        id: gate
+        run: |
+          if test -f FULL_RENDER; then echo 'approved=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          pattern: star-part-*
+          path: star-episode/out
+          merge-multiple: true
+      - name: Assemble and verify final MP4
+        if: steps.gate.outputs.approved == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install 'numpy<3'
+          python audio.py
+          printf "file '%s'\n" segment-{00,01,02}.mp4 > out/concat.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i out/concat.txt -i out/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-15:TP=-1.5:LRA=8 -ar 48000 -movflags +faststart out/Jax-Tap-02-Gan-100-sub.mp4
+          ffmpeg -v error -i out/Jax-Tap-02-Gan-100-sub.mp4 -f null -
+          python validate.py out/Jax-Tap-02-Gan-100-sub.mp4
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          name: Jax-Tap-02-Gan-100-sub
+          path: star-episode/out/Jax-Tap-02-Gan-100-sub.mp4
+          if-no-files-found: error
+          compression-level: 0
