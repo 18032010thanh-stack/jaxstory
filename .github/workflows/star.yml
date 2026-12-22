@@ -1,7 +1,7 @@
 name: Jax · Gần 100 sub
 on:
   push:
-    branches: [render/tap-02-gan-100-sub-doc-lap]
+    branches: [render/tap-02-nguoi-noi-tieng-doc-lap]
     paths: ['star-episode/**', '.github/workflows/star.yml']
 permissions:
   contents: read
