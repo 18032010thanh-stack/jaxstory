@@ -31,13 +31,14 @@ jobs:
       - name: Assemble existing render parts
         run: |
           set -euxo pipefail
-          command -v ffmpeg || sudo apt-get install -y -qq ffmpeg
-          pip install 'numpy<3'
+          pip install 'numpy<3' imageio-ffmpeg
+          ffmpeg_bin=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
           python audio.py
           printf "file '%s'\n" segment-{00,01,02}.mp4 > out/concat.txt
-          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i out/concat.txt -i out/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-15:TP=-1.5:LRA=8 -ar 48000 -movflags +faststart out/Jax-Tap-02-Gan-100-sub.mp4
-          ffmpeg -v error -i out/Jax-Tap-02-Gan-100-sub.mp4 -f null -
-          python validate.py out/Jax-Tap-02-Gan-100-sub.mp4
+          "$ffmpeg_bin" -hide_banner -loglevel error -y -f concat -safe 0 -i out/concat.txt -i out/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-15:TP=-1.5:LRA=8 -ar 48000 -movflags +faststart out/Jax-Tap-02-Gan-100-sub.mp4
+          "$ffmpeg_bin" -v error -nostats -progress out/decode.txt -i out/Jax-Tap-02-Gan-100-sub.mp4 -f null -
+          grep -qx 'frame=794' out/decode.txt
+          python validate.py
       - uses: actions/upload-artifact@v4
         with:
           name: Jax-Tap-02-Gan-100-sub
