@@ -200,7 +200,7 @@ class Renderer:
         vao.render()
 
     def actor(self,who,part,m,face):
-        a=story.asset_rig(who)[part]
+        a=story.source_rig(who)[part]
         def build():
             v=np.asarray(a['verts'])*[-1,1,-1]
             base=a.get('normals')

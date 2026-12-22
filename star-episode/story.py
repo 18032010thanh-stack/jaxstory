@@ -62,7 +62,9 @@ def board(label):
     screen(T(0,5.0,-4.20),5.78,3.10,label)
     B(0,2.46,-4.40,.25,2.29,.25,'30343b')
     screen(T(0,7.51,-4.55),4.47,2.09,'gold')
-    B(0,.19,-4.36,4.54,.22,.86,'30343b')
+    B(0,.83,-4.55,5.98,1.62,.69,'155673')
+    B(0,1.68,-4.48,6.08,.12,.90,'253847')
+    B(0,.15,-4.36,4.54,.20,.85,'30343b')
 
 @lru_cache(None)
 def details():
@@ -81,7 +83,7 @@ def details():
 
 def room(f,t,backwards=False,exterior=False):
     # Party inserts built around the board axis and the actual doorway axis.
-    B(0,-.17,-.25,16,.32,18,'aa7a51',3)
+    B(0,-.17,-.25,16,.32,10.72 if exterior else 18,'aa7a51',3)
     B(0,.018,-1.12,9.38,.035,7.86,'f2eada')
     if not backwards:
         B(0,4.36,-5.02,13.1,8.7,.32,'eadfcb')
@@ -305,7 +307,7 @@ def build(n,f,layer='full'):
         a=smooth(.02,.35,q)
         j=T(-.87+.26*sin(q*15),.17*abs(sin(q*21))*a,1.44)
         hero(j,t,'cheer',False,False,.82+.18*a)
-        star(T(1.38,.08*abs(sin(q*23)),.36),t,'cheer',wave=.87,pointing=.58)
+        star(T(1.38,.08*abs(sin(q*23)),.36),t,face='cheer',wave=.87,pointing=.58)
         return finish('party',(.13-.14*q,5.38,12.15-.43*q),(.08,4.99,-.58),53)
     if n==19:
         hero(T(.08,0,-.64),t,'smile',False,False,.49)
