@@ -8,9 +8,10 @@ def family_arm(m,shirt):
  box(m@T(0,.219,0),.991,1.56,.992,shirt)
  box(m@T(0,-.781,0),.98,.438,.98,'ffd1ac')
  box(m@T(0,-.53,0),1.005,.107,1.005,'faf0e1')
+guest_cast={}
 def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0,arm_pose=None,kneel=None):
  skin='ffd1ac'
- shirt,pants,hair={'j':('167dff','2c3447','jax'),'a':('0abc73','212036','mom'),'b':('ffbc1d','ea3b4d','remy'),'m':('c38bec','5e448e','rosa'),'d':('9c3144','263b5d','dad')}[who]
+ shirt,pants,hair=guest_cast[who][:3] if who in guest_cast else {'j':('167dff','2c3447','jax'),'a':('0abc73','212036','mom'),'b':('ffbc1d','ea3b4d','remy'),'m':('c38bec','5e448e','rosa'),'d':('9c3144','263b5d','dad')}[who]
  def part(k,m):draw(k,m,'ffffff','hoodie')
  if who=='j':part('Torso',m)
  else:
@@ -42,7 +43,7 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
  draw('head',h@S(.907 if who=='j' else 1),skin,face(e),3)
  size={'remy':1.02,'mom':1.08,'rosa':1.075,'dad':1.12}
  if who=='j':draw('jax',h,'ffffff','jax')
- else:draw(hair,h@T(0,.073 if who!='b' else .12,0)@S(size[hair]),'ffffff',hair)
+ else:draw(hair,h@T(0,.073 if who!='b' else .12,0)@S(size.get(hair,1.03)),'ffffff',hair)
  if who=='a':
   ball(h@T(0,.658,-.075),1.73,1.08,1.68,'ef2435')
   cyl(h@T(0,.61,-.7),1.64,.105,1.12,'bc1d2c')
@@ -56,6 +57,7 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
    else:
     for i in range(22):box(o@Z(i*360/22)@T(0,.262,0),.09,.035,.04,'361d27')
   box(h@T(0,-.04,.704),.125,.041,.057,'fff7ec' if who=='b' else '361d27')
+ if who in guest_cast:guest_cast[who][3](m,h)
  if tear:
   for s in [-1,1]:
    z=h@S(.907)@Y(s*21.4)@T(0,-.135,.671)
