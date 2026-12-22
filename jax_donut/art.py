@@ -63,16 +63,23 @@ def wood():
   a[i:i+128,int(rng.uniform(0,512))]-=35
  texture('wood',Image.fromarray(np.clip(a[:,:,None]+[211,168,127],0,255).astype('uint8')))
 wood()
+headshots={}
 def screen(name,n=0,mode='stats'):
  key=f'{name}{n}{mode}'
  if key in texs:return key
- im=Image.new('RGB',(540,1040),'#fffdf9');p=ImageDraw.Draw(im)
- red='#ef1835';ink='#171625';mut='#615e68';pale='#f0eff4'
+ im=Image.new('RGB',(540,1040),'#f9ecde');p=ImageDraw.Draw(im)
+ red='#ef2218';ink='#140f0d';mut='#665849';pale='#ebe1d6'
  def txt(x,y,s,size,c=ink,b=True,an='lm'):p.text((x,y),str(s),font=font(size,b),anchor=an,fill=c)
  def btn(x,y,w,h,c,r=20):p.rounded_rectangle((x,y,x+w,y+h),r,c)
  def play(x,y,r):
   btn(x-r,y-r*.73,2*r,1.46*r,red,r*.47);p.polygon([(x-r*.24,y-r*.37),(x+r*.36,y),(x-r*.24,y+r*.37)],'white')
  def pic(x,y,r):
+  if name in headshots:
+   edge=int(2*r)
+   thumb=headshots[name].resize((edge,edge),Image.Resampling.LANCZOS)
+   mask=Image.new('L',(edge,edge));ImageDraw.Draw(mask).ellipse((0,0,edge-1,edge-1),255)
+   im.paste(thumb,(int(x-r),int(y-r)),mask)
+   return
   bg,hair={'Jax':('#69b5ff','#ffcf62'),'Mimi':('#ffbfdf','#c70e30'),'Ziggy':('#ffcc3e','#ff6daf')}[name]
   btn(x-r,y-r,r*2,r*2,bg,r)
   rr=.72*r;btn(x-rr,y-rr,rr*2,rr*2,'#ffd1a0',.34*r)
@@ -83,7 +90,7 @@ def screen(name,n=0,mode='stats'):
   btn(x,y,w,h,['#ffca40','#55bbee','#ff94be'][i],14)
   pic(x+w*.5,y+h*.42,w*.35)
   txt(x+w/2,y+h*.83,['WOW!','JAX','OMG!'][i],int(w*.2),'white',True,'mm')
- txt(32,33,'9:41',20);txt(425,33,'5G   98%',18)
+ txt(32,27,'7:37',18,ink,False);txt(466,27,'58%',18,ink,False)
  if mode=='load':
   play(270,354,95);txt(270,486,'Studio',60,ink,True,'mm')
   p.ellipse((171,572,369,770),outline='#e7e4e0',width=21)
@@ -94,24 +101,54 @@ def screen(name,n=0,mode='stats'):
   for i in range(3):pic(148+i*122,224,53 if i==1 else 36)
   pic(94,380,65);txt(185,350,name,43);txt(185,398,'@JaxPlays',24,mut,False)
   txt(185,437,str(n)+' subscriber'+('s' if n!=1 else ''),21,mut,False)
-  btn(24,484,492,83,red if mode=='subscribe' else pale,41)
-  txt(270,525,'Subscribe' if mode=='subscribe' else 'Subscribed  ✓',35,'white' if mode=='subscribe' else ink,True,'mm')
+  btn(24,484,492,83,'#0d0c0b' if mode=='subscribe' else pale,41)
+  txt(270,525,'Subscribe' if mode=='subscribe' else 'Subscribed',35,'white' if mode=='subscribe' else ink,True,'mm')
   txt(50,628,'Home     Shorts     Videos',28);btn(172,663,111,5,ink)
   for i in range(3):tile(19+i*171,698,160,285,i)
  else:
-  play(57,109,32);txt(101,110,'Studio',39);txt(378,110,'+   ⋮',39);pic(479,109,31)
-  pic(96,263,72);txt(196,190,name,28)
-  txt(193,261,f'{n:,}',61 if n<10000 else 54,red if n>10000 or mode=='bump' else ink)
-  txt(196,325,'Total subscribers',23,mut,False)
-  if mode=='bump':btn(302,224,131,67,red,33);txt(368,256,'+1',40,'white',True,'mm')
-  txt(24,413,'Channel analytics',31);txt(395,415,'Last 28 days',18,mut,False)
-  for i,(t,v) in enumerate([('Views',('0' if n==0 else '112M' if n>1000000 else f'{n*17:,}')),('Watch time (h)',str(round(n*.032,1)))]):
-   x=22+i*252;btn(x,458,241,152,pale,16);txt(x+17,498,t,20,mut,False);txt(x+17,562,v,30)
-  txt(24,677,'Latest published content',28)
-  tile(25,727,114,166,2 if n>2 else 0)
-  txt(158,760,'My giant donut!' if n>2 else 'My first Short!',29);txt(158,805,'First 2 hours',22,mut,False)
-  for i in range(12):btn(161+i*28,906-min(71,(i*i)%77 if n else 2),20,min(71,(i*i)%77 if n else 2),'#47b4bc',3)
-  txt(270,981,'Home     Videos     Analytics     Earn',21,ink,True,'mm')
+  def outline(x,y,w,h):
+   p.rounded_rectangle((x,y,x+w,y+h),radius=21,outline='#e6d7c6',width=2)
+  def compact(v):
+   for divisor,label in [(1000000,'M'),(1000,'K')]:
+    if v>=divisor:return ('%.1f'%(v/divisor)).rstrip('0').rstrip('.')+label
+   return str(v)
+  # Studio dashboard, in the same proportions as the supplied screenshot.
+  p.ellipse((28,57,69,98),red);p.polygon(((43,68),(43,87),(59,77)),'white')
+  txt(83,78,'Studio',29)
+  for x,ch in [(351,'+'),(404,'?')]:
+   p.ellipse((x-19,58,x+19,96),outline=ink,width=2);txt(x,77,ch,25,ink,False,'mm')
+  pic(492,78,21)
+  pic(98,194,72);txt(189,155,name,27,ink,False)
+  count=f'{n:,}'
+  font_size=72
+  while p.textlength(count,font(font_size))>324:font_size-=1
+  txt(187,208,count,font_size,red if mode=='bump' else ink)
+  txt(190,257,'Total subscribers',20,mut,False)
+  if mode=='bump':
+   btn(315,178,126,59,red,29);txt(378,207,'+1',38,'white',True,'mm')
+  txt(26,325,'Channel analytics',24);txt(411,326,'Last 28 days',15,mut,False)
+  for i,(label,v) in enumerate([('Views',compact(n*17)),('Watch time (hours)',compact(round(n*.032,1)))]):
+   x=19+257*i;outline(x,362,243,129)
+   txt(x+19,398,label,17,mut,False);txt(x+19,451,v,28)
+  txt(26,539,'Latest published content',23)
+  outline(19,572,500,355)
+  thumb=Image.new('RGB',(200,319),'#ffce57');td=ImageDraw.Draw(thumb)
+  for y in range(319):td.line((0,y,199,y),fill=(255,203-y//9,114-y//4))
+  td.text((100,44),'MY GIANT DONUT!' if n>2 else 'PICKED LAST!',font=font(14),fill='white',anchor='mm',stroke_width=2,stroke_fill=ink)
+  if name in headshots:
+   shot=headshots[name].resize((244,244),Image.Resampling.LANCZOS)
+   thumb.paste(shot,(-22,75))
+  im.paste(thumb,(39,590))
+  for k,word in enumerate((name+' and the','giant donut') if n>2 else ('When they pick',name+' last')):
+   txt(263,614+27*k,word,20,ink,False)
+  txt(263,719,'First 2 hours',18,mut,False)
+  for k,word in enumerate([compact(n*17)+' views','♡ '+compact(n*2),compact(n//8)+' comments']):
+   txt(263,789+24*k,word,18,ink,False)
+  p.line((0,946,540,946),'#e6d7c6',2)
+  for i,label in enumerate(['Dashboard','Content','Analytics','Community','Earn']):
+   x=53+108*i
+   p.rounded_rectangle((x-15,959,x+15,990),7,outline=ink,width=2)
+   txt(x,1010,label,13,ink,False,'mm')
  texture(key,im);return key
 def phone(m,n=0,name='Jax',mode='stats',w=.98):
  m=m@S(w);box(m,1,1.88,.085,'181523');box(m@T(0,0,-.045),.945,1.83,.025,'302e40')

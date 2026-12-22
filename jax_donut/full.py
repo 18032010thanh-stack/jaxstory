@@ -3,6 +3,7 @@ import subprocess
 from story import *
 W,H=1080,1920
 setup(W)
+make_icons()
 def overlay(im):
  a=np.array(im);return a[:,:,:3],a[:,:,3:4].astype(np.float32)/255
 def stamp(img,layer,x,y,alpha=1):
@@ -71,8 +72,12 @@ def composite(im,f):
 if __name__=='__main__':
  cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','pipe:0','-an','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','15','-threads','3','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-t','38.933333','-movflags','+faststart','Jax-Donut.mp4']
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+ min_spread=(999.,0)
  for f in range(1168):
   if f%120==0:print('Frame',f)
-  proc.stdin.write(composite(frame(f),f).tobytes())
+  scene=frame(f)
+  min_spread=min(min_spread,(float(scene[::12,::12].std()),f))
+  proc.stdin.write(composite(scene,f).tobytes())
+ print('Lowest frame standard deviation and index:',min_spread)
  proc.stdin.close()
  raise SystemExit(proc.wait())

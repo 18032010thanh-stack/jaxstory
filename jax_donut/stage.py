@@ -4,7 +4,11 @@ def ease(x):
  x=clamp(x);return x*x*(3-2*x)
 def pop(x):
  x=clamp(x);return 1-(1-x)**2*(1-3.3*x)
-def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0):
+def family_arm(m,shirt):
+ box(m@T(0,.219,0),.991,1.56,.992,shirt)
+ box(m@T(0,-.781,0),.98,.438,.98,'ffd1ac')
+ box(m@T(0,-.53,0),1.005,.107,1.005,'faf0e1')
+def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0):
  skin='ffd1ac'
  shirt,pants,hair={'j':('167dff','2c3447','jax'),'a':('0abc73','212036','mom'),'b':('ffbc1d','ea3b4d','remy'),'m':('c38bec','5e448e','rosa'),'d':('9c3144','263b5d','dad')}[who]
  def part(k,m):draw(k,m,'ffffff','hoodie')
@@ -23,18 +27,20 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
  for i,s in enumerate([-1,1]):
   l=m@T(s*.5,-1,0)@X(-leg*s+(-87 if sit else 0))@T(0,-1,0)
   a=m@T(s*1.5,.58,0)@Z(s*out[i])@X(-arms[i])@T(0,-.58,0)
-  if fold:a=m@T(s*(1.5-.551*fold),.58-.21*fold+s*.19*fold,.99*fold)@Y(-s*fold*72)@X(-arms[i])@T(0,-.58,0)
+  if fold:a=m@T(s*(1.5-.15*fold),.58-.35*fold+s*.12*fold,1.04*fold)@Y(-s*fold*76)@X(-arms[i])@T(0,-.58,0)
   side='Left' if i==0 else 'Right'
   if sit:l=l@S(1,.58,1)@T(0,.63,0)
   if who=='j':part(side+' Leg',l);part(side+' Arm',a)
   else:
-   box(l,.989,2,.99,pants);box(l@T(0,-.80,.03),.995,.4,1.08,'fff8ee')
-   box(a@T(0,.219,0),.991,1.56,.992,shirt);box(a@T(0,-.781,0),.98,.438,.98,skin)
-   box(a@T(0,-.53,0),1.005,.107,1.005,'faf0e1')
- h=m@T(0,1.60,0)@Y(turn)@X(nod)@Z(roll)
- draw('head',h,skin,face(e),3)
- size={'jax':1.115,'remy':1.02,'mom':1.08,'rosa':1.075,'dad':1.12}[hair]
- draw(hair,h@T(0,.147 if who=='j' else .073 if who!='b' else .12,0)@S(size),'ffffff',hair,4 if who=='j' else 0)
+   box(l@T(0,.18,0),.989,1.64,.99,pants);box(l@T(0,-.80,.03),.995,.4,1.08,'fff8ee')
+   if reach and i==1:
+    a=m@T(1.5-.10*reach,.58,.65*reach)@Y(-31*reach)@X(-90-9*reach)@T(0,-.58,0)
+   family_arm(a,shirt)
+ h=m@T(0,1.5 if who=='j' else 1.60,0)@Y(turn)@X(nod)@Z(roll)
+ draw('head',h@S(.907 if who=='j' else 1),skin,face(e),3)
+ size={'remy':1.02,'mom':1.08,'rosa':1.075,'dad':1.12}
+ if who=='j':draw('jax',h,'ffffff','jax')
+ else:draw(hair,h@T(0,.073 if who!='b' else .12,0)@S(size[hair]),'ffffff',hair)
  if who=='a':
   ball(h@T(0,.658,-.075),1.73,1.08,1.68,'ef2435')
   cyl(h@T(0,.61,-.7),1.64,.105,1.12,'bc1d2c')
@@ -50,13 +56,13 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
   box(h@T(0,-.04,.704),.125,.041,.057,'fff7ec' if who=='b' else '361d27')
  if tear:
   for s in [-1,1]:
-   z=h@Y(s*21.4)@T(0,-.135,.671)
+   z=h@S(.907)@Y(s*21.4)@T(0,-.135,.671)
    f=.425*clamp(tear*3)
    ball(z@T(0,-f*.48,.014),.068,f+.02,.054,'4acfff')
    ball(z@T(0,-f-.032-(tear*1.6+(s+1)*.23)%1*.48,.012),.101,.155,.095,'59d8ff')
  return h
-def school(clear=False):
- room(False)
+def school(clear=False,overhead=False):
+ room(False,overhead)
  box(T(0,4.42,-5.28),13,4.84,.23,'88563a')
  box(T(0,4.42,-5.13),12.68,4.51,.12,'135354')
  box(T(0,5.65,-5.00),8.83,1.91,.14,'9b653e')
@@ -73,7 +79,7 @@ def school(clear=False):
    if x==0 and (clear or z==7.2):continue
    desk(x,z);chair(x,z-2)
  for x in [-5.8,5.8]:desk(x,-2.55)
-def room(home):
+def room(home,overhead=False):
  for j in range(7):box(T(0,-.09,j*3.6-5.2),25,.18,3.6,'e3c9a3','wood',2,False)
  box(T(0,5,-5.7),25,11,.37,'fff0db' if not home else 'fff2dd','',0,False)
  box(T(0,1.77,-5.46),25,3.56,.18,'68b6b4' if not home else '8f5642','',0,False)
@@ -82,6 +88,7 @@ def room(home):
   for z in [-2,3,8]:
    box(T(10.81*s,4.5,z),.24,5,4.41,'ffffff','',0,False)
    for i in [-1,1]:box(T(10.69*s,4.5,z+1.04*i),.09,4.62,1.92,'97ddff','',1,False)
+ if overhead:return
  box(T(0,9.8,0),25,.1,30,'fff4de','',0,False)
  for z in [-3,2,7]:
   box(T(0,9.71,z),4,.11,1.5,'ffffff','',1,False)

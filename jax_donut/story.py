@@ -1,5 +1,13 @@
 from stage import *
 from bisect import bisect_right
+def make_icons():
+ for name,who in [('Jax','j'),('Mimi','a'),('Ziggy','b')]:
+  actor(who,T(0,3,0),'smile',turn=5,nod=-4,roll=-5,sit=False)
+  camera((0,4.54,0),2.16 if who=='j' else 2.62,0,2)
+  im=Image.fromarray(render())
+  l=(im.height-im.width)//2
+  headshots[name]=im.crop((0,l,im.width,l+im.width)).resize((320,320),Image.Resampling.LANCZOS)
+
 cuts=[0,36,69,102,138,177,213,251,293,341,368,401,458,482,536,581,611,758,794,845,928,985,1024,1087,1123,1168]
 def classmates(t,show=0,shock=0):
  for s,who in [(-1,'a'),(1,'b')]:
@@ -13,7 +21,7 @@ def classmates(t,show=0,shock=0):
   if show>.01:
    phone(T(s*2.6,2.79+1.86*show+.09*beat,-.16)@Y(-s*10)@Z(5*beat)@X(-8),127 if s<0 else 1270,'Mimi' if s<0 else 'Ziggy',w=.897)
 def classshot(i,t,u,a):
- school(i>20)
+ school(i>20,i==23)
  if i in [1,2]:
   b=pop(a/.34);s=-1 if i==1 else 1
   actor('a' if i==1 else 'b',T(0,3+.044*sin(18*a),0)@Z(s*2*sin(12*t)),'wink' if i==1 else 'laugh',nod=-6+5*sin(14*t),arms=(44+40*b,47+36*b),out=(-13,-13),sit=False)
@@ -22,14 +30,14 @@ def classshot(i,t,u,a):
   return
  if i<=5:
   classmates(t)
-  fall=ease((t-.105)/.44)
+  fall=ease((t-.186)/.46)
   ph=T(.0,2.574+.761*(1-fall),2.066+.12*fall)@X(-12-78*fall)@Z(9*sin(fall*pi)+3*fall)
   phone(ph,w=.827)
   slump=ease((t-6.12)/.47);jolt=sin(max(0,t-6.59)*27)*math.exp(-max(0,t-6.59)*9)
   sob=sin(22*t)*.045 if i>=4 else .02*sin(9*t)
   center=T(0,2.61+.043*sin(t*6)+sob+.43*slump,.09)@X(slump*76-6*jolt)
   actor('j',center,'cry' if i>=4 else 'sad',turn=sin(5*t)*4,nod=(5+7*fall if i!=4 else -5+4*sin(7*t))-10*slump,roll=3*sin(t*5),arms=(68+7*sin(t*6)-74*slump,65-74*slump),out=(7,7),tear=max(0,t-4.65))
-  if i==0:camera((0,3.64+.11*u,.98),3.51+.91*ease(u),3-5*u,17+9*u,2*sin(19*t)*math.exp(-5*t))
+  if i==0:camera((0,3.36+.51*ease(u*1.9),1.93-.95*ease(u*1.9)),1.27+3.15*ease(u*1.84),1-2*u,13+13*u,2*sin(19*t)*math.exp(-5*t))
   if i==3:camera((0,3.81,.7),5.89-1.91*ease(u),-6+6*u,18)
   if i==4:camera((0,4.19,.22),2.07-.4*u,2,4,1*sin(t*12))
   if i==5:camera((0,3.14,.3),7.44-.7*u,26-7*u,24,2*jolt)
@@ -55,28 +63,27 @@ def classshot(i,t,u,a):
   return
  # Reaction shots take place in the free aisle beside the desk.
  if i==21:
-  f=ease((a-.23)/.55);j=sin(max(0,a-.78)*20)*math.exp(-max(0,a-.78)*6)
-  m=T(0,3-2.46*f+.22*j,-1.25-1.98*f)@X(-91*f+12*j)
-  actor('b',m,'panic',nod=-14*(1-f),arms=(23+100*f,25+98*f),out=(30,30),sit=False,leg=28*sin(f*pi))
-  camera((0,3.94-2.96*f,-1.25-1.74*f),3.26+2.81*f,8+15*f,3+28*f,5*sin(f*pi)+3*j)
+  f=ease((a-.19)/.56);j=sin(max(0,a-.75)*23)*math.exp(-max(0,a-.75)*7)
+  m=T(0,3-2.39*f+.23*j,-.53-1.79*f)@X(-90*f+8*j)
+  actor('b',m,'panic',nod=-11*(1-f),arms=(22+81*sin(f*pi),24+96*sin(f*pi)),out=(15,15),sit=False,leg=24*sin(f*pi))
+  camera((0,3.98-3.15*f,-.53-.47*f),3.32+1.58*f,6+6*f,1+14*f,5*sin(f*pi)+2*j,lens=.68)
  elif i==22:
-  f=ease((a-.06)/.98)
-  m=T(0,3-2.43*f,-2.29+.86*f)@Y(174*(1-f))@X(-76*f)
-  actor('a',m,'panic',nod=-17+70*f,roll=5*sin(t*12),arms=(29-65*f,33-78*f),out=(31+22*f,31+22*f),sit=False,leg=35*sin(21*t)*(1-f))
-  camera((0,3.41-2.19*f,-2.14+1.31*f),4.44-1.47*f,9-13*f,3+2*f,5*sin(11*t)*(1-u))
+  f=ease((a-.08)/.91);j=sin(max(0,a-.99)*19)*math.exp(-max(0,a-.99)*6)
+  m=T(0,3-2.01*f+.13*j,-2.69+.81*f)@Y(166*(1-ease(a/.64)))@X(74*f-4*j)
+  actor('a',m,'panic',nod=-6-59*f,roll=4*sin(t*12),arms=(20+84*f,23+82*f),out=(13,15),sit=False,leg=22*sin(19*t)*(1-f))
+  camera((0,3.97-2.61*f,-2.19+1.86*f),4.31-1.04*f,8-11*f,2+6*f,4*sin(t*11)*(1-u),lens=.68)
  elif i==23:
-  # Look from behind Jax over the aisle.
-  actor('j',T(0,3,.13)@Y(180),'cool',arms=(18,18),out=(12,12),sit=False)
-  actor('b',T(-2.21,.56,-3.16)@X(-90),'panic',arms=(0,0),sit=False)
-  actor('a',T(2.21,.59,-3)@X(-77),'panic',nod=59,arms=(-36,-39),out=(12,15),sit=False)
-  camera((0,2,-1.01),9.23-.76*u,0,51+5*u)
+  actor('j',T(0,3,2.66)@Y(180),'cool',arms=(18,18),out=(12,12),sit=False)
+  actor('b',T(-2.13,.63,-2.18)@X(-90),'panic',arms=(1,2),sit=False)
+  actor('a',T(2.13,1.18+.04*sin(10*t),-2.42)@X(67),'panic',nod=-94,arms=(115,115),out=(13,15),sit=False)
+  camera((0,1.75,1.13),9.96-.89*u,0,61+2*u,lens=.45)
  else:
   # Shift the hero to the open side of the room for the low-angle ending.
   m=T(0,3+.025*sin(t*5),-2.32)@Y(4+5*sin(t*3))
   swing=pop(a/.43)
   actor('j',m,'cool' if u<.84 else 'wink',turn=-3,nod=4-9*swing,roll=-6*swing,
         arms=(25+61*swing,21+67*swing),out=(-4,-4),sit=False,fold=swing)
-  camera((0,3.95+.26*u,-2.22),4.37-1.63*ease(u),-5+10*u,-6+7*u,2-2*u)
+  camera((0,3.45+.44*u,-2.22),5.11-1.35*ease(u),-5+10*u,-6+7*u,2-2*u)
 def home(i,t,u,a):
  kitchen()
  # The two family members appear only at the kitchen table.
@@ -92,22 +99,27 @@ def home(i,t,u,a):
   up=(pop((a-.19)/.43) if speaking else 0)
   near=42+up*49+grab*20+excite*61
   far=22+grab*33+excite*72
-  actor(who,T(side*3.94,2.58+laugh+.12*excite,.02)@Y(ang)@Z(4*side*sin(t*4)),mood,turn=6*side*sin(4*t),nod=7*sin(5*t),arms=(near,far) if side>0 else (far,near),out=(-9,-8))
+  actor(who,T(side*3.94,2.58+laugh+.12*excite,.02)@Y(ang)@Z(4*side*sin(t*4)),mood,turn=6*side*sin(4*t),nod=7*sin(5*t),arms=(near,far) if side>0 else (far,near),out=(-9,-8),reach=(.01+.99*ease((a-.35)/.40)*(1-ease((a-.83)/.39))) if speaking and side>0 else 0)
   if speaking and side<0:
    phone(T(side*3.94-side*.38,1.08+2.14*up,1.68)@Y(180-9*side)@Z(side*6*sin(t*7)),mode='off' if side<0 else 'subscribe',w=.94)
  # Empty plate and iced pastries.
- cyl(T(0,2.567,2.56),3.22,.089,3.22,'c8d2e5')
- cyl(T(0,2.627,2.56),3.09,.065,3.09,'fffaf6')
+ cyl(T(0,2.567,2.56),4.18,.089,4.18,'c8d2e5')
+ cyl(T(0,2.627,2.56),4.05,.065,4.05,'fffaf6')
  if i<16:
   for j in range(3):
    if j==0 and i>=14:continue
-   x,z=[(0,1.94),(-.687,2.85),(.687,2.85)][j]
-   donut(T(x,2.857,z),.625,0,36*j)
+   x,z=[(0,1.73),(-.875,3.16),(.875,3.16)][j]
+   donut(T(x,2.916,z),.829,0,36*j)
  else:
   # Grow in two steps on the plate, then rise behind the family.
-  lift=ease((a-2.13)/.3)
-  r=.95+event*.513+lift*1.97
-  donut(T(0,2.67+r*.31+lift*2.64,2.64-lift*5.35),r,75*lift,34*a)
+  lift=ease((a-2.03)/.42)
+  r=1.53+.639*min(event,2)+lift*(2.84+1.92*max(0,event-2))
+  # Keep the front of the scaled icing behind the actors as it turns upright.
+  donut(T(0,2.67+.31*r+lift*1.31+2.38*sin(pi*lift),2.64-lift*5.85),r,90*lift,24*a)
+  if lift>.19:
+   for s in [-1,1]:
+    k=pop((lift-.19)/.8)
+    donut(T(.868*s,2.68+.25*k,2.63),.819*k,0,s*20)
  mood='sad' if t<11.5 else 'wow' if t<17.01 else 'happy'
  arm=60+6*sin(t*5)
  nod=9+4*sin(t*4)
@@ -115,24 +127,26 @@ def home(i,t,u,a):
  if i>=14:
   nod=4+6*sin(t*9)
   if i==14:arm=68+29*grab
-  if i==15:arm=95+13*sin(pi*u);mood='laugh' if u<.49 else 'yum'
+  if i==15:arm=78+11*sin(pi*u);mood='laugh' if u<.49 else 'yum'
   if i==16:
    arm=61+65*excite+20*clamp(event/2);nod=-9+14*sin(8*t);mood='wow' if excite>.4 else 'happy'
- actor('j',T(0,2.59+laugh+.16*excite,0)@Z(3*sin(t*5)) ,mood,turn=6*sin(5*t) if i!=15 else -18,nod=nod,arms=(arm,arm-6),out=(-17 if i>=14 else -5,-6))
+ actor('j',T(0,2.59+laugh+.16*excite,0)@Z(3*sin(t*5)) ,mood,turn=6*sin(5*t) if i!=15 else -18,nod=nod,arms=(arm,arm-6),out=(-5,-6))
  if i==14 or i==15:
   bite=sin(pi*clamp(u/.85)) if i==15 else 0
-  donut(T(-1.03*grab+.67*bite,2.86+1.02*grab+.191*bite,1.95-.46*grab-.38*bite),(.626-.22*ease((u-.34)*7)) if i==15 else .626,63*grab+12*bite,22*sin(t*6))
+  donut(T(-1.14*grab+.38*bite,2.92+.61*grab+.06*bite,1.73-.23*grab-.45*bite),(.829-.28*ease((u-.34)*7)) if i==15 else .829,63*grab+12*bite,22*sin(t*6))
  if i==6:
-  phone(T(1.38,2.585,1.93)@X(-90),w=.74)
+  phone(T(2.28,2.585,1.93)@X(-90),w=.74)
   camera((0,3.37,1.9),11.56-2.33*ease(u),4-4*u,13)
  if i==7:camera((-3.94,4.06,.48),2.59+.38*u,-3,5)
  if i==8:
   press=sin(pi*clamp((a-.21)/.48))
   q=T(0,3.561,4.35)@X(-11)
   phone(q,0 if a<.47 else 1,mode='subscribe' if a<.47 else 'ok',w=1.107)
-  # Tap the button from the bottom right.
-  box(q@T(.61-.42*press,-.81+.22*press,.25-.127*press)@Z(26),.188,1.23,.19,'ffcca0')
-  camera((0,3.55,4.35),1.562-.21*ease(u),0,11)
+  # Use the mother's normal full-size arm and sleeve. Only its corner meets the glass.
+  press=ease((a-.105)/.345)*(1-ease((a-.55)/.36))
+  tip=q@T(1.21-.656*press,-.925+1.122*press,.82-.298*press)@Z(30)@X(-9)
+  family_arm(tip@T(0,-1,0)@Z(180),'c38bec')
+  camera((0,3.55,4.35),1.83-.22*ease(u),0,11)
  if i==9:
   phone(T(0,3.26,1.32)@X(-21),1 if t>=11.58 else 0,mode='bump' if 11.58<t<12.15 else 'stats',w=.772)
   camera((0,3.51,1.32),1.77-.59*pop(u),0,24)
@@ -140,8 +154,8 @@ def home(i,t,u,a):
   phone(T(0,2.755,1.22)@X(-68),1,w=.71)
   camera((0,4.09,.36),2.41-.65*u,0,7)
  if i==11:
-  phone(T(3.94,3.16,1.79)@Y(-9)@X(-12)@Z(-23*(1-ease(a/.38))),1+int(a>.71),mode='ok' if a>.71 else 'subscribe',w=.97)
-  camera((3.94,3.93,.91),4.01-1.56*ease(u),-8,16)
+  phone(T(4.02,3.376,1.59)@Y(-9)@X(-12)@Z(-23*(1-ease(a/.38))),1+int(a>.71),mode='ok' if a>.71 else 'subscribe',w=.97)
+  camera((3.98,3.91,.91),3.93-1.54*ease(u),-3,23)
  if i==12:
   phone(T(0,3.618,4.47)@X(-13),2,mode='bump',w=1.16)
   camera((0,4.02,4.39),1.41-.325*pop(a/.43),2,13,2*(1-u))
@@ -151,12 +165,12 @@ def home(i,t,u,a):
   for s in [-1,1]:box(T(s*.29,.85,6.04)@Z(s*18),.078,1.82,.106,'272736')
   cyl(T(.232,2.846,6.148)@X(90),.148,.075,.148,'ff1536' if int(5*t)%2 else '961725')
   camera((0,3.11,2.02),10.54-1.32*u,1,12)
- if i==15:camera((-.446,3.99,.488),3.13-.36*ease(u),-28+8*u,9)
+ if i==15:camera((-.46,3.90,.488),3.66-.34*ease(u),14-6*u,9)
  if i==16:
   num=[67,670,6700,67000,670000][sum(a>=w for w in (.83,1.63,2.42,3.41))]
-  phone(T(0,3.405,6.43)@X(-36),num,w=1.073)
+  phone(T(0,3.29,6.94)@X(-32),num,w=1.18)
   # Keep phone close to the camera with the family & growing donut beyond.
-  camera((0,3.86,3.92),5.53+.53*u,1.2*sin(4*t),22+2*u,0,1.25)
+  camera((0,4.25,3.92),5.59+.33*u,.9*sin(4*t),20+1*u,0,1.25)
 def frame(f):
  i=bisect_right(cuts,f)-1;u=(f-cuts[i])/(cuts[i+1]-cuts[i]);a=(f-cuts[i])/30;t=f/30
  if 6<=i<=16:home(i,t,u,a)

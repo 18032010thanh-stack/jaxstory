@@ -48,7 +48,6 @@ void main(){
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
  if(kind==1.){f=vec4(c,1);return;}
- if(kind==4.) c=mix(vec3(.39,.159,.035),vec3(1.12,.86,.39),t.r);
  vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
  float d=dot(n,l);float shade=1.;
  if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
