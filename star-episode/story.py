@@ -57,11 +57,12 @@ def mobile(m, label, w=1.13):
     for sign in (-1,1):
         orb(m,(.22,.55+sign*.055,-.11),(.069,.069,.029),'131c24')
 
-def board(label):
-    box(I,(0,5.0,-4.30),(5.96,3.26,.18),'20242c')
-    screen(T(0,5.0,-4.20),5.78,3.10,label)
+def board(label,lift=0,show_gold=True):
+    box(I,(0,5.0+lift,-4.30),(5.96,3.26,.18),'20242c')
+    screen(T(0,5.0+lift,-4.20),5.78,3.10,label)
     B(0,2.46,-4.40,.25,2.29,.25,'30343b')
-    screen(T(0,7.51,-4.55),4.47,2.09,'gold')
+    if show_gold:
+        screen(T(0,7.94+lift*.63,-4.55),4.74,2.22,'gold')
     B(0,.83,-4.55,5.98,1.62,.69,'155673')
     B(0,1.68,-4.48,6.08,.12,.90,'253847')
     B(0,.15,-4.36,4.54,.20,.85,'30343b')
@@ -91,7 +92,7 @@ def room(f,t,backwards=False,exterior=False):
     for k in (-1,1):
         B(k*6.48,4.34,-.5,.23,8.7,9.6,'f1e8d5')
         B(k*6.33,.20,-.52,.14,.22,9.61,'b8a186')
-    B(0,8.58,-.28,13.7,.34,12.8,'f6efe2')
+    B(0,9.22,-.28,13.7,.34,11.65,'f6efe2')
     # Leave the camera side clear during room coverage.
     if backwards or exterior:
         for s in (-1,1):
@@ -100,7 +101,7 @@ def room(f,t,backwards=False,exterior=False):
         for x in (-1.93,1.93):
             B(x,2.74,5.04,.15,5.5,.32,'fff0dc')
         B(0,5.48,5.02,4.06,.16,.33,'fff0dc')
-        door=T(1.83,2.53,5.15)@Y(-1.04)
+        door=T(1.83,2.53,5.23)@Y(1.36)
         box(door,(-1.58,0,0),(3.14,4.97,.16),'e25040',.045)
         orb(door,(-2.76,-.16,.14),.21,'dba54f')
         B(0,.051,5.03,4.35,.085,1.33,'d8c6a9')
@@ -114,6 +115,10 @@ def room(f,t,backwards=False,exterior=False):
         for x,z,a,c in paper:
             box(T(x,.056,z)@Y(a),(0,0,0),(.13,.013,.20),c)
     if exterior:
+        for y in (1.01,1.54,2.07,2.60,3.13,3.66,4.19,4.72,5.25,5.78,6.31,6.84,7.37):
+            B(-4.81,y,5.23,5.96,.064,.055,'e1c9a7')
+            B(4.81,y,5.23,5.96,.064,.055,'e1c9a7')
+        B(0,5.65,5.24,4.33,.12,.10,'b94236')
         B(0,-.11,7.13,22,.22,4.01,'bcb6aa')
         B(0,-.17,11.3,24,.2,5.1,'847f7c')
         B(0,.033,9.04,22,.055,.18,'e8dfce')
@@ -125,6 +130,9 @@ def room(f,t,backwards=False,exterior=False):
             B(4.94*s,6.08,5.26,2.22,1.75,.13,'78a4c3')
             B(4.94*s,5.20,5.41,2.40,.16,.09,'ffedda')
             B(4.94*s,6.10,5.36,.12,1.76,.13,'ffedda')
+            B(4.94*s,5.32,5.44,2.15,.33,.20,'9e5540')
+            for i,c in enumerate(('ed5d5d','72b267','e68a72','6faa72')):
+                orb(I,(4.94*s-.73+i*.49,5.56,5.51),(.42,.43,.30),c)
 
 def hat(head):
     p=head@T(-.055,.62,0)@Z(.12)
@@ -162,7 +170,7 @@ def rival(name,m,t,lab=None,side=1,face='grin',shock=0):
         mobile(m@T(a,h,1.48)@Z(-.085*side),lab,1.22)
 
 def star(m,t,lab=None,face='smile',stride=0,wave=0,pointing=0):
-    right=(-1.19,3.1+1.83*wave,1.01+.18*wave)
+    right=(-1.19,3.1+1.83*wave,.94+.18*wave)
     left=mix((.97,2.83,1.18),(1.74,3.58,1.09),pointing)
     h=character('milo',m,t,face,arms=(right,left),stride=stride,turn=-.09)['Head']
     for s in (-1,1):
@@ -173,7 +181,8 @@ def star(m,t,lab=None,face='smile',stride=0,wave=0,pointing=0):
         x=-.65+i*.093
         orb(m,(x,3.28+.24*(x/.68)**2,.54),.062,'eec457')
     if lab:
-        mobile(m@T(-1.17,3.44,1.32)@Z(-.04),lab,1.19)
+        x,z=(-1.04,1.96) if lab=='jax-sub' else (-1.04,1.65)
+        mobile(m@T(x,3.44,z)@Z(-.04),lab,1.19)
 
 def hero(m,t,face,partyhat=True,prop=False,joy=0):
     left=(1.06,2.96+1.99*joy,1.11)
@@ -186,6 +195,7 @@ def hero(m,t,face,partyhat=True,prop=False,joy=0):
         hat(h)
     if prop:
         popper(m@T(1.03,3.11+.1*sin(t*6),1.25))
+    return h
 
 def details_face(m):
     for s in (-1,1):
@@ -218,7 +228,8 @@ def build(n,f,layer='full'):
     reverse=n in (10,11,13,14,15,16,17,19)
     room(f,t,reverse,n==9)
     if not reverse:
-        board('board:'+counter(f))
+        rise={2:1.51,5:1.57,8:2.09,12:.26,18:1.48,20:.92}.get(n,0)
+        board('board:'+counter(f),rise,n not in (2,5,8))
     if n==1:
         m=T(-.86+.11*sin(t*4),0,.74)@Y(.20+.27*sin(t*2.7))
         hero(m,t,'smile',prop=True)
@@ -226,9 +237,9 @@ def build(n,f,layer='full'):
     if n in (2,5,8):
         m=T(-.13-.26*q,0,-.34)
         face='neutral' if n==5 else 'upset'
-        hero(m,t,face,partyhat=n!=8 or q<.12)
-        if n==8 and f>=260:
-            details_face(T(-.22,4.49,-.34)@Y(.02))
+        h=hero(m,t,face,partyhat=n!=8 or q<.12)
+        if n==8 and f>=264:
+            details_face(h)
         focal_y=4.94 if n==2 else 4.54 if n==5 else 5.48
         return finish('party',(.11-.11*q,4.61,8.16-.38*q),(-.10,focal_y,-.92),39 if n!=5 else 33)
     if n in (3,4,6,7,12):
@@ -250,12 +261,14 @@ def build(n,f,layer='full'):
             # The fingertip arrives on the button before the phone changes.
             touch=smooth(222,228,f)-smooth(228,234,f)
             character('kai',m,t,'grin',nod=.101,arms=((-1.07,2.65,1.34),(.98-1.60*touch,2.83-.59*touch,1.46+.36*touch)))
-            mobile(T(.04,2.94,1.81)@Z(-.024),'before' if f<228 else 'after',1.45)
+            mobile(T(.04,3.11,1.76)@Z(-.024),'before' if f<228 else 'after',1.36)
         else:
             rival('kai',m,t)
-        return finish('party',(.11+.13*q,4.11,6.18-.37*q),(.08,3.76,1.09),42 if n==7 else 38)
+        if n==7:
+            return finish('party',(.10+.095*q,4.04,7.08-.24*q),(.07,3.43,1.03),43)
+        return finish('party',(.11+.13*q,4.11,6.18-.37*q),(.08,3.76,1.09),38)
     if n==9:
-        x=-8.4+16.8*smooth(-.09,1.08,q)
+        x=-6.92+13.34*smooth(-.20,1.08,q)
         for j,who in enumerate(('dex','skye')):
             u=x-2.08-j*1.56
             character(who,T(u,0,7.31+.38*j)@Y(-1.34),t,'smile',stride=.66*sin(x*3.8-j))
@@ -271,7 +284,7 @@ def build(n,f,layer='full'):
             return finish('party',(.09,4.43,-1.99),(0,3.30,6.05),47)
         m=T(.15,0,5.62-3.19*q)@Y(pi+.035)
         backstar(m,t)
-        return finish('party',(.08+q*.06,1.91,1.05-1.52*q),(.05,3.76,4.66-1.65*q),46)
+        return finish('party',(.26+.07*q,2.38,-1.90-.98*q),(.52,3.18,4.45-1.36*q),52)
     if n==13:
         a=smooth(.10,.89,q)
         star(T(.09,0,3.88-1.33*a)@Y(pi),t,'star',stride=.40*sin(15*q))
@@ -287,9 +300,9 @@ def build(n,f,layer='full'):
         for j,(name,s) in enumerate((('theo',1),('kai',-1))):
             fall=smooth(.76+.06*j,.995,q)
             m=T(s*(1.99+.72*fall),0,1.47-1.31*l)@Y(pi-s*.22)@Z(-s*.75*fall)
-            rival(name,m,t,('fan-profile' if j else None),side=-s,face='shock' if fall>.42 else 'grin',shock=.21)
+            rival(name,m,t,('fan-profile' if j else None),side=s,face='shock' if fall>.42 else 'grin',shock=.21)
             if j==0:
-                fan_card(m@T(-.62,4.17,1.17)@Z(.22),'fan-art')
+                fan_card(m@T(.48,4.39,1.14)@Z(.16),'fan-art')
         return finish('party',(.19,5.15,-9.07+.48*q),(0,3.35,1.28-.29*l),49)
     if n in (15,16,17):
         a=smooth(0,.68,q)
@@ -300,15 +313,15 @@ def build(n,f,layer='full'):
             backstar(T(.69,0,2.68-2.04*step)@Y(yaw+.14),t,'star')
         else:
             turn=.38*sin(pi*smooth(.11,.71,q))
-            hero(T(-.67,0,-1.50)@Y(yaw-turn),t,'smile',False)
-            backstar(T(.68,0,.64)@Y(yaw+.13),t,'jax-sub',True)
-        return finish('party',(.06-.09*q,4.84,-9.90+.55*a),(0,3.29,-.65),49)
+            hero(T(-.90,0,-1.48)@Y(yaw-turn),t,'smile',False)
+            backstar(T(.64,0,.37)@Y(yaw+.10),t,'jax-sub',True)
+        return finish('party',(.18-.09*q,4.84,-10.34+.39*a),(.27,3.34,-.65),49)
     if n==18:
         a=smooth(.02,.35,q)
-        j=T(-.87+.26*sin(q*15),.17*abs(sin(q*21))*a,1.44)
+        j=T(-1.27+.26*sin(q*15),.17*abs(sin(q*21))*a,1.44)
         hero(j,t,'cheer',False,False,.82+.18*a)
         star(T(1.38,.08*abs(sin(q*23)),.36),t,face='cheer',wave=.87,pointing=.58)
-        return finish('party',(.13-.14*q,5.38,12.15-.43*q),(.08,4.99,-.58),53)
+        return finish('party',(.13-.14*q,5.78,12.55-.31*q),(.08,5.26,-.69),53)
     if n==19:
         hero(T(.08,0,-.64),t,'smile',False,False,.49)
         for j,(who,s) in enumerate((('theo',1),('kai',-1))):

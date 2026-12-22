@@ -207,7 +207,7 @@ class Renderer:
             n=np.asarray(base)*[-1,1,-1] if base and len(base)==len(v) else None
             return arrays(v,a['faces'],n,a.get('uvs'))
         path=ASSETS/'avatars_classic'/who/a['texture']
-        mode=1;color=(1,1,1)
+        mode=1;color=(.58,.55,.69) if who=='milo' and (part=='Torso' or part.endswith('Leg')) else (1,1,1)
         if part=='Head':
             mode=2;color=a.get('color',(.91,.7,.55))
             express={'neutral':'neutral','sad':'sad','grin':'grin','cheer':'happy','upset':'sad','determined':'stern','yawn':'yawn','sleep':'sleep','shock':'shock'}.get(face)

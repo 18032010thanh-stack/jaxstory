@@ -14,3 +14,10 @@ Nguồn đối chiếu là MP4 người dùng đã đính kèm, mã video Wubaxi
 | F734–794 | Cắt hai góc phản ứng. Hai người mất đà và gục xuống; bảng dừng ở 1.000.000. |
 
 Bản đầu của mã được đối chiếu lại với video gốc trước mọi lượt render. Các sửa đổi trước khi xuất gồm tách cả ba góc cửa, đưa thời điểm chạm nút đi trước phản ứng bộ đếm, thay đúng màn hình của Nova bằng kênh Jax, thêm hai góc kết và giữ bộ đếm đứng yên ở mốc cuối. Soundtrack là phần dựng lại bằng nhạc và hiệu ứng riêng. Video gốc được kiểm tra qua hình lấy mẫu, nên các mốc cắt là tái dựng theo quan sát.
+
+## Sửa sau khi đối chiếu ảnh kiểm tra
+
+- Nâng bảng ở cận cảnh để đọc 99 và 98 trên đầu Jax, đồng thời giữ hai trạng thái độc lập trên máy Kai và bảng tiệc.
+- Lùi máy quay khi Kai bấm hủy để thấy đủ nút đỏ. Sửa hướng xoay cửa để cửa mở về phía ngoài, giữ lối đi và màn hình 100M trong khung khi Nova bước vào.
+- Kéo điện thoại của Nova ra tiền cảnh, chừa chỗ bên phải cho Jax. Giữ mốc một triệu trên bảng khi hai người ngã.
+- Giữ mốc dừng một triệu ở khoảng giây 24 theo các khung đã xem; lớp pháo giấy rõ nhất ở đoạn đổi số.
