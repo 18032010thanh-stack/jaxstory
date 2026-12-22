@@ -15,15 +15,10 @@ def run(model,shifts):
 def save(k,t):
     print(k,t.shape,float(t.abs().max()),flush=True)
     sf.write('stems/'+k+'.flac',t.numpy().T,44100,subtype='PCM_24')
+ft=run('04573f0d',3)['vocals']
+save('vocal_specialist',ft)
 try:
-    tracks=run('htdemucs',2)
-except Exception:
-    traceback.print_exc()
-    tracks=run('mdx_extra_q',1)
-for k,t in tracks.items():save(k,t)
-try:
-    # The vocals specialist from the fine-tuned hybrid model group.
-    best=run('12c260a1',2)
-    save('voices2',best['vocals'])
+    alt=run('mdx_extra',1)['vocals']
+    save('vocals_alt',alt)
 except Exception:
     traceback.print_exc()

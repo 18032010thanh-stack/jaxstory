@@ -1,4 +1,4 @@
-name: Jax audio separation
+name: Jax vocal isolation
 on:
   push:
     branches: ['render/jax-sound-stems']
@@ -32,7 +32,7 @@ jobs:
           tar -cf - stems | openssl cms -encrypt -binary -aes256 -stream -outform DER -out layers.cms export.crt
       - uses: actions/upload-artifact@v4
         with:
-          name: layers
+          name: reactions
           path: layers.cms
           retention-days: 1
           compression-level: 0
