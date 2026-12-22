@@ -1,0 +1,113 @@
+name: Jax · Bóng vào thùng
+on:
+  push:
+    branches: [render/tap-01-bong-vao-thung]
+    paths: ['ball-episode/**', '.github/workflows/jax-ball.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jax-ball-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ball-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install headless renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri libegl-mesa0 fonts-dejavu-core ffmpeg
+          pip install 'numpy<3' 'pillow<14' moderngl glcontext
+      - name: Check approved frame boundaries
+        run: python validate.py
+      - name: Render and inspect representative frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '3'
+        run: python render.py --width 540 --proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jax-ball-proof
+          path: |
+            ball-episode/out/proof
+            ball-episode/out/cover.png
+          if-no-files-found: error
+  video:
+    needs: proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: ball-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install headless renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri libegl-mesa0 fonts-dejavu-core ffmpeg
+          pip install 'numpy<3' 'pillow<14' moderngl glcontext
+      - name: Render native 1080 × 1920
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '3'
+        run: python render.py --width 1080 --shard "${{ matrix.part }}" --shards 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jax-ball-segment-${{ matrix.part }}
+          path: ball-episode/out/segment-*.mp4
+          compression-level: 0
+          if-no-files-found: error
+  export:
+    needs: video
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ball-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jax-ball-segment-*
+          path: ball-episode/out
+          merge-multiple: true
+      - name: Mix and assemble MP4
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install 'numpy<3'
+          python audio.py
+          printf "file '%s'\n" segment-{00,01,02,03}.mp4 > out/concat.txt
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i out/concat.txt -i out/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-15:TP=-1.5:LRA=8 -ar 48000 -movflags +faststart out/Jax-Tap-01-Bong-vao-thung.mp4
+          ffmpeg -v error -i out/Jax-Tap-01-Bong-vao-thung.mp4 -f null -
+          python validate.py out/Jax-Tap-01-Bong-vao-thung.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jax-Tap-01-Bong-vao-thung
+          path: ball-episode/out/Jax-Tap-01-Bong-vao-thung.mp4
+          compression-level: 0
+          if-no-files-found: error
