@@ -1,0 +1,46 @@
+name: Assemble Jax · Gần 100 sub
+on:
+  push:
+    branches: [render/tap-02-nguoi-noi-tieng-doc-lap]
+    paths: ['.github/workflows/star-assembly.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  assembly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: star-episode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: star-part-*
+          run-id: 51134647330
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: star-episode/out
+      - name: Assemble existing render parts
+        run: |
+          set -euxo pipefail
+          command -v ffmpeg || sudo apt-get install -y -qq ffmpeg
+          pip install 'numpy<3'
+          python audio.py
+          printf "file '%s'\n" segment-{00,01,02}.mp4 > out/concat.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i out/concat.txt -i out/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-15:TP=-1.5:LRA=8 -ar 48000 -movflags +faststart out/Jax-Tap-02-Gan-100-sub.mp4
+          ffmpeg -v error -i out/Jax-Tap-02-Gan-100-sub.mp4 -f null -
+          python validate.py out/Jax-Tap-02-Gan-100-sub.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jax-Tap-02-Gan-100-sub
+          path: star-episode/out/Jax-Tap-02-Gan-100-sub.mp4
+          if-no-files-found: error
+          compression-level: 0
