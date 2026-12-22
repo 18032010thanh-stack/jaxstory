@@ -353,9 +353,10 @@ def split():
             for i,value in enumerate(("z","z","z")):
                 lettering(d,(350+i*34,336-i*31),value,26+i*4,"#576684")
         else:
-            person(strip,197,663,1.50,JAX,"right","neutral","writing")
+            person(strip,197,742,1.49,JAX,"right","neutral","writing")
             table(strip,493)
             paper(d,240,507,3)
+            limb(d,(206,484),(272,527),38,JAX["shirt"],JAX["side"])
             cam_prop(strip,507,345,81,True)
             burst(d,557,360,48,CREAM,5)
         crop=(0,127,W,651) if index==0 else (0,185,W,739)
@@ -442,9 +443,9 @@ def finale():
         y=716+sin(a)*r
         burst(d,x,y,14+(i%4)*3,"#f3cd84",4)
     person(im,102,1122,1.39,DEX,"right","wow","idle")
-    person(im,547,1171,1.44,AN,"left","joy","idle")
+    person(im,566,967,1.43,AN,"left","joy","idle")
     person(im,277,1160,1.78,JAX,"three","joy","phone")
-    display(im,(401,442,270,523),"studio","1000000")
+    display(im,(401,576,270,523),"studio","1000000")
     return im
 
 
