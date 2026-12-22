@@ -1,0 +1,32 @@
+name: Publish Jax · Bóng vào thùng
+on:
+  push:
+    branches: [render/tap-01-bong-vao-thung-doc-lap]
+    paths: ['.github/workflows/jax-ball-publish.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  public-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Jax-Tap-01-Bong-vao-thung
+          run-id: 51129843317
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: result
+      - name: Publish verified MP4 from the independent render
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'ed234966df77020b5e30fb46b6cfd92fec6aa6bda721627206fb2c18b1efcb9f  result/Jax-Tap-01-Bong-vao-thung.mp4' | sha256sum -c -
+          gh release create jax-tap-01-bong-vao-thung result/Jax-Tap-01-Bong-vao-thung.mp4 \
+            --target 3e10dd249a3ba3fe07e3837f21d6dfc395334663 \
+            --title 'Jax · Tập 01 · Bóng vào thùng' \
+            --notes 'Tập 01 dựng theo 18 cảnh đã duyệt. MP4 dọc 1080 × 1920, 30 fps và 1.004 khung hình. [GitHub Actions](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51129843317)' \
+            --latest=false
