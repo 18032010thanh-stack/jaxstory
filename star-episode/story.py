@@ -87,12 +87,12 @@ def room(f,t,backwards=False,exterior=False):
     B(0,-.17,-.25,16,.32,10.72 if exterior else 18,'aa7a51',3)
     B(0,.018,-1.12,9.38,.035,7.86,'f2eada')
     if not backwards:
-        B(0,4.36,-5.02,13.1,8.7,.32,'eadfcb')
+        B(0,5.27,-5.02,13.1,10.54,.32,'eadfcb')
         B(0,.21,-4.84,13.03,.29,.12,'b9a38a')
     for k in (-1,1):
-        B(k*6.48,4.34,-.5,.23,8.7,9.6,'f1e8d5')
+        B(k*6.48,5.31,-.5,.23,10.62,9.6,'f1e8d5')
         B(k*6.33,.20,-.52,.14,.22,9.61,'b8a186')
-    B(0,9.22,-.28,13.7,.34,11.65,'f6efe2')
+    B(0,10.77,-.28,13.7,.34,11.65,'f6efe2')
     # Leave the camera side clear during room coverage.
     if backwards or exterior:
         for s in (-1,1):
@@ -167,7 +167,7 @@ def rival(name,m,t,lab=None,side=1,face='grin',shock=0):
         arms=((-1.07,3.13+.16*sin(8*t)+.64*shock,1.07),(1.01,3.16+.13*cos(9*t)+.68*shock,1.08))
     character(name,m,t,face,turn=-side*.065,tilt=.037*sin(t*6),arms=arms,nod=.09)
     if lab:
-        mobile(m@T(a,h,1.48)@Z(-.085*side),lab,1.22)
+        mobile(m@T(a,h,1.62)@Z(-.085*side),lab,1.22)
 
 def star(m,t,lab=None,face='smile',stride=0,wave=0,pointing=0):
     right=(-1.19,3.1+1.83*wave,.94+.18*wave)

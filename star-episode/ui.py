@@ -280,10 +280,10 @@ def scoreboard(value,face):
     elif value.startswith('gain'):
         f=int(value[4:])
         z=([98,99,100,124,820,1442,5684,11155,43127,123812,287431,512313,813254,946004,1000000])
-        idx=min(len(z)-2,round(f/41*(len(z)-2)))
+        idx=0 if f<3 else 1 if f<5 else 2 if f<13 else min(len(z)-2,3+int((f-13)*11/28))
         if f>=41:
             idx=len(z)-1
-        if f>4 and f<28 and f%3:
+        if f>=13 and f<40 and f%3:
             # Only the numeric slab scrolls; adjacent board text stays locked.
             panel=Image.new('RGB',(938,184),'#f9ecda')
             pp=ImageDraw.Draw(panel)

@@ -21,3 +21,4 @@ Bản đầu của mã được đối chiếu lại với video gốc trước 
 - Lùi máy quay khi Kai bấm hủy để thấy đủ nút đỏ. Sửa hướng xoay cửa để cửa mở về phía ngoài, giữ lối đi và màn hình 100M trong khung khi Nova bước vào.
 - Kéo điện thoại của Nova ra tiền cảnh, chừa chỗ bên phải cho Jax. Giữ mốc một triệu trên bảng khi hai người ngã.
 - Giữ mốc dừng một triệu ở khoảng giây 24 theo các khung đã xem; lớp pháo giấy rõ nhất ở đoạn đổi số.
+- Ở khung kiểm tra cú ăn mừng, cạnh trần cắt phần trên chữ 100. Đã nâng trần và kéo dài tường nền, đồng thời chừa một nhịp để bảng đọc được 100 trước khi chạy lên số triệu. Hai máy của Theo và Kai cũng được đưa nhích ra trước để tay giữ máy tránh che chữ số.
