@@ -8,7 +8,7 @@ def family_arm(m,shirt):
  box(m@T(0,.219,0),.991,1.56,.992,shirt)
  box(m@T(0,-.781,0),.98,.438,.98,'ffd1ac')
  box(m@T(0,-.53,0),1.005,.107,1.005,'faf0e1')
-def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0):
+def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0,arm_pose=None,kneel=None):
  skin='ffd1ac'
  shirt,pants,hair={'j':('167dff','2c3447','jax'),'a':('0abc73','212036','mom'),'b':('ffbc1d','ea3b4d','remy'),'m':('c38bec','5e448e','rosa'),'d':('9c3144','263b5d','dad')}[who]
  def part(k,m):draw(k,m,'ffffff','hoodie')
@@ -28,6 +28,8 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
   l=m@T(s*.5,-1,0)@X(-leg*s+(-87 if sit else 0))@T(0,-1,0)
   a=m@T(s*1.5,.58,0)@Z(s*out[i])@X(-arms[i])@T(0,-.58,0)
   if fold:a=m@T(s*(1.5-.15*fold),.58-.35*fold+s*.12*fold,1.04*fold)@Y(-s*fold*76)@X(-arms[i])@T(0,-.58,0)
+  if arm_pose and i in arm_pose:a=arm_pose[i]
+  if kneel is not None:l=kneel@T(s*.5,.51,-.92)@X(90)
   side='Left' if i==0 else 'Right'
   if sit:l=l@S(1,.58,1)@T(0,.63,0)
   if who=='j':part(side+' Leg',l);part(side+' Arm',a)
@@ -74,6 +76,9 @@ def school(clear=False,overhead=False):
   for i,c in enumerate(['ffcb4a','eb785d','669bfb']):box(T(x,3.3+i*1.15,-5.02)@Z(6*i-6),.69,.89,.032,c)
  box(T(0,2.12,-4.94),12.91,.11,.38,'d49e68')
  for x in [-1,2.5,3.4]:box(T(x,2.24,-4.9),.41,.102,.09,'fff9df')
+ if overhead:
+  for x in [-3.85,3.85]:desk(x,9.45)
+  return
  for x in [-6,0,6]:
   for z in [2,7.2]:
    if x==0 and (clear or z==7.2):continue

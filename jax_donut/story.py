@@ -20,8 +20,53 @@ def classmates(t,show=0,shock=0):
   actor(who,T(px,h,-1.75-.28*shock)@Y(-s*12)@Z(s*(4+2*beat)), 'panic' if shock>.2 else 'laugh',nod=-9*beat-11*shock,arms=arms,out=(14,14),sit=False)
   if show>.01:
    phone(T(s*2.6,2.79+1.86*show+.09*beat,-.16)@Y(-s*10)@Z(5*beat)@X(-8),127 if s<0 else 1270,'Mimi' if s<0 else 'Ziggy',w=.897)
+def opening(t):
+ # A single uncut shot. Strike on beat, then release, tumble and settle.
+ f=t*30
+ swing=ease(f/3.1)
+ back=ease((f-5)/6.5)
+ angle=164-48*swing+17*back+3*sin(13*t)*back
+ attacker=T(-2.06,3+.052*sin(t*16),-1.14)@Y(12)
+ fist=attacker@T(1.5,.58,0)@Y(-28-49*(1-swing)-5*back)@X(-angle)@T(0,-.58,0)
+ actor('a',attacker,'laugh' if f>5 else 'smile',turn=4,nod=-6+5*sin(15*t),arms=(35,0),arm_pose={1:fist},sit=False)
+ actor('b',T(1.86,3+.074*sin(t*16),-1.61)@Y(-14),'laugh' if f>6 else 'smile',nod=-7+7*sin(16*t),arms=(43+10*sin(t*16),26),out=(5,12),sit=False)
+ age=max(0.,f-2.46)
+ recoil=pop(age/4.4)*(1-ease((age-3)/10))
+ release=ease(age/6.3)
+ lower=ease((age-2)/9)
+ body=T(.16*recoil,2.90-.12*lower-.105*recoil+.018*sin(12*t),.04)@Z(-7*recoil)@X(5*lower)
+ hand=body@T(-1.5,.58,.21)@Y(20-38*release+9*lower-9*recoil)@X(-90+11*lower-6*recoil)@T(0,-.58,0)
+ mood='sad' if f<3 or f>=19 else 'shut' if f<5 else 'wow'
+ actor('j',body,mood,nod=-9+8*lower+9*recoil,roll=-12*recoil+2*sin(t*6),turn=8*recoil-5*lower,arms=(0,70+23*recoil),out=(0,14+9*recoil),arm_pose={0:hand})
+ # Bound the rotating phone against the desk plane using the actual case dimensions.
+ w=.944
+ slide=ease(age/13)
+ tilt=clamp(age/10.5)
+ bounce=max(0,age-10.5)
+ pitch=-10-80*tilt**1.57+11*abs(sin(bounce*.95))*math.exp(-bounce*.38)
+ twist=-14*sin(2*pi*clamp(age/10.5))*sin(pi*tilt)+4*slide
+ R=X(pitch)@Z(twist)
+ extent=w*sum(abs(R[1,k])*r for k,r in enumerate([.5,.94,.058]))
+ height=max(3.581+.012*age-.0119*age*age,2.523+extent)
+ height+=.068*abs(sin(bounce*.95))*math.exp(-bounce*.38)
+ phone(T(-.225-.208*slide-.16*sin(pi*slide),height,1.734+.61*slide)@R,w=w)
+ kick=sin(age*1.77)*math.exp(-age*.38)
+ camera((-.03+.086*kick,3.72-.09*lower+.048*kick,.81),4.17+.05*release,0,23+3*lower,2.7*kick,lens=.46)
+def apology(a):
+ # Opposite phases, one complete bow cycle every sixteen frames.
+ actor('j',T(0,3,3.77)@Y(180),'cool',arms=(17,17),out=(9,9),sit=False)
+ for who,side in [('b',-1),('a',1)]:
+  phase=2*pi*(a*30+1.8)/16
+  down=ease(.5-.5*side*cos(phase))
+  theta=9+80*down
+  root=T(side*2.09,0,-3.13)
+  m=root@T(0,.935,0)@X(theta)@T(0,.94,0)
+  arm=theta+105-29*down
+  actor(who,m,'sad' if down<.6 else 'shut',nod=-48+59*down,arms=(arm,arm),out=(0,0),sit=False,kneel=root)
+ camera((0,1.39,1.28),8.95-.14*a,0,53,0,lens=.52)
 def classshot(i,t,u,a):
  school(i>20,i==23)
+ if i==0:return opening(t)
  if i in [1,2]:
   b=pop(a/.34);s=-1 if i==1 else 1
   actor('a' if i==1 else 'b',T(0,3+.044*sin(18*a),0)@Z(s*2*sin(12*t)),'wink' if i==1 else 'laugh',nod=-6+5*sin(14*t),arms=(44+40*b,47+36*b),out=(-13,-13),sit=False)
@@ -30,14 +75,12 @@ def classshot(i,t,u,a):
   return
  if i<=5:
   classmates(t)
-  fall=ease((t-.186)/.46)
-  ph=T(.0,2.574+.761*(1-fall),2.066+.12*fall)@X(-12-78*fall)@Z(9*sin(fall*pi)+3*fall)
-  phone(ph,w=.827)
+
+  phone(T(-.433,2.578,2.344)@X(-90)@Z(4),w=.944)
   slump=ease((t-6.12)/.47);jolt=sin(max(0,t-6.59)*27)*math.exp(-max(0,t-6.59)*9)
   sob=sin(22*t)*.045 if i>=4 else .02*sin(9*t)
   center=T(0,2.61+.043*sin(t*6)+sob+.43*slump,.09)@X(slump*76-6*jolt)
-  actor('j',center,'cry' if i>=4 else 'sad',turn=sin(5*t)*4,nod=(5+7*fall if i!=4 else -5+4*sin(7*t))-10*slump,roll=3*sin(t*5),arms=(68+7*sin(t*6)-74*slump,65-74*slump),out=(7,7),tear=max(0,t-4.65))
-  if i==0:camera((0,3.36+.51*ease(u*1.9),1.93-.95*ease(u*1.9)),1.27+3.15*ease(u*1.84),1-2*u,13+13*u,2*sin(19*t)*math.exp(-5*t))
+  actor('j',center,'cry' if i>=4 else 'sad',turn=sin(5*t)*4,nod=(12 if i!=4 else -5+4*sin(7*t))-10*slump,roll=3*sin(t*5),arms=(68+7*sin(t*6)-74*slump,65-74*slump),out=(7,7),tear=max(0,t-4.65))
   if i==3:camera((0,3.81,.7),5.89-1.91*ease(u),-6+6*u,18)
   if i==4:camera((0,4.19,.22),2.07-.4*u,2,4,1*sin(t*12))
   if i==5:camera((0,3.14,.3),7.44-.7*u,26-7*u,24,2*jolt)
@@ -73,10 +116,7 @@ def classshot(i,t,u,a):
   actor('a',m,'panic',nod=-6-59*f,roll=4*sin(t*12),arms=(20+84*f,23+82*f),out=(13,15),sit=False,leg=22*sin(19*t)*(1-f))
   camera((0,3.97-2.61*f,-2.19+1.86*f),4.31-1.04*f,8-11*f,2+6*f,4*sin(t*11)*(1-u),lens=.68)
  elif i==23:
-  actor('j',T(0,3,2.66)@Y(180),'cool',arms=(18,18),out=(12,12),sit=False)
-  actor('b',T(-2.13,.63,-2.18)@X(-90),'panic',arms=(1,2),sit=False)
-  actor('a',T(2.13,1.18+.04*sin(10*t),-2.42)@X(67),'panic',nod=-94,arms=(115,115),out=(13,15),sit=False)
-  camera((0,1.75,1.13),9.96-.89*u,0,61+2*u,lens=.45)
+  apology(a)
  else:
   # Shift the hero to the open side of the room for the low-angle ending.
   m=T(0,3+.025*sin(t*5),-2.32)@Y(4+5*sin(t*3))
