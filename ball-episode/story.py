@@ -128,7 +128,7 @@ def ball(p,r=.405):
     orb(I,shade,(.45*r,.19*r,.13*r),'ffba5c')
 
 BUCKET=V(2.20,0,-.22)
-STAND=V(-2.91,0,-.43)
+STAND=V(-2.60,0,-.43)
 CAM_HOME=V(-2.12,1.88,3.34)
 BUCKET_Y=1.66
 
@@ -139,8 +139,8 @@ def bucket():
     orb(I, (2.20,.032,-.22),(2.82,.025,2.5),'634634',2)
 
 def trial_sign():
-    m=T(3.38,1.16,-1.84)@Y(-.12)
-    B(3.36,.64,-1.86,.13,1.28,.10,'374751')
+    m=T(3.08,2.70,-1.50)@Y(-.12)
+    B(3.08,1.25,-1.50,.13,2.51,.10,'374751')
     box(m,(0,0,0),(1.91,1.20,.14),'172737',.06)
     screen(m@T(0,0,.076),1.72,1.03,'try')
 
@@ -207,15 +207,15 @@ def home(n,f,t,half=False):
         delta=easing(t,(0,(.55,.08,-.19)),(.60,(.18,.035,-.07)),(1.14,(0,0,0)))
         prop_camera(T(*(CAM_HOME+delta)), 'rec' if t>=1.0 else None, .89)
         a=smooth(.58,1.41,t)
-        m=T(-2.96-1.28*a,0,2.69-2.34*a)@Y(1.07-.91*a)
+        m=T(-2.41-.67*a,0,2.69-2.34*a)@Y(1.07-.91*a)
         arms=[(-.97,2.86,1.46),(1.12,2.76,1.42)] if a<.57 else [None,None]
         character('jax',m,t,'determined',arms=arms,nod=.16*(1-a),stride=.52*sin(12*t)*sin(pi*a))
         ball((-3.16,.44,.64),.44)
-        return finish('dining_room',(-.80+1.12*smooth(.8,2.35,t),5.73,14.9-.86*t/2.5),(-.07,2.36,.10),48)
+        return finish('dining_room',(-.80+1.12*smooth(.8,2.35,t),5.73,14.9-.86*t/2.5),(-.24,2.42,.10),51)
     prop_camera(T(*CAM_HOME)@Y(-.10),'rec',.89)
     if n==6:
         toss_actor(t,'rim')
-        return finish('dining_room',(.20-.62*t/2.5,5.89,14.5),(.04,2.43,.09),47)
+        return finish('dining_room',(.20-.62*t/2.5,5.89,14.5),(-.13,2.50,.09),51)
     if n==7:
         k=sin(pi*smooth(.04,1.7,t))
         m=T(-2.94,-.19*k,-.35)@Y(-.53)
@@ -223,20 +223,20 @@ def home(n,f,t,half=False):
         character('jax',m,t,'upset' if t<.78 else 'determined',nod=.40*k-.11*smooth(1.5,2.0,t),turn=-.23,lean=.56*k,arms=(arm,None))
         pp=easing(t,(0,(-2.46,.40,.62)),(.69,(-2.46,.40,.62)),(1.37,(-2.63,2.63,.48)),(2.3,(-2.72,3.07,.55)))
         ball(pp)
-        return finish('dining_room',(-2.55+.52*t/2.5,5.25,11.8),(-.95,2.58,.03),45)
+        return finish('dining_room',(-2.55+.52*t/2.5,5.25,11.8),(-1.56,2.70,.03),47)
     if n==8:
         toss_actor(t,'wide')
-        return finish('dining_room',(1.66-1.2*t/2.5,6.53,14.89),(.05,2.43,.49),49)
+        return finish('dining_room',(1.66-1.2*t/2.5,6.53,14.89),(.10,2.49,.49),52)
     if n==9:
         m=T(*STAND)@Y(-.39)
         p=easing(t,(0,(-3.38,2.68,.67)),(1.25,(-3.38,2.74,.67)),(2.49,(-3.45,2.70,.72)))
         ar=(Y(.39)@V(*(p-STAND),1))[:3]+[.15,-.20,-.16]
         character('jax',m,t,'determined',nod=-.096,turn=-.21,arms=(ar,(1.2,2.6,1)))
         ball(p)
-        return finish('dining_room',(.47+.38*t/2.5,5.95,14.5),(.17,2.49,.05),47)
+        return finish('dining_room',(.47+.38*t/2.5,5.95,14.5),(.21,2.72,.05),51)
     if n==10:
         toss_actor(t,'win')
-        return finish('dining_room',(.33-.31*t/2.5,5.9,15.3),(.02,2.62,.10),29 if half else 48)
+        return finish('dining_room',(.33-.31*t/2.5,5.9,15.3),(.02,2.64,.10),32 if half else 51)
     raise ValueError(n)
 
 def bedroom(n,t):
@@ -253,12 +253,12 @@ def bedroom(n,t):
     else:
         a=smooth(.08,.94,t)
         jump=.74*sin(pi*a)
-        m=T(6.07+2.50*a,2.59*a+jump,-1.03-.30*a)@Y(-1.24+.53*a)@X(-1.51*a)
+        m=T(6.07+2.06*a,2.59*a+jump,-1.03-.30*a)@Y(-1.24+.53*a)@X(-1.51*a)
         character('theo',m,t,'sleep' if a>.67 else 'yawn',shadow=False,
                   arms=((-1.28,3.28,.45),(1.28,3.27,.46)),breath=.66)
         b=smooth(.64,1.32,t)
-        box(T(8.63,2.96,-.40+.65*b)@X(.035),(0,0,0),(4.85,.20,3.74*b+.01),'4386ed',.08)
-    return finish('bedroom',(5.36,5.96,10.05),(5.65,3.08,-.36),27,'night')
+        box(T(8.12,2.96,-.40+.65*b)@X(.035),(0,0,0),(4.85,.20,3.74*b+.01),'4386ed',.08)
+    return finish('bedroom',(4.94 if n==10 else 6.75,5.96,10.53),(4.87 if n==10 else 7.44,3.21,-.36),31,'night')
 
 def upload(f,t):
     desk(-.77,.86,5.57,2.70)
@@ -291,13 +291,13 @@ def corridor(n,f,t):
     if n in (2,12,17):
         a=smooth(.20,1.00,t) if n==17 else 0
         advance=.26*sin(t*2.1) if n==12 else 0
-        holding('theo',T(-1.74,0,-.20+advance)@Y(.082),t,'theo',side=-1,height=3.67-1.04*a,
+        holding('theo',T(-1.93,0,-.20+advance)@Y(.082),t,'theo',side=1,height=3.57-1.04*a,
                 face='shock' if t>.21 and n==17 else 'grin',turn=.175-0.16*a,amount=1 if n!=17 else 0)
-        holding('kai',T(1.69,0,-.04+advance)@Y(-.09),t,'kai',side=1,height=3.53-.94*a,
+        holding('kai',T(1.91,0,-.04+advance)@Y(-.09),t,'kai',side=-1,height=3.49-.94*a,
                 face='shock' if t>.13 and n==17 else 'grin',turn=-.165+0.15*a,amount=1 if n!=17 else 0)
         if n==12:
-            character('zoe',T(3.19,0,-4.28+.72*q)@Y(-.18),t,'smile',stride=.48*sin(t*10))
-        return finish('school_hall',(.28-.33*q,4.31,10.4-.61*q),(0,3.07,-.13),47)
+            character('zoe',T(2.78,0,-4.28+.72*q)@Y(-.18),t,'smile',stride=.48*sin(t*10))
+        return finish('school_hall',(.28-.33*q,4.31,10.4-.61*q),(0,3.07,-.13),50 if n!=12 else 54)
     if n==3:
         m=T(.43,0,.19)@Y(-.11)
         tap=smooth(.28,.69,t)-smooth(.72,1.07,t)
@@ -325,7 +325,7 @@ def corridor(n,f,t):
             a=smooth(.28+i*.11,1.15,t)
             character(name,T(x+(.24 if i else -.38)*a,0,z+.35*a)@Y(-.47+i*.93),t+i,
                       'cheer' if t>1.1 else 'smile',arms=((( -.68,3.65,1.27)) if t>1.2 and i else None,None),turn=-.19+i*.50)
-        holding('zoe',T(.65,0,.28)@Y(.16),t,'watch',side=1,height=3.49,face='smile',turn=.24)
+        holding('zoe',T(.60,0,.28)@Y(.16),t,'watch',side=-1,height=3.49,face='smile',turn=.24)
         return finish('school_hall',(-.63+.35*q,5.01,11.43-.72*q),(.34,3.03,.46),47)
     if n in (14,15):
         a=smooth(0,.37,t) if n==14 else 1.0
@@ -337,10 +337,10 @@ def corridor(n,f,t):
         return finish('school_hall',eye,foc,49)
     if n==16:
         a=smooth(0,.53,t)
-        m=T(1.12,0,-.50)
+        m=T(1.02,0,-.50)
         character('jax',m,t,'cheer',nod=-.052,turn=-.28,arms=((-1.47,2.76,1.43),None))
-        phone(T(-.29,3.32+.20*a,1.23+.06*a)@Y(-.23+.23*a)@Z(-.056+.053*a),'million',1.64)
-        return finish('school_hall',(-.18-.09*a,3.82,5.95-.64*a),(-.10,3.52,1.04),44)
+        phone(T(-.29,3.32+.20*a,1.23+.06*a)@Y(-.23+.23*a)@Z(-.056+.053*a),'million',1.47)
+        return finish('school_hall',(-.18-.09*a,3.82,6.44-.39*a),(-.13,3.51,1.04),46)
     if n==18:
         a=smooth(0,.65,t)
         for i,name in enumerate(('theo','kai')):
