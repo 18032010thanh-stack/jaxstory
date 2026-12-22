@@ -10,18 +10,18 @@ def portrait_icons():
   headshots[name]=im.crop((0,d,im.width,d+im.width)).resize((320,320),Image.Resampling.LANCZOS)
 def raise_phone(who,m,t,n,lift=1,mood='smile',name=None,mode='stats',twist=0):
  # A rigid pair of R6 arms rotates from the shoulder. The case meets the end faces.
- arms={};a=46+43*lift
+ arms={};a=42+26*lift
  for i,s in enumerate([-1,1]):
   arms[i]=m@T(s*1.5,.58,.055)@Y(-s*44)@X(-a)@T(0,-.58,0)
  actor(who,m,mood,nod=2+4*sin(t*11),roll=3*sin(t*7),arm_pose=arms,sit=False)
- p=m@T(0,.56-1.58*cos(radians(a)),.28+1.34*sin(radians(a)))@X(-7)@Z(twist)
+ p=m@T(0,.56-1.58*cos(radians(a)),.28+1.35*sin(radians(a)))@X(-7)@Z(twist)
  phone(p,n,name or CAST[who],mode,w=1.044)
  return p
 def tap_channel(who,m,t,amount,ok=False,unsub=False):
  # Angle a full-size forearm in from the right. Its inside corner contacts the button.
  shoulder=m@T(1.5,.58,0)
  pose={0:m@T(-1.5,.58,.06)@Y(43)@X(-90)@T(0,-.58,0),
-       1:shoulder@T(0,0,.35)@Y(-7-25*amount)@X(-78-12*amount)@T(0,-.58,0)}
+       1:shoulder@T(0,0,.17+.54*amount)@Y(-9-28*amount)@X(-60-15*amount)@T(0,-.58,0)}
  actor(who,m,'cool' if unsub else 'smile',nod=8,arm_pose=pose,sit=False)
  p=m@T(-.088,.58,1.606)@X(-5)
  phone(p,(9-int(ok)) if unsub else (8+(who=='k')+int(ok)),'Jax','ok' if ok!=unsub else 'subscribe',w=1.04)
@@ -39,5 +39,5 @@ def run_in(who,x,z,t,u,side):
  actor(who,m,'cool' if u<.68 else 'smile',roll=4*stride,nod=5,arms=(25-61*stride,25+61*stride),leg=39*stride,sit=False)
 def celebrate(m,t,arms=130,expression='happy',with_hat=False):
  h=actor('j',m,expression,roll=5*sin(6*t),nod=-4+4*sin(9*t),arms=(arms,arms-6*sin(9*t)),out=(15,15),sit=False)
- if with_hat:hat(h@T(0,.87,0)@Z(-10))
+ if with_hat:hat(h@T(-.22,.82,0)@Z(26))
  return h

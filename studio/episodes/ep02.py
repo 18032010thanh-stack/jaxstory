@@ -40,7 +40,7 @@ def frame(f):
    b=ease((f-78)/13)
    m=T(6.45-3.94*b,3.07,-.04)@Y(-29)
    actor('b',m,'cool',arms=(145,29),sit=False)
-  camera((0,5.83-.83*k,0),5.88-.67*v+1.04*k,4-7*v,1+2*k,1.6*sin(5*t)*v)
+  camera((0,6.47-.86*k,0),6.61-.51*v+.64*k,4-7*v,0+2*k,1.6*sin(5*t)*v)
  elif i==1:
   strike=ease(a/.135);r=clamp((a-.113)/.68);d=ease(r);back=ease((a-.18)/.49)
   m=T(2.51-.39*strike+.81*back,3.06+.044*sin(16*t),-.04)@Y(-29+8*back)
@@ -49,13 +49,13 @@ def frame(f):
   recoil=sin(pi*r)
   q=T(-.08-1.16*d,3.06-1.55*r*r+.22*recoil+.11*abs(sin(13*(a-.793)))*back,.64+.59*d)@Y(14*d)@Z(26*recoil)@X(-5*d-22*recoil)
   h=actor('j',q,'happy' if f<94 else 'shut' if f<100 else 'panic' if f<116 else 'sad',roll=12*recoil,nod=9*d,arms=(109-91*d,109-95*d),out=(16,11),leg=8*recoil,sit=d>.55)
-  if r==0:hat(h@T(0,.87,0)@Z(-10))
+  if r==0:hat(h@T(-.22,.82,0)@Z(26))
   else:
    w=clamp((a-.113)/.935)
    bounce=max(0,a-1.048)
-   hat(T(.49*w+1.34*sin(pi*w),5.42+2.61*w-7.53*w*w+.18*abs(sin(18*bounce))*math.exp(-4*bounce),.64+2*w)@Y(-25*w)@Z(-10-452*w))
+   hat(T(-.22+.71*w-1.95*sin(pi*w),5.38+2.61*w-7.49*w*w+.18*abs(sin(18*bounce))*math.exp(-4*bounce),.64+2*w)@Y(-25*w)@Z(26+232*w))
   sh=sin(40*a)*math.exp(-6*max(0,a-.12))*strike
-  camera((.35,.9*(1-d)+2.88,.9),6.38+.41*d,0,8+7*d,4*sh-4*recoil)
+  camera((.35,2.62*(1-d)+2.92,.9),6.77+.23*d,0,2+9*d,4*sh-4*recoil)
  elif i==2:
   fallen(t,1-v)
   camera((-.84,2.37-.30*v,1.78),4.61-.74*v,8,14,3-4*v)
@@ -68,14 +68,14 @@ def frame(f):
   lift=pop(a/.34)
   m=T(0,3.08+.044*sin(14*t),0)@Z(2*sin(7*t))
   raise_phone(who,m,t,{'a':1000,'b':10000,'n':100000000,'k':100000000}[who],lift,'laugh' if i in [4,5] else 'cool' if i==12 else 'wink',twist=sign*(3+4*sin(t*7)))
-  camera((0,3.99-.22*v,.91),2.84-.61*v,sign*(5-6*v),6,sign*(4-5*v))
+  camera((0,3.74-.20*v,.91),3.01-.58*v,sign*(5-6*v),6,sign*(4-5*v))
  elif i in [6,15,16]:
   who={6:'b',15:'n',16:'k'}[i]
   touch=ease((u-.14)/.4)*(1-ease((u-.58)/.36))
   tap_channel(who,T(0,3.04,0),t,touch,u>=.53,i==6)
-  camera((-.075,3.59,1.59),1.65-.15*v,-4+5*v,5,-2+3*v)
+  camera((-.012,3.59,1.59),1.72-.16*v,-4+5*v,5,-2+3*v)
  elif i==7:
-  camera((0,7.73,-3.84),7.59-1.58*v,0,1,3*sin(24*a)*pulse)
+  camera((0,8.48,-3.84),7.59-1.58*v,0,1,3*sin(24*a)*pulse)
  elif i==8:
   fallen(t,0,1)
   camera((-.94,2.99,1.48),3.28-.8*v,12-12*v,4,3-3*v)
@@ -87,14 +87,14 @@ def frame(f):
   friends_side(t)
   m=T(0,1.51+1.54*v,.69)@X(20*sin(pi*u))
   actor('j',m,'sad' if u<.45 else 'wow' if u<.73 else 'smile',nod=13-22*v,turn=23*sin(6*u),arms=(25+34*sin(pi*u),22+41*sin(pi*u)),sit=u<.48)
-  camera((0,2.93+1.12*v,.1),7.93-2.46*v,6-11*v,7)
+  camera((0,2.93+1.12*v,.1),7.93-1.18*v,6-11*v,7)
  elif i==14:
   actor('j',T(0,3.07,.67)@Z(3*sin(6*u)),'panic' if u<.67 else 'happy',turn=23*sin(6*u),arms=(37,40),sit=False)
   camera((0,4.51,.84),3.36-.78*v,3,1,-4+6*v)
  elif i in [17,18]:
   friends_side(t)
   raise_phone('j',T(0,3.04+.038*sin(10*t),.76),t,10,1,'happy' if i==17 else 'wow')
-  camera((0,4.92+.32*v,-.52),8.53-1.01*v if i==17 else 7.52-1.77*v,0,2)
+  camera((0,5.22+.32*v,-.52),8.53-1.01*v if i==17 else 7.52-1.25*v,0,2)
  elif i in [19,21]:
   friends_side(t,1)
   jump=4*u*(1-u) if i==19 else 0
@@ -102,5 +102,5 @@ def frame(f):
    bow('b',-2.13,4.35,a)
    bow('a',2.13,4.35,a,pi)
   celebrate(T(0,3.08+jump*1.16+.054*sin(13*t),.94)@Z(5*sin(9*t)),t,140-42*(i==21),'happy' if i==19 else 'wink',i==21)
-  camera((0,5.18 if i==19 else 4.52,-.45),7.08+1.48*v if i==19 else 9.96-.61*v,2*sin(5*a),3 if i==19 else 9,-3*(1-v) if i==19 else 0)
+  camera((0,5.46 if i==19 else 4.74,-.45),7.08+1.48*v if i==19 else 9.96-.61*v,2*sin(5*a),3 if i==19 else 9,-3*(1-v) if i==19 else 0)
  return render()

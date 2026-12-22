@@ -44,9 +44,9 @@ def finish(im,f):
  if f>=660 and not 686<=f<710:confetti(im,f)
  for peak,mag in [(94,60),(551,35),(571,38),(660,148)]:
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
- stamp(im,title,0,110)
+ if f<90:stamp(im,title,0,31,1-ease((f-81)/8))
  return im
-SAMPLES=[0,34,65,86,94,101,111,128,145,180,211,237,245,257,265,277,285,311,334,367,397,437,474,508,530,551,567,576,597,633,652,661,675,693,714,724,737,742]
+SAMPLES=[0,34,65,86,94,101,111,128,145,180,211,237,253,258,262,277,285,311,334,367,397,437,474,508,530,551,571,576,597,633,652,661,675,693,714,724,737,742]
 def run():
  preview='--sample' in sys.argv
  setup(W);portrait_icons()
@@ -68,7 +68,7 @@ def run():
    k=SAMPLES.index(f);thumb=Image.fromarray(im).resize((216,384),Image.Resampling.LANCZOS)
    ImageDraw.Draw(thumb).text((3,1),str(f),font=font(16),fill='white',stroke_fill='black',stroke_width=2)
    sheet.paste(thumb,(216*(k%8),384*(k//8)))
-   if f in [94,257,474,551,675,724]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
+   if f in [94,258,474,551,675,724]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
   if not preview:proc.stdin.write(im.tobytes())
   if f%100==0:print(f,round(time.monotonic()-start,2))
  if not preview:

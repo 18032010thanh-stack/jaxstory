@@ -26,6 +26,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri
           fi
+      - name: Mix approved music and timed reactions
+        run: .venv/bin/python studio/mix.py
       - name: Review 38 frames
         working-directory: jax_donut
         run: ../.venv/bin/python -u ../studio/render.py --sample

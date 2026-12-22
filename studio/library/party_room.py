@@ -18,7 +18,7 @@ def hat(m):
  for j in range(6):draw('band'+str(j),m@T(0,.186*j,0),'1d9dfd' if j%2==0 else 'ffde45')
  ball(m@T(0,1.16,0),.314,.31,.314,'ff364f')
 def goal(t):
- q=T(0,10.73+.036*sin(2*t),-3.88)@Z(2*sin(2*t))
+ q=T(0,11.48+.036*sin(2*t),-3.88)@Z(2*sin(2*t))
  draw('zero',q@T(.74,0,0),GOLD)
  for a,b in [((-.85,-.88,0),(-.85,.88,0)),((-.85,.88,0),(-1.32,.52,0)),((-1.31,-.88,0),(-.4,-.88,0))]:
   p,r=[(q@[*u,1])[:3] for u in (a,b)]
@@ -49,7 +49,7 @@ def dashboard(n,warning,progress):
  return key
 def board(t,n,warning=False,progress=0,pulse=0):
  goal(t)
- m=T(0,7.37,-4)@S(1+pulse*.029)
+ m=T(0,8.12,-4)@S(1+pulse*.029)
  box(m,7.94,4.366,.243,'211531')
  box(m@T(0,0,.122),7.79,4.23,.046,'9979ed')
  flat(m@T(0,0,.151),7.68,4.14,dashboard(n,warning,progress))
