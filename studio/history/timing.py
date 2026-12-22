@@ -30,7 +30,7 @@ def estimate(frames):
  forecasts=[r['other_s']+frames*r['render_s']/r['planned_frames'] for r in rows]
  # Prefer the typical cost across comparable jobs. Queuing and runner speeds vary.
  nominal=round(statistics.median(forecasts))
- print(json.dumps(dict(sample_size=len(rows),frames=frames,first_check_s=nominal,observed_range_scaled_s=[round(min(forecasts)),round(max(forecasts))],retry_interval_s=max(30,round(nominal*.18))),indent=2))
+ return dict(sample_size=len(rows),frames=frames,first_check_s=nominal,observed_range_scaled_s=[round(min(forecasts)),round(max(forecasts))],retry_interval_s=max(30,round(nominal*.18)))
 if __name__=='__main__':
  if '--refresh' in sys.argv:collect()
- estimate(int(sys.argv[1]))
+ print(json.dumps(estimate(int(sys.argv[1])),indent=2))

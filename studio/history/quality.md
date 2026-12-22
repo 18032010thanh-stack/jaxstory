@@ -10,3 +10,12 @@
 | EP02 | Phone covers eyes or mouth | Full lift at 89 degrees brought the phone too high. Lower the raised wrist and reframe. | Check 211, 237, 474, 508, 597. |
 | EP02 | Hand disappears behind phone | Pivot did not travel far enough along camera axis. Match the inside corner to the edge of the button. | Check 253, 258, 262, 551 and 571. |
 | EP02 | Hook caption intersects gold goal | Separate board, hat, and title vertically. Fade title before the hit. | Check 0, 34, 65, 86 and 94. |
+
+## EP02 review samples
+
+First review [51193282126](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51193282126), second review [51193655795](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51193655795). The tap comparison shows the same contact phase, one frame apart. The portrait comparison uses frame 474 in both reviews.
+
+| Before | After |
+|---|---|
+| ![Hand hidden, frame 257](reviews/tap_before.jpg) | ![Hand visible at the button, frame 258](reviews/tap_after.jpg) |
+| ![Face hidden, frame 474](reviews/phone_before.jpg) | ![Lowered phone, frame 474](reviews/phone_after.jpg) |
