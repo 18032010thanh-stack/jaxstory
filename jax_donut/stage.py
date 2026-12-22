@@ -26,13 +26,13 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
   if who=='d':
    for j in range(-2,3):box(m@T(0,.38*j,.51),2,.058,.021,'461935');box(m@T(.38*j,0,.51),.075,2,.022,'541732')
  for i,s in enumerate([-1,1]):
-  l=m@T(s*.5,-1,0)@X(-leg*s+(-87 if sit else 0))@T(0,-1,0)
+  l=m@T(s*.5,-1,0)@X(-leg*s+(-87*float(sit)))@T(0,-1,0)
   a=m@T(s*1.5,.58,0)@Z(s*out[i])@X(-arms[i])@T(0,-.58,0)
   if fold:a=m@T(s*(1.5-.15*fold),.58-.35*fold+s*.12*fold,1.04*fold)@Y(-s*fold*76)@X(-arms[i])@T(0,-.58,0)
   if arm_pose and i in arm_pose:a=arm_pose[i]
   if kneel is not None:l=kneel@T(s*.5,.51,-.92)@X(90)
   side='Left' if i==0 else 'Right'
-  if sit:l=l@S(1,.58,1)@T(0,.63,0)
+  if sit:l=l@S(1,1-.42*float(sit),1)@T(0,.63*float(sit),0)
   if who=='j':part(side+' Leg',l);part(side+' Arm',a)
   else:
    box(l@T(0,.18,0),.989,1.64,.99,pants);box(l@T(0,-.80,.03),.995,.4,1.08,'fff8ee')

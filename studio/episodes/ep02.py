@@ -34,26 +34,26 @@ def frame(f):
  board(t,n,279<=f<293,progress,pulse)
  if i==0:
   k=ease((f-63)/18)
-  h=celebrate(T(-.08,3.06+.083*pulse+.034*sin(11*t),.64)@Z(2*sin(9*t)),t,29+u*80+16*pulse,'wow' if f<16 or 65<f<76 else 'happy',True)
+  h=celebrate(T(-.08,3.06+.083*pulse+.034*sin(11*t),.64)@Z(2*sin(9*t)),t,29+u*80+16*pulse-75*ease((f-80)/10),'wow' if f<16 or 65<f<76 else 'happy',True)
   # A shoulder enters from frame right as the tenth bell fails to sound.
   if f>78:
    b=ease((f-78)/13)
-   m=T(6.45-3.94*b,3.07,-.04)@Y(-29)
+   m=T(6.45-3.06*b,3.07,1.04)@Y(-41)
    actor('b',m,'cool',arms=(145,29),sit=False)
   camera((0,6.47-.86*k,0),6.61-.51*v+.64*k,4-7*v,0+2*k,1.6*sin(5*t)*v)
  elif i==1:
   strike=ease(a/.135);r=clamp((a-.113)/.68);d=ease(r);back=ease((a-.18)/.49)
-  m=T(2.51-.39*strike+.81*back,3.06+.044*sin(16*t),-.04)@Y(-29+8*back)
-  fist=m@T(-1.5,.58,0)@Y(-25+32*strike)@X(-145+57*strike+53*back)@T(0,-.58,0)
+  m=T(3.39-.29*strike+.14*back,3.06+.044*sin(16*t),1.04-.92*back)@Y(-41+19*back)
+  fist=m@T(-1.5,.58,0)@Y(-12*strike+22*back)@X(-145+25*strike+79*back)@T(0,-.58,0)
   actor('b',m,'cool' if not back else 'laugh',nod=9*back,arms=(0,25+48*back),arm_pose={0:fist},sit=False)
   recoil=sin(pi*r)
   q=T(-.08-1.16*d,3.06-1.55*r*r+.22*recoil+.11*abs(sin(13*(a-.793)))*back,.64+.59*d)@Y(14*d)@Z(26*recoil)@X(-5*d-22*recoil)
-  h=actor('j',q,'happy' if f<94 else 'shut' if f<100 else 'panic' if f<116 else 'sad',roll=12*recoil,nod=9*d,arms=(109-91*d,109-95*d),out=(16,11),leg=8*recoil,sit=d>.55)
+  h=actor('j',q,'happy' if f<94 else 'shut' if f<100 else 'panic' if f<116 else 'sad',roll=12*recoil,nod=9*d,arms=(34+77*recoil-16*d,34+65*recoil-20*d),out=(16,11),leg=8*recoil,sit=ease((r-.22)/.72))
   if r==0:hat(h@T(-.22,.82,0)@Z(26))
   else:
    w=clamp((a-.113)/.935)
    bounce=max(0,a-1.048)
-   hat(T(-.22+.71*w-1.95*sin(pi*w),5.38+2.61*w-7.49*w*w+.18*abs(sin(18*bounce))*math.exp(-4*bounce),.64+2*w)@Y(-25*w)@Z(26+232*w))
+   hat(T(-.22+.71*w+.61*sin(pi*w),5.38+2.61*w-7.49*w*w+.18*abs(sin(18*bounce))*math.exp(-4*bounce),.64+2*w)@Y(-25*w)@Z(26-128*w))
   sh=sin(40*a)*math.exp(-6*max(0,a-.12))*strike
   camera((.35,2.62*(1-d)+2.92,.9),6.77+.23*d,0,2+9*d,4*sh-4*recoil)
  elif i==2:
@@ -86,7 +86,7 @@ def frame(f):
  elif i==11:
   friends_side(t)
   m=T(0,1.51+1.54*v,.69)@X(20*sin(pi*u))
-  actor('j',m,'sad' if u<.45 else 'wow' if u<.73 else 'smile',nod=13-22*v,turn=23*sin(6*u),arms=(25+34*sin(pi*u),22+41*sin(pi*u)),sit=u<.48)
+  actor('j',m,'sad' if u<.45 else 'wow' if u<.73 else 'smile',nod=13-22*v,turn=23*sin(6*u),arms=(25+34*sin(pi*u),22+41*sin(pi*u)),sit=1-ease((u-.12)/.79))
   camera((0,2.93+1.12*v,.1),7.93-1.18*v,6-11*v,7)
  elif i==14:
   actor('j',T(0,3.07,.67)@Z(3*sin(6*u)),'panic' if u<.67 else 'happy',turn=23*sin(6*u),arms=(37,40),sit=False)

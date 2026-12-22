@@ -1,0 +1,118 @@
+[
+  {
+    "episode": "EP01",
+    "run_id": 51160011397,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51160011397",
+    "revision": "65f560929d2adacbf878cc74938dc7a672b2020d",
+    "mode": "full",
+    "status": "success",
+    "start_utc": "2026-12-22T20:19:16Z",
+    "end_utc": "2026-12-22T20:24:19Z",
+    "planned_frames": 1168,
+    "total_s": 303,
+    "render_s": 247,
+    "other_s": 56,
+    "steps_s": {
+      "Set up job": 2,
+      "Run actions/checkout": 4,
+      "Install renderer": 43,
+      "Render all 1168 frames": 247,
+      "Run actions/upload-artifact": 2,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
+  },
+  {
+    "episode": "EP01",
+    "run_id": 51164787634,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51164787634",
+    "revision": "e80f039cb6cfea543a269e2b479a926f9bbc0399",
+    "mode": "full",
+    "status": "success",
+    "start_utc": "2026-12-22T20:41:58Z",
+    "end_utc": "2026-12-22T20:51:07Z",
+    "planned_frames": 1168,
+    "total_s": 549,
+    "render_s": 514,
+    "other_s": 35,
+    "steps_s": {
+      "Set up job": 1,
+      "Run actions/checkout": 1,
+      "Install renderer": 23,
+      "Render all 1168 frames": 514,
+      "Run actions/upload-artifact": 3,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
+  },
+  {
+    "episode": "EP01",
+    "run_id": 51172597563,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51172597563",
+    "revision": "dde16976fe31982a2e583916f8bafbc9322592ef",
+    "mode": "full",
+    "status": "success",
+    "start_utc": "2026-12-22T21:19:21Z",
+    "end_utc": "2026-12-22T21:24:31Z",
+    "planned_frames": 1168,
+    "total_s": 310,
+    "render_s": 251,
+    "other_s": 59,
+    "steps_s": {
+      "Set up job": 2,
+      "Run actions/checkout": 4,
+      "Install renderer": 42,
+      "Render all 1168 frames": 251,
+      "Run actions/upload-artifact": 4,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
+  },
+  {
+    "episode": "EP02",
+    "run_id": 51193282126,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51193282126",
+    "revision": "525e0728ed7305e816f016b53defe250075a2f34",
+    "mode": "sample",
+    "status": "success",
+    "start_utc": "2026-12-22T23:03:59Z",
+    "end_utc": "2026-12-22T23:05:00Z",
+    "planned_frames": 38,
+    "total_s": 61,
+    "render_s": 10,
+    "other_s": 51,
+    "steps_s": {
+      "Set up job": 1,
+      "Run actions/checkout": 3,
+      "Install renderer": 40,
+      "Review 38 frames": 10,
+      "Run actions/upload-artifact": 2,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
+  },
+  {
+    "episode": "EP02",
+    "run_id": 51193655795,
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51193655795",
+    "revision": "02292b53c22e555870ab6b414638b1c7b16f6c86",
+    "mode": "sample",
+    "status": "success",
+    "start_utc": "2026-12-22T23:05:54Z",
+    "end_utc": "2026-12-22T23:06:41Z",
+    "planned_frames": 38,
+    "total_s": 47,
+    "render_s": 11,
+    "other_s": 36,
+    "steps_s": {
+      "Set up job": 1,
+      "Run actions/checkout": 1,
+      "Install renderer": 23,
+      "Mix approved music and timed reactions": 3,
+      "Review 38 frames": 11,
+      "Run actions/upload-artifact": 2,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "language": "en",
+  "profile": {"width":1080,"height":1920,"fps":30,"audio_hz":44100,"spoken_dialogue":false},
+  "locked_cast": {
+    "Jax":"j / original Drive hair and blue outfit",
+    "Mimi":"a / red cap and green hoodie",
+    "Ziggy":"b / pink hair, red-blue glasses, yellow hoodie"
+  },
+  "wardrobe": "Keep EP01 faces, hair, outfits, colors and scale until explicitly changed. A removable party hat is a story prop.",
+  "recurring_guests": {"Theo":"n / silver hair, headset, dark jacket","Ben":"k / cyan hair and varsity jacket"},
+  "theme": "YouTube subscriber stories during the channel test",
+  "continuity":"Standalone episodes. Counts reset between stories.",
+  "music":"Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
+  "motion":"Full shoulder-connected arms for taps. Keep button state, count and faces readable.",
+  "hook":"Original opening in every episode. Keep the reference plot and adapt staging, props and camera.",
+  "compute":"All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
+  "review":"Check raw frames before graphics, sample cut boundaries and hand contacts, then validate final video, audio and duration.",
+  "changes":"Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character."
+}

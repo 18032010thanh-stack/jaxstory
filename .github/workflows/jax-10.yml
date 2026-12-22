@@ -28,9 +28,11 @@ jobs:
           fi
       - name: Mix approved music and timed reactions
         run: .venv/bin/python studio/mix.py
-      - name: Review 38 frames
+      - name: Render all 743 frames
         working-directory: jax_donut
-        run: ../.venv/bin/python -u ../studio/render.py --sample
+        run: ../.venv/bin/python -u ../studio/render.py
+      - name: Mux and verify
+        run: bash studio/finish.sh
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: EP02

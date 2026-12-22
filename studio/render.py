@@ -37,12 +37,12 @@ def finish(im,f):
  if 610<=f<660:
   b=ease((f-610)/5)
   im=cv2.convertScaleAbs(im,alpha=1-.125*b)
-  y=1296+int(128*(1-b)+16*sin(.3*f))
+  y=1375+int(128*(1-b)+16*sin(.3*f))
   stamp(im,cta[int(f>=648)],235,y,b)
   if f>=648:
    cv2.circle(im,(679,y+90),24+(f-648)*10,(255,255,255),max(1,10-(f-648)),cv2.LINE_AA)
  if f>=660 and not 686<=f<710:confetti(im,f)
- for peak,mag in [(94,60),(551,35),(571,38),(660,148)]:
+ for peak,mag in [(94,32),(551,35),(571,38),(660,87)]:
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
  if f<90:stamp(im,title,0,31,1-ease((f-81)/8))
  return im
