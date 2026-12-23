@@ -354,19 +354,23 @@ def crowd(f,u):
         show=phase(f,731+lag,748+lag)
         side=1 if x>0 else -1
         hand=arm(m,side,a,31)
-        q=hand@T(0,-1.017,0)@X(a)@Y(31*side)@T(-.083*side,.06,.196)
-        # Hold the phone by its lower edge, turning the lit side towards camera.
-        p=q@Y((18 if who=="c" else 151)*(1-show)+6*sin(.29*f+j)*s)@X(-5)@Z(-4+7*w)
+        # Put the phone against the forward palm support plane, never inside the hand.
+        grip=hand@T(0,-1.,0)@X(a)@Y(31*side)
+        p=grip@T(-.083*side,.06,0)@Y(-side*(19*(1-show)+5*sin(.29*f+j)*s))@X(-5)@Z(-4+7*w)
+        normal=p[:3,2]
+        depth=max(float((point(hand,x,y,z)-p[:3,3])@normal) for x in (-.49,.49)
+                  for y in (-1.,-.56) for z in (-.49,.49))
+        p=p@T(0,0,depth+.046)
         other=arm(m,-side,26+72*s+14*w,-8)
         actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=side*13*(1-s)-4*x*s,
               nod=18-26*s+7*w,arm_pose={0:hand,1:other} if side<0 else {0:other,1:hand})
         viewer_phone(p,.967,'view05')
         if who=='c':anchor=p[:3,3]
     if f<740:
-        camera(anchor,.848+.927*phase(f,730,740),13,4,0,.804)
+        camera(anchor,.936+1.222*phase(f,730,740),13,4,0,.804)
     else:
         r=phase(f,739,765)
-        camera((-.34+.34*r,4.066-.246*r,.531),3.226+6.79*r+.18*u,0,1,0,1.327)
+        camera((-.34+.34*r,4.066-.246*r,.531),3.723+6.51*r+.18*u,0,1,0,1.327)
 
 def feed(f,u):
     m=T(0,3.031,.88)

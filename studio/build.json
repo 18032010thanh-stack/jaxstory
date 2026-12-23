@@ -3,9 +3,11 @@
   "workers": 2,
   "mode": "preview",
   "shots": [
-    "downtown",
-    "paper_tank",
-    "audience"
+    "audience",
+    "rebuild",
+    "set_the_shot",
+    "playback",
+    "premiere"
   ],
   "release": false
 }
