@@ -9,7 +9,7 @@ def verify():
     assert all(a<b for a,b in zip(widths,widths[1:]))
     report['pullback_frames']=len(widths)
     report['share_frame']=802
-    assert np.linalg.norm(point(share_pose(802)[2],-.5,-1,.5)-point(share_phone(),.22,-.72,.055))<.001
+    assert np.linalg.norm(point(share_pose(802)[2],-.49,-1,.49)-point(share_phone(),.394,-.842,.054))<.001
     assert car_z(60)-.66>6.8
     report['taxi_z']=car_z(60)
     for f in range(108,145):

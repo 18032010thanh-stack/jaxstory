@@ -39,7 +39,7 @@ def finish(im,f):
         cv2.circle(im,(105,257),24,(255,42,31) if (f//6)%2 else (167,45,37),-1,cv2.LINE_AA)
         cv2.putText(im,'REC',(149,278),cv2.FONT_HERSHEY_DUPLEX,2.06,(253,255,252),5,cv2.LINE_AA)
     if 808<=f<828:
-        for j,(name,c) in enumerate([('Ace shared your video!','#0a8756')]):
+        for j,(name,c) in enumerate([('Ace shared it!','#0a8756')]):
             age=f-808-j*10
             if age>=0:stamp(im,card(name,c),32 if j!=1 else 577,1668+123*j-int(1.4*age),phase(age,0,5))
     bottom_prompt(im,f,CLICK,REVEAL,rapid=True)

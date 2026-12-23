@@ -379,8 +379,12 @@ def pullback(f):
 def share_pose(f):
     a=phase(f,788,802)*(1-phase(f,804,815))
     m=T(0,3.03,.41)
-    hand=arm(m,-1,79,52)
-    tap=arm(m,1,75+11*a,24+21*a)
+    hand=arm(m,-1,80,43)
+    tap=arm(m,1,28+10*a,19+23*a)
+    # Bring the inside front corner across the glass, then withdraw on the same path.
+    target=point(share_phone(),.394,-.842,.054)
+    delta=target-point(arm(m,1,38,42),-.49,-1,.49)
+    tap=T(*(delta*(.55+.45*a)))@tap
     return m,hand,tap
 
 def feed(f,u):
@@ -388,11 +392,11 @@ def feed(f,u):
     actor('c',m,'happy' if f<802 else 'laugh',arm_pose={0:hand,1:tap},sit=False,nod=10-12*phase(f,802,823))
     p=share_phone()
     viewer_phone(p,1.13,'sent05' if f>=802 else 'poster05')
-    camera(point(p,0,.31-.46*phase(f,782,798),0),2.55-1.03*phase(f,782,801)+.36*phase(f,806,827),-12,2,0,.75)
+    camera(point(p,0,.31-.46*phase(f,782,798),0),2.69-1.02*phase(f,782,801)+.4*phase(f,806,827),-6,2,0,.75)
 
 def share_phone():
-    m,hand,tap=share_pose(802)
-    return T(*point(tap,-.5,-1,.5))@T(-.22,.72,-.055)
+    hand=arm(T(0,3.03,.41),-1,80,43)
+    return T(*point(hand,-.49,-1,-.49))@T(.39,.05,.05)
 
 def results(f,u):
     if f<REVEAL:
