@@ -1,6 +1,6 @@
 # Scene production
 
-Use the [EP04 timeline](episodes/ep04.scenes.json), [asset and shot index](LIBRARY.md), [measured costs](history/SCENE_RUNS.md) and [build request](build.json). GitHub Actions performs all rendering, mixing, encoding and decoding. Keep the EP01–04 approvals and delivery URLs unchanged.
+Use the [EP05 timeline](episodes/ep05.scenes.json), [EP04 timeline](episodes/ep04.scenes.json), [asset and shot index](LIBRARY.md), [measured costs](history/SCENE_RUNS.md) and [build request](build.json). GitHub Actions performs all rendering, mixing, encoding and decoding. Keep the EP01–04 approvals and delivery URLs unchanged.
 
 ## Start an original story
 

@@ -1,4 +1,4 @@
-# Jax Studio handoff · EP04 V3.1 approved
+# Jax Studio handoff · EP05 V1 for review
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
@@ -6,7 +6,7 @@
 
 ## Current state
 
-[EP04 V3.1 · No Reaction](studio/episodes/ep04.md) is approved. This ends the reference phase. **EP05 is the next original story.** No goal, plot or production order has been set. Start with the latest creative brief. A missing reference is expected. Keep all four approved deliveries immutable.
+[EP05 V1 · Zero Budget](studio/episodes/ep05.md) is the first original story. [Download the review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4) · [Validation record](studio/history/ep05_v1). The user chose the miniature-city premise. The cut awaits feedback. Preserve the four approved deliveries and distinguish this review from approval. EP04 V3.1 ended the reference phase.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -15,7 +15,7 @@
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [current request](studio/build.json) targets **ep04** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
+The [current request](studio/build.json) targets **ep05** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
 
 ## Asset decision for every shot
 

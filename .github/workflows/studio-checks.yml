@@ -39,6 +39,7 @@ jobs:
           python3 studio/check_ep03.py studio/history/ep03
           python3 studio/check_ep03v2.py studio/history/ep03_v2
           python3 studio/check_ep04.py studio/history/ep04_v31
+          python3 studio/check_ep05.py studio/history/ep05_v1
       - name: Restore validated runtime
         if: steps.scope.outputs.graphics == 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830

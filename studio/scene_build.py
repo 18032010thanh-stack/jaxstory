@@ -54,6 +54,8 @@ def plan_for(spec, force=()):
                 ('studio/scene_worker.py','studio/renderer.txt','studio/'+spec['renderer']+'.py')):
             continue
         if p.suffix in ('.md','.gif','.webp') or name.endswith(('.scenes.json','.usage.json','.asset.json')):continue
+        # Pinned delivery records are added after rendering and never feed the picture.
+        if re.fullmatch(r'studio/episodes/ep[0-9]+\.json',name) and 'delivery_commit' in read(p):continue
         if name=='studio/library/subscribe.py':
             local['overlay'][name]=checksum(p)
         elif name in owners:

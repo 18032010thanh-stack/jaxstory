@@ -16,6 +16,8 @@ python studio/templates/story.py ep04_lemon ep04_sour_face
 
 Open the HTML locally. It embeds previews, works offline and links back to GitHub for code and models. Search by name, action, shot, performer, alias or ID. Filter by category, episode or available preview. Each card lists the source, reuse notes and recorded uses. Results include both animated motion samples and stills. A card without an image can still refer to working code.
 
+The EP05 V1 snapshot has 257 entries including 85 shot recipes. Use `ep05_downtown`, `ep05_paper_tank` and `ep05_director` with the story compiler. See the [new usage index](episodes/ep05.usage.json) and [asset credits](library/ep05).
+
 The EP04 approval snapshot has 184 entries including 59 shot recipes. The 33 [EP03 V2.1 recipes](templates/scenes.json) retain their original names and IDs. The 26 EP04 recipes use an ep04_ prefix. Their stills come from the midpoint of each shot in the [approved review](history/ep04_v31/review.jpg), located with [review_frames](history/ep04_v31/timing.json). Replaying a shot retains its source screens, timing and props. Plan new story beats and mix separately.
 
 ## Assemble a set
