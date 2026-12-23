@@ -2,6 +2,49 @@
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
+## Start here
+
+[Animated pose gallery](studio/library/motion) · [Incident register](studio/history/incidents) · [Approved EP02 V2 review](studio/history/ep02_v2/review.jpg) · [Current timing table](studio/history)
+
+[![Character motions](studio/library/motion/poses.jpg)](studio/library/motion)
+
+### Use a pose by name
+
+The library holds full R6 tracks, sampled at 30 fps. Each JSON includes the actor, episode, first frame, contact or review frame, torso transform, facial state and any arm overrides, kneeling anchors or props. WebP previews are sampled at 10 fps. Each reusable track is isolated from the source set. Place a desk or chair for seated poses. Sampled motion is held between keys. Speeds below 1 repeat frames.
+
+In an episode with the shared renderer initialized, pass local time in seconds and a common transform for paired motions.
+
+```python
+from library.poses import play
+from stage import T, Y
+
+origin = T(0, .04, 0) @ Y(-5)
+play("shoulder_strike", seconds, origin)
+play("fall_and_drop_hat", seconds, origin)
+```
+
+For an independent shot, `play("show_subscriber_count", seconds, who="k", phone_data={"n": 5000})` replaces the performer and displayed count. Run the portrait setup first for phone scenes. `props=False` hides held objects. `play("surprised_turn", 12/30)` freezes frame 12. Place the two bow roots on opposite sides of the lead. The bow phases are already offset. Keep any attached audio in sync if changing the speed.
+
+The gallery uses original source poses, with the same transforms applied to arms and props when moving an actor. It does not embed the original cameras, soundtrack, or sets. Retargeting needs a visual pass for hair, accessory and contact clearance. Preserve approved filenames as permanent playback keys when adding catalog aliases.
+
+### Find, log and revisit a defect
+
+```sh
+python studio/catalog.py find "cry"
+python studio/catalog.py resolve press_subscribe
+python studio/issues.py find --frame 633
+python studio/issues.py find monitor
+python studio/issues.py check
+python studio/check_library.py
+python studio/selftest.py studio/history/ep02_v2
+```
+
+Use `python studio/issues.py open --help` to log an incident. Include a descriptive name, episode, source file, suspected cause, retest instructions and relevant frame numbers. Link catalog assets by name. Use `resolve` with a fix and evidence path relative to `studio/history`. The command refreshes the register and preserves the original report. Historical entries include only available evidence. A risk marked monitor still requires human review.
+
+### Production checks
+
+The [library workflow](.github/workflows/studio-checks.yml) runs on studio changes. It checks the locked asset hashes, source frames, arm and prop matrices, audio cues, delivery metadata, incident links and loading sequence. GitHub Actions exercises the 5 rigs and the EP02 phone and TV for frames 580–685. The separate [extractor](.github/workflows/motion.yml) regenerates previews on the pose-review branch when the extraction code changes. Review its output before replacing a track. The original episode and delivery branches remain separate.
+
 ## Reuse
 
 Start with an English action name. Catalog filenames, aliases and IDs all resolve to the same Python function or source asset. The underlying meshes and engine are shared with the approved EP01 build. There is no need to copy an animation between episodes.
