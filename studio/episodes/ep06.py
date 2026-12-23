@@ -32,7 +32,7 @@ def parlor():
 def toss(f):
     a=phase(f,1,21)
     m=T(4.02,3.02+.145*sin(pi*a),-.38)@Y(-26)
-    hand=arm(m,-1,48+95*a,-13)
+    hand=arm(m,-1,73+70*a,-13)
     return m,hand,point(hand,0,-1.02,.13)
 
 def flight(f):
@@ -62,7 +62,7 @@ def look(f):
     m=T(.41*bounce*sin(.19*f),3.025+lift+.18*a*bounce,0)@Z(bounce*9*sin(.19*f))
     mood='sad' if f<137 else 'wow' if f<160 else 'happy' if f<188 else 'wink' if f<201 else 'laugh'
     h=actor('j',m,mood,sit=False,tear=max(0,1-phase(f,118,139)),nod=18-35*phase(f,128,151)+bounce*12,
-            roll=6*bounce*sin(.27*f),arms=(10+114*bounce+21*a,16+139*bounce-21*a),out=(48*bounce,39*bounce),leg=26*lift)
+            roll=6*bounce*sin(.27*f),arms=(10+114*bounce+21*a,16+139*bounce-21*a),out=(-28*bounce,-33*bounce),leg=26*lift)
     horn(h)
     k=pop((f-155)/24)
     if k>0:
@@ -117,6 +117,13 @@ def frame(f):
         elif f<81:camera((0,5.07,.26),3.74-.64*phase(f,47,81),6,0,0,.69)
         else:camera((4.02,4.32,-.38),4.73-.95*phase(f,81,115),-22,2,0,.66)
     elif f<446:
+        k=phase(f,REVEAL,REVEAL+48)
+        h=T(0,4.52+.43*sin(pi*phase(f,REVEAL+23,REVEAL+46)),0)@Y(5*k)@X(6-12*k)
+        horn(h)
+        for s in (-1,1):
+            q=h@T(.82*s,.79,.18)@Z(-s*27)
+            ball(q,.55,1.02,.35,'fffceb')
+            ball(q@T(0,0,.115),.34,.68,.19,'ff7aab')
         if f>=REVEAL:confetti(f,REVEAL)
         camera(*stats(f,LOAD,REVEAL,screens(f)))
     else:
