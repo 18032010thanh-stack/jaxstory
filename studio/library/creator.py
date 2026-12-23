@@ -24,21 +24,54 @@ def register():
  texture('ace',Image.fromarray(im))
  guest_cast['c']=('191632','18152b','ace',jacket)
  CAST['c']='Ace'
- im=Image.new('RGB',(640,740),'#100e29');p=ImageDraw.Draw(im)
- p.rounded_rectangle((9,9,630,730),36,outline='#ffc552',width=11)
- p.text((320,111),'ACE',font=font(83),fill='white',anchor='mm')
- a,b,c,d,e=(89,286),(188,178),(452,178),(551,286),(320,528)
- g,h=(202,286),(438,286)
- for pts,col in [([a,b,g],'75ebff'),([b,c,g],'96f9ff'),([g,c,h],'22baff'),([c,d,h],'dcfbff'),([a,g,e],'087bf6'),([g,h,e],'6befff'),([h,d,e],'297cee')]:
-  p.polygon(pts,fill='#'+col,outline='white',width=5)
- p.polygon([(276,303),(276,395),(360,349)],fill='#102b6c')
- p.text((320,618),'100M',font=font(138),fill='#ffce55',anchor='mm')
- texture('award',im)
 register()
 
+def facets(name,triangles):
+ pos=[];nor=[]
+ for a,b,c in triangles:
+  n=unit(np.cross(b-a,c-a))
+  pos.extend((a,b,c));nor.extend((n,n,n))
+ geo(name,pos,nor,[(0,0)]*len(pos),list(range(len(pos))))
+
+def ring(w,h,r,z):
+ points=[]
+ for i,(cx,cy) in enumerate([(w-r,h-r),(-w+r,h-r),(-w+r,-h+r),(w-r,-h+r)]):
+  for j in range(6):
+   a=(i+j/5)*pi/2
+   points.append(np.array([cx+r*cos(a),cy+r*sin(a),z]))
+ return points
+
+def join(a,b):
+ for i in range(len(a)):
+  yield a[i-1],a[i],b[i]
+  yield b[i],b[i-1],a[i-1]
+
+def cut_award():
+ # Five polished steps around the mirror face. The inset has its own pavilion and crown.
+ loops=[ring(*args) for args in [(1.21,.80,.26,-.24),(1.34,.91,.31,-.12),(1.34,.91,.31,.06),
+         (1.27,.84,.31,.15),(1.13,.723,.21,.25),(.98,.618,.19,.27)]]
+ tris=[]
+ for a,b in zip(loops,loops[1:]):tris.extend(join(a,b))
+ for i in range(24):
+  tris.append((loops[0][i],loops[0][i-1],np.array([0,0,-.24])))
+  tris.append((loops[-1][i-1],loops[-1][i],np.array([0,0,.27])))
+ facets('silver',tris)
+ base=np.array([[-.44,-.55,0],[.618,0,0],[-.44,.55,0]])
+ def bevel(s,z):
+  return [((1-k)*base[i]+k*base[(i+1)%3])*s+[.06,0,z] for i in range(3) for k in (.054,.5,.946)]
+ facets('socket',list(join(bevel(1.16,.275),bevel(1.055,.335))))
+ rim=bevel(1.044,.33)
+ crown=bevel(.69,.485)
+ for i in range(1,9,3):crown[i][2]+=.052
+ gem=list(join(rim,crown))
+ for i in range(9):gem.append((crown[i-1],crown[i],np.array([-.035,0,.565])))
+ facets('ruby',gem)
+cut_award()
+
 def award(m):
- box(m,2.01,2.32,.19,GOLD)
- flat(m@T(0,0,.10),1.95,2.25,'award')
+ draw('silver',m,'ffffff','',4)
+ draw('socket',m,'555267','',4)
+ draw('ruby',m,'ff1236','',5)
 
 def popper(m,dud=0):
  cyl(m,.66,1.63,.66,'ff3e55')

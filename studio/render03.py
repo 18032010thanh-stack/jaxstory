@@ -56,11 +56,11 @@ def finish(im,f):
    rect=cv2.boxPoints(((x,y),(rng.uniform(6,17),rng.uniform(22,52)),j*63+dt*461))
    cv2.fillConvexPoly(im,np.int32(rect),ImageColor.getrgb('#'+COLORS[j%6]),cv2.LINE_AA)
   confetti(im,f-144)
- for peak,mag in [(214,24),(281,29),(464,21),(677,30),(776,25),(924,43),(1068,31)]:
+ for peak,mag in [(214,24),(258,26),(418,21),(528,21),(677,30),(776,25),(924,43),(1068,31)]:
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
  if f<53:stamp(im,title,0,31,1-ease((f-42)/10))
  return im
-SAMPLES=[0,18,34,54,68,84,111,145,173,201,224,254,287,322,354,385,408,423,433,450,463,468,492,514,545,571,589,608,630,651,677,713,758,776,795,820,844,861,881,923,924,942,975,1006,1057,1071,1085,1133]
+SAMPLES=[0,34,84,111,145,173,201,224,253,258,270,292,294,309,327,338,339,354,375,379,395,408,417,418,432,453,478,492,505,527,535,553,588,630,651,677,713,776,844,861,881,923,924,975,1006,1057,1085,1133]
 def run():
  preview='--sample' in sys.argv
  setup(W);portrait_icons()
@@ -82,7 +82,7 @@ def run():
    k=SAMPLES.index(f);thumb=Image.fromarray(im).resize((216,384),Image.Resampling.LANCZOS)
    ImageDraw.Draw(thumb).text((3,1),str(f),font=font(16),fill='white',stroke_fill='black',stroke_width=2)
    sheet.paste(thumb,(216*(k%8),384*(k//8)))
-   if f in [201,463,545,651,677,776,844,861,881,923,924,1085]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
+   if f in [270,309,354,395,432,505,527,588,651,677,776,844,861,881,923,924,1085]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
   if not preview:proc.stdin.write(im.tobytes())
   if f%100==0:print(f,round(time.monotonic()-start,2))
  if not preview:

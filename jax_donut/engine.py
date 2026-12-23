@@ -48,6 +48,21 @@ void main(){
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
  if(kind==1.){f=vec4(c,1);return;}
+ if(kind>=4.){
+  vec3 ray=reflect(-v,n);
+  float k=ray.y+.45*ray.x;
+  float strip=abs(fract((ray.x+.35*ray.y)*1.47)-.5);
+  float glare=1.-smoothstep(.03,.12,strip);
+  float glint=pow(max(dot(ray,normalize(vec3(-.27,.54,.82))),0.),62.);
+  vec3 silver=mix(vec3(.15,.14,.21),vec3(.96,.96,.99),.48+.43*sin(8.*k+1.));
+  silver+=.32*glare+.18*glint;
+  if(kind==4.)f=vec4(col*silver,1.);
+  else {
+   float red=.61+.32*sin(10.*k+2.)+.28*glare;
+   f=vec4(vec3(red+.16,.012+.04*red,.068+.075*red)+vec3(.66,.25,.22)*glint,1.);
+  }
+  return;
+ }
  vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
  float d=dot(n,l);float shade=1.;
  if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
