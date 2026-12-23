@@ -24,4 +24,3 @@ def check(root):
     assert all(a<b for a,b in zip(counts,counts[1:])) and counts[0]<1000000<counts[-1]
     print('Verified 38 seconds and live growth to',counts[-1])
 if __name__=='__main__':check(Path(sys.argv[1]))
-

@@ -179,4 +179,3 @@ def frame(f):
     if f<198:opening(f,u)
     else:ending(f,u)
     return render()
-

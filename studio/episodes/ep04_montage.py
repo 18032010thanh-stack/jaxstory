@@ -271,4 +271,3 @@ def montage(f,u):
     cv2.circle(im,(66,1014),15,(249,44,62) if f%30<23 else (255,219,170),-1,cv2.LINE_AA)
     cv2.putText(im,'REC',(94,1029),cv2.FONT_HERSHEY_DUPLEX,1.3,(255,255,255),3,cv2.LINE_AA)
     return im
-

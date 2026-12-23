@@ -1,5 +1,6 @@
 """Finishing pass for Last Take, including the original lower prompt."""
 from episodes.ep04 import *
+from episodes.ep04 import frame as raw_frame
 from library.subscribe import bottom_prompt,overlay,stamp
 
 def heading(s):
@@ -21,13 +22,18 @@ def comment(text,color):
     p.text((79,38),text,font=font(27),anchor='lm',fill='#281738')
     return overlay(im)
 
-def finish(im,f):
-    if f<30:stamp(im,title,0,95,1-phase(f,23,30))
+def frame(f):
+    # Audience comments belong to the shot. Keep the prompt independently replayable.
+    im=raw_frame(f)
     if CLICK<=f<REVEAL:
         for i,(word,c) in enumerate([('Go Jax!','#ee3654'),('I subscribed!','#2284de'),('Keep going!','#ae40f6'),('Love this!','#039d87')]):
             k=f-CLICK-6*i
             if k>=0:
                 stamp(im,comment(word,c),16 if i%2==0 else 702,398+172*(i%2)+255*(i//2)-int(k*3),phase(k,0,5))
+    return im
+
+def finish(im,f):
+    if f<30:stamp(im,title,0,95,1-phase(f,23,30))
     bottom_prompt(im,f,CLICK,REVEAL)
     if 928<=f<984 or f>=1091:
         rng=random.Random(34)
@@ -40,4 +46,3 @@ def finish(im,f):
     for hit,v in [(82,32),(103,22),(269,46),(647,43),(928,37),(984,28),(1030,42)]:
         if hit<=f<hit+5:im=cv2.convertScaleAbs(im,beta=v*(1-(f-hit)/5))
     return im
-

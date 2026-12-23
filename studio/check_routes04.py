@@ -14,4 +14,3 @@ def verify():
     assert np.linalg.norm(np.diff(p,axis=0),axis=1).max()<.6
     Path('../out/routes.json').write_text(json.dumps(dict(phones=distances,low=float(p[:,1].min()))))
 if __name__=='__main__':verify()
-
