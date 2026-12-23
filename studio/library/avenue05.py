@@ -120,6 +120,9 @@ def canyon(full=True):
                     if i in (0,-1,-2):
                         lit_sign(k@T(0,1.686,0)@Y(-s*14),.611,.146,['METRO','PARK','24 H'][abs(i)],'154b52')
     if not full:return
+    # The street narrows on the far side of the crossing.
+    box(T(1.713,.029,-1.205),2.027,.064,4.391,'d0d0cd','concrete_pavers_02',2,False)
+    box(T(.704,.032,-1.205),.058,.073,4.396,'bec0c6')
     for i in range(-7,8):box(T(i*.233,.014,1.69),.145,.004,.564,'e2dfd2','',0,False)
     for x in (-1,1):box(T(.826*x,.006,2.22),1.63,.009,.078,'eee9dc')
     for x in (-1,1):
@@ -176,3 +179,15 @@ def city_cars(f):
         kit(('van','sedan-sports','police')[j%3],T(.391 if j%2 else 1.339,.005,z)@S(.294),f*47)
     ball(T(.616,.003,car_z(f)),.565,.02,1.03,'191a27')
     cab(T(.616,.006,car_z(f))@S(.341),f*65)
+
+
+def commuters(f):
+    # The left pavement remains clear of the shoe. Stagger strides and a glance up.
+    for i,(code,z,walkdir,x) in enumerate([('fan4',1.03,1,-2.236),('fan1',-1.8,-1,-2.24),
+                                          ('fan3',-2.82,1,-2.132),('fan8',-5.99,1,-2.331)]):
+        stop=phase(f,37+3*i,51+3*i)
+        step=sin(f*.319+i*2.5)*(1-stop)
+        travel=.016*min(f,51+i*3)
+        m=T(x,.359+abs(step)*.011,z+walkdir*travel)@Y((0 if walkdir==1 else 180)+walkdir*59*stop)@S(.099)
+        actor(code,m,'wow' if stop>.5 else 'smile',sit=False,leg=31*step,nod=-31*stop,
+              turn=walkdir*24*stop,arms=(13-23*step,12+23*step+53*stop))

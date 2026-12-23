@@ -68,7 +68,7 @@ RATIO=.34
 BASE=.22
 CENTER=1.715
 HIT=69
-def skyline(root,full,cut=False,clear=False):
+def skyline(root,full,cut=False,clear=False,workbench=False):
     if full:sky()
     length=6 if full else 2
     box(root@T(0,-.088,0),25,.164,36 if full else 18,'728897')
@@ -78,6 +78,7 @@ def skyline(root,full,cut=False,clear=False):
         for i in range(-length,3):
             z=i*3.6
             if cut and abs(i)<3:
+                if workbench and s<0 and i in (-1,0):continue
                 if i==2 or (i==-1 and s>0) or (i==0 and s>0):continue
                 kit('building-c',root@T(5.41*s,.01,z)@Y(-90*s)@S(2.09,1.87 if i<=0 else 2.62,2.11))
                 continue
@@ -220,7 +221,7 @@ def model(f,broken=True,cut=False):
     """True shows the wreck, False seats the intact hotel, None clears its lot for assembly."""
     board()
     root=T(0,BASE,0)@S(RATIO)
-    skyline(root,False,cut)
+    skyline(root,False,cut,workbench=broken is not True)
     # Keep the opening double centre lines and glass facades on the physical miniature.
     from library.avenue05 import exterior,streetscape
     streetscape()

@@ -6,6 +6,7 @@ def downtown(f):
     canyon()
     wreck(I,f)
     city_cars(f)
+    commuters(f)
     if f>=40:
         b=boot(f)
         shoe(b)
@@ -202,7 +203,7 @@ def bench(f,u):
             tread(CHASSIS)
             barrel(prop_pose(f))
             paper(T(-.96,.304,-.178)@Z(90)@S(.47))
-            camera((-.143,1.11-.26*a+.15*b,-.621),2.48-.294*u,-67,3+3*u,0,.872)
+            camera((-.108,1.018-.228*a+.124*b,-.558),2.12-.264*u,-60,9+3*u,0,1.02)
     else:
         # A practical low-angle camera and a miniature actor on the real board.
         z=-.659+1.551*u
@@ -320,7 +321,7 @@ def poster():
     texture('poster05',page)
 
 def audience_screen(f):
-    # The cut starts on Ace's actual display. Rotate the phone into view as they laugh.
+    # Match cut from the red nose to the same gag on the display.
     scene=payoff(693+min(34,f-731),phase(f,731,769))
     im=Image.fromarray(scene).resize((486,864),Image.Resampling.LANCZOS)
     page=Image.new('RGB',(516,992),'#fffcef')
@@ -349,23 +350,23 @@ def crowd(f,u):
         s=phase(f,736+lag,750+lag)
         w=s*sin((f+lag)*.51)
         m=T(x,3.023+.073*w,(-1.61 if x else .41))@Y(-x*6)
-        a=74+4*sin(f*.19+j)+11*s
-        show=phase(f,736+lag,750+lag)
+        a=71+4*sin(f*.19+j)+7*s
+        show=phase(f,731+lag,748+lag)
         side=1 if x>0 else -1
         hand=arm(m,side,a,31)
         q=hand@T(0,-1.017,0)@X(a)@Y(31*side)@T(-.083*side,.06,.196)
         # Hold the phone by its lower edge, turning the lit side towards camera.
-        p=q@Y(169*(1-show)+7*sin(.29*f+j)*s)@X(-5)@Z(-4+8*w)
+        p=q@Y((18 if who=="c" else 151)*(1-show)+6*sin(.29*f+j)*s)@X(-5)@Z(-4+7*w)
         other=arm(m,-side,26+72*s+14*w,-8)
         actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=side*13*(1-s)-4*x*s,
               nod=18-26*s+7*w,arm_pose={0:hand,1:other} if side<0 else {0:other,1:hand})
         viewer_phone(p,.967,'view05')
         if who=='c':anchor=p[:3,3]
     if f<740:
-        camera(anchor,1.067+.17*phase(f,730,740),167,4,0,1.479)
+        camera(anchor,.848+.927*phase(f,730,740),13,4,0,.804)
     else:
         r=phase(f,739,765)
-        camera((-.34+.34*r,4.066-.246*r,.531),4.06+6.83*r+.18*u,0,1,0,1.383)
+        camera((-.34+.34*r,4.066-.246*r,.531),3.226+6.79*r+.18*u,0,1,0,1.327)
 
 def feed(f,u):
     m=T(0,3.031,.88)
