@@ -153,6 +153,19 @@ def facade(angle):
  box(T(10.5,.027,6.18),8.99,.041,1.87,'206a81')
  for j in range(2):box(T(10.5,.054,5.47+j*1.41),8.92,.014,.09,'fff4cb')
 
+def foyer(t):
+  box(T(7,-.12,-4.58),34,.22,19.5,'d5ae84','wood',2,False)
+  for s in [-1,1]:
+   box(T(10.5+s*9.58,9,4.74),10.17,19,.19,'7354a5')
+   box(T(10.5+s*9.58,1.25,4.59),10.17,2.5,.23,'265b82')
+   box(T(10.5+s*9.58,2.48,4.39),10.17,.15,.16,'a7eaff')
+   for j in range(3):balloon(T(10.5+s*(5.41+.53*j),1.46+j*1.29+.16*sin(5*t+j),3.32),['ff486b','34dbfe',GOLD][j],1.55)
+  box(T(10.5,13.17,4.75),9.15,9.38,.15,'7354a5')
+  box(T(10.5,8.56,4.63),10.14,.38,.23,'ffefd8')
+  for x in [5.94,15.06]:box(T(x,4.31,4.58),.39,8.54,.44,'ffefd8')
+  box(T(10.5,.025,1.46),7.58,.04,7.04,'e24857')
+  for x in (6.94,14.06):box(T(x,.053,1.46),.14,.03,7.04,'ffd890')
+
 def through_door(f):
  # The cast shares one world-space path across every reverse angle.
  t=f/30
@@ -166,23 +179,14 @@ def through_door(f):
   play('cry_on_floor',t,T(0,.04,.71),loop=True)
   hat(T(-1.51,.57,2.09)@Z(103));popper(T(1.58,.39,2.01)@Z(-90))
  else:
-  box(T(7,-.12,-4.58),34,.22,19.5,'d5ae84','wood',2,False)
-  for s in [-1,1]:
-   box(T(10.5+s*9.58,6,4.74),10.17,13,.19,'7354a5')
-   box(T(10.5+s*9.58,1.25,4.59),10.17,2.5,.23,'265b82')
-   box(T(10.5+s*9.58,2.48,4.39),10.17,.15,.16,'a7eaff')
-   for j in range(3):balloon(T(10.5+s*(5.41+.53*j),1.46+j*1.29+.16*sin(5*t+j),3.32),['ff486b','34dbfe',GOLD][j],1.55)
-  box(T(10.5,9.89,4.75),9.15,2.82,.15,'7354a5')
-  box(T(10.5,8.56,4.63),10.14,.38,.23,'ffefd8')
-  for x in [5.94,15.06]:box(T(x,4.31,4.58),.39,8.54,.44,'ffefd8')
-  box(T(10.5,.025,1.46),7.58,.04,7.04,'e24857')
-  for x in (6.94,14.06):box(T(x,.053,1.46),.14,.03,7.04,'ffd890')
+  foyer(t)
  # The creator stops to wait for the door, then walks inside.
  r=travel(379,427);enter=travel(540,592)
  x=-3.39+13.89*(.62*r+.38*ease(r))
  z=9.24+.54*r-10.96*enter
- walk('c',x,z,109+71*step(396,428),t,max(1-step(414,431),step(539,546)),4*sin(t*6),'wow' if 517<f<537 else 'smile')
- walk('n',x-4.28+2.71*r,11.24+1.01*r-6.05*step(560,591),126+54*r,t+.12,max(1-step(421,437),step(555,591)))
+ if not 431<=f<462:
+  walk('c',x,z,109+71*step(396,428),t,max(1-step(414,431),step(539,546)),4*sin(t*6),'wow' if 517<f<537 else 'smile')
+  walk('n',x-4.28+2.71*r,11.24+1.01*r-6.05*step(560,591),126+54*r,t+.12,max(1-step(421,437),step(555,591)))
  if f>=431:
   for s,who in [(-1,'b'),(1,'a')]:
    r=travel(454,512)
@@ -190,8 +194,8 @@ def through_door(f):
    jog=step(450,462)*(1-step(502,513))
    stride=sin(16*t+s)*jog
    # From near the board, through the two door leaves, to either side of Ace.
-   cx=4.1+6.4*step(453,488)+s*(2.02+1.59*step(494,517)+1.44*step(535,550))
-   cz=-2.2+11.1*r+1.51*step(536,554)
+   cx=4.1+6.4*step(451,479)+s*(2.02+1.59*step(494,517)+1.44*step(535,550))
+   cz=-1.18+10.08*travel(472,512)+1.51*step(536,554)
    yaw=78-78*step(458,489)-s*67*step(499,518)
    m=T(cx,3.07+.24*abs(stride)+.043*sin(t*10),cz)@Y(yaw)
    lift=step(498,514)*(1-step(537,554))
@@ -203,10 +207,10 @@ def through_door(f):
  elif f<462:
   # Look back toward the room before matching the running direction.
   v=step(431,462)
-  camera((4.11+.72*v,3.97,-1.32),7.4+.54*v,31+9*v,8,-3+5*v)
+  camera((4.11+1.63*v,3.97,-.78),7.69+.88*v,19+14*v,8,-3+5*v)
  elif f<510:
   r=travel(462,510)
-  camera((7.74+2.74*step(462,490),4.12,1.72+4.74*r),10.62-1.97*r,168+12*step(462,491),13-8*r)
+  camera((7.87+2.63*step(462,483),4.12,1.72+4.74*r),12.47-3.81*r,174+6*step(462,491),13-8*r)
  elif f<540:
   v=step(510,540)
   camera((10.5,3.74,9.25),9.94-1.98*v,176+8*v,8-5*v,-3+5*v)
@@ -226,6 +230,7 @@ def exterior(f,i,t,u):
   play('cry_on_floor',t,T(0,.04,.71),loop=True)
   hat(T(-1.51,.57,2.09)@Z(103));popper(T(1.58,.39,2.01)@Z(-90))
   facade(91*ease((u-.38)/.58) if i==11 else 0)
+  box(T(0,16,-5.2),30,6,.39,"392a75")
   if i!=9:tree(-14.9,12.31);tree(15.4,12.33)
   if i==9:
    stop=ease((u-.62)/.36)

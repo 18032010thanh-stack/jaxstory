@@ -4,7 +4,7 @@ from library.actions import *
 from library.party_room import *
 from library.creator import award,popper,share_screen
 from library.poses import play
-from library.street import exterior,through_door
+from library.street import exterior,through_door,city,facade,foyer,walk
 
 def party(t,lift,mood,dud=0):
  m=T(-.46,3.065+.045*sin(10*t),.61)@Z(3*sin(8*t))
@@ -41,10 +41,13 @@ def frame(f):
  u=(f-CUTS[i])/(CUTS[i+1]-CUTS[i]);v=ease(u)
  if 379<=f<591:return through_door(f)
  if 8<=i<=10:return exterior(f,i,t,u)
- room_set(t)
+ if i==13:
+  city(t);facade(92);foyer(t)
+  walk('n',8.93,6.2,180,t,.04)
+ else:room_set(t)
  n,progress=screens(f)
  pulse=max(0,1-min(abs(f-b) for b in BELLS+[214])/6)
- board(t,n,201<=f<238,progress,pulse,100)
+ if i!=13:board(t,n,201<=f<238,progress,pulse,100)
  w=sin(t*10)
  if i==0:
   party(t,.16+.68*ease(f/32)+.12*pulse,'happy' if f<37 else 'wow')
@@ -76,10 +79,11 @@ def frame(f):
  elif i==13:
   # Ace lifts the award into the light. It tilts away from his hands.
   slip=ease((u-.67)/.33)
-  m=T(0,3.04+.04*w,.54)
+  entrance=T(10.5,0,-.97)@Y(180)
+  m=entrance@T(0,3.04+.04*w,.2*v)
   actor('c',m,'smile' if u<.68 else 'panic',arm_pose=grip(m,66+6*v),sit=False)
-  award(T(0,2.95+.28*v-.46*slip,2.18+.14*slip)@Y(-24+39*v-15*slip)@Z(6-25*slip)@S(.78))
-  camera((0,3.49-.62*v,2.2),3.97-1.47*v,4-9*v,5,-1+3*v)
+  award(entrance@T(0,2.95+.28*v-.46*slip,1.64+.24*v+.16*slip)@Y(-24+39*v-15*slip)@Z(6-25*slip)@S(.78))
+  camera((10.5,3.49-.62*v,-2.7-.27*v),4.89-2.38*v,184-9*v,5,-1+3*v)
  elif i==14:
   # The award falls towards camera. The rescue enters from the left.
   travel=ease((u-.36)/.64)
