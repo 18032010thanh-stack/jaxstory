@@ -33,7 +33,7 @@ def frame(f):
     return im
 
 def finish(im,f):
-    if f<30:stamp(im,title,0,95,1-phase(f,23,30))
+    if f<25:stamp(im,title,0,95,1-phase(f,19,25))
     bottom_prompt(im,f,CLICK,REVEAL)
     if 928<=f<984 or f>=1091:
         rng=random.Random(34)
@@ -43,6 +43,6 @@ def finish(im,f):
             if 173<x<907 and 263<y<1625:continue
             corners=cv2.boxPoints(((x,y),(rng.randrange(6,17),rng.randrange(19,43)),f*9+_))
             cv2.fillConvexPoly(im,np.int32(corners),rng.choice([(255,67,82),(255,201,47),(86,243,229),(255,252,235)]),cv2.LINE_AA)
-    for hit,v in [(82,32),(103,22),(269,46),(647,43),(928,37),(984,28),(1030,42)]:
+    for hit,v in [(269,19),(647,13),(928,37),(984,28),(1030,42)]:
         if hit<=f<hit+5:im=cv2.convertScaleAbs(im,beta=v*(1-(f-hit)/5))
     return im

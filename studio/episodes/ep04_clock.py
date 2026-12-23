@@ -1,12 +1,11 @@
 """The last take. All boundaries in frames at 30 Hz."""
 from bisect import bisect_right
 LOAD, CLICK, REVEAL, END = 848, 885, 928, 1140
-CUTS = [0,30,54,76,92,118,142,169,198,
+CUTS = [0,25,43,78,120,165,198,
         228,264,311,346,385,423,452,514,556,608,647,681,722,752,
         787,819,848,928,951,984,1010,1045,1091,END]
-NAMES = """zero_club zero_insert double_boast swipe tumble towering_laughter
-pick_up resolve game_night slurp dragon_breath late_shift juggling unbox
-beat_the_clock seesaw try_47 chef splash playback upload uploaded
+NAMES = """zero_subs face_to_face double_boast ridicule walk_past resolve game_night slurp dragon_breath orange_toss basket speed_chop
+beat_the_clock bottle_flip try_47 chef splash playback upload uploaded
 next_day closing_in hidden_phone subscribe_loading reveal past_one_million
 disbelief butterfingers retreat still_climbing""".split()
 assert len(NAMES)+1 == len(CUTS)

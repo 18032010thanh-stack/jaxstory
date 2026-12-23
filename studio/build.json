@@ -1,7 +1,24 @@
 {
   "spec": "ep04",
-  "mode": "auto",
+  "mode": "preview",
   "workers": 2,
-  "shots": [],
+  "shots": [
+    "zero_subs",
+    "face_to_face",
+    "double_boast",
+    "ridicule",
+    "walk_past",
+    "resolve",
+    "next_day",
+    "closing_in",
+    "hidden_phone",
+    "subscribe_loading",
+    "reveal",
+    "past_one_million",
+    "disbelief",
+    "butterfingers",
+    "retreat",
+    "still_climbing"
+  ],
   "release": false
 }
