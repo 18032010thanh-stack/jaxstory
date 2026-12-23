@@ -71,12 +71,12 @@ def bully(f,s):
     poke=phase(f,79,96)*(1-phase(f,109,126))
     laugh=phase(f,88,100)*(1-phase(f,108,117))
     q=T(x,3.012+.064*abs(w),z)@Y(180+lean*(29 if s<0 else 43))@X(5*lean)
-    angle=30+57*lift+2*w
+    angle=30+57*lift+2*w-36*lean
     outer=arm(q,-s,angle,16+13*lean)
     point=arm(q,s,25+51*poke+20*w,15*poke if s<0 else -12*poke)
     # One brief mocking imitation before the pair bursts out laughing.
     face='sad' if s<0 and 79<=f<96 else 'laugh' if f>=51 else 'cool' if s>0 else 'smile'
-    actor(who,q,face,sit=False,turn=9+22*lean,nod=4*poke-12*laugh+1.3*w,leg=30*w,
+    actor(who,q,face,sit=False,turn=9+7*lean,nod=4*poke-12*laugh+1.3*w,leg=30*w,
           arm_pose={int(s<0):outer,int(s>0):point})
     phone(outer@T(0,-1.065,0)@X(angle)@Y(4*s),100 if s>0 else 1000,CAST[who],w=1.07)
 
@@ -97,7 +97,7 @@ def opening(f,u):
     elif f<43:camera((.19,3.57,4.54),10.76-.21*u,180,4,0,.51)
     elif f<78:camera((2.26,3.58,taunt_pos(f,1)[1]-.81),8.98-.36*u,180,-4,0,.81)
     elif f<97:camera((-.34,3.18,2.25),12.08-.35*u,-56,4,0,.71)
-    elif f<120:camera((2.07,4.06,4.19),6.18-.29*u,203,-11,0,.77)
+    elif f<120:camera((2.07,4.06,4.19),7.25-.29*u,188,-10,0,.77)
     elif f<165:camera((-.31-.69*u,3.52,0),9.49-1.24*u,1,3,0,.73)
     else:camera((JX,4.25,.59),3.54-.57*u,1,-5,0,.73)
 
@@ -143,7 +143,7 @@ def ending(f,u):
             a=61+1.1*sin(.113*f)
             hand=arm(m,1,-a,-42)
             actor('j',m,'smile',turn=21,arm_pose={1:hand},sit=False)
-            display(hand@T(0,-1.16,0)@X(-a)@Y(138),pct or 0,'Jax','live_load' if f>=LOAD else 'stats')
+            display(T(0,0,-.47)@hand@T(0,-1.16,0)@X(-a)@Y(138),pct or 0,'Jax','live_load' if f>=LOAD else 'stats')
         else:
             angle=68+.6*sin(f*.123)
             actor('j',m,'wink' if 1100<=f<1120 else 'happy',turn=6*(1-phase(f,1090,1115)),
@@ -152,7 +152,7 @@ def ending(f,u):
     if f<787:camera((2.26,3.61,rival_pos(f,1)[1]-.97),8.98-.36*u,180,-2,0,.77)
     elif f<819:camera((.24,3.46,2.99),10.77-.35*u,180,4,0,.59)
     elif f<848:camera((JX+.29,3.32,-.68),5.05-1.69*u,180,0,0,.68)
-    elif f<928:camera((JX+.48,2.98-.67*phase(f,849,883),-1.14),2.69-.67*ease(u*1.58),180,0,0,.55)
+    elif f<928:camera((JX+.48,2.98-.67*phase(f,849,883),-1.60),2.69-.67*ease(u*1.58),180,0,0,.55)
     elif f<951:camera((JX,3.16,1.55),1.83+.082*u,0,1,0,.58)
     elif f<984:camera((JX,3.83,1),3.49+.79*u,6-11*u,-9,0,.71)
     elif f<1010:camera((2.23,4.01,5.67),8.36-.46*u,187,1,0,.81)
