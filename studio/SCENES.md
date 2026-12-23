@@ -11,7 +11,7 @@ python studio/templates/original.py studio/templates/original.example.json --out
 python studio/check_original.py
 ```
 
-Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. It checks an opening bullying beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 43 click frames immediately before the reveal. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
+Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. It checks an opening bullying beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. Use the full recording at 1.5x with rapid=True for current work. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
 
 Declare each set in the scene file, for example `"sets": {"plaza": ["studio/library/surfaces/"], "hall": []}`. A directory ends in a slash. List tracked art under every set that depends on it. A new set name still needs actual geometry, lighting, camera and routes. When uncertain, leave artwork unscoped so all shots refresh. Empty lists are valid. New goals use a fitted number plaque in library.party_room.goal. The original 10 and 100 keep their balloon layout.
 
@@ -20,7 +20,7 @@ Move the episode files into episodes/ only when the adapter, checks and assets a
 ## Make an edit
 
 1. Work from the current studio/jax-series revision. Keep the render/studio branch for Actions cache visibility. Merge the studio branch into it before starting a new production. Keep the delivery file separate from source.
-2. Edit a named shot, its layer, or the mix. Use a zero-based frame range with an exclusive end. The adjacent ranges must reproduce the episode clock exactly. Put a numeric `zoom` (1.0 is unchanged) or a three-number `target_shift` in a shot to adjust its framing. EP03 V2.1 has `camera_drop` in subscribe_loading. The opening heading belongs to subscriber_goal in EP03 V2.1 and lockout in EP04. Keep the lower button in library/subscribe.py.
+2. Edit a named shot, its layer, or the mix. Use a zero-based frame range with an exclusive end. The adjacent ranges must reproduce the episode clock exactly. Put a numeric `zoom` (1.0 is unchanged) or a three-number `target_shift` in a shot to adjust its framing. EP03 V2.1 has `camera_drop` in subscribe_loading. EP05 V3 stores its premiere title in premiere.overlay.heading. A rename also affects the edit monitor and phone artwork. The opening heading belongs to subscriber_goal in EP03 V2.1 and lockout in EP04. Keep the lower button in library/subscribe.py.
 3. Set mode in build.json. Run `python studio/produce.py --check` and `python studio/check_scenes.py`. Commit the edit and push to render/studio. A push to studio/jax-series runs library checks only.
 4. Check the build summary. Inspect the changed contact sheet in verified-build, plus any flagged frames. Use the published hash or artifact digest instead of transferring a master twice. Retain changes in the studio branch after validation.
 
@@ -68,3 +68,9 @@ python studio/history/production.py example_edit code_ready
 ```
 
 See [optional n8n monitoring](automation) for an on-demand status check. Record real request, code_ready, submitted, completed, published and delivered timestamps in production.jsonl if measuring total turnaround. Never infer writing time from runner timestamps. Use Actions metrics for the build itself. History groups full, scene, overlay, audio, preview and reuse jobs separately. It excludes failed runs from estimates. Estimates with one sample are observations, not guarantees.
+
+## Delegated review
+
+For a commissioned batch, preview the critical images first. Fix overlaps, inspect the actual moving subject on both sides of each transition and continue without a per-cut owner gate. Use Actions for the heavy work. Keep a single scope for each explicit edit. Keep source, temporary artifact and delivery commit distinct.
+
+After downloading the verified build, run `python studio/postflight.py ep05 path/to/extracted-artifact` with the active episode ID. The report checks the master digest, named segments, contact coverage, adjacent frames, route evidence where applicable and episode-specific checks. Inspect the review sheet against the story. Register the shot uses, notes and verified direct download before starting another episode. Keep actual owner approvals separate from delegated decisions.

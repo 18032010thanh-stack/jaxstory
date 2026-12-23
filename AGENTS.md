@@ -10,3 +10,5 @@ These instructions apply to this repository. Read [the handoff](HANDOFF.md) and 
 - Search the catalog, usage records and existing set code before creating assets. Preserve IDs, source credits and original placements. Verify changed shots and physical contacts visually on Actions output.
 - Keep heavy processing on free GitHub Actions runners. Use free, appropriately licensed assets. Never commit credentials, private logs or unrequested source footage.
 - Preserve approved episodes and the locked cast. Review only new or changed shots, contacts, cut boundaries and flagged exceptions. Keep automatic technical checks. Publish only when the user requests delivery.
+
+- For an explicitly delegated batch, follow the current self-review rules in studio/series.json and studio/SCENES.md. Once the handoff has been approved, do not ask for a separate decision between commissioned episodes. Log studio review separately from owner approval. Update the library between cuts.

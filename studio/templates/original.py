@@ -50,14 +50,16 @@ def compile_plan(brief):
         raise ValueError('Include one loading and one reveal')
     i=beats_by_name.index('loading')
     load,reveal=cuts[i:i+2]
-    if beats_by_name.index('reveal')!=i+1 or reveal-load<=43:
-        raise ValueError('Loading must reach 99% before 43 click frames, then cut to reveal')
+    window=brief.get('click_frames',29)
+    if type(window) is not int or window not in (29,43):raise ValueError('Unsupported click window')
+    if beats_by_name.index('reveal')!=i+1 or reveal-load<=window:
+        raise ValueError('Loading must reach 99% before the click run, then cut to reveal')
     scenes[beats[i]['name']]['overlay']={'subscribe':True}
     suffix=episode[2:]
     spec=dict(episode=episode,renderer='render'+suffix,mix='mix'+suffix,checker='check_'+episode,
               routes='check_routes'+suffix,contacts=sorted(set(contacts)),sets=brief['sets'],scenes=scenes)
     return dict(status='draft',story=brief,spec=spec,cues=cues,usage=uses,
-                clock=dict(CUTS=cuts,END=cuts[-1],LOAD=load,CLICK=reveal-43,REVEAL=reveal))
+                clock=dict(CUTS=cuts,END=cuts[-1],LOAD=load,CLICK=reveal-window,REVEAL=reveal))
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)

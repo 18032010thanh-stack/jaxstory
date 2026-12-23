@@ -1,29 +1,62 @@
 {
   "approved_through": "EP04 V3.1",
-  "next_episode": "EP05",
-  "review_cut": "EP05 V2 · Zero Budget. Awaiting feedback.",
+  "next_episode": "EP06",
+  "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
-  "profile": {"width":1080,"height":1920,"fps":30,"audio_hz":44100,"spoken_dialogue":false},
+  "profile": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio_hz": 44100,
+    "spoken_dialogue": false
+  },
   "locked_cast": {
-    "Jax":"j / original Drive hair and blue outfit",
-    "Mimi":"a / red cap and green hoodie",
-    "Ziggy":"b / pink hair, red-blue glasses, yellow hoodie"
+    "Jax": "j / original Drive hair and blue outfit",
+    "Mimi": "a / red cap and green hoodie",
+    "Ziggy": "b / pink hair, red-blue glasses, yellow hoodie"
   },
   "wardrobe": "Keep EP01 faces, hair, outfits, colors and scale until explicitly changed. A removable party hat is a story prop.",
-  "recurring_guests": {"Theo":"n / silver hair, headset, dark jacket","Ben":"k / cyan hair and varsity jacket","Ace":"c / dark hair, gold sunglasses and pendant"},
+  "recurring_guests": {
+    "Theo": "n / silver hair, headset, dark jacket",
+    "Ben": "k / cyan hair and varsity jacket",
+    "Ace": "c / dark hair, gold sunglasses and pendant"
+  },
   "theme": "YouTube subscriber stories during the channel test",
-  "continuity":"Standalone episodes. Counts reset between stories. From EP04 the revealed subscriber count keeps rising through and beyond one million, with no plateau or reset.",
-  "music":"Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
-  "sound_design":"Write a fresh cue sheet and mix for each story from the isolated sound bank. Time reactions, effects, silence and stereo positioning to visible actions.",
-  "acting":"Reserve Jax’s confident smirk for an earned success. Let hurt, hesitation and focus read before the win.",
-  "motion":"Full shoulder-connected arms for taps. Keep button state, count and faces readable. Allow natural bounce for steps, laughter, impact and surprise. Scale it to the action.",
-  "story_expansion":{"from_episode":4,"positions":["beginning","middle","ending"],"combine_positions":true,"fixed_added_seconds":null,"max_total_seconds":40,"max_frames_at_30fps":1200},
-  "hook":"From EP04 open directly on bullying. Give each opening its own incident. Make the cause, reaction and eventual reversal readable without dialogue.",
-  "subscribe_prompt":"Always use library.subscribe.bottom_prompt below center at the original EP01 proportions. Keep the button, pointer and click rings together. Reframe the camera as needed. The goal or part of the TV may be cropped before moving the prompt.",
-  "compute":"All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
-  "asset_reuse":"Search the catalog and usage history before building. Preserve default placements when extracting reusable props. Record the source and rights of new assets.",
-  "production":"Use named shot templates and render/studio. Reuse verified streams. Prefer explicit audio, overlay or scenes mode for small edits. Build the full timeline only on first export or shared changes.",
-  "review":"Review new or changed shots, adjacent cuts, contacts and flagged exceptions only. Automatically check raw frames, full decode, audio, duration and delivery digest.",
-  "changes":"Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character."
+  "continuity": "Standalone episodes. Counts reset between stories. From EP04 the revealed subscriber count keeps rising through and beyond one million, with no plateau or reset.",
+  "music": "Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
+  "sound_design": "Write a fresh cue sheet and mix for each story from the isolated sound bank. Time reactions, effects, silence and stereo positioning to visible actions.",
+  "acting": "Reserve Jax\u2019s confident smirk for an earned success. Let hurt, hesitation and focus read before the win.",
+  "motion": "Full shoulder-connected arms for taps. Keep button state, count and faces readable. Allow natural bounce for steps, laughter, impact and surprise. Scale it to the action.",
+  "story_expansion": {
+    "from_episode": 4,
+    "positions": [
+      "beginning",
+      "middle",
+      "ending"
+    ],
+    "combine_positions": true,
+    "fixed_added_seconds": null,
+    "max_total_seconds": 40,
+    "max_frames_at_30fps": 1200
+  },
+  "hook": "From EP04 open directly on bullying. Give each opening its own incident. Make the cause, reaction and eventual reversal readable without dialogue.",
+  "subscribe_prompt": "From EP05 V3, use bottom_prompt with rapid=True. Keep the 530 px red button, white cursor and quick rings below center. Omit the strip beneath it and the colored footer on live subscriber screens.",
+  "compute": "All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
+  "asset_reuse": "Search the catalog and usage history before building. Preserve default placements when extracting reusable props. Record the source and rights of new assets.",
+  "production": "Use named shot templates and render/studio. Reuse verified streams. Prefer explicit audio, overlay or scenes mode for small edits. Build the full timeline only on first export or shared changes.",
+  "review": "Review new or changed shots, adjacent cuts, contacts and flagged exceptions only. Automatically check raw frames, full decode, audio, duration and delivery digest.",
+  "changes": "Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character.",
+  "click": {
+    "rate": 1.5,
+    "frames": 29,
+    "source": "One complete EP01 click_run played faster, with no slicing, extra pop or confirmation. Cut directly to the count."
+  },
+  "direction": "Spend detail on one readable gag and a motivated camera move. Match action and movement through the cut. For playback reveals keep one clock and follow the actual phone in 3D. Show a creator sharing the clip when it motivates the audience growth.",
+  "economy": "Choose compact sets and existing pieces first. Keep a consistent floor plan, street edges and prop anchors across scales. Use small free licensed details only where the framing benefits.",
+  "delegated_review": "When commissioned to self-review a batch, inspect changed frames and cuts, fix issues, verify the master, log the decision as studio-reviewed, refresh the catalog and continue within the requested batch. Do not claim owner approval or publish to social platforms.",
+  "visibility": "Allow natural overlap from hands, props and characters. Rebuild for visibility only if viewers cannot read the action, consequence or essential text.",
+  "studio_reviewed": {
+    "EP05": "Zero Budget V3"
+  }
 }

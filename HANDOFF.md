@@ -1,4 +1,4 @@
-# Jax Studio handoff · EP05 V2 for review
+# Jax Studio handoff · Studio-reviewed shorts
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
@@ -6,7 +6,9 @@
 
 ## Current state
 
-[EP05 V2 · Zero Budget](studio/episodes/ep05.md) is the first original story. [Download the review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89185424547dbbb9d7a6f369b8162a7f5e0d287a/JAX-EP05-V2-Zero-Budget-1080p.mp4) · [Validation record](studio/history/ep05_v2). The user chose the miniature-city premise. The cut awaits feedback. Preserve the four approved deliveries and distinguish this review from approval. EP04 V3.1 ended the reference phase.
+The owner approved the handoff and delegated review for this batch. Preserve the four owner-approved cuts below. EP04 V3.1 ended the reference phase. Read the latest brief before doing any more work.
+
+- [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -15,21 +17,15 @@
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [current request](studio/build.json) targets **ep05** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
+The [current request](studio/build.json) is the last production configuration. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
-## EP05 V2 review notes
+## EP05 V3 direction
 
-The user liked the miniature Jax riding the cannon and the paper rocket that gives Mimi a clown nose. Preserve both beats in any revision unless directed otherwise. The following changes respond to V1 feedback. The user has yet to assess them in V2.
+Keep miniature Jax on the cannon and the rocket that gives Mimi a red clown nose. Preserve the moving pullback to Ace and his visible share. Maintain one streetscape across scales with the hotel outside the road. See [V2 history](studio/history/ep05_v2/) and [V3 production notes](studio/episodes/ep05.md).
 
-| Time | What to check in the [V2 frames](studio/history/ep05_v2/review.jpg) and video |
-|---|---|
-| 0–3.5 s | Let the street read as a full-size city before revealing the board. The shoe enters around 1.4 s and meets the hotel at 2 s. The vehicles still have angular, stylized silhouettes that may give the scale away. |
-| 4 s | Ziggy presses the second tower inward with both hands. Check contact throughout the squeeze. |
-| 10 s | The portrait playback screen shows the stomp, timecode and progress bar. |
-| 13–16 s | Jax restores the same HOTEL in the same place before filming. The turret seats on the chassis and the little driver stays behind it. |
-| 22–26 s | Follow the shot from the muzzle to the red nose and confetti. All three bright phone screens must show the film as the camera pulls back. |
+## Delegated review
 
-Use the [shot notes](studio/episodes/ep05.md), [contact measurements](studio/history/ep05_v2/routes.json), [sound cues](studio/history/ep05_v2/audio.json) and [V1 archive](studio/history/ep05_v1) for comparison. The [episode record](studio/episodes/ep05.json) identifies the exact render source, delivery commit and checksum. The studio branch also includes the later verification records. Keep this review separate from the four approved masters. The next step is user feedback on V2. No further cut or episode has been requested.
+Use compact sets and small, readable gags. Keep the 530 px button and fast cursor with no strip. Use one complete click recording at 1.5× in a 29-frame window. Follow [the current review process](studio/SCENES.md#delegated-review) and log each decision. This batch does not authorize recurring uploads.
 
 ## Asset decision for every shot
 

@@ -1,18 +1,18 @@
 # Jax Studio
 
-**[EP05 V2 · Zero Budget](studio/episodes/ep05.md) for review** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
+**[Studio-reviewed shorts](#latest-cut)** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
 ## Scene production
 
-[Selective build guide](studio/SCENES.md) · [Asset browser and 85 scene recipes](studio/LIBRARY.md) · [Active timeline](studio/episodes/ep05.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Active timeline](studio/episodes/ep05.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
 ## Latest cut
 
-[Download EP05 V2 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89185424547dbbb9d7a6f369b8162a7f5e0d287a/JAX-EP05-V2-Zero-Budget-1080p.mp4) · [Production notes](studio/episodes/ep05.md) · [Verification](studio/history/ep05_v2). First original short, 37.2 seconds. Awaiting feedback. [Previous cut](studio/history/ep05_v1).
+- [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
 [Approved EP04 V3.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) · [Validation record](studio/history/ep04_v31). EP05 begins original stories without a reference video. [Original outline](studio/templates/original.py) · [Example input](studio/templates/original.example.json)
 

@@ -117,3 +117,14 @@ for index in range(884,929):
         assert tuple(canvas[1290,475]) == (245,27,49)
         assert canvas[1330:1490,690:825].max() == 255
 print('Verified lower Subscribe button, cursor and reveal timing.')
+
+# Rapid CTA for delegated cuts. The plate under the button must stay clean.
+for index in range(878,909):
+    canvas.fill(0)
+    bottom_prompt(canvas,index,879,908,rapid=True)
+    assert not canvas[:1150].any() and not canvas[1510:].any()
+    assert bool(canvas[1250:1480].any())==(879<=index<908)
+    if 879<=index<908:
+        assert tuple(canvas[1290,475])==(245,27,49)
+        assert canvas[1330:1490,690:825].max()==255
+print('Verified all 29 rapid CTA frames and clean footer.')

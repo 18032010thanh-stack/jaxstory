@@ -2,6 +2,10 @@
 
 [Preview sheet](library/catalog/previews/contact.jpg) · [Original story guide](SCENES.md) · [Motion gallery](library/motion) · [Known issues](history/incidents)
 
+## Current production
+
+Look up film_pullback, ace_video_share, curbside_model and rapid_subscribe. Start with one readable practical gag. Check the live inventory with `python studio/catalog.py check` and `python studio/catalog.py uses rapid_subscribe`. Historical counts below refer to earlier snapshots.
+
 ## Browse and reuse
 
 Download the **studio-kit** artifact from a recent successful [library check](../.github/workflows/studio-checks.yml) or run these commands at the repository root.
@@ -52,3 +56,5 @@ Save as `desk_lamp.asset.json`. Add a source URL and any required credits for ou
 
 - When a new episode is ready, include NAME.json with frame_count, NAME.py with frame(), NAME.scenes.json and NAME.usage.json under episodes/. The registry adds shot recipes and checks declared references. Include every shot, using an empty list if no assets have been recorded yet. Automatic discovery depends on these declarations. It cannot identify every visible object in a movie.
 - Run `python studio/catalog.py check` and `python studio/check_original.py`. The [Actions check](inspect_kit.py) renders separate previews and checks the sofa inside the original room. Inspect new images before adding them to catalog/previews. The UI regenerates on the next library check.
+
+After recording a studio-reviewed master, use `python studio/index_review.py ep05` with its episode ID to refresh only the available reviewed midpoints. Run `python studio/catalog.py check` and `python studio/catalog.py browse out/JAX-Studio-Assets.html`. Keep the source sheet, timing and credits.

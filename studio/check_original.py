@@ -17,7 +17,7 @@ def rejects(fn,*args):
 
 brief=build.read(Path('studio/templates/original.example.json'))
 plan=compile_plan(brief)
-assert plan['clock']==dict(CUTS=[0,97,473,553,695],END=695,LOAD=473,CLICK=510,REVEAL=553)
+assert plan['clock']==dict(CUTS=[0,97,473,553,695],END=695,LOAD=473,CLICK=524,REVEAL=553)
 assert plan['spec']['contacts']==[26]
 assert plan['spec']['scenes']['wait']['overlay']=={'subscribe':True}
 assert plan['cues'][1]['frames']==[97,473]
@@ -26,7 +26,7 @@ for assets in plan['usage'].values():
 for key,bad in [('goal',-2),('episode','ep04'),('premise',' ')]:
     rejects(compile_plan,{**brief,key:bad})
 for index,key,bad in [(0,'duration_frames',603),(0,'contacts',[97]),(1,'set','plaza'),
-                      (0,'beat','setup'),(1,'sound',''),(2,'duration_frames',43),
+                      (0,'beat','setup'),(1,'sound',''),(2,'duration_frames',29),
                       (3,'beat','cutaway'),(3,'name','wait'),(0,'assets','jax')]:
     invalid=copy.deepcopy(brief)
     invalid['shots'][index][key]=bad
