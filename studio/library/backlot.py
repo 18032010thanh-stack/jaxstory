@@ -77,9 +77,9 @@ def skyline(root,full):
     for s in [-1,1]:
         for i in range(-length,3):
             z=i*3.6
-            if i in (1,2) and not full:continue
+            if i==2 and not full:continue
             if i==0 and s>0:continue
-            if i==-1 and not full:continue
+            if i==-1 and not full and s>0:continue
             a='habcemc'[(i+2*s)%7]
             if i<-1 or i==1 and s<0:
                 a='skyscraper-'+'cbdae'[(i+1+s)%5]
@@ -93,18 +93,31 @@ def skyline(root,full):
         if full:
             kit('building-skyscraper-d',root@T(s*1.87,0,-23.6)@S(2.58,2.19,2.58))
             kit('building-skyscraper-b',root@T(s*5.66,0,-22.65)@S(3.23))
+    for k in range(-4,5):box(root@T(k*.301,.012,1.55),.176,.01,.56,'fff6d6')
+    # Yellow traffic lights and red-and-white crossing stripes act as scale cues.
+    for s in (-1,1):
+        t=root@T(s*1.49,.04,2.44 if s<0 else -2)
+        cyl(t@T(0,.861,0),.049,1.722,.049,'253941')
+        box(t@T(0,1.74,0),.24,.58,.18,'ffa818')
+        for k in range(3):
+            cyl(t@T(0,1.909-.17*k,.103)@X(90),.154,.077,.154,'222a3a')
+            draw('cyl',t@T(0,1.909-.17*k,.148)@X(90)@S(.12,.02,.12),['ff3b27','855337','25554c'][k],'',1)
     if full:
         kit('sign-highway-detailed',root@T(0,0,-6.11)@Y(90)@S(3.53))
         lit_sign(root@T(0,2.48,-5.68),2.41,.51,'DOWNTOWN  ↑','006e64')
         kit('detail-awning-wide',root@T(-2.11,1.05,.07)@Y(90)@S(2.28))
-        lit_sign(root@T(-2.27,2.45,.82)@Y(25),1.26,.44,'METRO','ed3939')
-        lit_sign(root@T(2.43,2.34,4.03)@Y(-48),1.58,.48,'GRAND','1359b8')
+        lit_sign(root@T(-1.91,2.22,1.32)@Y(25),1.26,.44,'METRO','ed3939')
+        lit_sign(root@T(2.14,2.34,3.7)@Y(-48),1.58,.48,'GRAND','1359b8')
         for i in range(3):kit('construction-cone',root@T(-1.33,0,1.62+i*.61)@S(2.62))
         kit('van',root@T(-.76,0,-3.5)@Y(180)@S(.43))
         kit('police',root@T(.75,0,-7.47)@S(.43))
     else:
         kit('building-skyscraper-c',root@T(-7.4,0,-5.36)@S(2.6,1.36,2.6))
         kit('building-e',root@T(-7,0,.03)@S(2.3))
+        kit('building-c',root@T(-7,0,4.86)@S(2.51))
+        kit('building-a',root@T(9.5,0,.01)@S(2.03))
+        kit('building-m',root@T(9.66,0,6.01)@S(2.47,1.43,2.47))
+        kit('tree_blocks',root@T(7.51,0,.04)@S(.97))
         kit('building-skyscraper-a',root@T(6.15,0,3.2)@S(2.45,1.94,2.45))
         kit('tree_blocks',root@T(5.4,0,6.1)@S(1.43))
 
@@ -112,6 +125,7 @@ def wreck(root,f):
     k=phase(f,37,HIT)
     b=root@T(CENTER,0,-.66)
     kit('building-a',b@Z(5*k)@S(2.02,2.05*(1-.956*k),2.02))
+    if k<.93:lit_sign(b@T(0,1.26*(1-k),1.01)@Z(13*k),1.515,.462*(1-k),'HOTEL','ef3535')
     if k<.01:return
     rng=random.Random(842)
     for i in range(48):
@@ -139,10 +153,10 @@ def shoe(q):
         for s in [-1,1]:
             box(q@T(.24*s,.008,-.45+i*.18)@Y(13*s),.46,.031,.092,'a48163')
 
-def car_z(f):return 2.08+.113*min(39,f)
+def car_z(f):return 2.06+.177*min(f,36)
 def traffic(root,f):
-    kit('taxi',root@T(.39,0,car_z(f))@S(.463),f*46)
-    kit('sedan-sports',root@T(-.7,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
+    kit('taxi',root@T(.86,.005,car_z(f))@S(.463),min(f,36)*73)
+    kit('sedan-sports',root@T(-.86,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
 def boot(f):
     return T(CENTER,2.68*(1-phase(f,37,46))+4.37*(1-phase(f,15,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
 
