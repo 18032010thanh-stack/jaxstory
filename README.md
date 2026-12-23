@@ -1,4 +1,8 @@
-# Jax Story · Public render worker
+# Jax Studio
+
+**[Start here in Codex](START_HERE.md)** · [Production source](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series) · [Current handoff](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/HANDOFF.md)
+
+## Jax Story · Public render worker
 
 Keep this repository public. GitHub Actions → Blender render → Run workflow → phone. A push to main changing the worker, Sub-V2 displays or workflow also runs the phone test. All render jobs and artifacts here are public. Only use assets cleared for public redistribution.
 
