@@ -1,16 +1,7 @@
 {
   "spec": "ep04",
-  "mode": "preview",
+  "mode": "auto",
   "workers": 2,
-  "shots": [
-    "resolve",
-    "live_bet",
-    "found_stream",
-    "lemon",
-    "sour_face",
-    "mockery",
-    "live_audience",
-    "last_laugh"
-  ],
+  "shots": [],
   "release": false
 }

@@ -109,10 +109,18 @@ def lemon(f,m):
     face=straight_face() if f<244 else 'wow' if f<253 else 'shut' if f<291 else 'cry' if f<320 else 'sad'
     h=actor('j',m,face,sit=False,arm_pose={0:hand},arms=(0,72+61*sour),
         nod=-6*sour+7*steel,turn=-24*pulse(f,287,302,307,324),
-        roll=5*sin(f*.55)*pulse(f,266,272,276,285),tear=1.4*sour)
+        roll=5*sin(f*.55)*pulse(f,266,272,276,285),tear=0)
     prop('lemon-half',q@S(5*(1-.19*phase(f,256,264)))@T(0,-.065,0))
     size=swelling(f)
     if size:draw(sour_mesh(size),h,'ffffff','sour04',2,False)
+    # Water gathers at the outer corners and falls clear of the swelling.
+    for side in (-1,1):
+        for start in (279,300):
+            t=(f-start-2*side)/20
+            if 0<t<1:
+                r=.104*min(1,5*t,4*(1-t))
+                drop=h@T(side*(.279+.50*t),-.111-1.03*t*t,.565+.164*t)
+                ball(drop,r,1.26*r,r*.84,'53c9ff')
     for i in range(13):
         t=(f-267-i%5)/20
         if 0<t<1:
@@ -151,8 +159,10 @@ def can_pose(f,m):
     shake=pulse(f,463,472,490,503)*sin((f-463)*.74)
     open_can=pulse(f,494,508,513,526)
     kick=pulse(f,519,532,551,574)
-    hand=arm(m,-1,81+10*shake-8*kick,19+5*shake)
-    can=T(*(point(hand,0,-1.12,0)+[.34+.42*open_can,.21,.29-.36*open_can]))@Z(-22-10*shake+18*kick)
+    lower=phase(f,570,600)
+    tilt=phase(f,568,581)
+    hand=arm(m,-1,81+10*shake-8*kick-15.1*lower,19+5*shake-25*lower)
+    can=T(*(point(hand,0,-1.12,0)+[.34+.42*open_can,.21,.29-.36*open_can]))@Z(-22*(1-tilt)-10*shake+18*kick)
     return hand,can,shake,open_can,kick
 
 def opening_hand(m,open_can,kick):
@@ -249,7 +259,7 @@ def watching(f,u):
             p=close@T(.36,-1.21,0)@X(a)@Y(154)@X(-11)
             phone(p,mode='off',w=.93)
     if f>=601:
-        camera((0,4.23,.32),8.22-.66*u,0,-4,0,.82)
+        camera((0,4.23,.32),7.96-.86*u,0,-4,0,.82)
         return render()
     camera((0,4.23,.56),8.86-.39*u,0,2,0,.81)
     return render()[480:1440].copy()

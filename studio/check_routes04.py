@@ -26,8 +26,8 @@ def verify():
         gap=np.linalg.norm(point(cone_pose(f,m)[1],0,y,0)-lip)
         assert gap<.36
         record['scoop_centers_to_lips'].append(float(gap))
-    floor=min(point(can_pose(f,m)[1],.393,-.614,0)[1] for f in range(455,601))
-    assert floor>2.52
+    floor=min(point(can_pose(f,m)[1],.393,-.614,0)[1] for f in range(455,RETURN))
+    assert 2.52<floor<2.55
     record['can_clearance']=float(floor-2.52)
     _,can,_,amount,kick=can_pose(510,m)
     tab=point(np.linalg.inv(opening_hand(m,amount,kick))@can,.11,.62,0)
