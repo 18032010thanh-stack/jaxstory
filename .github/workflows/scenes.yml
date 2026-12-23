@@ -11,21 +11,23 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      release: ${{ steps.request.outputs.release }}
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
       PYTHONPATH: .
       PYTHONHASHSEED: '0'
-      SPEC: studio/episodes/ep03v2.scenes.json
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
       - name: Validate timeline
+        id: request
         run: |
           python3 -m compileall -q studio jax_donut
-          python3 studio/scene_build.py "$SPEC" --plan
+          python3 studio/produce.py --check
       - name: Restore renderer
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -37,26 +39,60 @@ jobs:
       - name: Install renderer
         run: bash studio/setup_runner.sh
       - name: Restore scenes
+        if: steps.request.outputs.mode != 'preview'
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .scene-cache
-          key: scenes-v2-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: scenes-v2-${{ steps.request.outputs.spec }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            scenes-v2-${{ env.SPEC }}-
+            scenes-v2-${{ steps.request.outputs.spec }}-
       - name: Build changed shots and verify the master
-        run: .venv/bin/python -u studio/scene_build.py "$SPEC" --workers 2
+        id: film
+        run: .venv/bin/python -u studio/produce.py
       - name: Save validated scenes
+        if: steps.film.outputs.save == 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .scene-cache
-          key: scenes-v2-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: scenes-v2-${{ steps.request.outputs.spec }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: verified-build
           path: |
             out/*.mp4
             out/*.jpg
-            out/*.json
+            out/timing.json
+            out/probe.json
+            out/routes.json
+            out/audio.json
+            out/frames.json
             out/SHA256SUMS
           compression-level: 0
           retention-days: 7
+  publish:
+    if: needs.build.outputs.release == 'true'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-build
+      - name: Publish a new immutable-name delivery and verify GitHub's digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          files=(*.mp4)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" ]]
+          file=${files[0]}
+          tag="film-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" "$file" SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Jax Studio · ${file%.mp4}" --notes "Full HD · 30 fps" --latest=false
+          asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -e --arg name "$file" '.assets[]|select(.name==$name)')
+          [[ $(jq -r .digest <<< "$asset") == "sha256:$(cut -d' ' -f1 SHA256SUMS)" ]]
+          link=$(jq -r .browser_download_url <<< "$asset")
+          curl -fsSIL --retry 3 --retry-all-errors "$link" >/dev/null
+          echo "[Download MP4]($link)" >> "$GITHUB_STEP_SUMMARY"
