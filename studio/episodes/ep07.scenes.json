@@ -1,0 +1,198 @@
+{
+  "episode": "ep07",
+  "renderer": "render07",
+  "mix": "mix07",
+  "checker": "check_ep07",
+  "routes": "check_routes07",
+  "contacts": [
+    1,
+    12,
+    22,
+    25,
+    27,
+    28,
+    31,
+    40,
+    53,
+    72,
+    86,
+    108,
+    123,
+    131,
+    137,
+    139,
+    144,
+    153,
+    162,
+    168,
+    175,
+    188,
+    195,
+    210,
+    225,
+    240,
+    247,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345,
+    360,
+    375,
+    389,
+    401,
+    413,
+    425,
+    437,
+    461,
+    467,
+    472,
+    481,
+    492,
+    512,
+    524,
+    544,
+    551,
+    558,
+    584,
+    602,
+    614,
+    632,
+    642,
+    650,
+    657,
+    660,
+    662,
+    669,
+    678,
+    688,
+    700,
+    712,
+    728,
+    744
+  ],
+  "sets": {
+    "night_booth": [
+      "studio/library/ep04/food/"
+    ]
+  },
+  "scenes": {
+    "sabotage": {
+      "frames": [
+        0,
+        24
+      ],
+      "set": "night_booth"
+    },
+    "silence": {
+      "frames": [
+        24,
+        47
+      ],
+      "set": "night_booth"
+    },
+    "mockery": {
+      "frames": [
+        47,
+        89
+      ],
+      "set": "night_booth"
+    },
+    "lonely": {
+      "frames": [
+        89,
+        127
+      ],
+      "set": "night_booth"
+    },
+    "clack": {
+      "frames": [
+        127,
+        158
+      ],
+      "set": "night_booth"
+    },
+    "test": {
+      "frames": [
+        158,
+        194
+      ],
+      "set": "night_booth"
+    },
+    "two_notes": {
+      "frames": [
+        194,
+        244
+      ],
+      "set": "night_booth"
+    },
+    "drop": {
+      "frames": [
+        244,
+        320
+      ],
+      "set": "night_booth"
+    },
+    "dance_floor": {
+      "frames": [
+        320,
+        383
+      ],
+      "set": "night_booth"
+    },
+    "encore_clip": {
+      "frames": [
+        383,
+        447
+      ],
+      "set": "night_booth"
+    },
+    "send": {
+      "frames": [
+        447,
+        491
+      ],
+      "set": "night_booth"
+    },
+    "subscribe_loading": {
+      "frames": [
+        491,
+        553
+      ],
+      "set": "night_booth",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "breakout": {
+      "frames": [
+        553,
+        611
+      ],
+      "set": "night_booth"
+    },
+    "one_more": {
+      "frames": [
+        611,
+        654
+      ],
+      "set": "night_booth"
+    },
+    "last_hit": {
+      "frames": [
+        654,
+        693
+      ],
+      "set": "night_booth"
+    },
+    "conductor": {
+      "frames": [
+        693,
+        750
+      ],
+      "set": "night_booth"
+    }
+  }
+}
