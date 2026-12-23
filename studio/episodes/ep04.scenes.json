@@ -5,247 +5,210 @@
   "checker": "check_ep04",
   "routes": "check_routes04",
   "contacts": [
+    4,
     12,
-    34,
-    54,
-    69,
+    14,
+    18,
+    24,
+    28,
+    36,
+    56,
+    71,
     84,
-    94,
+    91,
     103,
-    115,
-    123,
-    132,
-    139,
-    148,
-    164,
-    182,
-    215,
-    240,
-    252,
+    120,
+    140,
+    168,
+    199,
+    212,
+    224,
+    246,
+    254,
+    261,
     267,
-    275,
-    286,
-    304,
-    329,
-    337,
-    354,
-    369,
-    396,
-    398,
-    409,
-    422,
-    426,
-    439,
-    463,
-    464,
-    479,
-    489,
-    506,
-    510,
+    282,
+    299,
+    316,
+    347,
+    367,
+    379,
+    403,
+    431,
+    470,
+    494,
     524,
-    531,
-    533,
-    543,
-    550,
-    581,
-    596,
-    603,
-    613,
+    541,
+    552,
+    580,
+    611,
     620,
-    636,
-    653,
-    663,
-    692,
-    697,
-    700,
-    712,
-    780,
-    796,
-    809,
-    830,
-    865,
-    884,
+    622,
+    625,
+    635,
+    676,
+    704,
+    735,
+    767,
+    792,
+    814,
+    876,
     885,
-    895,
-    917,
-    927,
+    900,
+    920,
     928,
-    967,
-    1006,
-    1014,
-    1020,
-    1035,
-    1059,
-    1118
+    953,
+    973,
+    980,
+    991,
+    994,
+    1010,
+    1024,
+    1038,
+    1054,
+    1061,
+    1088
   ],
   "scenes": {
-    "zero_subs": {
+    "lockout": {
       "frames": [
         0,
-        25
+        21
       ],
       "set": "hall",
       "overlay": {
-        "heading": "They laughed at his 0 subs"
+        "heading": "0 SUBS? GET OUT!"
       }
     },
-    "face_to_face": {
+    "barrier": {
       "frames": [
-        25,
-        43
+        21,
+        54
       ],
       "set": "hall"
     },
-    "double_boast": {
+    "boast": {
       "frames": [
-        43,
-        78
+        54,
+        87
       ],
       "set": "hall"
     },
-    "ridicule": {
+    "double_team": {
       "frames": [
-        78,
-        97
-      ],
-      "set": "hall"
-    },
-    "last_laugh": {
-      "frames": [
-        97,
-        120
-      ],
-      "set": "hall"
-    },
-    "walk_past": {
-      "frames": [
-        120,
-        165
+        87,
+        118
       ],
       "set": "hall"
     },
     "resolve": {
       "frames": [
-        165,
-        198
+        118,
+        153
       ],
       "set": "hall"
     },
-    "game_night": {
+    "live_bet": {
       "frames": [
-        198,
-        228
+        153,
+        188
       ],
       "set": "montage"
     },
-    "slurp": {
+    "found_stream": {
       "frames": [
-        228,
+        188,
+        218
+      ],
+      "set": "montage"
+    },
+    "lemon": {
+      "frames": [
+        218,
         264
       ],
       "set": "montage"
     },
-    "dragon_breath": {
+    "sour_face": {
       "frames": [
         264,
-        311
+        329
       ],
       "set": "montage"
     },
-    "orange_toss": {
+    "triple_scoop": {
       "frames": [
-        311,
-        346
+        329,
+        388
       ],
       "set": "montage"
     },
-    "basket": {
+    "brain_freeze": {
       "frames": [
-        346,
-        385
+        388,
+        455
       ],
       "set": "montage"
     },
-    "speed_chop": {
+    "shaken": {
       "frames": [
-        385,
-        423
+        455,
+        510
       ],
       "set": "montage"
     },
-    "beat_the_clock": {
+    "fizz": {
       "frames": [
-        423,
-        452
+        510,
+        568
       ],
       "set": "montage"
     },
-    "bottle_flip": {
+    "foam_beard": {
       "frames": [
-        452,
-        499
+        568,
+        601
       ],
       "set": "montage"
     },
-    "try_47": {
+    "send_it": {
       "frames": [
-        499,
-        556
+        601,
+        650
       ],
       "set": "montage"
     },
-    "chef": {
+    "chain_reaction": {
       "frames": [
-        556,
-        608
+        650,
+        716
       ],
       "set": "montage"
     },
-    "splash": {
+    "return": {
       "frames": [
-        608,
-        647
-      ],
-      "set": "montage"
-    },
-    "playback": {
-      "frames": [
-        647,
-        681
-      ],
-      "set": "montage"
-    },
-    "upload": {
-      "frames": [
-        681,
-        722
-      ],
-      "set": "montage"
-    },
-    "uploaded": {
-      "frames": [
-        722,
-        752
-      ],
-      "set": "montage"
-    },
-    "next_day": {
-      "frames": [
-        752,
-        787
+        716,
+        747
       ],
       "set": "hall"
     },
-    "closing_in": {
+    "not_again": {
       "frames": [
-        787,
-        819
+        747,
+        785
       ],
       "set": "hall"
     },
-    "hidden_phone": {
+    "secret": {
       "frames": [
-        819,
+        785,
+        817
+      ],
+      "set": "hall"
+    },
+    "check_channel": {
+      "frames": [
+        817,
         848
       ],
       "set": "hall"
@@ -260,45 +223,38 @@
         "subscribe": true
       }
     },
-    "reveal": {
+    "proof": {
       "frames": [
         928,
-        951
+        964
       ],
       "set": "hall"
     },
-    "past_one_million": {
+    "double_take": {
       "frames": [
-        951,
-        984
+        964,
+        999
       ],
       "set": "hall"
     },
-    "disbelief": {
+    "open_gate": {
       "frames": [
-        984,
-        1010
+        999,
+        1032
       ],
       "set": "hall"
     },
-    "butterfingers": {
+    "guest_of_honor": {
       "frames": [
-        1010,
-        1045
+        1032,
+        1074
       ],
       "set": "hall"
     },
-    "retreat": {
+    "last_laugh": {
       "frames": [
-        1045,
-        1091
-      ],
-      "set": "hall"
-    },
-    "still_climbing": {
-      "frames": [
-        1091,
-        1140
+        1074,
+        1110
       ],
       "set": "hall"
     }

@@ -10,7 +10,7 @@ def heading(s):
     while p.textlength(s,font(size))>968:size-=1
     p.text((540,78),s,anchor='mm',font=font(size),fill='white',stroke_width=10,stroke_fill='#1e1633')
     return overlay(im)
-title=heading('They laughed at his 0 subs')
+title=heading('0 SUBS? GET OUT!')
 
 @lru_cache(None)
 def comment(text,color):
@@ -33,9 +33,9 @@ def frame(f):
     return im
 
 def finish(im,f):
-    if f<25:stamp(im,title,0,95,1-phase(f,19,25))
+    if f<21:stamp(im,title,0,95,1-phase(f,17,21))
     bottom_prompt(im,f,CLICK,REVEAL)
-    if 928<=f<984 or f>=1091:
+    if 928<=f<964 or f>=1032:
         rng=random.Random(34)
         for _ in range(182):
             x=rng.randrange(1080)
@@ -43,6 +43,6 @@ def finish(im,f):
             if 173<x<907 and 263<y<1625:continue
             corners=cv2.boxPoints(((x,y),(rng.randrange(6,17),rng.randrange(19,43)),f*9+_))
             cv2.fillConvexPoly(im,np.int32(corners),rng.choice([(255,67,82),(255,201,47),(86,243,229),(255,252,235)]),cv2.LINE_AA)
-    for hit,v in [(269,19),(647,13),(928,37),(984,28),(1030,42)]:
+    for hit,v in [(28,19),(282,14),(538,21),(928,35),(1000,18)]:
         if hit<=f<hit+5:im=cv2.convertScaleAbs(im,beta=v*(1-(f-hit)/5))
     return im

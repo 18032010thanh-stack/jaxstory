@@ -1,18 +1,21 @@
-"""The last take. All boundaries in frames at 30 Hz."""
+"""No Reaction • 30 fps, exclusive ends, one continuous music bed."""
 from bisect import bisect_right
-LOAD, CLICK, REVEAL, END = 848, 885, 928, 1140
-CUTS = [0,25,43,78,97,120,165,198,
-        228,264,311,346,385,423,452,499,556,608,647,681,722,752,
-        787,819,848,928,951,984,1010,1045,1091,END]
-NAMES = """zero_subs face_to_face double_boast ridicule last_laugh walk_past resolve game_night slurp dragon_breath orange_toss basket speed_chop
-beat_the_clock bottle_flip try_47 chef splash playback upload uploaded
-next_day closing_in hidden_phone subscribe_loading reveal past_one_million
-disbelief butterfingers retreat still_climbing""".split()
-assert len(NAMES)+1 == len(CUTS)
+LOAD,CLICK,REVEAL,END=848,885,928,1110
+LIVE,RETURN=153,716
+BEATS=[
+ (0,'lockout'),(21,'barrier'),(54,'boast'),(87,'double_team'),(118,'resolve'),
+ (LIVE,'live_bet'),(188,'found_stream'),(218,'lemon'),(264,'sour_face'),
+ (329,'triple_scoop'),(388,'brain_freeze'),(455,'shaken'),(510,'fizz'),
+ (568,'foam_beard'),(601,'send_it'),(650,'chain_reaction'),(RETURN,'return'),
+ (747,'not_again'),(785,'secret'),(817,'check_channel'),(LOAD,'subscribe_loading'),
+ (REVEAL,'proof'),(964,'double_take'),(999,'open_gate'),(1032,'guest_of_honor'),
+ (1074,'last_laugh')]
+CUTS=[x for x,_ in BEATS]+[END]
+NAMES=[n for _,n in BEATS]
 def screens(f):
     if f>=REVEAL:
-        x=f-REVEAL
-        return 61820+23141*x+29*x*x,None
+        k=f-REVEAL
+        return 100+27680*k+51*k*k,None
     if f>=LOAD:
         u=min(1,(f-LOAD)/34)
         return 0,int(99*u*u*(3-2*u))
