@@ -2,7 +2,7 @@
 from bisect import bisect_right
 LOAD,CLICK,REVEAL,END=828,865,908,1116
 BEATS=[
- (0,'downtown'),(58,'scale_reveal'),(101,'tower_grab'),(145,'no_subs'),
+ (0,'downtown'),(76,'scale_reveal'),(108,'tower_grab'),(145,'no_subs'),
  (181,'two_hecklers'),(216,'the_ruins'),(253,'still_rolling'),(292,'playback'),
  (340,'an_idea'),(376,'rebuild'),(420,'paper_tank'),(458,'set_the_shot'),
  (496,'edit'),(535,'premiere'),(582,'the_giant'),(624,'defender'),(666,'rocket'),

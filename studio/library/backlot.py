@@ -66,8 +66,8 @@ def lit_sign(m,w,h,s,color='f53436',ink='ffffff'):
 # The city unit is one third of a studio unit. Same cars, stripes and clock tower on both sets.
 RATIO=.34
 BASE=.22
-CENTER=1.47
-HIT=46
+CENTER=1.519
+HIT=69
 def skyline(root,full,cut=False,clear=False):
     if full:sky()
     length=6 if full else 2
@@ -127,23 +127,23 @@ def skyline(root,full,cut=False,clear=False):
         kit('tree_blocks',root@T(5.4,0,6.1)@S(1.43))
 
 def wreck(root,f):
-    k=phase(f,37,HIT)
+    from library.avenue05 import hotel
+    k=phase(f,60,HIT)
     b=root@T(CENTER,0,-.66)
-    kit('building-a',b@Z(5*k)@S(2.02,2.05*(1-.956*k),2.02))
-    if k<.93:lit_sign(b@T(0,1.26*(1-k),1.01)@Z(13*k),1.515,.462*(1-k),'HOTEL','ef3535')
+    hotel(b,k)
     if k<.01:return
     rng=random.Random(842)
     for i in range(48):
         x=rng.uniform(-1.1,1.1)
         z=rng.uniform(-1.2,1.2)
-        t=clamp((f-38-rng.random()*5)/rng.uniform(11,24))
+        t=clamp((f-61-rng.random()*5)/rng.uniform(11,24))
         a=t*(2-t)
         y=(1-t)*rng.uniform(.14,1.56)+4*t*(1-t)*rng.uniform(.14,1.34)
         pos=b@T(x*(.46+2.41*a),.092+y,z*(.54+1.69*a))@Y(i*53)@X(490*t+45*i)
         box(pos,rng.uniform(.11,.47),.072,.25,rng.choice(['a76834','f3c990','ffc060','89cbe4','d6eef6','fef3d5']))
-    if f<59:
+    if f<82:
         for i in range(19):
-            t=clamp((f-38)/21)
+            t=clamp((f-61)/21)
             d=(.3+.65*t)*sin(pi*t)
             if d>.01:ball(b@T((1+1.55*t)*sin(i*2.4),.23+.46*t,(1+1.26*t)*cos(i*2.4)),d,d,d,'d4b9a0')
 
@@ -158,12 +158,12 @@ def shoe(q):
         for s in [-1,1]:
             box(q@T(.24*s,.008,-.45+i*.18)@Y(13*s),.46,.031,.092,'a48163')
 
-def car_z(f):return 2.06+.177*min(f,36)
+def car_z(f):return 1.24+.126*min(f,57)
 def traffic(root,f):
     kit('taxi',root@T(.86,.005,car_z(f) if f<58 else 6.68)@S(.463),min(f,36)*73)
     kit('sedan-sports',root@T(-.86,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
 def boot(f):
-    return T(CENTER,2.54*(1-phase(f,37,46))+8.43*(1-phase(f,4,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
+    return T(CENTER,2.534*(1-phase(f,60,69))+8.43*(1-phase(f,33,60))+.138,-.66)@X(-18*(1-phase(f,46,60)))@S(1/RATIO)
 
 def workshop():
     # The taped street rests on the floor of the media room. Leave the centre clear.
@@ -220,7 +220,7 @@ def model(f,broken=True,cut=False):
     board()
     root=T(0,BASE,0)@S(RATIO)
     skyline(root,False,cut)
-    if broken:wreck(root,max(48,f))
+    if broken:wreck(root,max(74,f))
     else:wreck(root,0)
     traffic(root,62)
     return root

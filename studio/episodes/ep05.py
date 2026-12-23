@@ -1,17 +1,18 @@
 """Zero Budget. Real street photography and the small film-club floor set."""
 from episodes.ep05_clock import *
-from library.backlot import *
+from library.avenue05 import *
 
 def downtown(f):
-    skyline(I,True)
+    canyon()
     wreck(I,f)
-    traffic(I,f)
-    if f>=1:
+    city_cars(f)
+    if f>=40:
         b=boot(f)
         shoe(b)
         box(b@T(0,2.35,0),.992,3.94,.99,'212036')
-    r=sin((f-45)*2.4)*max(0,1-abs(f-45)/12)
-    camera((.15,1.55+.14*phase(f,0,36)+.12*r,-.3),6.26-.51*phase(f,0,56),0,-8.2,1.6*r,.91)
+    r=sin((f-69)*2.4)*max(0,1-abs(f-69)/10)
+    u=phase(f,0,61)
+    camera((.097,1.34+.24*u+.079*r,-.3),5.43-.59*u,0,-7.7,1.28*r,.823)
     return render()
 
 def hero_hold(m,angle,mood='sad',turn=0,nod=8,state=(0,None),tear=0,twist=0):
@@ -23,8 +24,8 @@ def hero_hold(m,angle,mood='sad',turn=0,nod=8,state=(0,None),tear=0,twist=0):
     return q
 
 def mimi(f):
-    u=phase(f,57,91)
-    k=sin(f*.43)*phase(f,72,109)
+    u=phase(f,76,102)
+    k=sin(f*.43)*phase(f,82,109)
     turn=phase(f,105,131)-phase(f,152,181)
     m=T(CENTER*RATIO+.5,BASE+3.04+.05*k,-.66*RATIO)
     actor('a',m,'laugh',sit=False,turn=-27*u+65*turn,nod=24-11*u+4*k,arms=(43+35*u,56+25*k),out=(22,19))
@@ -53,16 +54,16 @@ def bullies(f,u):
     model(f,cut=f>=145)
     recorder()
     if f<145:
-        if f<101:mimi(f)
+        if f<108:mimi(f)
         grab(f)
-        actor('j',T(-2.03,3.02,-3.81),'panic',sit=False,turn=26,nod=15-11*phase(f,58,107),arms=(49,65))
+        actor('j',T(-2.03,3.02,-3.81),'panic',sit=False,turn=26,nod=15-11*phase(f,76,107),arms=(49,65))
     elif f<181:
         a=56+9*phase(f,143,160)-14*phase(f,162,181)
         p=hero_hold(T(-2.03,3.02,-3.81),a,'sad' if f<158 else 'cry',13-12*u,7+6*u,tear=1.25*u)
         at=p[:3,3]+[0,.3+.48*u,0]
         camera(at,2.22+1.97*u,3,13,0,.57)
         return
-    if f<101:
+    if f<108:
         camera((.42,.84+1.79*u,.09),3.56+6.89*u,9,24-6*u,0,1.11)
     elif f<145:
         camera((2.79,2.24+1.69*phase(f,102,128),-2.65),4.89-.63*u,-4,9,0,.72)
@@ -79,7 +80,7 @@ def bullies(f,u):
 
 def street_recording(f):
     if f<322:
-        im=downtown(15+f-292)
+        im=downtown(38+f-292)
     else:
         im=giant(f-322+584)
     preview=Image.fromarray(im).resize((450,800),Image.Resampling.LANCZOS)
@@ -126,7 +127,7 @@ def loss(f,u):
 
 def giant(f):
     skyline(I,True)
-    wreck(I,59)
+    wreck(I,86)
     u=phase(f,582,624)
     m=T(.96,8.84+.23*sin(.37*f),-3.17)@Y(-8)@S(2.92)
     actor('a',m,'laugh',sit=False,arms=(56+62*u,102+29*sin(.22*f)),out=(13,23),turn=6+8*sin(.25*f),nod=20+4*sin(f*.34))
@@ -188,7 +189,7 @@ def bench(f,u):
 @lru_cache(None)
 def cut_monitor():
     # Three real takes in the edit, kept within the editor display.
-    plates=[downtown(40),giant(612),defense(654)]
+    plates=[downtown(63),giant(612),defense(654)]
     return [Image.fromarray(p).resize((232,412),Image.Resampling.LANCZOS) for p in plates]
 
 def timeline(f,u):
@@ -221,7 +222,7 @@ def editing(f,u):
 
 def defense(f):
     skyline(I,True,clear=True)
-    wreck(I,65)
+    wreck(I,0)
     t=phase(f,624,665)
     pos=T(-.16,.025,-1.66+2.27*t)
     toy(pos,36*phase(f,640,662))
@@ -232,7 +233,7 @@ def defense(f):
 
 def rocket(f,u):
     skyline(I,True)
-    wreck(I,57)
+    wreck(I,0)
     # The return angle looks over the tank along the street to the towering face.
     boss=T(.16,8.84,-6.51)@S(2.92)
     actor('a',boss,'laugh',sit=False,turn=4*sin(f*.3),nod=17,arms=(85,121+17*sin(f*.32)),out=(21,10))
@@ -390,11 +391,11 @@ def finale(f,u):
 def frame(f):
     i=bisect_right(CUTS,f)-1
     u=phase(f,CUTS[i],CUTS[i+1])
-    if f<58:return downtown(f)
+    if f<76:return downtown(f)
     if 292<=f<340:street_recording(f)
     if 582<=f<624:return giant(f)
     if 496<=f<535:timeline(f,u)
-    if 535<=f<582:return downtown(11+f-535)
+    if 535<=f<582:return downtown(34+f-535)
     if 624<=f<666:return defense(f)
     if 666<=f<693:return rocket(f,u)
     if 693<=f<731:return payoff(f,u)

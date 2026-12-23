@@ -27,7 +27,7 @@ def treatment():
     v=np.arange(256)/255.
     return np.array([np.clip((v-.46)*1.12+.46+d*v**.6,0,1)*255 for d in (.034,.017,.002)],np.uint8).T.copy().reshape(256,1,3)
 def finish(im,f):
-    if f<58 or 535<=f<731:
+    if f<76 or 535<=f<731:
         im=cv2.LUT(im,treatment())
     if 535<=f<731:
         # The short has a distinct theatrical matte and title.
@@ -62,6 +62,6 @@ def finish(im,f):
         d.polygon([(67,34),(67,81),(105,57)],'white')
         d.text((152,54),f'{n:,} subs',anchor='lm',font=font(58),fill='#192237')
         stamp(im,overlay(layer),198,1612,1-phase(f,1079,1086))
-    for hit,v in [(45,22),(132,11),(360,21),(535,25),(570,26),(667,43),(693,51),(908,40),(1044,17),(1104,21)]:
+    for hit,v in [(69,22),(132,11),(360,21),(535,25),(570,26),(667,43),(693,51),(908,40),(1044,17),(1104,21)]:
         if hit<=f<hit+5:im=cv2.convertScaleAbs(im,beta=v*(1-(f-hit)/5))
     return im
