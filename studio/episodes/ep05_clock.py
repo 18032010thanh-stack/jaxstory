@@ -13,7 +13,7 @@ CUTS=[f for f,n in BEATS]+[END]
 def screens(f):
     if f>=REVEAL:
         k=f-REVEAL
-        return 83+12272*k+81*k*k,None
+        return 8317+31331*k+53*k*k,None
     if f>=LOAD:
         u=min(1,(f-LOAD)/34)
         return 0,int(99*u*u*(3-2*u))

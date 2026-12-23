@@ -9,7 +9,7 @@ def downtown(f):
     if f>=1:
         b=boot(f)
         shoe(b)
-        box(b@T(0,1.2,0),.992,1.64,.99,'212036')
+        box(b@T(0,2.35,0),.992,3.94,.99,'212036')
     r=sin((f-45)*2.4)*max(0,1-abs(f-45)/12)
     camera((.15,1.55+.14*phase(f,0,36)+.12*r,-.3),6.26-.51*phase(f,0,56),0,-8.2,1.6*r,.91)
     return render()
@@ -65,7 +65,7 @@ def bullies(f,u):
     if f<101:
         camera((.42,.84+1.79*u,.09),3.56+6.89*u,9,24-6*u,0,1.11)
     elif f<145:
-        camera((2.65,2.24+1.69*phase(f,102,128),-2.65),4.87-.86*u,10,9,0,.72)
+        camera((2.79,2.24+1.69*phase(f,102,128),-2.65),4.89-.63*u,-4,9,0,.72)
     else:
         # Reverse. They turn towards the owner of the little street and mock his zero.
         for s,code in [(-1,'a'),(1,'b')]:
@@ -75,7 +75,7 @@ def bullies(f,u):
             m=T(s*2.063,3.282+.072*r,-.35)@Y(180+s*14)
             actor(code,m,'laugh',sit=False,arms=(47+31*r,86+8*r),out=(8,17),
                   turn=s*31*(1-phase(f,182+lag,202+lag)),roll=s*6*r,nod=12-19*laugh+9*r)
-        camera((0,4.11,-.35),7.47-.65*u,180,1,0,.88)
+        camera((0,4.08,-.35),7.46-.45*u,180,2,0,1.05)
 
 def street_recording(f):
     if f<322:
@@ -108,11 +108,11 @@ def loss(f,u):
     elif f<292:
         recorder()
         draw('ball',T(-.24,.785,2.766)@S(.086),'ff2033' if (f//6)%2 else '7e1523','',1)
-        # A focus pull from the tally lamp to the startled filmmaker.
+        # Tilt from the tally lamp to the startled filmmaker.
         s=phase(f,264,290)
         m=T(.04,1.99+.033*sin(.21*f),4.28)@Y(180)
         actor('j',m,'sad' if f<267 else 'wow',sit=False,kneel=T(.04,0,4.28)@Y(180),turn=8-8*s,nod=21-12*s,arms=(40+16*s,53))
-        camera((.04,.748+2.34*s,2.98+1.11*s),1.75+1.84*s-.06*u,167,8-11*s,0,.76)
+        camera((.04,.748+2.34*s,2.98+1.11*s),1.75+1.84*s-.18*u,167,8-11*s,0,.76)
     elif f<340:
         recorder()
         flat(T(.04,.61,3.218),.72,.505,'take05')
@@ -148,6 +148,10 @@ def assembly(f):
 def bench(f,u):
     model(f,broken=False,cut=True)
     recorder()
+    if f>=420:
+        h=assembly(406)[2]
+        height=h[1]-BASE
+        kit('building-h',T(*h)@T(0,-height,0)@S(.73,height/1.293,.73) if f>=458 else T(2.64,BASE,-.25)@S(.73,height/1.293,.73))
     if f<458:
         m,q,hand,a,b=assembly(f)
         lock=406 if f<420 else 445
@@ -172,8 +176,8 @@ def bench(f,u):
         q=T(-.095,BASE+.026,z)@S(.422)
         toy(q)
         actor('j',q@T(0,1.394,-.62)@S(.449),'smile',sit=False,arms=(93,118+22*sin(.4*f)))
-        m=T(-1.154,2.02,-1.87+1.69*u)
-        a=arm(m,1,12,11)
+        m=T(-1.361,2.02,-1.59+1.69*u)
+        a=arm(m,1,13,10)
         actor('j',m,'happy',sit=False,turn=21,nod=22,arm_pose={1:a},kneel=T(m[0,3],0,m[2,3]),arms=(49,0))
         camera((-.19,1.41,1.09),3.95-.83*u,23,15,0,.93)
 
@@ -289,7 +293,7 @@ def crowd(f,u):
         actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=facing,nod=18-27*s+8*w,arms=(a,23+91*s+19*w),out=(5,18))
         q=arm(m,-1,a)@T(0,-1.05,0)@X(a)@Y(180)
         phone(q,mode='off',w=.825)
-    camera((0,4.09,-.07),4.26+6.14*u,0,1,0,1.16)
+    camera((0,4.09,-.07),5.24+5.11*u,0,1,0,1.16)
 
 def feed(f,u):
     m=T(0,3.031,.88)
@@ -308,7 +312,7 @@ def results(f,u):
         p=hero_hold(m,a,'wow',-3,6+2*sin(.24*f),screens(f))
         camera(p[:3,3]+[0,.16-.56*phase(f,828,864),0],2.54-.76*phase(f,828,866)-.055*u,0,0,0,.65)
     else:
-        a=68+4.41*sin(.16*f)
+        a=61+3.41*sin(.16*f)
         m=T(.21,3.018,1.3)
         p=hero_hold(m,a,'wow' if f<923 else 'happy',9*u,8-19*u,screens(f))
         camera(p[:3,3]+[0,.12+.59*u,0],1.98+1.49*u,0,1,0,.7)
@@ -352,24 +356,24 @@ def finale(f,u):
             actor(code,m,'wow' if f<980 else 'happy',sit=False,arm_pose=pose,nod=5+9*a*beg,roll=s*7*beg,leg=39*a*(1-t))
         camera((0,3.72,-1.07),8.7-.39*u,0,1,0,1.02)
     elif f<1044:
-        a=27+48*phase(f,1006,1023)
+        a=27+43*phase(f,1006,1023)
         m=T(0,3.04,2.54)@Y(180)
         pose={i:arm(m,s,a,-8) for i,s in enumerate((-1,1))}
         actor('j',m,'smile' if f<1014 else 'cool',sit=False,arm_pose=pose,nod=10-16*u,turn=13-26*u)
         for i,s in enumerate((-1,1)):
             costume(pose[i]@T(0,-1.03,0)@X(a)@Y(-8*s)@T(0,.125,.893),s)
-        camera((0,3.92,2.54),4.03+3.78*phase(f,1005,1020)+.06*u,180,-2,0,.78)
+        camera((0,3.92,2.54),4.11+4.33*phase(f,1005,1020)+.07*u,180,-2,0,.92)
     elif f<1086:
         for s,code in [(-1,'a'),(1,'b')]:
             k=phase(f,1046,1061)
             w=sin(.43*f+s)
-            m=T(s*2.11,3.08+.051*w,.31)@Y(-s*(8+28*phase(f,1064,1081)))
-            a=64+8*w
+            m=T(s*2.1,3.08+.051*w,.31)@Y(-s*(5+11*phase(f,1064,1081)))
+            a=46+3*w
             pose={i:arm(m,r,a,24) for i,r in enumerate([-1,1])}
             actor(code,m,'panic' if f>1054 else 'wow',sit=False,arm_pose=pose,
-                  turn=-s*20*k,nod=8+11*k+3*w,roll=-s*5*k)
-            costume(m@T(0,.56-1.58*cos(radians(a)),1.55)@Z(5*w),s)
-        camera((0,3.86,.87),8.69-.57*u,0,5,0,.93)
+                  turn=-s*38*k,nod=8+11*k+3*w,roll=-s*5*k)
+            costume(m@T(0,.56-1.58*cos(radians(a)),1.7)@Z(5*w),-s)
+        camera((0,3.86,.87),9.4-.45*u,0,5,0,1.22)
     else:
         k=phase(f,1098,1104)
         a=72+3*sin(f*.37)

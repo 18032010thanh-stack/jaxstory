@@ -52,6 +52,16 @@ def finish(im,f):
             pts=cv2.boxPoints(((x,y),(rng.randint(5,17),rng.randint(16,39)),9*f+i))
             cv2.fillConvexPoly(im,np.int32(pts),rng.choice([(255,84,49),(255,212,65),(84,250,209),(255,252,229)]),cv2.LINE_AA)
     if 953<=f<1004:stamp(im,heading('CAN WE BE IN PART 2?'),0,212,phase(f,957,966)*(1-phase(f,999,1004)))
+    if 953<=f<1086:
+        # Continue the dashboard as a small badge while the two rivals run back.
+        n=screens(f)[0]
+        layer=Image.new('RGBA',(684,114))
+        d=ImageDraw.Draw(layer)
+        d.rounded_rectangle((3,3,679,110),51,'#fffaf3',outline='#192237',width=6)
+        d.rounded_rectangle((25,20,137,94),21,'#ee242c')
+        d.polygon([(67,34),(67,81),(105,57)],'white')
+        d.text((152,54),f'{n:,} subs',anchor='lm',font=font(58),fill='#192237')
+        stamp(im,overlay(layer),198,1612,1-phase(f,1079,1086))
     for hit,v in [(45,22),(132,11),(360,21),(535,25),(570,26),(667,43),(693,51),(908,40),(1044,17),(1104,21)]:
         if hit<=f<hit+5:im=cv2.convertScaleAbs(im,beta=v*(1-(f-hit)/5))
     return im

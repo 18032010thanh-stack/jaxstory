@@ -79,7 +79,7 @@ def skyline(root,full,cut=False,clear=False):
             z=i*3.6
             if cut and abs(i)<3:
                 if i==2 or (i==-1 and s>0) or (i==0 and s>0):continue
-                kit('building-c',root@T(4.87*s,.01,z)@Y(-90*s)@S(2.09,1.46,2.11))
+                kit('building-c',root@T(5.41*s,.01,z)@Y(-90*s)@S(2.09,1.87 if i<=0 else 2.62,2.11))
                 continue
             if i==2 and not full:continue
             if i==0 and s>0:continue
@@ -123,7 +123,7 @@ def skyline(root,full,cut=False,clear=False):
         kit('building-a',root@T(9.5,0,.01)@S(2.03))
         kit('building-m',root@T(9.66,0,6.01)@S(2.47,1.43,2.47))
         kit('tree_blocks',root@T(7.51,0,.04)@S(.97))
-        kit('building-skyscraper-a',root@T(6.15,0,3.2)@S(2.45,1.94 if not cut else .8,2.45))
+        kit('building-skyscraper-a',root@T(6.15,0,3.2)@S(2.45,1.94 if not cut else 1.11,2.45))
         kit('tree_blocks',root@T(5.4,0,6.1)@S(1.43))
 
 def wreck(root,f):
@@ -139,7 +139,7 @@ def wreck(root,f):
         t=clamp((f-38-rng.random()*5)/rng.uniform(11,24))
         a=t*(2-t)
         y=(1-t)*rng.uniform(.14,1.56)+4*t*(1-t)*rng.uniform(.14,1.34)
-        pos=b@T(x*(.46+1.82*a),.092+y,z*(.54+1.69*a))@Y(i*53)@X(490*t+45*i)
+        pos=b@T(x*(.46+2.41*a),.092+y,z*(.54+1.69*a))@Y(i*53)@X(490*t+45*i)
         box(pos,rng.uniform(.11,.47),.072,.25,rng.choice(['a76834','f3c990','ffc060','89cbe4','d6eef6','fef3d5']))
     if f<59:
         for i in range(19):
@@ -220,7 +220,7 @@ def model(f,broken=True,cut=False):
     board()
     root=T(0,BASE,0)@S(RATIO)
     skyline(root,False,cut)
-    if broken:wreck(root,max(47,f))
+    if broken:wreck(root,max(48,f))
     else:wreck(root,0)
     traffic(root,62)
     return root
