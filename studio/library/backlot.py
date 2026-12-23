@@ -68,7 +68,7 @@ RATIO=.34
 BASE=.22
 CENTER=1.47
 HIT=46
-def skyline(root,full,cut=False):
+def skyline(root,full,cut=False,clear=False):
     if full:sky()
     length=6 if full else 2
     box(root@T(0,-.088,0),25,.164,36 if full else 18,'728897')
@@ -77,7 +77,10 @@ def skyline(root,full,cut=False):
     for s in [-1,1]:
         for i in range(-length,3):
             z=i*3.6
-            if cut and abs(i)<3:continue
+            if cut and abs(i)<3:
+                if i==2 or (i==-1 and s>0) or (i==0 and s>0):continue
+                kit('building-c',root@T(4.87*s,.01,z)@Y(-90*s)@S(2.09,1.46,2.11))
+                continue
             if i==2 and not full:continue
             if i==0 and s>0:continue
             if i==-1 and not full and s>0:continue
@@ -86,7 +89,7 @@ def skyline(root,full,cut=False):
                 a='skyscraper-'+'cbdae'[(i+1+s)%5]
             style=2.45 if a.startswith('skyscraper') else 2.32
             kit('building-'+a,root@T(3.64*s,.001,z)@Y(-90*s)@S(style))
-            if i in (0,1,-2,-3):
+            if i in (0,1,-2,-3) and not (clear and i>=0):
                 kit('light-curved',root@T(1.64*s,.035,z-1.27)@Y(90*s)@S(2.65))
                 kit('tree_blocks',root@T(1.84*s,.07,z+.8)@S(.87))
             if full and i<0:
@@ -97,6 +100,7 @@ def skyline(root,full,cut=False):
     for k in range(-4,5):box(root@T(k*.301,.012,1.55),.176,.01,.56,'fff6d6')
     # Yellow traffic lights and red-and-white crossing stripes act as scale cues.
     for s in (-1,1):
+        if clear:continue
         t=root@T(s*1.49,.04,2.44 if s<0 else -2)
         cyl(t@T(0,.861,0),.049,1.722,.049,'253941')
         box(t@T(0,1.74,0),.24,.58,.18,'ffa818')
@@ -107,9 +111,9 @@ def skyline(root,full,cut=False):
         kit('sign-highway-detailed',root@T(0,0,-6.11)@Y(90)@S(3.53))
         lit_sign(root@T(0,2.48,-5.68),2.41,.51,'DOWNTOWN  ↑','006e64')
         kit('detail-awning-wide',root@T(-2.11,1.05,.07)@Y(90)@S(2.28))
-        lit_sign(root@T(-1.91,2.22,1.32)@Y(25),1.26,.44,'METRO','ed3939')
+        if not clear:lit_sign(root@T(-1.91,2.22,1.32)@Y(25),1.26,.44,'METRO','ed3939')
         lit_sign(root@T(2.14,2.34,3.7)@Y(-48),1.58,.48,'GRAND','1359b8')
-        for i in range(3):kit('construction-cone',root@T(-1.33,0,1.62+i*.61)@S(2.62))
+        for i in range(0 if clear else 3):kit('construction-cone',root@T(-1.33,0,1.62+i*.61)@S(2.62))
         kit('van',root@T(-.76,0,-3.5)@Y(180)@S(.43))
         kit('police',root@T(.75,0,-7.47)@S(.43))
     else:
@@ -159,7 +163,7 @@ def traffic(root,f):
     kit('taxi',root@T(.86,.005,car_z(f) if f<58 else 6.68)@S(.463),min(f,36)*73)
     kit('sedan-sports',root@T(-.86,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
 def boot(f):
-    return T(CENTER,2.68*(1-phase(f,37,46))+7.45*(1-phase(f,3,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
+    return T(CENTER,2.54*(1-phase(f,37,46))+8.43*(1-phase(f,4,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
 
 def workshop():
     # The taped street rests on the floor of the media room. Leave the centre clear.
