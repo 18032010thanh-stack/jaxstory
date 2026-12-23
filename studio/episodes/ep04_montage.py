@@ -1,5 +1,6 @@
 """Three rounds on one live feed. The pair laugh as a new audience discovers Jax."""
 from episodes.ep04 import *
+from episodes import ep04 as staging
 from library.actions import raise_phone
 from library.party_room import link
 from library.street import sign
@@ -163,21 +164,21 @@ def filming(f,u):
         cyl(T(.83,2.82,2.45),.53,.6,.53,'ed4b57')
         cone(T(.83,2.62,2.45))
         prop('soda-can',T(2.13,2.53,2.45)@S(3.5))
-        camera((-.24,3.81,1.91),6.35-.71*u,10,9,0,.86)
+        staging.camera((-.24,3.81,1.91),6.35-.71*u,10,9,0,.86)
     elif f<329:
         lemon(f,m)
-        if f<264:camera((-.27,4.12,1),6.01-1.53*u,-13,7,0,.86)
-        else:camera((0,4.45,.88),3.75-.83*phase(f,264,287)+.23*phase(f,313,329),0,0,0,.81)
+        if f<264:staging.camera((-.27,4.12,1),6.01-1.53*u,-13,7,0,.86)
+        else:staging.camera((0,4.45,.88),3.75-.83*phase(f,264,287)+.23*phase(f,313,329),0,0,0,.81)
     elif f<455:
         freeze(f,m)
-        if f<388:camera((.36,4,1.02),6.49-1.15*u,-25,6,0,.89)
-        else:camera((0,4.51,.84),4.29-.54*u,0,2,0,.72)
+        if f<388:staging.camera((.36,4,1.02),6.49-1.15*u,-25,6,0,.89)
+        else:staging.camera((0,4.51,.84),4.29-.54*u,0,2,0,.72)
     else:
         soda(f,m)
-        if f<510:camera((-.18,4,.97),5.97-.71*u,-8,6,0,.76)
-        elif f<568:camera((0,4.06,1.17),5.55-.72*u,9,4,0,.77)
-        elif f>=650:camera((0,4.09,.86),4.15-.53*u,0,4,0,.78)
-        else:camera((0,4.27,1),3.94-.57*u,0,3,0,.73)
+        if f<510:staging.camera((-.18,4,.97),5.97-.71*u,-8,6,0,.76)
+        elif f<568:staging.camera((0,4.06,1.17),5.55-.72*u,9,4,0,.77)
+        elif f>=650:staging.camera((0,4.09,.86),4.15-.53*u,0,4,0,.78)
+        else:staging.camera((0,4.27,1),3.94-.57*u,0,3,0,.73)
     return render()
 
 def club():
@@ -214,9 +215,9 @@ def watching(f,u):
             p=close@T(.36,-1.21,0)@X(a)@Y(154)@X(-11)
             phone(p,mode='off',w=.93)
     if f>=601:
-        camera((0,4.23,.32),7.96-.86*u,0,-4,0,.82)
+        staging.camera((0,4.23,.32),7.96-.86*u,0,-4,0,.82)
         return render()
-    camera((0,4.23,.56),8.86-.39*u,0,2,0,.81)
+    staging.camera((0,4.23,.56),8.86-.39*u,0,2,0,.81)
     return render()[480:1440].copy()
 
 @lru_cache(None)
@@ -251,7 +252,7 @@ def insert(f,u):
     actor('a',mimi,'laugh',nod=10,sit=False,arm_pose={0:right})
     box(q,1.04,1.953,.09,'100d21')
     flat(q@T(0,0,.047),.97,1.864,tex)
-    camera((0,3.49,1.85),2.24-.55*u,180,9,0,1.21)
+    staging.camera((0,3.49,1.85),2.24-.55*u,180,9,0,1.21)
     return render()
 
 def montage(f,u):

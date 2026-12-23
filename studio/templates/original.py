@@ -8,6 +8,11 @@ def compile_plan(brief):
     episode=brief['episode']
     if not re.fullmatch(r'ep[0-9]{2,}',episode) or int(episode[2:])<5:
         raise ValueError('Use an original episode ID from ep05 onward')
+    if not isinstance(brief['sets'],dict) or not brief['sets']:
+        raise ValueError('Declare sets before staging action')
+    for key,files in brief['sets'].items():
+        if not re.fullmatch('[a-z][a-z0-9_]*',key) or key=='overlay' or not isinstance(files,list):
+            raise ValueError('Invalid set declaration')
     if not brief['premise'].strip():raise ValueError('Missing original premise')
     goal=brief.get('goal')
     if goal is not None and (type(goal) is not int or goal<=0):
@@ -36,7 +41,10 @@ def compile_plan(brief):
         scenes[name]=dict(frames=[start,stop],set=shot['set'])
         cuts.append(stop)
         cues.append(dict(name=name,frames=[start,stop],sound=shot['sound']))
-        uses[name]=shot.get('assets',[])
+        assets=shot.get('assets',[])
+        if not isinstance(assets,list) or not all(isinstance(a,str) and a.strip() for a in assets) or len(set(assets))!=len(assets):
+            raise ValueError('Provide unique asset names or IDs for '+name)
+        uses[name]=assets
     beats_by_name=[s['beat'] for s in beats]
     if beats_by_name.count('loading')!=1 or beats_by_name.count('reveal')!=1:
         raise ValueError('Include one loading and one reveal')
@@ -59,7 +67,8 @@ if __name__=='__main__':
     result=compile_plan(json.loads(args.brief.read_text()))
     args.out.mkdir(exist_ok=False,parents=True)
     episode=result['spec']['episode']
-    for name,value in (('plan',result),(episode+'.scenes',result['spec'])):
+    meta=dict(status='draft',fps=30,frame_count=result['clock']['END'])
+    for name,value in (('plan',result),(episode,meta),(episode+'.scenes',result['spec']),(episode+'.usage',result['usage'])):
         (args.out/(name+'.json')).write_text(json.dumps(value,indent=2)+'\n')
     (args.out/(episode+'_clock.py')).write_text(''.join(f'{k}={v!r}\n' for k,v in result['clock'].items()))
     print('Draft only.',result['clock'])

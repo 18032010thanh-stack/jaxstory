@@ -4,7 +4,7 @@ from pathlib import Path
 from importlib import import_module
 from uuid import uuid5,NAMESPACE_URL
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import catalog
+import catalog, registry
 
 SPEC=catalog.ROOT/'studio/episodes/ep03v2.scenes.json'
 LIB=Path(__file__).parent/'scenes.json'
@@ -35,9 +35,14 @@ def register():
             notes=f"{name.replace('_',' ').capitalize()} · {stop-first} frames. Reuse with templates/story.py."))
     save(LIB,index)
 
-def compile_story(names):
+def recipes():
     index=read(LIB)
-    assets={a['id']:p.stem for p,a in catalog.entries()}
+    index.update(registry.shot_recipes())
+    return index
+
+def compile_story(names):
+    index=recipes()
+    assets={k:p.stem for p,a in catalog.entries() for k in [a['id'],p.stem,*a.get('aliases',[])]}
     result=[]
     start=0
     for name in names:
@@ -55,16 +60,19 @@ def sample(shot,frame):
     """Return the original 3D picture and effects at a new global timeline position."""
     a,b=shot['frames']
     if not a<=frame<b:raise IndexError(frame)
-    entry=read(LIB)[shot['template']]
+    entry=recipes()[shot['template']]
     if shot['id']!=entry['id']:raise ValueError('Template identity mismatch')
-    renderer=import_module(read(SPEC.with_name(entry['spec']))['renderer'])
+    from episodes.framing import framed
+    spec=read(SPEC.with_name(entry['spec']))
+    renderer=import_module(spec['renderer'])
     f=shot['source_frame']+frame-a
     params=dict(shot['parameters'])
     layer=params.pop('overlay',{})
     original=renderer.title
     try:
         if 'heading' in layer:renderer.title=renderer.heading(layer['heading'])
-        return renderer.finish(renderer.frame(f,**params),f)
+        with framed(spec['episode'],params) as options:
+            return renderer.finish(renderer.frame(f,**options),f)
     finally:renderer.title=original
 
 if __name__=='__main__':

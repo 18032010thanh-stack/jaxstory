@@ -53,7 +53,7 @@ def plan_for(spec, force=()):
         if not (name.startswith(('jax_donut/','studio/library/','studio/episodes/')) or name in
                 ('studio/scene_worker.py','studio/renderer.txt','studio/'+spec['renderer']+'.py')):
             continue
-        if p.suffix in ('.md','.gif','.webp') or name.endswith('.scenes.json'):continue
+        if p.suffix in ('.md','.gif','.webp') or name.endswith(('.scenes.json','.usage.json','.asset.json')):continue
         if name=='studio/library/subscribe.py':
             local['overlay'][name]=checksum(p)
         elif name in owners:

@@ -17,19 +17,13 @@ for key,scene in spec['scenes'].items():
         items.append((key,f))
 start=time.monotonic()
 sheet=Image.new('RGB',(270*min(6,len(items)),480*((len(items)+5)//6)))
-from unittest.mock import patch
+from episodes.framing import framed
 def render_preview(m,spec,name,f):
     scene=spec["scenes"][name]
     opts={k:v for k,v in scene.items() if k not in ("frames","set","overlay")}
-    shift=opts.pop("target_shift",[0,0,0])
-    zoom=opts.pop("zoom",1)
-    src=importlib.import_module("episodes."+spec["episode"])
-    camera=src.camera
-    def adjusted(at,width,*args,**kwargs):
-        return camera(tuple(x+d for x,d in zip(at,shift)),width/zoom,*args,**kwargs)
     if "heading" in scene.get("overlay",{}):m.title=m.heading(scene["overlay"]["heading"])
-    with patch.object(src,"camera",adjusted):
-        return m.finish(m.frame(f,**opts),f)
+    with framed(spec["episode"],opts) as params:
+        return m.finish(m.frame(f,**params),f)
 for i,(name,f) in enumerate(items):
     im=render_preview(m,spec,name,f)
     thumb=Image.fromarray(im).resize((270,480),Image.Resampling.LANCZOS)

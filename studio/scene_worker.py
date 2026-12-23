@@ -8,15 +8,7 @@ def encode(module, job):
     start, stop = job['frames']
     layered = 'overlay' in job
     overlay = job.get('overlay', {})
-    from unittest.mock import patch
-    scene=importlib.import_module('episodes.'+job['episode'])
-    camera=scene.camera
-    options=dict(job['options'])
-    dx,dy,dz=options.pop('target_shift',[0,0,0])
-    zoom=options.pop('zoom',1)
-    assert zoom>0
-    def adjusted(at,width,*args,**kwargs):
-        return camera((at[0]+dx,at[1]+dy,at[2]+dz),width/zoom,*args,**kwargs)
+    from episodes.framing import framed
     if 'heading' in overlay:
         module.title = module.heading(overlay['heading'])
     plate = Path(job['plate'])
@@ -32,7 +24,7 @@ def encode(module, job):
            '-color_primaries bt709 -f h264').split()
     metrics = []
     before = time.monotonic()
-    with patch.object(scene,'camera',adjusted), subprocess.Popen(cmd+[str(tmp)], stdin=subprocess.PIPE) as proc:
+    with framed(job['episode'],job['options']) as options, subprocess.Popen(cmd+[str(tmp)], stdin=subprocess.PIPE) as proc:
         for f in range(start,stop):
             file = plate/f'{f}.png'
             if job['recompose']:

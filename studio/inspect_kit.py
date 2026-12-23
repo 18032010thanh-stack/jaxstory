@@ -1,4 +1,5 @@
 """GitHub Actions only. Render a compact index of independently staged assets."""
+import json
 from pathlib import Path
 import engine
 from engine import T,Y,S,setup,render,Image,ImageDraw,box,camera,np
@@ -42,7 +43,6 @@ sample('tripod',(0,1,0),3.2,160)
 tabletop.cone(T())
 sample('triple_cone',(0,1.2,0),3.1)
 for p in sorted(tabletop.ASSETS.glob('*/*.glb')):
-    import json
     b=p.read_bytes()
     doc=json.loads(b[20:20+int.from_bytes(b[12:16],'little')])
     positions=[doc['accessors'][item['attributes']['POSITION']] for item in doc['meshes'][0]['primitives']]
@@ -71,3 +71,16 @@ sheet=Image.new('RGB',(6*228,258*((len(tiles)+5)//6)),'#162039')
 for j,t in enumerate(tiles):sheet.paste(t,(228*(j%6),258*(j//6)))
 sheet.save(OUT/'contact.jpg',quality=94)
 print('Checked',len(tiles),'library samples, original sofa placement and 11 episode frames')
+
+# The archived review is an 8-column grid of frame numbers from the same run.
+history=Path('../studio/history/ep04_v31')
+picks=json.loads((history/'timing.json').read_text())['review_frames']
+shots=json.loads(Path('../studio/episodes/ep04.scenes.json').read_text())['scenes']
+with Image.open(history/'review.jpg') as sheet:
+    assert sheet.size==(8*216,384*((len(picks)+7)//8))
+    for name,shot in shots.items():
+        i=picks.index(sum(shot['frames'])//2)
+        x,y=216*(i%8),384*(i//8)
+        tile=sheet.crop((x,y,x+216,y+384))
+        tile.save(OUT/('scene_ep04_'+name+'.jpg'),quality=94)
+print('Indexed',len(shots),'midpoints from the approved EP04 sheet')

@@ -1,0 +1,52 @@
+"""Verify an independent brief, reusable shots and set-local changes without EGL."""
+import copy
+from pathlib import Path
+from unittest.mock import patch
+import scene_build as build
+import catalog
+import registry
+from templates.original import compile_plan
+from templates.story import compile_story
+
+def rejects(fn,*args):
+    try:fn(*args)
+    except ValueError:return
+    raise AssertionError(f'{fn.__name__} accepted invalid input')
+
+brief=build.read(Path('studio/templates/original.example.json'))
+plan=compile_plan(brief)
+assert plan['clock']==dict(CUTS=[0,97,473,553,695],END=695,LOAD=473,CLICK=510,REVEAL=553)
+assert plan['spec']['contacts']==[26]
+assert plan['spec']['scenes']['wait']['overlay']=={'subscribe':True}
+assert plan['cues'][1]['frames']==[97,473]
+for assets in plan['usage'].values():
+    for asset in assets:catalog.lookup(asset)
+for key,bad in [('goal',-2),('episode','ep04'),('premise',' ')]:
+    rejects(compile_plan,{**brief,key:bad})
+for index,key,bad in [(0,'duration_frames',603),(0,'contacts',[97]),(1,'set','plaza'),
+                      (0,'beat','setup'),(1,'sound',''),(2,'duration_frames',43),
+                      (3,'beat','cutaway'),(3,'name','wait'),(0,'assets','jax')]:
+    invalid=copy.deepcopy(brief)
+    invalid['shots'][index][key]=bad
+    rejects(compile_plan,invalid)
+limit=copy.deepcopy(brief)
+limit['shots'][0]['duration_frames']=602
+assert compile_plan(limit)['clock']['END']==1200
+spec=build.read(Path('studio/episodes/ep04.scenes.json'))
+moved=compile_story(['ep04_sour_face','live_reveal','ep04_barrier'])
+assert [s['frames'] for s in moved['shots']]==[[0,65],[65,112],[112,145]]
+assert [s['source_frame'] for s in moved['shots']]==[264,928,21]
+assert 'sour_lips' in moved['shots'][0]['assets']
+history=registry.usage(list(catalog.entries()))
+assert any(u.get('shot')=='sour_face' for u in history[catalog.lookup('sour_lips')[1]['id']])
+spec['sets']['plaza']=spec['sets'].pop('montage')
+rejects(build.plan_for,spec)
+for s in spec['scenes'].values():
+    if s['set']=='montage':s['set']='plaza'
+def targets():return {j['name']:j['target'] for j in build.plan_for(spec)}
+before=targets()
+checksum=build.checksum
+with patch.object(build,'checksum',lambda p:'changed' if p.name=='lemon.glb' else checksum(p)):
+    after=targets()
+assert {n for n in before if before[n]!=after[n]}=={n for n,s in spec['scenes'].items() if s['set']=='plaza'}
+print('Original brief, 40s cap, usage, mixed episode timing and scoped set edits passed.')
