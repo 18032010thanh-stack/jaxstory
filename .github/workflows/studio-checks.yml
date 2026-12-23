@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 4
       - name: Select checks for the actual change
         id: scope
         env:
@@ -55,3 +55,19 @@ jobs:
           mkdir -p ../out
           PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes_v2.py
           PYTHONPATH=. ../.venv/bin/python -u ../studio/templates/check_worker.py
+      - name: Exercise a targeted preview without exporting a second movie
+        if: steps.scope.outputs.graphics == 'true'
+        env:
+          PYTHONPATH: .
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          p=Path('studio/build.json')
+          req=json.loads(p.read_text())
+          req.update(mode='preview',shots=['subscribe_loading'],release=False,spec='ep03v2')
+          p.write_text(json.dumps(req))
+          PYTHON
+          .venv/bin/python studio/produce.py
+          test -s out/review-1.jpg
+          python3 -c "import json; r=json.load(open('out/timing.json')); assert r['mode']=='preview' and min(r['review_frames'])==848 and max(r['review_frames'])==927"
