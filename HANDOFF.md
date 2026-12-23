@@ -6,7 +6,7 @@
 
 ## Current state
 
-EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). The [EP04 V2 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/08d7f40ac579eea39c69671baf943fc85027d182/JAX-EP04-V2-Last-Take-1080p.mp4) supersedes the first cut and awaits feedback. The user requested a face-to-face confrontation, clearer challenges, minimal body bounce and mostly fixed framing or straight pushes. Keep approved files immutable.
+EP03 V2.1 is approved. [EP04 V3 · No Reaction](studio/episodes/ep04.md) adapts reference EdpdK2ylPbA. The [verified V3 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/eef3f7433add9cfb08f710e71169c68a66c7f433/JAX-EP04-V3-No-Reaction-1080p.mp4) awaits feedback. The latest brief replaced every challenge, including noodles, with food reactions. Mimi and Ziggy control the gate and share Jax’s live video. Use mostly fixed views or straight pushes, with occasional cinematic angles. Preserve approved masters.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -29,7 +29,8 @@ The [current request](studio/build.json) targets **ep04** in auto mode with publ
 
 - Jax, Mimi and Ziggy keep their original faces, hair, proportions and outfits until explicitly changed. Theo, Ben and Ace are available guests. Each story stands alone. Subscriber counts may reset. Do not guess a new milestone from the last episode.
 - Preserve the main story and motivate arrivals and exits. From EP04 start directly with bullying. Keep the revealed count climbing through and beyond one million. For small props prefer freely licensed downloadable 3D models. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. From EP04 onward, new beats can extend the beginning, middle, ending or any combination. There is no fixed allowance per addition. Keep the entire finished Short at or below 40 seconds (1,200 frames at 30 fps), including the hook and ending. Trim or tighten other beats if needed. Do not pad to 40 seconds.
-- Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Keep reactions and effects separate. Avoid abrupt gain changes.
+- Let characters bounce naturally when walking, laughing, recoiling or jumping. Match amplitude and timing to the action. Favor locked cameras and straight pushes. Use a few purposeful cinematic angles.
+- Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Write a fresh cue sheet and mix for every episode from the isolated sound bank. Keep reactions and effects separate. Avoid abrupt gain changes.
 - For a loading sequence, synchronize all visible devices from 0 to 99% (phone only in the EP04 corridor), play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
 
 ## Production and delivery
