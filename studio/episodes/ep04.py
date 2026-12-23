@@ -19,7 +19,7 @@ def hall(f):
             box(T(0,10.24,z),4,.14,1.34,'fff9df','',1,False)
     box(T(0,10.74,0),42,.34,51,'fff8ed','',0,False)
     for s in [-1,1]:
-        if 78<=f<97 and s<0:continue
+        if (87<=f<118 or 716<=f<747) and s>0:continue
         box(T(s*7.47,5,0),.2,11,51,'ffe4c1','',0,False)
         box(T(s*6.95,3.21,0),1,6.42,51,'183963','',0,False)
         box(T(s*6.95,6.48,0),1.28,.16,51,'ffbb47','',0,False)
@@ -72,6 +72,7 @@ def gate(f):
     box(T(POST,1.22,3.78),.84,2.44,1.13,'2d3e58')
     cyl(T(POST,2.48,3.78),.89,.16,.89,'ffbc47')
     cyl(T(POST,2.62-.084*press(f),3.78),.72,.33,.72,light)
+    if f<21:return  # Button insert, shoot from immediately inside the gate
     mech=pole@Z(gate_degrees(f))
     bar=mech@T(3.68,0,0)
     box(bar,7.36,.46,.31,'fdf4dd')
@@ -88,7 +89,7 @@ def club_pos(f,s):
     return s*(2.18+1.65*step),5.18+1.25*step
 
 def controls(f,m):
-    return arm(m,1,112-35.1*press(f),0)
+    return arm(m,1,112-37.5*press(f),0)
 
 def rivals(f):
     second=f>=RETURN
@@ -150,12 +151,12 @@ def frame(f):
     if f<118 or RETURN<=f<817 or 964<=f<1074:gate(f)
     if f<21 or 54<=f<118 or RETURN<=f<817 or 964<=f<1074:rivals(f)
     if 21<=f<54 or 87<=f<LIVE or RETURN<=f<747 or 785<=f<964 or f>=999:hero(f)
-    if f<21:camera((-2.65,3.74,4.46),4.14-.37*u,180,-3,0,.68)
+    if f<21:camera((-2.96,3.83,4.36),3.24-.43*u,180,10,0,.84)
     elif f<54:camera((0,3.21,1.32),5.87-.42*u,0,3,0,.63)
     elif f<87:camera((0,3.91,4.34),8.86-.49*u,180,-6,0,.8)
-    elif f<118:camera((.91,3.54,2.45),10.36-.61*u,159,9,0,.62)
+    elif f<118:camera((.91,3.54,2.45),10.36-.61*u,157,9,0,.79)
     elif f<LIVE:camera((0,4.46,hero_z(f)+.55),3.88-.87*u,0,3,0,.73)
-    elif f<747:camera((.95,3.45,1.91),10.49-.72*u,160,6,0,.64)
+    elif f<747:camera((.95,3.45,1.91),10.49-.72*u,160,6,0,.78)
     elif f<785:camera((0,3.72,4.32),8.94-.45*u,180,-6,0,.81)
     elif f<817:camera((1.14,3.33,2.46),10.02-1.08*u,158,4,0,.74)
     elif f<LOAD:camera((.24,3.14,-.68),4.69-1.52*u,180,0,0,.67)

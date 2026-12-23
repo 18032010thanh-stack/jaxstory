@@ -1,8 +1,9 @@
-"""Finishing pass for Last Take, including the original lower prompt."""
+"""Finishing pass for No Reaction, including the original lower prompt."""
 from episodes.ep04 import *
 from episodes.ep04 import frame as raw_frame
 from library.subscribe import bottom_prompt,overlay,stamp
 
+@lru_cache(None)
 def heading(s):
     im=Image.new('RGBA',(1080,154))
     p=ImageDraw.Draw(im)
@@ -25,6 +26,16 @@ def comment(text,color):
 def frame(f):
     # Audience comments belong to the shot. Keep the prompt independently replayable.
     im=raw_frame(f)
+    if LIVE<=f<188:
+        stamp(im,heading("DON'T REACT!"),0,238,1)
+        stamp(im,heading('3 FOOD TESTS'),0,1480,1)
+    if 218<=f<601:
+        word='1 / 3   SOUR LEMON' if f<329 else '2 / 3   BRAIN FREEZE' if f<455 else '3 / 3   FIZZY SODA'
+        stamp(im,heading(word),0,882,1)
+    if 650<=f<716:
+        k=f-649
+        stamp(im,heading(f'{1+k**3//3:,} SHARES'),0,341,1)
+    if RETURN<=f<747:stamp(im,heading('NEXT DAY'),0,167,1)
     if CLICK<=f<REVEAL:
         for i,(word,c) in enumerate([('Go Jax!','#ee3654'),('I subscribed!','#2284de'),('Keep going!','#ae40f6'),('Love this!','#039d87')]):
             k=f-CLICK-6*i
