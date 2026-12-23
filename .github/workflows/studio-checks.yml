@@ -11,12 +11,24 @@ jobs:
     timeout-minutes: 12
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
+      GLCONTEXT_LINUX_LIBEGL: libEGL.so.1
       LP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Select checks for the actual change
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- studio jax_donut .github/workflows ':!studio/history/**' ':!studio/*.md'; then
+            echo 'graphics=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'graphics=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Check catalog, incidents and approved EP02 V2 records
         run: |
           python3 studio/selftest.py studio/history/ep02_v2
@@ -24,15 +36,22 @@ jobs:
           python3 studio/check_scenes.py
           python3 studio/check_ep03.py studio/history/ep03
           python3 studio/check_ep03v2.py studio/history/ep03_v2
-      - name: Prepare the EP02 renderer
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
-          python3 -m venv .venv
-          .venv/bin/pip install -q moderngl==5.12.0 glcontext==3.0.0 'pillow>=11,<14' 'numpy>=2,<3' 'opencv-python-headless>=4.11,<6'
-      - name: Check poses, props and synchronized reveal
+      - name: Restore validated runtime
+        if: steps.scope.outputs.graphics == 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            .runtime
+            .venv
+          key: checks-ubuntu24-${{ hashFiles('studio/setup_runner.sh', 'studio/renderer.txt') }}
+      - name: Prepare the renderer
+        if: steps.scope.outputs.graphics == 'true'
+        run: bash studio/setup_runner.sh
+      - name: Check poses, props, routes and rebased scene playback
+        if: steps.scope.outputs.graphics == 'true'
         working-directory: jax_donut
         run: |
           PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py
           mkdir -p ../out
           PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes_v2.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/templates/check_worker.py
