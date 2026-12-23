@@ -1,12 +1,12 @@
 # Jax Studio
 
-**Next episode: EP04** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
+**[EP04 · Last Take](studio/episodes/ep04.md) in review** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
 ## Scene production
 
-[Selective build guide](studio/SCENES.md) · [33 scene recipes](studio/templates/scenes.json) · [Active timeline](studio/episodes/ep03v2.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+[Selective build guide](studio/SCENES.md) · [33 scene recipes](studio/templates/scenes.json) · [Active timeline](studio/episodes/ep04.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`.
 

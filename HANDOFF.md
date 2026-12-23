@@ -1,4 +1,4 @@
-# Jax Studio handoff · next episode EP04
+# Jax Studio handoff · EP04 in review
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
@@ -6,7 +6,7 @@
 
 ## Current state
 
-EP03 V2.1 is approved. EP04 has no reference, script, goal or production request in this snapshot. If a later message supplies a reference, use it. Otherwise wait for the next reference and brief. Keep approved files immutable.
+EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). This is a review cut awaiting the user’s decision. Keep approved files immutable.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -14,7 +14,7 @@ EP03 V2.1 is approved. EP04 has no reference, script, goal or production request
 | EP02 V2 | [10 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9ca77539854f897185b4ac46f1af2e25cbbb6822/Jax-EP02-10-Subscribers-1080p.mp4) | Paired TV and phone, single continuous click recording, direct reveal |
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 
-The [current request](studio/build.json) still targets **ep03v2**. That source now includes the V2.1 lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
+The [current request](studio/build.json) targets **ep04** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
 
 ## Asset decision for every shot
 
@@ -28,9 +28,9 @@ The [current request](studio/build.json) still targets **ep03v2**. That source n
 ## Creative defaults
 
 - Jax, Mimi and Ziggy keep their original faces, hair, proportions and outfits until explicitly changed. Theo, Ben and Ace are available guests. Each story stands alone. Subscriber counts may reset. Do not guess a new milestone from the last episode.
-- Preserve the main story, add an original opening hook and motivate arrivals and exits. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. From EP04 onward, new beats can extend the beginning, middle, ending or any combination. There is no fixed allowance per addition. Keep the entire finished Short at or below 40 seconds (1,200 frames at 30 fps), including the hook and ending. Trim or tighten other beats if needed. Do not pad to 40 seconds.
+- Preserve the main story and motivate arrivals and exits. From EP04 start directly with bullying. Keep the revealed count climbing through and beyond one million. For small props prefer freely licensed downloadable 3D models. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. From EP04 onward, new beats can extend the beginning, middle, ending or any combination. There is no fixed allowance per addition. Keep the entire finished Short at or below 40 seconds (1,200 frames at 30 fps), including the hook and ending. Trim or tighten other beats if needed. Do not pad to 40 seconds.
 - Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Keep reactions and effects separate. Avoid abrupt gain changes.
-- For a loading sequence, synchronize the TV and phone from 0 to 99%, play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
+- For a loading sequence, synchronize all visible devices from 0 to 99% (phone only in the EP04 corridor), play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
 
 ## Production and delivery
 
