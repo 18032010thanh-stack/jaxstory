@@ -100,7 +100,7 @@ def build():
         path = poses.BASE / (name+'.json')
         path.write_text(json.dumps(data,allow_nan=False,separators=(',',':'),default=float)+'\n')
         for j in range(len(frames)):
-            assert poses.sample(name,j/30) == frames[j]
+            assert poses.sample(name,j/30) == json.loads(json.dumps(frames[j],default=float)), (name,j)
         times = list(range(0,len(frames),3))
         imgs = [preview(name,j) for j in times]
         imgs[0].save(path.with_suffix('.webp'),save_all=True,append_images=imgs[1:],loop=0,quality=82,
