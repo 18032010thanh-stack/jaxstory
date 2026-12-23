@@ -34,6 +34,8 @@ if len(sys.argv)>1:
  audio=json.loads((Path(sys.argv[1])/'audio.json').read_text())
  assert [c['frame'] for c in audio['cues'] if c['clip'].startswith('ding_')][:9]==src['BELLS']
  assert audio['music_start_frame']+next(c['frame'] for c in audio['cues'] if c['clip']=='reveal')==928
+ bridge=[(c['frame'],c['clip']) for c in audio['cues'] if 617<=c['frame']<=660]
+ assert bridge==[(617,'click_run'),(660,'reveal'),(660,'ding_2093')],bridge
  assert audio['music_speed']==.82 and audio['clip_count']==65
  print('Verified audio cue sheet and approved stem alignment.')
 print('Studio checks passed.')
