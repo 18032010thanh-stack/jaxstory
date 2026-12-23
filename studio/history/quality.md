@@ -19,3 +19,17 @@ First review [51193282126](https://github.com/18032010thanh-stack/jaxstory/actio
 |---|---|
 | ![Hand hidden, frame 257](reviews/tap_before.jpg) | ![Hand visible at the button, frame 258](reviews/tap_after.jpg) |
 | ![Face hidden, frame 474](reviews/phone_before.jpg) | ![Lowered phone, frame 474](reviews/phone_after.jpg) |
+
+## EP02 second cut
+
+The first edit left the phone on Studio while the TV started at 19%. It also changed the prompt to a green confirmation and added a separate pop. Use a single progress variable and distinguish zero from an inactive display. The two friends' earlier subscription actions are independent of this reveal.
+
+| Frame | Both displays | Sound or prompt |
+|---|---|---|
+| 580 | 0% | Start loading |
+| 597 | 49% | Halfway through the animation |
+| 614 | 99% | Hold |
+| 617–659 | 99% | Red prompt and one continuous EP01 click recording |
+| 660 | 1,000,000 | Direct reveal on the music drop |
+
+Check the EP02 audio cue sheet with the studio self-test. Reject single-click substitutes, added pops during the hold and a second confirmation screen.

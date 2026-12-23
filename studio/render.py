@@ -34,23 +34,26 @@ def confetti(im,f):
   box2=cv2.boxPoints(((x,y),(rng.random()*9+3,21),k*63+t*372))
   cv2.fillConvexPoly(im,np.int32(box2),ImageColor.getrgb('#'+COLORS[k%6]),cv2.LINE_AA)
 def finish(im,f):
- if 610<=f<660:
-  b=ease((f-610)/5)
-  im=cv2.convertScaleAbs(im,alpha=1-.125*b)
-  y=1375+int(128*(1-b)+16*sin(.3*f))
-  stamp(im,cta[int(f>=648)],235,y,b)
-  if f>=648:
-   cv2.circle(im,(679,y+90),24+(f-648)*10,(255,255,255),max(1,10-(f-648)),cv2.LINE_AA)
+ if 617<=f<660:
+  b=ease((f-617)/4)
+  y=6
+  stamp(im,cta[0],235,y,b)
+  x=702
+  dy=int(12*sin((f-617)*1.3))
+  pts=np.int32([(0,0),(20,105),(43,78),(69,122),(91,109),(66,66),(103,61)])+[x,y+77+dy]
+  cv2.fillPoly(im,[pts.astype('int32')],(255,255,255),cv2.LINE_AA)
+  cv2.polylines(im,[pts.astype('int32')],True,(28,16,34),6,cv2.LINE_AA)
+  if f>=621:cv2.circle(im,(x,y+77),10+((f-621)%6)*8,(255,255,255),4,cv2.LINE_AA)
  if f>=660 and not 686<=f<710:confetti(im,f)
- for peak,mag in [(94,32),(551,35),(571,38),(660,87)]:
+ for peak,mag in [(94,32),(551,35),(571,38),(660,43)]:
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
  if f<90:stamp(im,title,0,31,1-ease((f-81)/8))
  return im
-SAMPLES=[0,34,65,86,94,101,111,128,145,180,211,237,253,258,262,277,285,311,334,367,397,437,474,508,530,551,571,576,597,633,652,661,675,693,714,724,737,742]
+SAMPLES=[0,34,65,86,94,101,111,128,145,180,211,237,253,258,262,277,285,311,334,367,397,437,474,508,530,551,571,576,580,597,614,633,652,659,660,665,675,693,714,724,737,742]
 def run():
  preview='--sample' in sys.argv
  setup(W);portrait_icons()
- sheet=Image.new('RGB',(216*8,384*5),'#241644')
+ sheet=Image.new('RGB',(216*8,384*6),'#241644')
  if not preview:
   cmd='ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i pipe:0 -an -vf scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p -c:v libx264 -crf 15 -threads 3 -preset veryfast -colorspace bt709 -color_trc bt709 -color_primaries bt709 ../out/picture.mp4'
   proc=subprocess.Popen(cmd.split(),stdin=subprocess.PIPE)
@@ -68,7 +71,7 @@ def run():
    k=SAMPLES.index(f);thumb=Image.fromarray(im).resize((216,384),Image.Resampling.LANCZOS)
    ImageDraw.Draw(thumb).text((3,1),str(f),font=font(16),fill='white',stroke_fill='black',stroke_width=2)
    sheet.paste(thumb,(216*(k%8),384*(k//8)))
-   if f in [94,258,474,551,675,724]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
+   if f in [580,597,614,633,659,660,665,675]:Image.fromarray(im).resize((540,960),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=94)
   if not preview:proc.stdin.write(im.tobytes())
   if f%100==0:print(f,round(time.monotonic()-start,2))
  if not preview:

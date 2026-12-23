@@ -34,9 +34,9 @@ def dashboard(n,warning,progress):
  icon=headshots['Jax'].resize((128,128))
  mask=Image.new('L',icon.size);ImageDraw.Draw(mask).ellipse((0,0,127,127),255)
  im.paste(icon,(520,39),mask);word(746,104,'Jax',74)
- if progress:
+ if progress is not None:
   p.ellipse((502,184,848,530),outline='#efddd5',width=37)
-  p.arc((502,184,848,530),-90,-90+3.6*progress,'#ff2545',37)
+  if progress:p.arc((502,184,848,530),-90,-90+3.6*progress,'#ff2545',37)
   word(675,356,f'{progress}%',80);word(675,610,'Loading...',69)
  else:
   s=f'{n:,}';size=300
@@ -47,7 +47,7 @@ def dashboard(n,warning,progress):
   if n:p.rounded_rectangle((227,646,227+89.6*min(10,n),676),15,'#13c39c' if n>=10 else '#ff3856')
  texture(key,im)
  return key
-def board(t,n,warning=False,progress=0,pulse=0):
+def board(t,n,warning=False,progress=None,pulse=0):
  goal(t)
  m=T(0,8.12,-4)@S(1+pulse*.029)
  box(m,7.94,4.366,.243,'211531')

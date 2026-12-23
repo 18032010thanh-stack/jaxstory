@@ -41,8 +41,9 @@ for f in [453,486]:sound(f,'raise_phone',-18);sound(f+6,'puff',-19)
 say(462,'chuckle',-18);say(496,'laugh_joy',-17);say(518,'panic',-15)
 for f,key,hz in [(551,'tap_1',1319),(571,'tap_2',1568)]:
  sound(f,key,-18);chime(f,hz,-21)
-sound(580,'count_up',-21);say(584,'laugh_group',-15)
-sound(610,'click_run',-20);sound(648,'pop',-17)
+sound(580,'count_up',-21);say(584,'laugh_group',-18)
+assert len(lib['click_run'])==round(1.423*S) or abs(len(lib['click_run'])/S-1.423)<.002
+sound(617,'click_run',-14)
 sound(660,'reveal',-13);chime(660,2093,-20);say(666,'laugh_party',-15)
 say(686,'shock',-14);say(698,'gasp',-15)
 for f in (710,720,730):sound(f,'bow',-22)

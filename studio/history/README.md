@@ -12,3 +12,7 @@
 EP01 exports were picture-only jobs. The EP02 full job includes music, encoding, muxing, full decode, raw frame checks and upload. The first predicted EP02 check was 219s after dispatch. Completion was 32s earlier. The new baseline for a comparable 743-frame job is 216 seconds. Sample jobs and audio-only tasks are excluded from full predictions.
 
 [Run data](runs.json) · [Fixes and screenshots](quality.md) · [EP02 contact sheet](ep02/review.jpg) · [Frame report](ep02/frames.json) · [Mix levels](ep02/loudness.txt) · [Channel metrics template](channel.csv)
+
+## Dual-display revision
+
+[Review render](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51333195298) exposed a prompt covering the phone. [Final render](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51334183292) moved the prompt above the screen. [Frame 659](ep02_v2/check_659.jpg) and [frame 660](ep02_v2/check_660.jpg) verify a direct transition. See runs.json for current measured times.

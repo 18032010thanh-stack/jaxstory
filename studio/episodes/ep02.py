@@ -30,7 +30,7 @@ def frame(f):
  room_set(t)
  n=bisect_right(BELLS,f) if f<279 else 8 if f<551 else 9 if f<571 else 10 if f<660 else 1000000
  pulse=max(0,1-min([abs(f-b) for b in BELLS+[279,551,571,660]])/5)
- progress=(min(99,round(19+84*ease((f-610)/30))) if 610<=f<660 else 0)
+ progress=int(99*ease((f-580)/34)) if 580<=f<660 else None
  board(t,n,279<=f<293,progress,pulse)
  if i==0:
   k=ease((f-63)/18)
@@ -93,14 +93,15 @@ def frame(f):
   camera((0,4.51,.84),3.36-.78*v,3,1,-4+6*v)
  elif i in [17,18]:
   friends_side(t)
-  raise_phone('j',T(0,3.04+.038*sin(10*t),.76),t,10,1,'happy' if i==17 else 'wow')
-  camera((0,5.22+.32*v,-.52),8.53-1.01*v if i==17 else 7.52-1.25*v,0,2)
+  raise_phone('j',T(0,3.04+.038*sin(10*t),.76),t,progress,1,'happy' if i==17 else 'wow',mode='live_load')
+  camera((0,5.16+.12*v,-.52),7.92-1.64*v if i==17 else 6.28-.55*v,0,2)
  elif i in [19,21]:
   friends_side(t,1)
   jump=4*u*(1-u) if i==19 else 0
   if i==21:
    bow('b',-2.13,4.35,a)
    bow('a',2.13,4.35,a,pi)
-  celebrate(T(0,3.08+jump*1.16+.054*sin(13*t),.94)@Z(5*sin(9*t)),t,140-42*(i==21),'happy' if i==19 else 'wink',i==21)
-  camera((0,5.46 if i==19 else 4.74,-.45),7.08+1.48*v if i==19 else 9.96-.61*v,2*sin(5*a),3 if i==19 else 9,-3*(1-v) if i==19 else 0)
+  if i==19:raise_phone('j',T(0,3.06+.56*jump,.76)@Z(2*sin(9*t)),t,n,1,'happy',mode='live_result')
+  else:celebrate(T(0,3.08+.054*sin(13*t),.94)@Z(5*sin(9*t)),t,98,'wink',True)
+  camera((0,5.46 if i==19 else 4.74,-.45),6.74+.55*v if i==19 else 9.96-.61*v,2*sin(5*a),3 if i==19 else 9,-3*(1-v) if i==19 else 0)
  return render()
