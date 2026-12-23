@@ -23,8 +23,8 @@ def route(f,who):
  if who=='c':
   x=-10.3+10.3*step(f,308,359)
   z=22.53-5.78*step(f,342,402)
-  z-=15.5*step(f,576,664)
-  x+=2.42*step(f,594,642)+2.35*step(f,665,705)
+  z-=15.5*step(f,573,651)
+  x+=2.42*step(f,585,631)+2.35*step(f,665,705)
   z+=.98*step(f,615,652)-.98*step(f,666,704)
  else:
   x=-14.63+11.43*step(f,308,369)+1.16*step(f,366,407)
@@ -81,10 +81,10 @@ def fan_phone(f,side):
  release=541 if side>0 else 544
  k=min(f,release)
  x,z=route(k,who)
- yaw=-side*26*step(k,468,493)
- angle=74+85*step(k,470,490)
+ yaw=-side*17*step(k,468,493)
+ angle=74+90*step(k,470,490)
  m=T(x,3.07,z)@Y(yaw)
- p=m@T(1.5*side,.58,0)@X(-angle)@T(0,-1.94,0)@X(angle)@Y(180-yaw)@Z(-9*side)
+ p=m@T(1.5*side,.58,0)@X(-angle)@T(0,-2.11,0)@X(angle)@Y(180-yaw)@Z(-9*side)
  if f<release:return p
  x0,y0,z0=p[:3,3]
  dt=(f-release)/30
@@ -111,8 +111,8 @@ def rival(f,t,who,n):
   else:actor(who,m@Y(-48),'laugh',arms=(54+22*w,76),sit=False)
  elif f<539:
   run=step(f,422,437)*(1-step(f,467,488))
-  wave=step(f,470,493);angle=74+85*step(f,470,490)
-  m=T(x,3.07+.25*run*abs(w),z)@Y(-39*step(f,411,428)*(1-step(f,441,461))-side*26*step(f,468,493))
+  wave=step(f,470,493);angle=74+90*step(f,470,490)
+  m=T(x,3.07+.25*run*abs(w),z)@Y(-39*step(f,411,428)*(1-step(f,441,461))-side*17*step(f,468,493))
   arms=[29+17*wave+42*w*run,29+17*wave-42*w*run]
   if f>=470:arms[int(side>0)]=angle
   actor(who,m,'wow' if f<431 else 'happy',nod=3*w,arms=arms,sit=False,leg=36*run*w)
@@ -185,10 +185,10 @@ def frame(f):
  if 245<=f<310:
   gala(f,t)
   return render()
- front=310<=f<404 or 429<=f<611 or 975<=f<1013
+ front=310<=f<404 or 429<=f<654 or 975<=f<1013
  set_home(t,'all' if front else 'inside')
  pulse=max(0,1-min(abs(f-k) for k in BELLS+[196,928])/6)
- board(t,n,181<=f<225,pct,pulse,100)
+ board(t,n,181<=f<225,pct,pulse,100,positive=f<181 or f>=722)
  # Cull only actors outside each lens. Positions always come from the same track.
  if f<87 or 196<=f<245 or 352<=f<377 or 429<=f<479 or 611<=f<975 or f>=1013:jax(f,t,n,pct)
  if 87<=f<196 or 404<=f<611 or 975<=f<1080:
@@ -210,7 +210,7 @@ def frame(f):
   x,z=route(f,'c')
   camera((x-.44,3.59,z),8.69-2.49*v,96-52*v,10-5*v,-2+4*v,lens=.92)
  elif i==12:
-  camera((.15,5.25-.58*v,3.13),13.44-6.07*v,6-5*v,3,lens=.43)
+  camera((.08,5.47-.65*v,3.13),15.84-7.51*v,8+1*v,3,lens=.495)
  elif i==13:
   x,z=route(f,'c')
   camera((0,3.89,z-.75),7.93-4.22*v,181-4*v,3,-3+6*v,lens=.75)
@@ -223,8 +223,8 @@ def frame(f):
  elif i==19:
   camera((0,2.76,11.87-3.16*v),10.04-2.26*v,184-7*v,4-10*v,lens=.92)
  elif i==20:
-  camera((1.31,3.69,4.41-2.89*v),10.34-3.34*v,93-80*step(f,611,639),18-9*v,lens=1.10)
- elif i==21:camera((1.51,3.09+.86*v,1.08),6.62+.78*v,9-12*v,9,-3+4*v,lens=.82)
+  camera((1.31,3.54,3.63-2.22*v),10.21-3.49*v,95-94*step(f,611,634),22-14*v,lens=1.12)
+ elif i==21:camera((1.51,3.09+.86*v,1.08),6.62+.78*v,1-7*v,9,-3+4*v,lens=.82)
  elif i==22:
   x,z=route(f,'n');camera((x,3.68,z+.89),3.51-.81*v,-4+7*v,6,-3+5*v)
  elif i==25:camera((0,5.98-.36*v,-.14),7.46-.94*v,4-7*v,2,2*w)
