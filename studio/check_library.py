@@ -104,3 +104,5 @@ if __name__=='__main__':
     gesture_checks()
     verify_report(Path(sys.argv[1]) if len(sys.argv)>1 else REPORT)
     print('Cast, contacts, phone sequence, episode report and issue index passed.')
+    from check_reviewed import verify as verify_reviewed
+    verify_reviewed()

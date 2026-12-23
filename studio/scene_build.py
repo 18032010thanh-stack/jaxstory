@@ -106,8 +106,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     if spec.get('routes') and stats['rendered']:
         run(sys.executable,'../studio/'+spec['routes']+'.py',cwd='jax_donut')
-    audio_key=digest([checksum(Path('studio/mix_short.py')) if spec['mix'] in ('mix06','mix07') else None,checksum(Path('studio/'+spec['mix']+'.py')),checksum(Path('studio/library/audio.py')),
-                      checksum(Path('studio/episodes/'+spec['episode']+'_clock.py')),checksum(Path('studio/renderer.txt'))])
+    mixer=Path('studio/'+spec['mix']+'.py')
+    audio_inputs=[mixer,Path('studio/library/audio.py'),
+                  Path('studio/episodes/'+spec['episode']+'_clock.py'),Path('studio/renderer.txt')]
+    if 'from mix_short import' in mixer.read_text():
+        audio_inputs.insert(0,Path('studio/mix_short.py'))
+    audio_key=digest([checksum(p) for p in audio_inputs])
     audio=CACHE/('audio-'+audio_key)
     stats['reuse_audio']=not args.cold and all((audio/k).exists() for k in ('mix.flac','audio.json'))
     if not stats['reuse_audio']:
