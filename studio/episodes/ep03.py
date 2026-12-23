@@ -4,7 +4,7 @@ from library.actions import *
 from library.party_room import *
 from library.creator import award,popper,share_screen
 from library.poses import play
-from library.street import exterior
+from library.street import exterior,through_door
 
 def party(t,lift,mood,dud=0):
  m=T(-.46,3.065+.045*sin(10*t),.61)@Z(3*sin(8*t))
@@ -39,7 +39,8 @@ def frame(f):
  i=bisect_right(CUTS,f)-1
  t=f/30;a=(f-CUTS[i])/30
  u=(f-CUTS[i])/(CUTS[i+1]-CUTS[i]);v=ease(u)
- if 8<=i<=12:return exterior(f,i,t,u)
+ if 379<=f<591:return through_door(f)
+ if 8<=i<=10:return exterior(f,i,t,u)
  room_set(t)
  n,progress=screens(f)
  pulse=max(0,1-min(abs(f-b) for b in BELLS+[214])/6)
@@ -62,7 +63,7 @@ def frame(f):
               name='Jax' if i==17 else None,mode='subscribe' if i==17 else 'stats',twist=4*w)
   camera((0,3.7-.15*v,.88),3.12-.76*v,6-9*v,6,-3+5*v)
  elif i in [5,18,19]:
-  who,hit={5:('b',201),18:('n',651),19:('c',677)}[i]
+  who,hit={5:('b',201),18:('n',751),19:('c',777)}[i]
   tap(who,t,ease((f-hit+11)/11)*(1-ease((f-hit-1)/10)),n,f>=hit,i==5)
   camera((-.01,3.59,1.59),1.78-.22*v,-4+5*v,5,-2+3*v)
  elif i==6:
@@ -73,16 +74,12 @@ def frame(f):
   popper(T(1.58,.39,2.01)@Z(-90))
   camera((0,2.12+.88*v,1.18),4.83-2.26*v,-9+12*v,11,4-4*v)
  elif i==13:
-  jolt=ease((u-.66)/.19)
-  m=T(.14*jolt,3.08+.05*w,0)@Z(-8*jolt)
-  actor('c',m,'wow' if u>.63 else 'smile',arms=(66-46*jolt,68+48*jolt),turn=18*w,sit=False)
-  award(T(0,2.99-.22*jolt,1.68+.64*jolt)@Z(5*w-19*jolt)@S(.78))
-  for s,who in [(-1,'b'),(1,'a')]:
-   r=ease((u-(.07 if s>0 else 0))/.69)
-   q=T(s*(5.44-3.16*r),3.07+.23*abs(w),2.49-.88*r)@Y(-s*43)
-   actor(who,q,'laugh',arms=(116,79) if s<0 else (79,116),leg=27*w*(1-r),sit=False)
-   phone(q@T(1.46*s,1.21,1.5)@Z(s*14),mode='off',w=.87)
-  camera((0,3.54+.47*v,1.2),7.73-.45*v,3-5*v,10,2-6*jolt)
+  # Ace lifts the award into the light. It tilts away from his hands.
+  slip=ease((u-.67)/.33)
+  m=T(0,3.04+.04*w,.54)
+  actor('c',m,'smile' if u<.68 else 'panic',arm_pose=grip(m,66+6*v),sit=False)
+  award(T(0,2.95+.28*v-.46*slip,2.18+.14*slip)@Y(-24+39*v-15*slip)@Z(6-25*slip)@S(.78))
+  camera((0,3.49-.62*v,2.2),3.97-1.47*v,4-9*v,5,-1+3*v)
  elif i==14:
   # The award falls towards camera. The rescue enters from the left.
   travel=ease((u-.36)/.64)
@@ -109,7 +106,7 @@ def frame(f):
   celebrate(T(0,3.07+.52*abs(sin(2*pi*u)),.79),t,119,'happy',True)
   camera((0,6.09-.36*v,-.13),7.21-.91*v,4-8*v,2,2*w)
  elif i==21:
-  hit=776
+  hit=876
   tap('c',t,ease((f-hit+15)/15)*(1-ease((f-hit-1)/13)),n,f>=hit,share=True)
   camera((-.087,3.59,1.61),2.56-1.12*ease(u/.56),4-6*v,4,-4+6*v)
  elif i==22 and f<LOAD:
@@ -119,17 +116,17 @@ def frame(f):
   support(t,0)
   raise_phone('j',T(0,3.04+.038*w,.76),t,progress,1,'happy' if f<CLICK else 'wow',mode='live_load')
   camera((0,5.19+.12*v,-.52),7.86-2.13*ease(u*1.22),0,2)
- elif REVEAL<=f<962:
+ elif REVEAL<=f<1062:
   support(t,1)
   raise_phone('j',T(0,3.06+.66*4*u*(1-u),.76)@Z(2*w),t,n,1,'happy',mode='live_result')
   camera((0,5.46,-.45),6.71+.54*v,2*sin(5*a),3,-3*(1-v))
- elif 990<=f<1044:
+ elif 1090<=f<1144:
   support(t,1)
   bow('b',-2.13,4.35,a);bow('a',2.13,4.35,a,pi)
   celebrate(T(0,3.08+.054*w,.94)@Z(5*w),t,98,'wink',True)
   camera((0,4.74,-.45),9.95-.73*v,4-8*v,9)
  else:
-  launch=ease((f-1063)/8)
-  party(t,.36+.56*ease(u*3)+.08*w,'wink' if f<1068 else 'happy')
+  launch=ease((f-1163)/8)
+  party(t,.36+.56*ease(u*3)+.08*w,'wink' if f<1168 else 'happy')
   camera((.07,4.76+1.32*launch,.38),6.47+.59*launch-.28*v,-6+10*v,4-2*launch,-4+6*v)
  return render()

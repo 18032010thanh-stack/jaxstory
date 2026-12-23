@@ -11,7 +11,7 @@ ffmpeg -v error -xerror -i "$target" -f null -
 python3 - <<'PY'
 import json
 a,b=json.load(open('probe.json'))['streams']
-assert (a['width'],a['height'],a['nb_frames'],a['avg_frame_rate'],a['codec_name'])==(1080,1920,'1134','30/1','h264')
+assert (a['width'],a['height'],a['nb_frames'],a['avg_frame_rate'],a['codec_name'])==(1080,1920,'1234','30/1','h264')
 assert b['codec_name']=='aac' and b['channels']==2 and abs(float(a['duration'])-float(b['duration']))<.034
 assert not json.load(open('frames.json'))['identical_pairs']
 PY

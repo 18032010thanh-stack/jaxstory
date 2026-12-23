@@ -55,11 +55,17 @@ void main(){
   float glare=1.-smoothstep(.03,.12,strip);
   float glint=pow(max(dot(ray,normalize(vec3(-.27,.54,.82))),0.),62.);
   vec3 silver=mix(vec3(.15,.14,.21),vec3(.96,.96,.99),.48+.43*sin(8.*k+1.));
-  silver+=.32*glare+.18*glint;
+  float band=pow(max(0.,cos(16.*k+.35)),24.);
+  silver+=.32*glare+.28*glint+.24*band;
+  silver=mix(silver,silver*vec3(.7,.9,1.15),.26+.22*sin(11.*ray.y));
+  silver+=vec3(.22,.08,.03)*pow(max(0.,sin(k*10.)),6.);
   if(kind==4.)f=vec4(col*silver,1.);
   else {
    float red=.61+.32*sin(10.*k+2.)+.28*glare;
-   f=vec4(vec3(red+.16,.012+.04*red,.068+.075*red)+vec3(.66,.25,.22)*glint,1.);
+   float fire=.5+.5*cos(17.*ray.y+9.*ray.x+P.y*13.);
+   vec3 gem=mix(vec3(.37,.001,.057),vec3(1.35,.026,.081),red*.75+.24*fire);
+   gem+=vec3(.31,.085,.095)*band+vec3(1.1,.86,.67)*glint;
+   f=vec4(gem,1.);
   }
   return;
  }

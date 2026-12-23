@@ -68,7 +68,9 @@ def cut_award():
  facets('ruby',gem)
 cut_award()
 
+spark_points=[]
 def award(m):
+ spark_points.extend([m@[x,y,z,1] for x,y,z in [(-1.16,.76,.24),(.6,0,.47),(1.18,-.74,.23),(-.33,.41,.46)]])
  draw('silver',m,'ffffff','',4)
  draw('socket',m,'555267','',4)
  draw('ruby',m,'ff1236','',5)
