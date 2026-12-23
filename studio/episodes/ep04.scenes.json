@@ -1,0 +1,290 @@
+{
+  "episode": "ep04",
+  "renderer": "render04",
+  "mix": "mix04",
+  "checker": "check_ep04",
+  "routes": "check_routes04",
+  "contacts": [
+    10,
+    38,
+    78,
+    81,
+    82,
+    83,
+    86,
+    100,
+    109,
+    145,
+    149,
+    151,
+    156,
+    185,
+    242,
+    254,
+    267,
+    279,
+    292,
+    309,
+    370,
+    410,
+    442,
+    472,
+    501,
+    540,
+    566,
+    584,
+    597,
+    619,
+    650,
+    662,
+    701,
+    712,
+    815,
+    840,
+    865,
+    884,
+    885,
+    897,
+    910,
+    927,
+    928,
+    967,
+    1014,
+    1020,
+    1035,
+    1059,
+    1118
+  ],
+  "scenes": {
+    "zero_club": {
+      "frames": [
+        0,
+        30
+      ],
+      "set": "hall",
+      "overlay": {
+        "heading": "They laughed at his 0 subs"
+      }
+    },
+    "zero_insert": {
+      "frames": [
+        30,
+        54
+      ],
+      "set": "hall"
+    },
+    "double_boast": {
+      "frames": [
+        54,
+        76
+      ],
+      "set": "hall"
+    },
+    "swipe": {
+      "frames": [
+        76,
+        92
+      ],
+      "set": "hall"
+    },
+    "tumble": {
+      "frames": [
+        92,
+        118
+      ],
+      "set": "hall"
+    },
+    "towering_laughter": {
+      "frames": [
+        118,
+        142
+      ],
+      "set": "hall"
+    },
+    "pick_up": {
+      "frames": [
+        142,
+        169
+      ],
+      "set": "hall"
+    },
+    "resolve": {
+      "frames": [
+        169,
+        198
+      ],
+      "set": "hall"
+    },
+    "game_night": {
+      "frames": [
+        198,
+        228
+      ],
+      "set": "montage"
+    },
+    "slurp": {
+      "frames": [
+        228,
+        264
+      ],
+      "set": "montage"
+    },
+    "dragon_breath": {
+      "frames": [
+        264,
+        311
+      ],
+      "set": "montage"
+    },
+    "late_shift": {
+      "frames": [
+        311,
+        346
+      ],
+      "set": "montage"
+    },
+    "juggling": {
+      "frames": [
+        346,
+        385
+      ],
+      "set": "montage"
+    },
+    "unbox": {
+      "frames": [
+        385,
+        423
+      ],
+      "set": "montage"
+    },
+    "beat_the_clock": {
+      "frames": [
+        423,
+        452
+      ],
+      "set": "montage"
+    },
+    "seesaw": {
+      "frames": [
+        452,
+        514
+      ],
+      "set": "montage"
+    },
+    "try_47": {
+      "frames": [
+        514,
+        556
+      ],
+      "set": "montage"
+    },
+    "chef": {
+      "frames": [
+        556,
+        608
+      ],
+      "set": "montage"
+    },
+    "splash": {
+      "frames": [
+        608,
+        647
+      ],
+      "set": "montage"
+    },
+    "playback": {
+      "frames": [
+        647,
+        681
+      ],
+      "set": "montage"
+    },
+    "upload": {
+      "frames": [
+        681,
+        722
+      ],
+      "set": "montage"
+    },
+    "uploaded": {
+      "frames": [
+        722,
+        752
+      ],
+      "set": "montage"
+    },
+    "next_day": {
+      "frames": [
+        752,
+        787
+      ],
+      "set": "hall"
+    },
+    "closing_in": {
+      "frames": [
+        787,
+        819
+      ],
+      "set": "hall"
+    },
+    "hidden_phone": {
+      "frames": [
+        819,
+        848
+      ],
+      "set": "hall"
+    },
+    "subscribe_loading": {
+      "frames": [
+        848,
+        928
+      ],
+      "set": "hall",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "reveal": {
+      "frames": [
+        928,
+        951
+      ],
+      "set": "hall"
+    },
+    "past_one_million": {
+      "frames": [
+        951,
+        984
+      ],
+      "set": "hall"
+    },
+    "disbelief": {
+      "frames": [
+        984,
+        1010
+      ],
+      "set": "hall"
+    },
+    "butterfingers": {
+      "frames": [
+        1010,
+        1045
+      ],
+      "set": "hall"
+    },
+    "retreat": {
+      "frames": [
+        1045,
+        1091
+      ],
+      "set": "hall"
+    },
+    "still_climbing": {
+      "frames": [
+        1091,
+        1140
+      ],
+      "set": "hall"
+    }
+  }
+}

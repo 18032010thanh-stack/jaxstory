@@ -1,7 +1,26 @@
 {
-  "spec": "ep03v2",
-  "mode": "auto",
+  "spec": "ep04",
+  "mode": "preview",
   "workers": 2,
-  "shots": [],
+  "shots": [
+    "zero_club",
+    "zero_insert",
+    "double_boast",
+    "swipe",
+    "tumble",
+    "towering_laughter",
+    "pick_up",
+    "resolve",
+    "next_day",
+    "closing_in",
+    "hidden_phone",
+    "subscribe_loading",
+    "reveal",
+    "past_one_million",
+    "disbelief",
+    "butterfingers",
+    "retreat",
+    "still_climbing"
+  ],
   "release": false
 }

@@ -24,7 +24,7 @@ def plan_for(spec, force=()):
     # Shared rig, renderer and artwork changes invalidate every dependent scene.
     files=subprocess.check_output(['git','ls-files','-z','studio','jax_donut']).decode().split('\0')
     shared={}
-    local={'home':{},'press':{},'overlay':{}}
+    local={'home':{},'press':{},'overlay':{},'hall':{},'montage':{}}
     for name in files:
         if not name or name.startswith(('studio/history/','studio/library/catalog/','studio/mix','studio/check','studio/library/audio.py')):
             continue
@@ -34,13 +34,13 @@ def plan_for(spec, force=()):
             continue
         if p.suffix in ('.md','.gif','.webp') or name.endswith('.scenes.json'):continue
         group={'studio/library/subscribe.py':'overlay'}.get(name)
-        if name.startswith('studio/library/surfaces/'):group='home'
+        if name.startswith('studio/library/surfaces/'):group='home' if spec['episode']!='ep04' else 'montage'
         (local[group] if group else shared)[name]=checksum(p)
     common=digest([shared,spec['renderer'],spec['episode']])
     result=[]
     for name,s in scenes.items():
         args={k:v for k,v in s.items() if k not in ('set','frames','overlay')}
-        assert s['set'] in ('home','press')
+        assert s['set'] in (('hall','montage') if spec['episode']=='ep04' else ('home','press'))
         base=digest([common,s['set'],local[s['set']],s['frames'],args,'overlay' in s])
         layer=s.get('overlay')
         key=digest([base,layer,local['overlay'] if layer and layer.get('subscribe') else None])
