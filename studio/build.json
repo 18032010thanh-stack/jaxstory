@@ -1,7 +1,10 @@
 {
-  "spec": "ep04",
-  "mode": "auto",
+  "spec": "ep05",
   "workers": 2,
-  "shots": [],
+  "mode": "preview",
+  "shots": [
+    "downtown",
+    "scale_reveal"
+  ],
   "release": false
 }

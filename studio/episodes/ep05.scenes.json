@@ -1,0 +1,279 @@
+{
+  "episode": "ep05",
+  "renderer": "render05",
+  "checker": "check_ep05",
+  "mix": "mix05",
+  "routes": "check_routes05",
+  "sets": {
+    "city": [
+      "studio/library/ep05/kloppenheim_06.jpg"
+    ],
+    "club": [
+      "studio/library/surfaces/",
+      "studio/library/ep05/furniture/"
+    ]
+  },
+  "contacts": [
+    5,
+    16,
+    24,
+    33,
+    37,
+    40,
+    44,
+    46,
+    48,
+    53,
+    61,
+    73,
+    88,
+    106,
+    112,
+    119,
+    125,
+    131,
+    139,
+    150,
+    170,
+    194,
+    209,
+    228,
+    242,
+    248,
+    258,
+    279,
+    306,
+    322,
+    334,
+    361,
+    379,
+    394,
+    405,
+    411,
+    429,
+    441,
+    452,
+    467,
+    483,
+    508,
+    524,
+    557,
+    570,
+    591,
+    607,
+    615,
+    631,
+    654,
+    662,
+    669,
+    682,
+    689,
+    695,
+    702,
+    723,
+    744,
+    760,
+    788,
+    813,
+    849,
+    864,
+    865,
+    884,
+    909,
+    932,
+    965,
+    983,
+    1012,
+    1037,
+    1054,
+    1070,
+    1102
+  ],
+  "scenes": {
+    "downtown": {
+      "frames": [
+        0,
+        58
+      ],
+      "set": "city"
+    },
+    "scale_reveal": {
+      "frames": [
+        58,
+        101
+      ],
+      "set": "club"
+    },
+    "tower_grab": {
+      "frames": [
+        101,
+        145
+      ],
+      "set": "club"
+    },
+    "no_subs": {
+      "frames": [
+        145,
+        181
+      ],
+      "set": "club"
+    },
+    "two_hecklers": {
+      "frames": [
+        181,
+        216
+      ],
+      "set": "club"
+    },
+    "the_ruins": {
+      "frames": [
+        216,
+        253
+      ],
+      "set": "club"
+    },
+    "still_rolling": {
+      "frames": [
+        253,
+        292
+      ],
+      "set": "club"
+    },
+    "playback": {
+      "frames": [
+        292,
+        340
+      ],
+      "set": "club"
+    },
+    "an_idea": {
+      "frames": [
+        340,
+        376
+      ],
+      "set": "club"
+    },
+    "rebuild": {
+      "frames": [
+        376,
+        420
+      ],
+      "set": "club"
+    },
+    "paper_tank": {
+      "frames": [
+        420,
+        458
+      ],
+      "set": "club"
+    },
+    "set_the_shot": {
+      "frames": [
+        458,
+        496
+      ],
+      "set": "club"
+    },
+    "edit": {
+      "frames": [
+        496,
+        535
+      ],
+      "set": "club"
+    },
+    "premiere": {
+      "frames": [
+        535,
+        582
+      ],
+      "set": "city"
+    },
+    "the_giant": {
+      "frames": [
+        582,
+        624
+      ],
+      "set": "city"
+    },
+    "defender": {
+      "frames": [
+        624,
+        666
+      ],
+      "set": "city"
+    },
+    "rocket": {
+      "frames": [
+        666,
+        693
+      ],
+      "set": "city"
+    },
+    "paper_hit": {
+      "frames": [
+        693,
+        731
+      ],
+      "set": "city"
+    },
+    "audience": {
+      "frames": [
+        731,
+        782
+      ],
+      "set": "club"
+    },
+    "the_buzz": {
+      "frames": [
+        782,
+        828
+      ],
+      "set": "club"
+    },
+    "subscribe_loading": {
+      "frames": [
+        828,
+        908
+      ],
+      "set": "club",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "breakout": {
+      "frames": [
+        908,
+        953
+      ],
+      "set": "club"
+    },
+    "can_we_join": {
+      "frames": [
+        953,
+        1004
+      ],
+      "set": "club"
+    },
+    "casting": {
+      "frames": [
+        1004,
+        1044
+      ],
+      "set": "club"
+    },
+    "monsters": {
+      "frames": [
+        1044,
+        1086
+      ],
+      "set": "club"
+    },
+    "director": {
+      "frames": [
+        1086,
+        1116
+      ],
+      "set": "club"
+    }
+  }
+}
