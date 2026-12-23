@@ -17,6 +17,20 @@
 
 The [current request](studio/build.json) targets **ep05** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
 
+## EP05 V2 review notes
+
+The user liked the miniature Jax riding the cannon and the paper rocket that gives Mimi a clown nose. Preserve both beats in any revision unless directed otherwise. The following changes respond to V1 feedback. The user has yet to assess them in V2.
+
+| Time | What to check in the [V2 frames](studio/history/ep05_v2/review.jpg) and video |
+|---|---|
+| 0–3.5 s | Let the street read as a full-size city before revealing the board. The shoe enters around 1.4 s and meets the hotel at 2 s. The vehicles still have angular, stylized silhouettes that may give the scale away. |
+| 4 s | Ziggy presses the second tower inward with both hands. Check contact throughout the squeeze. |
+| 10 s | The portrait playback screen shows the stomp, timecode and progress bar. |
+| 13–16 s | Jax restores the same HOTEL in the same place before filming. The turret seats on the chassis and the little driver stays behind it. |
+| 22–26 s | Follow the shot from the muzzle to the red nose and confetti. All three bright phone screens must show the film as the camera pulls back. |
+
+Use the [shot notes](studio/episodes/ep05.md), [contact measurements](studio/history/ep05_v2/routes.json), [sound cues](studio/history/ep05_v2/audio.json) and [V1 archive](studio/history/ep05_v1) for comparison. The [episode record](studio/episodes/ep05.json) identifies the exact render source, delivery commit and checksum. The studio branch also includes the later verification records. Keep this review separate from the four approved masters. The next step is user feedback on V2. No further cut or episode has been requested.
+
 ## Asset decision for every shot
 
 1. List the props, actors, sets and actions for the original story. Search the [asset browser and usage history](studio/LIBRARY.md), [scene recipes](studio/templates/story.py), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
