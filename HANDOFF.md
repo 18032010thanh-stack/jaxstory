@@ -6,7 +6,7 @@
 
 ## Current state
 
-EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). This is a review cut awaiting the user’s decision. Keep approved files immutable.
+EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). The [EP04 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3915ec765214bc2cf09f48461f314afac963c30f/JAX-EP04-Last-Take-1080p.mp4) awaits the user’s decision. Keep approved files immutable.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -33,6 +33,8 @@ The [current request](studio/build.json) targets **ep04** in auto mode with publ
 - For a loading sequence, synchronize all visible devices from 0 to 99% (phone only in the EP04 corridor), play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
 
 ## Production and delivery
+
+Always include a verified direct GitHub MP4 download link with every video delivery, including review cuts. Use a release asset or a raw URL pinned to a delivery commit. Keep review status separate from approval.
 
 1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, inspect the reference, plan shots, then build on the current studio branch. Keep source files and user logs private unless their publication is explicitly requested.
 2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. The [outline tool](studio/templates/outline.py) drafts timing. Its source clips still contain EP03 props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
