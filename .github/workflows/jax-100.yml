@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+      - name: Check episode syntax before installing the renderer
+        run: python3 -m compileall -q studio jax_donut
       - name: Install renderer
         run: |
           python3 -m venv .venv
@@ -28,11 +30,13 @@ jobs:
           fi
       - name: Mix approved music and timed reactions
         run: .venv/bin/python studio/mix03.py
-      - name: Review 48 frames
+      - name: Render all 1134 frames
         working-directory: jax_donut
-        run: ../.venv/bin/python -u ../studio/render03.py --sample
-      - name: Keep the review lightweight
-        run: rm out/*.flac
+        run: ../.venv/bin/python -u ../studio/render03.py
+      - name: Mux and verify
+        run: bash studio/finish03.sh
+      - name: Verify synchronized screens and audio events
+        run: python3 studio/check_ep03.py out
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: EP03

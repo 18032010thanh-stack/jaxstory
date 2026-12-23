@@ -29,6 +29,11 @@ def support(t,joy):
   m=T(s*3.28,3.055+.05*w+.22*joy*abs(w),-1.2)@Y(-17*s)
   actor(who,m,'happy' if joy else 'smile',nod=6*w,arms=(44+joy*(86+16*w),62+joy*83),sit=False)
 
+def grip(m,angle):
+ # The fingers are represented by the full width of each sleeve.
+ return {i:m@T(s*1.5,.58,0)@Y(-s*13)@X(-angle)@T(0,-.58,0)
+         for i,s in enumerate([-1,1])}
+
 def frame(f):
  i=bisect_right(CUTS,f)-1
  t=f/30;a=(f-CUTS[i])/30
@@ -69,7 +74,7 @@ def frame(f):
   for s,who in [(-1,'n'),(1,'c')]:
    stride=sin(15*t+s)*(1-.9*v)
    m=T(s*2.05,3.05+.18*abs(stride),-2.05+3.55*v)@Y(-9*s)
-   actor(who,m,'cool',arms=(20-46*stride,20+46*stride) if s<0 else (66,66),leg=33*stride,sit=False)
+   actor(who,m,'cool',arms=(20-46*stride,20+46*stride) if s<0 else (66,66),leg=33*stride,sit=False,arm_pose=grip(m,66) if s>0 else None)
    if s>0:award(m@T(0,-.11,1.64)@Z(3*stride)@S(.78))
   camera((.31+1.36*v,3.35+.41*v,.61),8.4-3.84*v,-5+12*v,5-7*v,3-4*v)
  elif i==10:
@@ -80,20 +85,20 @@ def frame(f):
   for s,who in [(-1,'b'),(1,'a')]:
    r=ease((u-(.07 if s>0 else 0))/.69)
    q=T(s*(5.44-3.16*r),3.07+.23*abs(w),2.49-.88*r)@Y(-s*43)
-   actor(who,q,'laugh',arms=(116,116),leg=27*w*(1-r),sit=False)
-   phone(q@T(1.17*s,1.39,1.58)@Z(s*14),mode='off',w=.87)
+   actor(who,q,'laugh',arms=(116,79) if s<0 else (79,116),leg=27*w*(1-r),sit=False)
+   phone(q@T(1.46*s,1.21,1.5)@Z(s*14),mode='off',w=.87)
   camera((0,3.54+.47*v,1.2),7.73-.45*v,3-5*v,10,2-6*jolt)
  elif i==11:
   # The award falls towards camera. The rescue enters from the left.
   travel=ease((u-.36)/.64)
   m=T(-4.6*(1-travel),1.55+.29*(1-travel),.54)@Z(20*(1-travel))
-  actor('j',m,'panic',arms=(60,60),sit=True)
+  actor('j',m,'panic',arm_pose=grip(m,60),sit=True)
   award(T(0,2.77-1.57*u*u,2.32-.34*u)@Z(-19+26*u)@S(.78))
   camera((0,2.72-1.32*u*u,2.01),2.48+1.34*v,-5+7*v,5,-4+7*v)
  elif i==12:
   rise=ease((u-.22)/.76)
   m=T(0,1.55+1.51*rise,.54)@Z(3*w*(1-v))
-  actor('j',m,'shut' if u<.15 else 'wow' if u<.56 else 'smile',nod=17-22*v,arms=(60+29*rise,60+29*rise),sit=1-rise)
+  actor('j',m,'shut' if u<.15 else 'wow' if u<.56 else 'smile',nod=17-22*v,arm_pose=grip(m,60+19*rise),sit=1-rise)
   award(m@T(0,-.35+.52*rise,1.44+.15*rise)@Z(7*(1-v))@S(.78))
   camera((0,1.92+2.11*rise,1.52),3.72+.74*v,2+7*v,8-5*v)
  elif i==13:
