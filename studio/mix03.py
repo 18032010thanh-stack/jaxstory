@@ -38,7 +38,7 @@ for f in [264,272,280,288,296,304,312,320,328,382,389,396,403,410,419,426,433,44
 sound(301,'swipe',-25)
 say(317,'whimper',-19,.38);say(338,'oh',-17,-.32)
 say(350,'sob',-17);say(370,'sniff',-18)
-sound(380,'wind',-22);sound(397,'tap_2',-21);sound(406,'brush',-21)
+sound(380,'wind',-22);chime(394,1175,-22);chime(400,880,-23);sound(406,'brush',-21)
 say(419,'surprise',-17);sound(425,'grow',-24)
 say(449,'gasp',-16);say(462,'laugh_loud',-18)
 sound(470,'phone',-22);sound(479,'hit',-18);say(484,'startle')
