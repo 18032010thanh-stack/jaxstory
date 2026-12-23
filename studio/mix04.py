@@ -1,80 +1,130 @@
-from library.audio import *
-import sys
-out=Path('out');out.mkdir(exist_ok=True)
-music,lib=stems()
+"""No Reaction. Two hecklers listen to Jax from opposite sides of one phone."""
+from library.audio import S,stems
 from episodes.ep04_clock import END,CLICK,REVEAL
-N=END*1470
+import json,numpy as np,soundfile as sf
+from pathlib import Path
+
+music,bank=stems()
+hop=S//30
+n=END*hop
+out=Path('out')
+out.mkdir(exist_ok=True)
 cues=[]
-fx,voice=np.zeros((2,N,2))
-music=music[:N].copy()
-assert len(music)==N
-time=np.arange(N)/S
-music*=np.interp(time,[0,1.28,2.5,END/30-.48,END/30],[.82,1.,1.,1.,0])[:,None]
-opening_db=round(20*np.log10(np.sqrt(np.mean(music[:1470]**2))+1e-10),2)
-assert opening_db>-60,opening_db
-def sound(f,key,db=-18,pan=0,vox=False,source=None):
- x=lib[key] if source is None else source
- if x.ndim==2:x=x.mean(axis=1)
- pos=f*1470;x=x[:N-pos]
- rms=np.sqrt(np.convolve(x[::15]**2,np.ones(220)/220,mode='same').max())
- gain=min(10**(db/20)/max(1e-7,rms),.58/abs(x).max())
- target=voice if vox else fx
- target[pos:pos+len(x)]+=x[:,None]*gain*np.sqrt([1-pan,1+pan])
- cues.append(dict(frame=f,clip=key,seconds=round(f/30,4),target_db=db))
-def say(f,key,db=-16,pan=0):sound(f,key,db,pan,True)
-def chime(f,hz,db):
- t=np.arange(round(.50*S))/S
- p=t*2*np.pi*hz
- y=(np.sin(p)+.25*np.sin(p*2.01)+.10*np.sin(p*3.99))*np.minimum(1,t*460)*np.exp(-11*t)*np.minimum(1,(.5-t)*100)
- sound(f,'ding_'+str(hz),db,source=y)
+stems04={'effects':np.zeros((n,2)), 'reactions':np.zeros((n,2))}
+L,R=-.38,.38
 
-# Timed action cues and two original Foley textures.
-rng=np.random.default_rng(47)
-def burst(f,key,duration,db):
- t=np.arange(int(duration*S))/S
- y=rng.standard_normal(len(t))
- y=np.convolve(y,np.ones(11)/11,'same')
- env=np.minimum(t*70,1)*(1-t/duration)**2
- if key=='splash':
-  for i in range(25):
-   d=np.maximum(0,t-i*.018)
-   y+=np.sin((440+rng.uniform(70,800)+1450*d)*d*2*np.pi)*np.exp(-d*42)
- else:y*=.6+.4*np.sin(t*105)
- sound(f,key,db,source=y*env)
-for f,key in [(0,'laugh_teasing'),(20,'whimper'),(45,'giggle'),(65,'laugh_mocking'),(88,'startle'),
-              (99,'laugh_group'),(126,'choke_up'),(145,'sniff'),(178,'grunt'),(211,'laugh_light'),
-              (258,'inhale'),(274,'panic'),(338,'sigh'),(376,'oh'),(433,'chuckle'),
-              (486,'disappointed'),(531,'startle'),(548,'laugh_joy'),(592,'gasp'),(627,'startle'),(660,'laugh_short'),
-              (740,'relieved'),(762,'giggle'),(796,'laugh_mocking'),(943,'laugh_confident'),(986,'shock'),
-              (1011,'gasp'),(1052,'panic'),(1105,'laugh_joy')]:
- say(f,key,-17 if f!=0 else -15,.12*np.sin(f))
-for f,key,db in [(40,'raise_phone',-22),(52,'raise_phone',-22),(91,'swipe',-24),
-                 (151,'brush',-23),(183,'boom',-18),(198,'wind',-19),(263,'puff',-15),(271,'grow',-15),
-                 (282,'wobble',-18),(321,'flip',-22),(338,'thump',-18),(356,'flip',-22),(375,'pop',-18),(386,'swipe',-22),(450,'wind',-21),
-                 (556,'swipe',-21),(605,'wobble',-18),(697,'tap_1',-16),(752,'wind',-19),
-                 (758,'raise_phone',-21),(819,'flip',-21),(848,'count_up',-20),(1029,'drop',-16),
-                 (1032,'drop',-17),(1045,'swipe',-18),(1091,'pop',-18)]:
- sound(f,key,db)
-for f in range(396,427,6):
- sound(f,'tap_1',-20+(f%4)*.5)
-for f in (463,510):sound(f,'flip',-20)
-sound(484,'thump',-17)
-sound(531,'hit',-19)
-sound(544,'thump',-18)
-for f in [55,67,203,216,375,427,546,722,731,967,1093,1104,1114,1123,1130]:
- chime(f,740+f%7*135,-23 if f!=967 else -16)
-for f in [137,145,153,760,769,779,789,1057,1063,1069,1075,1081,1087]:
- sound(f,'push_up',-26)
-burst(239,'slurp',.67,-24)
-burst(585,'splash',.56,-20)
-burst(623,'splash',.76,-16)
-assert abs(len(lib['click_run'])/S-1.423)<.002
-sound(CLICK,'click_run',-14)
-sound(REVEAL,'reveal',-13)
-chime(REVEAL,2093,-20)
+def cue(frame,name,db,pan=0,span=None,voice=False,speed=1.):
+    """Set the perspective per shot. Nothing may ring into the click run."""
+    x=bank[name]
+    if x.ndim==2:x=x.mean(axis=1)
+    if speed!=1.:x=np.interp(np.arange(0,len(x),speed),np.arange(len(x)),x)
+    limit=min(frame+span if span else END,CLICK if frame<CLICK else END)
+    x=x[:(limit-frame)*hop].copy()
+    if name!='click_run':
+        k=min(1102,len(x)//4)
+        x[-k:]*=np.linspace(1,0,k)
+        x[:48]*=np.linspace(0,1,48)
+    energy=np.sqrt(max(np.convolve(x[::15]**2,np.ones(204)/204,'same')))
+    gain=min(10**(db/20)/max(1e-6,energy),.62/np.max(abs(x)))
+    i=frame*hop
+    group='reactions' if voice else 'effects'
+    stems04[group][i:i+len(x)]+=x[:,None]*gain*np.sqrt([1-pan,1+pan])
+    cues.append(dict(frame=frame,clip=name,pan=pan,track=group,target_db=db,speed=speed,samples=len(x)))
 
-mix=voice+fx+music
-x=np.abs(mix);mix=np.sign(mix)*np.where(x<.66,x,.66+.13*np.tanh((x-.66)/.13))
-for name,data in [('mix',mix),('music',music),('reactions',voice),('effects',fx)]:
- sf.write(out/(name+'.flac'),data,S,subtype='PCM_24')
-json.dump(dict(clip_count=len(lib),music_start_frame=0,music_in=0,first_frame_dbfs=opening_db,music_speed=.82,original_pitch=False,cues=sorted(cues,key=lambda x:x['frame'])),open(out/'audio.json','w'),indent=2)
+def react(f,name,pan=0,db=-17,span=24):
+    cue(f,name,db,pan,span,True)
+
+# Lockout. Mimi presses the switch. Ziggy joins her only after Jax flinches.
+react(1,'chuckle',R,-16,12)
+cue(14,'tap_2',-16,R,6)
+cue(18,'swipe',-20,0,11,speed=1.2)
+cue(28,'hit',-13,0,13)
+cue(31,'thump',-20,0,10)
+react(35,'gasp',0,-16,15)
+cue(52,'raise_phone',-20,L,12)
+react(59,'laugh_mocking',L,-16,21)
+react(77,'giggle',R,-16,22)
+react(95,'laugh_bass',L,-21,17)
+react(116,'sniff',0,-16,16)
+react(135,'grunt',0,-17,12)
+cue(149,'brush',-20,0,10)
+cue(155,'bell_4',-21,0,20)
+react(170,'laugh_confident',0,-19,16)
+cue(189,'phone',-20,L,12)
+react(204,'oh',L,-16,15)
+react(226,'laugh_teasing',R,-20,17)
+
+# Leave a gap between bite and pucker. The pals only crack up after he does.
+cue(247,'brush',-25,L,6)
+cue(253,'bite',-15,0,13)
+react(271,'inhale',0,-16,13)
+cue(278,'wobble',-19,0,18,speed=1.28)
+react(296,'laugh_short',R,-17,21)
+react(313,'whimper',0,-19,13)
+cue(330,'bell_5',-20,R,16)
+react(345,'oh',R,-18,17)
+cue(370,'bite',-17,R,8,speed=1.13)
+cue(378,'pop',-19,0,7,speed=1.2)
+cue(385,'pop',-17,0,7,speed=1.46)
+cue(392,'wind',-21,0,34,speed=1.19)
+cue(398,'bell_8',-19,0,20)
+react(404,'startle',0,-17,15)
+react(426,'laugh_light',L,-17,23)
+
+# Shake, pop the tab, fizz, double take. Short airy clips overlap only in the spray.
+cue(456,'bell_6',-20,L,14)
+for f,rate in [(466,1.28),(475,1.44),(483,1.32),(491,1.5)]:
+    cue(f,'brush',-23,L,7,speed=rate)
+cue(510,'pop',-14,L,10)
+cue(513,'puff',-17,L,22,speed=.86)
+react(521,'surprise',R,-18,15)
+cue(527,'wind',-20,0,28,speed=1.31)
+cue(542,'puff',-22,0,17,speed=1.17)
+react(558,'sigh',0,-18,16)
+react(576,'laugh_loud',R,-16,26)
+react(589,'chuckle',L,-19,18)
+cue(622,'tap_1',-16,R,9)
+cue(626,'bell_3',-19,0,16)
+cue(649,'increment',-22,0,14)
+cue(671,'hit',-17,0,11,speed=1.39)
+react(675,'laugh_joy',R,-17,16)
+cue(689,'count_up',-21,0,22)
+react(697,'shock',L,-19,16)
+
+# They still expect a zero. The bell comes back as the gate turns green.
+cue(713,'wind',-22,0,16)
+react(747,'laugh_teasing',R,-17,26)
+react(766,'laugh_deep',L,-19,17)
+cue(790,'brush',-21,R,13)
+react(806,'chuckle',0,-19,13)
+cue(825,'phone',-21,0,14)
+cue(851,'grow',-21,0,32)
+assert abs(len(bank['click_run'])/S-1.423)<.002
+cue(CLICK,'click_run',-14)
+cue(REVEAL,'reveal',-14,0,34)
+cue(REVEAL,'bell_9',-20,0,22)
+react(942,'laugh_joy',0,-19,19)
+react(965,'gasp',R,-15,12)
+react(977,'panic',L,-17,15)
+cue(994,'tap_2',-16,R,6)
+cue(998,'bell_4',-17,R,16)
+cue(1005,'swipe',-20,R,20,speed=.78)
+cue(1027,'thump',-21,R,10)
+react(1043,'relieved',0,-19,19)
+cue(1050,'bow',-22,L,16)
+react(1073,'final_laugh',0,-16,36)
+cue(1086,'bell_7',-21,0,19)
+
+# Single uncut master. Ease down under the hold and let the drop breathe.
+gain=np.interp(np.arange(n)/hop,[0,26,40,247,254,276,500,510,558,868,884,922,928,1091,1110],
+               [.92,.92,1.,1.,.84,1.,1.,.84,1.,1.,.75,.75,1.,1.,0.])
+bed=music[:n]*gain[:,None]
+raw=bed+stems04['effects']+stems04['reactions']
+mix=np.sign(raw)*np.where(abs(raw)<.68,abs(raw),.68+.16*np.tanh((abs(raw)-.68)/.16))
+def dbfs(x):return round(10*np.log10(np.mean(x*x)+1e-12),2)
+for name,data in dict(stems04,mix=mix,music=bed).items():
+    sf.write(out/(name+'.flac'),data,S,subtype='PCM_24')
+report=dict(clip_count=len(bank),music_start_frame=0,music_in=0,first_frame_dbfs=dbfs(bed[:hop]),
+            music_speed=.82,original_pitch=False,cues=cues,peak=float(np.abs(mix).max()),
+            sections=[(i,dbfs(mix[i*hop:(i+30)*hop])) for i in range(0,END,30)])
+(out/'audio.json').write_text(json.dumps(report,indent=2))

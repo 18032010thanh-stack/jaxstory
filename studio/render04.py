@@ -34,7 +34,7 @@ def frame(f):
         stamp(im,heading(word),0,882,1)
     if 650<=f<716:
         k=f-649
-        stamp(im,heading(f'{1+k**3//3:,} SHARES'),0,341,1)
+        stamp(im,heading('1 SHARE' if k==1 else f'{1+k**3//3:,} SHARES'),0,341,1)
     if RETURN<=f<747:stamp(im,heading('NEXT DAY'),0,167,1)
     if CLICK<=f<REVEAL:
         for i,(word,c) in enumerate([('Go Jax!','#ee3654'),('I subscribed!','#2284de'),('Keep going!','#ae40f6'),('Love this!','#039d87')]):

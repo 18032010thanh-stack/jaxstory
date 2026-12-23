@@ -113,8 +113,8 @@ def soda(f,m):
     shake=pulse(f,463,472,490,503)*sin((f-463)*.74)
     open_can=pulse(f,494,508,513,526)
     kick=pulse(f,519,532,551,574)
-    hand=arm(m,-1,79+13*shake-11*kick,19+5*shake)
-    can=T(*(point(hand,0,-1.12,0)+[.34,.12,.29]))@Z(-22-10*shake+18*kick)
+    hand=arm(m,-1,81+10*shake-8*kick,19+5*shake)
+    can=T(*(point(hand,0,-1.12,0)+[.34,.21,.29]))@Z(-22-10*shake+18*kick)
     prop('soda-can',can@S(3.5)@T(0,-.1753,0))
     tab=point(can,.11,.62,0)
     ball(T(*tab),.28,.048,.28,'2e2034' if f>=510 else 'fcfcff')
@@ -149,9 +149,9 @@ def filming(f,u):
         actor('j',m,'wink' if f<168 else 'cool',sit=False,arms=(81,143-70*u),turn=-18+18*u,nod=-5+6*u)
         prop('lemon-half',T(-1.16,2.53,2.54)@S(5.7))
         prop('lemon',T(-1.74,3.02,2.23)@Z(90)@S(4.8)@T(0,-.12,0))
-        cyl(T(0,2.82,2.45),.53,.6,.53,'ed4b57')
-        cone(T(0,2.62,2.45))
-        prop('soda-can',T(1.42,2.53,2.45)@S(3.5))
+        cyl(T(.83,2.82,2.45),.53,.6,.53,'ed4b57')
+        cone(T(.83,2.62,2.45))
+        prop('soda-can',T(2.13,2.53,2.45)@S(3.5))
         camera((-.24,3.81,1.91),6.35-.71*u,10,9,0,.86)
     elif f<329:
         lemon(f,m)
@@ -159,7 +159,7 @@ def filming(f,u):
         else:camera((0,4.45,.88),4.09-.57*u,0,0,0,.81)
     elif f<455:
         freeze(f,m)
-        if f<388:camera((.36,4,1.02),6.49-1.15*u,18,8,0,.89)
+        if f<388:camera((.36,4,1.02),6.49-1.15*u,-25,6,0,.89)
         else:camera((0,4.51,.84),4.29-.54*u,0,2,0,.72)
     else:
         soda(f,m)
@@ -197,7 +197,7 @@ def watching(f,u):
         actor(code,m,face,sit=False,turn=-s*(15+36*look),nod=19-18*look+8*n-27*splash+6*shiver*sin(f),
             roll=s*(8*look+9*sour),leg=(22*sin(f*.36)*sin(pi*move)),arm_pose={int(s<0):close,int(s>0):other})
         if s<0:
-            p=close@T(0,-1.12,0)@X(a)@Y(-29)@X(-11)
+            p=close@T(.36,-1.21,0)@X(a)@Y(154)@X(-11)
             phone(p,mode='off',w=.93)
     camera((0,4.23,.56),8.86-.39*u,0,2,0,.81)
     return render()[480:1440].copy()
@@ -219,22 +219,25 @@ def stream(start,sent):
     texture(name,im)
     return name
 
-def share_pose(f,m):
+def share_pose(f):
     tap=pulse(f,606,622,624,639)
-    p=m@T(-.08,.58,1.606)@X(-5)
-    hand=T(0,-.39*tap,.17+.42*tap)@arm(m,1,60+16*tap,9+35*tap)
-    return p,hand
+    p=T(0,3.57,1.866)@Y(180)@X(-5)
+    zig=T(-2.26,3.04,0)
+    mimi=T(2.39,3.04,0)
+    left=arm(zig,1,90,-2)
+    right=T(0,-.08*tap,.14*tap)@arm(mimi,-1,49+19*tap,-27+37*tap)
+    return p,zig,mimi,left,right
 
 def insert(f,u):
     start=f<218
     tex=stream(start,f>=622)
     club()
-    m=T(-2.06,3.04,0)
-    q,hand=share_pose(f,m)
-    actor('b',m,'cool',nod=9,sit=False,arm_pose={0:arm(m,-1,90,42),1:hand})
+    q,zig,mimi,left,right=share_pose(f)
+    actor('b',zig,'cool',nod=9,sit=False,arm_pose={1:left})
+    actor('a',mimi,'laugh',nod=10,sit=False,arm_pose={0:right})
     box(q,1.04,1.953,.09,'100d21')
     flat(q@T(0,0,.047),.97,1.864,tex)
-    camera((-2.14,3.55,1.606),2.23-.51*u if start else 1.99-.39*u,180,13,0,2.41)
+    camera((0,3.49,1.85),2.24-.55*u if start else 2.03-.48*u,180,9,0,1.21)
     return render()
 
 def montage(f,u):
@@ -251,9 +254,9 @@ def cheer(f,u):
     for s,code in [(-1,'b'),(1,'a')]:
         hop=sin(pi*phase(f,657+2*s,685+2*s))
         m=T(s*2.28,3.04+.35*hop,0)@Y(-s*13)
-        slap=arm(m,-s,68+58*hit,23*hit)
+        slap=arm(m,-s,68+58*hit,1.2*hit)
         outer=arm(m,s,51+71*phase(f,665,702),0)
         actor(code,m,'laugh' if f<691 else 'wow',sit=False,turn=-s*38,nod=-6*hop+19*phase(f,686,706),arm_pose={int(s<0):slap,int(s>0):outer})
-        if s<0:phone(outer@T(0,-1.09,0)@X(51+71*phase(f,665,702)),mode='off')
+        if s<0:phone(outer@T(0,-1.09,0)@X(51+71*phase(f,665,702))@Y(166),mode='off')
     camera((0,3.4,.39),9.84-1.14*u,0,-4,0,.79)
     return render()

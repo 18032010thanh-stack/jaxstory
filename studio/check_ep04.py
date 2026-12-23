@@ -1,4 +1,4 @@
-"""Validate Last Take and the two synchronized cue cuts."""
+"""Validate No Reaction and the two synchronized cue cuts."""
 from episodes.ep04_clock import *
 import json,sys
 from pathlib import Path
@@ -17,10 +17,12 @@ def check(root):
     cues=audio['cues']
     assert [(c['frame'],c['clip']) for c in cues if CLICK<=c['frame']<REVEAL]==[(CLICK,'click_run')]
     assert sum(c['clip']=='click_run' for c in cues)==1
-    assert {c['clip'] for c in cues if c['frame']==REVEAL}=={'reveal','ding_2093'}
+    assert {c['clip'] for c in cues if c['frame']==REVEAL}=={'reveal','bell_9'}
+    assert all(c['frame']*1470+c['samples']<=CLICK*1470 for c in cues if c['frame']<CLICK)
+    assert abs(next(c['samples'] for c in cues if c['clip']=='click_run')/44100-1.423)<.002
     pct=[screens(f)[1] for f in range(LOAD,REVEAL)]
     assert pct[0]==0 and pct==sorted(pct) and pct[34:]==[99]*46
     counts=[screens(f)[0] for f in range(REVEAL,END)]
     assert all(a<b for a,b in zip(counts,counts[1:])) and counts[0]<1000000<counts[-1]
-    print('Verified 38 seconds and live growth to',counts[-1])
+    print('Verified 37 seconds and live growth to',counts[-1])
 if __name__=='__main__':check(Path(sys.argv[1]))
