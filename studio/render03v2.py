@@ -16,15 +16,7 @@ def heading():
   p.text((540,y),s,font=font(size),anchor='mm',fill=col,stroke_width=w,stroke_fill='#160e27')
  return overlay(im)
 title=heading()
-def subscribe(done):
- im=Image.new('RGBA',(610,216));p=ImageDraw.Draw(im)
- p.rounded_rectangle((40,23,570,165),75,'#391523')
- p.rounded_rectangle((40,13,570,155),75,'#12ae89' if done else '#f51b31','white',9)
- if done:p.line([(89,84),(108,100),(147,55)],'white',11,joint='curve')
- else:p.polygon([(92,52),(92,114),(143,83)],fill='white')
- p.text((339,84),'SUBSCRIBED' if done else 'SUBSCRIBE','white',font=font(50),anchor='mm')
- return overlay(im)
-cta=[subscribe(False),subscribe(True)]
+from library.subscribe import bottom_prompt
 def confetti(im,f):
  rng=random.Random(92)
  for k in range(145):
@@ -54,16 +46,7 @@ def shine(im,f):
  spark_points.clear()
 def finish(im,f):
  shine(im,f)
- if 885<=f<928:
-  b=ease((f-885)/4)
-  y=6
-  stamp(im,cta[0],235,y,b)
-  x=702
-  dy=int(12*sin((f-885)*1.3))
-  pts=np.int32([(0,0),(20,105),(43,78),(69,122),(91,109),(66,66),(103,61)])+[x,y+77+dy]
-  cv2.fillPoly(im,[pts.astype('int32')],(255,255,255),cv2.LINE_AA)
-  cv2.polylines(im,[pts.astype('int32')],True,(28,16,34),6,cv2.LINE_AA)
-  if f>=889:cv2.circle(im,(x,y+77),10+((f-889)%6)*8,(255,255,255),4,cv2.LINE_AA)
+ bottom_prompt(im,f,CLICK,REVEAL)
  if 928<=f<975 or 1013<=f<1080:confetti(im,f)
  if f>=1104:
   # Fire from the launcher in screen space. The ribbons arc under gravity.
