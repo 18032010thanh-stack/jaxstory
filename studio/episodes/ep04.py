@@ -93,7 +93,7 @@ def opening(f,u):
         wave=sin(.48*f+s)
         walk=phase(f,129,195)
         strike=phase(f,68,82)*(1-phase(f,85,98)) if s<0 else 0
-        q=T(s*(3.81+.66*walk-.67*strike),3.06+.093*wave,-.43+1.76*strike+10*walk)@Y(-s*(22-22*phase(f,124,145)-22*strike))
+        q=T(s*(3.81+.66*walk-1.06*strike),3.06+.093*wave,-.43+1.98*strike+10*walk)@Y(-s*(22-22*phase(f,124,145)-22*strike))
         reach=arm(q,-s,76+9*wave-9*strike,19+42*strike)
         # Point across Jax, slash down across his phone, then carry on.
         if s<0 and 68<=f<=98:
@@ -155,14 +155,14 @@ def ending(f,u):
             display(m@T(.31,2.92-3.04+.053*sin(t*6),-1.04)@Y(180)@Z(4*sin(4*t)),
                     pct or 0,'Jax','live_load' if f>=LOAD else 'live_result')
         else:
-            angle=68+2.5*sin(6*t)
+            angle=64+2.5*sin(6*t)
             actor('j',m,'wink' if f>=1116 else 'happy',turn=5*sin(t*8),roll=3*sin(t*9),arm_pose=pair(m,angle),sit=False)
             display(paired_phone(m,angle),n)
     if f<787:camera((0,3.61,rival_pos(f,1)[1]),9.97-1.11*u,180,-7,2-4*u,.89)
     elif f<819:camera((-.65,3.19,3.02),9.64-1.59*u,167+5*u,8,-2,.86)
     elif f<848:camera((.39,3.21,-.41),5.31-2.36*u,161+17*u,-6,3-5*u,.7)
     elif f<928:camera((.31,2.93-.54*phase(f,849,883),-1.05),2.48-.71*ease(u*1.74),186-8*u,-2+2*u,3-5*u,.58)
-    elif f<951:camera((.05,3.29,1.56),1.61+.65*u,-4+9*u,4,-4+4*u,.66)
+    elif f<951:camera((.05,3.18,1.56),1.61+.65*u,-4+9*u,4,-4+4*u,.66)
     elif f<984:camera((0,3.8+.57*sin(u*pi),1),3.48+1.82*u,16-32*u,-12+4*u,4-7*u,.77)
     elif f<1010:camera((0,4.56,6.6),9.71-2.18*u,180,2,-4+6*u,.81)
     elif f<1045:camera((0,3.1-2.02*u,5.44),9.11,178+4*u,7-11*u,-2+4*u,.92)

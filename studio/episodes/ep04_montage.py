@@ -63,10 +63,10 @@ def hangout(f,u):
             ball(q@T(0,1.74,-2.11),3.42,.53,1.59,'ffe2be')
             sleep=phase(f,298+6*s,329+6*s) if f<346 else phase(f,581+14*s,629+14*s)
             bob=sin(f*.43+s)
-            root=q@T(0,1.67,-.52)@X(-84*sleep)@T(0,1.04+.06*bob,0)
+            root=q@T(0,1.67+.64*sleep,-.52)@X(-84*sleep)@T(0,1.04+.06*bob,0)
             if f<311:
                 joy=phase(f,251,274) if s>0 else 0
-                a=50+98*joy+7*bob
+                a=50+120*joy+7*bob
                 actor(who,root,'happy' if s>0 else 'cool' if f<262 else 'sad',nod=11*bob,arm_pose=pair(root,a))
                 pad(paired_phone(root,a))
             else:
@@ -150,12 +150,14 @@ def hot(f,m):
                 start=end
     if burn:
         puff=burn*(1+.081*sin(t*24))
-        base=h@T(0,-.256,.607)@X(25+9*flick)
+        base=h@T(0,-.256,.607)@X(33+7*flick)
         ball(base@T(0,0,.29*puff),.31*puff,.27*puff,.8*puff,'dc1b40')
-        tongue=base@T(0,-.07*puff,.74*puff)@X(24)
-        ball(tongue,.91*puff,.53*puff,1.04*puff,'ff3752')
-        ball(tongue@T(0,.04*puff,.499*puff),.036*puff,.171*puff,.05*puff,'c91d42')
-        ball(tongue@T(.23*puff,.12*puff,.37*puff),.17*puff,.09*puff,.1*puff,'ffb1ac')
+        tongue=base@T(0,-.07*puff,.74*puff)@X(29)
+        ball(tongue,.79*puff,.41*puff,1.18*puff,'ff3752')
+        for j in range(9):
+            a=j/9
+            ball(tongue@T(0,.204*puff*cos(a),.59*puff*sin(a)),.024*puff,.017*puff,.093*puff,'c91d42')
+        ball(tongue@T(.20*puff,.127*puff,.343*puff),.17*puff,.09*puff,.1*puff,'ffb1ac')
         for s in [-1,1]:
             for i in range(5):
                 u=(t*3+i*.2)%1
@@ -253,8 +255,9 @@ def laptop(f,u):
     m=T(0,3.055+.044*sin(f*.42),0)
     actor('j',m,'sad' if f<656 else 'laugh' if f<681 else 'happy',nod=12+6*sin(f*.47),sit=False,
           arm_pose={0:arm(m,-1,a,16),1:arm(m,1,63,13)})
+    if f>=681:box(T(0,5.51,11),24,11,.19,'bc7543','wood',2,False)
     if f<681:camera((0,4.26,.31),3.82-.84*u,-23+12*u,10,-3+6*u,.81)
-    else:camera((.05,3.71,3.92),4.67+.54*u,193-12*u,24,1,.92)
+    else:camera((.05,3.71,3.92),5.09-.37*phase(f,681,752),201-3*phase(f,681,752),32,1,.93)
     out=render()
     texs.pop(name).release()
     return out
