@@ -7,9 +7,8 @@ def overlay(im):
 def stamp(img,layer,x,y,alpha=1):
  fg,m=layer;bg=img[y:y+len(fg),x:x+fg.shape[1]]
  bg[:]=bg+(fg.astype(np.float32)-bg)*(m*alpha)
-def heading():
+def heading(s='Will Jax hit 100 subs?'):
  im=Image.new('RGBA',(W,142));p=ImageDraw.Draw(im)
- s='Will Jax hit 100 subs?'
  size=81
  while p.textlength(s,font(size))>W-96:size-=1
  for y,col,w in [(82,'#160e27',12),(73,'#ffffff',9)]:
