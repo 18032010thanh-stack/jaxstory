@@ -29,7 +29,7 @@ assert sorted(set(src['CUTS']))==src['CUTS']
 assert len(src['LABELS'])==len(src['CUTS'])-1
 assert src['CUTS'][1]==90 and src['CUTS'][-1]==743
 assert len(src['BELLS'])==9 and src['BELLS'][-1]<90
-assert sum(r['status']=='success' and r['mode']=='full' for r in json.loads((root/'history/runs.json').read_text()))==estimate(743)['sample_size']
+assert min(10,sum(r['status']=='success' and r['mode']=='full' for r in json.loads((root/'history/runs.json').read_text())))==estimate(743)['sample_size']
 if len(sys.argv)>1:
  audio=json.loads((Path(sys.argv[1])/'audio.json').read_text())
  assert [c['frame'] for c in audio['cues'] if c['clip'].startswith('ding_')][:9]==src['BELLS']

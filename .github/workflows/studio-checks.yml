@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 studio/selftest.py studio/history/ep02_v2
           python3 studio/check_library.py
+          python3 studio/check_ep03.py studio/history/ep03
       - name: Prepare the EP02 renderer
         run: |
           sudo apt-get update -qq

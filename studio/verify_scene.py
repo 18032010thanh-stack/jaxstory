@@ -49,3 +49,59 @@ with patch.object(render,'stamp') as draw:
     render.finish(np.zeros((1920,1080,3),dtype='uint8'),660)
     draw.assert_not_called()
 print('Matched source poses, all five rigs, 106 dual-screen frames, and the entire prompt window.')
+
+from episodes import ep03
+import render03
+for f in range(ep03.LOAD,1062):
+    with patch.object(ep03,'board') as tv,patch.object(actions,'phone') as mobile, \
+         patch.object(ep03,'render',skip),patch.object(ep03,'room_set',skip):
+        ep03.frame(f)
+        engine.queue.clear()
+        tv.assert_called_once()
+        mobile.assert_called_once()
+        _,count,_,progress,_,goal=tv.call_args.args
+        _,n,name,mode=mobile.call_args.args
+        assert goal==100 and name=='Jax'
+        if f<ep03.REVEAL:
+            expected=poses.sample('hold_loading_phone',(f-ep03.LOAD)/30)['props'][0]['n']
+            assert count==100 and progress==n==expected and mode=='live_load',f
+        else:
+            assert progress is None and count==n==1000000 and mode=='live_result',f
+for f in range(ep03.CLICK,ep03.REVEAL):
+    with patch.object(render03,'stamp',wraps=render03.stamp) as draw:
+        buf=render03.finish(np.zeros((1920,1080,3),dtype='uint8'),f)
+        draw.assert_called_once()
+        assert draw.call_args.args[1] is render03.cta[0]
+        assert not np.any(buf[245:]),f
+with patch.object(render03,'stamp') as draw:
+    render03.finish(np.zeros((1920,1080,3),dtype='uint8'),ep03.REVEAL)
+    draw.assert_not_called()
+print('EP03 matched both screens across 118 frames and cleared the prompt on reveal.')
+
+# Verify travel across the door plane even when a shot changes mid-stride.
+from library import street
+from contextlib import ExitStack
+positions={k:{} for k in ('a','b','c')}
+def record_guest(code,x,z,*args):
+    if code in positions:positions[code][frame_no]=np.array([x,z])
+def record_rival(code,transform,*args,**kwargs):
+    if code in positions:positions[code][frame_no]=transform[[0,2],3].copy()
+with ExitStack() as stack:
+    for name in ('facade','city','foyer','room_set','board','play','hat','popper','phone','camera','render'):
+        stack.enter_context(patch.object(street,name,skip))
+    stack.enter_context(patch.object(street,'walk',record_guest))
+    stack.enter_context(patch.object(street,'actor',record_rival))
+    for frame_no in range(379,591):
+        street.through_door(frame_no)
+for code,points in positions.items():
+    assert len(points)==(181 if code=='c' else 160)
+    for f,xy in points.items():
+        if f-1 in points:
+            assert np.linalg.norm(xy-points[f-1]) < .55,(code,f)
+        if abs(xy[1]-5.06)<.35:
+            assert 8.00<=xy[0]<=13.00,(code,f,xy)
+    if code=='c':
+        assert points[430][1]>9 and points[462][1]>9 and points[540][1]>9 and points[590][1]<0
+    else:
+        assert points[431][1]<0 and points[490][1]<5 and points[510][1]>8
+print('Both rivals went out to the porch before Ace walked inside.')

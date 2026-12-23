@@ -1,0 +1,26 @@
+{
+  "episode": "EP03",
+  "source": "studio/episodes/ep03.py",
+  "cause": "The original full-height plaque hid the guest at frame 322 in the first edit. On the new route check frames 270 and 567 for the entrance and 652 and 699 for the rescue.",
+  "check": "Inspect Ace on entry, the bottom corner of the falling award and Jax's grip.",
+  "frames": [
+    270,
+    322,
+    567,
+    652,
+    699
+  ],
+  "assets": [
+    "ace",
+    "diamond_award"
+  ],
+  "evidence": [
+    "ep03/before.jpg",
+    "ep03/review.jpg"
+  ],
+  "id": "BUG_019",
+  "status": "resolved",
+  "fix": "Lower the carry position and use a horizontal silver frame with a red gemstone.",
+  "opened": "2026-12-23T13:12:48+00:00",
+  "closed": "2026-12-23T13:36:16+00:00"
+}

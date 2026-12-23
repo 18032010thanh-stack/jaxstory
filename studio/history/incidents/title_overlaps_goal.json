@@ -1,0 +1,21 @@
+{
+  "episode": "EP03",
+  "source": "studio/episodes/ep03.py",
+  "cause": "The push-in moved the top of the gold digits behind the caption. The original caption also said one more while the counter was at 97.",
+  "check": "Leave a visible strip of wall above all three digits during the push-in.",
+  "frames": [
+    0,
+    18,
+    34
+  ],
+  "assets": [],
+  "evidence": [
+    "ep03/before.jpg",
+    "ep03/review.jpg"
+  ],
+  "id": "BUG_020",
+  "status": "resolved",
+  "fix": "Lift the camera target and ask about 100 without assuming the current count.",
+  "opened": "2026-12-23T13:12:48+00:00",
+  "closed": "2026-12-23T13:36:16+00:00"
+}

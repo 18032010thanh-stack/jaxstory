@@ -41,3 +41,17 @@ Check the EP02 audio cue sheet with the studio self-test. Reject single-click su
 | [Preview engine could not load EGL](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336389490) | Install libegl1, libegl-mesa0 and libgl1-mesa-dri in the preview job before importing the renderer. | Verify an actual headless draw. A successful Python install alone cannot prove EGL support. |
 | [Pose round trip failed](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336567693) | Normalize tuple channels to JSON lists before comparing the source with the stored sample. | Compare all samples at 30 fps during extraction and repeat selected source comparisons on studio changes. |
 | [Striker cropped at the side of the initial motion sheet](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336690470) | Center the preview camera on Ziggy without changing the world anchor shared with Jax. | [Rebuilt previews](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336918243) include a [paired view](../library/motion/poses.jpg). |
+
+## EP03
+
+The [first sheet](ep03/before.jpg) shows the title overlap at 34 and face occlusion at 322. The [delivery sheet](ep03/review.jpg) has a revised route and timing. Check the title at frame 34, the red diamond on the carpet at 270 and the doorway at 567, then inspect frames 652 and 699 for the catch and return.
+
+A malformed reaction index caused [the first sample](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51340072326) to fail during import. The EP03 workflow now compiles the episode scripts before installing dependencies. Use a chained syntax check before pushing any timeline edit.
+
+The 80 loading frames start at 944. Verify the prompt during frames 981–1023, one uninterrupted click run and the reveal at 1024. The studio workflow compares both display calls through frame 1061 against the approved loading motion.
+
+The [first street review](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51341840467) used a phone tap on the front door. The contact audit caught five events where the story contains four. Use a two-note doorbell at frames 414 and 420. Keep the phone-tap assertion at 201, 751, 777 and 876.
+
+## Doorway continuity
+
+In the [earlier route](ep03/previous_route.jpg), the guest reached the living room before the two rivals were shown moving. The revised [shot sheet](ep03/review.jpg) follows them out past the red carpet. Check the reaction, the crossing and the arrival together at 444, 490, 523, 567 and 590. Their positions are calculated from a common clock in `through_door`. The studio test checks travel between adjacent frames, clearance at the doorway and order of arrival. It samples actor origins. Inspect arms and props visually as well.

@@ -20,6 +20,7 @@ def check(out):
  assert {c['clip'] for c in cues if c['frame']==REVEAL}=={'reveal','ding_2093'}
  assert [c['frame'] for c in cues if c['clip'].startswith('tap_')]==[201,751,777,876]
  frames=read('frames')
+ assert {c['frame'] for c in cues if c['clip'].startswith('ding_') and 379<=c['frame']<431}=={414,420}
  assert frames['min_raw_standard_deviation'][1]>=12 and not frames['identical_pairs']
  if (out/'probe.json').exists():
   video,sound=read('probe')['streams']
