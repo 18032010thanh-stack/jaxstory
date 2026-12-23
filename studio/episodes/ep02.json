@@ -1,18 +1,80 @@
 {
-  "name":"When Jax Almost Hits 10 Subscribers",
-  "reference":"FUQ-8gPlCjA",
-  "reference_frames":653,
-  "new_opening_frames":90,
-  "frame_count":743,
-  "fps":30,
-  "hook":"Nine ascending bells accelerate into a pause. Ziggy interrupts the tenth.",
-  "beats":[
-   [0,"Party and live counter"],[63,"Nine"],[94,"Ziggy knocks Jax down"],
-   [162,"Mimi and Ziggy boast"],[258,"Ziggy unsubscribes"],[279,"Eight"],
-   [328,"Theo and Ben arrive"],[453,"Two large creator accounts"],
-   [551,"Theo subscribes"],[571,"Ben makes ten"],[580,"Both displays start at 0%"],[614,"Hold both at 99%"],[617,"EP01 continuous click recording"],
-   [660,"One million"],[710,"Apology and party hat callback"]
+  "name": "When Jax Almost Hits 10 Subscribers",
+  "reference": "FUQ-8gPlCjA",
+  "reference_frames": 653,
+  "new_opening_frames": 90,
+  "frame_count": 743,
+  "fps": 30,
+  "hook": "Nine ascending bells accelerate into a pause. Ziggy interrupts the tenth.",
+  "beats": [
+    [
+      0,
+      "Party and live counter"
+    ],
+    [
+      63,
+      "Nine"
+    ],
+    [
+      94,
+      "Ziggy knocks Jax down"
+    ],
+    [
+      162,
+      "Mimi and Ziggy boast"
+    ],
+    [
+      258,
+      "Ziggy unsubscribes"
+    ],
+    [
+      279,
+      "Eight"
+    ],
+    [
+      328,
+      "Theo and Ben arrive"
+    ],
+    [
+      453,
+      "Two large creator accounts"
+    ],
+    [
+      551,
+      "Theo subscribes"
+    ],
+    [
+      571,
+      "Ben makes ten"
+    ],
+    [
+      580,
+      "Both displays start at 0%"
+    ],
+    [
+      614,
+      "Hold both at 99%"
+    ],
+    [
+      617,
+      "EP01 continuous click recording"
+    ],
+    [
+      660,
+      "One million"
+    ],
+    [
+      710,
+      "Apology and party hat callback"
+    ]
   ],
-  "mix":"EP01 stem frames 268 through 1010. Original drop on frame 928 now lands on 660. No extra music cuts.",
-  "source_use":"Story reference only. No source video frames in the output."
+  "mix": "EP01 stem frames 268 through 1010. Original drop on frame 928 now lands on 660. No extra music cuts.",
+  "source_use": "Story reference only. No source video frames in the output.",
+  "approval": "EP02 V2",
+  "approved_file": "Jax-EP02-10-Subscribers-1080p.mp4",
+  "approved_commit": "9ca77539854f897185b4ac46f1af2e25cbbb6822",
+  "source_commit": "7f8931d5c16a47826c2c82e6506c86bde4b2f182",
+  "approved_run": 51334183292,
+  "review": "studio/history/ep02_v2",
+  "sha256": "e335d1f976fa9490d0960c0d8b5363f8cbd9b39ca04845affcb2df9dbbae573f"
 }

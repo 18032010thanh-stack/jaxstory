@@ -1,0 +1,24 @@
+{
+  "id": "d314926d-6eb9-47d6-b2e4-031ad1d800c5",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    102,
+    124,
+    137
+  ],
+  "notes": "Seated, head down. Align the chair with the seat.",
+  "clip": "lower_head",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 36,
+  "anchor": [
+    0,
+    0.99,
+    0.09
+  ],
+  "preview": "studio/library/motion/lower_head.webp",
+  "data": "studio/library/motion/lower_head.json"
+}

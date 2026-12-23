@@ -1,0 +1,22 @@
+{
+  "id": "BUG_013",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    0,
+    34,
+    65,
+    86
+  ],
+  "source": "studio/render.py",
+  "cause": "Title intersected the gold ten.",
+  "fix": "Separate title and scoreboard vertically. Fade before impact.",
+  "check": "Read title, counter and goal throughout the first 90 frames.",
+  "assets": [
+    "rising_subscriber_count",
+    "party_countdown"
+  ],
+  "evidence": [
+    "ep02_v2/review.jpg"
+  ]
+}

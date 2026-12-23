@@ -1,0 +1,24 @@
+{
+  "id": "BUG_016",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    617,
+    648,
+    659,
+    660
+  ],
+  "source": "studio/render.py",
+  "cause": "Green confirmation interrupted the suspense.",
+  "fix": "Hold the red prompt until the cut. Preserve the earlier friend taps.",
+  "check": "No confirmation at 99 percent. Cut directly to the result.",
+  "assets": [
+    "subscribe_prompt",
+    "dual_display_reveal"
+  ],
+  "evidence": [
+    "ep02/review.jpg",
+    "ep02_v2/check_659.jpg",
+    "ep02_v2/check_660.jpg"
+  ]
+}

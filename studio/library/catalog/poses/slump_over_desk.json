@@ -1,0 +1,24 @@
+{
+  "id": "158c7352-b166-4765-b389-9f7eec91bca2",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    177,
+    198,
+    212
+  ],
+  "notes": "Lean into the desk. Match desk height before reuse.",
+  "clip": "slump_over_desk",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 36,
+  "anchor": [
+    0,
+    0.99,
+    0.09
+  ],
+  "preview": "studio/library/motion/slump_over_desk.webp",
+  "data": "studio/library/motion/slump_over_desk.json"
+}

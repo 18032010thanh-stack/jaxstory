@@ -38,8 +38,12 @@ def validate():
   if source.suffix=='.py':
    functions={n.name for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef)}
    assert r['entry'] in functions,r
-  assert r['episode'] in ['EP01','EP02']
-  assert all(0<=f<(1168 if r['episode']=='EP01' else 743) for f in r['frames'])
+  assert re.fullmatch('EP[0-9]+',r['episode'])
+  meta=json.loads((ROOT/'studio/episodes'/(r['episode'].lower()+'.json')).read_text())
+  assert all(0<=f<meta['frame_count'] for f in r['frames'])
+  if 'clip' in r:
+   assert (ROOT/r['preview']).is_file() and (ROOT/r['data']).is_file()
+   assert r['clip'] in (p.stem,*r.get('aliases',[]))
  print('Verified',len(ids),'catalog IDs and source references.')
 def main():
  parser=argparse.ArgumentParser()
@@ -50,10 +54,11 @@ def main():
  if a.action=='check':validate()
  elif a.action=='find':
   for p,r in entries():
-   if a.name.lower() in (p.stem+' '+p.parent.name+' '+r['notes']+' '+' '.join(r.get('aliases',[]))).lower():
+   if a.name.lower().replace(' ','_') in (p.stem+' '+p.parent.name+' '+r['notes']+' '+r.get('performer','')+' '+' '.join(r.get('aliases',[]))).lower().replace(' ','_'):
     print(p.stem,'-',r['notes'])
  elif a.action=='resolve':
   p,r=lookup(a.name);print(p.stem,r['source'],r['entry'],r['frames'])
+  if 'clip' in r:print('play('+repr(r['clip'])+', seconds)',r['performer'],r['frame_count'],'frames',r['preview'])
  else:
   p,r=lookup(a.name)
   assert a.new_name and re.fullmatch('[a-z0-9_]+',a.new_name)

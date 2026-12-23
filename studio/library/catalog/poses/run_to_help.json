@@ -1,0 +1,24 @@
+{
+  "id": "bdd74ea7-c742-4fba-9f71-dda6df99e534",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    328,
+    351,
+    374
+  ],
+  "notes": "Anchor at the finish line. Left approach.",
+  "clip": "run_to_help",
+  "performer": "Theo",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 47,
+  "anchor": [
+    -2.12,
+    0.04,
+    0.78
+  ],
+  "preview": "studio/library/motion/run_to_help.webp",
+  "data": "studio/library/motion/run_to_help.json"
+}

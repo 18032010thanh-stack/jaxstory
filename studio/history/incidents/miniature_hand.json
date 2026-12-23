@@ -1,0 +1,18 @@
+{
+  "id": "BUG_003",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    307,
+    422
+  ],
+  "source": "jax_donut/story.py",
+  "cause": "Detached substitute hand changed scale at the screen.",
+  "fix": "Use the full sleeve and arm in the macro shot. For new shots use shoulder-driven contact.",
+  "check": "Check arm scale in approach, touch and withdrawal.",
+  "assets": [
+    "press_subscribe",
+    "tap_channel"
+  ],
+  "evidence": []
+}

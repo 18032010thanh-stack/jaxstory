@@ -1,0 +1,24 @@
+{
+  "id": "2c19adc4-47f2-4a2d-b0d8-da0e2e4a1037",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    710,
+    723,
+    742
+  ],
+  "notes": "Rear view. Knees on the floor. Pair with opposite_bow.",
+  "clip": "kneel_and_bow",
+  "performer": "Ziggy",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 33,
+  "anchor": [
+    -2.13,
+    0.04,
+    4.35
+  ],
+  "preview": "studio/library/motion/kneel_and_bow.webp",
+  "data": "studio/library/motion/kneel_and_bow.json"
+}

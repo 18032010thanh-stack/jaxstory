@@ -1,0 +1,24 @@
+{
+  "id": "85591cf0-fd74-4d80-a2de-be89e8d7baac",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    660,
+    675,
+    685
+  ],
+  "notes": "Show the result on the first frame. Keep the screen legible.",
+  "clip": "jump_with_phone",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 26,
+  "anchor": [
+    0,
+    0.04,
+    0.76
+  ],
+  "preview": "studio/library/motion/jump_with_phone.webp",
+  "data": "studio/library/motion/jump_with_phone.json"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "3c7b347e-1b56-494b-8690-f135ef145b12",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    1123,
+    1164,
+    1167
+  ],
+  "notes": "Cross the sleeves at chest level, then wink.",
+  "clip": "fold_arms_wink",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 45,
+  "anchor": [
+    0,
+    0,
+    -2.32
+  ],
+  "preview": "studio/library/motion/fold_arms_wink.webp",
+  "data": "studio/library/motion/fold_arms_wink.json"
+}

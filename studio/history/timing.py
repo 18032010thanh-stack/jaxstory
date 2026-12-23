@@ -8,8 +8,11 @@ def diff(a,b):
  return int((datetime.datetime.fromisoformat(b.replace('Z','+00:00'))-datetime.datetime.fromisoformat(a.replace('Z','+00:00'))).total_seconds())
 def collect():
  runs=api('runs?branch=render%2Fjax-10-subscribers&per_page=100')['workflow_runs']
- data=[]
+ cache={r["run_id"]:r for r in json.loads((R/"runs.json").read_text())}
+ data=list(cache.values())
  for rid in [51160011397,51164787634,51172597563]+[r['id'] for r in reversed(runs) if r['name']=='Jax Studio EP02' and r['status']=='completed']:
+  if rid in cache and cache[rid]['status']=='success':continue
+  data=[row for row in data if row['run_id']!=rid]
   r=api(f'runs/{rid}')
   job=api(f'runs/{rid}/jobs')['jobs'][0]
   steps=job['steps']
@@ -23,7 +26,9 @@ def collect():
    d['other_s']=d['total_s']-d['render_s']
   d['steps_s']={s['name'].split('@')[0]:diff(s['started_at'],s['completed_at']) for s in steps if s['started_at'] and s['completed_at']}
   data.append(d)
+ data.sort(key=lambda row:row['start_utc'])
  (R/'runs.json').write_text(json.dumps(data,indent=2)+'\n')
+ write_report()
 def estimate(frames):
  data=json.loads((R/'runs.json').read_text())
  rows=[r for r in data if r['mode']=='full' and r['status']=='success' and 'render_s' in r][-10:]
@@ -31,6 +36,22 @@ def estimate(frames):
  # Prefer the typical cost across comparable jobs. Queuing and runner speeds vary.
  nominal=round(statistics.median(forecasts))
  return dict(sample_size=len(rows),frames=frames,first_check_s=nominal,observed_range_scaled_s=[round(min(forecasts)),round(max(forecasts))],retry_interval_s=max(30,round(nominal*.18)))
+def report():
+ rows=json.loads((R/'runs.json').read_text())
+ stats=estimate(743)
+ result=['# Render history','',
+   '| Episode | Type | Frames | Total (s) | Picture (s) | Result | Run |',
+   '|---|---|---:|---:|---:|---|---|']
+ for r in rows:
+  result.append(f"| {r['episode']} | {r['mode']} | {r['planned_frames']} | {r['total_s']} | {r.get('render_s','–')} | {r['status']} | [{r['run_id']}]({r['url']}) |")
+ result+=['',f"For 743 frames the first check is at {stats['first_check_s']} seconds. Retry after {stats['retry_interval_s']} seconds. Based on {stats['sample_size']} full jobs.",
+  '', 'EP01 jobs were picture only. EP02 includes the mix, mux and full decode. Preview samples and failed jobs are excluded.',
+  '', '[Approved EP02 V2](ep02_v2/review.jpg) · [Pose gallery](../library/motion) · [Incidents](incidents) · [Fix examples](quality.md) · [Timing data](runs.json) · [Channel metrics](channel.csv)',
+  '', 'The first EP02 export is archived in ep02. Use ep02_v2 for all acceptance checks.',
+  '']
+ return '\n'.join(result)
+def write_report():
+ (R/'README.md').write_text(report())
 if __name__=='__main__':
  if '--refresh' in sys.argv:collect()
  print(json.dumps(estimate(int(sys.argv[1])),indent=2))

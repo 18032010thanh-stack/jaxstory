@@ -1,0 +1,21 @@
+{
+  "id": "BUG_017",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    617,
+    648,
+    660
+  ],
+  "source": "studio/mix.py",
+  "cause": "An extra pop was layered over the rapid clicks.",
+  "fix": "Play the full EP01 click_run once at normal speed. Allow the chime on the result frame.",
+  "check": "Compare the cue sheet and the 1.423 second source interval.",
+  "assets": [
+    "continuous_mouse_clicks"
+  ],
+  "evidence": [
+    "ep02/audio.json",
+    "ep02_v2/audio.json"
+  ]
+}

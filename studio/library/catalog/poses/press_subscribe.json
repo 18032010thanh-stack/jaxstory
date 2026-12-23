@@ -1,0 +1,24 @@
+{
+  "id": "e641b8e3-aba9-4f19-88f0-e62e399176a6",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    540,
+    551,
+    559
+  ],
+  "notes": "Touch the right edge of the button at frame 11.",
+  "clip": "press_subscribe",
+  "performer": "Theo",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 20,
+  "anchor": [
+    0,
+    0.04,
+    0
+  ],
+  "preview": "studio/library/motion/press_subscribe.webp",
+  "data": "studio/library/motion/press_subscribe.json"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "3592c009-d5ef-4902-9e4f-d4d69935ab2a",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    1024,
+    1052,
+    1086
+  ],
+  "notes": "Turn and pitch forward. Leave space ahead.",
+  "clip": "turn_and_stumble",
+  "performer": "Mimi",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 63,
+  "anchor": [
+    0,
+    0,
+    -2.69
+  ],
+  "preview": "studio/library/motion/turn_and_stumble.webp",
+  "data": "studio/library/motion/turn_and_stumble.json"
+}

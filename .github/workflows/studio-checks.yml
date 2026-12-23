@@ -1,0 +1,32 @@
+name: Jax Studio library checks
+on:
+  push:
+    branches: [studio/pose-review, studio/jax-series]
+    paths: ['studio/**', 'jax_donut/**', '.github/workflows/studio-checks.yml']
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check catalog, incidents and approved EP02 V2 records
+        run: |
+          python3 studio/selftest.py studio/history/ep02_v2
+          python3 studio/check_library.py
+      - name: Prepare the EP02 renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
+          python3 -m venv .venv
+          .venv/bin/pip install -q moderngl==5.12.0 glcontext==3.0.0 'pillow>=11,<14' 'numpy>=2,<3' 'opencv-python-headless>=4.11,<6'
+      - name: Check poses, props and synchronized reveal
+        working-directory: jax_donut
+        run: PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py

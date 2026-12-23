@@ -1,0 +1,24 @@
+{
+  "id": "6876f1f5-879a-434b-bd27-119b1965b3fe",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    518,
+    530,
+    539
+  ],
+  "notes": "Look both ways before smiling.",
+  "clip": "surprised_turn",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 22,
+  "anchor": [
+    0,
+    0.04,
+    0.67
+  ],
+  "preview": "studio/library/motion/surprised_turn.webp",
+  "data": "studio/library/motion/surprised_turn.json"
+}

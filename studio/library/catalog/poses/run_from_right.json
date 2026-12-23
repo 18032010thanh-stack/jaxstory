@@ -1,0 +1,24 @@
+{
+  "id": "91c32236-73c0-4154-b6a5-da32ecdd1f38",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    328,
+    353,
+    374
+  ],
+  "notes": "Anchor at the finish line. Right approach.",
+  "clip": "run_from_right",
+  "performer": "Ben",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 47,
+  "anchor": [
+    2.12,
+    0.04,
+    0.78
+  ],
+  "preview": "studio/library/motion/run_from_right.webp",
+  "data": "studio/library/motion/run_from_right.json"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "88eea0c1-a9a2-49a1-a782-c96c7399dc12",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    686,
+    693,
+    709
+  ],
+  "notes": "Wide eyes, raised arms and recoil.",
+  "clip": "shocked_reaction",
+  "performer": "Mimi",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 24,
+  "anchor": [
+    2.04,
+    0.04,
+    0
+  ],
+  "preview": "studio/library/motion/shocked_reaction.webp",
+  "data": "studio/library/motion/shocked_reaction.json"
+}

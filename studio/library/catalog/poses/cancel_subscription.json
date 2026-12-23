@@ -1,0 +1,24 @@
+{
+  "id": "1ea11f6c-5846-4679-90f7-45cc75cc2cc9",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    244,
+    258,
+    270
+  ],
+  "notes": "Right hand at the glass. Count goes from nine to eight.",
+  "clip": "cancel_subscription",
+  "performer": "Ziggy",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 27,
+  "anchor": [
+    0,
+    0.04,
+    0
+  ],
+  "preview": "studio/library/motion/cancel_subscription.webp",
+  "data": "studio/library/motion/cancel_subscription.json"
+}

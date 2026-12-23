@@ -1,0 +1,24 @@
+{
+  "id": "c269d51b-9468-4e1d-96d7-60f479398d95",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    191,
+    211,
+    217
+  ],
+  "notes": "Raise both arms. The case stays below the mouth.",
+  "clip": "show_subscriber_count",
+  "performer": "Ziggy",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 27,
+  "anchor": [
+    0,
+    0.04,
+    0
+  ],
+  "preview": "studio/library/motion/show_subscriber_count.webp",
+  "data": "studio/library/motion/show_subscriber_count.json"
+}
