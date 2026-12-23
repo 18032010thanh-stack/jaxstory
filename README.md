@@ -1,6 +1,6 @@
 # Jax Studio
 
-**[EP05 V1 · Zero Budget](studio/episodes/ep05.md) for review** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
+**[EP05 V2 · Zero Budget](studio/episodes/ep05.md) for review** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
@@ -12,7 +12,7 @@ Use the persistent `render/studio` branch for builds. The library and approved h
 
 ## Latest cut
 
-[Download EP05 V1 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4) · [Production notes](studio/episodes/ep05.md) · [Verification](studio/history/ep05_v1). First original short, 37.2 seconds. Awaiting feedback.
+[Download EP05 V2 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89185424547dbbb9d7a6f369b8162a7f5e0d287a/JAX-EP05-V2-Zero-Budget-1080p.mp4) · [Production notes](studio/episodes/ep05.md) · [Verification](studio/history/ep05_v2). First original short, 37.2 seconds. Awaiting feedback. [Previous cut](studio/history/ep05_v1).
 
 [Approved EP04 V3.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) · [Validation record](studio/history/ep04_v31). EP05 begins original stories without a reference video. [Original outline](studio/templates/original.py) · [Example input](studio/templates/original.example.json)
 

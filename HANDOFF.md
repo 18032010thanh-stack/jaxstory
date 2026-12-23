@@ -1,4 +1,4 @@
-# Jax Studio handoff · EP05 V1 for review
+# Jax Studio handoff · EP05 V2 for review
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
@@ -6,7 +6,7 @@
 
 ## Current state
 
-[EP05 V1 · Zero Budget](studio/episodes/ep05.md) is the first original story. [Download the review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4) · [Validation record](studio/history/ep05_v1). The user chose the miniature-city premise. The cut awaits feedback. Preserve the four approved deliveries and distinguish this review from approval. EP04 V3.1 ended the reference phase.
+[EP05 V2 · Zero Budget](studio/episodes/ep05.md) is the first original story. [Download the review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89185424547dbbb9d7a6f369b8162a7f5e0d287a/JAX-EP05-V2-Zero-Budget-1080p.mp4) · [Validation record](studio/history/ep05_v2). The user chose the miniature-city premise. The cut awaits feedback. Preserve the four approved deliveries and distinguish this review from approval. EP04 V3.1 ended the reference phase.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|

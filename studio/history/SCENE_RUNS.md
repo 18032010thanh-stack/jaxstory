@@ -36,6 +36,13 @@ Elapsed time includes queue, runner setup, validation, cache and artifact upload
 | [51407443800](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51407443800) | preview | 112 | – | – | 33.77 | – | 50 |
 | [51407851149](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51407851149) | preview | 73 | – | – | 17.77 | – | 31 |
 | [51408105389](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51408105389) | full | 1116 | 0 | 0 | 167.97 | 173.43 | 191 |
+| [51413787918](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51413787918) | preview | 23 | – | – | 7.47 | – | 35 |
+| [51414175880](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51414175880) | preview | 45 | – | – | 20.4 | – | 37 |
+| [51414508320](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51414508320) | preview | 73 | – | – | 17.4 | – | 54 |
+| [51414889965](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51414889965) | preview | 53 | – | – | 13.67 | – | 41 |
+| [51415166398](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51415166398) | preview | 51 | – | – | 20.73 | – | 36 |
+| [51415437075](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51415437075) | preview | 61 | – | – | 18.62 | – | 53 |
+| [51415704948](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51415704948) | full | 1116 | 0 | 0 | 179.89 | 186.01 | 205 |
 
 The legacy patch reused source frames but re-encoded the entire picture. Scene builds copy unchanged H.264 streams. Failed and cancelled attempts are excluded from estimates.
 
