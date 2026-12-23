@@ -28,9 +28,15 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri
           fi
+      - name: Mix approved music and timed reactions
+        run: .venv/bin/python studio/mix03v2.py
       - name: Review 64 frames
         working-directory: jax_donut
         run: ../.venv/bin/python -u ../studio/render03v2.py --sample
+      - name: Keep review lightweight
+        run: rm out/*.flac
+      - name: Verify synchronized screens and audio events
+        run: python3 studio/check_ep03v2.py out
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: EP03-V2

@@ -24,7 +24,8 @@ def route(f,who):
   x=-10.3+10.3*step(f,308,359)
   z=22.53-5.78*step(f,342,402)
   z-=15.5*step(f,576,664)
-  x+=3.92*step(f,612,660)+.85*step(f,679,709)
+  x+=2.42*step(f,594,642)+2.35*step(f,665,705)
+  z+=.98*step(f,615,652)-.98*step(f,666,704)
  else:
   x=-14.63+11.43*step(f,308,369)+1.16*step(f,366,407)
   z=23.61-2.98*step(f,353,402)-19.54*step(f,592,687)
@@ -80,10 +81,10 @@ def fan_phone(f,side):
  release=541 if side>0 else 544
  k=min(f,release)
  x,z=route(k,who)
- yaw=-side*34*step(k,468,493)
- angle=53+65*step(k,472,497)
+ yaw=-side*26*step(k,468,493)
+ angle=74+85*step(k,470,490)
  m=T(x,3.07,z)@Y(yaw)
- p=m@T(1.5*side,.58,0)@X(-angle)@T(0,-1.78,0)@X(angle)@Z(-8*side)
+ p=m@T(1.5*side,.58,0)@X(-angle)@T(0,-1.94,0)@X(angle)@Y(180-yaw)@Z(-9*side)
  if f<release:return p
  x0,y0,z0=p[:3,3]
  dt=(f-release)/30
@@ -93,7 +94,7 @@ def fan_phone(f,side):
  y=y0+.98*u-(y0+.98-.137)*u*u+.38*abs(sin(b*19))*math.exp(-5.9*b)
  x=x0+(-x0+side*3.25)*u
  z=z0+(-z0+7.34)*u-.76*ease(b/.48)
- return T(x,y,z)@Y(yaw+side*172*u)@X(-450*u+12*sin(19*b)*math.exp(-5*b))@Z(-8*side*(1-u))
+ return T(x,y,z)@Y(180+side*162*u)@X(-450*u+12*sin(19*b)*math.exp(-5*b))@Z(-8*side*(1-u))
 
 def rival(f,t,who,n):
  x,z=route(f,who)
@@ -110,14 +111,14 @@ def rival(f,t,who,n):
   else:actor(who,m@Y(-48),'laugh',arms=(54+22*w,76),sit=False)
  elif f<539:
   run=step(f,422,437)*(1-step(f,467,488))
-  wave=step(f,470,493);angle=53+65*step(f,472,497)
-  m=T(x,3.07+.25*run*abs(w),z)@Y(-39*step(f,411,428)*(1-step(f,441,461))-side*34*step(f,468,493))
-  arms=[42+64*wave+42*w*run,42+64*wave-42*w*run]
+  wave=step(f,470,493);angle=74+85*step(f,470,490)
+  m=T(x,3.07+.25*run*abs(w),z)@Y(-39*step(f,411,428)*(1-step(f,441,461))-side*26*step(f,468,493))
+  arms=[29+17*wave+42*w*run,29+17*wave-42*w*run]
   if f>=470:arms[int(side>0)]=angle
   actor(who,m,'wow' if f<431 else 'happy',nod=3*w,arms=arms,sit=False,leg=36*run*w)
-  if f>=470:phone(fan_phone(f,side),mode='off',w=.91)
+  if f>=470:phone(fan_phone(f,side),100000000,'Ace',w=1.016)
  else:
-  phone(fan_phone(f,side),mode='off',w=.91)
+  phone(fan_phone(f,side),100000000,'Ace',w=1.016)
   if f<1013:
    fall=step(f,542,568)
    q=T(x,3.07-1.52*fall+.54*sin(pi*fall)+.039*w,z)@Y(180*step(f,578,635)+side*13)@X(-34*sin(pi*fall))
@@ -139,9 +140,9 @@ def gala(f,t):
  actor('c',T(x,3.05+.14*abs(w),z)@Y(8),'happy',turn=-15*sin(t*5),leg=34*w,arms=(132+14*w,18-26*w),sit=False)
  carry('n',T(x+3.98,3.07+.12*abs(w),z-.76)@Y(-14),t,-w)
  if f<267:
-  camera((.14,4.29,1.64),16.47-3.69*u,9-21*u,16-11*u,-2+4*u,lens=.78)
+  camera((.14,4.29,1.64),16.32-5.21*u,9-21*u,12-10*u,-2+4*u,lens=.78)
  elif f<283:
-  camera((-5.78,4.08,1.23),4.62-.83*step(f,267,283),49,4,-4+6*step(f,267,283),lens=.91)
+  camera((-5.81,4.11,1.58),4.02-.79*step(f,267,283),58,5,-3+5*step(f,267,283),lens=.91)
  else:
   v=step(f,283,310)
   camera((x+3.61,3.85-.84*v,z+.61),4.86-2.12*v,-25+20*v,4,-5+9*v,lens=.7)
@@ -150,7 +151,7 @@ def guest(f,t,code,n):
  x,z=route(f,code)
  pace=step(f,310,315)*(1-step(f,375,401))+step(f,575,589)*(1-step(f,643,672))
  w=sin(12*t+(code=='n'))*pace
- m=T(x,3.07+.147*abs(w),z)
+ m=T(x,3.07+.147*abs(w)+.026*sin(t*11),z)
  if code=='n':
   if f<686:
    yaw=90+90*step(f,329,372)+180*step(f,623,686)
@@ -165,11 +166,11 @@ def guest(f,t,code,n):
   else:actor(code,m@Y(yaw),'wow' if f>=339 else 'smile',turn=26*step(f,330,346)*(1-step(f,346,360)),arms=(22+26*w,22-26*w),leg=34*w,sit=False)
  elif f<686:
   push=step(f,527,540)*(1-step(f,546,563))
-  yaw=180+82*step(f,606,652)
+  yaw=180+90*step(f,604,645)
   shake=sin(2*pi*(f-510)/11)*29*step(f,504,511)*(1-step(f,525,535))
   angle=15+73*push
   hand=step(f,637,651)*(1-step(f,664,683))
-  actor(code,m@Y(yaw),'sad' if f<553 else 'smile',turn=shake,nod=8+5*sin(t*8),leg=35*w,arms=(angle+32*w,angle-32*w+76*hand),out=(17*push,17*push),sit=False)
+  actor(code,m@Y(yaw),'sad' if f<553 else 'smile',turn=shake,nod=8+5*sin(t*8),leg=35*w,arms=(angle+32*w+60*hand,angle-32*w),out=(17*push,17*push),sit=False)
  elif 738<=f<768:tap(code,m,t,f,752,n)
  elif 797<=f<831:tap(code,m,t,f,816,n,True)
  else:
@@ -184,7 +185,7 @@ def frame(f):
  if 245<=f<310:
   gala(f,t)
   return render()
- front=310<=f<654 or 975<=f<1013
+ front=310<=f<404 or 429<=f<611 or 975<=f<1013
  set_home(t,'all' if front else 'inside')
  pulse=max(0,1-min(abs(f-k) for k in BELLS+[196,928])/6)
  board(t,n,181<=f<225,pct,pulse,100)
@@ -209,21 +210,21 @@ def frame(f):
   x,z=route(f,'c')
   camera((x-.44,3.59,z),8.69-2.49*v,96-52*v,10-5*v,-2+4*v,lens=.92)
  elif i==12:
-  camera((.08,4.87-.39*v,3.13),11.55-4.96*v,7-6*v,3,lens=.415)
+  camera((.15,5.25-.58*v,3.13),13.44-6.07*v,6-5*v,3,lens=.43)
  elif i==13:
   x,z=route(f,'c')
   camera((0,3.89,z-.75),7.93-4.22*v,181-4*v,3,-3+6*v,lens=.75)
  elif i==14:camera((6.32,3.97,3.45),8.27+.35*v,2-6*v,5,3-4*v,lens=.91)
  elif i==15:
   camera((2.74*(1-v),3.01,7.51+3.69*v),13.57-2.48*v,174+6*v,41-22*v,lens=.84)
- elif i==16:camera((0,3.67,15.39),9.61-1.7*v,174+11*v,12-5*v,lens=.89)
- elif i==17:camera((0,4.55-.41*v,16.31),3.33+2.64*step(f,526,543),181-4*v,3,-4+8*v,lens=.77)
+ elif i==16:camera((0,3.67,15.39),10.47-.89*v,174+11*v,13-5*v,lens=.89)
+ elif i==17:camera((0,4.55-.41*v,16.31),3.15+4.33*step(f,526,543),181-4*v,3,-4+8*v,lens=.77)
  elif i==18:camera((0,3.88-2.54*v,13.12-4.26*v),8.54+3.92*v,177+7*v,10+24*v,3-7*v,lens=.93)
  elif i==19:
   camera((0,2.76,11.87-3.16*v),10.04-2.26*v,184-7*v,4-10*v,lens=.92)
  elif i==20:
-  camera((1.71,3.44,4.41-2.89*v),10.34-2.33*v,93-21*v,20-12*v,lens=.99)
- elif i==21:camera((1.65,3.09+.86*v,1.08),7.23-1.39*v,25-16*v,9,-3+4*v,lens=.82)
+  camera((1.31,3.69,4.41-2.89*v),10.34-3.34*v,93-80*step(f,611,639),18-9*v,lens=1.10)
+ elif i==21:camera((1.51,3.09+.86*v,1.08),6.62+.78*v,9-12*v,9,-3+4*v,lens=.82)
  elif i==22:
   x,z=route(f,'n');camera((x,3.68,z+.89),3.51-.81*v,-4+7*v,6,-3+5*v)
  elif i==25:camera((0,5.98-.36*v,-.14),7.46-.94*v,4-7*v,2,2*w)

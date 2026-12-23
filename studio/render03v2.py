@@ -80,7 +80,7 @@ def finish(im,f):
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
  if f<53:stamp(im,title,0,31,1-ease((f-42)/10))
  return im
-SAMPLES=[0,45,76,102,134,157,175,181,191,201,237,248,262,269,277,286,303,311,327,349,352,367,377,396,413,431,444,457,471,485,502,516,531,539,548,557,566,576,584,600,612,628,647,664,682,698,722,752,781,816,839,848,865,885,927,928,956,983,1011,1031,1068,1086,1118,1159]
+SAMPLES=[0,45,76,102,134,157,175,181,191,201,237,248,257,271,277,286,303,311,327,349,352,367,377,396,413,430,444,457,471,485,502,516,527,539,548,557,566,576,584,600,612,628,647,664,682,698,722,752,781,816,839,848,865,885,927,928,956,983,1011,1031,1068,1086,1118,1159]
 def run():
  preview='--sample' in sys.argv
  setup(W);portrait_icons()
@@ -102,7 +102,7 @@ def run():
    k=SAMPLES.index(f);thumb=Image.fromarray(im).resize((216,384),Image.Resampling.LANCZOS)
    ImageDraw.Draw(thumb).text((3,1),str(f),font=font(16),fill='white',stroke_fill='black',stroke_width=2)
    sheet.paste(thumb,(216*(k%8),384*(k//8)))
-   if f in [175,181,262,277,303,352,367,444,502,539,557,576,600,628,664,722,752,816,885,928,1118]:Image.fromarray(im).resize((432,768),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=93)
+   if f in [175,181,257,271,277,303,352,367,413,444,502,516,539,557,576,600,628,664,722,752,816,885,928,1118]:Image.fromarray(im).resize((432,768),Image.Resampling.LANCZOS).save(D/f'check_{f}.jpg',quality=93)
   # Live counts create a unique texture per frame. Release it once the frame is read.
   if f>=REVEAL:
    for key in list(texs):
