@@ -2,6 +2,12 @@
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
+## Latest cut
+
+[EP03 V2](studio/history/ep03_v2) · [Set review](studio/history/ep03_v2/empty_sets.jpg) · [Scene route](studio/episodes/ep03v2.py) · [Free texture sources](studio/library/surfaces)
+
+Use `jax_house` before staging characters. The camera axes share a single floor. The press crew, faceted award, two-phone drop and live subscriber count are indexed by name. V2 starts the music with the first picture.
+
 ## Start here
 
 [Animated pose gallery](studio/library/motion) · [Incident register](studio/history/incidents) · [Approved EP02 V2 review](studio/history/ep02_v2/review.jpg) · [EP03 review](studio/history/ep03/review.jpg) · [Current timing table](studio/history)
@@ -60,13 +66,13 @@ Use the catalog rename command for an entry name change. It keeps the ID and the
 
 ## Picture and audio
 
-EP03 uses 31 shots over 41.13 seconds. [Scene timeline](studio/episodes/ep03_clock.py) · [Scene code](studio/episodes/ep03.py) · [Mix](studio/mix03.py) · [Workflow](.github/workflows/jax-100.yml). A single streamer at 99 sets up the burst at the end. Jax catches a dropped award and earns a shout-out. The creator's post explains the jump from 100 to a million. The [report](studio/history/ep03) includes the cue sheet, measured loudness and frame checks.
+The original EP03 uses 31 shots over 41.13 seconds. [Scene timeline](studio/episodes/ep03_clock.py) · [Scene code](studio/episodes/ep03.py) · [Mix](studio/mix03.py) · [Workflow](.github/workflows/jax-100.yml). A single streamer at 99 sets up the burst at the end. Jax catches a dropped award and earns a shout-out. The creator's post explains the jump from 100 to a million. The [report](studio/history/ep03) includes the cue sheet, measured loudness and frame checks.
 
 EP02 uses 22 shots with an extra 90 frames before the interrupted party. [Scene logic](studio/episodes/ep02.py) and [audio cues](studio/mix.py) share a 30 fps clock. [Reusable movements](studio/library/actions.py) include press, pose, run, celebration and apology. [The party set](studio/library/party_room.py) owns the live counter, hat, goal and balloons.
 
 All rendering, mixing and encoding run on GitHub Actions. The [workflow](.github/workflows/jax-10.yml) runs on pushes to the EP02 render branch that change its source or workflow. For a new episode, create a separate render branch and update branch, paths, output name and validation targets together. Use the render script's `--sample` option and omit muxing for an initial contact sheet. The full pass checks raw frames before graphics, rejects identical neighbors, probes the encoded streams and decodes the finished movie. Inspect the contact sheet manually as well.
 
-The audio library reads the approved EP01 archives by commit and verifies their SHA-256 digests. The 65 named clips include extracted reactions, bells, taps and impacts. Some isolated clips can contain residual sound. Inspect any new combination before release. EP02 starts 268 frames into the approved slowed stem. EP03 opens with effects and starts the continuous music at frame 96. Only music uses the 0.82x rate.
+The audio library reads the approved EP01 archives by commit and verifies their SHA-256 digests. The 65 named clips include extracted reactions, bells, taps and impacts. Some isolated clips can contain residual sound. Inspect any new combination before release. EP02 starts 268 frames into the approved slowed stem. The original EP03 opens with effects and starts the continuous music at frame 96. Only music uses the 0.82x rate.
 
 **Music credit for the description**
 

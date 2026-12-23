@@ -19,11 +19,17 @@
 | EP03 | full | 1134 | 220 | 184 | success | [51342401595](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51342401595) |
 | EP03 | sample | 48 | 70 | 16 | success | [51343861306](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51343861306) |
 | EP03 | full | 1234 | 299 | 256 | success | [51344260306](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51344260306) |
+| EP03-V2 | sample | 8 | 49 | – | failure | [51352395765](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51352395765) |
+| EP03-V2 | sample | 8 | 41 | 3 | success | [51352638332](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51352638332) |
+| EP03-V2 | sample | 64 | 67 | 23 | success | [51353264046](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51353264046) |
+| EP03-V2 | sample | 64 | 81 | 22 | success | [51353713121](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51353713121) |
+| EP03-V2 | full | 1160 | 47 | – | failure | [51354155948](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51354155948) |
+| EP03-V2 | full | 1160 | 346 | 280 | success | [51354422475](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51354422475) |
 
-For 743 frames the first check is at 213 seconds. Retry after 38 seconds. Based on 9 full jobs.
+For 743 frames the first check is at 216 seconds. Retry after 39 seconds. Based on 10 full jobs.
 
 EP01 jobs were picture only. EP02 and EP03 include the mix, mux and full decode. Preview samples and failed jobs are excluded.
 
-[EP03 review](ep03/review.jpg) · [Approved EP02 V2](ep02_v2/review.jpg) · [Pose gallery](../library/motion) · [Incidents](incidents) · [Fix examples](quality.md) · [Timing data](runs.json) · [Channel metrics](channel.csv)
+[EP03 V2](ep03_v2/review.jpg) · [EP03 first edition](ep03/review.jpg) · [Approved EP02 V2](ep02_v2/review.jpg) · [Pose gallery](../library/motion) · [Incidents](incidents) · [Fix examples](quality.md) · [Timing data](runs.json) · [Channel metrics](channel.csv)
 
-The first EP02 export is archived in ep02. Use ep02_v2 for all acceptance checks.
+The first EP02 export is archived in ep02. Use ep02_v2 for approved EP02 checks. The current EP03 report is in ep03_v2.

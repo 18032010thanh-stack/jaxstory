@@ -10,9 +10,10 @@ def collect():
  runs=[]
  for goal in (10,100):
   runs.extend(api(f'runs?branch=render%2Fjax-{goal}-subscribers&per_page=100')['workflow_runs'])
+ runs.extend(api('runs?branch=render%2Fjax-100-v2&per_page=100')['workflow_runs'])
  cache={r["run_id"]:r for r in json.loads((R/"runs.json").read_text())}
  data=list(cache.values())
- for rid in [51160011397,51164787634,51172597563]+[r['id'] for r in reversed(runs) if r['name'] in ('Jax Studio EP02','Jax Studio EP03') and r['status']=='completed']:
+ for rid in [51160011397,51164787634,51172597563]+[r['id'] for r in reversed(runs) if r['name'] in ('Jax Studio EP02','Jax Studio EP03','Jax Studio EP03-V2') and r['status']=='completed']:
   if rid in cache and cache[rid]['status']=='success':continue
   data=[row for row in data if row['run_id']!=rid]
   r=api(f'runs/{rid}')
@@ -21,7 +22,9 @@ def collect():
   st=next((s for s in steps if s['name'].startswith(('Render all','Review '))),None)
   mode='sample' if st and st['name'].startswith('Review') else 'full'
   episode='EP01' if 'Donut' in r['name'] else r['name'].split()[-1]
-  if episode=='EP03':
+  if episode=='EP03-V2':
+   n=int(st['name'].split()[1 if mode=='sample' else 2]) if st else 1160
+  elif episode=='EP03':
    n=48 if mode=='sample' else int(st['name'].split()[2]) if st else 1234
   else:n=1168 if episode=='EP01' else 38 if mode=='sample' else 743
   d=dict(episode=episode,run_id=rid,url=r['html_url'],revision=r['head_sha'],mode=mode,status=r['conclusion'],start_utc=r['created_at'],end_utc=r['updated_at'],planned_frames=n,total_s=diff(r['created_at'],r['updated_at']))
@@ -50,8 +53,8 @@ def report():
   result.append(f"| {r['episode']} | {r['mode']} | {r['planned_frames']} | {r['total_s']} | {r.get('render_s','–')} | {r['status']} | [{r['run_id']}]({r['url']}) |")
  result+=['',f"For 743 frames the first check is at {stats['first_check_s']} seconds. Retry after {stats['retry_interval_s']} seconds. Based on {stats['sample_size']} full jobs.",
   '', 'EP01 jobs were picture only. EP02 and EP03 include the mix, mux and full decode. Preview samples and failed jobs are excluded.',
-  '', '[EP03 review](ep03/review.jpg) · [Approved EP02 V2](ep02_v2/review.jpg) · [Pose gallery](../library/motion) · [Incidents](incidents) · [Fix examples](quality.md) · [Timing data](runs.json) · [Channel metrics](channel.csv)',
-  '', 'The first EP02 export is archived in ep02. Use ep02_v2 for all acceptance checks.',
+  '', '[EP03 V2](ep03_v2/review.jpg) · [EP03 first edition](ep03/review.jpg) · [Approved EP02 V2](ep02_v2/review.jpg) · [Pose gallery](../library/motion) · [Incidents](incidents) · [Fix examples](quality.md) · [Timing data](runs.json) · [Channel metrics](channel.csv)',
+  '', 'The first EP02 export is archived in ep02. Use ep02_v2 for approved EP02 checks. The current EP03 report is in ep03_v2.',
   '']
  return '\n'.join(result)
 def write_report():

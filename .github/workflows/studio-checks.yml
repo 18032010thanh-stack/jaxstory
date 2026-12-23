@@ -22,6 +22,7 @@ jobs:
           python3 studio/selftest.py studio/history/ep02_v2
           python3 studio/check_library.py
           python3 studio/check_ep03.py studio/history/ep03
+          python3 studio/check_ep03v2.py studio/history/ep03_v2
       - name: Prepare the EP02 renderer
         run: |
           sudo apt-get update -qq
@@ -30,4 +31,7 @@ jobs:
           .venv/bin/pip install -q moderngl==5.12.0 glcontext==3.0.0 'pillow>=11,<14' 'numpy>=2,<3' 'opencv-python-headless>=4.11,<6'
       - name: Check poses, props and synchronized reveal
         working-directory: jax_donut
-        run: PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py
+        run: |
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py
+          mkdir -p ../out
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes_v2.py

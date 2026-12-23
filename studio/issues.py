@@ -18,7 +18,8 @@ def check(item):
     assert re.fullmatch(r'BUG_\d{3,}', item['id'])
     assert item['status'] in {'open','resolved','monitor'}
     assert re.fullmatch('EP[0-9]+',item['episode'])
-    meta = json.loads((ROOT/'studio/episodes'/(item['episode'].lower()+'.json')).read_text())
+    version='v'+str(item['version']) if 'version' in item else ''
+    meta = json.loads((ROOT/'studio/episodes'/(item['episode'].lower()+version+'.json')).read_text())
     assert all(type(f) is int and 0 <= f < meta['frame_count'] for f in item['frames'])
     assert item['cause'].strip() and item['check'].strip()
     assert item['status']=='open' or item['fix'].strip()
@@ -43,8 +44,9 @@ def report():
             '|---|---|---|---|---|---|']
     for p,r in sorted(entries(),key=lambda e:e[1]['id']):
         samples=', '.join(str(n) for n in r['frames'])
+        edition=' V'+str(r['version']) if 'version' in r else ''
         files=' '.join(f'[{i}](../{path})' for i,path in enumerate(r['evidence'],1))
-        rows.append(f"| [{r['id']} {p.stem.replace('_',' ')}]({p.name}) | {r['status']} | {r['episode']} {samples} | {r['fix']} | {r['check']} | {files} |")
+        rows.append(f"| [{r['id']} {p.stem.replace('_',' ')}]({p.name}) | {r['status']} | {r['episode']}{edition} {samples} | {r['fix']} | {r['check']} | {files} |")
     return '\n'.join(rows)+'\n'
 
 
@@ -62,6 +64,7 @@ def main():
     find.add_argument('--frame',type=int)
     add=commands.add_parser('open')
     add.add_argument('name')
+    add.add_argument('--version',type=int,default=argparse.SUPPRESS)
     for key in ('episode','source','cause','check'):
         add.add_argument('--'+key,required=True)
     add.add_argument('--frames',type=int,nargs='+',default=[])

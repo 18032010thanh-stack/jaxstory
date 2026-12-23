@@ -39,7 +39,8 @@ def validate():
    functions={n.name for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef)}
    assert r['entry'] in functions,r
   assert re.fullmatch('EP[0-9]+',r['episode'])
-  meta=json.loads((ROOT/'studio/episodes'/(r['episode'].lower()+'.json')).read_text())
+  version='v'+str(r['version']) if 'version' in r else ''
+  meta=json.loads((ROOT/'studio/episodes'/(r['episode'].lower()+version+'.json')).read_text())
   assert all(0<=f<meta['frame_count'] for f in r['frames'])
   if 'clip' in r:
    assert (ROOT/r['preview']).is_file() and (ROOT/r['data']).is_file()

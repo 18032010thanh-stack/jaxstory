@@ -55,3 +55,9 @@ The [first street review](https://github.com/18032010thanh-stack/jaxstory/action
 ## Doorway continuity
 
 In the [earlier route](ep03/previous_route.jpg), the guest reached the living room before the two rivals were shown moving. The revised [shot sheet](ep03/review.jpg) follows them out past the red carpet. Check the reaction, the crossing and the arrival together at 444, 490, 523, 567 and 590. Their positions are calculated from a common clock in `through_door`. The studio test checks travel between adjacent frames, clearance at the doorway and order of arrival. It samples actor origins. Inspect arms and props visually as well.
+
+## EP03 V2
+
+Build [empty views](ep03_v2/empty_sets.jpg) before blocking. Compare the [first animation pass](ep03_v2/first_pass.jpg) with the [final frames](ep03_v2/review.jpg). The phone request and head shake need different arm heights. Keep the door bouquets out of the bookcase reaction at frame 413. At frame 516 Ace's face should be visible between the raised phones.
+
+At frame 550 the [first route check](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51354155948) measured a rival center at X = 3.226 during re-entry. The doorway check allows 3.04 for the character center. Start the lateral slide at 552, after both actors have passed the posts. [Route measurements](ep03_v2/routes.json) show crossings and peak displacement.
