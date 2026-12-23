@@ -58,3 +58,5 @@ Save as `desk_lamp.asset.json`. Add a source URL and any required credits for ou
 - Run `python studio/catalog.py check` and `python studio/check_original.py`. The [Actions check](inspect_kit.py) renders separate previews and checks the sofa inside the original room. Inspect new images before adding them to catalog/previews. The UI regenerates on the next library check.
 
 After recording a studio-reviewed master, use `python studio/index_review.py ep05` with its episode ID to refresh only the available reviewed midpoints. Run `python studio/catalog.py check` and `python studio/catalog.py browse out/JAX-Studio-Assets.html`. Keep the source sheet, timing and credits.
+
+For compact sets, `library.shorts` exports the moving player, share pose and live counter. Call the player with the current film frame, render the receiving set and follow the returned camera. Keep the original recording in motion as the bezel crosses the lens. Use the clip poster only on the separate share page.

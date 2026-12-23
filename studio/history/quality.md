@@ -69,3 +69,7 @@ At frame 550 the [first route check](https://github.com/18032010thanh-stack/jaxs
 * A reaction is more useful when it changes the story. Show the actual content under the sharing action and make the press, confirmation and consequence readable.
 * Keep the lower red CTA. Use the full click recording at 1.5× in 29 frames. Clear the strip below the button and the colored result footer. Keep the music speed independent.
 * Preview contacts, phone labels and key transitions before exporting. Confirm the receipt from the actual run, preserve the previous cut and distinguish studio review from owner approval.
+
+## Small sets and gesture timing
+
+Preview the actual imported palette and the end of each gesture. A pose can settle two frames before a cut even though the middle of the shot moves. Keep the performer's attention on the incoming prop until it lands. Use a full arm silhouette on either side of a facial reaction when that helps the joke. Review the lowest hand corner and the top of any pressed pad throughout contact.
