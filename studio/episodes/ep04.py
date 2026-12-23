@@ -3,6 +3,7 @@ from episodes.ep04_clock import *
 from library.home import *
 from library.press import dslr
 from library.actions import CAST
+from library.access import POST,barrier
 import engine
 
 @lru_cache(None)
@@ -68,7 +69,6 @@ def paired_phone(m,angle=68):
 def display(p,n,name='Jax',mode='live_result'):
     phone(p,n,name,mode,w=1.055)
 
-POST=-3.68
 def press(f):
     return phase(f,4,14)*(1-phase(f,26,43))+phase(f,976,994)*(1-phase(f,1000,1017))
 
@@ -76,28 +76,7 @@ def gate_degrees(f):
     return 81*(1-phase(f,17,28))+4*sin(pi*phase(f,28,34))+81*phase(f,997,1027)
 
 def gate(f):
-    opened=f>=995
-    pole=T(POST,1.82,2.68)
-    light='16ba79' if opened else 'd62c3c'
-    for s in [-1,1]:
-        q=T(s*3.68,0,2.68)
-        box(q@T(0,1.23,0),.64,2.46,.78,'202943')
-        box(q@T(0,.16,0),1,.32,1.02,'14223b')
-        for y in [.57,2.26]:box(q@T(0,y,0),.66,.14,.81,light,'',1)
-    box(T(POST,1.22,3.78),.84,2.44,1.13,'2d3e58')
-    cyl(T(POST,2.48,3.78),.89,.16,.89,'ffbc47')
-    cyl(T(POST,2.62-.084*press(f),3.78),.72,.33,.72,light)
-    if f<21:return  # Button insert, shoot from immediately inside the gate
-    mech=pole@Z(gate_degrees(f))
-    bar=mech@T(3.68,0,0)
-    box(bar,7.36,.46,.31,'fdf4dd')
-    for s in (-1,1):
-        for x in (-3.28,-2.54,2.54,3.28):
-            box(bar@T(x,0,s*.16)@Z(25),.42,.492,.018,light)
-        plate=bar@T(0,0,.18*s)@Y(90-90*s)
-        box(plate,4.62,1.18,.115,'fff7e1')
-        flat(plate@T(0,0,.061),4.49,1.04,sign('WELCOME!' if opened else '100+ SUBS ONLY',light,'ffffff'))
-    cyl(pole@X(90),.85,.98,.85,'ffce41')
+    barrier(I,gate_degrees(f),press(f),opened=f>=995,button_only=f<21)
 
 def club_pos(f,s):
     step=phase(f,1002+(s+1)*3,1038)

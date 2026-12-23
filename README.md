@@ -1,6 +1,6 @@
 # Jax Studio
 
-**[EP04 · Last Take](studio/episodes/ep04.md) in review** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
+**[EP04 V3.1 · No Reaction](studio/episodes/ep04.md) approved** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
@@ -11,6 +11,10 @@ Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/ser
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`.
 
 ## Latest cut
+
+[Approved EP04 V3.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) · [Validation record](studio/history/ep04_v31). EP05 begins original stories without a reference video. [Original outline](studio/templates/original.py) · [Example input](studio/templates/original.example.json)
+
+## Earlier cuts
 
 [Approved EP03 V2.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) uses the original lower Subscribe prompt and the V2 mix. The build tests never overwrite this file.
 
@@ -75,9 +79,9 @@ python studio/selftest.py
 
 Use the catalog rename command for an entry name change. It keeps the ID and the old name as an alias. For a source file move, update its source field and run the checks. [Examples and camera/prop references](studio/library/catalog) are mapped to zero-based frames. Character files remain subject to their creators' terms. See the [Town Story Engine license](jax_donut/Town-Story-Engine-LICENSE.txt) and [font notices](jax_donut/README.md).
 
-## Picture and audio
+## Historical picture and audio examples
 
-The original EP03 uses 31 shots over 41.13 seconds. [Scene timeline](studio/episodes/ep03_clock.py) · [Scene code](studio/episodes/ep03.py) · [Mix](studio/mix03.py) · [Workflow](.github/workflows/jax-100.yml). A single streamer at 99 sets up the burst at the end. Jax catches a dropped award and earns a shout-out. The creator's post explains the jump from 100 to a million. The [report](studio/history/ep03) includes the cue sheet, measured loudness and frame checks.
+Current episodes start the 0.82× stem on frame zero. Keep the lower Subscribe prompt. The original EP03 uses 31 shots over 41.13 seconds. [Scene timeline](studio/episodes/ep03_clock.py) · [Scene code](studio/episodes/ep03.py) · [Mix](studio/mix03.py) · [Workflow](.github/workflows/jax-100.yml). A single streamer at 99 sets up the burst at the end. Jax catches a dropped award and earns a shout-out. The creator's post explains the jump from 100 to a million. The [report](studio/history/ep03) includes the cue sheet, measured loudness and frame checks.
 
 EP02 uses 22 shots with an extra 90 frames before the interrupted party. [Scene logic](studio/episodes/ep02.py) and [audio cues](studio/mix.py) share a 30 fps clock. [Reusable movements](studio/library/actions.py) include press, pose, run, celebration and apology. [The party set](studio/library/party_room.py) owns the live counter, hat, goal and balloons.
 

@@ -36,6 +36,7 @@ jobs:
           python3 studio/check_scenes.py
           python3 studio/check_ep03.py studio/history/ep03
           python3 studio/check_ep03v2.py studio/history/ep03_v2
+          python3 studio/check_ep04.py studio/history/ep04_v31
       - name: Restore validated runtime
         if: steps.scope.outputs.graphics == 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -54,6 +55,8 @@ jobs:
           PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py
           mkdir -p ../out
           PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes_v2.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes04.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/inspect_kit.py
           PYTHONPATH=. ../.venv/bin/python -u ../studio/templates/check_worker.py
       - name: Exercise a targeted preview without exporting a second movie
         if: steps.scope.outputs.graphics == 'true'
@@ -71,3 +74,12 @@ jobs:
           .venv/bin/python studio/produce.py
           test -s out/review-1.jpg
           python3 -c "import json; r=json.load(open('out/timing.json')); assert r['mode']=='preview' and min(r['review_frames'])==848 and max(r['review_frames'])==927"
+
+      - name: Save isolated asset previews
+        if: steps.scope.outputs.graphics == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: studio-kit
+          path: out/kit/*.jpg
+          if-no-files-found: error
+          retention-days: 7

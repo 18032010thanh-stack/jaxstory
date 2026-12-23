@@ -1,4 +1,4 @@
-# Jax Studio handoff · EP04 in review
+# Jax Studio handoff · EP04 V3.1 approved
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
@@ -6,24 +6,23 @@
 
 ## Current state
 
-EP03 V2.1 is approved. [EP04 V3.1 · No Reaction](studio/episodes/ep04.md) adapts reference EdpdK2ylPbA. The [verified V3.1 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) awaits feedback. Jax’s lips swell after the lemon. The two hecklers laugh at the stream. New viewers respond directly to his foam beard. Use mostly fixed views or straight pushes, with occasional cinematic angles. Preserve approved masters.
+[EP04 V3.1 · No Reaction](studio/episodes/ep04.md) is approved. This ends the reference phase. **EP05 is the next original story.** No goal, plot or production order has been set. Start with the latest creative brief. A missing reference is expected. Keep all four approved deliveries immutable.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
 | EP01 | [Giant Donut](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a7e695e681bab026df74810e9a7d5f11dcbc7937/Royalty-Funk/Slow/Jax-Super-Slowed-082x.mp4) | Original hair and outfits, full arms, lowered-pitch music |
 | EP02 V2 | [10 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9ca77539854f897185b4ac46f1af2e25cbbb6822/Jax-EP02-10-Subscribers-1080p.mp4) | Paired TV and phone, single continuous click recording, direct reveal |
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
+| EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
 The [current request](studio/build.json) targets **ep04** in auto mode with public release disabled. EP03 V2.1 uses the ep03v2 adapter with the lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
 
 ## Asset decision for every shot
 
-1. List only what appears in the new reference or is needed for the agreed adaptation. Search [catalog](studio/library/catalog), [scene recipes](studio/templates/scenes.json), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
+1. List the props, actors, sets and actions for the original story. Search [catalog](studio/library/catalog), [scene recipes](studio/templates/scenes.json), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
 2. Use the whole existing set when it fits. For example, keep the sofa and shelves inside [Jax's house](studio/library/home.py) for another living room scene.
-3. If the reference needs the same sofa in a different room, extract that sofa alone. Keep the original placement and defaults, test both uses, and record its descriptive name and source. Leave the rest of the room intact.
-4. If a needed prop is absent, make only that prop. EP03 has a [silver-bodied 100M ruby award](studio/library/press.py). A separate 100K Silver Play Button has not been built. Do not infer that EP04 needs one.
-
-**Deferred until all reference videos are complete:** an asset browser, bulk modularization, a complete award collection, a general material library, asset usage history and automatic registration. Reassess those six projects together then. Adapting a needed asset during production is allowed.
+3. If a shot needs the same sofa in a different room, extract that sofa alone. Keep the original placement and defaults, test both uses, and record its descriptive name and source. Leave the rest of the room intact.
+4. Check the [award variants](studio/library/awards.py), [furnishings](studio/library/furnishings.py), [tabletop props](studio/library/tabletop.py), [access gate](studio/library/access.py) and [material presets](studio/library/materials.py). The 100M trophy used in EP03 is a separate asset from a 100K plaque. Build missing items only when useful.
 
 ## Creative defaults
 
@@ -37,8 +36,8 @@ The [current request](studio/build.json) targets **ep04** in auto mode with publ
 
 Always include a verified direct GitHub MP4 download link with every video delivery, including review cuts. Use a release asset or a raw URL pinned to a delivery commit. Keep review status separate from approval.
 
-1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, inspect the reference, plan shots, then build on the current studio branch. Keep source files and user logs private unless their publication is explicitly requested.
-2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. The [outline tool](studio/templates/outline.py) drafts timing. Its source clips still contain EP03 props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
+1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, plan original shots from the brief, then build on the current studio branch. Keep source files and user logs private unless their publication is explicitly requested.
+2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. Use the [original plan compiler](studio/templates/original.py) to create a fresh draft. Legacy templates retain their source props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
 3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py` and `python studio/check_library.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
 4. Preview new shots and important contact frames. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
 5. Read the Actions summary and verify the requested output. Public release is off by default. The release job is implemented but was not exercised by the benchmark. For requested public delivery verify the actual link and digest. Keep the final source, incident fixes and [timings](studio/history/SCENE_RUNS.md) on studio/jax-series. Update this handoff when an episode is approved.
@@ -47,4 +46,4 @@ Always include a verified direct GitHub MP4 download link with every video deliv
 
 The studio source, workflow definitions, models, motion data, textures and reports are tracked on `studio/jax-series`. The [original timing audit](studio/history/before_scene_cache/Jax-Actions.csv) and [offline timing report](studio/history/before_scene_cache/Jax-EP03-timing.html) predate the scene cache. Use [scene measurements](studio/history/SCENE_RUNS.md) for current estimates.
 
-The approved exports above stay at their pinned commits. The [audio loader](studio/library/audio.py) retrieves the [existing mix and effect archives](https://github.com/18032010thanh-stack/jaxstory/tree/a7e695e681bab026df74810e9a7d5f11dcbc7937/Royalty-Funk) on Actions and checks their SHA-256 digests. Generated caches can be rebuilt. A fresh session needs no prior workspace or chat transcript. Use the user's next reference when supplied.
+The approved exports above stay at their pinned commits. The [audio loader](studio/library/audio.py) retrieves the [existing mix and effect archives](https://github.com/18032010thanh-stack/jaxstory/tree/a7e695e681bab026df74810e9a7d5f11dcbc7937/Royalty-Funk) on Actions and checks their SHA-256 digests. Generated caches can be rebuilt. A fresh session needs no prior workspace or chat transcript. Use the latest original story brief.

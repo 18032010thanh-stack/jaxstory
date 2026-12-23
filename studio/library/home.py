@@ -4,25 +4,13 @@ from library.party_room import *
 from library.actions import portrait_icons
 from pathlib import Path
 import engine
+from library.materials import TRIM,TEAL,OAK,FLOOR
+from library.furnishings import sofa,bookcase,floor_lamp,rug,gift,console,plant
+
 ENTRY=13.0
 TV=(0,8.12,-4)
 JAX=(0,.72)
 RIVALS=((4.4,3.15),(8.53,3.15))
-TRIM='fff2d9'
-TEAL='165065'
-OAK='oak_veneer_01'
-FLOOR='wood_floor_deck'
-for src in Path('../studio/library/surfaces').glob('*.jpg'):
- texture(src.stem,Image.open(src).convert('RGB'))
-
-def plant(m,r=1):
- m=m@S(r)
- cyl(m@T(0,.47,0),1.26,.93,1.26,'f5b58b')
- cyl(m@T(0,.88,0),1.4,.19,1.4,'ffe5b2')
- cyl(m@T(0,.98,0),1.18,.045,1.18,'66442a')
- for j in range(9):
-  q=m@Y(j*137)@T(0,.97,0)@Z(19+12*(j%4))
-  ball(q@T(0,.64,0),.37,1.47+.31*(j%3),.56,['2f9872','79bc5e','137356'][j%3])
 
 def bouquet(x,z,t):
  for j in range(6):
@@ -32,40 +20,9 @@ def bouquet(x,z,t):
   link((xx,yy-.54*r,z+.24*cos(j)),(x,.31,z),.013,TRIM)
  box(T(x,.24,z),1.19,.48,.9,GOLD)
 
-def console():
- for s in [-1,1]:
-  for z in [-4.05,-2.92]:box(T(s*3.44,.32,z),.23,.68,.23,'784633')
- q=T(0,1.02,-3.51)
- box(q,8.43,1.24,1.71,'ffc892',OAK,2)
- for j in [-1,0,1]:
-  box(q@T(2.76*j,0,.872),2.69,.99,.055,'0f4865')
-  box(q@T(2.76*j,.22,.94),.77,.079,.13,GOLD)
- box(q@T(0,.67,0),8.61,.14,1.87,'ffcf9e',OAK,2)
- for j in range(3):
-  box(q@T(2.87,.843+j*.155,0)@Y(4*j),1.07,.15,.83,COLORS[j+2])
- plant(T(-3.21,1.78,-3.57),.59)
-
 def shelves():
- m=T(10.13,0,-3.62)
- box(m@T(0,4.05,0),3.8,8.1,1.79,'9c583d',OAK,2)
- for j in range(3):
-  q=m@T(0,1.46+2.49*j,.89)
-  box(q,3.43,2.24,.12,'57372c')
-  box(q@T(0,-1.12,.21),3.61,.17,.68,'ffdcaa',OAK,2)
-  if j==1:
-   plant(q@T(.52,-1,.46),.7)
-   continue
-  for k in range(8):
-   h=1.26+.38*sin(19*k+j)
-   a=q@T(k*.34-1.38,-1.03+h*.5,.36)
-   box(a,.311,h,.62,COLORS[(k+j)%6])
-   box(a@T(0,.29*h,.324),.23,.053,.022,TRIM)
- # Warm upright lamp with collar and a linen shade.
- m=T(7.95,0,-2.43)
- cyl(m@T(0,.18,0),1.59,.24,1.59,TEAL)
- cyl(m@T(0,2.8,0),.114,5.27,.114,GOLD)
- draw('cyl',m@T(0,5.62,0)@S(1.89,1.52,1.89),'ffdc8e','',1)
- for y in (4.9,6.33):cyl(m@T(0,y,0),1.93,.086,1.93,'f3a553')
+ bookcase(T(10.13,0,-3.62))
+ floor_lamp(T(7.95,0,-2.43))
 
 def interior(t):
  # Rear wall and rug. No furniture in the central aisle or either run lane.
@@ -81,23 +38,15 @@ def interior(t):
   bouquet(5.58*s,-2.21,t)
   for j in range(2):
    m=T(s*(5.25+j*1.44),.57+.16*j,-1.64+.38*j)@Y(18*s)
-   box(m,1.29,1.12+.31*j,1.25,COLORS[(j+2*s)%6])
-   box(m,1.34,.18,1.27,TRIM);box(m,.23,1.14+.31*j,1.28,GOLD)
- for w,h,c in [(15,.01,'ce7346'),(14.56,.022,'fff0ce'),(13.81,.032,'f4ab6c'),(13.6,.04,'ffe7be')]:
-  cyl(T(0,h,2.49),w,.014,w*.74,c)
+   gift(m,COLORS[(j+2*s)%6],j)
+ rug(T(0,0,2.49))
  console();shelves()
  for j in range(3):
   m=T(-8.92,4.6+j*.62,-4.83)@Z(12-13*j)
   box(m,3.23,.12,.18,'f0ac59')
  plant(T(-10.25,0,-2.75),1.31)
  # Upholstered couch and cushions on the west side.
- m=T(-10.86,0,4.41)@Y(90)
- box(m@T(0,.89,0),7.38,1.48,2.73,'176672')
- box(m@T(0,2.34,-1.01),7.41,2.14,.84,'287c85')
- for s in [-1,1]:
-  box(m@T(3.46*s,1.48,0),.65,1.94,3.12,'218693')
-  box(m@T(1.59*s,1.67,.24),3.07,.42,2.24,'4ab8b2')
-  box(m@T(2.29*s,2.68,-.17)@Z(9*s)@X(-13),1.31,1.39,.45,'ffac50' if s>0 else 'ffd8bb')
+ sofa(T(-10.86,0,4.41)@Y(90))
  for s in [-1,1]:
   box(T(s*13.09,12,4.07),.22,26,18.38,'ffe2b9','',0,False)
   box(T(s*12.93,1.23,4.05),.13,2.56,18.01,TEAL,'',0,False)

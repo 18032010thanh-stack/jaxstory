@@ -1,4 +1,7 @@
 {
+  "approved_through": "EP04 V3.1",
+  "next_episode": "EP05",
+  "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
   "profile": {"width":1080,"height":1920,"fps":30,"audio_hz":44100,"spoken_dialogue":false},
   "locked_cast": {
@@ -7,7 +10,7 @@
     "Ziggy":"b / pink hair, red-blue glasses, yellow hoodie"
   },
   "wardrobe": "Keep EP01 faces, hair, outfits, colors and scale until explicitly changed. A removable party hat is a story prop.",
-  "recurring_guests": {"Theo":"n / silver hair, headset, dark jacket","Ben":"k / cyan hair and varsity jacket"},
+  "recurring_guests": {"Theo":"n / silver hair, headset, dark jacket","Ben":"k / cyan hair and varsity jacket","Ace":"c / dark hair, gold sunglasses and pendant"},
   "theme": "YouTube subscriber stories during the channel test",
   "continuity":"Standalone episodes. Counts reset between stories. From EP04 the revealed subscriber count keeps rising through and beyond one million, with no plateau or reset.",
   "music":"Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
@@ -15,10 +18,10 @@
   "acting":"Reserve Jax’s confident smirk for an earned success. Let hurt, hesitation and focus read before the win.",
   "motion":"Full shoulder-connected arms for taps. Keep button state, count and faces readable. Allow natural bounce for steps, laughter, impact and surprise. Scale it to the action.",
   "story_expansion":{"from_episode":4,"positions":["beginning","middle","ending"],"combine_positions":true,"fixed_added_seconds":null,"max_total_seconds":40,"max_frames_at_30fps":1200},
-  "hook":"From EP04 open directly on bullying. Give each opening its own incident. Keep the reference plot and adapt staging, props and camera.",
+  "hook":"From EP04 open directly on bullying. Give each opening its own incident. Make the cause, reaction and eventual reversal readable without dialogue.",
   "subscribe_prompt":"Always use library.subscribe.bottom_prompt below center at the original EP01 proportions. Keep the button, pointer and click rings together. Reframe the camera as needed. The goal or part of the TV may be cropped before moving the prompt.",
   "compute":"All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
-  "asset_reuse":"Finish reference episodes first. Reuse existing sets and props directly. Extract an embedded asset only when the current reference needs it separately. Defer general library expansion until the reference series is complete.",
+  "asset_reuse":"Search the catalog and usage history before building. Preserve default placements when extracting reusable props. Record the source and rights of new assets.",
   "production":"Use named shot templates and render/studio. Reuse verified streams. Prefer explicit audio, overlay or scenes mode for small edits. Build the full timeline only on first export or shared changes.",
   "review":"Review new or changed shots, adjacent cuts, contacts and flagged exceptions only. Automatically check raw frames, full decode, audio, duration and delivery digest.",
   "changes":"Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character."

@@ -19,7 +19,23 @@ def hat(m):
  ball(m@T(0,1.16,0),.314,.31,.314,'ff364f')
 def goal(t,target=10):
  q=T(0,11.48+.036*sin(2*t),-3.88)@Z(2*sin(2*t))
- assert target in (10,100)
+ if type(target) is not int or target<1:
+  raise ValueError('A subscriber goal must be a positive integer')
+ if target not in (10,100):
+  key='goal_'+str(target)
+  if key not in texs:
+   im=Image.new('RGB',(1440,356),'#231e42')
+   p=ImageDraw.Draw(im)
+   label=f'{target:,}'
+   size=278
+   while size>=48 and p.textlength(label,font(size))>1330:size-=4
+   if size<48:raise ValueError('Goal exceeds readable board width')
+   p.rounded_rectangle((9,9,1430,346),65,outline='#ffbf39',width=13)
+   p.text((720,166),label,anchor='mm',font=font(size),fill='#ffdf76')
+   texture(key,im)
+  box(q,7.68,1.94,.28,GOLD)
+  flat(q@T(0,0,.144),7.59,1.87,key)
+  return
  if target==100:q=q@T(-.84,0,0)
  for i in range(len(str(target))-1):draw('zero',q@T(.74+1.73*i,0,0),GOLD)
  for a,b in [((-.85,-.88,0),(-.85,.88,0)),((-.85,.88,0),(-1.32,.52,0)),((-1.31,-.88,0),(-.4,-.88,0))]:

@@ -1,0 +1,65 @@
+"""Compile an original story plan, without loading source shots or changing the active request."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+def compile_plan(brief):
+    episode=brief['episode']
+    if not re.fullmatch(r'ep[0-9]{2,}',episode) or int(episode[2:])<5:
+        raise ValueError('Use an original episode ID from ep05 onward')
+    if not brief['premise'].strip():raise ValueError('Missing original premise')
+    goal=brief.get('goal')
+    if goal is not None and (type(goal) is not int or goal<=0):
+        raise ValueError('Invalid subscriber goal')
+    beats=brief['shots']
+    if not beats or beats[0]['beat']!='bullying':raise ValueError('Open on the bullying incident')
+    cuts=[0]
+    scenes={}
+    cues=[]
+    contacts=[]
+    uses={}
+    for shot in beats:
+        name=shot['name']
+        if not re.fullmatch('[a-z][a-z0-9_]*',name) or name in scenes:raise ValueError(name)
+        if shot['set'] not in brief['sets']:raise ValueError('Unknown set for '+name)
+        start=cuts[-1]
+        length=shot['duration_frames']
+        if type(length) is not int or length<=0:raise ValueError('Invalid duration for '+name)
+        stop=start+length
+        if stop>1200:raise ValueError('Story exceeds 40 seconds')
+        if not all(shot[k].strip() for k in ('action','camera','sound')):
+            raise ValueError('Write action, camera and sound for '+name)
+        rel=shot.get('contacts',[])
+        if any(type(f) is not int or not 0<=f<length for f in rel):raise ValueError('Contact outside '+name)
+        contacts.extend(start+f for f in rel)
+        scenes[name]=dict(frames=[start,stop],set=shot['set'])
+        cuts.append(stop)
+        cues.append(dict(name=name,frames=[start,stop],sound=shot['sound']))
+        uses[name]=shot.get('assets',[])
+    beats_by_name=[s['beat'] for s in beats]
+    if beats_by_name.count('loading')!=1 or beats_by_name.count('reveal')!=1:
+        raise ValueError('Include one loading and one reveal')
+    i=beats_by_name.index('loading')
+    load,reveal=cuts[i:i+2]
+    if beats_by_name.index('reveal')!=i+1 or reveal-load<=43:
+        raise ValueError('Loading must reach 99% before 43 click frames, then cut to reveal')
+    scenes[beats[i]['name']]['overlay']={'subscribe':True}
+    suffix=episode[2:]
+    spec=dict(episode=episode,renderer='render'+suffix,mix='mix'+suffix,checker='check_'+episode,
+              routes='check_routes'+suffix,contacts=sorted(set(contacts)),sets=brief['sets'],scenes=scenes)
+    return dict(status='draft',story=brief,spec=spec,cues=cues,usage=uses,
+                clock=dict(CUTS=cuts,END=cuts[-1],LOAD=load,CLICK=reveal-43,REVEAL=reveal))
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('brief',type=Path)
+    cli.add_argument('--out',type=Path,required=True)
+    args=cli.parse_args()
+    result=compile_plan(json.loads(args.brief.read_text()))
+    args.out.mkdir(exist_ok=False,parents=True)
+    episode=result['spec']['episode']
+    for name,value in (('plan',result),(episode+'.scenes',result['spec'])):
+        (args.out/(name+'.json')).write_text(json.dumps(value,indent=2)+'\n')
+    (args.out/(episode+'_clock.py')).write_text(''.join(f'{k}={v!r}\n' for k,v in result['clock'].items()))
+    print('Draft only.',result['clock'])

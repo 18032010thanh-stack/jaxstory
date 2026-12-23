@@ -1,5 +1,5 @@
 """Build from repository root. Frame ranges are half open, at 30 fps."""
-import argparse, hashlib, importlib, json, os, shutil, subprocess, sys, time
+import re, argparse, hashlib, importlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
@@ -15,6 +15,26 @@ def write(path,data):
 def read(path):
     return json.loads(path.read_text())
 
+def set_inputs(spec, files):
+    """Scope declared artwork to its sets. Unlisted files stay shared."""
+    groups=spec['sets']
+    if not groups or not isinstance(groups,dict):
+        raise ValueError('Declare the sets used in this episode')
+    assets={}
+    for name,paths in groups.items():
+        if not re.fullmatch('[a-z][a-z0-9_]*',name) or name=='overlay' or not isinstance(paths,list):
+            raise ValueError(f'Invalid set {name}')
+        for path in paths:
+            if not path.startswith('studio/library/') or '..' in Path(path).parts:
+                raise ValueError(f'Invalid asset path {path}')
+            selected=[p for p in files if (p==path or path.endswith('/') and p.startswith(path))
+                      and Path(p).suffix.lower() in ('.png','.glb','.jpg','.jpeg','.obj','.bin')]
+            if not selected:raise ValueError(f'No tracked artwork for {path}')
+            for p in selected:assets.setdefault(p,set()).add(name)
+    for shot in spec['scenes'].values():
+        if shot['set'] not in groups:raise ValueError('Unknown set '+shot['set'])
+    return assets
+
 def plan_for(spec, force=()):
     scenes=spec['scenes']
     clock=importlib.import_module('episodes.'+spec['episode']+'_clock')
@@ -24,7 +44,8 @@ def plan_for(spec, force=()):
     # Shared rig, renderer and artwork changes invalidate every dependent scene.
     files=subprocess.check_output(['git','ls-files','-z','studio','jax_donut']).decode().split('\0')
     shared={}
-    local={'home':{},'press':{},'overlay':{},'hall':{},'montage':{}}
+    owners=set_inputs(spec,files)
+    local={k:{} for k in [*spec['sets'],'overlay']}
     for name in files:
         if not name or name.startswith(('studio/history/','studio/library/catalog/','studio/mix','studio/check','studio/library/audio.py')):
             continue
@@ -33,14 +54,16 @@ def plan_for(spec, force=()):
                 ('studio/scene_worker.py','studio/renderer.txt','studio/'+spec['renderer']+'.py')):
             continue
         if p.suffix in ('.md','.gif','.webp') or name.endswith('.scenes.json'):continue
-        group={'studio/library/subscribe.py':'overlay'}.get(name)
-        if name.startswith('studio/library/surfaces/'):group='home' if spec['episode']!='ep04' else 'montage'
-        (local[group] if group else shared)[name]=checksum(p)
+        if name=='studio/library/subscribe.py':
+            local['overlay'][name]=checksum(p)
+        elif name in owners:
+            value=checksum(p)
+            for group in owners[name]:local[group][name]=value
+        else:shared[name]=checksum(p)
     common=digest([shared,spec['renderer'],spec['episode']])
     result=[]
     for name,s in scenes.items():
         args={k:v for k,v in s.items() if k not in ('set','frames','overlay')}
-        assert s['set'] in (('hall','montage') if spec['episode']=='ep04' else ('home','press'))
         base=digest([common,s['set'],local[s['set']],s['frames'],args,'overlay' in s])
         layer=s.get('overlay')
         key=digest([base,layer,local['overlay'] if layer and layer.get('subscribe') else None])

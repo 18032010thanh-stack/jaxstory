@@ -5,6 +5,7 @@
   "contacts": [181, 539, 544, 565, 568, 722, 752, 816, 885, 891, 904, 927, 928],
   "checker": "check_ep03v2",
   "routes": "check_routes_v2",
+  "sets": {"home": ["studio/library/surfaces/"], "press": []},
   "scenes": {
     "subscriber_goal": {
       "frames": [
