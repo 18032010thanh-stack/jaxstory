@@ -36,14 +36,14 @@ def confetti(im,f):
 def finish(im,f):
  if 617<=f<660:
   b=ease((f-617)/4)
-  y=1480+int(80*(1-b))
+  y=6
   stamp(im,cta[0],235,y,b)
-  x=666
+  x=702
   dy=int(12*sin((f-617)*1.3))
-  pts=np.int32([(0,0),(20,105),(43,78),(69,122),(91,109),(66,66),(103,61)])+[x,y+94+dy]
+  pts=np.int32([(0,0),(20,105),(43,78),(69,122),(91,109),(66,66),(103,61)])+[x,y+77+dy]
   cv2.fillPoly(im,[pts.astype('int32')],(255,255,255),cv2.LINE_AA)
   cv2.polylines(im,[pts.astype('int32')],True,(28,16,34),6,cv2.LINE_AA)
-  if f>=621:cv2.circle(im,(x,y+94),17+((f-621)%6)*13,(255,255,255),4,cv2.LINE_AA)
+  if f>=621:cv2.circle(im,(x,y+77),10+((f-621)%6)*8,(255,255,255),4,cv2.LINE_AA)
  if f>=660 and not 686<=f<710:confetti(im,f)
  for peak,mag in [(94,32),(551,35),(571,38),(660,43)]:
   if peak<=f<peak+6:im=cv2.convertScaleAbs(im,alpha=1,beta=mag*(1-(f-peak)/6))
