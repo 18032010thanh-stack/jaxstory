@@ -12,6 +12,7 @@
   "continuity":"Standalone episodes. Counts reset between stories.",
   "music":"Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
   "motion":"Full shoulder-connected arms for taps. Keep button state, count and faces readable.",
+  "story_expansion":{"from_episode":4,"positions":["beginning","middle","ending"],"combine_positions":true,"fixed_added_seconds":null,"max_total_seconds":40,"max_frames_at_30fps":1200},
   "hook":"Original opening in every episode. Keep the reference plot and adapt staging, props and camera.",
   "subscribe_prompt":"Always use library.subscribe.bottom_prompt below center at the original EP01 proportions. Keep the button, pointer and click rings together. Reframe the camera as needed. The goal or part of the TV may be cropped before moving the prompt.",
   "compute":"All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",

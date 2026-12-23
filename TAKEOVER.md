@@ -12,7 +12,7 @@ In your own words, write a compact numbered report. Give a file path and a speci
 
 1. Identify the repository and source commit. Explain the distinct roles of main, studio/jax-series and render/studio. Inspect .github/workflows/scenes.yml and explain what would trigger a build.
 2. List approved versions, the next episode and what is still unspecified. Inspect studio/build.json. Explain what would be built if someone pushed now and why that may differ from the requested next episode.
-3. Explain the story format, language, cast and wardrobe locks, how subscriber goals work, and how to stage entrances and exits. Separate recurring rules from one-off details.
+3. Explain the story format, language, cast and wardrobe locks, how subscriber goals work, and how to stage entrances and exits. Separate recurring rules from one-off details. Explain where new story beats may be combined, how much time can be added and the limit on the complete film.
 4. Describe the physical tap, lower Subscribe overlay, TV/phone timing, click recording, reveal and music. Cross-check studio/library/subscribe.py and the active renderer and mixer. Resolve any conflict with old episode examples.
 5. Show how you would reuse a room and how your decision changes if only its sofa is needed elsewhere. Identify a real existing prop and a similar missing one. Explain when the deferred library work should resume.
 6. Explain the cheapest safe response to an audio edit, a title change and a one-shot camera change. Check studio/produce.py and studio/scene_build.py. Mention cache misses, review scope, free compute, and delivery boundaries.

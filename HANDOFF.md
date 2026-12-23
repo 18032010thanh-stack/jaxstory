@@ -28,7 +28,7 @@ The [current request](studio/build.json) still targets **ep03v2**. That source n
 ## Creative defaults
 
 - Jax, Mimi and Ziggy keep their original faces, hair, proportions and outfits until explicitly changed. Theo, Ben and Ace are available guests. Each story stands alone. Subscriber counts may reset. Do not guess a new milestone from the last episode.
-- Preserve the main story, add an original opening hook and motivate arrivals and exits. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. Keep duration flexible.
+- Preserve the main story, add an original opening hook and motivate arrivals and exits. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. From EP04 onward, new beats can extend the beginning, middle, ending or any combination. There is no fixed allowance per addition. Keep the entire finished Short at or below 40 seconds (1,200 frames at 30 fps), including the hook and ending. Trim or tighten other beats if needed. Do not pad to 40 seconds.
 - Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Keep reactions and effects separate. Avoid abrupt gain changes.
 - For a loading sequence, synchronize the TV and phone from 0 to 99%, play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
 
