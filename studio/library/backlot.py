@@ -68,7 +68,7 @@ RATIO=.34
 BASE=.22
 CENTER=1.47
 HIT=46
-def skyline(root,full):
+def skyline(root,full,cut=False):
     if full:sky()
     length=6 if full else 2
     box(root@T(0,-.088,0),25,.164,36 if full else 18,'728897')
@@ -77,6 +77,7 @@ def skyline(root,full):
     for s in [-1,1]:
         for i in range(-length,3):
             z=i*3.6
+            if cut and abs(i)<3:continue
             if i==2 and not full:continue
             if i==0 and s>0:continue
             if i==-1 and not full and s>0:continue
@@ -86,7 +87,7 @@ def skyline(root,full):
             style=2.45 if a.startswith('skyscraper') else 2.32
             kit('building-'+a,root@T(3.64*s,.001,z)@Y(-90*s)@S(style))
             if i in (0,1,-2,-3):
-                kit('light-curved',root@T(1.64*s,.035,z-.91)@Y(90*s)@S(2.65))
+                kit('light-curved',root@T(1.64*s,.035,z-1.27)@Y(90*s)@S(2.65))
                 kit('tree_blocks',root@T(1.84*s,.07,z+.8)@S(.87))
             if full and i<0:
                 kit('building-skyscraper-'+'acbde'[(i+3*s)%5],root@T(7.41*s,0,z)@Y(90)@S(2.64,3.73,2.64))
@@ -112,13 +113,13 @@ def skyline(root,full):
         kit('van',root@T(-.76,0,-3.5)@Y(180)@S(.43))
         kit('police',root@T(.75,0,-7.47)@S(.43))
     else:
-        kit('building-skyscraper-c',root@T(-7.4,0,-5.36)@S(2.6,1.36,2.6))
+        if not cut:kit('building-skyscraper-c',root@T(-7.4,0,-5.36)@S(2.6,1.36,2.6))
         kit('building-e',root@T(-7,0,.03)@S(2.3))
         kit('building-c',root@T(-7,0,4.86)@S(2.51))
         kit('building-a',root@T(9.5,0,.01)@S(2.03))
         kit('building-m',root@T(9.66,0,6.01)@S(2.47,1.43,2.47))
         kit('tree_blocks',root@T(7.51,0,.04)@S(.97))
-        kit('building-skyscraper-a',root@T(6.15,0,3.2)@S(2.45,1.94,2.45))
+        kit('building-skyscraper-a',root@T(6.15,0,3.2)@S(2.45,1.94 if not cut else .8,2.45))
         kit('tree_blocks',root@T(5.4,0,6.1)@S(1.43))
 
 def wreck(root,f):
@@ -155,10 +156,10 @@ def shoe(q):
 
 def car_z(f):return 2.06+.177*min(f,36)
 def traffic(root,f):
-    kit('taxi',root@T(.86,.005,car_z(f))@S(.463),min(f,36)*73)
+    kit('taxi',root@T(.86,.005,car_z(f) if f<58 else 6.68)@S(.463),min(f,36)*73)
     kit('sedan-sports',root@T(-.86,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
 def boot(f):
-    return T(CENTER,2.68*(1-phase(f,37,46))+4.37*(1-phase(f,15,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
+    return T(CENTER,2.68*(1-phase(f,37,46))+7.45*(1-phase(f,3,38))+.138,-.66)@X(-22*(1-phase(f,14,43)))@S(1/RATIO)
 
 def workshop():
     # The taped street rests on the floor of the media room. Leave the centre clear.
@@ -211,13 +212,13 @@ def board():
         for j in range(3):box(T(s*4.38,.04+j*.052,0),.016,.019,6.34,'ffd580')
         for d in [-1,1]:box(T(s*3.94,.226,d*2.73)@Y(45*s*d),1.12,.016,.392,'ffe591')
 
-def model(f,broken=True):
+def model(f,broken=True,cut=False):
     board()
     root=T(0,BASE,0)@S(RATIO)
-    skyline(root,False)
+    skyline(root,False,cut)
     if broken:wreck(root,max(47,f))
     else:wreck(root,0)
-    traffic(root,52)
+    traffic(root,62)
     return root
 
 def recorder():
@@ -226,3 +227,34 @@ def recorder():
     for x,z in ((.22,.18),(-.22,.18),(0,-.21)):
         link((.04,.42,2.976),(.04+x,.224,2.976+z),.037,'151829')
     ball(T(.34,.79,3.19),.087,.087,.071,'ff1b14')
+
+def tread(m):
+    box(m@T(0,.373,0),1.42,.49,1.85,'aa643a')
+    box(m@T(0,.571,0),1.58,.225,1.941,'efbd72')
+    for s in (-1,1):
+        q=m@T(.712*s,.255,0)
+        box(q,.263,.521,1.92,'282544')
+        for j in range(4):
+            a=q@T(.135*s,0,j*.45-.675)@Z(90)
+            cyl(a,.411,.06,.411,'d48944')
+            cyl(a,.19,.1,.19,'ffde89')
+        box(q@T(0,0,1.01),.22,.253,.14,'f9d55b','',1)
+    for s in (-1,1):box(m@T(s*.412,.424,.94),.275,.134,.058,'fff7bb','',1)
+    lit_sign(m@T(0,.393,.978),.756,.279,'JAX','115cbc')
+    for z in [-.64,.58]:box(m@T(0,.7,z),1.6,.071,.122,'946239')
+
+def barrel(m):
+    kit('weapon-cannon',m@S(1.13))
+    cyl(m@T(0,.49,.574)@X(90),.366,.955,.366,'bf7947')
+    for z in (.45,.93):cyl(m@T(0,.49,z)@X(90),.381,.092,.381,'ffe79d')
+    cyl(m@T(0,.49,1.07)@X(90),.268,.044,.268,'482f2c')
+
+def toy(m,angle=0,kick=0):
+    tread(m)
+    barrel(m@T(.08,.7,.461-.26*kick)@X(-angle))
+
+def paper(q):
+    cyl(q,.225,.821,.225,'fff3da')
+    for j in range(5):cyl(q@T(0,.43+j*.065,0),.268-.049*j,.077,.268-.049*j,'ff4b36')
+    for i in range(3):box(q@Y(i*120)@T(0,-.29,.13)@X(-32),.043,.28,.204,'ef4541')
+    cyl(q@T(0,.11,0),.237,.085,.237,'1d64d5')
