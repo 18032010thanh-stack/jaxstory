@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: scene-build-${{ github.ref }}
+  group: scene-build-v2-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -30,31 +30,26 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: |
-            ~/.cache/pip
+            .runtime
+            .venv
             .inputs
-          key: jax-ubuntu24-${{ hashFiles('studio/renderer.txt', 'studio/library/audio.py') }}
+          key: jax-runtime-ubuntu24-${{ hashFiles('studio/setup_runner.sh') }}-${{ hashFiles('studio/renderer.txt', 'studio/library/audio.py') }}
       - name: Install renderer
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install -q -r studio/renderer.txt
-          if ! command -v ffmpeg; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri
-          fi
+        run: bash studio/setup_runner.sh
       - name: Restore scenes
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .scene-cache
-          key: scenes-v1-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: scenes-v2-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            scenes-v1-${{ env.SPEC }}-
+            scenes-v2-${{ env.SPEC }}-
       - name: Build changed shots and verify the master
-        run: .venv/bin/python -u studio/scene_build.py "$SPEC"
+        run: .venv/bin/python -u studio/scene_build.py "$SPEC" --workers 2
       - name: Save validated scenes
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .scene-cache
-          key: scenes-v1-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: scenes-v2-${{ env.SPEC }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: verified-build

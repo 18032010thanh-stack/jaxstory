@@ -1,6 +1,7 @@
 """Build from repository root. Frame ranges are half open, at 30 fps."""
 import argparse, hashlib, importlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path.cwd()
 OUT=ROOT/'out'
@@ -28,17 +29,19 @@ def plan_for(spec, force=()):
         if not name or name.startswith(('studio/history/','studio/library/catalog/','studio/mix','studio/check','studio/library/audio.py')):
             continue
         p=Path(name)
-        if not (name.startswith(('jax_donut/','studio/library/')) or p.suffix=='.py' or name=='studio/renderer.txt'):
+        if not (name.startswith(('jax_donut/','studio/library/','studio/episodes/')) or name in
+                ('studio/scene_worker.py','studio/renderer.txt','studio/'+spec['renderer']+'.py')):
             continue
-        if p.suffix in ('.md','.gif'):continue
-        group={'studio/library/press.py':'press','studio/library/subscribe.py':'overlay'}.get(name)
+        if p.suffix in ('.md','.gif','.webp') or name.endswith('.scenes.json'):continue
+        group={'studio/library/subscribe.py':'overlay'}.get(name)
         if name.startswith('studio/library/surfaces/'):group='home'
         (local[group] if group else shared)[name]=checksum(p)
     common=digest([shared,spec['renderer'],spec['episode']])
     result=[]
     for name,s in scenes.items():
         args={k:v for k,v in s.items() if k not in ('set','frames','overlay')}
-        base=digest([common,s['set'],local[s['set']],s['frames'],args])
+        assert s['set'] in ('home','press')
+        base=digest([common,s['set'],local[s['set']],s['frames'],args,'overlay' in s])
         layer=s.get('overlay')
         key=digest([base,layer,local['overlay'] if layer and layer.get('subscribe') else None])
         target=CACHE/(key+'.h264')
@@ -57,6 +60,7 @@ def main():
     ap.add_argument('spec')
     ap.add_argument('--force',nargs='*',default=[])
     ap.add_argument('--cold',action='store_true')
+    ap.add_argument('--workers',type=int,choices=[1,2],default=1)
     ap.add_argument('--plan',action='store_true')
     args=ap.parse_args()
     spec=read(Path(args.spec))
@@ -69,7 +73,11 @@ def main():
                recomposed=frames([j for j in changes if j['recompose']]),changed=[j['name'] for j in changes])
     print(stats,flush=True)
     if args.plan:return
+    # Workers share no GL state. Balancing by frames keeps the two queues similar.
+    stats['workers']=min(args.workers,len(changes))
     CACHE.mkdir(exist_ok=True)
+    if OUT.exists():
+        for stale in OUT.glob('review-*.jpg'):stale.unlink()
     OUT.mkdir(exist_ok=True)
     if spec.get('routes') and stats['rendered']:
         run(sys.executable,'../studio/'+spec['routes']+'.py',cwd='jax_donut')
@@ -85,8 +93,14 @@ def main():
         shutil.copyfile(b,a) if stats['reuse_audio'] else shutil.copyfile(a,b)
     split=time.monotonic()
     if changes:
-        write(OUT/'work.json',dict(renderer=spec['renderer'],jobs=changes))
-        run(sys.executable,'-u','../studio/scene_worker.py',str(OUT/'work.json'),cwd='jax_donut')
+        lanes=[[] for _ in range(stats['workers'])]
+        for shot in changes:min(lanes,key=frames).append(shot)
+        def worker(index):
+            plan=OUT/f'work-{index}.json'
+            write(plan,dict(episode=spec['episode'],renderer=spec['renderer'],jobs=lanes[index]))
+            run(sys.executable,'-u','../studio/scene_worker.py',str(plan),cwd='jax_donut')
+        with ThreadPoolExecutor(max_workers=len(lanes)) as pool:
+            list(pool.map(worker,range(len(lanes))))
         for j in changes:
             p=Path(j['target'])
             p.with_suffix('.sha').write_text(checksum(p))
@@ -121,11 +135,18 @@ def main():
         cmd+=['-vf',f"select='{select}',scale=216:384,tile=8x{(len(picks)+7)//8}",'-fps_mode','passthrough','-q:v','3',OUT/'review-%d.jpg']
     run(*cmd,'-map','0:a','-map','0:v','-f','null','-')
     run(sys.executable,'studio/'+spec['checker']+'.py','out')
-    stats.update(video_sha256=checksum(raw),review_frames=picks,export_s=round(time.monotonic()-split,2),
+    stats.update(audio_sha256=checksum(OUT/'mix.flac'),video_sha256=checksum(raw),review_frames=picks,export_s=round(time.monotonic()-split,2),
                  total_s=round(time.monotonic()-start,2),segments={j['name']:Path(j['target']).with_suffix('.sha').read_text() for j in jobs})
     write(OUT/'timing.json',stats)
     (OUT/'SHA256SUMS').write_text(checksum(target)+'  '+target.name+'\n')
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+            print('### Scene build',file=f)
+            print('\n|3D frames|Overlay only|Reused|Picture seconds|Total build seconds|\n|---|---|---|---|---|',file=f)
+            print('|'.join(str(stats[k]) for k in ('rendered','recomposed','reused','picture_s','total_s')),file=f)
+            print('\nChanged shots: '+(', '.join(stats['changed']) or 'none'),file=f)
     print('RESULT',json.dumps({k:v for k,v in stats.items() if k not in ('review_frames','segments')}))
+    print('SEGMENTS',json.dumps(stats['segments']))
     raw.unlink()
     keep={audio.name}
     for j in jobs:

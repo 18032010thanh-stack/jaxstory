@@ -8,6 +8,15 @@ def encode(module, job):
     start, stop = job['frames']
     layered = 'overlay' in job
     overlay = job.get('overlay', {})
+    from unittest.mock import patch
+    scene=importlib.import_module('episodes.'+job['episode'])
+    camera=scene.camera
+    options=dict(job['options'])
+    dx,dy,dz=options.pop('target_shift',[0,0,0])
+    zoom=options.pop('zoom',1)
+    assert zoom>0
+    def adjusted(at,width,*args,**kwargs):
+        return camera((at[0]+dx,at[1]+dy,at[2]+dz),width/zoom,*args,**kwargs)
     if 'heading' in overlay:
         module.title = module.heading(overlay['heading'])
     plate = Path(job['plate'])
@@ -23,14 +32,14 @@ def encode(module, job):
            '-color_primaries bt709 -f h264').split()
     metrics = []
     before = time.monotonic()
-    with subprocess.Popen(cmd+[str(tmp)], stdin=subprocess.PIPE) as proc:
+    with patch.object(scene,'camera',adjusted), subprocess.Popen(cmd+[str(tmp)], stdin=subprocess.PIPE) as proc:
         for f in range(start,stop):
             file = plate/f'{f}.png'
             if job['recompose']:
                 image = cv2.imread(str(file),cv2.IMREAD_COLOR)
                 assert image is not None
             else:
-                image = module.frame(f, **job['options'])
+                image = module.frame(f, **options)
                 if layered:
                     # Write and read the same channel order, without a color conversion.
                     assert cv2.imwrite(str(file),image,[cv2.IMWRITE_PNG_COMPRESSION,1])
@@ -63,4 +72,5 @@ if __name__=='__main__':
     module.setup(1080)
     module.portrait_icons()
     for job in plan['jobs']:
+        job['episode']=plan['episode']
         encode(module,job)
