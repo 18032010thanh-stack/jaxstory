@@ -23,6 +23,16 @@ def comment(text,color):
     p.text((79,38),text,font=font(27),anchor='lm',fill='#281738')
     return overlay(im)
 
+@lru_cache(None)
+def viewers(n):
+    im=Image.new('RGBA',(680,109))
+    p=ImageDraw.Draw(im)
+    p.rounded_rectangle((1,1,678,108),43,fill='#251c47')
+    p.rounded_rectangle((12,11,205,97),34,fill='#e02444')
+    p.text((108,53),'LIVE',anchor='mm',font=font(52),fill='white')
+    p.text((438,53),f'{n:,} watching',anchor='mm',font=font(46),fill='white')
+    return overlay(im)
+
 def frame(f):
     # Audience comments belong to the shot. Keep the prompt independently replayable.
     im=raw_frame(f)
@@ -33,8 +43,11 @@ def frame(f):
         word='1 / 3   SOUR LEMON' if f<329 else '2 / 3   BRAIN FREEZE' if f<455 else '3 / 3   FIZZY SODA'
         stamp(im,heading(word),0,882,1)
     if 650<=f<716:
-        k=f-649
-        stamp(im,heading('1 SHARE' if k==1 else f'{1+k**3//3:,} SHARES'),0,341,1)
+        k=f-650
+        stamp(im,viewers(2+(k//2)**3),200,267)
+        for i,(word,c) in enumerate([('That beard!!','#e33852'),('More Jax!','#1c68cb'),('Part 2 please!','#00a181')]):
+            age=k-10-15*i
+            if age>=0:stamp(im,comment(word,c),56,1500+105*i-age,phase(age,0,6))
     if RETURN<=f<747:stamp(im,heading('NEXT DAY'),0,167,1)
     if CLICK<=f<REVEAL:
         for i,(word,c) in enumerate([('Go Jax!','#ee3654'),('I subscribed!','#2284de'),('Keep going!','#ae40f6'),('Love this!','#039d87')]):

@@ -33,10 +33,10 @@ def verify():
     tab=point(np.linalg.inv(opening_hand(m,amount,kick))@can,.11,.62,0)
     assert abs(tab[0])<.49 and abs(tab[2])<.49 and abs(tab[1]+1)<.025
     record['tab_in_palm']=tab.tolist()
-    q,_,_,support,tap=share_pose(622)
-    p=point(np.linalg.inv(q)@tap,-.49,-1,.49)
-    assert abs(p[0])<.40 and -.79<p[1]<-.53 and abs(p[2]-.047)<.025
+    q,_,_,support,free=watch_pose()
     assert abs(point(support,.49,-1,0)[0]+.52)<.02
-    record['share_in_phone']=p.tolist()
+    assert point(np.linalg.inv(q)@free,0,-1,0)[2]>.5
+    assert swelling(265)==swelling(329)==0 and swelling(284)>=20
+    record['sour_peak']=max(swelling(f) for f in range(264,329))
     Path('../out/routes.json').write_text(json.dumps(record))
 if __name__=='__main__':verify()

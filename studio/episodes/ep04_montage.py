@@ -1,4 +1,4 @@
-"""Three rounds on one live feed. The hecklers become its first two fans."""
+"""Three rounds on one live feed. The pair laugh as a new audience discovers Jax."""
 from episodes.ep04 import *
 from library.actions import raise_phone
 from library.party_room import link
@@ -64,17 +64,55 @@ def lemon_pose(f,m):
     fruit=T(*(grip+[.13+.30*eat,.30-.12*eat,.32-.69*eat]))@X(-23-67*eat)
     return hand,fruit
 
+@lru_cache(None)
+def sour_mesh(stage):
+    # A single curved patch over the cylindrical cheek. Build the upper bow,
+    # uneven lower lip and recessed smile-free seam as one continuous surface.
+    swell=stage/20
+    x,v=np.meshgrid(np.linspace(-1,1,85),np.linspace(-1,1,57))
+    fall=np.maximum(0,1-x*x)**.58
+    bow=1+.21*np.exp(-((abs(x)-.31)/.21)**2)-.12*np.exp(-(x/.14)**2)
+    seam=-.263+.017*np.cos(x*3.7)+.008*np.sin(6*x)
+    w=.195+.227*swell
+    height=np.where(v>0,.141*bow,.184*(1+.09*x))*(.29+.71*swell)
+    X=w*x
+    Y=seam+v*height*(.21+.79*fall)
+    skin=np.sqrt(.603**2-X**2)
+    cushion=np.maximum(0,np.sin(pi*abs(v)))**.73
+    depth=(.077+.146*cushion+.036*(v<0)*cushion)*fall**1.26
+    folds=np.sin(x*52+v*.83)+.48*np.sin(x*89-v*.7)
+    Z=skin-.014+(.26+.74*swell)*(depth+.004*folds*fall*cushion)
+    pos=np.stack((X,Y,Z),axis=-1)
+    dy,dx=np.gradient(pos,axis=(0,1))
+    normals=np.cross(dx,dy)
+    normals/=np.maximum(1e-8,np.linalg.norm(normals,axis=2,keepdims=True))
+    key='sour04_'+str(stage)
+    grid(key,np.dstack((pos,normals,.5+.498*x,.5+.498*v)))
+    if 'sour04' not in texs:
+        tint=np.where((v>0)[...,None],[185,57,73],[218,83,92])
+        tint=tint+((5*folds+11*cushion)*fall)[...,None]
+        line=np.exp(-(v/.135)**2)[...,None]
+        tint=tint*(1-line)+np.array([76,24,40])*line
+        edge=np.clip((abs(v)-.70)/.30,0,1)**2
+        edge=np.maximum(edge,np.clip((abs(x)-.78)/.22,0,1)**2)[...,None]
+        tint=tint*(1-edge)+[250,162,136]*edge
+        texture('sour04',Image.fromarray(np.uint8(np.clip(tint,0,255))))
+    return key
+
+def swelling(f):
+    return round(20*pulse(f,270,284,309,329)+2*sin(pi*phase(f,281,289)))
+
 def lemon(f,m):
     hand,q=lemon_pose(f,m)
     sour=pulse(f,265,277,305,327)
     steel=phase(f,296,326)
-    face='cool' if f<244 or f>319 else 'wow' if f<253 else 'yum' if f<269 else 'shut' if f<296 else 'cry'
+    face=straight_face() if f<244 else 'wow' if f<253 else 'shut' if f<291 else 'cry' if f<320 else 'sad'
     h=actor('j',m,face,sit=False,arm_pose={0:hand},arms=(0,72+61*sour),
-        nod=-17*sour+9*steel,roll=sour*8*sin(f*.56),tear=1.6*sour)
+        nod=-6*sour+7*steel,turn=-24*pulse(f,287,302,307,324),
+        roll=5*sin(f*.55)*pulse(f,266,272,276,285),tear=1.4*sour)
     prop('lemon-half',q@S(5*(1-.19*phase(f,256,264)))@T(0,-.065,0))
-    if sour:
-        ball(h@T(0,-.263,.606),.214,.177,.169,'db5859')
-        ball(h@T(0,-.263,.681),.089,.094,.061,'651832')
+    size=swelling(f)
+    if size:draw(sour_mesh(size),h,'ffffff','sour04',2,False)
     for i in range(13):
         t=(f-267-i%5)/20
         if 0<t<1:
@@ -92,7 +130,7 @@ def freeze(f,m):
     hand,q=cone_pose(f,m)
     cold=pulse(f,386,398,436,455)
     quake=cold*sin(f*1.26)
-    face='cool' if f<359 else 'wow' if f<374 else 'yum' if f<389 else 'panic' if f<419 else 'shut'
+    face=straight_face() if f<359 else 'wow' if f<374 else 'shut' if f<389 else 'panic' if f<419 else 'shut'
     h=actor('j',m,face,sit=False,nod=8*phase(f,357,372)-19*cold+4*quake,
         turn=17*pulse(f,330,348,355,371),roll=4*quake,arm_pose={1:hand,0:arm(m,-1,73+48*cold+5*quake,32*cold)})
     cone(q,3-sum(f>=a for a in (371,378,385)))
@@ -125,8 +163,9 @@ def soda(f,m):
     prop('soda-can',can@S(3.5)@T(0,-.1753,0))
     tab=point(can,.11,.62,0)
     ball(T(*tab),.28,.048,.28,'2e2034' if f>=510 else 'fcfcff')
-    h=actor('j',m,'cool' if f<510 else 'wow' if f<522 else 'shut' if f<555 else 'panic' if f<585 else 'laugh',
-        sit=False,nod=8*open_can-23*kick,roll=4*shake-8*phase(f,568,589),
+    h=actor('j',m,straight_face() if f<510 else 'wow' if f<522 else 'shut' if f<555 else 'panic' if f<585 else 'sad' if f<679 else 'wow',
+        sit=False,nod=8*open_can-23*kick+14*pulse(f,574,599,658,684),
+        turn=-19*phase(f,650,675)+22*phase(f,680,705),roll=4*shake-6*pulse(f,568,589,652,677),
         arm_pose={0:hand,1:opening_hand(m,open_can,kick)})
     mouth=point(h,0,-.248,.656)
     for i in range(39):
@@ -153,7 +192,7 @@ def filming(f,u):
     if f<188:tripod()
     m=T(0,3.04,0)
     if f<188:
-        actor('j',m,'wink' if f<168 else 'cool',sit=False,arms=(81,143-70*u),turn=-18+18*u,nod=-5+6*u)
+        actor('j',m,'sad' if f<170 else straight_face(),sit=False,arms=(77,70+6*u),turn=-18+18*u,nod=14-10*u)
         prop('lemon-half',T(-1.16,2.53,2.54)@S(5.7))
         prop('lemon',T(-1.74,3.02,2.23)@Z(90)@S(4.8)@T(0,-.12,0))
         cyl(T(.83,2.82,2.45),.53,.6,.53,'ed4b57')
@@ -163,7 +202,7 @@ def filming(f,u):
     elif f<329:
         lemon(f,m)
         if f<264:camera((-.27,4.12,1),6.01-1.53*u,-13,7,0,.86)
-        else:camera((0,4.45,.88),4.09-.57*u,0,0,0,.81)
+        else:camera((0,4.45,.88),3.75-.83*phase(f,264,287)+.23*phase(f,313,329),0,0,0,.81)
     elif f<455:
         freeze(f,m)
         if f<388:camera((.36,4,1.02),6.49-1.15*u,-25,6,0,.89)
@@ -172,6 +211,7 @@ def filming(f,u):
         soda(f,m)
         if f<510:camera((-.18,4,.97),5.97-.71*u,-8,6,0,.76)
         elif f<568:camera((0,4.06,1.17),5.55-.72*u,9,4,0,.77)
+        elif f>=650:camera((0,4.09,.86),4.15-.53*u,0,4,0,.78)
         else:camera((0,4.27,1),3.94-.57*u,0,3,0,.73)
     return render()
 
@@ -189,7 +229,7 @@ def club():
 def watching(f,u):
     club()
     for s,code in [(-1,'b'),(1,'a')]:
-        look=pulse(f,227,249,262,276)+pulse(f,299,312,324,347)+pulse(f,404,428,442,465)+phase(f,572,599)
+        look=pulse(f,227,249,262,276)+pulse(f,299,312,324,347)+pulse(f,404,428,442,465)+pulse(f,572,599,610,633)
         sour=pulse(f,272,285,301,312)
         shiver=pulse(f,396,405,419,434)
         splash=pulse(f,517+s*3,531+s*3,548,569)
@@ -197,73 +237,63 @@ def watching(f,u):
         n=sin(.51*f+s)*laugh
         move=phase(f,218,243) if s>0 else 1.
         m=T(s*(2.06+.71*(1-move)+.24*splash),3.04+.07*n,0)@Y(-s*(12+12*move+6*look))@Z(s*(6*move-12*splash))
-        a=91-11*look+4*n-11*splash
+        bend=pulse(f,601+s*4,619+s*4,630+s*4,654)
+        m=m@X(bend*(16+3*n))
+        a=91-11*look+4*n-11*splash+9*bend
         close=arm(m,-s,a,4) if s<0 else arm(m,-s,54+36*move+30*sour+43*splash,14)
-        other=arm(m,s,25+95*laugh+104*splash+44*sour+81*shiver+14*n,27*splash+21*shiver)
-        face='laugh' if laugh>.45 else 'shut' if sour>.5 and s>0 else 'panic' if splash>.4 or shiver>.5 else 'cool' if s<0 else 'wow'
+        other=arm(m,s,25+95*laugh+104*splash+44*sour+81*shiver+14*n-71*bend,27*splash+21*shiver+35*bend)
+        face='laugh' if laugh>.45 else 'shut' if sour>.5 and s>0 else 'panic' if splash>.4 or shiver>.5 else 'smile' if s<0 else 'wow'
         actor(code,m,face,sit=False,turn=-s*(15+36*look),nod=19-18*look+8*n-27*splash+6*shiver*sin(f),
             roll=s*(8*look+9*sour),leg=(22*sin(f*.36)*sin(pi*move)),arm_pose={int(s<0):close,int(s>0):other})
         if s<0:
             p=close@T(.36,-1.21,0)@X(a)@Y(154)@X(-11)
             phone(p,mode='off',w=.93)
+    if f>=601:
+        camera((0,4.23,.32),8.22-.66*u,0,-4,0,.82)
+        return render()
     camera((0,4.23,.56),8.86-.39*u,0,2,0,.81)
     return render()[480:1440].copy()
 
 @lru_cache(None)
-def stream(start,sent):
+def stream():
     im=Image.new('RGB',(540,1024),'#f9f5ed')
     p=ImageDraw.Draw(im)
-    thumbnail=filming(232 if start else 580,.45)
+    thumbnail=filming(232,.45)
     im.paste(Image.fromarray(thumbnail[480:1440]).resize((540,480)),(0,212))
     p.rounded_rectangle((22,31,176,102),27,fill='#e52543')
     p.text((99,66),'LIVE',font=font(43),fill='white',anchor='mm')
     p.text((205,67),'Jax',font=font(54),anchor='lm',fill='#1e233b')
     p.text((270,157),"DON'T REACT!",font=font(57),anchor='mm',fill='#211942')
-    p.text((270,748),'0 subscribers' if start else 'That face!!',font=font(45),anchor='mm',fill='#1e233b')
-    p.rounded_rectangle((39,821,501,957),57,fill='#02ad78' if sent else '#ef2342')
-    p.text((270,888),'SENT!' if sent else 'SHARE',font=font(61),anchor='mm',fill='white')
-    name='ep04stream'+str(start)+str(sent)
+    p.text((270,755),'0 subscribers',font=font(49),anchor='mm',fill='#1e233b')
+    p.text((270,883),'2 watching',font=font(51),anchor='mm',fill='#cc2847')
+    name='ep04stream'
     texture(name,im)
     return name
 
-def share_pose(f):
-    tap=pulse(f,606,622,624,639)
+def watch_pose():
     p=T(0,3.57,1.866)@Y(180)@X(-5)
     zig=T(-2.26,3.04,0)
     mimi=T(2.39,3.04,0)
     left=T(0,0,.25)@arm(zig,1,90,9)
-    right=T(0,-.48*tap,.215*tap)@arm(mimi,-1,49+19*tap,11-20*tap)
+    right=arm(mimi,-1,42,11)
     return p,zig,mimi,left,right
 
 def insert(f,u):
-    start=f<218
-    tex=stream(start,f>=622)
+    tex=stream()
     club()
-    q,zig,mimi,left,right=share_pose(f)
-    actor('b',zig,'cool',nod=9,sit=False,arm_pose={1:left})
+    q,zig,mimi,left,right=watch_pose()
+    actor('b',zig,'smile',nod=9,sit=False,arm_pose={1:left})
     actor('a',mimi,'laugh',nod=10,sit=False,arm_pose={0:right})
     box(q,1.04,1.953,.09,'100d21')
     flat(q@T(0,0,.047),.97,1.864,tex)
-    camera((0,3.49,1.85),2.24-.55*u if start else 2.03-.48*u,180,9,0,1.21)
+    camera((0,3.49,1.85),2.24-.55*u,180,9,0,1.21)
     return render()
 
 def montage(f,u):
     if f<188:return filming(f,u)
-    if f<218 or 601<=f<650:return insert(f,u)
-    if f>=650:return cheer(f,u)
+    if f<218:return insert(f,u)
+    if f>=650:return filming(f,u)
+    if f>=601:return watching(f,u)
     im=np.vstack((watching(f,u),filming(f,u)[480:1440]))
     im[954:966]=(255,237,206)
     return im
-
-def cheer(f,u):
-    club()
-    hit=pulse(f,653,671,674,694)
-    for s,code in [(-1,'b'),(1,'a')]:
-        hop=sin(pi*phase(f,657+2*s,685+2*s))
-        m=T(s*2.28,3.04+.35*hop,0)@Y(-s*13)
-        slap=arm(m,-s,68+58*hit,-31+32.2*hit)
-        outer=arm(m,s,51+71*phase(f,665,702),0)
-        actor(code,m,'laugh' if f<691 else 'wow',sit=False,turn=-s*38,nod=-6*hop+19*phase(f,686,706),arm_pose={int(s<0):slap,int(s>0):outer})
-        if s<0:phone(outer@T(0,-1.09,0)@X(51+71*phase(f,665,702))@Y(166),mode='off')
-    camera((0,3.4,.39),9.84-1.14*u,0,-4,0,.79)
-    return render()

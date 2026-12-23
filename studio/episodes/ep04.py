@@ -5,6 +5,21 @@ from library.press import dslr
 from library.actions import CAST
 import engine
 
+@lru_cache(None)
+def straight_face():
+    # Preserve Jax's two round eyes. A level mouth reads as holding his nerve.
+    im=Image.new('RGBA',(512,512))
+    p=ImageDraw.Draw(im)
+    ink='#271624'
+    for side in [-1,1]:
+        x=256+side*87
+        p.ellipse((x-22,238,x+22,306),fill=ink)
+        p.ellipse((x-13,252,x+1,266),fill='white')
+        p.line((x-side*32,215,x+side*28,227),ink,10)
+    p.rounded_rectangle((213,364,299,376),5,fill=ink)
+    texture('facebracing04',im)
+    return 'bracing04'
+
 def phase(f,a,b):
     return ease((f-a)/(b-a))
 
@@ -130,15 +145,18 @@ def hero(f):
     if RETURN<=f<REVEAL:
         a=61+.8*sin(.16*f)
         hand=arm(m,1,-a,-42)
-        actor('j',m,'smile',turn=-13+24*phase(f,760,789),arm_pose={1:hand},arms=(27+30*w,0),leg=35*w,sit=False)
+        actor('j',m,straight_face(),turn=-13+24*phase(f,760,789),arm_pose={1:hand},arms=(27+30*w,0),leg=35*w,sit=False)
         display(T(0,0,-.47)@hand@T(0,-1.16,0)@X(-a)@Y(138),screens(f)[1] or 0,'Jax','live_load' if f>=LOAD else 'stats')
     else:
         show=f>=REVEAL
         angle=69+2*w if show else 74-37*phase(f,82,124)+21*phase(f,131,152)
-        face=('wink' if 1084<=f<1100 else 'happy') if show else ('wow' if f<29 else 'sad' if f<86 else 'cry' if f<134 else 'cool')
+        if show:
+            face='cool' if 1084<=f<1104 else 'happy'
+        else:
+            face='wow' if f<29 else 'sad' if f<86 or f>=135 else 'cry'
         actor('j',m,face,sit=False,arm_pose=pair(m,angle),leg=34*w,
-              nod=3+11*sad-7*phase(f,130,149)+4*sin(pi*phase(f,1080,1102)),
-              turn=11*sin((f-1030)*.09)*pace,tear=phase(f,88,115)*(1-phase(f,132,150)))
+              nod=3+11*sad+3*phase(f,130,149)+4*sin(pi*phase(f,1080,1102)),
+              turn=11*sin((f-1030)*.09)*pace,tear=phase(f,88,115)*(1-phase(f,122,135)))
         display(paired_phone(m,angle),screens(f)[0])
 
 def frame(f):

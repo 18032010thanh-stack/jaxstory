@@ -6,7 +6,7 @@ BEATS=[
  (0,'lockout'),(21,'barrier'),(54,'boast'),(87,'double_team'),(118,'resolve'),
  (LIVE,'live_bet'),(188,'found_stream'),(218,'lemon'),(264,'sour_face'),
  (329,'triple_scoop'),(388,'brain_freeze'),(455,'shaken'),(510,'fizz'),
- (568,'foam_beard'),(601,'send_it'),(650,'chain_reaction'),(RETURN,'return'),
+ (568,'foam_beard'),(601,'mockery'),(650,'live_audience'),(RETURN,'return'),
  (747,'not_again'),(785,'secret'),(817,'check_channel'),(LOAD,'subscribe_loading'),
  (REVEAL,'proof'),(964,'double_take'),(999,'open_gate'),(1032,'guest_of_honor'),
  (1074,'last_laugh')]
