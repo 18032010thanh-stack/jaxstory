@@ -864,5 +864,26 @@
     },
     "segments": {},
     "mode": "preview"
+  },
+  {
+    "id": 51381027014,
+    "title": "Build EP04 Last Take with live subscriber growth, stereo mix and deli\u2026",
+    "commit": "944faf9e41339f77283bcef5008b653e475f404c",
+    "url": "https://github.com/18032010thanh-stack/jaxstory/actions/runs/51381027014",
+    "status": "failure",
+    "start": "2026-12-23T16:24:15Z",
+    "end": "2026-12-23T16:28:03Z",
+    "wall_s": 228,
+    "steps": {
+      "Set up job": 1,
+      "Run actions/checkout": 2,
+      "Validate timeline": 0,
+      "Restore renderer": 3,
+      "Install renderer": 1,
+      "Restore scenes": 0,
+      "Build changed shots and verify the master": 216,
+      "Post Run actions/checkout": 0,
+      "Complete job": 0
+    }
   }
 ]
