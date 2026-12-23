@@ -60,10 +60,10 @@ def balloon(m,col,r):
  ball(m,1,1.195,1,col)
  ball(m@T(-.22,.283,.377)@Z(-24),.102,.185,.081,'fff5da')
  cyl(m@T(0,-.611,0),.099,.076,.099,col)
-def room_set(t):
- for j in range(7):box(T(0,-.137,j*3.6-4.46),33,.25,3.6,'e2c9ad','wood',2,False)
+def room_set(t,front_open=False):
+ for j in range(3 if front_open else 7):box(T(0,-.137,j*3.6-4.46),33,.25,3.6,'e2c9ad','wood',2,False)
  for s in [-1,1]:
-  box(T(s*14,8,1),.32,18,22,'6551a5','',0,False)
+  box(T(s*14,8,-2.6 if front_open else 1),.32,18,15 if front_open else 22,'6551a5','',0,False)
  box(T(0,7,-5.2),31,18,.38,'392a75','',0,False)
  box(T(0,1.22,-4.96),30,2.57,.16,'246093','',0,False)
  for y in [.22,2.55]:box(T(0,y,-4.86),30,.135,.18,'79e4ee')
