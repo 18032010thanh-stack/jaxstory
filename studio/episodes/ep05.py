@@ -12,7 +12,7 @@ def downtown(f):
         box(b@T(0,2.35,0),.992,3.94,.99,'212036')
     r=sin((f-69)*2.4)*max(0,1-abs(f-69)/10)
     u=phase(f,0,61)
-    camera((.097,1.34+.24*u+.079*r,-.3),5.43-.59*u,0,-7.7,1.28*r,.823)
+    camera((.275,1.34+.24*u+.079*r,-.3),5.89-.64*u,0,-7.7,1.28*r,.823)
     return render()
 
 def hero_hold(m,angle,mood='sad',turn=0,nod=8,state=(0,None),tear=0,twist=0):
@@ -33,25 +33,30 @@ def mimi(f):
     shoe(T(CENTER*RATIO+1,BASE+.051,-.66*RATIO))
 
 def tower_hand(f):
-    u=phase(f,98,126)
-    squash=phase(f,126,135)
-    m=T(3.69,3.021+.044*sin(f*.59),-3.48)
-    a=arm(m,-1,12+86*u,0)
-    t=a@T(0,-1.02,0)@X(12+86*u)
-    return m,a,t,squash
+    # Both inside edges of the mitts determine the width of the crush, even mid-lift.
+    lift=phase(f,102,120)
+    squeeze=phase(f,120,135)
+    m=T(3.045,3.031+.035*sin(f*.59),-3.72)@Y(-9)
+    poses={i:arm(I,s,49+32*lift-6*squeeze,9+25*squeeze) for i,s in enumerate((-1,1))}
+    edge=point(poses[1],-.49,-1.,0)
+    middle=m@T(0,edge[1],edge[2])
+    return m,{i:m@pose for i,pose in poses.items()},middle,edge[0],squeeze
 
 def grab(f):
-    m,a,t,k=tower_hand(f)
-    actor('b',m,'laugh' if f>=125 else 'smile',sit=False,turn=-24+5*sin(f*.32),nod=25-23*phase(f,101,126),arm_pose={0:a},arms=(0,27+85*phase(f,115,133)))
-    base=t@T(0,-1.82+.86*k,0)
-    kit('building-m',base@Z(7*k)@S(.584,.573*(1-.48*k),.584))
+    m,arms,t,w,k=tower_hand(f)
+    actor('b',m,'laugh' if f>=129 else 'smile',sit=False,turn=-4+3*sin(f*.32),nod=29-14*phase(f,104,124)+6*k,arm_pose=arms)
+    q=t@T(0,-.93+.1*k,0)
+    kit('building-m',q@S(w/.62,(1.99-.29*k)/3.15,.748+.11*k))
+    for i in range(4):
+        box(q@T(0,.26+i*(.435-.083*k),.463+.076*k)@Z((-1)**i*13*k),w*1.87,.04,.091,'eeeade')
     if k>0:
-        for i in range(20):
-            w=clamp((f-126-i%4)/19)
-            box(t@T((1+i%3*.21)*sin(i*6.91)*w,-1.13+sin(w*pi)*.52-1.76*w*w,cos(i)*w)@X(w*393+i*31),.16,.1,.19,['93bdd4','ffe3ab','c68f52'][i%3])
+        for i in range(32):
+            a=clamp((f-121-i%6)/18)
+            if a<=0:continue
+            box(t@T((1+i%3*.44)*sin(i*6.91)*a,.53+sin(a*pi)*.82-2.21*a*a,.33+cos(i)*a)@X(a*393+i*31),.128,.081,.181,['93bdd4','ffe3ab','c68f52'][i%3])
 
 def bullies(f,u):
-    model(f,cut=f>=145)
+    model(f,cut=f>=108)
     recorder()
     if f<145:
         if f<108:mimi(f)
@@ -66,7 +71,7 @@ def bullies(f,u):
     if f<108:
         camera((.42,.84+1.79*u,.09),3.56+6.89*u,9,24-6*u,0,1.11)
     elif f<145:
-        camera((2.79,2.24+1.69*phase(f,102,128),-2.65),4.89-.63*u,-4,9,0,.72)
+        camera((2.916,3.24+.47*phase(f,108,123),-2.409),4.622-.602*u,-2,6,0,.87)
     else:
         # Reverse. They turn towards the owner of the little street and mock his zero.
         for s,code in [(-1,'a'),(1,'b')]:
@@ -83,15 +88,24 @@ def street_recording(f):
         im=downtown(38+f-292)
     else:
         im=giant(f-322+584)
-    preview=Image.fromarray(im).resize((450,800),Image.Resampling.LANCZOS)
-    screen=Image.new('RGB',(1140,800),'#101824')
-    screen.paste(preview,(345,0))
-    d=ImageDraw.Draw(screen)
-    d.polygon([(57,62),(57,129),(114,95)],fill='white')
-    d.text((47,188),'PLAY',font=font(48),fill='white')
-    d.text((1094,316),'TAKE 01',font=font(51),anchor='rm',fill='#ffe775')
-    d.rounded_rectangle((40,745,1100,768),11,'#655b6a')
-    d.rounded_rectangle((40,745,40+int(1059*phase(f,291,339)),768),11,'#ff4b4b')
+    screen=Image.fromarray(im).resize((612,1088),Image.Resampling.LANCZOS)
+    d=ImageDraw.Draw(screen,'RGBA')
+    for j in range(166):
+        d.line((0,j,612,j),(7,12,23,int(195*(1-j/166))))
+        d.line((0,1087-j,612,1087-j),(4,9,17,int(233*(1-j/166))))
+    d.polygon([(36,36),(36,76),(71,56)],fill='#fafbff')
+    d.text((88,54),'PLAYBACK',font=font(29),anchor='lm',fill='white')
+    d.rounded_rectangle((429,32,502,78),8,outline='white',width=3)
+    d.text((466,55),'4K',font=font(27),anchor='mm',fill='white')
+    d.rectangle((526,42,576,67),outline='white',width=3)
+    d.rectangle((531,47,563,62),fill='#71f1bc')
+    d.rectangle((576,49,581,60),'white')
+    d.text((38,962),'CLIP  01',font=font(32),anchor='lm',fill='white')
+    d.text((574,962),f'00:0{(f-254)//30}:{(f-254)%30:02}',font=font(36,False),anchor='rm',fill='white')
+    d.rounded_rectangle((38,1012,574,1022),5,(250,251,255,112))
+    x=int(38+536*(f-284)/60)
+    d.rounded_rectangle((38,1012,x,1022),5,'#ffd64c')
+    d.ellipse((x-12,1005,x+12,1029),'#ffdb51')
     if 'take05' in texs:texs.pop('take05').release()
     texture('take05',screen)
 
@@ -116,8 +130,15 @@ def loss(f,u):
         camera((.04,.748+2.34*s,2.98+1.11*s),1.75+1.84*s-.18*u,167,8-11*s,0,.76)
     elif f<340:
         recorder()
-        flat(T(.04,.61,3.218),.72,.505,'take05')
-        camera((.04,.61,3.19),1.11-.666*u,0,1,0,.57)
+        m=T(.04,.765,3.285)
+        box(m,.624,1.078,.082,'151721')
+        box(m@T(0,0,.044),.595,1.043,.016,'4a4d54')
+        flat(m@T(0,0,.055),.564,1.003,'take05')
+        for j in (-1,1):
+            for k in (-1,1):cyl(m@T(.293*j,.519*k,.046)@X(90),.012,.008,.012,'8b8b97')
+        for i in range(3):
+            cyl(m@T(.358,.19-.122*i,-.10)@X(90),.074,.051,.074,'494a57')
+        camera((.04,.765,3.32),.958-.338*u,9-9*u,4-4*u,0,.72)
     else:
         recorder()
         act=phase(f,348,364)

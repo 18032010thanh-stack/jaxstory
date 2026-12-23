@@ -66,7 +66,7 @@ def lit_sign(m,w,h,s,color='f53436',ink='ffffff'):
 # The city unit is one third of a studio unit. Same cars, stripes and clock tower on both sets.
 RATIO=.34
 BASE=.22
-CENTER=1.519
+CENTER=1.715
 HIT=69
 def skyline(root,full,cut=False,clear=False):
     if full:sky()
@@ -220,8 +220,16 @@ def model(f,broken=True,cut=False):
     board()
     root=T(0,BASE,0)@S(RATIO)
     skyline(root,False,cut)
+    # Keep the opening double centre lines and glass facades on the physical miniature.
+    from library.avenue05 import exterior,streetscape
+    streetscape()
+    box(root@T(0,.047,0),2.59,.022,15.91,'cacad3','asphalt_02',2,False)
+    for side in (-1,1):
+        box(root@T(side*.05,.062,0),.045,.005,15.91,'ffbd35','',0,False)
+        if not cut:exterior(root@T(4.091*side,0,-5.01),3.32,6.54,3.46,side%4)
+    for j in range(-5,6):box(root@T(j*.22,.065,1.69),.14,.006,.56,'eee9db','',0,False)
     if broken:wreck(root,max(74,f))
-    else:wreck(root,0)
+    elif broken==False:wreck(root,0)
     traffic(root,62)
     return root
 
