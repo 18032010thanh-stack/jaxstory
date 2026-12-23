@@ -45,7 +45,7 @@ def frame(f):
   q=ease((u-.1)/.48)
   party(t,.87+.13*sin(9*u)-.56*q,'shut' if u<.18 else 'wow' if u<.55 else 'sad',q)
   camera((.19,4.59-.39*v,1.29),4.23-.8*v,5-8*v,4,-3+7*v)
- elif i in [2 ,4:
+ elif i in [2,24]:
   for s,who in [(-1,'b'),(1,'a')]:
    play('laugh_at_rival' if i==2 else 'shocked_reaction',a,T(s*2.03,.04,0)@Y(-10*s),who=who,speed=.75 if i==2 else .84)
   camera((0,3.84+.22*v,.63),7.32-1.06*v if i==2 else 5.89+1.56*v,4-8*v,4,3-6*v)
