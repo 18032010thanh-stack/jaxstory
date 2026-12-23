@@ -17,16 +17,18 @@ def hat(m):
  cyl(m,.998,.123,.998,'ffcf2f')
  for j in range(6):draw('band'+str(j),m@T(0,.186*j,0),'1d9dfd' if j%2==0 else 'ffde45')
  ball(m@T(0,1.16,0),.314,.31,.314,'ff364f')
-def goal(t):
+def goal(t,target=10):
  q=T(0,11.48+.036*sin(2*t),-3.88)@Z(2*sin(2*t))
- draw('zero',q@T(.74,0,0),GOLD)
+ assert target in (10,100)
+ if target==100:q=q@T(-.84,0,0)
+ for i in range(len(str(target))-1):draw('zero',q@T(.74+1.73*i,0,0),GOLD)
  for a,b in [((-.85,-.88,0),(-.85,.88,0)),((-.85,.88,0),(-1.32,.52,0)),((-1.31,-.88,0),(-.4,-.88,0))]:
   p,r=[(q@[*u,1])[:3] for u in (a,b)]
   link(p,r,.214,GOLD)
   for v in [a,b]:ball(q@T(*v),.428,.428,.428,GOLD)
 @lru_cache(48)
-def dashboard(n,warning,progress):
- key='live'+str((n,warning,progress))
+def dashboard(n,warning,progress,target=10):
+ key='live'+str((n,warning,progress,target))
  if key in texs:return key
  im=Image.new('RGB',(1350,730),'#fff8ed');p=ImageDraw.Draw(im)
  def word(x,y,s,k,c='#1d132c'):
@@ -44,15 +46,15 @@ def dashboard(n,warning,progress):
   word(675,353,s,size,'#f22645' if warning else '#20152d')
   word(675,563,'Subscriber' if n==1 else 'Subscribers',70)
   p.rounded_rectangle((227,646,1123,676),15,'#eddfdc')
-  if n:p.rounded_rectangle((227,646,227+89.6*min(10,n),676),15,'#13c39c' if n>=10 else '#ff3856')
+  if n:p.rounded_rectangle((227,646,227+896*min(1,n/target),676),15,'#13c39c' if n>=target else '#ff3856')
  texture(key,im)
  return key
-def board(t,n,warning=False,progress=None,pulse=0):
- goal(t)
+def board(t,n,warning=False,progress=None,pulse=0,target=10):
+ goal(t,target)
  m=T(0,8.12,-4)@S(1+pulse*.029)
  box(m,7.94,4.366,.243,'211531')
  box(m@T(0,0,.122),7.79,4.23,.046,'9979ed')
- flat(m@T(0,0,.151),7.68,4.14,dashboard(n,warning,progress))
+ flat(m@T(0,0,.151),7.68,4.14,dashboard(n,warning,progress,target))
 def balloon(m,col,r):
  m=m@S(r)
  ball(m,1,1.195,1,col)
