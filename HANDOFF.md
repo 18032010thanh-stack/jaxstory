@@ -1,5 +1,7 @@
 # Jax Studio handoff · next episode EP04
 
+**New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
+
 [Copy the Codex prompt](CODEX_PROMPT.txt) · [Series rules](studio/series.json) · [Build guide](studio/SCENES.md) · [Benchmarks](studio/history/EP03_BENCHMARK.md)
 
 ## Current state

@@ -1,5 +1,7 @@
 # Jax Studio project instructions
 
+**New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
+
 These instructions apply to this repository. Read [the handoff](HANDOFF.md) and [series decisions](studio/series.json) before episode work. Reply in Vietnamese. Keep code, asset names, production notes and on-screen text in English.
 
 - Use `studio/jax-series` for source and `render/studio` for Actions builds. A push to the latter starts a build. Inspect the active request before pushing.
