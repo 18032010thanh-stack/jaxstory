@@ -1,6 +1,6 @@
 """Zero Budget. 30 fps. End frames are exclusive."""
 from bisect import bisect_right
-LOAD,CLICK,REVEAL,END=828,865,908,1116
+LOAD,CLICK,REVEAL,END=828,879,908,1116
 BEATS=[
  (0,'downtown'),(76,'scale_reveal'),(108,'tower_grab'),(145,'no_subs'),
  (181,'two_hecklers'),(216,'the_ruins'),(253,'still_rolling'),(292,'playback'),
@@ -15,6 +15,6 @@ def screens(f):
         k=f-REVEAL
         return 8317+31331*k+53*k*k,None
     if f>=LOAD:
-        u=min(1,(f-LOAD)/34)
+        u=min(1,(f-LOAD)/48)
         return 0,int(99*u*u*(3-2*u))
     return 0,None

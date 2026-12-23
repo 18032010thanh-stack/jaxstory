@@ -1,12 +1,15 @@
-"""Contact checks for EP05 V2. The final visual check uses the actual MP4."""
+"""Contact checks for EP05 V3. The final visual check uses the actual MP4."""
 from episodes.ep05 import *
 def verify():
     report={}
-    for f in range(60,70):
-        sole=point(boot(f),0,-.0075,0)
-        top=ROOF*(1-.956*phase(f,60,HIT))
-        report['shoe_to_hotel_'+str(f)]=float(sole[1]-top)
-        assert abs(sole[1]-top)<.048 and abs(sole[0]-CENTER)<.001
+    report['hotel_clearance']=CENTER-.92-(2.19+.83/2)
+    assert report['hotel_clearance']>0 and STEP+.535/RATIO < CENTER-.92
+    assert abs(point(boot(60),0,-.0075,0)[1])<.003
+    widths=[pullback(f)[0] for f in range(693,782)]
+    assert all(a<b for a,b in zip(widths,widths[1:]))
+    report['pullback_frames']=len(widths)
+    report['share_frame']=802
+    assert np.linalg.norm(point(share_pose(802)[2],-.5,-1,.5)-point(share_phone(),.22,-.72,.055))<.001
     assert car_z(60)-.66>6.8
     report['taxi_z']=car_z(60)
     for f in range(108,145):

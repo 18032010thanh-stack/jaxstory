@@ -13,7 +13,7 @@ def downtown(f):
         box(b@T(0,2.35,0),.992,3.94,.99,'212036')
     r=sin((f-69)*2.4)*max(0,1-abs(f-69)/10)
     u=phase(f,0,61)
-    camera((.275,1.34+.24*u+.079*r,-.3),5.89-.64*u,0,-7.7,1.28*r,.823)
+    camera((1.32-.68*u,1.34+.24*u+.079*r,-.3),7.36-1.89*u,-9+6*u,-7.7,1.28*r,.823)
     return render()
 
 def hero_hold(m,angle,mood='sad',turn=0,nod=8,state=(0,None),tear=0,twist=0):
@@ -28,10 +28,10 @@ def mimi(f):
     u=phase(f,76,102)
     k=sin(f*.43)*phase(f,82,109)
     turn=phase(f,105,131)-phase(f,152,181)
-    m=T(CENTER*RATIO+.5,BASE+3.04+.05*k,-.66*RATIO)
+    m=T(STEP*RATIO-.5,BASE+3.04+.05*k,-.66*RATIO)
     actor('a',m,'laugh',sit=False,turn=-27*u+65*turn,nod=24-11*u+4*k,arms=(43+35*u,56+25*k),out=(22,19))
-    shoe(T(CENTER*RATIO,BASE+.051,-.66*RATIO))
-    shoe(T(CENTER*RATIO+1,BASE+.051,-.66*RATIO))
+    shoe(T(STEP*RATIO,BASE+.009,-.66*RATIO))
+    shoe(T(STEP*RATIO-1,BASE+.009,-.66*RATIO))
 
 def tower_hand(f):
     # Both inside edges of the mitts determine the width of the crush, even mid-lift.
@@ -47,7 +47,7 @@ def grab(f):
     m,arms,t,w,k=tower_hand(f)
     actor('b',m,'laugh' if f>=129 else 'smile',sit=False,turn=-4+3*sin(f*.32),nod=29-14*phase(f,104,124)+6*k,arm_pose=arms)
     q=t@T(0,-.93+.1*k,0)
-    kit('building-m',q@S(w/.62,(1.99-.29*k)/3.15,.748+.11*k))
+    exterior(q@S(w/.81,1-.29*k,1+.11*k),1.62,1.99,.91,2)
     for i in range(4):
         box(q@T(0,.26+i*(.435-.083*k),.463+.076*k)@Z((-1)**i*13*k),w*1.87,.04,.091,'eeeade')
     if k>0:
@@ -118,7 +118,7 @@ def loss(f,u):
         actor('j',m,'cry' if f<237 else 'sad',nod=34-26*a,turn=-8+16*u,
               arms=(60,24+43*a),sit=False,kneel=T(-1.41,0,-2.7)@Y(21),tear=1.65-u)
         q=arm(m,1,24+43*a)
-        kit('building-c',q@T(0,-1.07,.06)@X(24+43*a)@Z(-21*a)@T(0,-.54,0)@S(.69,.64,.72))
+        exterior(q@T(0,-1.07,.06)@X(24+43*a)@Z(-21*a)@T(0,-.54,0),.82,1.1,.74,1)
         recorder()
         camera((-.81,2.31+.39*u,-1.85),4.88-1.22*u,7,14,0,.7)
     elif f<292:
@@ -198,7 +198,7 @@ def bench(f,u):
               turn=18-8*a,arm_pose={1:q},arms=(35+26*a,0))
         if f<420:
             hotel(prop_pose(f))
-            camera((.291,1.634-.51*a+.19*b,-.267),3.49-.824*u,17,10+5*u,0,.93)
+            camera((.954,1.634-.51*a+.19*b,-.267),3.49-.824*u,17,10+5*u,0,.93)
         else:
             tread(CHASSIS)
             barrel(prop_pose(f))
@@ -255,7 +255,7 @@ def editing(f,u):
 
 def defense(f):
     canyon(False)
-    wreck(I,0)
+    wreck(I,86)
     t=phase(f,624,665)
     pos=T(-.376,.025,-1.66+2.27*t)
     toy(pos,36*phase(f,640,662))
@@ -265,7 +265,7 @@ def defense(f):
 
 def rocket(f,u):
     canyon(False)
-    wreck(I,0)
+    wreck(I,86)
     # The return angle looks over the tank along the street to the towering face.
     boss=T(.16,8.84,-6.51)@S(2.92)
     actor('a',boss,'laugh',sit=False,turn=4*sin(f*.3),nod=17,arms=(85,121+17*sin(f*.32)),out=(21,10))
@@ -288,7 +288,7 @@ def rocket(f,u):
 def payoff(f,u):
     canyon(False)
     m=T(.16,8.84,-6.51)@S(2.92)
-    t=phase(f,693,701)
+    t=phase(f,693,700)
     r=phase(f,703,726)
     h=actor('a',m,'panic',sit=False,nod=17-21*t+21*r,roll=9*t-12*r,turn=4-9*r,arms=(85+65*t,121+37*t),out=(17,10))
     # A paper party rocket becomes a red clown nose on contact.
@@ -296,7 +296,7 @@ def payoff(f,u):
     ball(h@T(-.059,.011,.879+.073*t),.067,.073,.06,'ffcab0')
     for i in range(41):
         a=i*6.93
-        v=(f-693)/30
+        v=min(1.5,(f-693)/30)
         x=sin(a)*v*(3+i%6)
         y=cos(a)*v*5-3*v*v
         z=3.61+sin(i*6.6)*v
@@ -307,7 +307,7 @@ def payoff(f,u):
 
 
 @lru_cache(None)
-def poster():
+def poster(sent):
     im=Image.fromarray(payoff(702,.27)).resize((492,701))
     page=Image.new('RGB',(540,1040),'#fff9ed')
     page.paste(im,(24,143))
@@ -315,24 +315,25 @@ def poster():
     p.rounded_rectangle((20,36,129,109),19,'#ed2626')
     p.polygon([(62,52),(62,96),(99,74)],'white')
     p.text((152,72),'Jax',font=font(59),anchor='lm',fill='#14142b')
-    p.text((270,777),'ZERO BUDGET',font=font(56),anchor='mm',fill='#ffdb56',stroke_width=5,stroke_fill='#27172d')
-    p.text((25,913),'♥  482K',font=font(51,False),fill='#d82639',anchor='lm')
-    p.text((515,913),'2.3M views',font=font(38),fill='#191a34',anchor='rm')
-    texture('poster05',page)
+    p.rectangle((0,0,540,149),fill='#241937')
+    p.text((270,50),'Ace',font=font(56),anchor='mm',fill='white')
+    p.text((270,109),'100M subscribers',font=font(34),anchor='mm',fill='#ffcf62')
+    p.text((270,780),"Jax  /  ZERO BUDGET",font=font(34),anchor='mm',fill='white',stroke_width=4,stroke_fill='#15142b')
+    p.rounded_rectangle((28,851,512,1000),72,fill='#0a8756' if sent else '#e52440')
+    p.text((270,926),'SHARED!' if sent else 'SHARE',font=font(66),anchor='mm',fill='white')
+    texture('sent05' if sent else 'poster05',page)
 
 def audience_screen(f):
-    # Match cut from the red nose to the same gag on the display.
-    scene=payoff(693+min(34,f-731),phase(f,731,769))
-    im=Image.fromarray(scene).resize((486,864),Image.Resampling.LANCZOS)
-    page=Image.new('RGB',(516,992),'#fffcef')
-    page.paste(im,(15,73))
+    # Every displayed frame has its own absolute time. Never rewind at the lens.
+    scene=payoff(f,1-np.exp(-(f-693)/22))
+    im=Image.fromarray(scene).resize((972,1728),Image.Resampling.LANCZOS)
+    page=Image.new('RGB',(1032,1984),'#fffcef')
+    page.paste(im,(30,128))
     d=ImageDraw.Draw(page)
-    d.rounded_rectangle((17,16,93,62),10,'#ec1734')
-    d.polygon([(45,24),(45,54),(72,39)],'white')
-    d.text((112,39),'Jax',font=font(39),anchor='lm',fill='#18202d')
-    d.text((258,893),'ZERO BUDGET',font=font(42),fill='#ffda42',anchor='mm',stroke_width=5,stroke_fill='#201d2d')
-    d.rounded_rectangle((17,959,499,967),4,'#d4d5d8')
-    d.rounded_rectangle((17,959,111+int(381*phase(f,731,781)),967),4,'#fa2444')
+    d.rounded_rectangle((34,32,186,124),20,'#ec1734')
+    d.polygon([(90,48),(90,108),(144,78)],'white')
+    d.text((224,78),'Jax',font=font(78),anchor='lm',fill='#18202d')
+    d.text((516,1922),'ZERO BUDGET',font=font(72),fill='#18202d',anchor='mm')
     if 'view05' in texs:texs.pop('view05').release()
     texture('view05',page)
 
@@ -347,16 +348,16 @@ def viewer_phone(p,w,shot):
 def crowd(f,u):
     for j,(who,x) in enumerate([('n',-3.42),('k',3.42),('c',0)]):
         lag=(6,9,0)[j]
-        s=phase(f,736+lag,750+lag)
+        s=phase(f,728+lag,746+lag)
         w=s*sin((f+lag)*.51)
         m=T(x,3.023+.073*w,(-1.61 if x else .41))@Y(-x*6)
         a=71+4*sin(f*.19+j)+7*s
-        show=phase(f,731+lag,748+lag)
+        show=phase(f,709+lag,746+lag)
         side=1 if x>0 else -1
         hand=arm(m,side,a,31)
         # Put the phone against the forward palm support plane, never inside the hand.
         grip=hand@T(0,-1.,0)@X(a)@Y(31*side)
-        p=grip@T(-.083*side,.06,0)@Y(-side*(19*(1-show)+5*sin(.29*f+j)*s))@X(-5)@Z(-4+7*w)
+        p=grip@T(-.083*side,.06,0)@Y(-side*(5*sin(.29*f+j)*s))@X(-5*show)@Z(-4*show+7*w)
         normal=p[:3,2]
         depth=max(float((point(hand,x,y,z)-p[:3,3])@normal) for x in (-.49,.49)
                   for y in (-1.,-.56) for z in (-.49,.49))
@@ -365,21 +366,33 @@ def crowd(f,u):
         actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=side*13*(1-s)-4*x*s,
               nod=18-26*s+7*w,arm_pose={0:hand,1:other} if side<0 else {0:other,1:hand})
         viewer_phone(p,.967,'view05')
-        if who=='c':anchor=p[:3,3]
-    if f<740:
-        camera(anchor,.936+1.222*phase(f,730,740),13,4,0,.804)
-    else:
-        r=phase(f,739,765)
-        camera((-.34+.34*r,4.066-.246*r,.531),3.723+6.51*r+.18*u,0,1,0,1.327)
+        if who=='c':anchor=point(p,0,0,.047*.967)
+    width,blend=pullback(f)
+    target=anchor*(1-blend)+np.array([0,3.85,.531])*blend
+    camera(target,width,0,blend,0,.78+.547*blend)
+
+def pullback(f):
+    # Same lens move across the nominal shot boundary, fast through the bezel.
+    t=clamp((f-693)/73)
+    return .715+.005*(f-693)+9.19*(t**3*(10-15*t+6*t*t))**2,phase(f,721,759)
+
+def share_pose(f):
+    a=phase(f,788,802)*(1-phase(f,804,815))
+    m=T(0,3.03,.41)
+    hand=arm(m,-1,79,52)
+    tap=arm(m,1,75+11*a,24+21*a)
+    return m,hand,tap
 
 def feed(f,u):
-    m=T(0,3.031,.88)
-    a=64+4*sin(f*.14)
-    q=arm(m,1,a,39)
-    actor('k',m,'laugh',arm_pose={1:q},sit=False,arms=(57,0),nod=4+6*sin(.45*f))
-    p=q@T(0,-1.08,0)@X(a)@Y(39)@T(.02,.036,.17)
-    viewer_phone(p,1.21,'poster05')
-    camera(p[:3,3],2.29-.54*u,-7,0,0,.67)
+    m,hand,tap=share_pose(f)
+    actor('c',m,'happy' if f<802 else 'laugh',arm_pose={0:hand,1:tap},sit=False,nod=10-12*phase(f,802,823))
+    p=share_phone()
+    viewer_phone(p,1.13,'sent05' if f>=802 else 'poster05')
+    camera(point(p,0,.31-.46*phase(f,782,798),0),2.55-1.03*phase(f,782,801)+.36*phase(f,806,827),-12,2,0,.75)
+
+def share_phone():
+    m,hand,tap=share_pose(802)
+    return T(*point(tap,-.5,-1,.5))@T(-.22,.72,-.055)
 
 def results(f,u):
     if f<REVEAL:
@@ -469,9 +482,8 @@ def frame(f):
     if 535<=f<582:return downtown(34+f-535)
     if 624<=f<666:return defense(f)
     if 666<=f<693:return rocket(f,u)
-    if 693<=f<731:return payoff(f,u)
-    if 731<=f<782:audience_screen(f)
-    if 782<=f<828:poster()
+    if 693<=f<782:audience_screen(f)
+    if 782<=f<828:poster(f>=802)
     workshop()
     if f<216:bullies(f,u)
     elif f<376:loss(f,u)

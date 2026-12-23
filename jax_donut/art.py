@@ -103,7 +103,7 @@ def screen(name,n=0,mode='stats'):
    pic(270,465,110)
    txt(270,683,f'{n:,}',82 if n>=1000000 else 94,ink,True,'mm')
    txt(270,809,'Subscribers',65,ink,True,'mm')
-   btn(54,896,432,24,'#13c39c',12)
+   # Keep the subscriber result free of decorative status bars.
  elif mode=='load':
   play(270,354,95);txt(270,486,'Studio',60,ink,True,'mm')
   p.ellipse((171,572,369,770),outline='#e7e4e0',width=21)

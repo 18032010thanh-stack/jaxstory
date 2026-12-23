@@ -69,7 +69,7 @@ def hotel(m,crush=0):
     """Use the same local origin, marquee, glazing and roof on both scales."""
     streetscape()
     q=m@S(1,1-.956*crush,1)
-    kit('building-a',q@S(2.02,2.05,2.02))
+    # The same stucco and window modules are used on the miniature.
     exterior(q,1.84,2.604,1.961,1)
     for x in (-.82,.82):
         box(q@T(x,.34,1.16),.04,.68,.04,'ba8949')
@@ -95,6 +95,26 @@ def signal(m):
         draw('cyl',a@T(0,0,.045)@X(90)@S(.137,.012,.137),('512128','5e3f1d','3affbd')[k],'',1,False)
         box(a@T(0,.081,.051),.167,.015,.164,'393c3e')
 
+def street_board(root,cut):
+    streetscape()
+    box(root@T(0,-.042,0),24,.075,17.7,'697379')
+    box(root@T(0,-.017,0),4.44,.034,17.7,'ccccd4','asphalt_02',2,False)
+    for s in (-1,1):
+        box(root@T(s*.042,.004,0),.022,.006,17.7,'ffb337')
+        box(root@T(s*2.19,.028,0),.83,.062,17.7,'e0ddd6','concrete_pavers_02',2,False)
+        box(root@T(s*1.756,.036,0),.056,.074,17.7,'b4b5bd')
+        for i in (-1,0,1):
+            box(root@T(s*1.153,.006,i*4.44),.033,.006,1.67,'fff7e6')
+        for i in (-1,0,1):
+            if s>0 and i in (-1,0):continue
+            if i==1 or (cut and i==0):continue
+            exterior(root@T(s*4.35,0,i*4.44+.51),3.78,3.56,4.34,(i+2*s)%4)
+        for i in (-1,0,1):
+            if i==1 and cut:continue
+            exterior(root@T(s*9.05,0,i*4.46),3.46,2.15+.49*((i+s)%4),3.56,(i+s)%4)
+    for i in range(-7,8):box(root@T(i*.233,.014,1.69),.145,.004,.564,'e2dfd2')
+    for x in (-1,1):box(root@T(.826*x,.006,2.22),1.63,.009,.078,'eee9dc')
+
 def canyon(full=True):
     streetscape()
     draw('wharf',I,'ffffff','wharf',1,False)
@@ -119,12 +139,9 @@ def canyon(full=True):
                     box(k@T(-.52*s,2.517,0),.27,.03,.091,'ffffd8','',1,False)
                     if i in (0,-1,-2):
                         lit_sign(k@T(0,1.686,0)@Y(-s*14),.611,.146,['METRO','PARK','24 H'][abs(i)],'154b52')
-    if not full:return
-    # The street narrows on the far side of the crossing.
-    box(T(1.713,.029,-1.205),2.027,.064,4.391,'d0d0cd','concrete_pavers_02',2,False)
-    box(T(.704,.032,-1.205),.058,.073,4.396,'bec0c6')
     for i in range(-7,8):box(T(i*.233,.014,1.69),.145,.004,.564,'e2dfd2','',0,False)
     for x in (-1,1):box(T(.826*x,.006,2.22),1.63,.009,.078,'eee9dc')
+    if not full:return
     for x in (-1,1):
         cyl(T(1.75*x,1.613,-4),.056,3.23,.056,'262433')
         box(T(x*.91,3.18,-4),1.78,.047,.062,'323945')

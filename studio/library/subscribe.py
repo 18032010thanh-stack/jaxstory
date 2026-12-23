@@ -20,8 +20,16 @@ def pointer():
  return overlay(im)
 cursor=pointer()
 
-def bottom_prompt(im,f,start,end):
+def bottom_prompt(im,f,start,end,rapid=False):
  if not start<=f<end:return im
+ if rapid:
+  age=f-start
+  beat=age%5
+  stamp(im,cta,235,1245+(6 if beat==0 else 0))
+  x,y=669,1322+int(16*cos(beat*1.2566))
+  stamp(im,cursor,x,y)
+  cv2.circle(im,(x+15,y+12),17+beat*14,(255,255,255),6-beat,cv2.LINE_AA)
+  return im
  # Keep the original movement and timing relative to the isolated click run.
  f=884+(f-start)
  k=ease((f-883)/6)

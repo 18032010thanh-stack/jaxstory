@@ -27,9 +27,9 @@ def treatment():
     v=np.arange(256)/255.
     return np.array([np.clip((v-.46)*1.12+.46+d*v**.6,0,1)*255 for d in (.034,.017,.002)],np.uint8).T.copy().reshape(256,1,3)
 def finish(im,f):
-    if f<76 or 535<=f<731:
+    if f<76 or 535<=f<693:
         im=cv2.LUT(im,treatment())
-    if 535<=f<731:
+    if 535<=f<693:
         # The short has a distinct theatrical matte and title.
         cv2.rectangle(im,(0,0),(1079,91),(12,13,30),-1)
         cv2.rectangle(im,(0,1828),(1079,1919),(12,13,30),-1)
@@ -38,11 +38,11 @@ def finish(im,f):
     if 253<=f<278:
         cv2.circle(im,(105,257),24,(255,42,31) if (f//6)%2 else (167,45,37),-1,cv2.LINE_AA)
         cv2.putText(im,'REC',(149,278),cv2.FONT_HERSHEY_DUPLEX,2.06,(253,255,252),5,cv2.LINE_AA)
-    if 782<=f<828:
-        for j,(name,c) in enumerate([('THE NOSE!!','#de2440'),('Part 2 please!','#1866c5'),('New sub!','#1b9e90')]):
-            age=f-782-j*10
-            if age>=0:stamp(im,card(name,c),32 if j!=1 else 577,1438+123*j-int(1.4*age),phase(age,0,5))
-    bottom_prompt(im,f,CLICK,REVEAL)
+    if 808<=f<828:
+        for j,(name,c) in enumerate([('Ace shared your video!','#0a8756')]):
+            age=f-808-j*10
+            if age>=0:stamp(im,card(name,c),32 if j!=1 else 577,1668+123*j-int(1.4*age),phase(age,0,5))
+    bottom_prompt(im,f,CLICK,REVEAL,rapid=True)
     if 908<=f<953:
         rng=random.Random(305)
         for i in range(171):

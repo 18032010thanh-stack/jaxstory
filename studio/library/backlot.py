@@ -66,7 +66,8 @@ def lit_sign(m,w,h,s,color='f53436',ink='ffffff'):
 # The city unit is one third of a studio unit. Same cars, stripes and clock tower on both sets.
 RATIO=.34
 BASE=.22
-CENTER=1.715
+CENTER=3.59
+STEP=.38
 HIT=69
 def skyline(root,full,cut=False,clear=False,workbench=False):
     if full:sky()
@@ -161,10 +162,11 @@ def shoe(q):
 
 def car_z(f):return 1.24+.126*min(f,57)
 def traffic(root,f):
-    kit('taxi',root@T(.86,.005,car_z(f) if f<58 else 6.68)@S(.463),min(f,36)*73)
-    kit('sedan-sports',root@T(-.86,.005,4.56-.092*min(f,44))@Y(180)@S(.42),f*42)
+    from library.avenue05 import cab
+    cab(root@T(.616,.005,car_z(f) if f<58 else 6.68)@S(.341),min(f,36)*73)
+    kit('sedan-sports',root@T(-1.38,.005,-4.45)@Y(180)@S(.42),f*42)
 def boot(f):
-    return T(CENTER,2.534*(1-phase(f,60,69))+8.43*(1-phase(f,33,60))+.138,-.66)@X(-18*(1-phase(f,46,60)))@S(1/RATIO)
+    return T(STEP,10.8*(1-phase(f,34,60))+.023,-.66)@X(-18*(1-phase(f,44,59)))@S(1/RATIO)
 
 def workshop():
     # The taped street rests on the floor of the media room. Leave the centre clear.
@@ -221,15 +223,8 @@ def model(f,broken=True,cut=False):
     """True shows the wreck, False seats the intact hotel, None clears its lot for assembly."""
     board()
     root=T(0,BASE,0)@S(RATIO)
-    skyline(root,False,cut,workbench=broken is not True)
-    # Keep the opening double centre lines and glass facades on the physical miniature.
-    from library.avenue05 import exterior,streetscape
-    streetscape()
-    box(root@T(0,.047,0),2.59,.022,15.91,'cacad3','asphalt_02',2,False)
-    for side in (-1,1):
-        box(root@T(side*.05,.062,0),.045,.005,15.91,'ffbd35','',0,False)
-        if not cut:exterior(root@T(4.091*side,0,-5.01),3.32,6.54,3.46,side%4)
-    for j in range(-5,6):box(root@T(j*.22,.065,1.69),.14,.006,.56,'eee9db','',0,False)
+    from library.avenue05 import street_board
+    street_board(root,cut)
     if broken:wreck(root,max(74,f))
     elif broken is False:wreck(root,0)
     if broken:traffic(root,62)
