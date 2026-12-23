@@ -2,7 +2,16 @@
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
+## Scene production
+
+[Selective build guide](studio/SCENES.md) · [33 scene recipes](studio/templates/scenes.json) · [Active timeline](studio/episodes/ep03v2.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+
+Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`.
+
 ## Latest cut
+
+[Approved EP03 V2.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) uses the original lower Subscribe prompt and the V2 mix. The build tests never overwrite this file.
+
 
 [EP03 V2](studio/history/ep03_v2) · [Set review](studio/history/ep03_v2/empty_sets.jpg) · [Scene route](studio/episodes/ep03v2.py) · [Free texture sources](studio/library/surfaces)
 

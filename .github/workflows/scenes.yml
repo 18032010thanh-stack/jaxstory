@@ -15,6 +15,7 @@ jobs:
       release: ${{ steps.request.outputs.release }}
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
+      GLCONTEXT_LINUX_LIBEGL: libEGL.so.1
       LP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
       PYTHONPATH: .
