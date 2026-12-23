@@ -127,12 +127,12 @@ def frame(f):
         if f>=REVEAL:confetti(f,REVEAL)
         camera(*stats(f,LOAD,REVEAL,screens(f)))
     else:
-        t=phase(f,446,484)
+        t=phase(f,446,486)
         cheeks=phase(f,486,505)
         j=phase(f,551,591)
         m=T(4.02,3.026+.13*sin(.39*f)*j,-.38)
         h=actor('a',m,'wow' if f<486 else 'happy' if f<517 else 'panic',sit=False,
-                nod=7-20*t+16*cheeks,arms=(40+85*t-75*j,34+93*t-60*j),out=(15,15))
+                nod=7-20*t+16*cheeks+3*sin(.27*f),arms=(40+85*t-75*j,34+93*t-60*j),out=(15,15))
         for i,hit in enumerate([500,518,536]):
             if f<hit-13:continue
             u=clamp((f-hit+13)/13)
