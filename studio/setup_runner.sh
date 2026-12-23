@@ -18,11 +18,18 @@ if [[ ! -x .venv/bin/python || ! -f $root/ready ]]; then
   touch "$root/ready"
 fi
 export PATH="$root/usr/bin:$PATH"
-export LD_LIBRARY_PATH="$root/usr/lib/x86_64-linux-gnu:$root/usr/lib/x86_64-linux-gnu/pulseaudio:${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$root/usr/lib/x86_64-linux-gnu:$root/usr/lib/x86_64-linux-gnu/blas:$root/usr/lib/x86_64-linux-gnu/lapack:$root/usr/lib/x86_64-linux-gnu/pulseaudio:${LD_LIBRARY_PATH:-}"
 export __EGL_VENDOR_LIBRARY_DIRS="$root/usr/share/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d"
 echo "$root/usr/bin" >> "$GITHUB_PATH"
 echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
 echo "__EGL_VENDOR_LIBRARY_DIRS=$__EGL_VENDOR_LIBRARY_DIRS" >> "$GITHUB_ENV"
-ffprobe -version | head -1
-ffmpeg -version | head -1
-.venv/bin/python -c 'import moderngl as gl; print(gl.create_standalone_context(backend="egl").info["GL_RENDERER"])'
+probe_stack() {
+  ffprobe -version >/dev/null && ffmpeg -version >/dev/null &&
+    .venv/bin/python -c 'import moderngl as gl; print(gl.create_standalone_context(backend="egl").info["GL_RENDERER"])'
+}
+if ! probe_stack; then
+  echo '::warning::Incomplete cached system libraries. Using Ubuntu packages.'
+  sudo apt-get update -qq
+  sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri
+  probe_stack
+fi
