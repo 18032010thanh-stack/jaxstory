@@ -1,5 +1,7 @@
 # GitHub Actions measurements
 
+[EP03 benchmark and correctness evidence](EP03_BENCHMARK.md)
+
 Elapsed time includes queue, runner setup, validation, cache and artifact uploads. It excludes writing code and chat time. All tests run at 1080 × 1920 and 30 fps unless marked preview.
 
 | Run | Mode | 3D frames | Overlay only | Reused | Picture s | Build s | Workflow s |
@@ -9,6 +11,11 @@ Elapsed time includes queue, runner setup, validation, cache and artifact upload
 | [51367012329](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51367012329) | failure | – | – | – | – | – | 32 |
 | [51367254307](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51367254307) | failure | – | – | – | – | – | 25 |
 | [51367445202](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51367445202) | full | 1160 | 0 | 0 | 175.31 | 182.59 | 232 |
+| [51368305535](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51368305535) | scenes | 80 | 0 | 1080 | 21.45 | 26.51 | 102 |
+| [51368715111](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51368715111) | scenes | 80 | 0 | 1080 | 21.52 | 26.14 | 48 |
+| [51368921852](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51368921852) | overlay | 0 | 53 | 1107 | 4.35 | 9.24 | 39 |
+| [51369088947](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51369088947) | audio | 0 | 0 | 1160 | 0.0 | 4.5 | 39 |
+| [51369249606](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51369249606) | overlay | 0 | 53 | 1107 | 3.46 | 8.02 | 37 |
 
 The legacy patch reused source frames but re-encoded the entire picture. Scene builds copy unchanged H.264 streams. Failed and cancelled attempts are excluded from estimates.
 

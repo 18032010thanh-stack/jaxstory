@@ -1,6 +1,5 @@
 """Record timing from Actions without downloading masters. Run in a gh-authenticated checkout."""
 from pathlib import Path
-from datetime import datetime
 import json, subprocess, statistics, argparse
 from timing import diff
 H=Path(__file__).parent
@@ -54,7 +53,7 @@ def estimate(mode,frames=None):
     return dict(mode=mode,samples=len(rows),median_s=round(statistics.median(times)),range_s=[round(min(times)),round(max(times))])
 def report():
     rows=load()
-    lines=['# GitHub Actions measurements','','Elapsed time includes queue, runner setup, validation, cache and artifact uploads. It excludes writing code and chat time. All tests run at 1080 × 1920 and 30 fps unless marked preview.','','| Run | Mode | 3D frames | Overlay only | Reused | Picture s | Build s | Workflow s |','|---|---|---:|---:|---:|---:|---:|---:|']
+    lines=['# GitHub Actions measurements','','[EP03 benchmark and correctness evidence](EP03_BENCHMARK.md)','','Elapsed time includes queue, runner setup, validation, cache and artifact uploads. It excludes writing code and chat time. All tests run at 1080 × 1920 and 30 fps unless marked preview.','','| Run | Mode | 3D frames | Overlay only | Reused | Picture s | Build s | Workflow s |','|---|---|---:|---:|---:|---:|---:|---:|']
     for r in rows:
         m=r.get('metrics',{})
         vals=[str(m.get(key,'–')) for key in ('rendered','recomposed','reused','picture_s','total_s')]
