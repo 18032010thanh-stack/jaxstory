@@ -3,15 +3,10 @@
   "workers": 2,
   "mode": "preview",
   "shots": [
-    "rebuild",
     "paper_tank",
     "set_the_shot",
-    "the_giant",
-    "defender",
     "rocket",
-    "paper_hit",
-    "audience",
-    "the_buzz"
+    "audience"
   ],
   "release": false
 }

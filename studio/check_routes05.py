@@ -1,26 +1,34 @@
-"""Production checks. Evaluate these contacts in the review sheet as well."""
+"""Contact checks for EP05 V2. The final visual check uses the actual MP4."""
 from episodes.ep05 import *
 def verify():
     report={}
-    for f in (37,46):
+    for f in range(60,70):
         sole=point(boot(f),0,-.0075,0)
-        top=2.05*1.293*(1-.956*phase(f,37,HIT))
+        top=ROOF*(1-.956*phase(f,60,HIT))
         report['shoe_to_hotel_'+str(f)]=float(sole[1]-top)
         assert abs(sole[1]-top)<.048 and abs(sole[0]-CENTER)<.001
-    # Check the car has already crossed behind the lens at impact.
-    assert car_z(37)-.66>6.8
-    report['taxi_z']=car_z(37)
-    for f in (101,119,126,135):
-        m,a,t,s=tower_hand(f)
-        roof=point(t@T(0,-1.82+.86*s,0)@Z(7*s),0,3.15*.573*(1-.48*s),0)
-        gap=np.linalg.norm(roof-point(a,0,-1,0))
-        report['roof_to_palm_'+str(f)]=float(gap)
-        assert gap<.143
-    for f in (406,445):
-        m,q,hand,a,b=assembly(f)
-        assert np.linalg.norm(point(q,0,-1,0)-hand)<.004 and hand[1]>BASE+.54
-        assert assembly(f+10)[2][1]>hand[1]+.28
-        report['assembly_anchor_'+str(f)]=hand.tolist()
+    assert car_z(60)-.66>6.8
+    report['taxi_z']=car_z(60)
+    for f in range(108,145):
+        m,arms,t,w,k=tower_hand(f)
+        for i,sign in enumerate((-1,1)):
+            inner=point(arms[i],-sign*.49,-1,0)
+            gap=float(np.linalg.norm(inner-point(t,sign*w,0,0)))
+            assert gap<.001
+        if f in (108,120,127,135,144):report['tower_width_'+str(f)]=float(2*w)
+    assert report['tower_width_135'] < .4*report['tower_width_120']
+    for start,lock,stop in ((376,406,420),(420,445,458)):
+        for f in range(start,stop):
+            m,q,hand,a,b=assembly(f)
+            assert np.linalg.norm(point(q,0,-1,-.48)-hand)<.001
+            peg=point(prop_pose(f),0,ROOF if lock==406 else CROWN,0)
+            if f<=lock:assert np.linalg.norm(peg-hand)<.001
+            else:assert hand[1]+.001>=peg[1]
+        assert assembly(lock+10)[2][1]>peg[1]+.28
+        report['assembly_anchor_'+str(lock)]=peg.tolist()
+    assert np.allclose(prop_pose(419),T(0,BASE,0)@S(RATIO)@T(CENTER,0,-.66))
+    assert np.allclose(prop_pose(457),mount(CHASSIS))
+    assert np.allclose(point(tube(mount(CHASSIS),0,0)),point(tube(mount(CHASSIS),51,0)))
     assert [f for f in range(LOAD,REVEAL) if screens(f)[1]==99][0]<=CLICK
     report['clicked_frames']=REVEAL-CLICK
     report['first_million']=next(f for f in range(REVEAL,953) if screens(f)[0]>1000000)

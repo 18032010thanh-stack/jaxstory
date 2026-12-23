@@ -25,7 +25,8 @@ def check(root):
     counts=[screens(f)[0] for f in range(REVEAL,END)]
     assert all(a<b for a,b in zip(counts,counts[1:])) and counts[0]<1000000<counts[-1]
     assert screens(952)[0]>1000000 and audio['peak']<.89
-    assert {('horn',4),('box',39),('boom',45),('chirp',256),('thump',406),('tap_2',445),
+    opening={('box',39),('boom',45)} if root.name=='ep05_v1' else {('box',61),('boom',69),('box',121),('box',126)}
+    assert opening|{('horn',4),('chirp',256),('thump',406),('tap_2',445),
             ('boom',569),('launch',668),('pop',693),('squeak',696),('snap',1104)}<={(c['clip'],c['frame']) for c in cues}
     assert len(CUTS)==27 and all(b>a for a,b in zip(CUTS,CUTS[1:]))
     assert min(v for f,v in audio['sections'])>-39

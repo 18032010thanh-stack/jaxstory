@@ -159,7 +159,7 @@ def giant(f):
 HOTEL_POS=T(CENTER*RATIO,BASE,-.66*RATIO)@S(RATIO)
 ROOF=2.65
 TOY_SCALE=.496
-CHASSIS=T(-.133,BASE+.022,-.659)@S(TOY_SCALE)
+CHASSIS=T(-.076,BASE+.022,-.659)@S(TOY_SCALE)
 def assembly(f):
     setting=f<420
     target=point(HOTEL_POS,0,ROOF,0) if setting else point(mount(CHASSIS),0,CROWN,0)
@@ -167,11 +167,12 @@ def assembly(f):
     b=phase(f,407,419) if setting else phase(f,446,457)
     # Take the front bottom edge of the palm as contact. Solve the kneeling pose
     # backwards from the destination, not from the middle of Jax's arm.
-    angle=33+28*(1-a)+34*b if setting else 24+27*(1-a)+36*b
+    angle=33+34*(1-a)+36*b if setting else 24+39*(1-a)+31*b
     lock=33 if setting else 24
     def contact(angle):
         return point(arm(I,1,angle,29),0,-1.,-.48)
     origin=target-contact(lock)
+    if not setting:origin+=np.array([-.068,0.,-.51])*(1-a+b)
     p=contact(angle)+origin
     m=T(*origin)
     return m,arm(m,1,angle,29),p,a,b
@@ -201,11 +202,11 @@ def bench(f,u):
             tread(CHASSIS)
             barrel(prop_pose(f))
             paper(T(-.96,.304,-.178)@Z(90)@S(.47))
-            camera((-.224,1.23-.35*a+.18*b,-.574),2.23-.497*u,-24,13+6*u,0,.81)
+            camera((-.143,1.11-.26*a+.15*b,-.621),2.48-.294*u,-67,3+3*u,0,.872)
     else:
         # A practical low-angle camera and a miniature actor on the real board.
         z=-.659+1.551*u
-        q=T(-.133,BASE+.022,z)@S(TOY_SCALE)
+        q=T(-.076,BASE+.022,z)@S(TOY_SCALE)
         toy(q)
         tiny_jax(q,'smile',(93,118+22*sin(.4*f)))
         m=T(-2.37,2.02,-1.672+1.551*u)
@@ -280,7 +281,7 @@ def rocket(f,u):
         if z<=0:continue
         w=(.12+.05*sin(i*24))*(1-i/17)
         ball(T(*path(z)),w,w,w,'fff0b3')
-    camera((0,3.18+9.12*u,1.31-5.67*u),6.41-.93*u,7,-17,0,.83)
+    camera((0,3.18+9.12*u,1.31-5.67*u),6.21-.83*u,14-10*u,-15,0,.84)
     return render()
 
 def payoff(f,u):
@@ -334,28 +335,37 @@ def audience_screen(f):
     if 'view05' in texs:texs.pop('view05').release()
     texture('view05',page)
 
+def viewer_phone(p,w,shot):
+    # Full-bleed emissive video inside a narrow bezel. Only the back has lenses.
+    m=p@S(w)
+    box(m,1,1.88,.086,'121524')
+    box(m@T(0,0,-.048),.952,1.83,.021,'455468')
+    for x in (-.31,-.111):cyl(m@T(x,.734,-.075)@X(90),.154,.064,.154,'10121f')
+    flat(m@T(0,0,.047),.944,1.795,shot)
+
 def crowd(f,u):
-    for j,(who,x) in enumerate([('n',-3.36),('k',3.36),('c',0)]):
-        lag=(6,10,0)[j]
+    for j,(who,x) in enumerate([('n',-3.42),('k',3.42),('c',0)]):
+        lag=(6,9,0)[j]
         s=phase(f,736+lag,750+lag)
         w=s*sin((f+lag)*.51)
         m=T(x,3.023+.073*w,(-1.61 if x else .41))@Y(-x*6)
         a=74+4*sin(f*.19+j)+11*s
         show=phase(f,736+lag,750+lag)
-        hand=arm(m,-1,a,29)
-        q=hand@T(0,-1.017,0)@X(a)@Y(-29)@T(.083,.16,.179)
+        side=1 if x>0 else -1
+        hand=arm(m,side,a,31)
+        q=hand@T(0,-1.017,0)@X(a)@Y(31*side)@T(-.083*side,.06,.196)
         # Hold the phone by its lower edge, turning the lit side towards camera.
         p=q@Y(169*(1-show)+7*sin(.29*f+j)*s)@X(-5)@Z(-4+8*w)
-        actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=-13+13*s-4*x*s,
-              nod=18-26*s+7*w,arm_pose={0:hand},arms=(a,18+98*s+19*w),out=(0,14))
-        phone(p,mode='off',w=.907)
-        flat(p@T(0,0,.042),.851,1.631,'view05')
+        other=arm(m,-side,26+72*s+14*w,-8)
+        actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=side*13*(1-s)-4*x*s,
+              nod=18-26*s+7*w,arm_pose={0:hand,1:other} if side<0 else {0:other,1:hand})
+        viewer_phone(p,.967,'view05')
         if who=='c':anchor=p[:3,3]
     if f<740:
-        camera(anchor,1.118+.38*phase(f,730,740),177,5,0,.63)
+        camera(anchor,1.067+.17*phase(f,730,740),167,4,0,1.479)
     else:
         r=phase(f,739,765)
-        camera((-.34+.34*r,4.066-.246*r,.858),3.79+6.44*r+.13*u,0,1,0,1.14)
+        camera((-.34+.34*r,4.066-.246*r,.531),4.06+6.83*r+.18*u,0,1,0,1.383)
 
 def feed(f,u):
     m=T(0,3.031,.88)
@@ -363,8 +373,7 @@ def feed(f,u):
     q=arm(m,1,a,39)
     actor('k',m,'laugh',arm_pose={1:q},sit=False,arms=(57,0),nod=4+6*sin(.45*f))
     p=q@T(0,-1.08,0)@X(a)@Y(39)@T(.02,.036,.17)
-    phone(p,mode='off',w=1.21)
-    flat(p@T(0,0,.059),1.129,2.165,'poster05')
+    viewer_phone(p,1.21,'poster05')
     camera(p[:3,3],2.29-.54*u,-7,0,0,.67)
 
 def results(f,u):

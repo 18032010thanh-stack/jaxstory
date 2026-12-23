@@ -217,6 +217,7 @@ def board():
         for d in [-1,1]:box(T(s*3.94,.226,d*2.73)@Y(45*s*d),1.12,.016,.392,'ffe591')
 
 def model(f,broken=True,cut=False):
+    """True shows the wreck, False seats the intact hotel, None clears its lot for assembly."""
     board()
     root=T(0,BASE,0)@S(RATIO)
     skyline(root,False,cut)
@@ -229,8 +230,8 @@ def model(f,broken=True,cut=False):
         if not cut:exterior(root@T(4.091*side,0,-5.01),3.32,6.54,3.46,side%4)
     for j in range(-5,6):box(root@T(j*.22,.065,1.69),.14,.006,.56,'eee9db','',0,False)
     if broken:wreck(root,max(74,f))
-    elif broken==False:wreck(root,0)
-    traffic(root,62)
+    elif broken is False:wreck(root,0)
+    if broken:traffic(root,62)
     return root
 
 def recorder():
