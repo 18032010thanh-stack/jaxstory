@@ -41,29 +41,33 @@ def burst(f,key,duration,db):
    y+=np.sin((440+rng.uniform(70,800)+1450*d)*d*2*np.pi)*np.exp(-d*42)
  else:y*=.6+.4*np.sin(t*105)
  sound(f,key,db,source=y*env)
-for f,key in [(0,'laugh_teasing'),(17,'giggle'),(34,'whimper'),(57,'laugh_mocking'),(83,'startle'),
-              (98,'choke_up'),(119,'laugh_group'),(145,'sniff'),(178,'grunt'),(211,'laugh_light'),
-              (258,'inhale'),(274,'panic'),(315,'sigh'),(352,'oh'),(405,'surprise'),(437,'chuckle'),
-              (493,'laugh_joy'),(546,'disappointed'),(593,'gasp'),(620,'startle'),(660,'laugh_short'),
+for f,key in [(0,'laugh_teasing'),(20,'whimper'),(45,'giggle'),(65,'laugh_mocking'),(88,'startle'),
+              (99,'laugh_group'),(126,'choke_up'),(145,'sniff'),(178,'grunt'),(211,'laugh_light'),
+              (258,'inhale'),(274,'panic'),(338,'sigh'),(376,'oh'),(433,'chuckle'),
+              (486,'disappointed'),(531,'startle'),(548,'laugh_joy'),(592,'gasp'),(627,'startle'),(660,'laugh_short'),
               (740,'relieved'),(762,'giggle'),(796,'laugh_mocking'),(943,'laugh_confident'),(986,'shock'),
               (1011,'gasp'),(1052,'panic'),(1105,'laugh_joy')]:
  say(f,key,-17 if f!=0 else -15,.12*np.sin(f))
-for f,key,db in [(30,'flip',-22),(54,'raise_phone',-22),(76,'swipe',-21),(82,'hit',-14),(103,'drop',-16),
+for f,key,db in [(40,'raise_phone',-22),(52,'raise_phone',-22),(91,'swipe',-24),
                  (151,'brush',-23),(183,'boom',-18),(198,'wind',-19),(263,'puff',-15),(271,'grow',-15),
-                 (282,'wobble',-18),(348,'fall',-21),(384,'swipe',-22),(417,'pop',-17),(450,'wind',-21),
-                 (556,'swipe',-21),(589,'wobble',-18),(697,'tap_1',-16),(752,'wind',-19),
-                 (780,'raise_phone',-21),(819,'flip',-21),(848,'count_up',-20),(1029,'drop',-16),
+                 (282,'wobble',-18),(321,'flip',-22),(338,'thump',-18),(356,'flip',-22),(375,'pop',-18),(386,'swipe',-22),(450,'wind',-21),
+                 (556,'swipe',-21),(605,'wobble',-18),(697,'tap_1',-16),(752,'wind',-19),
+                 (758,'raise_phone',-21),(819,'flip',-21),(848,'count_up',-20),(1029,'drop',-16),
                  (1032,'drop',-17),(1045,'swipe',-18),(1091,'pop',-18)]:
  sound(f,key,db)
-for f in [452,487,522]:
- sound(f+3,'flip',-22)
- sound(f+34,'thump',-19)
-for f in [4,14,203,216,234,722,731,967,1093,1104,1114,1123,1130]:
+for f in range(396,427,6):
+ sound(f,'tap_1',-20+(f%4)*.5)
+for f in (463,510):sound(f,'flip',-20)
+sound(484,'thump',-17)
+sound(531,'hit',-19)
+sound(544,'thump',-18)
+for f in [55,67,203,216,375,427,546,722,731,967,1093,1104,1114,1123,1130]:
  chime(f,740+f%7*135,-23 if f!=967 else -16)
 for f in [137,145,153,760,769,779,789,1057,1063,1069,1075,1081,1087]:
  sound(f,'push_up',-26)
 burst(239,'slurp',.67,-24)
-burst(613,'splash',.96,-16)
+burst(585,'splash',.56,-20)
+burst(623,'splash',.76,-16)
 assert abs(len(lib['click_run'])/S-1.423)<.002
 sound(CLICK,'click_run',-14)
 sound(REVEAL,'reveal',-13)

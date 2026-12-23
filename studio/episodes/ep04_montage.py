@@ -61,16 +61,19 @@ def hangout(f,u):
             box(q@T(0,1.36,-.24),4.17,.45,6.29,'fff8f0')
             box(q@T(0,1.61,1.32),4.17,.19,3.22,'e87463' if s>0 else '6e6ddd')
             ball(q@T(0,1.74,-2.11),3.42,.53,1.59,'ffe2be')
-            sleep=phase(f,298+6*s,329+6*s) if f<346 else phase(f,581+14*s,629+14*s)
+            sleep=phase(f,312+4*s,337+4*s) if f<346 else phase(f,581+14*s,629+14*s)
             bob=.19*sin(f*.19+s)*(1-sleep)
             root=q@T(0,1.67+.64*sleep,-.52)@X(-84*sleep)@T(0,1.04+.06*bob,0)
             if f<311:
                 joy=phase(f,251,274) if s>0 else 0
-                a=52+14*joy+6*bob
+                a=52+14*joy+6*bob-23*phase(f,292,310)
                 actor(who,root,'happy' if s>0 else 'cool' if f<262 else 'sad',nod=7*bob-8*joy,arm_pose=pair(root,a))
-                pad(paired_phone(root,a))
+                hold=paired_phone(root,a)
+                drop=phase(f,293,310)
+                pos=hold[:3,3]*(1-drop)+np.array([2.17*s+s*.91,2.04,2.31])*drop
+                pad(T(*pos)@X(-7-66*drop))
             else:
-                actor(who,root,'shut' if sleep>.5 else 'laugh',arms=(32+32*bob,40-33*bob),sit=1-sleep,nod=2*bob)
+                actor(who,root,'shut' if sleep>.5 else 'laugh',arms=(32+22*bob,40-23*bob),sit=1-sleep,nod=2*bob)
                 pad(q@T(s*.91,2.04,2.31)@X(-73))
                 if sleep>.77:
                     for i in range(3):
@@ -130,7 +133,7 @@ def hot(f,m):
         ball(q,.48,.109,.21,'ffbf34')
     for i in range(13):
         prop('pepper',T(1.24+i%7*.28,2.52+.19*(i//7),1.42+.72*sin(i*5))@Y(47*i)@S(3.68))
-    flat(T(2.44,3.29,1.85),2.23,.51,sign('FIRE RAMEN','ca1e29','ffed8c'))
+    flat(T(2.44 if f<228 else 3.95,3.29,1.85),2.23,.51,sign('FIRE RAMEN','ca1e29','ffed8c'))
     grip=(hand@T(0,-1.51,0))[:3,3]
     lip=(h@T(0,-.244,.64))[:3,3]
     tip=np.array([-.22,3.47,1.8])*(1-lift)+(lip+[-.11,0,.11])*lift
@@ -200,9 +203,8 @@ def chop(f,m):
     # Six cuts. The leading edge advances by one slice per stroke.
     hits=range(396,427,6)
     tap=sum(1-phase(abs(f-k),0,3) for k in hits)
-    done=sum(f>=k for k in hits)
     win=phase(f,427,438)
-    hand=arm(m,1,103-26*tap-37*win,5)
+    hand=arm(m,1,103-23*tap-21*win,5)
     actor('j',m,'happy' if f>=432 else 'cool',sit=False,arm_pose={1:hand},
           arms=(32+91*win,0),turn=16*win,nod=13+3*tap-17*win)
     prop('cutting-board',T(.21,2.52,1.99)@S(3.94))
@@ -212,9 +214,9 @@ def chop(f,m):
     advance=sum(phase(f,k,k+5) for k in hits)
     for i in range(7):
         d=clamp(advance-i)
-        z=1.73-.194*i+.194*min(advance,i)+.53*d
-        q=T(.34-.48*d,3.06+.14*sin(pi*d)-.20*d,z)@Z(-31*d)@X(90-90*d)
-        if d==1:q=T(-.54+.61*(i%3),2.856,2.31+.63*(i//3))
+        z=1.73-.194*i+.194*min(advance,i)
+        pos=np.array([.34,3.06,z])*(1-d)+np.array([-.54+.61*(i%3),2.856,2.31+.63*(i//3)])*d
+        q=T(*pos)@T(0,.21*sin(pi*d),0)@X(90-90*d)
         cyl(q,.59,.19,.59,'287647')
         for s in (-1,1):cyl(q@T(0,.096*s,0),.49,.006,.49,'bde982')
     box(T(2.97,3.35,1.71),2.19,1.66,.21,'28223b')
@@ -222,7 +224,7 @@ def chop(f,m):
     flat(T(2.97,3.15,1.83),2.04,.48,sign('00:%05.2f'%(clamp((f-390)/36)*1.2),'211b32','ffdc69'))
 
 def launch(m,f):
-    a=56+57*phase(f,0,13)-80*phase(f,14,28)
+    a=83+31*phase(f,0,13)-80*phase(f,14,28)
     return arm(m,-1,a,5)
 
 def flip_pose(f):
@@ -323,12 +325,16 @@ def laptop(f,u):
     base=T(0,2.528,1.18)@Y(180)@S(6.75)
     prop('laptop',base@T(-.3,0,0))
     flat(base@T(0,.194,-.421)@X(-24),.56,.292,name)
-    a=74-22*phase(f,685,697)+22*phase(f,698,710)
+    for r in range(4):
+        for i in range(11):
+            box(T((i-5)*.298,2.706,2.28+r*.282),.265,.041,.245,'223340')
+    box(T(0,2.71,1.69),1.18,.035,.64,'415163')
+    a=78-24*phase(f,685,697)+24*phase(f,698,710)
     m=T(0,3.035+.012*sin(f*.142),0)
     actor('j',m,'sad' if f<656 else 'laugh' if f<681 else 'happy',nod=10+2*sin(f*.147),sit=False,
           arm_pose={0:arm(m,-1,a,16),1:arm(m,1,63,13)})
     if f>=681:box(T(0,5.51,11),24,11,.19,'bc7543','wood',2,False)
-    if f<681:camera((0,4.26,.31),3.78-.34*u,-10,7,0,.81)
+    if f<681:camera((0,4.26,.31),3.78-.34*u,-10,9,0,1.23)
     else:camera((.05,3.71,3.92),5.09-.37*phase(f,681,752),194,29,0,.93)
     out=render()
     texs.pop(name).release()
