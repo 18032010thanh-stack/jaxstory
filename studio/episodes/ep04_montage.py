@@ -62,12 +62,12 @@ def hangout(f,u):
             box(q@T(0,1.61,1.32),4.17,.19,3.22,'e87463' if s>0 else '6e6ddd')
             ball(q@T(0,1.74,-2.11),3.42,.53,1.59,'ffe2be')
             sleep=phase(f,298+6*s,329+6*s) if f<346 else phase(f,581+14*s,629+14*s)
-            bob=sin(f*.43+s)
+            bob=.19*sin(f*.19+s)*(1-sleep)
             root=q@T(0,1.67+.64*sleep,-.52)@X(-84*sleep)@T(0,1.04+.06*bob,0)
             if f<311:
                 joy=phase(f,251,274) if s>0 else 0
-                a=50+120*joy+7*bob
-                actor(who,root,'happy' if s>0 else 'cool' if f<262 else 'sad',nod=11*bob,arm_pose=pair(root,a))
+                a=52+14*joy+6*bob
+                actor(who,root,'happy' if s>0 else 'cool' if f<262 else 'sad',nod=7*bob-8*joy,arm_pose=pair(root,a))
                 pad(paired_phone(root,a))
             else:
                 actor(who,root,'shut' if sleep>.5 else 'laugh',arms=(32+32*bob,40-33*bob),sit=1-sleep,nod=2*bob)
@@ -75,7 +75,7 @@ def hangout(f,u):
                 if sleep>.77:
                     for i in range(3):
                         flat(q@T(.61*i-1,3.17+.32*i+.12*sin(t*6),-1.74),1.86,.44,sign('Z','182654','ffde64'))
-        camera((0,3.46-.55*phase(f,294,345) if f<346 else 3.23,-.21),10.77-.86*u,-6+13*u,8+20*(phase(f,310,346) if f<346 else phase(f,600,660)),2*sin(t*4),.82)
+        camera((0,3.46-.55*phase(f,294,345) if f<346 else 3.23,-.21),10.08,0,8+18*(phase(f,297,344) if f<346 else phase(f,585,638)),0,.78)
     else:
         garden()
         for s in [-1,1]:tree(s*7,17,1.24)
@@ -83,23 +83,23 @@ def hangout(f,u):
             box(T(0,1.48,21),9,.39,2.77,'bc663e','wood',2)
             for x in [-3.7,3.7]:box(T(x,.69,21),.41,1.51,2.57,'13496b')
             for s,who in [(-1,'b'),(1,'a')]:
-                m=T(s*2.22,2.74+.077*sin(t*11+s),21)@Y(-s*16)
-                a=63+4*sin(t*6+s)
-                actor(who,m,'laugh',arm_pose=pair(m,a),nod=5*sin(t*9))
+                m=T(s*2.22,2.74+.017*sin(t*5+s),21)@Y(-s*16)
+                a=62+1.5*sin(t*5+s)
+                actor(who,m,'laugh',arm_pose=pair(m,a),nod=3*sin(t*4))
                 display(paired_phone(m,a),100 if s<0 else 1000,CAST[who])
-            camera((0,3.74,21),10.52-1.04*u,6-11*u,6,2-4*u,.79)
+            camera((0,3.74,21),9.18,0,6,0,.79)
         else:
             base=T(0,2.01,22)
             for s in [-1,1]:
                 box(T(0,1,22+s*.64),.64,2,.31,'007cbb')
-            beam=base@Z(17*sin((f-452)*pi/28))
+            beam=base@Z(12*sin((f-452)*pi/40))
             box(beam,11.2,.32,1.07,'f6433e')
             cyl(base@X(90),.57,1.71,.57,'ffb332')
             for s,who in [(-1,'b'),(1,'a')]:
                 q=beam@T(s*4.21,.16,0)@Y(-s*72)
                 box(q@T(0,.15,0),2.61,.29,1.86,'ffd446')
-                actor(who,q@T(0,1.34,0),'laugh',arms=(60+20*sin(t*7),118+22*sin(t*7)),roll=8*sin(t*6))
-            camera((0,3.19,22),13.64-.87*u,6-12*u,4,-3*sin(t*4),.96)
+                actor(who,q@T(0,1.34,0),'laugh',arms=(45+7*sin(t*4),77+11*sin(t*4)),roll=1.8*sin(t*6))
+            camera((0,3.19,22),12.49,1,4,0,.88)
     return render()[480:1440].copy()
 
 
@@ -116,20 +116,20 @@ def hot(f,m):
     t=f/30
     lift=phase(f,219,249)
     slurp=phase(f,246,264)
-    burn=phase(f,261,273)
-    flick=sin(t*23)*burn
+    burn=phase(f,267,279)
+    flick=sin((f-267)*.42)*burn*(1-phase(f,282,301))
     a=70+42*lift-72*burn
     hand=arm(m,-1,a,23)
     h=actor('j',m,'yum' if f<228 else 'wow' if f<258 else 'shut' if f<267 else 'panic',
-            nod=11-15*lift+5*flick,roll=flick*5,tear=burn,sit=False,
-            arms=(a,38+114*burn+19*flick),arm_pose={0:hand})
+            turn=-16*burn,nod=11-15*lift+4*flick,roll=flick*2,tear=burn,sit=False,
+            arms=(a,38+95*burn+6*flick),arm_pose={0:hand})
     prop('bowl',T(0,2.52,1.86)@S(3.48))
     cyl(T(0,3.25,1.86),1.69,.07,1.69,'d42f0b')
     for i in range(13):
         q=T(0,3.32,1.86)@Y(i*137)@T(.55,0,0)
         ball(q,.48,.109,.21,'ffbf34')
-    for i in range(7):
-        prop('pepper',T(1.42+i*.28,2.52,1.42+.72*sin(i*5))@Y(47*i)@S(3.15))
+    for i in range(13):
+        prop('pepper',T(1.24+i%7*.28,2.52+.19*(i//7),1.42+.72*sin(i*5))@Y(47*i)@S(3.68))
     flat(T(2.44,3.29,1.85),2.23,.51,sign('FIRE RAMEN','ca1e29','ffed8c'))
     grip=(hand@T(0,-1.51,0))[:3,3]
     lip=(h@T(0,-.244,.64))[:3,3]
@@ -149,89 +149,161 @@ def hot(f,m):
                 link(start,end,.028,'ffce55')
                 start=end
     if burn:
-        puff=burn*(1+.081*sin(t*24))
-        base=h@T(0,-.256,.607)@X(33+7*flick)
+        puff=burn*(1+.12*sin(pi*phase(f,268,289)))
+        base=h@T(0,-.256,.607)@X(23+3*flick)
         ball(base@T(0,0,.29*puff),.31*puff,.27*puff,.8*puff,'dc1b40')
-        tongue=base@T(0,-.07*puff,.74*puff)@X(29)
-        ball(tongue,.79*puff,.41*puff,1.18*puff,'ff3752')
+        tongue=base@T(0,-.08*puff,.74*puff)@X(21)
+        ball(tongue,.64*puff,.305*puff,1.26*puff,'ff3752')
         for j in range(9):
             a=j/9
-            ball(tongue@T(0,.204*puff*cos(a),.59*puff*sin(a)),.024*puff,.017*puff,.093*puff,'c91d42')
+            ball(tongue@T(0,.153*puff*cos(a),.54*puff*sin(a)),.024*puff,.017*puff,.093*puff,'c91d42')
         ball(tongue@T(.20*puff,.127*puff,.343*puff),.17*puff,.09*puff,.1*puff,'ffb1ac')
         for s in [-1,1]:
+            ball(h@T(s*.36,-.16,.49)@Y(s*35),.29*burn,.13*burn,.066,'f6583d')
             for i in range(5):
                 u=(t*3+i*.2)%1
                 p=h@T(s*(.64+.55*u),.05+u,.11)
                 ball(p,.21*(1-u),.27*(1-u),.24*(1-u),'fff7ce')
 
-def stunt(f,m):
-    t=f/30
-    if f<385:
-        actor('j',m,'panic',turn=18*sin(t*9),nod=-14,arms=(98+39*sin(t*9),98-39*sin(t*9)),sit=False)
-        for i in range(5):
-            u=((f-311)/43+i/5)%1
-            prop('orange',T((u-.5)*3.3,3.36+10*u*(1-u),1.37+.18*cos(i))@Y(i*134)@S(4.39))
-        for i in range(16):
-            prop('orange',T((-1)**i*(1.39+.45*(i%7)),2.52,1.13+i%4*.72)@S(4.3))
-    elif f<452:
-        lift=phase(f,399,425)
-        actor('j',m,'wow' if lift<.9 else 'happy',arms=(73+59*lift,73+59*lift),sit=False,nod=12-23*lift)
-        for s in [-1,1]:
-            box(T(s*1.22,3.11,1.94),.1,1.18,1.87,'bd803f')
-            box(T(s*1.22,3.7,1.94)@Z(-s*(89+48*lift))@T(0,.57,0),.09,1.14,1.85,'edb77c')
-            box(T(0,3.09,1.94+s*.92),2.5,1.14,.1,'e1a05c')
-        flat(T(0,3.13,2.928),2,.46,sign('MYSTERY BOX','422757','fff690'))
-        prop('soda-bottle',T(.06,2.64+2.77*lift,1.99)@Y(t*280)@Z(7*sin(t*10))@S(3.1))
-    elif f<556:
-        k=f-452
-        attempt=min(2,k//35)
-        dt=(k-35*attempt)/35
-        a=74+46*sin(2*pi*dt)
-        actor('j',m,'cool' if dt<.57 else 'panic',sit=False,arms=(a,58+29*sin(t*8)),turn=-8+20*dt,nod=-12*sin(dt*pi)+12*dt)
-        q=T(-1.55+2.41*dt,3.29+2.47*4*dt*(1-dt)-.48*dt,1.55)
-        prop('soda-bottle',q@Z(-450*dt)@S(2.91)@T(0,-.29,0))
-        for i in range(attempt):
-            prop('soda-bottle',T(1.73,2.789,2.09+i*.7)@Z(-90)@S(2.91)@T(0,-.29,0))
-        box(T(2.81,3.98,1.35),2.38,1.58,.24,'2b1339')
-        flat(T(2.81,4.24,1.48),2.26,.52,sign('TRY '+str(45+attempt),'ff2c45','ffffff'))
-        flat(T(2.81,3.69,1.48),2.26,.52,sign('00:%05.2f'%(dt*1.17),'221639','74f7ed'))
-    else:
-        jump=clamp((f-588)/28)
-        splash=phase(f,612,623)
-        h=actor('j',m,'happy' if f<587 else 'wow' if f<614 else 'panic',arms=(71+84*splash,71+79*splash),
-               sit=False,nod=13-18*sin(pi*jump)-11*splash,roll=7*sin(12*t)*splash)
-        cyl(h@T(0,1.03,0),1.58,.84,1.58,'fff9e8')
-        for i in (-1,0,1):ball(h@T(i*.53,1.47,0),1.13,.83,1.67,'fffdf2')
-        q=T(0,2.52,1.92)
-        prop('bowl',q@S(4.72))
-        cyl(q@T(0,1,0),2.25,.067,2.25,'47cdff')
-        prop('fish',q@T(.31*sin(t*12),.83+1.78*sin(pi*jump),0)@Z(19*sin(t*21))@Y(81+365*jump)@S(2.94))
-        for i in range(52):
-            z=(f-610-i%7)/30
-            if z<=0:continue
-            y=3.52+(7+5*sin(i*13))*z-13*z*z
-            if y>2.54:
-                ball(T(.86*cos(i)+z*5*sin(43*i),y,1.8+z*(i%9-4)),.17,.28,.2,'53c5ff')
+def fruit(f):
+    # One miss on the rim, then a clean bucket. The pot stays put.
+    second=f>=346
+    start=346 if second else 311
+    r=start+10
+    throw=phase(f,start+2,r+2)
+    relax=phase(f,r+2,r+14)
+    x=-1.84
+    m=T(x,3.025,0)@Y(16)
+    a=57+54*throw-63*relax
+    hand=arm(m,1,a,-6)
+    reaction=phase(f,r+16,r+23)
+    actor('j',m,('happy' if second else 'sad') if reaction>.3 else 'cool',sit=False,
+          turn=11+19*throw,nod=-12*sin(pi*phase(f,r,r+17))+7*reaction,
+          arms=(18+119*reaction*second,0),arm_pose={1:hand})
+    prop('pot',T(2.58,2.52,1.82)@Y(90)@S(3.28))
+    flat(T(2.59,3.03,2.93),1.54,.37,sign('1 / 2' if f>=375 else '0 / 2','123343','ffca37'))
+    for i in range(8):
+        prop('orange',T(-1.6+(i%4)*.74,2.52,2.25+(i//4)*.72)@S(4.18))
+    def release(k):
+        aa=57+54*phase(k,start+2,r+2)
+        return (arm(m,1,aa,-6)@T(0,-1.35,0))[:3,3]
+    t=clamp((f-r)/17)
+    dest=np.array([2.58 if second else 1.53,3.95,1.82])
+    pos=release(min(f,r))*(1-t)+dest*t+[0,7.3*t*(1-t),0]
+    if f>r+17:
+        v=clamp((f-r-17)/9)
+        pos+=np.array([0 if second else -1.14,(-1.06*v*v if second else .67*v-1.73*v*v),.13*v])
+    prop('orange',T(*pos)@Y(295*t)@S(4.25)@T(0,-.084,0))
+    if second:prop('orange',T(.39,2.52,1.95)@S(4.25))
+
+def chop(f,m):
+    # Six cuts. The leading edge advances by one slice per stroke.
+    hits=range(396,427,6)
+    tap=sum(1-phase(abs(f-k),0,3) for k in hits)
+    done=sum(f>=k for k in hits)
+    win=phase(f,427,438)
+    hand=arm(m,1,103-26*tap-37*win,5)
+    actor('j',m,'happy' if f>=432 else 'cool',sit=False,arm_pose={1:hand},
+          arms=(32+91*win,0),turn=16*win,nod=13+3*tap-17*win)
+    prop('cutting-board',T(.21,2.52,1.99)@S(3.94))
+    # The Kenney mesh lies on its side, with the handle along positive X.
+    grip=(hand@T(0,-1.39,0))[:3,3]
+    prop('cooking-knife-chopping',T(*grip)@X(90)@S(3.1)@T(-.215,-.02,.044))
+    advance=sum(phase(f,k,k+5) for k in hits)
+    for i in range(7):
+        d=clamp(advance-i)
+        z=1.73-.194*i+.194*min(advance,i)+.53*d
+        q=T(.34-.48*d,3.06+.14*sin(pi*d)-.20*d,z)@Z(-31*d)@X(90-90*d)
+        if d==1:q=T(-.54+.61*(i%3),2.856,2.31+.63*(i//3))
+        cyl(q,.59,.19,.59,'287647')
+        for s in (-1,1):cyl(q@T(0,.096*s,0),.49,.006,.49,'bde982')
+    box(T(2.97,3.35,1.71),2.19,1.66,.21,'28223b')
+    flat(T(2.97,3.79,1.83),2.06,.48,sign('6 SLICES' if f<426 else 'DONE!','ce2845' if f<426 else '00975f','ffffff'))
+    flat(T(2.97,3.15,1.83),2.04,.48,sign('00:%05.2f'%(clamp((f-390)/36)*1.2),'211b32','ffdc69'))
+
+def launch(m,f):
+    a=56+57*phase(f,0,13)-80*phase(f,14,28)
+    return arm(m,-1,a,5)
+
+def flip_pose(f):
+    second=f>=499
+    k=f-(499 if second else 452)
+    m=T(0,3.02,0)
+    start=(launch(m,min(11,k))@T(0,-1.33,0))[:3,3]
+    t=clamp((k-11)/21)
+    if not second:
+        pos=start*(1-t)+np.array([1.24,2.81,1.76])*t+[0,9.15*t*(1-t),0]
+        after=clamp((k-32)/9)
+        return pos+[.42*after,.17*sin(pi*after),0],-450*t
+    # The tilted base clips the hair. The last quarter turn ends upright.
+    apex=np.array([.24,5.94,.62])
+    pos=start*(1-t)+apex*t+[0,5.48*t*(1-t),0]
+    v=clamp((k-32)/13)
+    pos=pos*(1-v)+np.array([1.04,3.353,1.94])*v+[0,1.39*v*(1-v),0]
+    return pos,-284*t-76*v
+
+def bottle(f):
+    k=f-(499 if f>=499 else 452)
+    m=T(0,3.02,0)
+    hit=phase(f,530,535)*(1-phase(f,537,544))
+    smile=phase(f,544,551)
+    face='cool' if k<28 else 'sad' if f<499 else 'shut' if f<537 else 'wow' if f<548 else 'happy'
+    actor('j',m,face,sit=False,turn=-9+21*phase(k,9,32),nod=-15*sin(pi*phase(k,9,34))+14*hit+6*phase(k,33,44),
+          arm_pose={0:launch(m,k)},arms=(0,21+113*hit+122*smile))
+    pos,angle=flip_pose(f)
+    prop('soda-bottle',T(*pos)@Z(angle)@S(2.87)@T(0,-.29,0))
+    if f>=499:prop('soda-bottle',T(2.25,2.785,2.69)@Z(-90)@S(2.87)@T(0,-.29,0))
+    flat(T(3.06,4.02,1.46),2.22,.59,sign('TRY 46' if f<499 else 'TRY 47','d82f3f','ffffff'))
+    if f>=544:flat(T(3.06,3.38,1.46),2.15,.51,sign('LANDED!','00995f','fff5bf'))
+
+def chef(f,m):
+    rise=phase(f,579,605)
+    flop=phase(f,610,630)
+    startle=phase(f,591,607)
+    h=actor('j',m,'happy' if f<583 else 'wow' if f<605 else 'panic' if f<629 else 'shut',
+            arms=(54+70*startle,56+73*startle),sit=False,nod=9-18*rise+26*flop,roll=6*flop)
+    cyl(h@T(0,.95,0),1.5,.68,1.5,'fff9e8')
+    for i in (-1,0,1):ball(h@T(i*.46,1.27,0),1.06,.66,1.43,'fffdf2')
+    q=T(0,2.52,1.92)
+    prop('bowl',q@S(4.72))
+    cyl(q@T(0,1,0),2.25,.067,2.25,'47cdff')
+    swim=np.array([.13*sin(f*.26),3.36,1.94])
+    brim=(h@T(.27,.82,.81))[:3,3]
+    fish=swim*(1-rise)+brim*rise+[.63*sin(rise*pi),1.47*sin(rise*pi),0]
+    fish=fish*(1-flop)+swim*flop
+    prop('fish',T(*fish)@Z(13*sin(f*.51)+35*rise)@Y(81+180*rise)@S(2.98)@T(0,-.15,0))
+    for i in range(48):
+        z=(f-585-i%7)/30 if f<621 else (f-623-i%6)/30
+        if z<=0:continue
+        y=3.52+(7+4*sin(i*13))*z-13*z*z
+        if y>2.54:ball(T(.7*cos(i)+z*4*sin(43*i),y,1.8+z*(i%9-4)),.12,.24,.12,'53c5ff')
 
 def filming(f,u):
     kitchen()
     tripod()
-    m=T(0,3.04+.043*sin(f*.44),0)
-    if f<311:hot(f,m)
-    else:stunt(f,m)
-    if f<228:camera((0,3.98,1.28),8.7-1.28*u,8-12*u,10,2,.81)
-    elif f<264:camera((0,4.11,.88),4.62-1.02*u,-24+17*u,13-8*u,-4+6*u,.83)
-    elif f<311:camera((0,4.33,.91),3.72-.84*u,5+21*u,2-7*u,4*sin(f*.23),.89)
-    elif f<385:camera((0,4.3,1.33),8.75-.56*u,15-30*phase(f,311,385),7,-3+6*u,.81)
-    elif f<452:camera((0,4.57,1.47),8.76-1.13*u,-11+22*phase(f,385,452),8,3-6*u,.91)
-    elif f<556:camera((.44,4.25,1.09),8.62-.48*u,5-11*phase(f,452,556),7,2*sin(f*.13),.77)
-    else:camera((0,4.39,1.21),8.28-2.35*phase(f,556,642),17-21*phase(f,556,642),9-7*u,-3+5*u,.82)
+    m=T(0,3.04+.011*sin(f*.15),0)
+    if f<311:
+        hot(f,m)
+        if f<228:camera((0,4.03,1.24),8.07-.36*u,0,10,0,.77)
+        elif f<264:camera((0,4.09,.98),4.96-.32*u,-7,11,0,.76)
+        else:camera((0,4.24,.92),4.38-.37*u,17,3,0,.74)
+    elif f<385:
+        fruit(f)
+        camera((.01,4.22,1.28),8.92-.31*phase(f,311,385),0,6,0,.74)
+    elif f<452:
+        chop(f,m)
+        camera((.44,3.89,1.33),8.12-.36*phase(f,385,452),0,14,0,.73)
+    elif f<556:
+        bottle(f)
+        camera((.16,4.39,1.15),8.91-.38*phase(f,452,556),0,6,0,.75)
+    else:
+        chef(f,m)
+        camera((0,4.46,1.21),8.15-1.32*phase(f,588,620),0,8,0,.79)
     return render()[480:1440].copy()
-
 
 @lru_cache(None)
 def clip():
-    return Image.fromarray(filming(287,.6)).resize((548,487))
+    return Image.fromarray(filming(607,.6)).resize((548,487))
 
 def laptop(f,u):
     img=clip()
@@ -251,13 +323,13 @@ def laptop(f,u):
     base=T(0,2.528,1.18)@Y(180)@S(6.75)
     prop('laptop',base@T(-.3,0,0))
     flat(base@T(0,.194,-.421)@X(-24),.56,.292,name)
-    a=80-25*phase(f,686,701)+25*phase(f,702,716)
-    m=T(0,3.055+.044*sin(f*.42),0)
-    actor('j',m,'sad' if f<656 else 'laugh' if f<681 else 'happy',nod=12+6*sin(f*.47),sit=False,
+    a=74-22*phase(f,685,697)+22*phase(f,698,710)
+    m=T(0,3.035+.012*sin(f*.142),0)
+    actor('j',m,'sad' if f<656 else 'laugh' if f<681 else 'happy',nod=10+2*sin(f*.147),sit=False,
           arm_pose={0:arm(m,-1,a,16),1:arm(m,1,63,13)})
     if f>=681:box(T(0,5.51,11),24,11,.19,'bc7543','wood',2,False)
-    if f<681:camera((0,4.26,.31),3.82-.84*u,-23+12*u,10,-3+6*u,.81)
-    else:camera((.05,3.71,3.92),5.09-.37*phase(f,681,752),201-3*phase(f,681,752),32,1,.93)
+    if f<681:camera((0,4.26,.31),3.78-.34*u,-10,7,0,.81)
+    else:camera((.05,3.71,3.92),5.09-.37*phase(f,681,752),194,29,0,.93)
     out=render()
     texs.pop(name).release()
     return out

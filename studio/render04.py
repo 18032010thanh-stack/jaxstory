@@ -29,7 +29,7 @@ def frame(f):
         for i,(word,c) in enumerate([('Go Jax!','#ee3654'),('I subscribed!','#2284de'),('Keep going!','#ae40f6'),('Love this!','#039d87')]):
             k=f-CLICK-6*i
             if k>=0:
-                stamp(im,comment(word,c),16 if i%2==0 else 702,398+172*(i%2)+255*(i//2)-int(k*3),phase(k,0,5))
+                stamp(im,comment(word,c),16 if i%2==0 else 702,218+122*(i%2)+190*(i//2)-int(k*3),phase(k,0,5))
     return im
 
 def finish(im,f):

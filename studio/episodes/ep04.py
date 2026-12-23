@@ -72,12 +72,12 @@ def bully(f,s):
     laugh=phase(f,88,100)*(1-phase(f,108,117))
     q=T(x,3.012+.064*abs(w),z)@Y(180+lean*(29 if s<0 else 43))@X(5*lean)
     angle=36+44*lift+2*w
-    outer=arm(q,s,angle,4)
-    point=arm(q,-s,25+51*poke+20*w,15*poke if s<0 else -12*poke)
+    outer=arm(q,-s,angle,16+13*lean)
+    point=arm(q,s,25+51*poke+20*w,15*poke if s<0 else -12*poke)
     # One brief mocking imitation before the pair bursts out laughing.
-    face='sad' if s<0 and 79<=f<96 else 'laugh' if f>=61 else 'cool' if s>0 else 'smile'
-    actor(who,q,face,sit=False,turn=10+13*lean,nod=4*poke-12*laugh+1.3*w,leg=30*w,
-          arm_pose={int(s>0):outer,int(s<0):point})
+    face='sad' if s<0 and 79<=f<96 else 'laugh' if f>=51 else 'cool' if s>0 else 'smile'
+    actor(who,q,face,sit=False,turn=9+22*lean,nod=4*poke-12*laugh+1.3*w,leg=30*w,
+          arm_pose={int(s<0):outer,int(s>0):point})
     phone(outer@T(0,-1.89,0)@X(angle)@Y(4*s),100 if s>0 else 1000,CAST[who],w=1.07)
 
 def opening(f,u):
@@ -85,19 +85,19 @@ def opening(f,u):
         flinch=phase(f,89,112)*(1-phase(f,150,178))
         lower=phase(f,118,151)
         resolve=phase(f,158,183)
-        m=T(JX,3.025-.09*flinch,0)@Y(18*phase(f,25,82)*(1-phase(f,125,156)))@X(6*flinch)
+        m=T(JX,3.025-.09*flinch,0)@Y(7*phase(f,25,82)*(1-phase(f,125,156)))@X(6*flinch)
         angle=68-31*lower+19*resolve
         mood='sad' if f<98 else 'cry' if f<162 else 'cool'
         actor('j',m,mood,sit=False,arm_pose=pair(m,angle),tear=phase(f,98,123)*(1-phase(f,146,166)),
-              nod=8+7*flinch-11*resolve,turn=12*phase(f,9,34)+16*phase(f,90,125)-28*phase(f,130,171))
+              nod=8+7*flinch-11*resolve,turn=8*phase(f,9,34)+9*phase(f,90,125)-17*phase(f,130,171))
         phone(paired_phone(m,angle),0,'Jax',w=1.052)
     if 25<=f<165:
         for s in (-1,1):bully(f,s)
     if f<25:camera((JX,3.68,.97),3.85-.29*u,0,3,0,.63)
-    elif f<43:camera((.72,3.57,4.54),8.98-.21*u,180,6,0,.69)
-    elif f<78:camera((2.26,3.58,taunt_pos(f,1)[1]-.81),8.48-.68*u,180,-4,0,.81)
-    elif f<120:camera((.54,3.28,2.43),10.06-.57*u,-54,4,0,.92)
-    elif f<165:camera((-1.18,3.52,0),7.42-1.59*u,1,3,0,.73)
+    elif f<43:camera((.19,3.57,4.54),10.76-.21*u,180,4,0,.51)
+    elif f<78:camera((2.26,3.58,taunt_pos(f,1)[1]-.81),8.84-.46*u,180,-4,0,.81)
+    elif f<120:camera((-.34,3.18,2.25),12.34-.55*u,-56,4,0,.71)
+    elif f<165:camera((-.31-.69*u,3.52,0),9.49-1.24*u,1,3,0,.73)
     else:camera((JX,4.25,.59),3.54-.57*u,1,-5,0,.73)
 
 
@@ -110,7 +110,7 @@ def showing(f,s):
     w=sin((f-750)*.303+s)*speed
     q=T(x,3.015+.063*abs(w),z)@Y(180+13*phase(f,784,818)-s*180*phase(f,1026,1053)-13*phase(f,1026,1053))
     angle=49+32*phase(f,751,771)-20*phase(f,990,1008)+2*w
-    return q,w,speed,angle,arm(q,s,angle,4)
+    return q,w,speed,angle,arm(q,-s,angle,15)
 
 def boast_phone(f,s):
     release=1010+(3 if s<0 else 0)
@@ -130,10 +130,10 @@ def ending(f,u):
             q,w,speed,a,b=showing(f,s)
             shock=phase(f,984,998)
             wave=phase(f,777,802)*(1-phase(f,814,838))
-            inner=arm(q,-s,22+78*wave+45*shock+27*w,5-12*wave)
-            if f>1013:b=arm(q,s,a+45*phase(f,1013,1036)-24*w,-8)
+            inner=arm(q,s,22+78*wave+45*shock+27*w,5-12*wave)
+            if f>1013:b=arm(q,-s,a+45*phase(f,1013,1036)-24*w,-8)
             actor(who,q,'panic' if f>=984 else 'laugh',turn=12-10*speed,nod=1.8*w-9*shock+8*phase(f,1008,1021),
-                  arm_pose={int(s>0):b,int(s<0):inner},sit=False,leg=34*w)
+                  arm_pose={int(s<0):b,int(s>0):inner},sit=False,leg=34*w)
             phone(boast_phone(f,s),1204 if who=='a' else 170,CAST[who],w=1.055)
     if 787<=f<984 or f>=1091:
         m=T(JX,3.025+.013*sin(.12*f),0)
@@ -148,14 +148,14 @@ def ending(f,u):
             actor('j',m,'wink' if 1100<=f<1120 else 'happy',turn=6*(1-phase(f,1090,1115)),
                   nod=-4*phase(f,938,959)+3*phase(f,1096,1113),arm_pose=pair(m,angle),sit=False)
             display(paired_phone(m,angle),n)
-    if f<787:camera((2.26,3.61,rival_pos(f,1)[1]-.97),8.29-.61*u,180,-2,0,.77)
-    elif f<819:camera((.76,3.46,2.99),9.87-.35*u,180,4,0,.74)
+    if f<787:camera((2.26,3.61,rival_pos(f,1)[1]-.97),8.84-.46*u,180,-2,0,.77)
+    elif f<819:camera((.24,3.46,2.99),10.77-.35*u,180,4,0,.59)
     elif f<848:camera((JX+.29,3.32,-.68),5.05-1.69*u,180,0,0,.68)
-    elif f<928:camera((JX+.43,2.79-.51*phase(f,849,883),-1.18),2.69-.83*ease(u*1.58),180,0,0,.55)
+    elif f<928:camera((JX+.12,2.79-.71*phase(f,849,883),-1.18),2.69-.67*ease(u*1.58),180,0,0,.55)
     elif f<951:camera((JX,3.16,1.55),1.83+.082*u,0,1,0,.58)
     elif f<984:camera((JX,3.83,1),3.49+1.08*u,6-11*u,-9,0,.71)
-    elif f<1010:camera((2.23,4.01,5.67),7.61-1.14*u,187,1,0,.81)
-    elif f<1045:camera((2.16,3.05-1.53*u,4.98),8.96,184,5-9*u,0,.9)
+    elif f<1010:camera((2.23,4.01,5.67),8.36-.46*u,187,1,0,.81)
+    elif f<1045:camera((2.16,3.05-1.53*u,4.98),10.06,184,5-9*u,0,.9)
     elif f<1091:camera((2.2,3.39,rival_pos(f,1)[1]),9.85,0,-3,0,.9)
     else:camera((JX,3.88,.89),3.95-.86*u,0,-4,0,.69)
 
