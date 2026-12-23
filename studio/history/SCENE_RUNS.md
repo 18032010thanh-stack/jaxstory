@@ -23,6 +23,7 @@ Elapsed time includes queue, runner setup, validation, cache and artifact upload
 | [51386815912](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51386815912) | preview | 74 | – | – | 8.55 | – | 37 |
 | [51387418971](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51387418971) | preview | 147 | – | – | 31.7 | – | 50 |
 | [51387886655](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51387886655) | preview | 97 | – | – | 24.73 | – | 48 |
+| [51388252822](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51388252822) | full | 1140 | 0 | 0 | 193.07 | 199.41 | 216 |
 
 The legacy patch reused source frames but re-encoded the entire picture. Scene builds copy unchanged H.264 streams. Failed and cancelled attempts are excluded from estimates.
 

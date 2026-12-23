@@ -6,7 +6,7 @@
 
 ## Current state
 
-EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). The [EP04 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3915ec765214bc2cf09f48461f314afac963c30f/JAX-EP04-Last-Take-1080p.mp4) awaits the user’s decision. Keep approved files immutable.
+EP03 V2.1 is approved. The user supplied reference EdpdK2ylPbA and requested [EP04 · Last Take](studio/episodes/ep04.md). The [EP04 V2 review MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/08d7f40ac579eea39c69671baf943fc85027d182/JAX-EP04-V2-Last-Take-1080p.mp4) supersedes the first cut and awaits feedback. The user requested a face-to-face confrontation, clearer challenges, minimal body bounce and mostly fixed framing or straight pushes. Keep approved files immutable.
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
