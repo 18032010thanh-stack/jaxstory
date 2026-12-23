@@ -40,7 +40,7 @@ def frame(f):
  w=sin(t*10)
  if i==0:
   party(t,.16+.68*ease(f/32)+.12*pulse,'happy' if f<37 else 'wow')
-  camera((0,6.48-.61*v,0),6.65-.47*v,4-7*v,2,2*sin(6*u))
+  camera((0,6.91-.16*v,0),6.65-.47*v,4-7*v,2,2*sin(6*u))
  elif i==1:
   q=ease((u-.1)/.48)
   party(t,.87+.13*sin(9*u)-.56*q,'shut' if u<.18 else 'wow' if u<.55 else 'sad',q)
@@ -69,32 +69,32 @@ def frame(f):
   for s,who in [(-1,'n'),(1,'c')]:
    stride=sin(15*t+s)*(1-.9*v)
    m=T(s*2.05,3.05+.18*abs(stride),-2.05+3.55*v)@Y(-9*s)
-   actor(who,m,'cool',arms=(20-46*stride,20+46*stride) if s<0 else (89,89),leg=33*stride,sit=False)
-   if s>0:award(m@T(0,.54,1.64)@Z(3*stride))
+   actor(who,m,'cool',arms=(20-46*stride,20+46*stride) if s<0 else (66,66),leg=33*stride,sit=False)
+   if s>0:award(m@T(0,-.11,1.64)@Z(3*stride)@S(.78))
   camera((.31+1.36*v,3.35+.41*v,.61),8.4-3.84*v,-5+12*v,5-7*v,3-4*v)
  elif i==10:
   jolt=ease((u-.66)/.19)
   m=T(.14*jolt,3.08+.05*w,0)@Z(-8*jolt)
-  actor('c',m,'wow' if u>.63 else 'smile',arms=(85-56*jolt,86+46*jolt),turn=18*w,sit=False)
-  award(T(0,3.48-.23*jolt,1.68+.64*jolt)@Z(5*w-19*jolt))
+  actor('c',m,'wow' if u>.63 else 'smile',arms=(66-46*jolt,68+48*jolt),turn=18*w,sit=False)
+  award(T(0,2.99-.22*jolt,1.68+.64*jolt)@Z(5*w-19*jolt)@S(.78))
   for s,who in [(-1,'b'),(1,'a')]:
    r=ease((u-(.07 if s>0 else 0))/.69)
    q=T(s*(5.44-3.16*r),3.07+.23*abs(w),2.49-.88*r)@Y(-s*43)
    actor(who,q,'laugh',arms=(116,116),leg=27*w*(1-r),sit=False)
-   phone(q@T(1.5*s,1.69,1.55)@Z(s*14),mode='off',w=.87)
-  camera((0,3.54+.47*v,1.2),7.53-1.73*v,3-5*v,10,2-6*jolt)
+   phone(q@T(1.17*s,1.39,1.58)@Z(s*14),mode='off',w=.87)
+  camera((0,3.54+.47*v,1.2),7.73-.45*v,3-5*v,10,2-6*jolt)
  elif i==11:
   # The award falls towards camera. The rescue enters from the left.
   travel=ease((u-.36)/.64)
   m=T(-4.6*(1-travel),1.55+.29*(1-travel),.54)@Z(20*(1-travel))
   actor('j',m,'panic',arms=(60,60),sit=True)
-  award(T(0,3.25-1.86*u*u,2.32-.34*u)@Z(-19+26*u))
-  camera((0,3.19-1.72*u*u,2.01),3.25+.38*v,-5+7*v,5,-4+7*v)
+  award(T(0,2.77-1.57*u*u,2.32-.34*u)@Z(-19+26*u)@S(.78))
+  camera((0,2.72-1.32*u*u,2.01),2.48+1.34*v,-5+7*v,5,-4+7*v)
  elif i==12:
   rise=ease((u-.22)/.76)
   m=T(0,1.55+1.51*rise,.54)@Z(3*w*(1-v))
   actor('j',m,'shut' if u<.15 else 'wow' if u<.56 else 'smile',nod=17-22*v,arms=(60+29*rise,60+29*rise),sit=1-rise)
-  award(m@T(0,-.16+.71*rise,1.44+.15*rise)@Z(7*(1-v)))
+  award(m@T(0,-.35+.52*rise,1.44+.15*rise)@Z(7*(1-v))@S(.78))
   camera((0,1.92+2.11*rise,1.52),3.72+.74*v,2+7*v,8-5*v)
  elif i==13:
   # The two sets of arms overlap during the handover.
@@ -102,8 +102,8 @@ def frame(f):
    reach=1-ease((u-.56)/.42) if s<0 else ease(u/.39)
    m=T(s*2.09,3.06+.035*w,0)@Y(-s*46)
    actor(who,m,'happy' if u>.52 else 'smile',turn=-s*13,nod=9*sin(pi*2*u),arms=(12+74*reach,12+74*reach),sit=False)
-  award(T(-.78+1.56*v,3.48+.18*sin(pi*u),1.65)@Y(20-40*v)@Z(5*w))
-  camera((0,3.69,.53),7.38-1.49*v,-9+18*v,6,-3+6*v)
+  award(T(-.78+1.56*v,3.19+.19*sin(pi*u),1.65)@Y(20-40*v)@Z(5*w)@S(.78))
+  camera((0,3.69,.53),7.59-.94*v,-9+18*v,6,-3+6*v)
  elif i==14:
   actor('c',T(0,3.08+.041*w,0),'happy',nod=14*sin(2*pi*u),turn=-22+21*v,arms=(16,18+121*v),sit=False)
   camera((0,4.48,.47),3.5-.82*v,8-6*v,0,-3+4*v)
@@ -137,5 +137,5 @@ def frame(f):
  else:
   launch=ease((f-1063)/8)
   party(t,.36+.56*ease(u*3)+.08*w,'wink' if f<1068 else 'happy')
-  camera((.07,4.29+1.72*launch,.38),4.43+2.49*launch-.34*v,-6+10*v,4-2*launch,-4+6*v)
+  camera((.07,4.76+1.32*launch,.38),6.47+.59*launch-.28*v,-6+10*v,4-2*launch,-4+6*v)
  return render()

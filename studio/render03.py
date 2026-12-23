@@ -9,7 +9,7 @@ def stamp(img,layer,x,y,alpha=1):
  bg[:]=bg+(fg.astype(np.float32)-bg)*(m*alpha)
 def heading():
  im=Image.new('RGBA',(W,142));p=ImageDraw.Draw(im)
- s='ONE MORE FOR 100!'
+ s='Will Jax hit 100 subs?'
  size=81
  while p.textlength(s,font(size))>W-96:size-=1
  for y,col,w in [(82,'#160e27',12),(73,'#ffffff',9)]:
@@ -30,7 +30,7 @@ def confetti(im,f):
  for k in range(145):
   t=(f-924)/30; x=rng.random()*1270-90+65*sin(4*t+k)
   y=-rng.random()*1430+t*rng.uniform(623,1471)
-  if y<-25 or y>1950 or (220<x<860 and 408<y<1240):continue
+  if y<-25 or y>1950 or (135<x<939 and 404<y<837) or (322<x<721 and 872<y<1550):continue
   box2=cv2.boxPoints(((x,y),(rng.random()*9+3,21),k*63+t*372))
   cv2.fillConvexPoly(im,np.int32(box2),ImageColor.getrgb('#'+COLORS[k%6]),cv2.LINE_AA)
 def finish(im,f):
@@ -50,9 +50,9 @@ def finish(im,f):
   rng=random.Random(93)
   for j in range(316):
    dt=(f-1068-rng.uniform(0,7))/30
-   x=764+dt*rng.uniform(-1630,1210)
-   y=1080-dt*rng.uniform(1140,3350)+1580*dt*dt
-   if dt<0 or (300<x<606 and 955<y<1340):continue
+   x=795+dt*rng.uniform(-1630,1210)
+   y=1320-dt*rng.uniform(1140,3350)+1580*dt*dt
+   if dt<0 or (300<x<606 and 955<y<1340) or (90<x<990 and 476<y<770):continue
    rect=cv2.boxPoints(((x,y),(rng.uniform(6,17),rng.uniform(22,52)),j*63+dt*461))
    cv2.fillConvexPoly(im,np.int32(rect),ImageColor.getrgb('#'+COLORS[j%6]),cv2.LINE_AA)
   confetti(im,f-144)
