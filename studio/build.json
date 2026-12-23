@@ -1,15 +1,7 @@
 {
   "spec": "ep04",
-  "mode": "preview",
+  "mode": "auto",
   "workers": 2,
-  "shots": [
-    "live_bet",
-    "found_stream",
-    "triple_scoop",
-    "shaken",
-    "fizz",
-    "send_it",
-    "chain_reaction"
-  ],
+  "shots": [],
   "release": false
 }

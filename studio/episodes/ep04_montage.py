@@ -86,7 +86,7 @@ def cone_pose(f,m):
     bite=pulse(f,342,371,385,400)
     hand=arm(m,1,74+(5+24*phase(f,371,385))*bite,8+18*bite)
     grip=point(hand,0,-.99,0)
-    return hand,T(*(grip+[-.12-.19*phase(f,371,385),-.43,.29-.21*bite]))@Z(2+22*bite)@X(-5-23*bite)
+    return hand,T(*(grip+[-.12-.19*phase(f,371,385),-.43-.088*bite,.29-.21*bite]))@Z(2+22*bite)@X(-5-23*bite)
 
 def freeze(f,m):
     hand,q=cone_pose(f,m)
@@ -109,18 +109,25 @@ def freeze(f,m):
                 box(d@T(0,.11,0),.042,.24,.04,'99f2ff','',1)
                 for s in [-1,1]:box(d@T(s*.038,.15,0)@Z(-s*35),.029,.1,.04,'f3ffff','',1)
 
-def soda(f,m):
+def can_pose(f,m):
     shake=pulse(f,463,472,490,503)*sin((f-463)*.74)
     open_can=pulse(f,494,508,513,526)
     kick=pulse(f,519,532,551,574)
     hand=arm(m,-1,81+10*shake-8*kick,19+5*shake)
-    can=T(*(point(hand,0,-1.12,0)+[.34,.21,.29]))@Z(-22-10*shake+18*kick)
+    can=T(*(point(hand,0,-1.12,0)+[.34+.42*open_can,.21,.29-.36*open_can]))@Z(-22-10*shake+18*kick)
+    return hand,can,shake,open_can,kick
+
+def opening_hand(m,open_can,kick):
+    return T(-.27*open_can,0,.44*open_can)@arm(m,1,67+38*open_can+70*kick,55*open_can)
+
+def soda(f,m):
+    hand,can,shake,open_can,kick=can_pose(f,m)
     prop('soda-can',can@S(3.5)@T(0,-.1753,0))
     tab=point(can,.11,.62,0)
     ball(T(*tab),.28,.048,.28,'2e2034' if f>=510 else 'fcfcff')
     h=actor('j',m,'cool' if f<510 else 'wow' if f<522 else 'shut' if f<555 else 'panic' if f<585 else 'laugh',
         sit=False,nod=8*open_can-23*kick,roll=4*shake-8*phase(f,568,589),
-        arm_pose={0:hand,1:T(-.15*open_can,0,.45*open_can)@arm(m,1,67+38*open_can+70*kick,55*open_can)})
+        arm_pose={0:hand,1:opening_hand(m,open_can,kick)})
     mouth=point(h,0,-.248,.656)
     for i in range(39):
         t=(f-510-i*1.05)/10
@@ -224,8 +231,8 @@ def share_pose(f):
     p=T(0,3.57,1.866)@Y(180)@X(-5)
     zig=T(-2.26,3.04,0)
     mimi=T(2.39,3.04,0)
-    left=arm(zig,1,90,-2)
-    right=T(0,-.08*tap,.14*tap)@arm(mimi,-1,49+19*tap,-27+37*tap)
+    left=T(0,0,.25)@arm(zig,1,90,9)
+    right=T(0,-.48*tap,.215*tap)@arm(mimi,-1,49+19*tap,11-20*tap)
     return p,zig,mimi,left,right
 
 def insert(f,u):
@@ -254,7 +261,7 @@ def cheer(f,u):
     for s,code in [(-1,'b'),(1,'a')]:
         hop=sin(pi*phase(f,657+2*s,685+2*s))
         m=T(s*2.28,3.04+.35*hop,0)@Y(-s*13)
-        slap=arm(m,-s,68+58*hit,1.2*hit)
+        slap=arm(m,-s,68+58*hit,-31+32.2*hit)
         outer=arm(m,s,51+71*phase(f,665,702),0)
         actor(code,m,'laugh' if f<691 else 'wow',sit=False,turn=-s*38,nod=-6*hop+19*phase(f,686,706),arm_pose={int(s<0):slap,int(s>0):outer})
         if s<0:phone(outer@T(0,-1.09,0)@X(51+71*phase(f,665,702))@Y(166),mode='off')
