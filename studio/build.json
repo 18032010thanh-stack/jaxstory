@@ -1,13 +1,7 @@
 {
   "spec": "ep05",
   "workers": 2,
-  "mode": "preview",
-  "shots": [
-    "the_buzz",
-    "playback",
-    "defender",
-    "rocket",
-    "premiere"
-  ],
+  "mode": "auto",
+  "shots": [],
   "release": false
 }

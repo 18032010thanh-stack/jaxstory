@@ -396,7 +396,7 @@ def feed(f,u):
 
 def share_phone():
     hand=arm(T(0,3.03,.41),-1,80,43)
-    return T(*point(hand,-.49,-1,-.49))@T(.39,.05,.05)
+    return T(*point(hand,-.49,-1,.49))@T(.39,.05,.05)
 
 def results(f,u):
     if f<REVEAL:
