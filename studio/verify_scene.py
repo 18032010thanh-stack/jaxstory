@@ -38,7 +38,7 @@ for f in range(580,686):
         else:
             assert progress is None and count==n==1000000 and mode=='live_result',f
 
-# Keep the pointer and prompt in the top band, away from either screen.
+# Archived EP02 uses the top band. New episodes follow the lower placement tested below.
 for f in range(617,660):
     with patch.object(render,'stamp',wraps=render.stamp) as draw:
         buf=render.finish(np.zeros((1920,1080,3),dtype='uint8'),f)
@@ -105,3 +105,15 @@ for code,points in positions.items():
     else:
         assert points[431][1]<0 and points[490][1]<5 and points[510][1]>8
 print('Both rivals went out to the porch before Ace walked inside.')
+
+from library.subscribe import bottom_prompt
+canvas = np.zeros((1920,1080,3),dtype=np.uint8)
+for index in range(884,929):
+    canvas.fill(0)
+    bottom_prompt(canvas,index,885,928)
+    assert not canvas[:1150].any()
+    assert bool(canvas[1250:1480].any()) == (885 <= index < 928)
+    if 891 <= index < 928:
+        assert tuple(canvas[1290,475]) == (245,27,49)
+        assert canvas[1330:1490,690:825].max() == 255
+print('Verified lower Subscribe button, cursor and reveal timing.')
