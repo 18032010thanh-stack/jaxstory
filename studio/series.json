@@ -15,6 +15,7 @@
   "hook":"Original opening in every episode. Keep the reference plot and adapt staging, props and camera.",
   "subscribe_prompt":"Always use library.subscribe.bottom_prompt below center at the original EP01 proportions. Keep the button, pointer and click rings together. Reframe the camera as needed. The goal or part of the TV may be cropped before moving the prompt.",
   "compute":"All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
+  "asset_reuse":"Finish reference episodes first. Reuse existing sets and props directly. Extract an embedded asset only when the current reference needs it separately. Defer general library expansion until the reference series is complete.",
   "production":"Use named shot templates and render/studio. Reuse verified streams. Prefer explicit audio, overlay or scenes mode for small edits. Build the full timeline only on first export or shared changes.",
   "review":"Review new or changed shots, adjacent cuts, contacts and flagged exceptions only. Automatically check raw frames, full decode, audio, duration and delivery digest.",
   "changes":"Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character."

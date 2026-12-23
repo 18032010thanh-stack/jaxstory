@@ -1,0 +1,39 @@
+# Jax Studio handoff · next episode EP04
+
+[Copy the Codex prompt](CODEX_PROMPT.txt) · [Series rules](studio/series.json) · [Build guide](studio/SCENES.md) · [Benchmarks](studio/history/EP03_BENCHMARK.md)
+
+## Current state
+
+EP03 V2.1 is approved. EP04 has no reference, script, goal or production request in this snapshot. If a later message supplies a reference, use it. Otherwise wait for the next reference and brief. Keep approved files immutable.
+
+| Episode | Approved master | What carries forward |
+|---|---|---|
+| EP01 | [Giant Donut](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a7e695e681bab026df74810e9a7d5f11dcbc7937/Royalty-Funk/Slow/Jax-Super-Slowed-082x.mp4) | Original hair and outfits, full arms, lowered-pitch music |
+| EP02 V2 | [10 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9ca77539854f897185b4ac46f1af2e25cbbb6822/Jax-EP02-10-Subscribers-1080p.mp4) | Paired TV and phone, single continuous click recording, direct reveal |
+| EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
+
+The [current request](studio/build.json) still targets **ep03v2**. That source now includes the V2.1 lower prompt. The older V2 contact sheet and EP02 top prompt are historical. Preserve these records. Do not run the old build when starting a new episode.
+
+## Asset decision for every shot
+
+1. List only what appears in the new reference or is needed for the agreed adaptation. Search [catalog](studio/library/catalog), [scene recipes](studio/templates/scenes.json), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
+2. Use the whole existing set when it fits. For example, keep the sofa and shelves inside [Jax's house](studio/library/home.py) for another living room scene.
+3. If the reference needs the same sofa in a different room, extract that sofa alone. Keep the original placement and defaults, test both uses, and record its descriptive name and source. Leave the rest of the room intact.
+4. If a needed prop is absent, make only that prop. EP03 has a [silver-bodied 100M ruby award](studio/library/press.py). A separate 100K Silver Play Button has not been built. Do not infer that EP04 needs one.
+
+**Deferred until all reference videos are complete:** an asset browser, bulk modularization, a complete award collection, a general material library, asset usage history and automatic registration. Reassess those six projects together then. Adapting a needed asset during production is allowed.
+
+## Creative defaults
+
+- Jax, Mimi and Ziggy keep their original faces, hair, proportions and outfits until explicitly changed. Theo, Ben and Ace are available guests. Each story stands alone. Subscriber counts may reset. Do not guess a new milestone from the last episode.
+- Preserve the main story, add an original opening hook and motivate arrivals and exits. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. Keep duration flexible.
+- Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Keep reactions and effects separate. Avoid abrupt gain changes.
+- For a loading sequence, synchronize the TV and phone from 0 to 99%, play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
+
+## Production and delivery
+
+1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, inspect the reference, plan shots, then build on the current studio branch. Keep source files and user logs private unless their publication is explicitly requested.
+2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. The [outline tool](studio/templates/outline.py) drafts timing. Its source clips still contain EP03 props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
+3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py` and `python studio/check_library.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
+4. Preview new shots and important contact frames. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
+5. Read the Actions summary and verify the requested output. Public release is off by default. The release job is implemented but was not exercised by the benchmark. For requested public delivery verify the actual link and digest. Keep the final source, incident fixes and [timings](studio/history/SCENE_RUNS.md) on studio/jax-series. Update this handoff when an episode is approved.
