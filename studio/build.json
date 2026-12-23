@@ -1,13 +1,7 @@
 {
   "spec": "ep05",
   "workers": 2,
-  "mode": "preview",
-  "shots": [
-    "audience",
-    "rebuild",
-    "set_the_shot",
-    "playback",
-    "premiere"
-  ],
+  "mode": "auto",
+  "shots": [],
   "release": false
 }
