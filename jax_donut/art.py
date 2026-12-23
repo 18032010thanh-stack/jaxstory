@@ -91,7 +91,20 @@ def screen(name,n=0,mode='stats'):
   pic(x+w*.5,y+h*.42,w*.35)
   txt(x+w/2,y+h*.83,['WOW!','JAX','OMG!'][i],int(w*.2),'white',True,'mm')
  txt(32,27,'7:37',18,ink,False);txt(466,27,'58%',18,ink,False)
- if mode=='load':
+ if mode in ('live_load','live_result'):
+  play(270,159,76)
+  txt(270,301,name,78,ink,True,'mm')
+  if mode=='live_load':
+   p.ellipse((55,354,485,784),outline='#e7ddd4',width=38)
+   if n:p.arc((55,354,485,784),-90,-90+3.6*n,red,38)
+   txt(270,565,str(n)+'%',131,ink,True,'mm')
+   txt(270,885,'Loading...',65,ink,True,'mm')
+  else:
+   pic(270,465,110)
+   txt(270,683,f'{n:,}',94,ink,True,'mm')
+   txt(270,809,'Subscribers',65,ink,True,'mm')
+   btn(54,896,432,24,'#13c39c',12)
+ elif mode=='load':
   play(270,354,95);txt(270,486,'Studio',60,ink,True,'mm')
   p.ellipse((171,572,369,770),outline='#e7e4e0',width=21)
   if n:p.arc((171,572,369,770),-90,-90+3.6*n,red,21)
