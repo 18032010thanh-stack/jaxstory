@@ -1,0 +1,31 @@
+name: Extract and inspect Jax motions
+on:
+  push:
+    branches: [studio/pose-review]
+    paths: [studio/build_motion.py, studio/library/poses.py, .github/workflows/motion.yml]
+permissions:
+  contents: read
+jobs:
+  previews:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Prepare the EP02 renderer
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q moderngl==5.12.0 glcontext==3.0.0 'pillow>=11,<14' 'numpy>=2,<3' 'opencv-python-headless>=4.11,<6'
+      - name: Record tracks and replay with the shared rigs
+        working-directory: jax_donut
+        run: PYTHONPATH=. ../.venv/bin/python -u ../studio/build_motion.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: motion
+          path: studio/library/motion/
+          if-no-files-found: error
