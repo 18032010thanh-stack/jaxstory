@@ -1,5 +1,7 @@
 """Verify an independent brief, reusable shots and set-local changes without EGL."""
 import copy
+import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 import scene_build as build
@@ -49,4 +51,20 @@ checksum=build.checksum
 with patch.object(build,'checksum',lambda p:'changed' if p.name=='lemon.glb' else checksum(p)):
     after=targets()
 assert {n for n in before if before[n]!=after[n]}=={n for n,s in spec['scenes'].items() if s['set']=='plaza'}
+# A new sidecar registers by name, keeps a stable ID and requires rights.
+with TemporaryDirectory() as d:
+    folder=Path(d)
+    (folder/'ep04').symlink_to(registry.LIB/'ep04',target_is_directory=True)
+    (folder/'catalog').symlink_to(registry.LIB/'catalog',target_is_directory=True)
+    path=folder/'desk_lamp.asset.json'
+    data=dict(category='props',source='studio/library/furnishings.py',entry='floor_lamp',notes='Test lamp')
+    path.write_text(json.dumps(data))
+    rejects(list,registry.discovered(folder))
+    path.write_text(json.dumps(dict(data,license='Original studio geometry')))
+    def entry():
+        return next(row for group,name,row in registry.discovered(folder) if name=='desk_lamp')
+    assert entry()['entry']=='floor_lamp'
+    with patch.object(registry,'discovered',lambda:iter([('props','desk_lamp',data.copy())])):
+        first=next(registry.entries(catalog.CAT))[1]['id']
+        assert first==next(registry.entries(catalog.CAT))[1]['id']
 print('Original brief, 40s cap, usage, mixed episode timing and scoped set edits passed.')

@@ -17,7 +17,10 @@ def keys(source,name):
 
 def discovered(lib=LIB):
     approved=json.loads((lib/'ep04/kenney.json').read_text())
-    for p in sorted((lib/'ep04').glob('*/*.glb')):
+    models=sorted((lib/'ep04').glob('*/*.glb'))
+    if {p.relative_to(lib/'ep04').as_posix() for p in models}!=set(approved):
+        raise ValueError('Kenney model list differs from the verified manifest')
+    for p in models:
         if approved.get(p.relative_to(lib/'ep04').as_posix())!=hashlib.sha256(p.read_bytes()).hexdigest():
             raise ValueError('Confirm model provenance before adding it to the Kenney subset: '+str(p))
         stem=p.stem.replace('-','_')

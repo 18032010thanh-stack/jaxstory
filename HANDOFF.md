@@ -19,9 +19,9 @@ The [current request](studio/build.json) targets **ep04** in auto mode with publ
 
 ## Asset decision for every shot
 
-1. List the props, actors, sets and actions for the original story. Search [catalog](studio/library/catalog), [scene recipes](studio/templates/scenes.json), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
+1. List the props, actors, sets and actions for the original story. Search the [asset browser and usage history](studio/LIBRARY.md), [scene recipes](studio/templates/story.py), [motion gallery](studio/library/motion) and [known issues](studio/history/incidents).
 2. Use the whole existing set when it fits. For example, keep the sofa and shelves inside [Jax's house](studio/library/home.py) for another living room scene.
-3. If a shot needs the same sofa in a different room, extract that sofa alone. Keep the original placement and defaults, test both uses, and record its descriptive name and source. Leave the rest of the room intact.
+3. For the sofa in a different room, call `furnishings.sofa(m)` at its new anchor. Keep the existing living room intact. For a new extraction, test both placements and register the source and rights.
 4. Check the [award variants](studio/library/awards.py), [furnishings](studio/library/furnishings.py), [tabletop props](studio/library/tabletop.py), [access gate](studio/library/access.py) and [material presets](studio/library/materials.py). The 100M trophy used in EP03 is a separate asset from a 100K plaque. Build missing items only when useful.
 
 ## Creative defaults
@@ -36,11 +36,17 @@ The [current request](studio/build.json) targets **ep04** in auto mode with publ
 
 Always include a verified direct GitHub MP4 download link with every video delivery, including review cuts. Use a release asset or a raw URL pinned to a delivery commit. Keep review status separate from approval.
 
-1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, plan original shots from the brief, then build on the current studio branch. Keep source files and user logs private unless their publication is explicitly requested.
+1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, plan original shots from the brief, then build on the current studio branch. Keep private uploads and transcripts out of the public repository.
 2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. Use the [original plan compiler](studio/templates/original.py) to create a fresh draft. Legacy templates retain their source props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
-3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py` and `python studio/check_library.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
+3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py`, `python studio/check_library.py` and `python studio/check_original.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
 4. Preview new shots and important contact frames. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
 5. Read the Actions summary and verify the requested output. Public release is off by default. The release job is implemented but was not exercised by the benchmark. For requested public delivery verify the actual link and digest. Keep the final source, incident fixes and [timings](studio/history/SCENE_RUNS.md) on studio/jax-series. Update this handoff when an episode is approved.
+
+## Open checks
+
+- Verify cache availability on each build. Shared source changes can still require a full picture rebuild. Use [real timings](studio/history/SCENE_RUNS.md) for estimates.
+- Listen for residual background audio in isolated clips (BUG_010). Keep audio, physical contacts and the user’s editorial approval separate from automated checks.
+- The [manual n8n example](studio/automation) reads public run metadata only. No service or paid integration is required.
 
 ## Where the files live
 
