@@ -17,7 +17,7 @@ def route(f,who):
   x,z=RIVALS[who=='a']
   x+=(side*2.17-x)*step(f,424,459)
   z+=11.6*step(f,425,486)
-  x+=side*(.26*step(f,471,488)+1.94*step(f,539,564))
+  x+=side*(.26*step(f,471,488)+1.94*step(f,552,578))
   z-=5.55*step(f,539,566)
   return x,z
  if who=='c':
