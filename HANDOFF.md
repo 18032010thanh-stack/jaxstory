@@ -37,3 +37,9 @@ The [current request](studio/build.json) still targets **ep03v2**. That source n
 3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py` and `python studio/check_library.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
 4. Preview new shots and important contact frames. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
 5. Read the Actions summary and verify the requested output. Public release is off by default. The release job is implemented but was not exercised by the benchmark. For requested public delivery verify the actual link and digest. Keep the final source, incident fixes and [timings](studio/history/SCENE_RUNS.md) on studio/jax-series. Update this handoff when an episode is approved.
+
+## Where the files live
+
+The studio source, workflow definitions, models, motion data, textures and reports are tracked on `studio/jax-series`. The [original timing audit](studio/history/before_scene_cache/Jax-Actions.csv) and [offline timing report](studio/history/before_scene_cache/Jax-EP03-timing.html) predate the scene cache. Use [scene measurements](studio/history/SCENE_RUNS.md) for current estimates.
+
+The approved exports above stay at their pinned commits. The [audio loader](studio/library/audio.py) retrieves the [existing mix and effect archives](https://github.com/18032010thanh-stack/jaxstory/tree/a7e695e681bab026df74810e9a7d5f11dcbc7937/Royalty-Funk) on Actions and checks their SHA-256 digests. Generated caches can be rebuilt. A fresh session needs no prior workspace or chat transcript. Use the user's next reference when supplied.
