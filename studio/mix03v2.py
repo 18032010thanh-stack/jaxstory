@@ -29,7 +29,7 @@ def chime(f,hz,db):
  sound(f,'ding_'+str(hz),db,source=y)
 for j,hz in enumerate([880,1046,1319]):chime([0,14,27][j],hz,-21+j)
 say(11,'laugh_light',-20)
-sound(51,'swipe',-23);sound(59,'puff',-17);sound(65,'wobble',-21);say(79,'oh')
+sound(51,'swipe',-22);sound(59,'puff',-17);sound(65,'wobble',-21);say(79,'oh')
 say(88,'laugh_teasing',-15,-.16);say(104,'giggle',-16,.18)
 for f in [120,142]:sound(f,'raise_phone',-19)
 say(124,'laugh_confident',-17);say(148,'laugh_mocking',-17)
