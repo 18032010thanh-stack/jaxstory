@@ -29,10 +29,10 @@ light=S(.096,.096,-.036)@look(L*12+[0,2,0],[0,2,0])
 vs='''#version 330
 in vec3 pos,norm;in vec2 uv;
 uniform mat4 vp,model;
-out vec3 P,N;out vec2 tc;
-void main(){vec4 p=model*vec4(pos,1);gl_Position=vp*p;P=p.xyz;N=transpose(inverse(mat3(model)))*norm;tc=uv;}'''
+out vec3 P,N,localPos;out vec2 tc;
+void main(){vec4 p=model*vec4(pos,1);gl_Position=vp*p;P=p.xyz;localPos=pos;N=transpose(inverse(mat3(model)))*norm;tc=uv;}'''
 fs='''#version 330
-in vec3 P,N;in vec2 tc;
+in vec3 P,N,localPos;in vec2 tc;
 uniform vec3 eye,col;
 uniform mat4 light;
 uniform sampler2D tex;
@@ -59,7 +59,25 @@ void main(){
   silver+=.32*glare+.28*glint+.24*band;
   silver=mix(silver,silver*vec3(.7,.9,1.15),.26+.22*sin(11.*ray.y));
   silver+=vec3(.22,.08,.03)*pow(max(0.,sin(k*10.)),6.);
-  if(kind==4.)f=vec4(col*silver,1.);
+  if(kind==6.){
+   // Model the reflected pavilion behind the small table of the stone.
+   vec3 r=refract(-v,n,1./1.765);
+   vec2 loc=localPos.xy+vec2(.083,0.);
+   vec2 q=loc+.105*r.xy;
+   float wedge=floor((atan(q.y,q.x)+3.141593)*2.864789);
+   float rad=length(q);
+   float tri=floor(5.*rad+.62*sin(wedge*3.14159+1.57));
+   float facet=fract(sin(wedge*12.21+tri*34.71)*452.99);
+   float flash=pow(max(0.,sin(9.*ray.x+7.*ray.y+facet*16.)),8.);
+   float ridge=pow(max(0.,cos(48.*rad+facet*4.+k*3.)),4.);
+   float value=clamp(.09+.46*facet+.39*sin(11.*k+facet*3.)+.4*flash,0.,1.);
+   vec3 gem=mix(vec3(.29,.002,.065),vec3(1.22,.006,.112),value);
+   gem+=vec3(.27,.022,.038)*ridge+vec3(.95,.35,.21)*flash;
+   gem+=vec3(1.5,1.17,1.29)*glint+vec3(.87,.61,.47)*band*.63;
+   gem+=vec3(.28,.012,.21)*pow(1.-abs(dot(n,v)),2.);
+   f=vec4(gem,1.);
+  }
+  else if(kind==4.)f=vec4(col*silver,1.);
   else {
    float red=.61+.32*sin(10.*k+2.)+.28*glare;
    float fire=.5+.5*cos(17.*ray.y+9.*ray.x+P.y*13.);
