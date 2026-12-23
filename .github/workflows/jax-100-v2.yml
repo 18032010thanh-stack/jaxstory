@@ -28,9 +28,9 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri
           fi
-      - name: Review 8 empty sets and camera axes
+      - name: Review 64 frames
         working-directory: jax_donut
-        run: ../.venv/bin/python ../studio/inspect_house.py
+        run: ../.venv/bin/python -u ../studio/render03v2.py --sample
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: EP03-V2

@@ -71,7 +71,7 @@ def interior(t):
  # Rear wall and rug. No furniture in the central aisle or either run lane.
  for j in range(4):
   for i in [-1,1]:box(T(i*6.5,-.14,-2.88+4.54*j),13,.25,4.54,'fff6e9',FLOOR,2,False)
- box(T(0,8,-5.31),26.4,18,.36,'f7d5af','',0,False)
+ box(T(0,12,-5.31),26.4,26,.36,'f7d5af','',0,False)
  box(T(0,7,-5.02),10.06,14.22,.27,'174767','',0,False)
  for s in (-1,1):
   for i in range(5):
@@ -99,7 +99,7 @@ def interior(t):
   box(m@T(1.59*s,1.67,.24),3.07,.42,2.24,'4ab8b2')
   box(m@T(2.29*s,2.68,-.17)@Z(9*s)@X(-13),1.31,1.39,.45,'ffac50' if s>0 else 'ffd8bb')
  for s in [-1,1]:
-  box(T(s*13.09,7,4.07),.22,15,18.38,'ffe2b9','',0,False)
+  box(T(s*13.09,12,4.07),.22,26,18.38,'ffe2b9','',0,False)
   box(T(s*12.93,1.23,4.05),.13,2.56,18.01,TEAL,'',0,False)
   box(T(s*12.82,2.55,4.05),.21,.14,18.1,TRIM)
   for j in range(3):
@@ -164,6 +164,8 @@ def tree(x,z,r):
   cyl(q@T(.76,3.58,0)@Z(-37),.29,2.63,.29,'75422f')
   ball(q@T(1.69,5.83+.45*sin(2*j),0),3.86,4.15,3.96,['2a8e64','76bd58','51ad59'][j%3])
  ball(m@T(0,7.66,0),5.14,4.61,5.13,'76b945')
+ for j in range(9):
+  ball(m@Y(137*j)@T(3.17-.19*(j%3),5.48+.84*(j%4),0),1.92,1.81,1.93,['4fa456','97c854','318754','50ae61'][j%4])
 
 def garden():
  box(T(0,-.156,28.2),88,.19,34,'abc979','grass_path_2',2,False)
@@ -173,6 +175,11 @@ def garden():
  for j in range(-9,10):
   box(T(j*4,-.055,31.34),2.09,.013,.19,'ffe09d')
   box(T(j*4,-.06,26.59),3.94,.21,.29,TRIM)
+ for j in range(20):
+  box(T(-40+4*j,1.3,40),4,2.9,.34,'f6dbac')
+  ball(T(-38+j*4,4.7,45+sin(j)),9,8.7,7,'519877')
+ for j in range(4):
+  for k in range(3):ball(T(-14+j*11+k*1.84,13+sin(k*1.9)*1.06,49),5.36,2.85,3,'fffdf8')
  for s in [-1,1]:
   for j in range(3):tree((12.34+7.2*j)*s,17.76-j*1.42,1.18+.1*j)
   for j in range(11):
@@ -191,13 +198,16 @@ def set_home(t,side='all'):
  # Hide walls behind a lens placed outside a room, never move furniture.
  if side!='lane':interior(t)
  if side!='inside':
+  start=len(engine.queue)
   entrance(t)
+  # Keep daylight on the actors in the cutaway room.
+  for j in range(start,len(engine.queue)):engine.queue[j]=(*engine.queue[j][:-1],False)
   garden()
 
 def awards_hall():
  box(T(0,-.18,0),40,.32,49,'252146')
  box(T(0,.006,3),10,.04,24,'c11e54')
- box(T(0,7,-4),34,18,.3,'21183b')
+ box(T(0,12,-4),34,27,.3,'21183b')
  for s in (-1,1):
   box(T(s*4.85,.036,3),.088,.027,24,GOLD)
   for j in range(6):
