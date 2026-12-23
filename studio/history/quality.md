@@ -33,3 +33,11 @@ The first edit left the phone on Studio while the TV started at 19%. It also cha
 | 660 | 1,000,000 | Direct reveal on the music drop |
 
 Check the EP02 audio cue sheet with the studio self-test. Reject single-click substitutes, added pops during the hold and a second confirmation screen.
+
+## Studio tooling
+
+| Failure | Repair | Next check |
+|---|---|---|
+| [Preview engine could not load EGL](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336389490) | Install libegl1, libegl-mesa0 and libgl1-mesa-dri in the preview job before importing the renderer. | Verify an actual headless draw. A successful Python install alone cannot prove EGL support. |
+| [Pose round trip failed](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336567693) | Normalize tuple channels to JSON lists before comparing the source with the stored sample. | Compare all samples at 30 fps during extraction and repeat selected source comparisons on studio changes. |
+| [Striker cropped at the side of the initial motion sheet](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336690470) | Center the preview camera on Ziggy without changing the world anchor shared with Jax. | [Rebuilt previews](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51336918243) include a [paired view](../library/motion/poses.jpg). |
