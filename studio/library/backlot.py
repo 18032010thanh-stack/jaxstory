@@ -255,15 +255,35 @@ def tread(m):
     lit_sign(m@T(0,.393,.978),.756,.279,'JAX','115cbc')
     for z in [-.64,.58]:box(m@T(0,.7,z),1.6,.071,.122,'946239')
 
-def barrel(m):
-    kit('weapon-cannon',m@S(1.13))
-    cyl(m@T(0,.49,.574)@X(90),.366,.955,.366,'bf7947')
-    for z in (.45,.93):cyl(m@T(0,.49,z)@X(90),.381,.092,.381,'ffe79d')
-    cyl(m@T(0,.49,1.07)@X(90),.268,.044,.268,'482f2c')
+# Toy coordinates are measured from the middle of the tread contact patch.
+# Only the tube rotates. The bolted turret ring never leaves the deck.
+DECK=.705
+PIVOT=.435
+MOUNT_Z=.338
+CROWN=.638
+
+def mount(m):
+    return m@T(0,DECK,MOUNT_Z)
+
+def tube(m,angle,kick):
+    return m@T(0,PIVOT,0)@X(-angle)@T(0,0,-.164*kick)
+
+def barrel(m,angle=0,kick=0):
+    for i,(g,local,c,t,_) in enumerate(load('weapon-cannon')):
+        if i==0:draw(g,m@S(1.13)@local,c,t)
+        else:draw(g,tube(m,angle,kick)@S(1.13),c,t)
+    cyl(m@T(0,.042,0),.751,.084,.751,'884224')
+    for s in (-1,1):
+        cyl(m@T(s*.199,PIVOT,0)@Z(90),.279,.093,.279,'fbd574')
+        cyl(m@T(s*.249,PIVOT,0)@Z(90),.124,.032,.124,'693429')
+    q=tube(m,angle,kick)
+    cyl(q@T(0,0,.574)@X(90),.366,.955,.366,'bf7947')
+    for z in (.45,.93):cyl(q@T(0,0,z)@X(90),.381,.092,.381,'ffe79d')
+    cyl(q@T(0,0,1.07)@X(90),.268,.044,.268,'482f2c')
 
 def toy(m,angle=0,kick=0):
     tread(m)
-    barrel(m@T(.08,.7,.461-.26*kick)@X(-angle))
+    barrel(mount(m),angle,kick)
 
 def paper(q):
     cyl(q,.225,.821,.225,'fff3da')

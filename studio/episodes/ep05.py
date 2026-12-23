@@ -85,7 +85,7 @@ def bullies(f,u):
 
 def street_recording(f):
     if f<322:
-        im=downtown(38+f-292)
+        im=downtown(42+f-292)
     else:
         im=giant(f-322+584)
     screen=Image.fromarray(im).resize((612,1088),Image.Resampling.LANCZOS)
@@ -101,7 +101,7 @@ def street_recording(f):
     d.rectangle((531,47,563,62),fill='#71f1bc')
     d.rectangle((576,49,581,60),'white')
     d.text((38,962),'CLIP  01',font=font(32),anchor='lm',fill='white')
-    d.text((574,962),f'00:0{(f-254)//30}:{(f-254)%30:02}',font=font(36,False),anchor='rm',fill='white')
+    d.text((574,962),f'00:0{(f-250)//30}:{(f-250)%30:02}',font=font(36,False),anchor='rm',fill='white')
     d.rounded_rectangle((38,1012,574,1022),5,(250,251,255,112))
     x=int(38+536*(f-284)/60)
     d.rounded_rectangle((38,1012,x,1022),5,'#ffd64c')
@@ -147,7 +147,7 @@ def loss(f,u):
         camera((.04,3.51,4.28),2.27+.84*u,180,-6,0,.74)
 
 def giant(f):
-    skyline(I,True)
+    canyon(False)
     wreck(I,86)
     u=phase(f,582,624)
     m=T(.96,8.84+.23*sin(.37*f),-3.17)@Y(-8)@S(2.92)
@@ -156,56 +156,66 @@ def giant(f):
     return render()
 
 
-# Workbench. The arm and model share an anchor until the roof seats.
+HOTEL_POS=T(CENTER*RATIO,BASE,-.66*RATIO)@S(RATIO)
+ROOF=2.65
+TOY_SCALE=.496
+CHASSIS=T(-.133,BASE+.022,-.659)@S(TOY_SCALE)
 def assembly(f):
     setting=f<420
-    a=phase(f,380,406) if setting else phase(f,424,445)
-    b=phase(f,407,418) if setting else phase(f,446,456)
-    angle=72-(37 if setting else 41)*a+27*b
-    m=T(.27,2.016,-2.43)
-    q=arm(m,1,angle,28)
-    palm=q@T(0,-1.003,0)
-    return m,q,palm[:3,3],a,b
+    target=point(HOTEL_POS,0,ROOF,0) if setting else point(mount(CHASSIS),0,CROWN,0)
+    a=phase(f,379,406) if setting else phase(f,423,445)
+    b=phase(f,407,419) if setting else phase(f,446,457)
+    # Take the front bottom edge of the palm as contact. Solve the kneeling pose
+    # backwards from the destination, not from the middle of Jax's arm.
+    angle=33+28*(1-a)+34*b if setting else 24+27*(1-a)+36*b
+    lock=33 if setting else 24
+    def contact(angle):
+        return point(arm(I,1,angle,29),0,-1.,-.48)
+    origin=target-contact(lock)
+    p=contact(angle)+origin
+    m=T(*origin)
+    return m,arm(m,1,angle,29),p,a,b
+
+def prop_pose(f):
+    setting=f<420
+    lock=406 if setting else 445
+    offset=assembly(min(f,lock))[2]-assembly(lock)[2]
+    return T(*offset)@(HOTEL_POS if setting else mount(CHASSIS))
+
+def tiny_jax(q,mood,arms,turn=0,nod=0):
+    # Feet stay on the footrest and the seated figure stays behind the pivot.
+    box(q@T(0,.792,-.573),.823,.217,.66,'8a4b2c')
+    actor('j',q@T(0,1.417,-.557)@S(.457),mood,sit=True,arms=arms,turn=turn,nod=nod)
 
 def bench(f,u):
-    model(f,broken=False,cut=True)
+    model(f,broken=None if f<420 else False,cut=True)
     recorder()
-    if f>=420:
-        h=assembly(406)[2]
-        height=h[1]-BASE
-        kit('building-h',T(*h)@T(0,-height,0)@S(.73,height/1.293,.73) if f>=458 else T(2.64,BASE,-.25)@S(.73,height/1.293,.73))
     if f<458:
         m,q,hand,a,b=assembly(f)
-        lock=406 if f<420 else 445
-        pos=assembly(lock)[2]
-        h=hand if f<lock else pos
-        actor('j',m,'happy' if b>.3 else 'smile',sit=False,kneel=T(.27,0,-2.43),nod=15+10*a-12*b,
+        actor('j',m,'happy' if b>.3 else 'smile',sit=False,kneel=T(m[0,3],0,m[2,3]),nod=17+12*a-12*b,
               turn=18-8*a,arm_pose={1:q},arms=(35+26*a,0))
         if f<420:
-            height=pos[1]-BASE
-            kit('building-h',T(*h)@T(0,-height,0)@S(.73,height/1.293,.73))
-            lit_sign(T(*h)@T(0,-height*.45,.38),.59,.16,'PLAZA','147c71')
+            hotel(prop_pose(f))
+            camera((.291,1.634-.51*a+.19*b,-.267),3.49-.824*u,17,10+5*u,0,.93)
         else:
-            scale=(pos[1]-BASE)/1.32
-            tread(T(pos[0],BASE,pos[2])@S(scale))
-            barrel(T(*h)@S(scale)@T(.08,-.62,.461))
-            paper(T(1.96,.317,-.92)@Z(90)@S(.62))
-            for j in range(3):box(T(2.68,.252+j*.013,-1.54)@Y(11*j),.69,.011,1.26,'ffe9bc')
-        camera((1.13,2.07-.56*a+.29*b,-1.39),3.64-.89*u if f<420 else 3.27-.88*u,26 if f<420 else -21,8+11*u,0,.75)
+            tread(CHASSIS)
+            barrel(prop_pose(f))
+            paper(T(-.96,.304,-.178)@Z(90)@S(.47))
+            camera((-.224,1.23-.35*a+.18*b,-.574),2.23-.497*u,-24,13+6*u,0,.81)
     else:
         # A practical low-angle camera and a miniature actor on the real board.
-        z=-.82+1.69*u
-        q=T(-.095,BASE+.026,z)@S(.422)
+        z=-.659+1.551*u
+        q=T(-.133,BASE+.022,z)@S(TOY_SCALE)
         toy(q)
-        actor('j',q@T(0,1.394,-.62)@S(.449),'smile',sit=False,arms=(93,118+22*sin(.4*f)))
-        m=T(-2.29,2.02,-1.91+1.69*u)
+        tiny_jax(q,'smile',(93,118+22*sin(.4*f)))
+        m=T(-2.37,2.02,-1.672+1.551*u)
         a=arm(m,1,14,0)
         # A stiff wire lets Jax move the toy from behind the rear left tread.
         grip=point(a,0,-1.0,0)
         link(grip,point(q,-.74,.32,-.92),.036,'313645')
         ball(T(*grip),.212,.17,.205,'e64134')
         actor('j',m,'happy',sit=False,turn=21,nod=22,arm_pose={1:a},kneel=T(m[0,3],0,m[2,3]),arms=(49,0))
-        camera((-.32,1.46,1.06),4.12-.99*u,23,15,0,.93)
+        camera((-.027,1.459,.18),3.92-.719*u,12,12,0,.914)
 
 @lru_cache(None)
 def cut_monitor():
@@ -242,29 +252,29 @@ def editing(f,u):
     camera((0,4.15+.24*u,0),5.14-1.22*u,-11,7,0,.72)
 
 def defense(f):
-    skyline(I,True,clear=True)
+    canyon(False)
     wreck(I,0)
     t=phase(f,624,665)
-    pos=T(-.16,.025,-1.66+2.27*t)
+    pos=T(-.376,.025,-1.66+2.27*t)
     toy(pos,36*phase(f,640,662))
-    q=pos@T(-.09,1.49,-.565)@S(.527)
-    actor('j',q,'smile' if f<656 else 'wow',sit=False,turn=7-15*t,nod=-14-7*t,arms=(82,60+96*phase(f,639,654)),out=(6,19))
-    camera((-.08,1.264+.47*t,pos[2,3]),3.61-.84*t,-11,-5,0,.79)
+    tiny_jax(pos,'smile' if f<656 else 'wow',(82,60+96*phase(f,639,654)),7-15*t,-14-7*t)
+    camera((-.313,1.204+.39*t,pos[2,3]),3.26-.561*t,-21,-7,0,.83)
     return render()
 
 def rocket(f,u):
-    skyline(I,True)
+    canyon(False)
     wreck(I,0)
     # The return angle looks over the tank along the street to the towering face.
     boss=T(.16,8.84,-6.51)@S(2.92)
     actor('a',boss,'laugh',sit=False,turn=4*sin(f*.3),nod=17,arms=(85,121+17*sin(f*.32)),out=(21,10))
-    pos=T(0,.045,3.52)@Y(180)
-    toy(pos,46,.7*sin(pi*u))
-    actor('j',pos@T(0,1.56,-.65)@S(.52),'happy',sit=False,arms=(101,106))
-    def path(t):return (.198+.41*sin(pi*t),2.12+10.15*t,2.75-6.69*t)
+    pos=T(-.376,.045,3.52)@Y(180)
+    toy(pos,51,.7*sin(pi*u))
+    tiny_jax(pos,'happy',(101,106))
+    muzzle=point(tube(mount(pos),51,0),0,0,1.07)
+    def path(t):return muzzle*(1-t)+np.array([.16,12.55,-4.11])*t+[.29*sin(pi*t),.21*sin(pi*t),0]
     t=clamp((f-667)/25)
     q=T(*path(t))
-    paper(q@X(-33)@Y(720*t)@S(1.33))
+    paper(q@X(-34)@Y(720*t)@S(.83+.474*phase(f,667,677)))
     for i in range(17):
         z=t-i*.028
         if z<=0:continue
@@ -274,7 +284,7 @@ def rocket(f,u):
     return render()
 
 def payoff(f,u):
-    skyline(I,True)
+    canyon(False)
     m=T(.16,8.84,-6.51)@S(2.92)
     t=phase(f,693,701)
     r=phase(f,703,726)
@@ -308,18 +318,44 @@ def poster():
     p.text((515,913),'2.3M views',font=font(38),fill='#191a34',anchor='rm')
     texture('poster05',page)
 
+def audience_screen(f):
+    # The cut starts on Ace's actual display. Rotate the phone into view as they laugh.
+    scene=payoff(693+min(34,f-731),phase(f,731,769))
+    im=Image.fromarray(scene).resize((486,864),Image.Resampling.LANCZOS)
+    page=Image.new('RGB',(516,992),'#fffcef')
+    page.paste(im,(15,73))
+    d=ImageDraw.Draw(page)
+    d.rounded_rectangle((17,16,93,62),10,'#ec1734')
+    d.polygon([(45,24),(45,54),(72,39)],'white')
+    d.text((112,39),'Jax',font=font(39),anchor='lm',fill='#18202d')
+    d.text((258,893),'ZERO BUDGET',font=font(42),fill='#ffda42',anchor='mm',stroke_width=5,stroke_fill='#201d2d')
+    d.rounded_rectangle((17,959,499,967),4,'#d4d5d8')
+    d.rounded_rectangle((17,959,111+int(381*phase(f,731,781)),967),4,'#fa2444')
+    if 'view05' in texs:texs.pop('view05').release()
+    texture('view05',page)
+
 def crowd(f,u):
-    for j,(who,x) in enumerate([('n',-3.46),('k',3.46),('c',0)]):
-        lag=5*j
-        s=phase(f,733+lag,745+lag)
+    for j,(who,x) in enumerate([('n',-3.36),('k',3.36),('c',0)]):
+        lag=(6,10,0)[j]
+        s=phase(f,736+lag,750+lag)
         w=s*sin((f+lag)*.51)
-        m=T(x,3.09+.073*w,(-1.78 if x else .36))@Y(-x*9)
-        a=67+5*sin(f*.14+j)
-        facing=-5*x if f>758 else 0
-        actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=facing,nod=18-27*s+8*w,arms=(a,23+91*s+19*w),out=(5,18))
-        q=arm(m,-1,a)@T(0,-1.05,0)@X(a)@Y(180)
-        phone(q,mode='off',w=.825)
-    camera((0,4.09,-.07),5.24+5.11*u,0,1,0,1.16)
+        m=T(x,3.023+.073*w,(-1.61 if x else .41))@Y(-x*6)
+        a=74+4*sin(f*.19+j)+11*s
+        show=phase(f,736+lag,750+lag)
+        hand=arm(m,-1,a,29)
+        q=hand@T(0,-1.017,0)@X(a)@Y(-29)@T(.083,.16,.179)
+        # Hold the phone by its lower edge, turning the lit side towards camera.
+        p=q@Y(169*(1-show)+7*sin(.29*f+j)*s)@X(-5)@Z(-4+8*w)
+        actor(who,m,'laugh' if s>.42 else 'wow',sit=False,turn=-13+13*s-4*x*s,
+              nod=18-26*s+7*w,arm_pose={0:hand},arms=(a,18+98*s+19*w),out=(0,14))
+        phone(p,mode='off',w=.907)
+        flat(p@T(0,0,.042),.851,1.631,'view05')
+        if who=='c':anchor=p[:3,3]
+    if f<740:
+        camera(anchor,1.118+.38*phase(f,730,740),177,5,0,.63)
+    else:
+        r=phase(f,739,765)
+        camera((-.34+.34*r,4.066-.246*r,.858),3.79+6.44*r+.13*u,0,1,0,1.14)
 
 def feed(f,u):
     m=T(0,3.031,.88)
@@ -420,6 +456,7 @@ def frame(f):
     if 624<=f<666:return defense(f)
     if 666<=f<693:return rocket(f,u)
     if 693<=f<731:return payoff(f,u)
+    if 731<=f<782:audience_screen(f)
     if 782<=f<828:poster()
     workshop()
     if f<216:bullies(f,u)
