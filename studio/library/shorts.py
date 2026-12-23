@@ -1,4 +1,5 @@
 """Small-set utilities. Absolute frame clocks for filming and sharing."""
+from library.party_room import COLORS,link
 from library.avenue05 import *
 from library.subscribe import bottom_prompt,overlay,stamp
 from library.tabletop import prop,cone
