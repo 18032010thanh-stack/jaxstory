@@ -18,7 +18,7 @@ if [[ ! -x .venv/bin/python || ! -f $root/ready ]]; then
   touch "$root/ready"
 fi
 export PATH="$root/usr/bin:$PATH"
-export LD_LIBRARY_PATH="$root/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$root/usr/lib/x86_64-linux-gnu:$root/usr/lib/x86_64-linux-gnu/pulseaudio:${LD_LIBRARY_PATH:-}"
 export __EGL_VENDOR_LIBRARY_DIRS="$root/usr/share/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d"
 echo "$root/usr/bin" >> "$GITHUB_PATH"
 echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"

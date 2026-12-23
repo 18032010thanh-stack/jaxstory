@@ -1,11 +1,13 @@
 {
   "id": "d4bbfda3-7719-41a3-8e53-ca1407ddd7e8",
-  "source": "studio/render.py",
-  "entry": "subscribe",
-  "episode": "EP02",
+  "source": "studio/library/subscribe.py",
+  "entry": "bottom_prompt",
+  "episode": "EP03",
   "frames": [
-    633,
-    652
+    885,
+    904,
+    927
   ],
-  "notes": "Show the red prompt with a click pointer during the single EP01 click run. Cut directly to the result without a confirmation badge."
+  "notes": "Lower red Subscribe button, pointer, rings and progress bar. Follow EP01 proportions until the direct reveal.",
+  "version": 2
 }
