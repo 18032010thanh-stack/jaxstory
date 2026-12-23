@@ -1,21 +1,7 @@
 {
   "spec": "ep05",
   "workers": 2,
-  "mode": "preview",
-  "shots": [
-    "scale_reveal",
-    "tower_grab",
-    "no_subs",
-    "two_hecklers",
-    "the_ruins",
-    "rebuild",
-    "paper_tank",
-    "set_the_shot",
-    "breakout",
-    "can_we_join",
-    "casting",
-    "monsters",
-    "director"
-  ],
+  "mode": "auto",
+  "shots": [],
   "release": false
 }

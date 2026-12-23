@@ -176,10 +176,14 @@ def bench(f,u):
         q=T(-.095,BASE+.026,z)@S(.422)
         toy(q)
         actor('j',q@T(0,1.394,-.62)@S(.449),'smile',sit=False,arms=(93,118+22*sin(.4*f)))
-        m=T(-1.361,2.02,-1.59+1.69*u)
-        a=arm(m,1,13,10)
+        m=T(-2.29,2.02,-1.91+1.69*u)
+        a=arm(m,1,14,0)
+        # A stiff wire lets Jax move the toy from behind the rear left tread.
+        grip=point(a,0,-1.0,0)
+        link(grip,point(q,-.74,.32,-.92),.036,'313645')
+        ball(T(*grip),.212,.17,.205,'e64134')
         actor('j',m,'happy',sit=False,turn=21,nod=22,arm_pose={1:a},kneel=T(m[0,3],0,m[2,3]),arms=(49,0))
-        camera((-.19,1.41,1.09),3.95-.83*u,23,15,0,.93)
+        camera((-.32,1.46,1.06),4.12-.99*u,23,15,0,.93)
 
 @lru_cache(None)
 def cut_monitor():
