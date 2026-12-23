@@ -83,8 +83,11 @@ def capture(episode, f, who, anchor):
 def preview(name, frame):
     stage.box(stage.T(0,-.105,0),36,.2,36,'cedfec')
     poses.play(name, frame/30)
-    x = 1 if name == 'shoulder_strike' else -.55 if name=='fall_and_drop_hat' else 0
-    stage.camera((x,2.79,0),6.7,0,7)
+    x = 3.0 if name == 'shoulder_strike' else -.55 if name=='fall_and_drop_hat' else 0
+    if name in ('lower_head','cry_at_desk','slump_over_desk'):
+        stage.box(stage.T(0,.36,-.15),2.20,.16,1.7,'3887a7')
+        stage.box(stage.T(0,.14,-.15),1.35,.4,1.25,'2e5375')
+    stage.camera((x,2.79,0),6.7,28 if name=='fall_back' else 0,19 if name=='fall_back' else 7)
     return Image.fromarray(stage.render()).crop((0,48,252,400))
 
 
@@ -112,6 +115,18 @@ def build():
             poses.play(name,(key-start)/30,stage.T(3,0,-2),who=code)
             engine.queue.clear()
         print(name,len(frames),flush=True)
+    for col,title,left,right,f,spread in [
+        (2,'Impact and recoil','shoulder_strike','fall_and_drop_hat',7,0),
+        (4,'Alternating apology','kneel_and_bow','opposite_bow',6,2.1)
+    ]:
+        stage.setup(504)
+        stage.box(stage.T(0,-.105,0),36,.2,36,'cedfec')
+        poses.play(left,f/30,stage.T(-spread,0,0))
+        poses.play(right,f/30,stage.T(spread,0,0))
+        stage.camera((1.27 if col==2 else 0,2.97 if col==2 else 1.95,.8),10.9,0,9 if col==2 else 29)
+        pair = Image.fromarray(stage.render()).crop((0,272,504,624))
+        sheet.paste(pair,(col*252,4*395))
+        pen.text((col*252+252,4*395+372),title,font=stage.font(16),fill='white',anchor='mm')
     sheet.save(poses.BASE/'poses.jpg',quality=91)
 
 
