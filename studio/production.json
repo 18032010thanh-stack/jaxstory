@@ -306,56 +306,153 @@
     },
     {
       "episode": "ep07",
-      "id": "7d4062d94c7a33948250bb07f39a38f6",
+      "id": "4a931b39365b5d1e2a3574f538d8070b",
       "proposal": {
         "ideas": [
           {
-            "title": "Only His Mom Showed Up",
-            "seconds": 33,
-            "premise": "At a live autograph event, Jax gives his only fan the creator's chair and asks for her autograph when two rivals shame his mother for being there.",
-            "hook": "Ziggy tears Jax's freshly signed portrait in two in front of him. Mimi yanks the queue rope aside to expose the only person waiting, his mother holding a homemade JAX heart sign.",
+            "title": "I Saved You a Seat",
+            "seconds": 32,
+            "hook": "As Jax reaches the last chair at lunch, Ziggy slams his books on it. Mimi points at the zero on Jax's channel, tapes a huge 0 to the chair and laughs.",
+            "premise": "Excluded at school lunch, Jax makes the empty place across his table a daily lunch invitation for viewers who eat alone.",
             "beats": [
-              "0-4 Ziggy pretends to want a signature, then rips the signed card across Jax's smile. Mimi points down the empty lane as she swings the rope aside. Only Mom is waiting with a JAX heart sign. Both rivals laugh. A fixed event camera is live.",
-              "4-9 The channel display reads 1 subscriber. Mimi points between the 1 and Mom. Mom lowers her sign and turns to leave. Jax's smile disappears.",
-              "9-15 Jax hurries around the table, calls her back with a wave and pulls out his own chair. She sits. He walks around to the empty fan line.",
-              "15-22 From the same place Ziggy stood, Jax offers her a blank card and the marker. She signs MOM with a heart. Jax hugs her autograph to his chest.",
-              "22-28 Cut to a fan watching the event on a phone beside a parent. The fan hugs the parent and taps Subscribe. Other viewers respond with hearts. Use the lower prompt, rapid click and count rising past one million.",
-              "28-33 Hold the opening composition. Ziggy lowers the two torn halves. Mom holds up her JAX heart sign, Jax raises his MOM heart card to match. The two smile at each other as the count keeps moving."
+              "0-4 At school lunch Ziggy drops books onto the last chair just ahead of Jax. Mimi points from Jax's phone showing zero subscribers to a big zero she sticks on the chair. The pair laugh.",
+              "4-9 Jax turns away with his lunch. Alone at another table he props his phone on a stand for his lunch stream. A row of earlier lunch thumbnails shows what he makes.",
+              "9-14 At home Ben eats alone, finds Jax's public lunch live in his feed and comments 'I eat alone too'. Jax looks from the comment to the empty chair opposite him.",
+              "14-20 Jax turns the camera from his food to face himself from that chair, slides a second portion toward the lens and raises his drink. Ben raises his drink back at his screen.",
+              "20-25 Ben sees 'Lunch tomorrow?' and subscribes. Across later lunches more viewers take the same seat online. Show new food and replies.",
+              "25-32 Lower prompt and rapid click into the rising count past a million. At the next school lunch Jax spots Theo standing alone with food. He offers him the spare chair. Theo sits and the two raise their drinks to viewers."
             ],
-            "ending": "The only fan in Jax's queue is now the one giving an autograph. Mom and Jax hold up one another's names.",
-            "difference": "In EP01 his parents cheer him up. Here he sees his mother hurt and becomes her fan before his channel succeeds. The seat swap resolves the insult even without the live count.",
-            "cost": "Low to medium. Reuse the gala ropes, desk, chair, family cast and event camera. One signing area with a viewer insert. The card tear and seat reversal need readable hand placement.",
-            "risk": "Mom taking the chair could look like she is replacing a failed creator. Her role as the person Jax admires must be visible.",
-            "test": "Read the same wide before and after the swap with the count hidden. Jax must occupy the former fan mark, ask for a signature and treasure the MOM card before the audience responds.",
-            "fallback": "Keep the chair fixed. Cut on Jax's invitation to a matched reverse of the two positions, then hold the signed heart card against his blue shirt."
+            "ending": "Jax keeps the chair open for a student who needs it, with their lunch audience still at the table.",
+            "difference": "EP01 gave Jax comfort from his family. He now gives the kind of company he needed to a stranger, then to a schoolmate.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Lunch break with his food and channel phone",
+                  "goal": "Eat with someone and host his regular lunch stream",
+                  "cue": "Ben says he eats alone too",
+                  "seen": 3,
+                  "response": "Turns the empty place into an invitation to eat together",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Already eating beside Ziggy",
+                  "goal": "Get a laugh from Ziggy at the expense of a smaller channel",
+                  "cue": "The zero on Jax\u2019s phone",
+                  "seen": 1,
+                  "response": "Labels the chair with a zero",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Eating with Mimi at their usual table",
+                  "goal": "Keep Jax away and amuse Mimi",
+                  "cue": "Jax approaches the spare chair",
+                  "seen": 1,
+                  "response": "Blocks it with schoolbooks",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Eating at home while scrolling public streams",
+                  "goal": "Find company during his meal",
+                  "cue": "Sees another person eating alone, then gets a personal invitation",
+                  "seen": 4,
+                  "response": "Subscribes to come back tomorrow",
+                  "acts": 5
+                },
+                "Theo": {
+                  "presence": "Another pupil looking for a lunch seat",
+                  "goal": "Sit down to eat",
+                  "cue": "Jax points to an available seat",
+                  "seen": 6,
+                  "response": "Joins Jax for lunch",
+                  "acts": 6
+                }
+              },
+              "relationship": "The schoolmates share a lunch area. The rivals exclude Jax. He runs his own channel at a different table. Ben discovers it independently.",
+              "cause": "A stranger recognizes his own loneliness. Jax responds by framing the viewer as a tablemate, then makes room in person.",
+              "subscription": "Ben finds the public lunch stream and sees his comment answered. A recurring lunch invitation gives him and later viewers a reason to return.",
+              "without_ending": "Jax remembers the blocked chair and would offer a seat to someone left standing even without channel growth."
+            },
+            "cost": "Moderate. Reuse school desks, chairs, kitchen and food. Coordinate two drink lifts, a phone stand and one blocked seat.",
+            "risk": "The viewer could miss whose view the empty chair represents or assume Ben is physically in the classroom.",
+            "test": "Read the phone screen at the kitchen table, then match Jax\u2019s offer to Ben\u2019s answering drink. Check book landing and seat position in a single school view.",
+            "fallback": "Hold the classroom axis and use a split view of the two different rooms for the toast. Keep the phone on a table stand."
           },
           {
-            "title": "They Forgot Number Four",
-            "seconds": 30,
-            "premise": "Two rivals rig a live three-cup challenge against Jax. His viewers help him turn the hand hiding the ball into a fourth choice.",
-            "hook": "Ziggy lifts cup 2 while Jax is blindfolded. Mimi steals the yellow ball and traps it under her palm in full view of Jax's live audience. Ziggy laughs into the camera.",
+            "title": "They Stole Page One",
+            "seconds": 34,
+            "hook": "At the class comic exhibition Ziggy rips the JAX name strip off his comic. Mimi covers it with their names and shoves Jax out of the way as readers approach.",
+            "premise": "When two classmates claim his cliffhanger comic at the school exhibition, Jax wins back the readers by showing how he drew the next page.",
             "beats": [
-              "0-4 Ziggy lifts cup 2. Mimi sweeps the yellow ball under her hand to the right of 3. Keep the blindfold, ball, planted hand and red LIVE indicator in one high three-quarter view. Ziggy grins at the camera and puts the cup back.",
-              "4-9 Jax raises the blindfold and picks two. Ziggy knocks all three cups over, points at the zero on Jax's live subscriber display and laughs. Jax drops his head.",
-              "9-14 A viewer who witnessed the theft sends MIMI + a hand icon. More hands fill the chat. Jax looks from the live monitor to the only hand that has not moved.",
-              "14-20 Jax takes the chalk marker and writes a big 4 on the tabletop in front of Mimi's planted hand, right beside 1, 2 and 3. He taps 4. The laughter stops.",
-              "20-24 Mimi reluctantly lifts her hand. The yellow ball sits directly behind the 4. Ziggy's grin collapses. Jax points to the camera and applauds the viewers who solved it.",
-              "24-30 Viewers ask to play again and subscribe. Lower prompt, intact fast click, count climbing through one million. Jax slides the blindfold across to Ziggy, who hides his hands behind his back."
+              "0-5 The rivals take over the display and hide the JAX name. They point at the zero on his channel sticker and laugh.",
+              "5-10 Jax retreats with his sketchbook. At the class exhibit Ben sees a drawn astronaut falling toward a planet. He flips to the back. TO BE CONTINUED.",
+              "10-15 Ben asks for page two with two raised fingers. Mimi flips the same page again. Ziggy shrugs. Jax hears the pages and opens his sketchbook at the next panel.",
+              "15-23 Jax shows the draft under the exhibit document camera. His pencil finishes the curve of a giant baseball glove catching the astronaut. The earlier rough panels and matching blue helmet show how the strip was made.",
+              "23-28 Ben follows Jax\u2019s channel tag for the next installment. He peels off the false label, revealing the original JAX signature on the artwork.",
+              "28-34 More episodes appear over subsequent weeks. Rapid lower click, count climbing through a million. The next reader hands Jax a blank page and a pencil."
             ],
-            "ending": "The hand that made the game impossible becomes the winning fourth choice. Ziggy is offered the next turn.",
-            "difference": "The audience spots a cheat and acts as Jax's teammate before anyone subscribes. Suspense depends on a single unmoving hand, with no montage, celebrity intervention or reconstruction.",
-            "cost": "Medium. One classroom tabletop, three numbered positions, three opaque cups, ball, marker, blindfold and live monitor. The main work is palm clearance and consistent ball placement.",
-            "risk": "The viewer may lose track of the ball or believe Jax could see the theft. The palm might clip the ball on a blocky rig.",
-            "test": "Read the theft, failed guess and fourth choice from one locked angle. The blindfold and ball must be visible together at the theft. Check the same screen position at concealment and release with audio muted.",
-            "fallback": "Use a smaller bright ball and let the front rim of the raised hand occlude it from the locked camera with real clearance. Keep a separate close insert for the reveal and use a ready-made 4 tile if writing hides the hand."
+            "ending": "The credit is back on the picture and readers wait for Jax to draw another page.",
+            "difference": "A reader follows the author for an unfinished adventure. The artistic evidence settles a false claim rather than salvaging a wrecked set.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Showing his school assignment",
+                  "goal": "Have people read his serial",
+                  "cue": "A reader wants the continuation",
+                  "seen": 3,
+                  "response": "Shows his own working pages and finishes the catch",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Exhibiting in the same class",
+                  "goal": "Claim a better exhibit",
+                  "cue": "Readers are approaching Jax\u2019s work",
+                  "seen": 1,
+                  "response": "Covers the original signature with a new label",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Mimi\u2019s classmate at the exhibit",
+                  "goal": "Get attention for their booth without drawing",
+                  "cue": "Jax is setting up a finished comic",
+                  "seen": 1,
+                  "response": "Removes the name strip",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Visiting class displays",
+                  "goal": "Discover what happens to the astronaut",
+                  "cue": "Sees an unfinished story",
+                  "seen": 2,
+                  "response": "Looks for the real artist and subscribes for more",
+                  "acts": 5
+                }
+              },
+              "relationship": "Classmates share exhibit space. The rivals take over a visible display while Jax keeps his private sketchbook.",
+              "cause": "The thieves have only one page. The drafts, next drawing and signature identify the creator to the reader.",
+              "subscription": "The next chapter is on the channel marked on the art. Readers come back for new installments.",
+              "without_ending": "Jax wants to finish a story for his interested reader even if the exhibit brings no followers."
+            },
+            "cost": "Moderate to high. New comic panels, paper contacts and document-camera continuity.",
+            "risk": "Viewers could mistake the second drawing for an unrelated comic.",
+            "test": "Compare the blue helmet across the last printed panel and the first new panel before adding a background.",
+            "fallback": "Use a direct overhead insert with the pages side by side and one strong glove silhouette."
           }
         ],
         "recommend": 1,
-        "why": "The torn portrait and the cherished MOM card tell opposite stories in the same gesture. Jax makes his choice before he gains a single new subscriber. The chair reversal needs fewer precise contacts than the cup trick."
+        "why": "The occupied chair and the final invitation work without dialogue or a special effect. One gesture makes Ben want to return."
       },
       "library": "ac1eefc32383b74a347ce9ea98095c6bc1a7d4820f11cb4f9270222fb159907a",
-      "base": "a663ac55dbddf6b5d419d93e9ca873554453414c",
-      "events": []
+      "base": "252cbac5c0295291fabfabb4d07bd11583b0bd61",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner explicitly delegated choice and production of EP07. Studio selected option 1, I Saved You a Seat.",
+          "step": "ideas",
+          "previous": "144f0e4b6eb79b6877d72dd5b7570c43e31cf951323f6c35ba8668bc9b68e942",
+          "seal": "91083b80745b200a450d2a0fd964c25205b0d71ac89ed31ea33f3e9a96f04257"
+        }
+      ]
     }
   ]
 }
