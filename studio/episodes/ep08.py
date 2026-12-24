@@ -13,7 +13,7 @@ SUN='ffc441'
 TOP=2.29
 TABLE=2.06
 FIR=(3.83,0,-3.39)
-PILLOW=np.array([-2.52,2.82,-4.59])
+
 
 def pulse(f,a,b,c,d):
     return phase(f,a,b)*(1-phase(f,c,d))
@@ -71,9 +71,9 @@ def ginger(m,r=.54,side=0,bite=0,topper=False):
                 link(point(m,0,-.17,.147),point(m,.116*i,-.117,.148),r*.021,'672719')
 
 def santa(h,f,crumb=False):
-    hat=h@T(0,.64,0)@Z(7)
-    draw('fir08',hat@S(.88,1.41,.88),JAM)
-    ball(hat@T(0,.015,0),1.9,.40,1.86,MILK)
+    hat=h@T(0,.71,0)@Z(6)
+    draw('fir08',hat@S(.987,1.4,.987),JAM)
+    ball(hat@T(0,.015,0),2.04,.47,1.99,MILK)
     ball(hat@T(.14,1.08,.036)@Z(-54),.69,1.22,.69,JAM)
     ball(hat@T(.59,1.24,.02),.56,.56,.56,MILK)
     for i in range(7):
@@ -174,11 +174,11 @@ def winter_bed(f,wake=0):
     v=.038*sin(f*.115)+.04*u
     if wake<=0:
         mat=T(-1.05,3.15+v,-4.55)@Z(87)@Y(4)
-        actor('j',mat,'sleep08',sit=False,arm_pose={1:mat@T(0,0,-.31)},turn=3+9*u,nod=-7+8*u+1.2*sin(f*.16),roll=6+7*u,arms=(0,0))
+        actor('j',mat,'sleep08',sit=False,arm_pose={1:mat@T(.21,-.31,-.38)},turn=3+18*u,nod=-7+8*u+1.2*sin(f*.16),roll=6+7*u,arms=(0,0))
     else:
         mat=T(-1.05-1.41*wake,3.16+.31*wake,-4.55)@Z(87*(1-wake))
         actor('j',mat,'sleep08' if wake<.5 else 'wow' if wake<.83 else 'smile',
-              sit=wake,turn=13*wake,nod=10*wake+3*sin(f*.21),arms=(48*wake,38*wake))
+              arm_pose={1:arm(mat,1,54,28)} if wake>.68 else {1:mat@T(.21,-.31,-.38)},sit=wake,turn=13*wake,nod=10*wake+3*sin(f*.21),arms=(48*wake,38*wake))
     x=.04+.26*wake
     box(T(x,2.937+v,-4.55),4.26-.52*wake,1.48,3.31,'b62641')
     for j in range(4):
@@ -298,7 +298,7 @@ def eating_pose(f,take):
     jitter=phase(f,peak,peak+3)*(1-phase(f,peak+4,peak+13))*sin(.64*f)
     m=T(0,3.04+.032*sin(.14*f)+.062*jitter,-.15)
     h=arm(m,-1,62+(37-7*take)*u,17+(23-10*take)*u)
-    right=arm(m,1,58+(27*u if big else 0),13+4*u)
+    right=arm(m,1,58+(27*u if big else 0)-14*phase(f,524,543),13+4*u)
     grip=point(h,0,-.84,0)
     pos=grip+[.37+r*.16,.56,.252]
     mouth=point(m,0,1.32,.926)
@@ -321,7 +321,9 @@ def eating(f,take):
     if take<2:ginger(T(*place)@tilt,r,bite=int(f>=hit))
     else:
         for s in (-1,1):
-            ginger(T(*(place+[s*.76*k,-.3*k,0]))@Z(-s*29*k),r,s,int(f>=hit))
+            pos=place+[s*.76*k,-.3*k,0]
+            pos[1]=max(3.18,pos[1])
+            ginger(T(*pos)@Z(-s*29*k),r,s,int(f>=hit))
     if f>=hit:
         dt=(f-hit)/30
         for i in range(12):
@@ -344,9 +346,9 @@ def eating(f,take):
 
 def catcher(f):
     u=phase(f,536,572);up=phase(f,578,613)
-    m=T(5.07-1.11*u,3.04-1.165*(u-up)+.043*sin(f*.21)*up,.052)@X(4*(u-up))
-    h=arm(m,-1,32+22*u+15*up,4)
-    return m,h,point(h,0,-.933,.498)
+    m=T(5.78-1.04*u,3.04-1.86*(u-up)+.043*sin(f*.21)*up,.152)@X(6*(u-up))
+    h=arm(m,-1,47+31*u+7*up,5)
+    return m,h,point(h,-.21,-1.002,.501)
 
 def plate_pos(f):
     # Slide until the centre is beyond the table, fall under gravity and follow the catch.
@@ -357,7 +359,7 @@ def plate_pos(f):
         target=catcher(572)[2]+[0,.06,0]
         p=between(p,target,[v,v*v,v])
     if f>=572:p=catcher(f)[2]+[0,.06,0]
-    return p,(-15*sin(pi*v)+4*sin(.46*f)*phase(f,572,580))
+    return p,(-26*sin(pi*v)+2.2*sin(.46*f)*phase(f,572,580))
 
 def save_plate(f):
     p,tilt=plate_pos(f)
@@ -366,30 +368,33 @@ def save_plate(f):
     jax_mom(m,'wow' if f<609 else 'smile',sit=False,arm_pose={0:h},nod=12+18*phase(f,548,574)-31*u,
             turn=-33+11*sin(.094*f),arms=(0,41+35*u),leg=34*(1-u))
     dm=T(0,3.04+.037*sin(.15*f),-.15)
-    jax_dad(dm,'wow',f,True,True,sit=False,nod=27-29*u,turn=38-72*u,arms=(33,76-27*u))
+    jax_dad(dm,'happy' if f>=655 else 'wow',f,True,True,sit=False,nod=27-29*u,turn=38-72*u+67*phase(f,656,680),arms=(33,52-16*u))
     cookie_plate(T(*p)@Z(tilt))
-    if f<583:camera(p+[.13,.33,0],3.67-.74*phase(f,550,580),19,17+7*phase(f,557,577),-5*sin(pi*phase(f,548,580)),.59)
-    else:camera((2.56-1.02*u,2.26+1.87*u,.54),3.28+3.5*u,18-22*u,10-7*u,0,.56)
+    if f>=655:
+        v=phase(f,655,699)
+        camera((1.96-.92*v,4.07+1.91*v,.54-2.4*v),7.85-.81*v,1,3-8*v,0,.56)
+    elif f<583:camera(p+[.29,.32,0],3.67-.23*phase(f,550,580),4,8+4*phase(f,557,577),-5*sin(pi*phase(f,548,580)),.59)
+    else:camera((3.02-1.08*u,2.11+1.94*u,.54),3.82+4.05*u,18-22*u,10-7*u,0,.56)
 
 def opening_day(f):
     k=phase(f,701,729)
     winter_bed(f,max(.0001,k))
-    p=T(-2.07,2.42,-2.71)@X(-75)@Z(-13)
+    p=T(-2.45,2.51,-3.56)@X(-84)@Z(-79)
     phone(p,mode='off',w=.88)
     v=phase(f,705,740)
-    jax_dad(T(1.16+2.28*v,3.02-v,-4.07)@Y(-23),'wow',f,True,True,
+    jax_dad(T(1.24+2.47*v,3.06-.32*v,-5.61)@Y(-23),'wow',f,True,True,
             sit=False,nod=21*v,leg=27*sin(.34*f)*(1-v),arms=(14,52))
-    camera((-.94-.93*k,3.75+.46*k,-4.14),6.73-1.63*k,1,12,0,.63)
+    camera((-.94-.93*k,3.75+.46*k,-4.14),7.38-1.93*k,1,12,0,.63)
 
 def clue(f):
     t=phase(f,902,940)
     m=T(2.35-.49*t,3.04+.03*sin(f*.23),-3.65)@Y(-16)
-    h=jax_dad(m,'wow' if f<925 else 'smile',f,True,True,sit=False,nod=12+11*sin(pi*t),turn=10,arms=(23,34))
+    h=jax_dad(m,'wow' if f<925 else 'smile',f,True,True,sit=False,nod=5+5*sin(pi*t),turn=10,arms=(23,34))
     pos=point(h,.24,-.72,.809)
     dt=max(0,f-897)/30
     if 897<=f<921:
-        q=pos+[.41*dt,-.035-10*dt*dt,.21*dt]
-        ginger(T(*q)@Z(480*dt),.144,1)
+        q=pos+[-.56*dt,-.035-7*dt*dt,.43*dt]
+        ginger(T(*q)@Z(480*dt),.197,1)
     camera((pos[0]-.28*t,pos[1]+.57*t-.146*sin(pi*phase(f,894,917)),pos[2]),1.46+2.43*t,4,1,0,.54)
 
 def final_arms(m,f):
@@ -412,10 +417,15 @@ def final_break(f):
 
 def together(f):
     u=phase(f,1021,1044)
-    t=phase(f,1038,1054)
+    t=pulse(f,1038,1054,1058,1077)
+    box(T(2.61,TOP-.16,1.84),4.39,.32,2.22,'ffcb93',OAK,2)
+    box(T(2.61,TOP-.352,1.84),4.37,.105,2.16,'874729')
+    for x in (-3.58,0,3.58):
+        box(T(x,1.59,-.43),2.18,.33,1.89,'894130')
+        box(T(x,.78,-.43),1.63,1.62,1.63,'874729')
     cookie_plate(T(.16,TOP+.065,1.92))
     m=T(0,2.78+.048*sin(f*.31),-.33)
-    hs=[arm(m,s,78+13*u,19-45*u) for s in (-1,1)]
+    hs=[arm(m,s,78+13*u-55*phase(f,1047,1075),19-45*u+18*phase(f,1047,1075)) for s in (-1,1)]
     actor('j',m,'smile' if f<1048 else 'laugh',sit=True,turn=-17+32*phase(f,1035,1075),nod=7*sin(.21*f),arm_pose=dict(enumerate(hs)))
     for s,who in [(-1,'m'),(1,'d')]:
         q=T(3.58*s,2.84+.06*sin(f*.28+s),-.42)@Y(-s*21)
@@ -427,8 +437,8 @@ def together(f):
         end=point(a,s*.32,-.98,.13)
         end=between(end,point(q,0,1.08,1.07),t)
         pos=between(start,end,phase(f,1028,1043))
-        ginger(T(*pos)@Z(-20*s),.741,s,int(f>=1054))
-    camera((0,3.54,.11),6.38+4.23*phase(f,1022,1068),-2+7*phase(f,1021,1080),7,0,.54)
+        ginger(T(*pos)@Z(-20*s),.741-.18*phase(f,1054,1064),s,int(f>=1054))
+    camera((0,3.54,.11),6.38+3.51*phase(f,1022,1059),-2+7*phase(f,1021,1080),7,0,.54)
 
 def frame(f):
     christmas_room(f,not (697<=f<976))

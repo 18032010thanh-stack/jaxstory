@@ -7,7 +7,7 @@ REVEAL=816
 def screens(f):
     if f>=REVEAL:
         t=f-REVEAL
-        return 18516+25132*t+46*t*t,None
+        return 118516+21332*t+31*t*t,None
     if f>=LOAD:
         x=min(1,(f-LOAD)/(CLICK-LOAD-3))
         return 0,int(99*x*x*(3-2*x))
