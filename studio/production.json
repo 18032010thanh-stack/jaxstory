@@ -45,7 +45,39 @@
       },
       "library": "b1ba9c7280e66c1bdde512bc2d773998893aba1875cd1d7ced563921c5b1f78a",
       "base": "348cd9e1e52170ab989f04ea8ee3f216ff4434be",
-      "events": []
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner selected The Last Finisher for EP06 and reserved Your Turn for EP07",
+          "step": "ideas",
+          "previous": "242660c30b8e7e5dfd52f7e80887c1d590904f179b824e68b0255932b6c946e9",
+          "seal": "3ab067fc843f10632b050da10f5c7dcf4c124adde425f83f4f48854fbbb90478"
+        },
+        {
+          "plan": "78cb5d4f0cc1e2b5b76620e5c4ab24069c12e59dfa7d73c27031b8ec9dfbcbeb",
+          "critical": [
+            "last_stride",
+            "discard",
+            "no_finish",
+            "still_running",
+            "recover",
+            "stretch",
+            "first_finish",
+            "a_tug",
+            "waiting_for_you",
+            "he_sees",
+            "your_finish",
+            "subscribe_loading",
+            "side_by_side"
+          ],
+          "staging": "Lane axis toward camera. One post, bin outside lane four. Two wrist-driven crossings and a reaction hold.",
+          "reuse": "Locked runners and rivals, day sky, phone, fast mouse. New track, bibs, bin and ribbon for this story.",
+          "step": "prepare",
+          "previous": "84d9b27112b0fb83c2594462137d6a91ed1d3b2efb0b49f1ee78806928fe7539",
+          "seal": "cd24cc9c3e921022cf1b01ccbb300b05ff6ab91a6b940b3aaabafc3dce8d2df5"
+        }
+      ]
     }
   ]
 }
