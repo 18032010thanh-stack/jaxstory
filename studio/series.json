@@ -1,6 +1,6 @@
 {
   "approved_through": "EP04 V3.1",
-  "next_episode": "EP09",
+  "next_episode": "EP08 V3",
   "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
@@ -74,11 +74,11 @@
     }
   },
   "editorial_hold": [
-    "EP06 V1",
-    "EP07 V1"
+    "EP08 V1",
+    "EP08 V2"
   ],
   "owner_decisions": "OWNER_DECISIONS.md",
-  "studio_review_scope": "Technical and editorial self-review under delegation. Owner acceptance of exports is recorded separately.",
+  "studio_review_scope": "Historical technical reviews only. Exclude rejected cuts and editorial holds from selection, publishing, and story templates. Owner acceptance is separate.",
   "workflow": {
     "state": "studio/production.json",
     "ideas": 2,
@@ -91,5 +91,11 @@
       "archive"
     ],
     "preview_target": "Usually one or two rounds. Batch fixes and recheck affected shots only."
-  }
+  },
+  "rejected_cuts": [
+    "EP06 V1",
+    "EP06 V2",
+    "EP07 V1",
+    "EP07 V2"
+  ]
 }

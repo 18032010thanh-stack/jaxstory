@@ -6,7 +6,9 @@ These decisions supersede earlier batch notes. They do not start production.
 
 Use the **original [EP05 V1 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4)** unchanged. [Archived checks](studio/history/ep05_v1/) · [Exact V1 source](https://github.com/18032010thanh-stack/jaxstory/tree/6777ea27a8e30ed229b4ea6a0915b2edea7a84a3). The active EP05 renderer describes V3. Do not rebuild V1 from it or backport the newer click, transitions or buildings. Leave EP01–04 intact.
 
-EP05 V2 and V3 are historical alternatives. EP06 V1 and EP07 V1 are on editorial hold. The owner approved The Last Finisher for EP06 V2 and commissioned Your Turn for EP07 V2 after the first archive. The studio is authorized to self-review and deliver both cuts on GitHub. [Gate evidence](studio/production.json). Leave both previous V1 reviews in the archive. Do not use those cuts as approved templates, advance to EP08 or begin replacements on the strength of the previous batch.
+EP05 V2 and V3 are historical alternatives. The owner rejected EP06 and EP07, including both V1 and V2 of each. Exclude them from use, publication and story templates. Preserve [past review evidence](studio/production.json) and the source archive.
+
+EP08 V1 and V2 are archived. For V3 the owner requested the first three seconds of the Christmas reference followed by distinct challenges, with gingerbread in just one round. Prioritize readable weight shifts, catches and reactions. Use R15-style articulated joints where the rigid rig constrains movement. Preserve the familiar faces and clothing. Keep the uploaded source private.
 
 ## Process
 

@@ -10,16 +10,12 @@ Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/ser
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
-## Studio reviews
+## Cut selection and archived reviews
 
-The owner selected EP05 V1. EP06 V1 and EP07 V1 remain on editorial hold. The latest studio review is EP08 V2.
+The owner selected [EP05 V1](studio/history/ep05_v1/). EP06 and EP07 are rejected in full. EP08 V3 is awaiting an idea choice. The previous versions below are archived.
 
 - [EP08 V2 · The Pillow Save](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3248477a9370f931f1e8640a41f38484a2ff1348/JAX-EP08-V2-The-Pillow-Save-1080p.mp4) · [37 s · Studio review](studio/history/ep08_v2/README.md) · [Shots](studio/episodes/ep08v2.scenes.json)
 - [EP08 V1 · One Quiet Bite](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3e18380b0452c2ee200f2d2b731ffa6bdebbaaed/JAX-EP08-V1-One-Quiet-Bite-1080p.mp4) · [36 s · Studio review](studio/history/ep08_v1/README.md) · [Shots](studio/episodes/ep08.scenes.json)
-- [EP07 V2 · Your Turn](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4d55e040f7bcb09848b3f13d45ada8403323cb88/JAX-EP07-V2-Your-Turn-1080p.mp4) · [34 s · Studio review](studio/history/ep07_v2/README.md) · [Shots](studio/episodes/ep07v2.scenes.json)
-- [EP06 V2 · The Last Finisher](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/bb90e22f69bf228ae60e36e4d46b5a447f035396/JAX-EP06-V2-The-Last-Finisher-1080p.mp4) · [36 s · Studio review](studio/history/ep06_v2/README.md) · [Shots](studio/episodes/ep06v2.scenes.json)
-- [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
-- [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)
 - [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
 [Approved EP04 V3.1](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) · [Validation record](studio/history/ep04_v31). EP05 begins original stories without a reference video. [Original outline](studio/templates/original.py) · [Example input](studio/templates/original.example.json)
