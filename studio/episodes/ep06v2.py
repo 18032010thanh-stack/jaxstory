@@ -29,6 +29,7 @@ def plaza():
         lit_sign(a@T(0,5.17,1.05),3.5,.87,['BLOOM','STUDIO','CAFE'][i%3],'25344c')
     for side in (1,):
         for j in range(-2,3):
+            if j==0:continue
             x,z=side*(8.4+abs(j)*.72),j*5.5
             kit('tree_blocks',T(x,0,z)@S(4.25))
             box(T(x,.32,z),2.2,.64,2.2,'bd6d46')
@@ -38,10 +39,6 @@ def plaza():
     for x in (-5.7,5.7):
         box(T(x,.34,-8.7),3.8,.68,1.7,'ffc798')
         for j in range(6):ball(T(x-1.45+.58*j,1,-8.7),1,1.3+.36*cos(j*6),1.3,'4bac56')
-    for i in range(18):
-        x=(i-8.5)*1.18
-        box(T(x,7+.012*x*x,-9.5)@Z(-x),.59,.68,.035,['e73658','10bcca','ffaf0c'][i%3])
-
 def sight(target,width):
     dist=math.hypot(H,E-target)
     camera((0,0,target),width,0,degrees(atan2(H,E-target)),0,width/dist)
@@ -51,7 +48,7 @@ def frame(f):
     assert f in (682,709,736),'Still tests only'
     plaza()
     if f==682:
-        sight(.91,7.03)
+        sight(1.11,6.65)
     elif f==709:
         m=knee(-1.56,-3.44,56,7)
         h=arm(m,-1,45,16)
@@ -62,16 +59,16 @@ def frame(f):
         sparrow(T(.15,.0,.14)@Y(-45),.15)
         for j,c in enumerate(['ffeebd','ff876a','8ad8ff','fffefa']):
             cyl(T(.78+j*.23,.053,-3.85+.095*sin(j*7))@Y(18+j*5)@X(90),.103,.63,.103,c)
-        camera((0,1.07,-.65),8.67,85,14,0,.72)
+        camera((0,1.04,-.67),8.93,85,13,0,.72)
     else:
         # Original Ziggy left leg, raised forward just before the second stomp.
-        q=T(.72,2.,4.15)@Y(144)@X(-26)@T(0,-2,0)
-        box(q@T(0,1.22,0),.989,1.64,.99,'ea3b4d')
+        q=T(.94,2.,4.26)@Y(205)@X(-27)@T(0,-2,0)
+        box(q@T(0,2.42,0),.989,4.04,.99,'ea3b4d')
         box(q@T(0,.2,.03),.995,.4,1.08,'fff8ee')
         # The second camera moves slightly to the outside to clear the pant cuff.
         box(q@T(0,.245,.397),1.002,.452,.827,'fffaf0')
         box(q@T(0,.049,.158),1.024,.102,1.346,'d9d6d3')
         for i in range(3):
             box(q@T(0,.485,.488+.098*i),.59,.032,.033,'d2c9bd')
-        camera((.08,.38,1.93),4.07,35,52,0,.83)
+        camera((-.05,.07,1.28),4.98,-14,55,0,.91)
     return render()
