@@ -1,0 +1,198 @@
+{
+  "episode": "ep07",
+  "renderer": "render07",
+  "mix": "mix07",
+  "checker": "check_ep07",
+  "routes": "check_routes07",
+  "contacts": [
+    10,
+    12,
+    14,
+    91,
+    94,
+    97,
+    297,
+    472,
+    476,
+    480,
+    492,
+    499,
+    520,
+    523,
+    527,
+    561,
+    564,
+    567,
+    633,
+    636,
+    639,
+    894,
+    899,
+    904,
+    912,
+    915,
+    918
+  ],
+  "sets": {
+    "lunch": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ],
+    "home": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "last_seat": {
+      "frames": [
+        0,
+        45
+      ],
+      "set": "lunch"
+    },
+    "small_channel": {
+      "frames": [
+        45,
+        78
+      ],
+      "set": "lunch"
+    },
+    "zero_seats": {
+      "frames": [
+        78,
+        120
+      ],
+      "set": "lunch"
+    },
+    "hurt": {
+      "frames": [
+        120,
+        155
+      ],
+      "set": "lunch"
+    },
+    "away": {
+      "frames": [
+        155,
+        200
+      ],
+      "set": "lunch"
+    },
+    "alone": {
+      "frames": [
+        200,
+        235
+      ],
+      "set": "lunch"
+    },
+    "lunch_live": {
+      "frames": [
+        235,
+        270
+      ],
+      "set": "lunch"
+    },
+    "across_town": {
+      "frames": [
+        270,
+        320
+      ],
+      "set": "home"
+    },
+    "message": {
+      "frames": [
+        320,
+        365
+      ],
+      "set": "lunch"
+    },
+    "spare": {
+      "frames": [
+        365,
+        420
+      ],
+      "set": "lunch"
+    },
+    "invitation": {
+      "frames": [
+        420,
+        465
+      ],
+      "set": "lunch"
+    },
+    "half": {
+      "frames": [
+        465,
+        519
+      ],
+      "set": "lunch"
+    },
+    "cheers": {
+      "frames": [
+        519,
+        560
+      ],
+      "set": "lunch"
+    },
+    "answer": {
+      "frames": [
+        560,
+        600
+      ],
+      "set": "home"
+    },
+    "come_back": {
+      "frames": [
+        600,
+        655
+      ],
+      "set": "home"
+    },
+    "tuesday": {
+      "frames": [
+        655,
+        702
+      ],
+      "set": "lunch"
+    },
+    "wednesday": {
+      "frames": [
+        702,
+        750
+      ],
+      "set": "lunch"
+    },
+    "loading": {
+      "frames": [
+        750,
+        815
+      ],
+      "set": "lunch",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "count": {
+      "frames": [
+        815,
+        856
+      ],
+      "set": "lunch"
+    },
+    "room_for_one": {
+      "frames": [
+        856,
+        910
+      ],
+      "set": "lunch"
+    },
+    "together": {
+      "frames": [
+        910,
+        960
+      ],
+      "set": "lunch"
+    }
+  }
+}
