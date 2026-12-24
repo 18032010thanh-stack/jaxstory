@@ -1,8 +1,6 @@
 """One planar street painting, baked from the actual eye through a displaced rock mesh."""
 from engine import *
 from pathlib import Path
-from math import atan2
-from collections import defaultdict
 
 DIR=Path('../studio/library/ep06v2/stone')
 H,E=4.62,3.61
@@ -30,25 +28,26 @@ def pavers():
     base=np.tile(scan(0,'diff'),(3,3,1))
     occ=np.tile(scan(0,'ao')[:,:,0],(3,3))
     base=cv2.convertScaleAbs(base,alpha=1.12,beta=20)
+    texture("paving",Image.fromarray(np.clip(base*(.84+.16*occ[:,:,None]/255.),0,255).astype("uint8")))
     mask=np.zeros((SIZE,SIZE),np.uint8)
     rng=random.Random(731)
     def fracture(x,z,a,d,w):
         while d>0 and w>.29:
-            t=min(d,rng.uniform(.04,.185))
+            t=min(d,rng.uniform(.022,.11))
             b=a+rng.uniform(-.67,.67)
             u,v=x+t*cos(b),z+t*sin(b)
             cv2.line(mask,coords(x,z),coords(u,v),255,round(w),cv2.LINE_AA)
             if rng.random()<.19 and w>2.7:fracture(u,v,b+rng.choice([-1,1])*.97,d*.48,w*.55)
             d-=t
-            w*=.85
+            w*=.918
             x,z=u,v
-    for i in range(57):
-        a=i*2*pi/57+rng.uniform(-.03,.03)
+    for i in range(38):
+        a=i*2*pi/38+rng.uniform(-.03,.03)
         x,z=lip(a)
-        fracture(x*.966,z*.966,a,rng.uniform(.24,1.29),rng.uniform(2,11))
+        fracture(x*.966,z*.966,a,rng.uniform(.24,1.29),rng.uniform(2,8))
     shadow=cv2.GaussianBlur(mask,(13,13),2)
     hi=np.maximum(0,np.roll(mask,2,axis=0).astype('int16')-mask)
-    tone=.84+.16*occ/255.0-.66*mask/255.-.29*shadow/255.+.35*hi/255.
+    tone=.84+.16*occ/255.0-.40*mask/255.-.46*shadow/255.+.24*hi/255.
     return np.clip(base*tone[:,:,None],0,255).astype('uint8')
 
 def strata():
@@ -76,7 +75,10 @@ def strata():
         noise=scan(mat,'disp')[(b*1024).astype(int)%1024,(u*1024).astype(int)%1024,0]/255.-.5
         k=radius+(scale-radius)*v+t*(.081*np.sin(5*a+d*.8)+.04*np.cos(16*a+.89*d)
                        +.036*np.sin(8*a-.58*d)+.024*np.cos(35*a+d*.42))
-        k+=.085*noise*np.sin(pi*v)
+        # Large fractures travel across strata. A finer scan breaks up the faces.
+        broken=scan(2,'disp')[((d*.42+.05*np.sin(2*a))*1024).astype(int)%1024,(a[0]*1401).astype(int)%1024,0]/255.-.47
+        k+=.13*noise*np.sin(pi*v)+t*.137*broken
+        y+=.31*broken*t+.19*t*np.sin(2*a-.56*d)
         end=np.stack([x*k,z*k],-1)
         end[0]=starts
         starts=end[-1]
@@ -117,9 +119,35 @@ def pipe(start,end,r,material=4):
         rings.append(ring)
     return np.array(rings)
 
+def outcrops():
+    rng=random.Random(162)
+    for i in range(770):
+        a=rng.uniform(0,2*pi)
+        x,z=lip(a)
+        h=rng.choice([.34,1.05,2.88,5.54,9.9,14.2,19.9])
+        r=rng.uniform(.064,min(.82,h*.32))
+        y=-h+rng.uniform(-.48,.48)*h**.55
+        y=min(y,-r-.05)
+        xx=x*(1.028+h*.013)
+        zz=z*(1.028+h*.013)
+        rings=[]
+        uv=rng.random()
+        m=rng.choice([1,2,2])
+        tint=rng.uniform(.78,1.25)
+        for t,k in [(-1,.18),(-.51,.82),(.32,1),(.86,.62),(.96,0)]:
+            row=[]
+            for j in range(8):
+                ang=2*pi*j/8
+                dx,dz=r*k*cos(ang),r*k*sin(ang)
+                row.append([xx+dx, y+.82*r*(t+rng.uniform(-.12,.12)),zz+dz,
+                            uv+.31*dx+.18*dz,uv-.26*r*t+.19*dz,m,tint])
+            rings.append(row+[row[0]])
+        yield np.array(rings)
+
 def geometry():
     yield from strata()
     yield from jagged()
+    yield from outcrops()
     yield pipe((-2.95,-.64,-1.63),(-1.21,-.76,-.99),.208)
     yield pipe((2.94,-1.78,-2.31),(1.42,-1.85,-1.48),.133)
     for i in range(4):
@@ -174,23 +202,23 @@ void main(){
  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
  vec3 eye=vec3(0,4.62,3.61);
  if(dot(n,eye-world)<0.)n=-n;
- vec3 L=normalize(vec3(-.58,1.,.59));
- vec2 uvSun=(world.xz-world.y*vec2(-.58,.59))/18.+.5;
+ vec3 L=normalize(vec3(-.97,1.,.29));
+ vec2 uvSun=(world.xz-world.y*vec2(-.97,.29))/18.+.5;
  float d=max(-world.y,0.);
  float direct=0.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
     direct+=texture(sun,vec3(uvSun+vec2(i,j)*(.00037+d*.00049),.02-world.y/40.-.00053))/9.;
  if(mat==5){frag=vec4(c*(.69+.31*direct),1.);return;}
- if(mat==4)c=vec3(.57,.275,.113)*(.55+ink.r*1.45);
+ if(mat==4)c=vec3(.38,.238,.155)*(.36+ink.r*1.6);
  else if(mat==1)c=mix(c,vec3(dot(c,vec3(.3,.6,.1))),.5);
  float key=max(0.,dot(n,L));
- float ao=.78+.22*n.y;
- vec3 bounce=mix(vec3(.72,.73,.79),vec3(.26,.46,.72),smoothstep(.32,5.8,d));
+ float ao=.67+.33*n.y;
+ vec3 bounce=mix(vec3(.72,.73,.79),vec3(.29,.48,.78),smoothstep(.32,5.8,d));
  vec3 light=bounce*ao+direct*(.16+key*.72)*vec3(1.,.95,.82);
- float att=exp(-.135*d);
+ float att=exp(-.106*d);
  vec3 rock=c*light*att*attr.w;
  float fog=(1.-exp(-.32*d))*exp(-.14*d);
- rock+=vec3(.045,.12,.18)*fog+vec3(.009,.017,.035);
+ rock+=vec3(.062,.16,.22)*fog+vec3(.009,.017,.035);
  frag=vec4(rock,1.);
 }'''
 
@@ -205,7 +233,7 @@ def bake():
     d=ctx.program(vertex_shader="""#version 330
     in vec3 pos;
     void main(){
-      vec2 plane=pos.xz-pos.y*vec2(-.58,.59);
+      vec2 plane=pos.xz-pos.y*vec2(-.97,.29);
       gl_Position=vec4(plane/9.,-.96-pos.y/20.,1.);
     }""",fragment_shader='#version 330\nvoid main(){}')
     ctx.vertex_array(d,[(buf,'3f 16x','pos')],idx).render()
@@ -234,5 +262,4 @@ def bake():
     engine_fbo.use()
     for obj in sources+[out,sf,depth,idx,buf]:obj.release()
     texture('sinkhole',projected)
-    texture('paving',Image.fromarray(surface))
     return projected
