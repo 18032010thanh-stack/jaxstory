@@ -95,6 +95,7 @@ def abyss():
     wash(layer(0,1.033),'fff9db')
     wash(layer(0,1.012),'34253d')
     wash(layer(0),'0e0724')
+    outer=im.copy()
     # Far wall pillars, cut rock strata and radial joints occluded by the front lip.
     for i in range(32,64):
         j=(i+1)%n
@@ -104,12 +105,30 @@ def abyss():
             hi,lo=layer(*a),layer(*b)
             corners=[hi[i],hi[j],lo[j],lo[i]]
             wash(corners,rng.choice(shades[t]))
+            if t>=1:
+                wash([hi[i],lo[j],lo[i]],rng.choice(shades[min(7,t+1)]))
             p.line([hi[i],lo[i]],'#2b152a',3)
+            if t in (1,3):p.line([hi[i],hi[j]],'#ffc865',3)
+    inside=Image.new('L',im.size)
+    m=ImageDraw.Draw(inside)
+    m.polygon(layer(0),255)
+    im=Image.composite(im,outer,inside)
+    p=ImageDraw.Draw(im)
+    # Only render the subsurface inside the jagged footprint.
+    for i in range(32):
+        v,w=layer(0)[i:i+2]
+        p.line([v,w],'#3d2137',7)
+    for x in (-1.04,1.04):
+        a=1 if x>0 else -1
+        eye=[pt(x-.53*a,-1.54),pt(x+.52*a,-1.92),pt(x+.34*a,-1.36),pt(x-.23*a,-1.24)]
+        wash(eye,'1e112b')
+        wash([pt(x-.4*a,-1.5),pt(x+.35*a,-1.76),pt(x+.21*a,-1.41),pt(x-.17*a,-1.33)],'ff8b25')
+        p.ellipse([pt(x-.08,-1.56),pt(x+.08,-1.34)],'#ffef64')
     # Two curved rows of gums around an almost black throat.
     def mouth(x,y,rx,ry,col):
         p.ellipse([pt(x-rx,y-ry),pt(x+rx,y+ry)],'#'+col)
     for s,c in [(1.06,'381032'),(1,'a11246'),(.946,'eb3547'),(.886,'610831'),(.825,'150825'),(.61,'07051a')]:
-        mouth(0,1.0,2.54*s,1.97*s,c)
+        mouth(0,1.12,2.32*s,1.77*s,c)
     for i in range(34):
         a=i*2*pi/34
         r=rng.uniform(.27,.47)
@@ -117,10 +136,10 @@ def abyss():
         p.line([pt(x*.74,1+(z-1)*.74),pt(x*r,1+(z-1)*r)],'#311233',3)
     for i in range(22):
         a=(i+.5)*2*pi/22
-        def gum(a):return pt(2.32*cos(a),1+1.78*sin(a))
+        def gum(a):return pt(2.12*cos(a),1.12+1.6*sin(a))
         left,right,base=gum(a-.125),gum(a+.125),gum(a)
         k=.38 if i in (13,19,2,8) else rng.uniform(.54,.76)
-        tip=pt(k*2.32*cos(a),1+1.83*k*sin(a)+.13)
+        tip=pt(k*2.12*cos(a),1.12+1.6*k*sin(a)+.13)
         wash([left,base,right,tip],'ffe1ae')
         wash([left,base,tip],'fffbe1')
         wash([base,right,tip],'ffb17d' if sin(a)>0 else 'e59672')
@@ -132,6 +151,7 @@ def abyss():
         x,z=rim[i];a,b=rim[i+1]
         wash([front[i],front[i+1],pt(a*.936,b*.936),pt(x*.936,z*.936)],rng.choice(['e69b6b','bb7365','f9c378']))
         p.line([front[i],front[i+1]],'#38233a',5)
+    im=Image.composite(im,outer,inside)
     return grain(im,8)
 
 def puddle(f):
@@ -163,17 +183,25 @@ def puddle(f):
     return im
 
 def ground(f):
+    if f>=533 and 'done06' in texs:
+        draw('plane',X(-90)@T(0,0,-.5)@S(10,10,1),'ffffff','done06',0,False)
+        return
     if f<325:im=puddle(f)
     elif f<533:
         # Reveal the chalk work along the artist's stroke.
         im=puddle(241)
         progress=phase(f,325,377)*.33+phase(f,377,425)*.31+phase(f,472,533)*.36
         edge=round(N*progress)
-        if edge:im.paste(abyss().crop((0,0,edge,N)),(0,0))
+        # Frame tightly on the advancing edge so no straight wipe crosses a face.
+        if edge:
+            stencil=Image.new('L',im.size)
+            a=ImageDraw.Draw(stencil)
+            a.polygon([(0,0)]+[(edge+int(29*sin(i*33)),i) for i in range(0,N+32,16)]+[(0,N)],255)
+            im.paste(abyss(),(0,0),stencil)
     else:im=abyss()
     if 'chalk06' in texs:texs.pop('chalk06').release()
-    texture('chalk06',im)
-    draw('plane',X(-90)@T(0,0,-.5)@S(10,10,1),'ffffff','chalk06',0,False)
+    texture('chalk06' if f<533 else 'done06',im)
+    draw('plane',X(-90)@T(0,0,-.5)@S(10,10,1),'ffffff','chalk06' if f<533 else 'done06',0,False)
 
 def plaza(f):
     sky()
@@ -231,9 +259,9 @@ def pour(f):
 
 def spill(f):
     m,hand,q=pour(f)
-    actor('a',m,'laugh' if f>22 else 'cool',turn=-8,nod=20+7*sin(.34*f),sit=False,arm_pose={1:hand},arms=(31+13*sin(f*.27),0))
+    actor('a',m,'laugh' if f>22 else 'cool',turn=8,nod=11+7*sin(.34*f),sit=False,arm_pose={1:hand},arms=(31+13*sin(f*.27),0))
     can(q)
-    actor('b',T(2.12,3.04,-2.78)@Y(-18),'laugh',turn=-13,nod=24+6*sin(.42*f),sit=False,arms=(53,11),out=(4,12))
+    actor('b',T(2.12,3.04,-2.78)@Y(-18),'laugh',turn=-13,nod=5+6*sin(.42*f),sit=False,arms=(53,11),out=(4,12))
     if 5<=f<45:
         tip=point(q,0,.81,.59)
         def drip(t):
@@ -269,13 +297,15 @@ def work(f,x,z,yaw,a=5,mood='sad',tool='',tear=0):
     return tip
 
 def stand():
-    m=T(0,EY,EZ)@X(ANGLE)
+    m=T(0,EY,EZ)@X(-ANGLE)
     for i in range(3):
         a=2*pi*i/3
         link((0,2.5,EZ),(1.22*sin(a),.03,EZ+1.22*cos(a)),.061,'26243b')
-    cyl(T(0,(EY+2.47)/2,EZ),.138,EY-2.47,.138,'262337')
+    cyl(T(0,(EY+1.43)/2,EZ),.138,EY-3.57,.138,'262337')
     box(m@T(0,-1.25,0),1.31,.27,.29,'141629')
+    link((0,EY-1.15,EZ),point(m,0,-1.22,0),.094,'212735')
     phone(m,mode='off',w=1.34)
+    ball(m@T(.34,1.04,-.105),.073,.073,.056,'ff3030')
     return m
 
 def drag_pose(f):
@@ -286,7 +316,7 @@ def slap(f):
     a=22+110*t
     poses=[]
     for s in (-1,1):
-        m=T(s*(2.74-.78*t+.052*phase(f,141,160)*(f-141)),3.016+.07*sin(.39*f),-2.92)@Y(s*67*phase(f,142,161))
+        m=T(s*(2.74-.75*t+.052*phase(f,141,160)*(f-141)),3.016+.07*sin(.39*f),-2.92)@Y(s*67*phase(f,142,161))
         hand=arm(m,-s,a)
         poses.append((m,hand))
     return poses
@@ -295,37 +325,46 @@ def opening(f,u):
         spill(f)
         if f<44:
             # Jax kneels at the left edge.
-            work(f,-3.72,.64,65,26,'wow' if f<19 else 'panic')
-            camera((-.48,.45+u*1.26,-.66),7.98-.84*u,-8,43-24*u,0,.87)
+            m=knee(-3.35,-.46,35,11)
+            actor('j',m,'wow' if f<16 else 'panic',nod=14-42*phase(f,12,28),turn=14,sit=False,kneel=T(-3.35,0,-.46)@Y(35),arms=(19,7+57*phase(f,12,34)))
+            camera((-.44,.69+u*1.05,-.66),8.56-.69*u,-5,45-24*u,0,.87)
         else:
             camera((-.27,3.82,-2.45),6.35-.69*u,-8,2-10*u,0,.85)
     elif f<117:
         m=drag_pose(f)
-        actor('b',m,'laugh',sit=False,nod=26,leg=0,arms=(31,64))
-        camera((.91,.53,-.52+2.62*u),4.01-.31*u,15,34,0,.84)
+        # Isolate the dragging foot, with a single planted support leg.
+        box(m@T(-.5,-1.82,0),.99,1.64,.99,'ea3b4d')
+        box(m@T(-.5,-2.8,.03),.995,.4,1.08,'fff8ee')
+        box(T(2.28,1.2,-.75),.99,1.64,.99,'ea3b4d')
+        box(T(2.28,.2,-.72),.995,.4,1.08,'fff8ee')
+        for j in range(9):
+            k=clamp((f-88-j%4)/12)
+            if 0<k<1:ball(T(.9+sin(j*4)*k*1.39,2.4*k*(1-k),-.51+cos(j*4)*k),.13,.18,.13,'151022')
+        camera((.53,.42,-.68+1.84*u),4.19-.63*u,-69,44,0,.84)
     else:
         for i,(m,h) in enumerate(slap(f)):
             actor('ab'[i],m,'laugh',turn=24-48*i,nod=7+6*sin(.35*f),arms=(26,26),arm_pose={1-i:h},sit=False,leg=26*sin(.35*f)*phase(f,143,158))
-        camera((0,4.11,-2.14),7.06+.98*u,0,-4,0,.78)
+        camera((0,3.91,-1.98),7.37+.98*u,0,9,0,.78)
 
 def loss(f,u):
     if f<207:
         tip=work(f,-1.63-1.78*phase(f,167,197),-.73,0,22,'sad','wipe')
         camera((tip[0],.32,-.24),3.69-.49*u,12,44,0,.81)
     elif f<247:
-        work(f,-1.52,-.69,0,22,'sad' if f<216 else 'cry',tear=u)
-        camera((-1.51,2.99,.49),3.12-.78*u,6,27,0,.68)
+        m=knee(-1.52,-.69,0,7)
+        actor('j',m,'sad' if f<216 else 'cry',nod=3+6*u,turn=8-13*u,tear=u,sit=False,kneel=T(-1.52,0,-.69))
+        camera((-1.51,3.07,-.41),2.92-.83*u,6,5,0,.68)
     elif f<282:
         # Mirror the actual rig on the dark painted surface.
-        work(f,-1.52,-.69,0,22,'sad',tear=.71)
-        camera((-.53,0,.24),2.52+.27*u,0,68,0,.64)
+
+        camera((-.24,0,-.64),2.08+.27*u,0,74,0,.64)
     elif f<303:
         m=knee(-1.62,-.92)
-        actor('j',m,'wow',turn=-14+38*u,nod=17-52*u,arms=(0,36),sit=False,kneel=T(-1.62,0,-.92))
-        camera((-1.62,3,.17),2.88-.39*u,-4,6,0,.78)
+        actor('j',m,'wow',turn=-14+38*u,nod=-4-47*u,arms=(0,36),sit=False,kneel=T(-1.62,0,-.92))
+        camera((-1.62,3,-.34),2.74-.39*u,-4,1,0,.78)
     else:
         m=stand()
-        camera((0,EY-.24,EZ),3.41-.85*u,180,-8,0,.85)
+        camera((0,EY-.24,EZ),3.41-.85*u,180,-21,0,.85)
 
 def paintwork(f,u):
     if f<425 or f>=472 and f<533:
@@ -351,7 +390,7 @@ def rivals(f):
         k=sin(f*.39+i*2.2)*(1-go)
         grab=phase(f,753,777)
         fall=phase(f,779+4*i,803+4*i)
-        x=s*(2.11-.28*go-.41*grab+.13*fall)
+        x=s*(2.11-.28*go-.47*grab+.13*fall)
         z=-8.4+4.59*go-.66*panic
         a=fall*88
         m=T(x,0,z)@Y(-s*(3+23*grab))@T(0,.53,0)@X(-a)@T(0,2.49+.09*abs(k),0)
@@ -360,7 +399,7 @@ def rivals(f):
         poses={}
         if grab:
             poses[1-i]=arm(m,-s,139-55*grab,52*grab)
-        actor('ab'[i],m,mood,turn=9*s*sin(f*.099),nod=18-14*panic+5*sin(f*.26)+24*fall,
+        actor('ab'[i],m,mood,turn=9*s*sin(f*.099),nod=5-12*panic+5*sin(f*.26)+24*fall,
               sit=False,leg=26*k,arms=arms,out=(10+13*panic,8+14*panic),arm_pose=poses)
 
 def crowd(f):
@@ -394,7 +433,7 @@ def viewfinder(f,u):
     q=stand()
     flat(q@T(0,0,.061),1.24,2.405,'finder06')
     actor('j',T(-2.17,3.05,8.92),'happy',nod=-16,sit=False,arms=(10,118+7*sin(.19*f)))
-    camera((-.91*(1-u),EY-.63*(1-u),EZ),4.73-3.41*u,6*(1-u),17+15*u,0,.72)
+    camera((-.91*(1-u),EY-.63*(1-u),EZ),4.73-3.46*u,6*(1-u),23+9*u,0,.72)
 
 def result(f,u):
     a=64+2.3*sin(.158*f)
@@ -437,8 +476,8 @@ def ending(f,u):
         camera((x*.72,.7,.94),4.89-.56*u,7,24,0,.91)
     elif f<1140:
         m,h=prod(f)
-        actor('b',m,'wow',sit=False,nod=25,turn=20,arm_pose={1:h},kneel=T(-1.31,0,-2.13))
-        camera((-.55,.84+.46*u,-.92),3.89-.43*u,31,24,0,.86)
+        actor('b',m,'wow',sit=False,nod=-5,turn=20,arm_pose={1:h},kneel=T(-1.31,0,-2.13))
+        camera((-.55,.84+.46*u,-.92),3.89-.43*u,23,13,0,.86)
     else:
         k=phase(f,1140,1155)
         actor('j',T(.2,3.04,1.11),'cool' if f<1164 else 'wink',sit=False,turn=-11+14*u,nod=9-18*k,fold=k,arms=(79*k,78*k))
@@ -464,6 +503,4 @@ def frame(f):
             camera((0,4.17-3.16*d,-4.48-1.2*d),6.47+2.43*d,2+11*d,5+31*d,0,.87)
         elif f<1052:result(f,u)
         else:ending(f,u)
-    im=render()
-    if 882<=f<927:return im
-    return im
+    return render()

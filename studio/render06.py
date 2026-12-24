@@ -7,9 +7,18 @@ def finish(im,f):
         t=(f-247)/35
         # Face appears inverted in the dark wet surface.
         mask=cv2.inRange(im,np.array((0,0,0)),np.array((56,50,76)))
-        face=np.array(headshots['Jax'].resize((580,580)))[::-1,:,:3]
+        # A single reflected close-up of the sad face, feathered into the pool.
+        if 'reflection' not in globals():
+            actor('j',T(0,3,0),'sad',sit=False,nod=4,tear=.5)
+            camera((0,4.52,0),2.08,0,3)
+            globals()['reflection']=cv2.resize(render()[420:1500],(580,580))[::-1]
+        face=globals()['reflection']
+        yy,xx=np.ogrid[-290:290,-290:290]
+        blend=np.clip((285-np.hypot(yy,xx))/70,0,1)*.52
+        blend *= mask[700:1280,250:830]/255
+        blend=blend[:,:,None]
         patch=im[700:1280,250:830]
-        cv2.copyTo(cv2.addWeighted(face,.47,patch,.53,0),mask[700:1280,250:830],patch)
+        patch[:]=face*blend+patch*(1-blend)
         if f<263:
             cv2.circle(im,(513,50+int(906*((f-247)/16)**2)),28,(98,206,241),-1,cv2.LINE_AA)
         else:
@@ -17,6 +26,11 @@ def finish(im,f):
                 a=1+int(25*(f-263)-98*n)
                 if a>0:cv2.ellipse(im,(513,956),(a,int(.76*a)),0,0,360,(130,183,220),5,cv2.LINE_AA)
     if 678<=f<758 or 827<=f<927:
+        if f<758:
+            # Tighten on the pit, then let the reaction reclaim the upper frame.
+            r=phase(f,678,704)-phase(f,706,735)
+            scale=1+.28*r
+            im=cv2.warpAffine(im,cv2.getRotationMatrix2D((540,1180),0,scale),(1080,1920))
         x=Image.fromarray(im)
         p=ImageDraw.Draw(x)
         if f<882:
