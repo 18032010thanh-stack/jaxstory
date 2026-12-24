@@ -56,9 +56,9 @@ class Gates(unittest.TestCase):
         with self.assertRaises(ValueError):g.ideas(proposal(),['Gate test only 1'])
 
     def test_preserve_earlier_cuts(self):
-        for ep in ('ep01','ep05','ep05v3','ep06','ep07v1','ep007','../ep99'):
+        for ep in ('ep01','ep05','ep05v3','ep04v1','ep0010','../ep99'):
             with self.assertRaises(ValueError):g.validate_id(ep)
-        g.validate_id('ep06v2')
+        g.validate_id('ep99v2')
         g.validate_id('ep10')
 
     def test_locked_without_decision(self):
@@ -103,7 +103,9 @@ class Gates(unittest.TestCase):
 
     def test_old_sound_and_missing_listening(self):
         with self.assertRaises(ValueError):
-            g.sound(g.read(g.STUDIO/'history/ep07_v1/audio.json'),'ep99')
+            g.sound(dict(music_start_frame=0,music_speed=.82,original_pitch=False,
+                         cues=[dict(clip='click_run',speed=1.5,track='effects'),
+                               dict(clip='tap',track='effects',source_episode='ep98')]),'ep99')
         self.approve()
         g.record(self.state,'prepare',dict(plan='a'*64,critical=['first'],staging='Set',reuse='Existing'))
         g.record(self.state,'preview',dict(picture='a'*64,runs=[1],notes='Test',shots=['first']))

@@ -6,12 +6,9 @@
 
 ## Current state
 
-Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. All cuts of EP06 and EP07 were rejected by the owner. Their historical checks are retained. EP08 V1 and V2 are archived. EP08 V3 has passed studio review. No further episode is commissioned. Follow [production](studio/production.json) for the current step. Keep the reference private. Never start a replacement from the previous choice.
+Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The next episode has no assigned ID or commission. The [production ledger](studio/production.json) is idle. Begin with the [handoff guide](00-START.md).
 
-- [EP08 V3 · Don't Ring the Bell](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/53694ce187b3e9d5903eb5df6348bd84646797b3/JAX-EP08-V3-Dont-Ring-the-Bell-1080p.mp4) · [36 s · Studio review](studio/history/ep08_v3/README.md) · [Shots](studio/episodes/ep08v3.scenes.json)
-- [EP08 V2 · The Pillow Save](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3248477a9370f931f1e8640a41f38484a2ff1348/JAX-EP08-V2-The-Pillow-Save-1080p.mp4) · [37 s · Studio review](studio/history/ep08_v2/README.md) · [Shots](studio/episodes/ep08v2.scenes.json)
-- [EP08 V1 · One Quiet Bite](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3e18380b0452c2ee200f2d2b731ffa6bdebbaaed/JAX-EP08-V1-One-Quiet-Bite-1080p.mp4) · [36 s · Studio review](studio/history/ep08_v1/README.md) · [Shots](studio/episodes/ep08.scenes.json)
-- [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
+- [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
 | Episode | Approved master | What carries forward |
 |---|---|---|
@@ -20,7 +17,7 @@ Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use 
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [current request](studio/build.json) is the last production configuration. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
+The [inactive build settings](studio/build.json) point at historical EP05 V3. The empty ledger prevents a render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
 ## Historical EP05 V3 brief (superseded)
 
@@ -28,7 +25,7 @@ The miniature cannon, clown nose, share and continuous pullback were specific to
 
 ## Delegated review
 
-Keep compact sets and the mouse action. Use the [five gates](studio/automation/PIPELINE.md). Wait for the owner to choose one of two original ideas. Only accept an owner-signed waiver for the current step. Keep humor optional and transitions purposeful. Follow [the current review process](studio/SCENES.md#delegated-review) and log each decision. This batch does not authorize recurring uploads.
+Keep compact sets and the mouse action. Use the [five gates](studio/automation/PIPELINE.md). Wait for the owner to choose one of two original ideas. Only accept an owner-signed waiver for the current step. Keep humor optional and transitions purposeful. Follow [the current review process](studio/SCENES.md#delegated-review) and log each decision. Each upload requires an actual delivery request.
 
 ## Asset decision for every shot
 

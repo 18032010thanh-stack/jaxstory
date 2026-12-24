@@ -73,9 +73,8 @@ def library():
 
 def validate_id(ep):
     match = re.fullmatch(r'ep(\d{2,})(?:v([1-9]\d*))?', ep)
-    check(match and int(match[1]) >= 6 and match[1] == f'{int(match[1]):02d}'
-          and (int(match[1]) > 7 or int(match[2] or 1) > 1),
-          'Preserve EP01–05 and the EP06/07 V1 cuts. Use a new ID.')
+    check(match and int(match[1]) >= 6 and match[1] == f'{int(match[1]):02d}',
+          'Preserve EP01–05. Use a new ID.')
 
 
 def remaining_choice(runs, source, proposal):

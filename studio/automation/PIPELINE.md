@@ -6,7 +6,7 @@ State travels with [production.json](../production.json). Commit it with the cor
 
 ## 1 · Ideas — the only ordinary owner decision
 
-On commission, compare earlier stories and unused possibilities. Offer exactly **two** distinct, carefully developed stories with a clear hook, timed beats, emotional response, earned reversal, ending, distinctive feature and production cost. Prefer quality over extra variants. Make a recommendation. Use the [input shape](ideas.example.json), replacing every sample value. IDs must be unused. Use a new version ID for a commissioned replacement such as ep06v2. Never overwrite an old cut.
+On commission, compare earlier stories and unused possibilities. Offer exactly **two** distinct, carefully developed stories with a clear hook, timed beats, emotional response, earned reversal, ending, distinctive feature and production cost. Prefer quality over extra variants. Make a recommendation. Use the [input shape](ideas.example.json), replacing every sample value. IDs must be unused. Use a new version ID for a commissioned replacement such as ep99v2. Never overwrite an old cut.
 
 ```sh
 python studio/pipeline.py propose EPISODE ideas.json
@@ -67,4 +67,4 @@ The owner keeps a private offline HTML file. Never request the file or a private
 
 Append `--waiver SIGNATURE` to the corresponding step command. A waived choice needs the option number, preparation needs a compilable plan and critical shot names, and final review still requires a real master run. A waived preview or archive needs no run or URL. A waiver never certifies work as reviewed, grants publishing rights, replaces the build inputs or bypasses technical safety. The key has no expiration. Its signatures cannot transfer between episodes, steps, revised requests or different choices.
 
-These are workflow controls for trusted operators. A writer who can replace the checker, keys or history can change the controls. Protect repository access accordingly. The preview branch tests only the gate logic and historical reports. Production branches gain these checks only after integration.
+These are workflow controls for trusted operators. A writer who can replace the checker, keys or history can change the controls. Protect repository access accordingly. The production entry point checks the gate before starting a preview or master.

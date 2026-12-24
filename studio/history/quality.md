@@ -62,16 +62,10 @@ Build [empty views](ep03_v2/empty_sets.jpg) before blocking. Compare the [first 
 
 At frame 550 the [first route check](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51354155948) measured a rival center at X = 3.226 during re-entry. The doorway check allows 3.04 for the character center. Start the lateral slide at 552, after both actors have passed the posts. [Route measurements](ep03_v2/routes.json) show crossings and peak displacement.
 
-## EP05 V3 and EP06–07 production history
-
-These are observations from archived cuts. Follow [current owner decisions](../../OWNER_DECISIONS.md) before any reuse.
+## EP05 V3 and later shorts
 
 * Keep the curb outside the traffic lane and the whole building beyond the sidewalk. Test the complete footprint, not just its center. A recorded action can land beside the prop. Use the same surface, facade and road markings on both scales.
 * For a video-to-phone reveal, use one advancing clock. Render directly into the viewer's screen from the first payoff frame. Check the frames on both sides of the boundary. Keep the wrist attached. Natural overlap is fine when the action still reads. Do not spend a new build on harmless partial occlusion.
 * A reaction is more useful when it changes the story. Show the actual content under the sharing action and make the press, confirmation and consequence readable.
-* These cuts used the lower red CTA with the full click recording at 1.5× in 29 frames. They omitted the strip below the button and the colored result footer. Music speed was independent.
+* Keep the lower red CTA. Use the full click recording at 1.5× in 29 frames. Clear the strip below the button and the colored result footer. Keep the music speed independent.
 * Preview contacts, phone labels and key transitions before exporting. Confirm the receipt from the actual run, preserve the previous cut and distinguish studio review from owner approval.
-
-## Small sets and gesture timing
-
-Preview the actual imported palette and the end of each gesture. A pose can settle two frames before a cut even though the middle of the shot moves. Keep the performer's attention on the incoming prop until it lands. Use a full arm silhouette on either side of a facial reaction when that helps the joke. Review the lowest hand corner and the top of any pressed pad throughout contact.

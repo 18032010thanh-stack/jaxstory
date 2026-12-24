@@ -1,6 +1,6 @@
 {
   "approved_through": "EP04 V3.1",
-  "next_episode": "EP09",
+  "next_episode": null,
   "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
@@ -58,14 +58,7 @@
   "delegated_review": "Present exactly two original concepts. The owner chooses one before production. Self-review the rest. Only accept signed waivers for the specified step. Register used items after completing the cut.",
   "visibility": "Allow natural overlap from hands, props and characters. Rebuild for visibility only if viewers cannot read the action, consequence or essential text.",
   "studio_reviewed": {
-    "EP05": "Zero Budget V3",
-    "EP06": "Unicone V1",
-    "EP07": "Mute Me V1",
-    "EP06V2": "The Last Finisher V2",
-    "EP07V2": "Your Turn V2",
-    "EP08": "One Quiet Bite V1",
-    "EP08V2": "The Pillow Save V2",
-    "EP08V3": "Don't Ring the Bell V3"
+    "EP05": "Zero Budget V3"
   },
   "owner_selection": {
     "EP05": {
@@ -74,10 +67,7 @@
       "preserve_unchanged": true
     }
   },
-  "editorial_hold": [
-    "EP08 V1",
-    "EP08 V2"
-  ],
+  "editorial_hold": [],
   "owner_decisions": "OWNER_DECISIONS.md",
   "studio_review_scope": "Historical technical reviews only. Exclude rejected cuts and editorial holds from selection, publishing, and story templates. Owner acceptance is separate.",
   "workflow": {
@@ -93,10 +83,5 @@
     ],
     "preview_target": "Usually one or two rounds. Batch fixes and recheck affected shots only."
   },
-  "rejected_cuts": [
-    "EP06 V1",
-    "EP06 V2",
-    "EP07 V1",
-    "EP07 V2"
-  ]
+  "rejected_cuts": []
 }

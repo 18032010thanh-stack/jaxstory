@@ -82,8 +82,6 @@ def run(*cmd,cwd=ROOT):
     subprocess.run(list(cmd),cwd=cwd,check=True)
 def mix_dependencies(mixer,foley):
     script=mixer.read_text()
-    if 'from mix_short import' in script:
-        return [Path('studio/mix_short.py')]
     if 'from mix_pass import' in script:
         return [Path('studio/mix_pass.py'),*sorted(foley.glob('*.wav'))]
     return []

@@ -1,7 +1,0 @@
-{
-  "category": "camera",
-  "source": "studio/library/shorts.py",
-  "entry": "player",
-  "license": "Jax Studio, original staging and geometry.",
-  "notes": "Pass the current RGB render to the player on every frame. Start at 0.831 units, advance the same motion and dolly back over 61 frames to Ace."
-}

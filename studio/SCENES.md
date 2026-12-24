@@ -13,7 +13,7 @@ python studio/templates/original.py studio/templates/original.example.json --out
 python studio/check_original.py
 ```
 
-Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. Use `hook` for a general opening, including family stories, and `bullying` for an actual bullying incident. The compiler checks the opening beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. The last batch used the full recording at 1.5x with rapid=True. Keep the mouse action and check the current visual direction first. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
+Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. Use `hook` for a general opening, including family stories, and `bullying` for an actual bullying incident. The compiler checks the opening beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. Use the full recording at 1.5x with rapid=True for new work. Keep the mouse action and check the current visual direction first. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
 
 Declare each set in the scene file, for example `"sets": {"plaza": ["studio/library/surfaces/"], "hall": []}`. A directory ends in a slash. List tracked art under every set that depends on it. A new set name still needs actual geometry, lighting, camera and routes. When uncertain, leave artwork unscoped so all shots refresh. Empty lists are valid. New goals use a fitted number plaque in library.party_room.goal. The original 10 and 100 keep their balloon layout.
 
@@ -60,7 +60,7 @@ For a new episode supply a named scene file, an episodes/NAME_clock.py with CUTS
 
 ## Delivery and timing
 
-Release is off by default. Set release to true only for a requested public delivery. The isolated publish job downloads the verified artifact on Actions, checks SHA-256, creates a new release tagged by run and attempt, compares GitHub's asset digest and verifies the URL with HEAD. It cannot overwrite an earlier release. No benchmark creates a public release.
+Keep release false. The production gate rejects automatic releases. Verify the master before a requested delivery and use a separate pinned download commit.
 
 ```sh
 python studio/history/scene_runs.py --recent
@@ -77,4 +77,4 @@ For a commissioned batch, preview the critical images first. Fix overlaps that o
 
 After downloading the verified build, run `python studio/postflight.py ep05 path/to/extracted-artifact` with the active episode ID. The report checks the master digest, named segments, contact coverage, adjacent frames, route evidence where applicable and episode-specific checks. Inspect the review sheet against the story. Only after final review, register the actual shot uses, lessons and verified direct download. No speculative catalog entries. Keep actual owner approvals separate from delegated decisions.
 
-The library workflow calls `check_reviewed.py` to retest archived technical reports and compare the active shot uses with the original briefs. Keep the relevant version of the checker for previous deliveries. The current compact mixer tracks `mix_short.py` in the audio cache key. The new episode mixers track mix_pass.py and the WAV inputs in the active episode’s foley folder. A change to these inputs invalidates the mix without forcing a picture rebuild.
+The library workflow calls `check_reviewed.py` to retest archived technical reports and compare the active shot uses with the original briefs. Keep the relevant version of the checker for previous deliveries. The new episode mixers track mix_pass.py and the WAV inputs in the active episode’s foley folder. A change to these inputs invalidates the mix without forcing a picture rebuild.
