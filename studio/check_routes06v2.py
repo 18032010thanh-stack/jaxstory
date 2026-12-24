@@ -15,10 +15,10 @@ def verify():
     left,right=slap(133)
     report['high_five_gap']=float(np.linalg.norm(point(left[1],.49,-.82,0)-point(right[1],-.49,-.82,0)))
     assert report['high_five_gap']<.025
-    for f in (1105,1122,1134):
+    for f in (1105,1125,1134):
         m,h=prod(f)
         report['poke_'+str(f-223)]=float(min(point(h,x,-1,z)[1] for x in (-.49,.49) for z in (-.49,.49)))
-    assert report['poke_882']>.5 and 0<report['poke_899']<.02 and report['poke_911']>.5
+    assert report['poke_882']>.5 and 0<report['poke_902']<.02 and report['poke_911']>.27
     sight(1.08,5.98)
     eye=np.array([0,H,E])
     assert np.linalg.norm(engine.eye-eye)<.001

@@ -34,7 +34,7 @@ def plaza(f):
         lit_sign(a@T(0,5.17,1.05),3.5,.87,['BLOOM','STUDIO','CAFE'][i%3],'25344c')
     for side in (1,):
         for j in range(-2,3):
-            if j==0:continue
+            if j in (-1,0):continue
             x,z=side*(8.4+abs(j)*.72),j*5.5
             kit('tree_blocks',T(x,0,z)@S(4.25))
             box(T(x,.32,z),2.2,.64,2.2,'bd6d46')
@@ -46,8 +46,8 @@ def plaza(f):
         for j in range(6):ball(T(x-1.45+.58*j,1,-8.7),1,1.3+.36*cos(j*6),1.3,'4bac56')
     for i in range(-3,4):
         x=i*6.9
-        kit('building-a',T(x,0,-18)@S(6.8,7+i%3,6.8))
-        a=T(x,0,-13)
+        kit('building-a',T(x,0,-21)@S(6.8,7+i%3,6.8))
+        a=T(x,0,-16)
         box(a@T(0,3,0),6.84,6,2,['ffc092','f69a76','f9d98c'][i%3])
         for j in (-1,0,1):
             box(a@T(j*2,2,1),1.85,3.64,.08,'1c3651')
@@ -228,7 +228,7 @@ def setup_camera(f,u):
         a=sin(f*.48)*(1-u)
         m=Y(180)@T(-2.34,3.07+.17*abs(a),3.5+5.87*u)@Y(15+86*u)
         actor('j',m,'wow',leg=31*a,arms=(22-52*a,22+52*a),sit=False,nod=-18*u)
-        camera((1.61,3.21+u,-5.84-3.16*u),6.3-1.25*u,83,10,0,.91)
+        camera((1.61,3.21+u,-5.84-3.16*u),6.3-1.25*u,69,10,0,1.03)
     else:
         actor('j',Y(180)@T(-2.32,3.04,9.91)@Y(128+33*u),'smile',turn=-18+31*u,nod=-22+17*u,sit=False,arms=(30,97+44*sin(u*8)))
         camera((1.23,4.78,-9.71),4.96-1.46*u,-2,5,0,.72)
@@ -248,7 +248,7 @@ def phone_shot(f,u):
     mark=stand()
     flat(mark@T(0,0,.061),1.24,2.405,'screen62')
     actor('j',Y(180)@T(-2.04,3.05,8.62)@Y(33),'smile',turn=-9,nod=-12,sit=False,arms=(10,27+9*sin(.19*f)))
-    camera((1.14*(1-u),v1.EY-1.02*(1-u),-v1.EZ),4.73-3.36*u,180+6*(1-u),21+11*u,0,.72)
+    camera((1.14*(1-u),v1.EY-.81*(1-u),-v1.EZ),4.11-2.78*u,180+5*(1-u),21+11*u,0,.91)
 
 def revelation(f,u):
     m=knee(-1.56,-3.44,56,7)
@@ -283,11 +283,16 @@ def frame(f):
     elif f<737:shoe(f)
     elif f<766:
         duo(f)
-        camera((1.88,4.49+.86*u,4.28),6.02-.43*u,179,10+5*u,-2,.73)
+        if f<750:
+            k=phase(f,737,751)
+            camera((.02,4.61+.66*k,4.16+.52*k),3.56-.66*k,174,11-10*k,3,.73)
+        else:
+            k=phase(f,750,765)
+            camera((3.79,4.72+.62*k,4.58+.72*k),3.46-.53*k,185,12-9*k,-3,.73)
     elif f<836:
         duo(f)
         k=phase(f,766,818)
-        camera((1.88,3.86-2.28*k,4.97+3.87*k),7.56+2.86*k,180+6*k,6+31*k,0,.89)
+        camera((1.88,3.86-2.28*k,4.97+3.87*k),7.95+2.46*k,180+6*k,6+31*k,0,.89)
     elif f<882:revelation(f,u)
     elif f<912:v1.ending(f+223,u)
     elif f<1003:
