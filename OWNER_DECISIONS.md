@@ -6,7 +6,7 @@ These decisions supersede earlier batch notes. They do not start production.
 
 Use the **original [EP05 V1 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4)** unchanged. [Archived checks](studio/history/ep05_v1/) · [Exact V1 source](https://github.com/18032010thanh-stack/jaxstory/tree/6777ea27a8e30ed229b4ea6a0915b2edea7a84a3). The active EP05 renderer describes V3. Do not rebuild V1 from it or backport the newer click, transitions or buildings. Leave EP01–04 intact.
 
-EP05 V2 and V3 are historical alternatives. The handoff ends at EP05 V1. Start any future commission from a new brief. Never restore discarded work as an example or infer a commission from old branches.
+EP05 V2 and V3 are historical alternatives. The owner approved [EP06 V2](studio/history/ep06_v2/). Preserve its delivered MP4. EP06 V1 remains historical. Start any future commission from a new brief. Never restore discarded work as an example or infer a commission from old branches.
 
 ## Process
 

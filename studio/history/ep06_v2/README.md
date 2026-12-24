@@ -2,7 +2,7 @@
 
 [MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Production source](https://github.com/18032010thanh-stack/jaxstory/tree/1b99f93fa64b8081324977114298e5d08f4079fb) · [Actions](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51676562871) · [Digest](SHA256SUMS) · [V1 archive](../ep06_v1/)
 
-The owner approved the three optical tests and commissioned V2. The finished movie awaits owner review. The original pitch in the ledger preserves the earlier concept. The owner replaced the teeth with a rocky sinkhole before production.
+The owner approved the three optical tests and commissioned V2. The owner approved the finished V2 movie. The original pitch in the ledger preserves the earlier concept. The owner replaced the teeth with a rocky sinkhole before production.
 
 ## Picture
 

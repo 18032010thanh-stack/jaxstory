@@ -1,7 +1,7 @@
 {
-  "approved_through": "EP04 V3.1",
-  "next_episode": null,
-  "review_cut": "EP06 V2 \u00b7 They Ruined His Art. Delivered for owner review.",
+  "approved_through": "EP06 V2",
+  "next_episode": "EP07",
+  "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
   "profile": {
@@ -66,6 +66,11 @@
     "EP05": {
       "version": 1,
       "history": "studio/history/ep05_v1",
+      "preserve_unchanged": true
+    },
+    "EP06": {
+      "version": 2,
+      "history": "studio/history/ep06_v2",
       "preserve_unchanged": true
     }
   },
