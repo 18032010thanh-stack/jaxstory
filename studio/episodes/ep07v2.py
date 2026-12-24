@@ -13,7 +13,7 @@ INK='192544'
 ROOMS=[('ffab70','ffe8bb','86bfce','29426d'),('7bc7ba','dcf8e6','235985','0d405e'),
        ('c0adff','e3c4ff','774594','3f356b'),('eb7a92','ffd0b6','b24767','602548')]
 
-def desk_piece(a,b,owner,depth=1.13,x0=0):
+def desk_piece(a,b,owner,depth=1.13,x0=0,behind=False):
     edge,top,wall,trim=ROOMS[owner]
     x=(a+b)*.5
     length=b-a
@@ -23,12 +23,13 @@ def desk_piece(a,b,owner,depth=1.13,x0=0):
     box(T(x,3,-8.58),length,.14,.35,edge)
     for i in range(round(a/2),round(b/2)+1):
         if a<i*2<b:box(T(i*2,1.45,-8.59),.085,2.76,.18,wall)
-    z=(3.06-depth)*.5
+    shift=-5.95 if behind else 0
+    z=(3.06-depth)*.5+shift
     box(T(x,DESK-.19,z),length,.36,3.06+depth,edge)
     box(T(x,DESK-.029,z),length,.058,3.06+depth,top)
-    box(T(x,DESK-.305,3.07),length,.087,.06,trim)
+    box(T(x,DESK-.305,3.07+shift),length,.087,.06,trim)
     for t in (-1,1):
-        box(T(x+t*length*.38,1.02,1.39),.34,2.04,1.3,trim)
+        box(T(x+t*length*.38,1.02,1.39+shift),.34,2.04,1.3,trim)
     for dx in (-4.9,4.9):
         c=x0+dx
         if not a+1.52<c<b-1.52:continue
@@ -47,7 +48,7 @@ def desk_piece(a,b,owner,depth=1.13,x0=0):
         for j in range(3):
             box(m@T(-.85+j*.77,.0,.12)@Z(-j*23),.42,1.1,.08,[RED,GOLD,BLUE][j])
     for d in range(int(a)+1,int(b)):
-        box(T(d,DESK+.006,2.72),.043,.012,.26 if d%5==0 else .48,edge)
+        box(T(d,DESK+.006,2.72+shift),.043,.012,.26 if d%5==0 else .48,edge)
 
 def maker_desk(owner=0):
     desk_piece(-17,17,owner)
@@ -116,7 +117,7 @@ def opening(f):
         v=phase(f,82,114)
         actor('a',T(-4.81-4.5*v,3.06+.12*abs(sin(f*.29)),-3.6-1.5*v)@Y(24-v*131),
               'cool',sit=False,leg=35*sin(f*.29),arms=(10,59-48*v))
-    u=phase(f,90,143)
+    u=phase(f,89,120)
     actor('j',T(-2.66+2.66*u,3.06+.06*sin(f*.31)*u,-1.72)@Y(19*(1-u)),'smile' if f<17 else 'wow' if f<51 else 'sad',
           sit=False,turn=19+14*phase(f,41,64),nod=16+4*sin(f*.17),leg=23*sin(f*.31)*u)
     if f<48:
@@ -154,12 +155,12 @@ def filmed(f):
     row(f,right=282)
     u=phase(f,271,284)
     back=phase(f,284,303)
-    m=T(-.99,3.05+.026*sin(f*.2),-1.72)
+    m=T(-.92,3.05+.026*sin(f*.2),-1.72)
     h=arm(m,1,111-33*u+28*back,11-5*u)
     actor('j',m,'smile',sit=False,nod=18,turn=18,arm_pose={1:h})
     # The first blue tile is already inside the left edge of this crop.
     t=phase(f,280,335)
-    camera((2.03+4.2*t,3.19,0),3.48+.82*t,-11-10*t,12+18*t,0,.61)
+    camera((1.42+4.81*t,3.19,0),3.71+.59*t,-11-10*t,12+18*t,0,.61)
 
 def timeline_icon(d,x,y,color,side=0,scale=1):
     def p(dx,dy):return (round(x+scale*dx),round(y+scale*dy))
@@ -279,17 +280,21 @@ def returning(f):
     u=phase(f,870,899)
     down=phase(f,908,930)
     domino(pivot(0,0,31-22*down,0),GOLD)
-    m=T(.08,3.02+.024*sin(f*.29),-1.71)
-    hand=arm(m,-1,41+36*down,33*down)
+    m=T(.08,3.02+.024*sin(f*.29),-1.36)
+    hand=arm(m,-1,41+24*down,27*down)
     actor('b',m,'sad',nod=17+14*phase(f,891,906)-9*down,turn=-5,arm_pose={0:hand},sit=False)
     camera((0,3.012+1.37*u-1.12*down,-1.28*u+1.21*down),1.29+1.38*u-.27*down,-11+11*u,5,0,.52)
+
+def push(f):
+    touch=phase(f,930,946)
+    release=phase(f,946,962)
+    m=T(.08,3.04,-1.36)
+    return m,arm(m,-1,65+2*touch+34*release,27+9*touch-20*release)
 
 def splice(f):
     # Three panes. Only the narrow pink insert belongs to Ziggy.
     for lo,hi,owner in [(-15,-.395,0),(-.395,.395,3),(.395,15,0)]:desk_piece(lo,hi,owner)
-    m=T(0,3.04,-1.77)
-    v=phase(f,930,945)-phase(f,947,961)
-    hand=arm(m,-1,81+5*v,18+20*v)
+    m,hand=push(f)
     actor('b',m,'sad' if f<954 else 'smile',nod=14+3*sin(.17*f),sit=False,arm_pose={0:hand})
     row(f,left=946,right=951,mid=946)
     camera((0,3.26+.037*sin(.12*f),0),3.6+1.83*phase(f,930,980),0,12+10*phase(f,956,982),0,.48)
@@ -304,7 +309,7 @@ def frame(f):
     elif f<690:chain(f)
     elif f<738:editor(f)
     elif f<870:
-        maker_desk()
+        desk_piece(-17,17,0,behind=True)
         camera(*stats(f,LOAD,REVEAL,screens(f)))
     elif f<930:returning(f)
     elif f<982:splice(f)
