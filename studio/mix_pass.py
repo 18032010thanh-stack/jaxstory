@@ -38,6 +38,9 @@ def mix(ep,clock,edits,envelope):
         gain=min(10**(db/20)/max(level,.00002),.57/max(abs(x).max(),1e-5))
         buses[track][start:start+len(x)]+=(gain*x)[:,None]*np.sqrt([1-pan,1+pan])
         cues.append(dict(frame=f,clip=clip,pan=pan,track=track,target_db=db,speed=rate,offset=offset,samples=len(x),**source))
+    # Keep the remaining picture silent on the music bus after the source ends.
+    if len(bed)<n:
+        bed=np.pad(bed,((0,n-len(bed)),(0,0)))
     music=bed[:n]*np.interp(np.arange(n)/step,*zip(*envelope))[:,None]
     combined=.88*np.tanh(music+buses['effects']+buses['reactions'])
     for k,v in dict(buses,music=music,mix=combined).items():sf.write('out/'+k+'.flac',v,S,subtype='PCM_24')
