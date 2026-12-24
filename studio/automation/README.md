@@ -1,4 +1,8 @@
-# Optional n8n build check
+# Studio automation
+
+Use [the Python and GitHub Actions workflow](PIPELINE.md) for production. No persistent service is required.
+
+## Optional n8n build check
 
 The studio works without a separate service. Use this [inactive, manual workflow](n8n-readonly.json) only if an internal [self-hosted Community Edition](https://docs.n8n.io/deploy/host-n8n/community-edition-features/) instance is already available at no extra cost. Check the [license](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) for your use. Hosting, uptime and updates are the operator's responsibility.
 

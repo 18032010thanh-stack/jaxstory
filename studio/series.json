@@ -1,6 +1,6 @@
 {
   "approved_through": "EP04 V3.1",
-  "next_episode": "EP08",
+  "next_episode": null,
   "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
@@ -24,8 +24,8 @@
   },
   "theme": "YouTube subscriber stories during the channel test",
   "continuity": "Standalone episodes. Counts reset between stories. From EP04 the revealed subscriber count keeps rising through and beyond one million, with no plateau or reset.",
-  "music": "Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch until replaced.",
-  "sound_design": "Write a fresh cue sheet and mix for each story from the isolated sound bank. Time reactions, effects, silence and stereo positioning to visible actions.",
+  "music": "Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch from frame zero.",
+  "sound_design": "Create fresh action effects, cue timing and a new mix for each episode. Reuse music and isolated vocal reactions with new placement. Keep the mouse action. Listen through the final picture and sound together.",
   "acting": "Reserve Jax\u2019s confident smirk for an earned success. Let hurt, hesitation and focus read before the win.",
   "motion": "Full shoulder-connected arms for taps. Keep button state, count and faces readable. Allow natural bounce for steps, laughter, impact and surprise. Scale it to the action.",
   "story_expansion": {
@@ -41,24 +41,51 @@
     "max_frames_at_30fps": 1200
   },
   "hook": "From EP04 open directly on bullying. Give each opening its own incident. Make the cause, reaction and eventual reversal readable without dialogue.",
-  "subscribe_prompt": "From EP05 V3, use bottom_prompt with rapid=True. Keep the 530 px red button, white cursor and quick rings below center. Omit the strip beneath it and the colored footer on live subscriber screens.",
+  "subscribe_prompt": "Keep the rapid mouse action, cursor and rings below center. Preserve EP05 V1 unchanged.",
   "compute": "All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
   "asset_reuse": "Search the catalog and usage history before building. Preserve default placements when extracting reusable props. Record the source and rights of new assets.",
-  "production": "Use named shot templates and render/studio. Reuse verified streams. Prefer explicit audio, overlay or scenes mode for small edits. Build the full timeline only on first export or shared changes.",
-  "review": "Review new or changed shots, adjacent cuts, contacts and flagged exceptions only. Automatically check raw frames, full decode, audio, duration and delivery digest.",
+  "production": "Follow studio/automation/PIPELINE.md. Use named shots and render/studio only after the applicable unlock. Reuse verified streams within an episode. Never carry a mixed soundtrack to another story.",
+  "review": "Inspect changed shots, adjacent cuts, contacts and flagged exceptions. Listen to the full mix with picture. Keep the automated checks of raw frames, full decode, audio, duration and delivery digest. Publish only on request.",
   "changes": "Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character.",
   "click": {
     "rate": 1.5,
     "frames": 29,
-    "source": "One complete EP01 click_run played faster, with no slicing, extra pop or confirmation. Cut directly to the count."
+    "source": "One complete EP01 click_run played faster, with no slicing, extra pop or confirmation. Cut directly to the count.",
+    "scope": "Fast mouse action for future work. Leave the original EP05 V1 click unchanged."
   },
-  "direction": "Spend detail on one readable gag and a motivated camera move. Match action and movement through the cut. For playback reveals keep one clock and follow the actual phone in 3D. Show a creator sharing the clip when it motivates the audience growth.",
+  "direction": "Treat bullying seriously. Give the harm, response and earned outcome room. Humor is optional. Never make a praised gag, prop, share or transition a formula. Keep camera moves selective.",
   "economy": "Choose compact sets and existing pieces first. Keep a consistent floor plan, street edges and prop anchors across scales. Use small free licensed details only where the framing benefits.",
-  "delegated_review": "When commissioned to self-review a batch, inspect changed frames and cuts, fix issues, verify the master, log the decision as studio-reviewed, refresh the catalog and continue within the requested batch. Do not claim owner approval or publish to social platforms.",
+  "delegated_review": "Present exactly two original concepts. The owner chooses one before production. Self-review the rest. Only accept signed waivers for the specified step. Register used items after completing the cut.",
   "visibility": "Allow natural overlap from hands, props and characters. Rebuild for visibility only if viewers cannot read the action, consequence or essential text.",
   "studio_reviewed": {
     "EP05": "Zero Budget V3",
     "EP06": "Unicone V1",
     "EP07": "Mute Me V1"
+  },
+  "owner_selection": {
+    "EP05": {
+      "version": 1,
+      "history": "studio/history/ep05_v1",
+      "preserve_unchanged": true
+    }
+  },
+  "editorial_hold": [
+    "EP06 V1",
+    "EP07 V1"
+  ],
+  "owner_decisions": "OWNER_DECISIONS.md",
+  "studio_review_scope": "Historical technical records only. Follow owner_selection and editorial_hold for current decisions.",
+  "workflow": {
+    "state": "studio/production.json",
+    "ideas": 2,
+    "owner_decision": "ideas",
+    "steps": [
+      "ideas",
+      "prepare",
+      "preview",
+      "finish",
+      "archive"
+    ],
+    "preview_target": "Usually one or two rounds. Batch fixes and recheck affected shots only."
   }
 }

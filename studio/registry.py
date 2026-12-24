@@ -37,8 +37,10 @@ def discovered(lib=LIB):
     for name,recipe in shot_recipes():
         a,b=recipe['frames']
         ep=recipe['spec'].split('.')[0]
+        episode,_,revision=ep.partition('v')
         yield 'scenes','scene_'+name,dict(id=recipe['id'],source='studio/episodes/'+ep+'.py',
-             entry='frame',frames=[a,(a+b)//2,b-1],episode=ep.upper(),
+             entry='frame',frames=[a,(a+b)//2,b-1],episode=episode.upper(),
+             **({'version':int(revision)} if revision else {}),
              notes=f"Use {name} with templates/story.py. Original timing and props.")
     for p in sorted(lib.glob('**/*.asset.json')):
         data=json.loads(p.read_text())

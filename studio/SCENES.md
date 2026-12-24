@@ -2,6 +2,8 @@
 
 Use the [EP05 timeline](episodes/ep05.scenes.json), [EP04 timeline](episodes/ep04.scenes.json), [asset and shot index](LIBRARY.md), [measured costs](history/SCENE_RUNS.md) and [build request](build.json). GitHub Actions performs all rendering, mixing, encoding and decoding. Keep the EP01–04 approvals and delivery URLs unchanged.
 
+Read [current owner decisions](../OWNER_DECISIONS.md) before production. Follow [the five production gates](automation/PIPELINE.md). These technical operations require the matching stage. Keep draft usage outside episodes/ until archival.
+
 ## Start an original story
 
 Start with a conflict Jax can act on and a reversal the audience can understand without dialogue. Establish the set before moving the actors. Write a separate sound plan. Choose a goal only when needed. The [example](templates/original.example.json) uses a dummy EP99 ID for testing.
@@ -11,7 +13,7 @@ python studio/templates/original.py studio/templates/original.example.json --out
 python studio/check_original.py
 ```
 
-Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. It checks an opening bullying beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. Use the full recording at 1.5x with rapid=True for current work. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
+Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. It checks an opening bullying beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. The last batch used the full recording at 1.5x with rapid=True. Keep the mouse action and check the current visual direction first. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
 
 Declare each set in the scene file, for example `"sets": {"plaza": ["studio/library/surfaces/"], "hall": []}`. A directory ends in a slash. List tracked art under every set that depends on it. A new set name still needs actual geometry, lighting, camera and routes. When uncertain, leave artwork unscoped so all shots refresh. Empty lists are valid. New goals use a fitted number plaque in library.party_room.goal. The original 10 and 100 keep their balloon layout.
 
@@ -71,8 +73,8 @@ See [optional n8n monitoring](automation) for an on-demand status check. Record 
 
 ## Delegated review
 
-For a commissioned batch, preview the critical images first. Fix overlaps, inspect the actual moving subject on both sides of each transition and continue without a per-cut owner gate. Use Actions for the heavy work. Keep a single scope for each explicit edit. Keep source, temporary artifact and delivery commit distinct.
+For a commissioned batch, preview the critical images first. Fix overlaps that obscure meaning. Inspect motion on both sides of each cut and listen through the complete mix with picture. Confirm the owner chose one of exactly two ideas. Self-review the remaining four stages. A signed waiver applies only to the named gate. Use Actions for the heavy work. Keep a single scope for each explicit edit. Keep source, temporary artifact and delivery commit distinct.
 
-After downloading the verified build, run `python studio/postflight.py ep05 path/to/extracted-artifact` with the active episode ID. The report checks the master digest, named segments, contact coverage, adjacent frames, route evidence where applicable and episode-specific checks. Inspect the review sheet against the story. Register the shot uses, notes and verified direct download before starting another episode. Keep actual owner approvals separate from delegated decisions.
+After downloading the verified build, run `python studio/postflight.py ep05 path/to/extracted-artifact` with the active episode ID. The report checks the master digest, named segments, contact coverage, adjacent frames, route evidence where applicable and episode-specific checks. Inspect the review sheet against the story. Only after final review, register the actual shot uses, lessons and verified direct download. No speculative catalog entries. Keep actual owner approvals separate from delegated decisions.
 
 The library workflow calls `check_reviewed.py` to retest archived technical reports and compare the active shot uses with the original briefs. Keep the relevant version of the checker for previous deliveries. The current compact mixer tracks `mix_short.py` in the audio cache key. Editing that file invalidates the mix without forcing a picture rebuild.

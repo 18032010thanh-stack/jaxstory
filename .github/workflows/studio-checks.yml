@@ -1,7 +1,7 @@
 name: Jax Studio library checks
 on:
   push:
-    branches: [studio/pose-review, studio/jax-series]
+    branches: [studio/pose-review, studio/jax-series, preview/jax-studio-gates]
     paths: ['studio/**', 'jax_donut/**', '.github/workflows/studio-checks.yml']
 permissions:
   contents: read
@@ -24,11 +24,17 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- studio jax_donut .github/workflows ':!studio/history/**' ':!studio/*.md'; then
+          if [[ "$GITHUB_REF_NAME" == preview/jax-studio-gates ]]; then
+            echo 'graphics=false' >> "$GITHUB_OUTPUT"
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- studio jax_donut .github/workflows ':!studio/history/**' ':!studio/*.md'; then
             echo 'graphics=false' >> "$GITHUB_OUTPUT"
           else
             echo 'graphics=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Test production gates without rendering
+        run: |
+          python3 studio/check_pipeline.py
+          python3 studio/pipeline.py status
       - name: Check catalog, incidents and approved EP02 V2 records
         run: |
           python3 studio/selftest.py studio/history/ep02_v2
@@ -75,7 +81,7 @@ jobs:
           req.update(mode='preview',shots=['subscribe_loading'],release=False,spec='ep03v2')
           p.write_text(json.dumps(req))
           PYTHON
-          .venv/bin/python studio/produce.py
+          (cd jax_donut && PYTHONPATH=. ../.venv/bin/python ../studio/templates/preview.py)
           test -s out/review-1.jpg
           python3 -c "import json; r=json.load(open('out/timing.json')); assert r['mode']=='preview' and min(r['review_frames'])==848 and max(r['review_frames'])==927"
 

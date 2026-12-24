@@ -1,16 +1,18 @@
 # Jax Studio
 
-**[Studio-reviewed shorts](#latest-cut)** · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
+**[Five production gates](studio/automation/PIPELINE.md)** · [Owner decisions and EP05 V1](OWNER_DECISIONS.md) · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
 ## Scene production
 
-[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Active timeline](studio/episodes/ep07.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Last rendered timeline](studio/episodes/ep07.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
-## Latest cut
+## Prior studio reviews
+
+The owner selected EP05 V1. EP06 and EP07 are on editorial hold. The following exports are historical.
 
 - [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
 - [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)

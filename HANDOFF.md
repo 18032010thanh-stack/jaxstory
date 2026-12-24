@@ -6,7 +6,7 @@
 
 ## Current state
 
-The owner approved the handoff and delegated review for this batch. Preserve the four owner-approved cuts below. EP04 V3.1 ended the reference phase. Read the latest brief before doing any more work.
+Read [the current owner decisions](OWNER_DECISIONS.md) first. Use [EP05 V1](studio/history/ep05_v1/) unchanged. EP06 and EP07 are on editorial hold. No production is pending. The three links immediately below are past studio reviews. Preserve the four owner-approved cuts below. EP04 V3.1 ended the reference phase. Read the latest brief before doing any more work.
 
 - [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
 - [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)
@@ -21,13 +21,13 @@ The owner approved the handoff and delegated review for this batch. Preserve the
 
 The [current request](studio/build.json) is the last production configuration. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
-## EP05 V3 direction
+## Historical EP05 V3 brief (superseded)
 
-Keep miniature Jax on the cannon and the rocket that gives Mimi a red clown nose. Preserve the moving pullback to Ace and his visible share. Maintain one streetscape across scales with the hotel outside the road. See [V2 history](studio/history/ep05_v2/) and [V3 production notes](studio/episodes/ep05.md).
+The miniature cannon, clown nose, share and continuous pullback were specific to EP05. Leave the buildings as they are. See [V2 history](studio/history/ep05_v2/) and [V3 production notes](studio/episodes/ep05.md).
 
 ## Delegated review
 
-Use compact sets and small, readable gags. Keep the 530 px button and fast cursor with no strip. Use one complete click recording at 1.5× in a 29-frame window. Follow [the current review process](studio/SCENES.md#delegated-review) and log each decision. This batch does not authorize recurring uploads.
+Keep compact sets and the mouse action. Use the [five gates](studio/automation/PIPELINE.md). Wait for the owner to choose one of two original ideas. Only accept an owner-signed waiver for the current step. Keep humor optional and transitions purposeful. Follow [the current review process](studio/SCENES.md#delegated-review) and log each decision. This batch does not authorize recurring uploads.
 
 ## Asset decision for every shot
 
@@ -41,17 +41,17 @@ Use compact sets and small, readable gags. Keep the 530 px button and fast curso
 - Jax, Mimi and Ziggy keep their original faces, hair, proportions and outfits until explicitly changed. Theo, Ben and Ace are available guests. Each story stands alone. Subscriber counts may reset. Do not guess a new milestone from the last episode.
 - Preserve the main story and motivate arrivals and exits. From EP04 start directly with bullying. Keep the revealed count climbing through and beyond one million. For small props prefer freely licensed downloadable 3D models. Establish the set before blocking movement. Verify spatial continuity, contacts and sight lines. From EP04 onward, new beats can extend the beginning, middle, ending or any combination. There is no fixed allowance per addition. Keep the entire finished Short at or below 40 seconds (1,200 frames at 30 fps), including the hook and ending. Trim or tighten other beats if needed. Do not pad to 40 seconds.
 - Reserve Jax’s confident smirk for a genuine success. Let characters bounce naturally when walking, laughing, recoiling or jumping. Match amplitude and timing to the action. Favor locked cameras and straight pushes. Use a few purposeful cinematic angles.
-- Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the single Royalty Funk 0.82× bed on frame zero with pitch lowered. Write a fresh cue sheet and mix for every episode from the isolated sound bank. Keep reactions and effects separate. Avoid abrupt gain changes.
-- For a loading sequence, synchronize all visible devices from 0 to 99% (phone only in the EP04 corridor), play the isolated click_run once without slicing, and cut straight to the result. Keep the [530 px Subscribe button](studio/library/subscribe.py), cursor and rings below center at EP01 scale. Reframe or crop the goal before moving the button. Use the character's full shoulder-connected arm for physical taps.
+- Vertical 1080 × 1920, 30 fps, English on screen, no dialogue. Start the existing 0.82× lowered-pitch bed at frame zero. Design action effects anew and write a fresh cue sheet and mix for each episode. Reuse the music and isolated vocal reactions with new timing. Keep reactions and effects separate. Avoid abrupt gain changes.
+- For a loading sequence, synchronize all visible devices from 0 to 99% (phone only in the EP04 corridor), play the isolated click_run once without slicing, and cut straight to the result. Keep the mouse action. Use the character's full shoulder-connected arm for physical taps.
 
 ## Production and delivery
 
 Always include a verified direct GitHub MP4 download link with every video delivery, including review cuts. Use a release asset or a raw URL pinned to a delivery commit. Keep review status separate from approval.
 
-1. Check the latest user message and the scope requested. If asked for analysis only, stop at analysis. For production, plan original shots from the brief, then build on the current studio branch. Keep private uploads and transcripts out of the public repository.
+1. Check the latest user message, scope and `python studio/pipeline.py status`. If asked for analysis only, stop at analysis. For production, plan original shots from the brief, then build on the current studio branch. Keep private uploads and transcripts out of the public repository.
 2. Use `python studio/catalog.py find phone` or `python studio/catalog.py resolve scene_subscribe_loading`. Use the [original plan compiler](studio/templates/original.py) to create a fresh draft. Legacy templates retain their source props and screen values. Adapt the new episode clock, scene file, renderer, mix, route and delivery checks. Point build.json at the new episode before pushing.
-3. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py`, `python studio/check_library.py` and `python studio/check_original.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
-4. Preview new shots and important contact frames. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
+3. Record preparation and select preview mode before preflight. Run lightweight preflight from the repository root. Use `python studio/produce.py --check`, `python studio/check_scenes.py`, `python studio/check_library.py` and `python studio/check_original.py`. Keep heavy work on GitHub. Sync the persistent render/studio branch with the studio source and push only when the request is ready.
+4. Preview critical shots and register the inspected run IDs before requesting a master. Use auto for a first build and strict scenes, overlay or audio for edits. See [cache behavior](studio/SCENES.md). If cache eviction blocks a strict edit, use auto when a rebuild is needed. Avoid repeating full visual review of unchanged footage.
 5. Read the Actions summary and verify the requested output. Public release is off by default. The release job is implemented but was not exercised by the benchmark. For requested public delivery verify the actual link and digest. Keep the final source, incident fixes and [timings](studio/history/SCENE_RUNS.md) on studio/jax-series. Update this handoff when an episode is approved.
 
 ## Open checks

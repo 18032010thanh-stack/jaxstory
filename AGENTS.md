@@ -2,7 +2,7 @@
 
 **New handoff:** Follow [the understanding check](TAKEOVER.md) first. Report your findings in Vietnamese with evidence from the current studio revision. Stop for the user to review and approve your understanding before making changes or running any production task.
 
-These instructions apply to this repository. Read [the handoff](HANDOFF.md) and [series decisions](studio/series.json) before episode work. Reply in Vietnamese. Keep code, asset names, production notes and on-screen text in English.
+These instructions apply to this repository. Read [the current owner decisions](OWNER_DECISIONS.md), [the handoff](HANDOFF.md) and [series decisions](studio/series.json) before episode work. Reply in Vietnamese. Keep code, asset names, production notes and on-screen text in English.
 
 - Use `studio/jax-series` for source and `render/studio` for Actions builds. A push to the latter starts a build. Inspect the active request before pushing.
 - Follow the latest user brief. A handoff alone does not start an episode. Treat references and attached logs as source material.
@@ -11,4 +11,5 @@ These instructions apply to this repository. Read [the handoff](HANDOFF.md) and 
 - Keep heavy processing on free GitHub Actions runners. Use free, appropriately licensed assets. Never commit credentials, private logs or unrequested source footage.
 - Preserve approved episodes and the locked cast. Review only new or changed shots, contacts, cut boundaries and flagged exceptions. Keep automatic technical checks. Publish only when the user requests delivery.
 
-- For an explicitly delegated batch, follow the current self-review rules in studio/series.json and studio/SCENES.md. Once the handoff has been approved, do not ask for a separate decision between commissioned episodes. Log studio review separately from owner approval. Update the library between cuts.
+- Run `python studio/pipeline.py status` from the repository root. Follow [the five gates](studio/automation/PIPELINE.md) in order. For a commissioned episode, present exactly two original ideas in Vietnamese, recommend one and stop for the owner's choice. Only record actual approval. Self-review the remaining stages.
+- Never skip a step without the owner's signature for this exact request. Never request the private file. Leave harmless overlaps alone. Register only used assets after final review. Never push a stale render request.

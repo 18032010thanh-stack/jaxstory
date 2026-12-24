@@ -6,7 +6,8 @@ from pathlib import Path
 
 def compile_plan(brief):
     episode=brief['episode']
-    if not re.fullmatch(r'ep[0-9]{2,}',episode) or int(episode[2:])<5:
+    match=re.fullmatch(r'ep([0-9]{2,})(?:v[1-9][0-9]*)?',episode)
+    if not match or int(match[1])<5:
         raise ValueError('Use an original episode ID from ep05 onward')
     if not isinstance(brief['sets'],dict) or not brief['sets']:
         raise ValueError('Declare sets before staging action')

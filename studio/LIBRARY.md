@@ -4,7 +4,7 @@
 
 ## Current production
 
-Look up film_pullback, ace_video_share, curbside_model and rapid_subscribe. Start with one readable practical gag. Check the live inventory with `python studio/catalog.py check` and `python studio/catalog.py uses rapid_subscribe`. Historical counts below refer to earlier snapshots.
+Look up existing items during preparation. Register only assets used in the completed film at step 5 of [the production gates](automation/PIPELINE.md). Start with the conflict and its consequences. The EP05 assets are optional references. Do not turn a praised joke, transition or share into a recurring story requirement. Read [owner decisions](../OWNER_DECISIONS.md). Check the live inventory with `python studio/catalog.py check` and `python studio/catalog.py uses rapid_subscribe`. Historical counts below refer to earlier snapshots.
 
 ## Browse and reuse
 

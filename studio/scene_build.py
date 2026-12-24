@@ -88,6 +88,12 @@ def main():
     ap.add_argument('--workers',type=int,choices=[1,2],default=1)
     ap.add_argument('--plan',action='store_true')
     args=ap.parse_args()
+    if not args.plan:
+        from pipeline import authorize
+        request=read(ROOT/'studio/build.json')
+        if request['mode']=='preview' or Path(args.spec).resolve()!=ROOT/'studio/episodes'/(request['spec']+'.scenes.json'):
+            raise ValueError('Expected the authorized master spec')
+        authorize(request)
     spec=read(Path(args.spec))
     start=time.monotonic()
     jobs=plan_for(spec,spec['scenes'] if args.cold else args.force)
@@ -111,7 +117,7 @@ def main():
                   Path('studio/episodes/'+spec['episode']+'_clock.py'),Path('studio/renderer.txt')]
     if 'from mix_short import' in mixer.read_text():
         audio_inputs.insert(0,Path('studio/mix_short.py'))
-    audio_key=digest([checksum(p) for p in audio_inputs])
+    audio_key=digest([spec['episode'],*[checksum(p) for p in audio_inputs]])
     audio=CACHE/('audio-'+audio_key)
     stats['reuse_audio']=not args.cold and all((audio/k).exists() for k in ('mix.flac','audio.json'))
     if not stats['reuse_audio']:

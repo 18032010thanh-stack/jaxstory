@@ -1,0 +1,175 @@
+"""Network-free production gate tests. Synthetic reports only. Never call a renderer."""
+from copy import deepcopy
+import base64
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import pipeline as g
+from templates.original import compile_plan
+
+EXAMPLE = g.read(g.STUDIO/'automation/ideas.example.json')
+
+
+def proposal():
+    pair = deepcopy(EXAMPLE)
+    for i, idea in enumerate(pair['ideas']):
+        idea['premise'] = 'Gate test only '+str(i)
+    return pair
+
+
+def put(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value))
+
+
+class Gates(unittest.TestCase):
+    def setUp(self):
+        self.state = {'runs':[]}
+        self.request = dict(spec='ep99', mode='preview', release=False, shots=[])
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+
+    def start(self):
+        g.begin(self.state, 'ep99', proposal())
+        self.run_data = g.active(self.state)
+
+    def approve(self):
+        self.start()
+        g.record(self.state, 'ideas', dict(choice=1, owner_approved=True, reference='Test only'))
+
+    def test_two_original_ideas(self):
+        for count in (0,1,3,5):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                g.ideas(dict(proposal(),ideas=(proposal()['ideas']*3)[:count]))
+        duplicate = proposal()
+        duplicate['ideas'][0]['hook'] = duplicate['ideas'][1]['hook']
+        with self.assertRaises(ValueError):g.ideas(duplicate)
+        with self.assertRaises(ValueError):g.ideas(EXAMPLE)
+        with self.assertRaises(ValueError):g.ideas(proposal(),['Gate test only 1'])
+
+    def test_preserve_earlier_cuts(self):
+        for ep in ('ep01','ep05','ep05v3','ep06','ep07v1','ep007','../ep99'):
+            with self.assertRaises(ValueError):g.validate_id(ep)
+        g.validate_id('ep06v2')
+        g.validate_id('ep10')
+
+    def test_locked_without_decision(self):
+        with self.assertRaises(ValueError):g.authorize(self.request,self.state)
+        self.start()
+        with self.assertRaises(ValueError):g.record(self.state,'ideas',dict(choice=2,owner_approved=False))
+        with self.assertRaises(ValueError):g.authorize(self.request,self.state)
+        with self.assertRaises(ValueError):g.record(self.state,'prepare',{})
+        with self.assertRaises(ValueError):g.begin(self.state,'ep98',proposal())
+        self.assertFalse(self.run_data['events'])
+
+    def test_changed_choice_and_out_of_order(self):
+        self.approve()
+        with self.assertRaises(ValueError):g.record(self.state,'finish',{})
+        with self.assertRaises(ValueError):g.authorize(self.request,self.state)
+        self.run_data['events'][0]['choice']=2
+        with self.assertRaises(ValueError):g.validate(self.state)
+
+    def test_wrong_or_reused_signature(self):
+        self.start()
+        key, pub, msg = [self.folder/n for n in ('test.key','test.pub','test.txt')]
+        subprocess.run(['openssl','genpkey','-algorithm','Ed25519','-out',key],check=True)
+        subprocess.run(['openssl','pkey','-in',key,'-pubout','-out',pub],check=True)
+        msg.write_text(g.challenge(self.run_data,1))
+        sig=base64.b64encode(subprocess.check_output(['openssl','pkeyutl','-sign','-rawin',
+                                                      '-inkey',key,'-in',msg])).decode()
+        with self.assertRaises(ValueError):g.record(self.state,'ideas',dict(choice=1),sig)
+        signer = g.owner.verify
+        with patch.object(g.owner,'verify',lambda m,s: signer(m,s,pub)):
+            with self.assertRaises(ValueError):g.record(self.state,'ideas',dict(choice=2),sig)
+            g.record(self.state,'ideas',dict(choice=1),sig)
+            with self.assertRaises(ValueError):g.record(self.state,'prepare',{},sig)
+            other = dict(self.run_data,episode='ep98',events=[])
+            with self.assertRaises(ValueError):g.owner.verify(g.challenge(other,1),sig)
+            g.validate(self.state)
+
+    def test_library_waits(self):
+        self.approve()
+        with patch.object(g,'library',return_value={'speculative':'asset'}):
+            with self.assertRaisesRegex(ValueError,'register assets'):
+                g.record(self.state,'prepare',{})
+
+    def test_old_sound_and_missing_listening(self):
+        with self.assertRaises(ValueError):
+            g.sound(g.read(g.STUDIO/'history/ep07_v1/audio.json'),'ep99')
+        self.approve()
+        g.record(self.state,'prepare',dict(plan='a'*64,critical=['first'],staging='Set',reuse='Existing'))
+        g.record(self.state,'preview',dict(picture='a'*64,runs=[1],notes='Test',shots=['first']))
+        with self.assertRaisesRegex(ValueError,'listen'):
+            g.record(self.state,'finish',dict(run=4,notes='Test',watched=True,listened=False,
+                                              audio='a'*64,master='b'*64,source='c'*64))
+
+    def test_all_steps_and_stale_artifact(self):
+        f=self.folder
+        brief=g.read(g.STUDIO/'templates/original.example.json')
+        brief['premise']=proposal()['ideas'][0]['premise']
+        plan=compile_plan(brief)
+        put(f/'automation/ideas.example.json',EXAMPLE)
+        with patch.object(g,'STUDIO',f), patch.object(g,'fingerprint',return_value='f'*64):
+            self.approve()
+            put(f/'templates/ep99.brief.json',brief)
+            put(f/'episodes/ep99.scenes.json',plan['spec'])
+            put(f/'episodes/ep99.json',dict(frame_count=plan['clock']['END']))
+            for name in ['episodes/ep99.py','episodes/ep99_clock.py','render99.py','mix99.py',
+                         'check_ep99.py','check_routes99.py']:
+                (f/name).touch()
+            visual={k:g.digest(v) for k,v in plan['spec']['scenes'].items()}
+            g.record(self.state,'prepare',dict(plan=g.digest(plan),critical=['unplug','encore'],
+                                              staging='Test layout',reuse='Catalog checked'))
+            with patch.object(g,'visual',return_value=visual):
+                evidence=g.authorize(self.request,self.state)
+                master=dict(self.request,mode='auto')
+                with self.assertRaises(ValueError):g.authorize(master,self.state)
+                with self.assertRaises(ValueError):g.authorize(dict(self.request,spec='ep98'),self.state)
+                with self.assertRaises(ValueError):g.authorize(dict(self.request,release=True),self.state)
+                def artifact(number,folder):
+                    (folder/'review-1.jpg').write_bytes(b'test')
+                    return dict(evidence,review_frames=list(range(plan['clock']['END'])),
+                                shots=['unplug'] if number==1 else list(visual))
+                with patch.object(g,'artifact',artifact):
+                    with self.assertRaises(ValueError):g.preview(self.run_data,[1],'Test')
+                    g.record(self.state,'preview',g.preview(self.run_data,[2],'Test'))
+                self.assertEqual(g.authorize(master,self.state)['mode'],'auto')
+                with self.assertRaises(ValueError):g.authorize(self.request,self.state)
+                visual['unplug']='changed'
+                with self.assertRaises(ValueError):g.authorize(master,self.state)
+                visual['unplug']=g.digest(plan['spec']['scenes']['unplug'])
+                with patch.object(g,'artifact',return_value=evidence):
+                    with self.assertRaises(ValueError):g.finish(self.state,1,'Test',True,True)
+                report=g.authorize(master,self.state)
+                data=b'fixture only'
+                def movie(number,folder):
+                    put(folder/'audio.json',dict(music_speed=.82,music_start_frame=0,original_pitch=False,
+                        cues=[dict(clip='click_run',frame=524,speed=1.5,track='effects'),
+                              dict(clip='fixture',frame=0,track='effects',source_episode='ep99')]))
+                    return dict(report,audio_sha256='a'*64)
+                with patch.object(g,'artifact',movie),patch('postflight.validate',
+                        return_value=dict(sha256=hashlib.sha256(data).hexdigest())):
+                    g.record(self.state,'finish',g.finish(self.state,3,'Test',True,True))
+                put(f/'episodes/ep99.usage.json',plan['usage'])
+                with patch('catalog.validate'),patch('catalog.lookup',side_effect=lambda k:(None,{'id':k})):
+                    url=g.RAW+'a'*40+'/fixture.mp4'
+                    with patch('urllib.request.urlopen',return_value=BytesIO(b'wrong')):
+                        with self.assertRaises(ValueError):g.archive(self.run_data,url,'Test')
+                    with patch('urllib.request.urlopen',return_value=BytesIO(data)):
+                        g.record(self.state,'archive',g.archive(self.run_data,url,'Test'))
+                self.assertEqual(len(self.run_data['events']),5)
+                with self.assertRaises(ValueError):g.authorize(master,self.state)
+                put(f/'episodes/ep99.usage.json',{})
+                with self.assertRaises(ValueError):g.validate(self.state)
+
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)

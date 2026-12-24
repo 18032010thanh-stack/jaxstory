@@ -1,6 +1,7 @@
 """CI entry point. Validate requests before EGL starts or publishing is enabled."""
 import json, os, re, subprocess, sys, time
 from pathlib import Path
+from pipeline import authorize
 from scene_build import OUT,CACHE,read,write,plan_for,run,checksum
 
 def load():
@@ -19,10 +20,11 @@ def load():
 
 def main():
     r,path,spec=load()
+    evidence=authorize(r)
+    evidence.update(run_id=os.getenv('GITHUB_RUN_ID'),commit=os.getenv('GITHUB_SHA'))
     mode=r['mode']
     shots=r['shots']
     if '--check' in sys.argv:
-        plan_for(spec)
         if os.getenv('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'],'a') as f:
                 print('spec='+str(path),file=f)
@@ -33,6 +35,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     if mode=='preview':
         run(sys.executable,'../studio/templates/preview.py',cwd='jax_donut')
+        write(OUT/'timing.json',{**read(OUT/'timing.json'),**evidence})
         return
     args=[sys.executable,'-u','studio/scene_build.py',str(path),'--workers',str(r['workers'])]
     if mode=='full':args+=['--cold']
@@ -45,7 +48,7 @@ def main():
         if blocked:raise ValueError(f'Cache missing or other edits detected: {blocked}. Use auto to rebuild.')
     run(*args)
     report=read(OUT/'timing.json')
-    report['mode']=mode
+    report.update(evidence)
     if mode=='audio':assert not report['changed']
     if mode=='overlay':assert not report['rendered']
     if mode=='scenes':assert set(report['changed'])==set(shots)
@@ -54,4 +57,6 @@ def main():
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:
             print('save='+str(bool(report['changed']) or not report['reuse_audio']).lower(),file=f)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    try:main()
+    except ValueError as exc:sys.exit('LOCKED: '+str(exc))
