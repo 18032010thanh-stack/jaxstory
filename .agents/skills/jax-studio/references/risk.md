@@ -54,7 +54,7 @@ Sources in the [scene workflow](https://github.com/18032010thanh-stack/jaxstory/
 
 All three later preview passes sampled 128 pictures across 26 shots. Each of the two revisions changed every shot key. The four optical runs tested just frames 682, 709 and 736. They missed the awning and tree at frame 425. A candidate first group of nine shots covers 51 samples including that camera path, hurt, repeated shoe, illusion, panic and flat-ground proof. It cannot replace final coverage. The original EP06 V1 separately had a failed master attempt followed by a change to the music tail. Check for intended silence before submitting.
 
-## Pending EP07 examples, no choice recorded here
+## Superseded pitch examples for risk analysis only
 
 **Domino chain.** The audience must see the gap and understand what transfers the push. Check a still wide for the gap and direction, then verify the last tile touches the car before the car moves, the car coasts and strikes the next tile before it falls. If it is hard to follow, clear the background and align both impacts in profile. Spend time on the silence during the crossing, not a complex simulation. The story still needs a visible reason someone supports Jax.
 
