@@ -1,1 +1,51 @@
-{"runs": []}
+{
+  "runs": [
+    {
+      "episode": "ep06v2",
+      "id": "abd6dab801db1d4ecf217ba79b93e0bf",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "The Last Finisher",
+            "premise": "Denied a finish line, Jax sets it up for a runner still behind him. That runner turns back to give Jax his own finish.",
+            "seconds": 36,
+            "hook": "With Jax one stride away, Mimi signals Ziggy to yank the FINISH ribbon away. They toss it in the bin and leave him standing there.",
+            "beats": [
+              "0\u20134 A hand snatches the ribbon from under Jax's reaching fingers. Mimi and Ziggy mock him and throw it away. His phone is live on the finish post.",
+              "4\u201310 Jax stops short, doubles over and wipes his eyes. A slow scrape of a shoe makes him turn. Theo is still coming, exhausted.",
+              "10\u201318 Jax retrieves the crumpled ribbon. He hooks one end to the post and holds out the other. Theo makes it through and Jax lets the ribbon go.",
+              "18\u201326 Jax kneels to roll it up. A hand pulls the ribbon taut again. A wider view reveals Theo holding it for him. Jax takes the last step.",
+              "26\u201332 The live audience reacts to the exchange. Brief loading, rapid mouse and a subscriber count that climbs past one million.",
+              "32\u201336 A close shot of two race bibs tied side by side to the post with the discarded ribbon. In the background Jax and Theo sit together catching their breath. The count keeps rising."
+            ],
+            "ending": "The two bibs hang side by side on the finish post, tied with the ribbon that was thrown away.",
+            "difference": "The decisive action is a tired runner turning back for someone else. The second use of the same ribbon answers the hurt in the first shot. No celebrity boost or gag.",
+            "cost": "Low to moderate. One short stretch of track, four characters, a post, bin, ribbon, phone and two bibs. Keep the ribbon rig simple and spend the animation effort on hands and breathing."
+          },
+          {
+            "title": "Your Turn",
+            "premise": "A stolen domino stops Jax's chain. He invites viewers to continue the fall across separate videos until the missing tile finally returns on screen.",
+            "seconds": 34,
+            "hook": "Ziggy plucks a yellow domino from the middle of the line a split second before the wave reaches it. The clicks stop dead.",
+            "beats": [
+              "0\u20134 Ziggy snatches the yellow tile. The last falling domino lands flat in the gap. Mimi and Ziggy walk away with the tile.",
+              "4\u20139 Jax looks at the untouched half of the line. As he scrubs through his recording, he notices the last tile falling out of the cropped frame.",
+              "9\u201315 He films the untouched half falling from the other edge, leaves a blank slot between the two clips and posts YOUR TURN with a right arrow.",
+              "15\u201323 Ben times the first tile in his response to fall as Jax's leaves frame. Theo continues with a curved run. The clips line up to make one flowing chain across three different tabletops.",
+              "23\u201329 More replies arrive on Jax's channel. Loading and a quick mouse run lead to a rising count past one million.",
+              "29\u201334 One last response arrives. Ziggy's glasses appear behind the missing yellow tile. In the completed edit his single tile joins the chain back to the untouched half. The missing click lands. Jax smiles."
+            ],
+            "ending": "A replay of the broken chain now includes Ziggy's single yellow tile between the two halves. The repair happens in the edit.",
+            "difference": "Viewers participate in the stunt itself. The central device is a cut on motion between adjoining frames, with the missing sound paid off at the end.",
+            "cost": "Moderate. Reuse one table with different surface colors. The challenge is aligning the falls, screen edges and individual impact sounds, with no large set."
+          }
+        ],
+        "recommend": 1,
+        "why": "The ribbon changing hands makes the reversal readable without dialogue or text. One compact location gives the characters room to act. The final gesture still works with the subscriber counter hidden."
+      },
+      "library": "b1ba9c7280e66c1bdde512bc2d773998893aba1875cd1d7ced563921c5b1f78a",
+      "base": "348cd9e1e52170ab989f04ea8ee3f216ff4434be",
+      "events": []
+    }
+  ]
+}

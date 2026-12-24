@@ -6,7 +6,7 @@
 
 ## Current state
 
-Read [the current owner decisions](OWNER_DECISIONS.md) first. Use [EP05 V1](studio/history/ep05_v1/) unchanged. EP06 and EP07 are on editorial hold. No production is pending. The three links immediately below are past studio reviews. Preserve the four owner-approved cuts below. EP04 V3.1 ended the reference phase. Read the latest brief before doing any more work.
+Read [the current owner decisions](OWNER_DECISIONS.md) first. Use [EP05 V1](studio/history/ep05_v1/) unchanged. EP06 V1 and EP07 V1 remain on editorial hold. [EP06 V2](studio/production.json) is awaiting the owner’s choice between two original ideas. Keep preparation and rendering locked until the choice is recorded. The three links immediately below are past studio reviews. Preserve the four owner-approved cuts below. EP04 V3.1 ended the reference phase. Read the latest brief before doing any more work.
 
 - [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
 - [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)
