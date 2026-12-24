@@ -1,6 +1,6 @@
 # EP06 V2 · optical test
 
-Three stills only. All four 1K material scans are from [Poly Haven](https://polyhaven.com/license), CC0. The diffuse, displacement and ambient occlusion JPEGs were checked against the Poly Haven file metadata.
+The owner approved the three angles for the V2 movie. All four 1K material scans are from [Poly Haven](https://polyhaven.com/license), CC0. The diffuse, displacement and ambient occlusion JPEGs were checked against the Poly Haven file metadata.
 
 - [Cliff Side](https://polyhaven.com/a/cliff_side) by James Ray Cock, Dario Barresi and Jenelle van Heerden
 - [Rock Face 04](https://polyhaven.com/a/rock_face_04) by Dimitrios Savva

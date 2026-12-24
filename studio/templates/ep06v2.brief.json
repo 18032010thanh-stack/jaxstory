@@ -152,8 +152,8 @@
     },
     {
       "name": "the_lens",
-      "action": "Jax spots his recording phone and a white stick",
-      "camera": "Gaze and cut to the recording lens",
+      "action": "Jax notices the camera as his reflection ripples",
+      "camera": "Eyeline then phone lens",
       "sound": "Inhale",
       "assets": [
         "chalker_square",
@@ -167,12 +167,15 @@
       "beat": "action",
       "set": "square",
       "duration_frames": 43,
-      "contacts": []
+      "contacts": [
+        22,
+        37
+      ]
     },
     {
       "name": "outline",
-      "action": "Jax draws a jagged white edge around the stain",
-      "camera": "Widen on the ink as the edge appears",
+      "action": "White chalk frames the spilled paint",
+      "camera": "Wide enough to see the same stain",
       "sound": "Chalk contact",
       "assets": [
         "chalker_square",
@@ -186,30 +189,35 @@
       "set": "square",
       "duration_frames": 52,
       "contacts": [
-        35
+        17,
+        35,
+        50
       ]
     },
     {
       "name": "rock_faces",
-      "action": "Trace the shadow inside a crack",
-      "camera": "Macro, opposite side",
+      "action": "Jax adds recesses with broken edges",
+      "camera": "Chalk close up",
       "sound": "Short grainy strokes",
       "assets": [
         "chalker_square",
         "kit_tree_blocks",
         "kit_building_a",
         "jax",
-        "bottomless_chalk"
+        "bottomless_chalk",
+        "chalk_sunset"
       ],
       "beat": "action",
       "set": "square",
       "duration_frames": 48,
-      "contacts": []
+      "contacts": [
+        21
+      ]
     },
     {
       "name": "sightline",
-      "action": "He runs to the phone to check perspective",
-      "camera": "Dolly across the stand",
+      "action": "He checks the frame from behind the phone",
+      "camera": "Track across stand",
       "sound": "Foot scuffs",
       "assets": [
         "chalker_square",
@@ -218,7 +226,8 @@
         "jax",
         "studio_phone",
         "sight_stand",
-        "bottomless_chalk"
+        "bottomless_chalk",
+        "chalk_sunset"
       ],
       "beat": "action",
       "set": "square",
@@ -227,25 +236,28 @@
     },
     {
       "name": "ivory",
-      "action": "Finish the side of the shaft and its bright rim",
-      "camera": "Follow the grip",
+      "action": "Brighten the lip with pale chalk",
+      "camera": "Close on the wrist",
       "sound": "Two brisk strokes",
       "assets": [
         "chalker_square",
         "kit_tree_blocks",
         "kit_building_a",
         "jax",
-        "bottomless_chalk"
+        "bottomless_chalk",
+        "chalk_sunset"
       ],
       "beat": "action",
       "set": "square",
       "duration_frames": 61,
-      "contacts": []
+      "contacts": [
+        26
+      ]
     },
     {
       "name": "ready",
-      "action": "Check the live camera again and wave someone over",
-      "camera": "Observer side of phone",
+      "action": "Jax looks up and waves",
+      "camera": "Portrait at camera stand",
       "sound": "Satisfied exhale",
       "assets": [
         "chalker_square",
@@ -263,8 +275,8 @@
     },
     {
       "name": "second_attempt",
-      "action": "The same two walk back laughing and look down",
-      "camera": "Two shot",
+      "action": "Ziggy and Mimi approach again, laughing",
+      "camera": "Front tracking angle",
       "sound": "Mocking laugh and steps",
       "assets": [
         "chalker_square",
@@ -278,13 +290,14 @@
       "set": "square",
       "duration_frames": 45,
       "contacts": [
+        20,
         34
       ]
     },
     {
       "name": "evidence",
-      "action": "Jax records as they approach the edge",
-      "camera": "Over Jax to the live finder",
+      "action": "Jax records the two returning to ruin his new work",
+      "camera": "Tighten on a live phone display",
       "sound": "Hush",
       "assets": [
         "chalker_square",
@@ -307,8 +320,8 @@
     },
     {
       "name": "same_sole",
-      "action": "Ziggy starts the same stomp. His sole stops over the lip",
-      "camera": "Side insert mirroring the first shoe drag",
+      "action": "The same red trouser and white shoe start another stomp",
+      "camera": "Follow the shoe to the broken paving",
       "sound": "A squeak cut short",
       "assets": [
         "chalker_square",
@@ -322,28 +335,35 @@
       "set": "square",
       "duration_frames": 22,
       "contacts": [
+        7,
         13,
         20
       ]
     },
     {
       "name": "vertigo",
-      "action": "Ziggy sees a deep rocky sinkhole under his foot",
-      "camera": "Aligned eye, oblique proof and white shoe reference. These are optical tests only.",
+      "action": "Ziggy sees the illusion from the right angle. The raised shoe trembles before it jerks back.",
+      "camera": "Hold the aligned projection then match the toe insert",
       "sound": "Rubble and distant echo",
       "assets": [
         "chalker_square",
         "kit_tree_blocks",
         "kit_building_a",
         "ziggy",
-        "jax",
-        "chalk_sparrow",
         "bottomless_chalk"
       ],
       "beat": "action",
       "set": "square",
       "duration_frames": 55,
-      "contacts": []
+      "contacts": [
+        8,
+        19,
+        25,
+        32,
+        41,
+        48,
+        52
+      ]
     },
     {
       "name": "scream",
@@ -395,24 +415,26 @@
     },
     {
       "name": "fearless",
-      "action": "A little bird crosses the very same drop in front of them",
-      "camera": "Track across the painted surface",
-      "sound": "Tiny footsteps",
+      "action": "A bird crosses the drawing while Jax watches",
+      "camera": "Pull out to the side angle of the flat drawing",
+      "sound": "Tiny foot taps",
       "assets": [
         "chalker_square",
         "kit_tree_blocks",
         "kit_building_a",
-        "mimi",
-        "ziggy",
         "bottomless_chalk",
-        "chalk_sparrow"
+        "chalk_sparrow",
+        "jax"
       ],
       "beat": "action",
       "set": "square",
       "duration_frames": 46,
       "contacts": [
+        5,
         14,
-        35
+        25,
+        35,
+        40
       ]
     },
     {
@@ -534,5 +556,5 @@
       "contacts": []
     }
   ],
-  "art_direction": "The owner replaced all monster features in the selected concept with a realistic rocky sinkhole. Optical stills only pending review."
+  "art_direction": "Owner approved the scanned rock sinkhole replacing the original monster concept. Use a tighter eye view, a hovering shoe, delayed panic and a clear explanation before the post."
 }
