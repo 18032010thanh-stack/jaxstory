@@ -1,0 +1,478 @@
+{
+  "episode": "ep06",
+  "premise": "Jax transforms the bullies' spilled black paint into a sidewalk abyss that fools them through his camera.",
+  "sets": {
+    "square": [
+      "studio/library/ep05/nature/",
+      "studio/library/ep05/city-commercial/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "black_rain",
+      "action": "Mimi tips paint straight over the sun as Jax finishes his drawing",
+      "camera": "Street rake, tilt up the stream",
+      "sound": "Liquid rush into a gasp",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "mimi",
+        "enamel_pail",
+        "chalk_sunset"
+      ],
+      "beat": "bullying",
+      "set": "square",
+      "duration_frames": 44,
+      "contacts": [
+        7,
+        17,
+        35
+      ]
+    },
+    {
+      "name": "caught_red_handed",
+      "action": "She tips the empty bucket back and laughs in his face",
+      "camera": "Low angle over paint",
+      "sound": "Teasing laugh",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "mimi",
+        "ziggy",
+        "enamel_pail",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 36,
+      "contacts": [
+        12
+      ]
+    },
+    {
+      "name": "heel_drag",
+      "action": "Ziggy stamps and smears paint down the lake",
+      "camera": "Follow the sole",
+      "sound": "Sticky drag",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "ziggy",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 37,
+      "contacts": [
+        8,
+        28
+      ]
+    },
+    {
+      "name": "slap_palms",
+      "action": "They high five and leave the crying artist behind",
+      "camera": "Two shot over the painting",
+      "sound": "Two laughs",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "mimi",
+        "ziggy",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 45,
+      "contacts": [
+        16,
+        26
+      ]
+    },
+    {
+      "name": "worse",
+      "action": "A swipe of the cloth only spreads the stain",
+      "camera": "Top detail",
+      "sound": "Soft rub and sniff",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 45,
+      "contacts": [
+        25
+      ]
+    },
+    {
+      "name": "one_tear",
+      "action": "Jax looks down, tear runs off chin",
+      "camera": "Slow push into eyes",
+      "sound": "Choked breath",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 40,
+      "contacts": []
+    },
+    {
+      "name": "black_mirror",
+      "action": "His face reflects and a tear makes a ripple",
+      "camera": "Puddle insert",
+      "sound": "Small plip",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 35,
+      "contacts": [
+        16
+      ]
+    },
+    {
+      "name": "the_lens",
+      "action": "Jax spots his recording phone and a white stick",
+      "camera": "Gaze and cut to the recording lens",
+      "sound": "Inhale",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone",
+        "sight_stand",
+        "chalk_sunset"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 43,
+      "contacts": []
+    },
+    {
+      "name": "outline",
+      "action": "Hand chalks a broken edge",
+      "camera": "Track white chalk at ground level",
+      "sound": "Chalk contact",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 52,
+      "contacts": [
+        35
+      ]
+    },
+    {
+      "name": "rock_faces",
+      "action": "Trace the shadow inside a crack",
+      "camera": "Macro, opposite side",
+      "sound": "Short grainy strokes",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 48,
+      "contacts": []
+    },
+    {
+      "name": "sightline",
+      "action": "He runs to the phone to check perspective",
+      "camera": "Dolly across the stand",
+      "sound": "Foot scuffs",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone",
+        "sight_stand",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 47,
+      "contacts": []
+    },
+    {
+      "name": "ivory",
+      "action": "Last highlight on the ivory fangs",
+      "camera": "Follow the grip",
+      "sound": "Two brisk strokes",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 61,
+      "contacts": []
+    },
+    {
+      "name": "ready",
+      "action": "Check the live camera again and wave someone over",
+      "camera": "Observer side of phone",
+      "sound": "Satisfied exhale",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone",
+        "sight_stand",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 49,
+      "contacts": []
+    },
+    {
+      "name": "another_go",
+      "action": "Mimi and Ziggy double back and stop by the drawing",
+      "camera": "Walk up from the other end",
+      "sound": "Mocking laugh",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "mimi",
+        "ziggy",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 55,
+      "contacts": []
+    },
+    {
+      "name": "look_here",
+      "action": "Jax turns their attention to the phone",
+      "camera": "Push to vertical viewfinder",
+      "sound": "Sudden hush",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone",
+        "sight_stand",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 41,
+      "contacts": [
+        33
+      ]
+    },
+    {
+      "name": "the_drop",
+      "action": "The through-lens shot reveals a mouth in a deep fissure. Ziggy recoils",
+      "camera": "Fixed lens with focus punch",
+      "sound": "A plunge into the pit and gasp",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "mimi",
+        "ziggy",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 80,
+      "contacts": [
+        11,
+        63
+      ]
+    },
+    {
+      "name": "tumble",
+      "action": "Ziggy catches Mimi and both topple back",
+      "camera": "Tight to two-shot",
+      "sound": "Panic then a double landing",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "mimi",
+        "ziggy",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 69,
+      "contacts": [
+        19,
+        48
+      ]
+    },
+    {
+      "name": "photo_line",
+      "action": "Friends jump above the jaws for pictures",
+      "camera": "Fixed photo mark",
+      "sound": "A burst of laughter",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "theo",
+        "ben",
+        "ace",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 55,
+      "contacts": [
+        22
+      ]
+    },
+    {
+      "name": "trending",
+      "action": "Jax posts the trick shot and viewers pile in",
+      "camera": "Posted vertical clip and live view count",
+      "sound": "Laugh and accelerating flutters",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "theo",
+        "ben",
+        "ace",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 45,
+      "contacts": []
+    },
+    {
+      "name": "loading",
+      "action": "Jax checks his phone as it loads to 99 percent",
+      "camera": "Square on to phone",
+      "sound": "One continuous click",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone",
+        "continuous_mouse_clicks",
+        "subscribe_prompt",
+        "rapid_subscribe"
+      ],
+      "beat": "loading",
+      "set": "square",
+      "duration_frames": 72,
+      "contacts": [
+        43,
+        70
+      ]
+    },
+    {
+      "name": "jump",
+      "action": "The counter races past a million and he beams",
+      "camera": "Tilt to include his smile",
+      "sound": "Happy release",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "studio_phone"
+      ],
+      "beat": "reveal",
+      "set": "square",
+      "duration_frames": 53,
+      "contacts": [
+        39
+      ]
+    },
+    {
+      "name": "fearless",
+      "action": "A little sparrow hops over the teeth",
+      "camera": "Low lateral angle",
+      "sound": "Bird chirps",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "chalk_sparrow",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 53,
+      "contacts": []
+    },
+    {
+      "name": "solid",
+      "action": "Ziggy pokes the painted stone",
+      "camera": "Close on timid touch",
+      "sound": "Tap and grunt",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "ziggy",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 35,
+      "contacts": [
+        20
+      ]
+    },
+    {
+      "name": "arms_folded",
+      "action": "Jax folds his arms with an earned grin",
+      "camera": "Low portrait",
+      "sound": "Soft chuckle",
+      "assets": [
+        "chalker_square",
+        "kit_tree_blocks",
+        "kit_building_a",
+        "jax",
+        "pavement_jaws"
+      ],
+      "beat": "action",
+      "set": "square",
+      "duration_frames": 30,
+      "contacts": []
+    }
+  ]
+}

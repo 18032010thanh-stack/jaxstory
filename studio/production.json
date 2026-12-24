@@ -1,1 +1,92 @@
-{"runs": []}
+{
+  "runs": [
+    {
+      "episode": "ep06",
+      "id": "250a56cdca7445cd6ebef7bb54298d93",
+      "proposal": {
+        "recommend": 1,
+        "why": "The puddle that destroys the landscape becomes the source of the optical illusion.",
+        "ideas": [
+          {
+            "title": "They Ruined His Art",
+            "hook": "Mimi pours black paint over the chalk sunset and Ziggy drags his sole through it.",
+            "premise": "Jax transforms the bullies' spilled black paint into a sidewalk abyss that fools them through his camera.",
+            "seconds": 39,
+            "beats": [
+              "0-5 The spill and the high five",
+              "5-10 A failed wipe, a tear and a reflection",
+              "10-21 Jax draws from a fixed viewpoint",
+              "21-28 The bullies see the jaws on the phone and fall back",
+              "28-35 The plaza lines up for pictures and the channel takes off",
+              "35-39 A bird crosses and Ziggy tests the floor"
+            ],
+            "ending": "Jax folds his arms as Ziggy prods the flat chalk.",
+            "difference": "A perspective trick reuses the damage itself.",
+            "cost": "Medium, one plaza and a projected chalk painting."
+          },
+          {
+            "title": "They Cut His Strings",
+            "hook": "Scissors drop a dancing wooden double at a child's feet.",
+            "premise": "A spectator shows Jax how to turn his broken marionette into a puppet dancing on his shoes.",
+            "seconds": 38,
+            "beats": [
+              "0-5 Severed threads",
+              "5-16 A child stays and demonstrates a step",
+              "16-32 A dance draws back the crowd",
+              "32-38 A second attempt fails"
+            ],
+            "ending": "The stringless puppet shrugs at the scissors.",
+            "difference": "A mirrored step replaces the strings.",
+            "cost": "Higher, paired rigs and attachment points."
+          }
+        ]
+      },
+      "library": "27520df3d99887a0eac64e9b44c43105f0980a24857d6d422f21e89dd023f719",
+      "base": "7c13a9d9663ae6d8313459f995197f397a23b273",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner selected concept 1 for EP06 and requested full five-step production and GitHub delivery",
+          "step": "ideas",
+          "previous": "d678853eef1a430934040b83420ce2faa83720955ff517a5cb17561d8f819cfb",
+          "seal": "7fdfbc4a10ae5a0492ad9cf922232e28d228989a13fe7434075ead56946d423f"
+        },
+        {
+          "plan": "ba8dd057e99774531c95a880028532d7e205742c13ef3028cc6a58d1c1b21064",
+          "critical": [
+            "black_rain",
+            "caught_red_handed",
+            "heel_drag",
+            "slap_palms",
+            "worse",
+            "one_tear",
+            "black_mirror",
+            "the_lens",
+            "outline",
+            "rock_faces",
+            "sightline",
+            "ivory",
+            "ready",
+            "another_go",
+            "look_here",
+            "the_drop",
+            "tumble",
+            "photo_line",
+            "trending",
+            "loading",
+            "jump",
+            "fearless",
+            "solid",
+            "arms_folded"
+          ],
+          "staging": "Five-unit paving half-width, camera directly above center mark at measured angle. Check pail, stamp, high five, chalk, fall, phone and toe test together.",
+          "reuse": "Catalog search for chalk, tripod, tree and rapid subscribe. Kenney city and tree, existing cast and phone. New anamorphic drawing and custom tall stand.",
+          "step": "prepare",
+          "previous": "cb97dd57bbaa001619ee48948c39c756175971de9c3e0a776d55a56ed1417643",
+          "seal": "c3e62bb513ba688779bb684e8c22b25325aff9ab0648f251574446cc1625b5fe"
+        }
+      ]
+    }
+  ]
+}
