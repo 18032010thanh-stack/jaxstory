@@ -21,7 +21,7 @@ If the owner assigns **both** ideas in order, finish and archive the first episo
 
 ## 2 · Prepare
 
-Search catalog, usage, sets and known issues. Stage the set before movement and framing. Keep the approved premise verbatim in `studio/templates/EPISODE.brief.json`. Compile with [original.py](../templates/original.py) into an unused temporary directory. Put the metadata, named scenes, clock and adapter under episodes/ and the renderer under studio/. Keep draft usage and new asset declarations out of the catalog. Use the episode's actual shot names in place of OPENING and PAYOFF. Stage new renderer inputs in Git so the existing cache planner can see them.
+Use a first shot marked `hook` for a discovery or other opening, including family stories. Reserve `bullying` for a real bullying incident. Search catalog, usage, sets and known issues. Stage the set before movement and framing. Keep the approved premise verbatim in `studio/templates/EPISODE.brief.json`. Compile with [original.py](../templates/original.py) into an unused temporary directory. Put the metadata, named scenes, clock and adapter under episodes/ and the renderer under studio/. Keep draft usage and new asset declarations out of the catalog. Use the episode's actual shot names in place of OPENING and PAYOFF. Stage new renderer inputs in Git so the existing cache planner can see them.
 
 ```sh
 python studio/pipeline.py prepare --critical OPENING PAYOFF --staging "Layout and contact notes" --reuse "What was searched and used"

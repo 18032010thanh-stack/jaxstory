@@ -31,6 +31,17 @@ for index,key,bad in [(0,'duration_frames',603),(0,'contacts',[97]),(1,'set','pl
     invalid=copy.deepcopy(brief)
     invalid['shots'][index][key]=bad
     rejects(compile_plan,invalid)
+# A quiet family discovery is a valid hook with exactly the same technical checks.
+family=copy.deepcopy(brief)
+family['premise']='Jax wakes to a surprise from his parents.'
+family['shots'][0].update(name='discovery',beat='hook',action='Dad notices zero subscribers by a sleeping Jax.',
+                          camera='Hold Dad and the screen together.',sound='Paper rustles.',assets=['jax'])
+assert compile_plan(family)['clock']==plan['clock']
+rejects(compile_plan,dict(family,shots=[]))
+for field,bad in [('beat',''),('action',''),('camera',''),('sound','')]:
+    invalid=copy.deepcopy(family)
+    invalid['shots'][0][field]=bad
+    rejects(compile_plan,invalid)
 limit=copy.deepcopy(brief)
 limit['shots'][0]['duration_frames']=602
 assert compile_plan(limit)['clock']['END']==1200

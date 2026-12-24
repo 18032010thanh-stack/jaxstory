@@ -19,7 +19,8 @@ def compile_plan(brief):
     if goal is not None and (type(goal) is not int or goal<=0):
         raise ValueError('Invalid subscriber goal')
     beats=brief['shots']
-    if not beats or beats[0]['beat']!='bullying':raise ValueError('Open on the bullying incident')
+    if not beats or beats[0].get('beat') not in ('hook','bullying'):
+        raise ValueError('Open on a story hook. Use bullying only for an actual bullying incident.')
     cuts=[0]
     scenes={}
     cues=[]

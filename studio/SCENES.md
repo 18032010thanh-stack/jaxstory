@@ -6,14 +6,14 @@ Read [current owner decisions](../OWNER_DECISIONS.md) before production. Follow 
 
 ## Start an original story
 
-Start with a conflict Jax can act on and a reversal the audience can understand without dialogue. Establish the set before moving the actors. Write a separate sound plan. Choose a goal only when needed. The [example](templates/original.example.json) uses a dummy EP99 ID for testing.
+Start with a visible discovery, wish or setback and a payoff the audience can understand without dialogue. A family member may start the action. Give Jax a meaningful response. Establish the set before moving the actors. Write a separate sound plan. Choose a goal only when needed. The [example](templates/original.example.json) uses a dummy EP99 ID for testing.
 
 ```sh
 python studio/templates/original.py studio/templates/original.example.json --out out/draft
 python studio/check_original.py
 ```
 
-Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. It checks an opening bullying beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. The last batch used the full recording at 1.5x with rapid=True. Keep the mouse action and check the current visual direction first. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
+Use an unused output directory. The compiler writes a draft plan, shot cues, metadata, named scenes, usage declarations and a clock. Use `hook` for a general opening, including family stories, and `bullying` for an actual bullying incident. The compiler checks the opening beat, per-shot action, camera and sound, local contact offsets, 30 fps and the 1,200-frame cap. It reserves 29 click frames immediately before the reveal. Historical briefs may explicitly request 43. The last batch used the full recording at 1.5x with rapid=True. Keep the mouse action and check the current visual direction first. Supply the actual count progression and verify the visible 0–99% load, lower prompt, continuous clicks and rising count through one million in the episode adapter and checks. The draft leaves build.json alone.
 
 Declare each set in the scene file, for example `"sets": {"plaza": ["studio/library/surfaces/"], "hall": []}`. A directory ends in a slash. List tracked art under every set that depends on it. A new set name still needs actual geometry, lighting, camera and routes. When uncertain, leave artwork unscoped so all shots refresh. Empty lists are valid. New goals use a fitted number plaque in library.party_room.goal. The original 10 and 100 keep their balloon layout.
 

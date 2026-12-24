@@ -16,7 +16,8 @@ Use compact sets and prioritize the opening incident, Jax's reaction and the pay
 
 ## Story and sound
 
-- Show the harm of bullying, give Jax time to react, then let his choices earn the reversal. Avoid inviting the viewer to laugh at the victim. Humor is optional and secondary. A compliment belongs to its context unless the owner explicitly makes it a rule.
+- Jax’s world includes family help and everyday discoveries. A strong opening can come from affection, curiosity or a problem. Rival characters are optional. For EP08 preserve the parents’ secret Christmas effort and the overnight audience growth. Adapt the actions and ending for Jax.
+- When a story features bullying, show the harm, give Jax time to react, then let his choices earn the reversal. Avoid inviting the viewer to laugh at the victim. Humor is optional and secondary. A compliment belongs to its context unless the owner explicitly makes it a rule.
 - Do not repeat the nose, cone or moustache device under a different prop. Avoid defaulting to the same phone pullback, Ace sharing and a timed payoff. Use a transition only when it reveals something useful. Keep the set economical and leave the buildings alone.
 - For each episode start a new sound timeline. Design the action effects from scratch. Place each voice reaction, silence, level change and accent against this episode's performance. Reuse the permitted music and isolated library vocal reactions. Keep the mouse action. Do not import a prior mix, effects sequence or fixed reveal and bell combination. Listen through the final cut with picture before signing off on sound.
 - The historical EP06 and EP07 shots from share through breakout both last 44 + 62 + 58 frames. See [EP06](studio/episodes/ep06.md), [EP07](studio/episodes/ep07.md) and [their shared mixer](studio/mix_short.py). Do not adopt that timing as a preset.
