@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+import os
+import zipfile
 
 from automation import owner
 from templates.original import compile_plan
@@ -252,7 +254,19 @@ def artifact(run_id, folder):
     info = json.loads(subprocess.check_output(['gh','api',f'repos/{REPO}/actions/runs/{run_id}']))
     check(info['conclusion'] == 'success' and info['head_branch'] == 'render/studio'
           and info['path'] == '.github/workflows/scenes.yml', 'Unexpected build')
-    subprocess.run(['gh','run','download',str(run_id),'-R',REPO,'-n','verified-build','-D',folder],check=True)
+    cache = os.getenv('JAX_ARTIFACT_DIR')
+    local = Path(cache)/f'{run_id}.zip' if cache else None
+    if local and local.is_file():
+        # Accept a connector download only after the same run and GitHub digest are verified.
+        listing = json.loads(subprocess.check_output(['gh','api',f'repos/{REPO}/actions/runs/{run_id}/artifacts']))
+        matches = [a for a in listing['artifacts'] if a['name']=='verified-build' and not a['expired']]
+        check(len(matches)==1 and matches[0]['digest']=='sha256:'+hashlib.sha256(local.read_bytes()).hexdigest(),
+              'Artifact digest differs from GitHub')
+        with zipfile.ZipFile(local) as z:
+            check(all(Path(n).name == n for n in z.namelist()), 'Invalid artifact path')
+            z.extractall(folder)
+    else:
+        subprocess.run(['gh','run','download',str(run_id),'-R',REPO,'-n','verified-build','-D',folder],check=True)
     summary = read(folder/'timing.json')
     check(summary['run_id'] == str(run_id) and summary['commit'] == info['head_sha'],
           'Artifact identity mismatch')

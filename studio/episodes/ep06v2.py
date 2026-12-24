@@ -123,8 +123,8 @@ def thief(f):
 def pick(f):
     u=phase(f,308,332)
     k=phase(f,333,362)
-    m=T(2.56+.15*u,3.01-.28*(u-k),-.51)@X(13*(u-k))
-    h,p=grip(m,1,46-13*u+72*k,4)
+    m=T(2.56+.08*u,3.01-.23*(u-k),-.32)@X(13*(u-k))
+    h,p=grip(m,1,46-1*u+52*k,4)
     return m,h,p
 
 def held(f,who):
@@ -207,13 +207,15 @@ def frame(f):
         camera((-2.44,3.01,.05),2.9-.51*t,21,4,0,.55)
     elif f<544:
         stretch(f,'j')
-        z=-8.55+(.081*(f-396))+.00012*(f-396)**2
-        walk('n',0,z,f,'sad' if f<467 else 'wow' if f<499 else 'happy',.31,.86,nod=10-16*phase(f,446,487))
+        z=-9.89+(.081*(min(f,516)-396))+.00012*(min(f,516)-396)**2
+        v=phase(f,508,541)
+        walk('n',.46*v,z,f,'sad' if f<467 else 'wow' if f<499 else 'happy' if f<516 else 'wow',
+             .31,.86*(1-v),yaw=98*v,turn=48*phase(f,512,533),nod=10-16*phase(f,446,487)+9*v)
         if f<452:
             u=phase(f,396,450)
             camera((-1.5+2.4*u,3.23,-.57),4.57+4.85*u,3,9,0,.68)
         elif f<502:camera((.35,3.67,z*.47),6.48-1.28*phase(f,452,502),-5,1,0,.67)
-        else:camera((1.12,3.49,1.21),7.78,-27,6+4*phase(f,502,544),0,.67)
+        else:camera((1.12-.61*v,3.49+.61*v,1.21),7.78-2.68*v,-10+35*v,6+4*phase(f,502,544),0,.58)
     elif f<585:
         t=phase(f,544,577)
         m=T(-1,2.94-.48*t,-1.43)@X(26*t)
@@ -224,7 +226,7 @@ def frame(f):
     elif f<795:
         stretch(f,'n')
         s=phase(f,591,650)
-        t=phase(f,740,795)
+        t=phase(f,749,803)
         x=-.91+.9*s
         m=T(x,2.46+.56*s+.13*abs(sin(.33*f))*t,-1.58+4.66*t)@Y(24*s*(1-t))@X(24*(1-s))
         runner('j',m,'sad' if f<634 else 'wow' if f<704 else 'shut' if f<711 else 'smile' if f<767 else 'happy',
@@ -232,7 +234,7 @@ def frame(f):
                leg=31*sin(.34*f)*sin(pi*t),arms=(16+95*t,9+117*t))
         if f<685:
             a=phase(f,586,622); k=phase(f,612,656)
-            camera((2.69+.48*k,1.25+1.79*a+.94*k,-.41),2.49+3.48*k,3-21*k,8-10*k,0,.6)
+            camera((2.69-.54*k,1.25+1.79*a+.94*k,-.41),2.49+4.62*k,3-20*k,8-10*k,0,.6)
         elif f<738:
             camera((0,4.54,-1.48),2.88-.63*phase(f,685,731),40,4,0,.52)
         else:camera((.56,3.54,.27+t),6.78+.89*t,5-12*t,3,0,.64)
@@ -254,12 +256,12 @@ def frame(f):
     else:
         t=phase(f,965,1045)
         for s,who in [(-1,'j'),(1,'n')]:
-            actor(who,T(s*2.01,1.06+.036*sin(f*.17+s),-2.82)@Y(-11*s),'smile' if f<1032 else 'happy',
+            actor(who,T(1.83+s*2.01,1.06+.036*sin(f*.17+s),-2.82)@Y(-11*s),'smile' if f<1032 else 'happy',
                   sit=True,turn=-23*s*phase(f,999+s*9,1034),nod=4+5*sin(f*.125+s),arms=(9,6))
         for s,who in [(-1,'j'),(1,'n')]:
             m=T(-2.84+s*.69,2.06,.32)@Z(-6*s+3*sin(f*.14+s))
             bib(m,who)
             link(point(m,0,.44,0),[-2.84,3.09,.24],.064,RED)
         bundle(HOOK+[0,0,.21],f)
-        camera((-2.84+2.68*t,2.32-.23*t,.28-2.9*t),3.23+5.67*t,2-16*t,9-6*t,0,.59)
+        camera((-2.84+4.33*t,2.32-.23*t,.28-2.9*t),3.23+5.67*t,2+7*t,9-6*t,0,.59)
     return render()
