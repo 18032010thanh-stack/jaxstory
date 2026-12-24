@@ -88,16 +88,16 @@ def blocked(f,u):
     tray(T(1.7,2.52,-3.23))
     b=drop(f)
     books(b)
-    z=T(2.4,3,-.34)
+    z=T(2.4+.56*between(f,16,37),3,-.34)
     a=between(f,0,12)
     r=between(f,14,31)
     actor('b',z,'laugh' if f>12 else 'smile',turn=-34,nod=19-21*r+5*sin(.51*f),roll=-6*r,
           sit=False,arm_pose={0:limb(z,0,101-70*a-15*r,63-61*r,.24)},arms=(0,18+12*r))
     lady=T(-1.44,3,-1.64)
     slap=between(f,78,94)
-    free=between(f,95,108)
+    free=between(f,94,102)
     point=between(f,35,55)*(1-between(f,73,85))
-    arm=limb(lady,1,19+59*point+47*slap+39*free,57*point+3*slap-32*free)
+    arm=limb(lady,1,19+59*point+47*slap+49*free,57*point+3*slap-56*free)
     actor('a',lady,'laugh' if f>94 else 'smile',turn=-27+55*slap,nod=14+6*sin(f*.42)-15*free,
           sit=False,arms=(15+42*free,0),arm_pose={1:arm})
     if f>=78:
@@ -171,7 +171,7 @@ def solo(f,u):
         desk(4.5,-.3)
         for x in (-5.8,0):chair(x,-2.5)
         x=2.85-5.6*u
-        carry('j',T(x,3+.055*abs(sin(.26*f)),1)@Y(-47),'sad',17,leg=23*sin(.26*f),turn=11)
+        carry('j',T(x,3+.055*abs(sin(.26*f)),1)@Y(-47),'sad',17,leg=23*sin(.26*f),turn=11,screen_on=True)
         camera((x-.42,3.18,1.21),5.23-.56*u,-11,8,0,.76)
         return
     if 235<=f<270:view07(0)
@@ -247,9 +247,9 @@ def home(f,u):
         camera((-.23,3.93,.64),4.52-.37*u,-24,13,0,.66)
     else:
         q=between(f,618,636)-between(f,637,648)
-        arm=limb(m,1,91,22*q,.14+1.33*q)
+        arm=limb(m,1,91,30*q,.14+1.33*q)
         actor('k',m,'happy',nod=7,arms=(70,92),arm_pose={1:arm})
-        camera((.215,3.62,3.07),1.52-.23*u,183,8,0,.82)
+        camera((.215,3.62,3.07),1.52-.18*u,183,8,0,.82)
 
 def result(f,u):
     room07()
@@ -273,13 +273,13 @@ def ending(f,u):
         x=5.15-3.01*join
         y=3-.41*between(f,897,906)
         carry('n',T(x,y,0)@Y(-24+24*join),'sad' if f<879 else 'smile',11-10*join,leg=18*sin(.34*f)*(1-join),turn=-28,lower=between(f,897,906))
-        phone(stand(0,3.21),mode='off')
+        phone(stand(-.93,3.21),mode='off')
         camera((.99-.91*join,3.28,.46),9.56-1.44*u,3,11,0,.78)
     else:
         for s,who in ((-1,'j'),(1,'n')):
             tray(T(s*2.14,2.52,1.78),drink=False)
             toast(who,T(s*2.14,2.59,0),f,915,side=0,delay=4 if s>0 else 0)
-        camera((0,3.62,.6),7.72-.98*u,0,7,0,.8)
+        camera((-.26,3.62,.6),8.42-.38*u,0,7,0,.8)
 
 def frame(f):
     i=bisect_right(CUTS,f)-1
