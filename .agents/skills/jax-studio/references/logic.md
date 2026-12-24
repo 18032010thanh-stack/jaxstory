@@ -1,0 +1,25 @@
+# Check motives before technical risk
+
+Run this editorial pass on each idea before recommending it, and again after a substantive revision. It is part of the ideas step. The owner still chooses once. Start with who wants what. Establish cause, then emotion, then suspense. Estimate staging and cost only after the actions make sense.
+
+## Read forward once without the ending
+
+1. **Presence.** Where is each person normally headed, and why now? Show the shared setting or route in the opening action. Explain access to a screen, audience, prop or room. A school location alone cannot explain a private invitation.
+2. **Purpose.** Give each active person a concrete goal independent of the desired final image. What would they do if the channel gained zero subscribers?
+3. **Relationship.** Distinguish shared space, deliberate intrusion and voluntary collaboration. Jax has reason to distrust his bullies. A joint project needs prior evidence of changed trust, an obligation or another credible incentive. Keep each rival's action distinct.
+4. **Knowledge.** Track what each person can see, hear or learn at that moment. Trace information from the event to the witness to their action. A viewer may see a secret that Jax cannot. Carry the same rule across cuts.
+5. **Emotion.** Track the face or gesture linking a trigger to a decision. For an exit, sudden kindness, change of allegiance or new confidence, identify what changed for that person.
+6. **Consequence.** For each turn say what the previous action made possible. Remove coincidences, conveniently placed cameras and unexplained audiences. Verify position, possession, time and who controls each device.
+7. **Subscription.** Who can discover the channel, what did they experience, and what would they return for? Show a first motivated tap. Separate later series growth from the immediate local audience with a visible time cue where needed.
+8. **Counterfactual.** Hide the count, ending and notes. Would the same person still make that choice? If an action exists only to reach a planned ending, rewrite the action or the ending before pitching. If a motive lives only in a note, move its visible evidence into a timed beat.
+
+## Record only what matters
+
+Use the example shape in `studio/automation/ideas.example.json`. Each `logic.actors` entry names a decision maker. Cover Jax, each participating rival and any decisive helper. Describe `presence`, `goal`, the visible `cue` and resulting `response`. Use one-based beat numbers `seen` and `acts` for the decisive moment. A same-beat response needs a visibly earlier cue within that beat. Add `relationship`, `cause`, `subscription` and `without_ending` to the logic summary. The timed beats must tell the story unaided.
+
+Read the worksheet in order. The CLI checks required evidence, beat references and chronology. Human editorial judgment must catch implausible motives even in a fully populated form. If a missing reason is a creative gap, solve it in the draft. Do not ask the owner to fix it. Preserve submitted and approved history. Existing assignments stay subject to the same editorial review without rewriting earlier records.
+
+## Regression cases from discarded pitches
+
+- **Autograph queue.** A mother came to support her son. Mockery aimed at him gives her a reason to comfort him. Having her walk out simply to set up a chase contradicts her original intent without a new cue. Also establish why a novice has access to an event. Reject the unexplained departure even if a form mentions embarrassment.
+- **Cup challenge.** Two classmates can encounter Jax at school. That tells us nothing about why he would trust them to run a blindfolded broadcast. Reject the partnership without prior evidence. Uninvited rivals interfering with something he already does alone have a different, observable route into the action.

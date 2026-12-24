@@ -16,7 +16,7 @@ Work from the trusted `studio/jax-series` checkout of [jaxstory](https://github.
 
 ## Direct a story before designing a shot
 
-Read [Five films, five ways to change the outcome](references/direction.md) and [Risk and effort](references/risk.md) before pitching or revising. Spend effort on a readable loss, choice and consequence. Test the weakest inference before building detail. Run the read-only comparison from the project root.
+First apply [Character motives and causality](references/logic.md) to each candidate. Read the timed action forward without the ending. Rewrite unearned choices, unexplained meetings, impossible knowledge or missing reasons to subscribe before cost or technical risk. Read [Five films, five ways to change the outcome](references/direction.md) and [Risk and effort](references/risk.md) before pitching or revising. Spend effort on a readable loss, choice and consequence. Test the weakest inference before building detail. Run the read-only comparison from the project root.
 
 ```sh
 python "$SKILL/scripts/review.py"
@@ -25,7 +25,7 @@ python "$SKILL/scripts/review.py"
 1. Compare **each** idea with all five cuts and recent approved stories. Find the closest precedent and explain which decision and consequence change. Give each idea a different reason for someone to support Jax. Use the new brief to decide which visual devices belong.
 2. When bullying is requested, open on the act itself. This applies to the owner's EP07 brief. Make the lost opportunity and Jax's hurt readable. Give the two rivals distinct actions. For other commissions follow the latest hook instructions. The broader series also allows family, discovery or a shared wish.
 3. Remove prop names and the final counter from the outline. Describe who causes the loss, who changes their mind, what they do and what the last image restores. If two pitches still tell the same story, rework one before submitting. If both rely on a clip going viral, try one route through a direct human decision. Never silently replace a submitted pair or an approved premise.
-4. For each new concept include one specific risk, the cheapest visible test and a simpler fallback. Compare what the viewer gains against the work and uncertainty. For pending proposals keep the pair intact and address these points during staging.
+4. Record each new proposal’s `logic` with the actor cues and beat references in the example. Verify motives in the actual beats, including what each actor would do without the ending. Then include one specific risk, the cheapest visible test and a simpler fallback. Compare what the viewer gains against the work and uncertainty. For pending proposals keep the pair intact and address these points during staging.
 5. Use the actual ledger format in `studio/automation/ideas.example.json`. For a fresh pair run `python "$SKILL/scripts/review.py" --ideas PATH` before submission. Read the quoted beats in context. A keyword match asks a question. Only the director can judge the answer.
 
 ## Make the film through the five existing gates

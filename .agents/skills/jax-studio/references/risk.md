@@ -2,6 +2,8 @@
 
 ## Before recommending an idea
 
+Resolve [character logic](logic.md) before estimating risk or technical effort.
+
 Use the same test on both pitches. In one sentence identify the loss, the viewer's question, the decisive act and its visible consequence. Hide the subscriber number and imagine the roughest readable set. What makes someone stay for the next shot? If the only answer is surface detail or a realistic effect, rewrite before proposing. Choose the strongest clear emotional change. When the benefit is similar, prefer the one with fewer unproven dependencies.
 
 Write three short lines per idea, in the existing proposal. Share the tradeoff briefly in Vietnamese. Do the work yourself.

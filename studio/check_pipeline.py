@@ -21,6 +21,11 @@ def proposal():
     pair = deepcopy(EXAMPLE)
     for i, idea in enumerate(pair['ideas']):
         idea['premise'] = 'Gate test only '+str(i)
+        idea['logic'] = dict(
+            actors={'Jax': dict(presence='School lunch', goal='Find a seat', cue='A free chair',
+                                seen=1, response='Pulls it out', acts=2)},
+            relationship='Classmates at lunch', cause='There is space at the table',
+            subscription='A classmate wants more lunch tips', without_ending='Jax still needs a seat')
         idea.update(risk=f'Hidden cue {i}', test=f'Check hand {i}', fallback=f'Hold wide {i}')
     return pair
 
@@ -55,6 +60,52 @@ class Gates(unittest.TestCase):
         with self.assertRaises(ValueError):g.ideas(duplicate)
         with self.assertRaises(ValueError):g.ideas(EXAMPLE)
         with self.assertRaises(ValueError):g.ideas(proposal(),['Gate test only 1'])
+
+    def test_logic_required_before_cost_for_fresh_ideas(self):
+        legacy = proposal()
+        for item in legacy['ideas']:
+            del item['logic']
+        g.ideas(legacy)
+        del legacy['ideas'][0]['risk']
+        with self.assertRaisesRegex(ValueError, 'logic review'):
+            g.begin(self.state, 'ep99', legacy)
+        for field in ('relationship', 'cause', 'subscription', 'without_ending'):
+            draft = proposal()
+            del draft['ideas'][1]['logic'][field]
+            with self.assertRaisesRegex(ValueError, field):
+                g.begin(self.state, 'ep99', draft)
+        self.assertEqual(self.state, {'runs':[]})
+
+    def test_motive_evidence_and_beat_order(self):
+        for field in ('presence', 'goal', 'cue', 'response'):
+            draft = proposal()
+            draft['ideas'][0]['logic']['actors']['Jax'][field] = EXAMPLE['ideas'][0]['logic']['actors']['Jax'][field]
+            with self.assertRaisesRegex(ValueError, field):
+                g.check_logic(draft)
+        for seen, acts in [(0,1), (2,1), (1,4), (True,2), (1,1.5), (None,2)]:
+            draft = proposal()
+            draft['ideas'][0]['logic']['actors']['Jax'].update(seen=seen, acts=acts)
+            with self.assertRaisesRegex(ValueError, 'cue before'):
+                g.check_logic(draft)
+
+    def test_discarded_story_gaps(self):
+        family = proposal()
+        card = family['ideas'][0]
+        card['beats'][0] = 'Mom arrives for an autograph and walks away.'
+        card['logic']['actors']['Mom'] = dict(presence='Signing', goal='Support her son',
+                                              cue='', seen=1, response='Leaves', acts=1)
+        with self.assertRaisesRegex(ValueError, 'Mom needs cue'):
+            g.check_logic(family)
+        game = proposal()
+        card = game['ideas'][0]
+        card['hook'] = 'Mimi and Ziggy run a blindfold game with Jax.'
+        card['logic']['relationship'] = ''
+        for rival in ('Mimi','Ziggy'):
+            with self.assertRaisesRegex(ValueError, 'motive for '+rival):
+                g.check_logic(game)
+            card['logic']['actors'][rival] = deepcopy(card['logic']['actors']['Jax'])
+        with self.assertRaisesRegex(ValueError, 'relationship'):
+            g.check_logic(game)
 
     def test_risk_before_new_pitch_only(self):
         old = proposal()

@@ -5,26 +5,66 @@
       "premise": "First original premise",
       "seconds": 32,
       "hook": "What happens to Jax in the opening seconds",
-      "beats": ["0–3 inciting action", "3–24 emotion and response", "24–32 reversal and ending"],
+      "beats": [
+        "0\u20133 inciting action",
+        "3\u201324 emotion and response",
+        "24\u201332 reversal and ending"
+      ],
       "ending": "How the choice pays off",
       "difference": "How this differs from earlier episodes",
       "cost": "Set, assets and hardest shot",
       "risk": "The one misunderstanding that could ruin this idea",
       "test": "Cheapest visible evidence that would settle it",
-      "fallback": "Simpler staging that preserves the same payoff"
+      "fallback": "Simpler staging that preserves the same payoff",
+      "logic": {
+        "actors": {
+          "Jax": {
+            "presence": "Reason to be here",
+            "goal": "Independent goal",
+            "cue": "Visible trigger",
+            "seen": 1,
+            "response": "Visible response",
+            "acts": 2
+          }
+        },
+        "relationship": "Why they interact",
+        "cause": "What changes because of the decision",
+        "subscription": "Discovery and return reason",
+        "without_ending": "Why the choice holds without success"
+      }
     },
     {
       "title": "Second title",
       "premise": "Second original premise",
       "seconds": 35,
       "hook": "A different opening incident",
-      "beats": ["0–4 inciting action", "4–29 a different decision", "29–35 ending"],
+      "beats": [
+        "0\u20134 inciting action",
+        "4\u201329 a different decision",
+        "29\u201335 ending"
+      ],
       "ending": "A distinct ending",
       "difference": "Comparison with earlier episodes",
       "cost": "Set and production risks",
       "risk": "The one misunderstanding that could ruin this idea",
       "test": "Cheapest visible evidence that would settle it",
-      "fallback": "Simpler staging that preserves the same payoff"
+      "fallback": "Simpler staging that preserves the same payoff",
+      "logic": {
+        "actors": {
+          "Jax": {
+            "presence": "Reason to be here",
+            "goal": "Independent goal",
+            "cue": "Visible trigger",
+            "seen": 1,
+            "response": "Visible response",
+            "acts": 2
+          }
+        },
+        "relationship": "Why they interact",
+        "cause": "What changes because of the decision",
+        "subscription": "Discovery and return reason",
+        "without_ending": "Why the choice holds without success"
+      }
     }
   ],
   "recommend": 1,

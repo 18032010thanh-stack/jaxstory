@@ -43,6 +43,19 @@ def ideas(pair):
         print("Opening —", card["hook"])
         print("Payoff —", card["ending"])
         print("Claimed difference —", card["difference"])
+        if card.get("logic"):
+            logic = card["logic"]
+            print("Relationship —", logic["relationship"])
+            for person, row in logic["actors"].items():
+                print(f"  {person} — {row['presence']} / {row['goal']}")
+                print(f"    Beat {row['seen']} {row['cue']} -> beat {row['acts']} {row['response']}")
+            for key in ("cause", "subscription", "without_ending"):
+                print(key.replace("_", " ").capitalize(), "—", logic[key])
+            print("Read the beats without these notes. Flag unseen clues or a forced change of mind.")
+            for index, beat in enumerate(card["beats"], 1):
+                print(f"  {index}. {beat}")
+        else:
+            print("Earlier pair. Review presence, relationships and motives manually before staging.")
         if all(card.get(k) for k in ("risk", "test", "fallback")):
             print("Risk —", card["risk"])
             print("Cheapest test —", card["test"])
@@ -148,6 +161,11 @@ def main():
             draft = read(args.ideas)
             pipeline.ideas(draft)
             if not active or active["proposal"] != draft:
+                logic_checker = getattr(pipeline, "check_logic", None)
+                if logic_checker:
+                    logic_checker(draft)
+                else:
+                    print("Older pipeline. Apply references/logic.md manually.")
                 checker = getattr(pipeline, "check_risks", None)
                 if checker:
                     checker(draft)

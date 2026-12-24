@@ -62,6 +62,36 @@ def ideas(proposal, past=()):
           'Premise already used. Compare against previous episodes.')
 
 
+def check_logic(proposal):
+    """Check evidence and chronology for new submissions. Motive plausibility needs review."""
+    example = read(STUDIO/'automation/ideas.example.json')['ideas'][0]['logic']
+    def norm(s):
+        return ' '.join(s.casefold().split())
+    placeholders = {norm(v) for block in (example, example['actors']['Jax'])
+                    for v in block.values() if text(v)}
+    for i, item in enumerate(proposal['ideas'], 1):
+        label = f'Idea {i}'
+        logic = item.get('logic')
+        check(isinstance(logic, dict), label+' needs a logic review')
+        actors = logic.get('actors')
+        check(isinstance(actors, dict) and 'Jax' in actors, label+' needs Jax in logic.actors')
+        for person in ('Mimi', 'Ziggy'):
+            if re.search(r'\b'+person+r'\b', ' '.join([item['hook'], *item['beats']]), re.I):
+                check(person in actors, label+' needs a motive for '+person)
+        def evidence(block, keys, who):
+            for key in keys:
+                value = block.get(key)
+                check(text(value) and norm(value) not in placeholders, f'{who} needs {key}')
+        evidence(logic, ('relationship', 'cause', 'subscription', 'without_ending'), label)
+        for person, row in actors.items():
+            check(text(person) and isinstance(row, dict), label+' needs named actor notes')
+            who = label+' / '+person
+            evidence(row, ('presence', 'goal', 'cue', 'response'), who)
+            seen, acts = row.get('seen'), row.get('acts')
+            check(type(seen) is int and type(acts) is int and
+                  1 <= seen <= acts <= len(item['beats']), who+' needs a cue before the response within the timeline')
+
+
 def check_risks(proposal):
     """Check fresh pitch notes only. Preserve sealed and already submitted pairs."""
     sample = read(STUDIO/'automation/ideas.example.json')
@@ -122,6 +152,7 @@ def begin(state, ep, proposal, from_pair=None):
         past = [p for p in past if p != archived]
     ideas(proposal, past)
     if from_pair is None:
+        check_logic(proposal)
         check_risks(proposal)
     runs.append(dict(episode=ep, id=secrets.token_hex(16), proposal=proposal,
                      library=digest(library()), base=subprocess.check_output(
