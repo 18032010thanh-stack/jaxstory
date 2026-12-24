@@ -78,7 +78,21 @@ def validate_id(ep):
           'Preserve EP01–05 and the EP06/07 V1 cuts. Use a new ID.')
 
 
-def begin(state, ep, proposal):
+def remaining_choice(runs, source, proposal):
+    original = next((r for r in runs if r['episode'] == source), None)
+    check(original and len(original['events']) == 5 and original['proposal'] == proposal,
+          'Use the exact two ideas from a completed episode')
+    chosen = original['events'][0]
+    check(chosen.get('owner_approved') is True and 'waiver' not in chosen,
+          'The previous idea must have been explicitly selected')
+    free = 3-chosen['choice']
+    premise = proposal['ideas'][free-1]['premise']
+    check(all(r['proposal']['ideas'][r['events'][0]['choice']-1]['premise'] != premise
+              for r in runs), 'The other idea was already produced')
+    return free
+
+
+def begin(state, ep, proposal, from_pair=None):
     validate(state)
     runs = state['runs']
     check(not runs or len(runs[-1]['events']) == 5, 'Close the current episode first')
@@ -87,10 +101,17 @@ def begin(state, ep, proposal):
           'Episode already exists')
     past = [read(p)['premise'] for p in (STUDIO/'templates').glob('ep*.brief.json')]
     past.extend(r['proposal']['ideas'][r['events'][0]['choice']-1]['premise'] for r in runs)
+    if from_pair is not None:
+        choice = remaining_choice(runs, from_pair, proposal)
+        # The other card stays visible for provenance and cannot be selected.
+        archived = proposal['ideas'][2-choice]['premise']
+        past = [p for p in past if p != archived]
     ideas(proposal, past)
     runs.append(dict(episode=ep, id=secrets.token_hex(16), proposal=proposal,
                      library=digest(library()), base=subprocess.check_output(
                          ['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(), events=[]))
+    if from_pair is not None:
+        runs[-1]['from_pair'] = from_pair
 
 
 def challenge(run, choice=0):
@@ -113,13 +134,16 @@ def prefix(run,index):
 
 def validate(state):
     seen = set()
-    for run in state['runs']:
+    for position, run in enumerate(state['runs']):
         ep = run['episode']
         validate_id(ep)
         check(ep not in seen, 'Invalid or reused ID')
         seen.add(ep)
         ideas(run['proposal'])
         events = run['events']
+        if 'from_pair' in run:
+            free = remaining_choice(state['runs'][:position], run['from_pair'], run['proposal'])
+            check(not events or events[0]['choice'] == free, 'Cannot repeat the archived choice')
         check(len(events) <= 5 and (len(events) == 5 or run is state['runs'][-1]),
               'Only the last run can be open')
         for index, event in enumerate(events):
@@ -414,6 +438,7 @@ def cli():
     new = cmds.add_parser('propose')
     new.add_argument('episode')
     new.add_argument('proposal', type=Path)
+    new.add_argument('--from-pair',help='Archived pair explicitly commissioned for its other idea')
     new.add_argument('--replace',action='store_true',help='Replace an unapproved pair on request')
     request = cmds.add_parser('challenge')
     request.add_argument('--choice', type=int, default=0)
@@ -453,7 +478,7 @@ def cli():
             pending = active(state)
             check(not pending['events'] and pending['episode'] == args.episode,'Only replace the pending pair')
             state['runs'].pop()
-        begin(state, args.episode, read(args.proposal))
+        begin(state, args.episode, read(args.proposal), args.from_pair)
     else:
         run = active(state)
         events = run['events']

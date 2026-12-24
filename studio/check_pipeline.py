@@ -167,6 +167,17 @@ class Gates(unittest.TestCase):
                         g.record(self.state,'archive',g.archive(self.run_data,url,'Test'))
                 self.assertEqual(len(self.run_data['events']),5)
                 with self.assertRaises(ValueError):g.authorize(master,self.state)
+                with self.assertRaises(ValueError):g.begin(self.state,'ep98',proposal())
+                with self.assertRaises(ValueError):g.begin(self.state,'ep98',dict(proposal(),why='edited'),'ep99')
+                g.begin(self.state,'ep98',proposal(),'ep99')
+                with self.assertRaises(ValueError):
+                    g.record(self.state,'ideas',dict(choice=1,owner_approved=True,reference='Test'))
+                with self.assertRaises(ValueError):
+                    g.record(self.state,'ideas',dict(choice=2,owner_approved=False,reference='Test'))
+                g.record(self.state,'ideas',dict(choice=2,owner_approved=True,reference='Second assignment'))
+                self.assertEqual(g.active(self.state)['events'][0]['choice'],2)
+                with self.assertRaises(ValueError):
+                    g.remaining_choice(self.state['runs'],'ep99',proposal())
                 put(f/'episodes/ep99.usage.json',{})
                 with self.assertRaises(ValueError):g.validate(self.state)
 

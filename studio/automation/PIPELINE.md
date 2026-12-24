@@ -17,6 +17,8 @@ python studio/pipeline.py ideas CHOICE --owner-approved --reference "Public-safe
 
 Replace uppercase placeholders throughout this guide. Use `propose EPISODE ideas.json --replace` if the owner requests another pair before choosing. Approval of the handoff or system itself never selects a story. The operator records the real chat decision. Software cannot authenticate chat text or judge originality by itself.
 
+If the owner assigns **both** ideas in order, finish and archive the first episode before proposing the identical pair for the second ID with `--from-pair FIRST_ID`. This links both commissions and locks the first choice. Record the owner’s explicit second assignment with the normal ideas command. An unused idea alone never authorizes a production.
+
 ## 2 · Prepare
 
 Search catalog, usage, sets and known issues. Stage the set before movement and framing. Keep the approved premise verbatim in `studio/templates/EPISODE.brief.json`. Compile with [original.py](../templates/original.py) into an unused temporary directory. Put the metadata, named scenes, clock and adapter under episodes/ and the renderer under studio/. Keep draft usage and new asset declarations out of the catalog. Use the episode's actual shot names in place of OPENING and PAYOFF. Stage new renderer inputs in Git so the existing cache planner can see them.
