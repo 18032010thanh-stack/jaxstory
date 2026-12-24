@@ -192,7 +192,11 @@ def sleeper(f):
     ey=(57<=f<74 or 447<=f<461)
     n=t(f,425,448)-t(f,452,472)
     m1=m@T(-.76,3.41+.029*sin(f*.16)+.32*n,0)@Z(90-17*n)
-    actor('j',m1,rest_face(ey),turn=5+10*n,nod=3*sin(f*.26),sit=False,arm_pose={i:m1@T(.08,-.18,side*1.01) for i,side in enumerate([-1,1])})
+    # The duvet hides his limbs and lower body. Only his collar rises off the pillow.
+    draw('Torso',m1@T(0,.51,0)@S(.34,.49,.89),'ffffff','hoodie')
+    head=m1@T(0,1.5,0)@Y(5+10*n)@X(3*sin(f*.26))
+    draw('head',head@S(.907),SKIN,face(rest_face(ey)),3)
+    draw('jax',head,'ffffff','jax')
     y=3.05+.038*sin(.19*f)
     box(m@T(.94,y,0),5.22,1.79,3.33,'ad2836')
     for i,c in enumerate([WHITE,PINE,WHITE]):box(m@T(-1.51+.19*i,y,0),.17,1.79,3.36,c)
