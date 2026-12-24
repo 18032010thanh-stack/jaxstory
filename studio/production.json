@@ -605,7 +605,48 @@
       },
       "library": "0503b08276676fcecbb9d3b5db2f9bae21f4ee7716b71ff92cd98c621f700179",
       "base": "3e18af67c070f38f4f303f1c1aa627f47612ce8c",
-      "events": []
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner selected option 1, Don\u2019t Ring the Bell. New production from scratch without prior EP08 code.",
+          "step": "ideas",
+          "previous": "5ee872938b5e99fc19756f6f9188528b68acd80feae403ccb1649fc36f0ebc47",
+          "seal": "883c2ea1792ed6ffe2352998d9b91c9bcce66b7fe15fa121ba8e1c1dc3ff887e"
+        },
+        {
+          "plan": "bdead9e5eb46ecf8f9083671ebd15326c06eda50b285a9c65ccb785319ad1968",
+          "critical": [
+            "threshold",
+            "almost",
+            "look",
+            "zero",
+            "live",
+            "quiet",
+            "uncover",
+            "orange",
+            "one_bite",
+            "stir",
+            "still",
+            "tower",
+            "choice",
+            "splat",
+            "safe",
+            "awake",
+            "subscribe_loading",
+            "breakout",
+            "discover",
+            "ring",
+            "peel",
+            "hug"
+          ],
+          "staging": "New set, original family avatars and articulated elbows, knees, wrists and ankles. Match the doorway stumble, star and reaction across the first 90 frames. Track the bell from parcel to three different tests and only allow the ring in the last scene. Inspect glass clearance, the catch, the bite, the rescue, the morning flick and embrace.",
+          "reuse": "Checked the studio catalog for fruit, gift, bell, phone and tripod plus EP01 contact issues. Base engine, pre-EP08 family, wood, gift and tripod only. Original bell, gingerbread person, food, stage and blocking. No earlier EP08 episode modules or images.",
+          "step": "prepare",
+          "previous": "e5fb1c058811ddfe8d38b6f098e5e79e672cfc082eca11b5ecf1438a3b252d92",
+          "seal": "41f8bfc91a4ebc7e3e6678872a37f7db1442b597fbf572c1400626538cbca957"
+        }
+      ]
     }
   ]
 }
