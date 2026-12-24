@@ -52,10 +52,10 @@ def limb(m,i,angle,inward=0,forward=0):
 def palm(a):
     return (a@T(0,-.78,0))[:3,3]
 
-def carry(who,m,face07,nod,leg=0,screen_on=False,turn=0,tears=0):
-    arms={i:limb(m,i,71,8) for i in range(2)}
-    actor(who,m,face07,turn,nod,arms=(71,71),sit=False,leg=leg,arm_pose=arms,tear=tears)
-    base=m@T(0,.4,1.33)
+def carry(who,m,face07,nod,leg=0,screen_on=False,turn=0,tears=0,lower=0):
+    arms={i:limb(m,i,71-17*lower,8,.53*lower) for i in range(2)}
+    actor(who,m,face07,turn,nod,arms=(71,71),sit=lower,leg=leg,arm_pose=arms,tear=tears)
+    base=m@T(0,.4-.47*lower,1.33+.45*lower)
     tray(base)
     p=base@T(.04,.94,.53)@X(-7)
     if screen_on:phone(p,0,'Jax','live_result',.81)
@@ -92,31 +92,31 @@ def blocked(f,u):
     a=between(f,0,12)
     r=between(f,14,31)
     actor('b',z,'laugh' if f>12 else 'smile',turn=-34,nod=19-21*r+5*sin(.51*f),roll=-6*r,
-          sit=False,arm_pose={0:limb(z,0,101-70*a+51*r,63-8*r,.24)},arms=(0,18+12*r))
-    lady=T(-1.68,3,-1.96)
+          sit=False,arm_pose={0:limb(z,0,101-70*a-15*r,63-61*r,.24)},arms=(0,18+12*r))
+    lady=T(-1.44,3,-1.64)
     slap=between(f,78,94)
     free=between(f,95,108)
     point=between(f,35,55)*(1-between(f,73,85))
-    arm=limb(lady,1,15+64*point+46*slap+38*free,57*point-8*slap)
+    arm=limb(lady,1,19+59*point+47*slap+39*free,57*point+3*slap-32*free)
     actor('a',lady,'laugh' if f>94 else 'smile',turn=-27+55*slap,nod=14+6*sin(f*.42)-15*free,
           sit=False,arms=(15+42*free,0),arm_pose={1:arm})
     if f>=78:
         pos=palm(arm)
-        m=T(*((1-slap)*(pos+np.array([.1,.22,.47]))+slap*np.array([0,2.915,-.59])))@Z(13-17*slap)
+        m=T(*((1-slap)*(pos+np.array([.15,.86,.69]))+slap*np.array([0,2.915,-.59])))@Z(13-17*slap)
         flat(m,1.04,1.04,sticker())
     hurt=between(f,11,23)
-    x=-3.95+.89*between(f,0,12)-.37*hurt
-    j=T(x,3,1.12)@Y(38)
+    x=-3.42+.74*between(f,0,12)-.34*hurt
+    j=T(x,3,1.25)@Y(38)
     p=carry('j',j,'smile' if f<10 else 'wow' if f<28 else 'cry' if f>=120 else 'sad',
             12-14*hurt+24*between(f,120,153),screen_on=True,turn=-13+19*hurt,tears=between(f,125,150))
     if f<45:
-        camera((-.48,2.96-.15*sin(pi*between(f,12,18)),.18),6.98-1.4*between(f,0,13)+2.36*between(f,14,41)+.08*u,1,14,1.6*(1-r),.76)
+        camera((-.48,3.12-.18*sin(pi*between(f,12,18)),.38),8.92-.93*between(f,0,13)+.46*between(f,14,41)+.08*u,-5,10,1.6*(1-r),.74)
     elif f<78:
         camera(p[:3,3],1.57-.23*u,32,10,0,.58)
     elif f<120:
-        camera((.03,3.19+.17*u,-.16),3.96+3.36*between(f,95,114)+.08*u,1,9,0,.73)
+        camera((-.28,3.19+.17*u,-.16),4.17+4.04*between(f,95,114)+.08*u,1,9,0,.73)
     else:
-        camera((x,4.53,1.12),2.76-.55*u,59,6,0,.72)
+        camera((x,4.53,1.12),2.76-.55*u,70,6,0,.72)
 
 def lunch():
     room07()
@@ -209,7 +209,7 @@ def invite(f,u):
     lunch()
     m=T(0,2.59,0)
     day=0 if f<655 else 1 if f<702 else 2
-    move=slide(f) if f<655 else between(f,656 if day==1 else 703,686 if day==1 else 733)
+    move=slide(f) if f<655 else 1
     tray(T(0,2.52,1.78),day,move,drink=f<519 or f>=655)
     if f<519:
         reach=between(f,458,476)-between(f,496,516)
@@ -241,15 +241,15 @@ def home(f,u):
     if f<320:
         actor('k',m,'sad' if f<290 else 'wow',nod=11+4*sin(.19*f),turn=4,arms=(74,79+10*between(f,283,299)))
         if f<297:camera((0,3.58,1.01),5.81-.86*u,-32,16,0,.74)
-        else:camera(p[:3,3],1.74-.38*u,186,7,0,.66)
+        else:camera(p[:3,3],1.61-.27*u,186,7,0,.85)
     elif f<600:
         toast('k',m,f,564)
         camera((-.23,3.93,.64),4.52-.37*u,-24,13,0,.66)
     else:
         q=between(f,618,636)-between(f,637,648)
-        arm=limb(m,1,92,30+12*q,.83+.51*q)
+        arm=limb(m,1,91,22*q,.14+1.33*q)
         actor('k',m,'happy',nod=7,arms=(70,92),arm_pose={1:arm})
-        camera((.215,3.62,3.07),1.72-.25*u,174,9,0,.62)
+        camera((.215,3.62,3.07),1.52-.23*u,183,8,0,.82)
 
 def result(f,u):
     room07()
@@ -272,14 +272,14 @@ def ending(f,u):
         tray(T(-2.14,2.52,1.78))
         x=5.15-3.01*join
         y=3-.41*between(f,897,906)
-        carry('n',T(x,y,0)@Y(-24+24*join),'sad' if f<879 else 'smile',11-10*join,leg=18*sin(.34*f)*(1-join),turn=-28)
-        phone(stand(-1.74,3.21),mode='off')
-        camera((.84-.82*join,3.04,.46),10.2-1.34*u,6,15,0,.86)
+        carry('n',T(x,y,0)@Y(-24+24*join),'sad' if f<879 else 'smile',11-10*join,leg=18*sin(.34*f)*(1-join),turn=-28,lower=between(f,897,906))
+        phone(stand(0,3.21),mode='off')
+        camera((.99-.91*join,3.28,.46),9.56-1.44*u,3,11,0,.78)
     else:
         for s,who in ((-1,'j'),(1,'n')):
             tray(T(s*2.14,2.52,1.78),drink=False)
-            toast(who,T(s*2.14,2.59,0),f,915,side=int(s<0),delay=4 if s>0 else 0)
-        camera((0,3.62,.6),8.45-.85*u,0,7,0,.8)
+            toast(who,T(s*2.14,2.59,0),f,915,side=0,delay=4 if s>0 else 0)
+        camera((0,3.62,.6),7.72-.98*u,0,7,0,.8)
 
 def frame(f):
     i=bisect_right(CUTS,f)-1
