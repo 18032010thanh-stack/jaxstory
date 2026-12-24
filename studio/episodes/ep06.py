@@ -118,12 +118,17 @@ def abyss():
     for i in range(32):
         v,w=layer(0)[i:i+2]
         p.line([v,w],'#3d2137',7)
+    # Shadow below the cliff cap. Pillars lose contrast with depth.
+    dark=Image.new('RGB',im.size,'#130925')
+    fade=np.clip((np.arange(N)-292)*.48,0,201).astype('uint8')
+    shade=Image.fromarray(np.minimum(np.asarray(inside),fade[:,None]))
+    im=Image.composite(dark,im,shade)
+    p=ImageDraw.Draw(im)
     for x in (-1.04,1.04):
         a=1 if x>0 else -1
-        eye=[pt(x-.53*a,-1.54),pt(x+.52*a,-1.92),pt(x+.34*a,-1.36),pt(x-.23*a,-1.24)]
-        wash(eye,'1e112b')
-        wash([pt(x-.4*a,-1.5),pt(x+.35*a,-1.76),pt(x+.21*a,-1.41),pt(x-.17*a,-1.33)],'ff8b25')
-        p.ellipse([pt(x-.08,-1.56),pt(x+.08,-1.34)],'#ffef64')
+        wash([pt(x-.48*a,-1.33),pt(x+.49*a,-1.78),pt(x+.36*a,-1.28),pt(x-.21*a,-1.12)],'260d29')
+        wash([pt(x-.42*a,-1.35),pt(x+.39*a,-1.69),pt(x+.26*a,-1.29),pt(x-.13*a,-1.25)],'ff7624')
+        p.ellipse([pt(x-.069,-1.55),pt(x+.069,-1.27)],'#fff8ab')
     # Two curved rows of gums around an almost black throat.
     def mouth(x,y,rx,ry,col):
         p.ellipse([pt(x-rx,y-ry),pt(x+rx,y+ry)],'#'+col)
@@ -138,7 +143,7 @@ def abyss():
         a=(i+.5)*2*pi/22
         def gum(a):return pt(2.12*cos(a),1.12+1.6*sin(a))
         left,right,base=gum(a-.125),gum(a+.125),gum(a)
-        k=.38 if i in (13,19,2,8) else rng.uniform(.54,.76)
+        k=.33 if i in (13,19,2,8) else rng.uniform(.54,.76)
         tip=pt(k*2.12*cos(a),1.12+1.6*k*sin(a)+.13)
         wash([left,base,right,tip],'ffe1ae')
         wash([left,base,tip],'fffbe1')
@@ -259,9 +264,11 @@ def pour(f):
 
 def spill(f):
     m,hand,q=pour(f)
-    actor('a',m,'laugh' if f>22 else 'cool',turn=8,nod=11+7*sin(.34*f),sit=False,arm_pose={1:hand},arms=(31+13*sin(f*.27),0))
+    actor('a',m,'laugh' if f>22 else 'cool',turn=13,nod=5+7*sin(.34*f),sit=False,arm_pose={1:hand},arms=(31+13*sin(f*.27),0))
     can(q)
     actor('b',T(2.12,3.04,-2.78)@Y(-18),'laugh',turn=-13,nod=5+6*sin(.42*f),sit=False,arms=(53,11),out=(4,12))
+    # The pail handle visibly joins the band to Mimi's mitten.
+    link(point(hand,0,-.86,.1),point(q,-.63,.51,0),.075,'30203b')
     if 5<=f<45:
         tip=point(q,0,.81,.59)
         def drip(t):
@@ -313,7 +320,7 @@ def drag_pose(f):
     return T(1.41-.16*u,3+.52*(1-phase(f,80,88)),-.58+2.81*u)@Y(-6)
 def slap(f):
     t=phase(f,118,133)-phase(f,136,151)
-    a=22+110*t
+    a=22+94*t
     poses=[]
     for s in (-1,1):
         m=T(s*(2.74-.75*t+.052*phase(f,141,160)*(f-141)),3.016+.07*sin(.39*f),-2.92)@Y(s*67*phase(f,142,161))
@@ -329,7 +336,7 @@ def opening(f,u):
             actor('j',m,'wow' if f<16 else 'panic',nod=14-42*phase(f,12,28),turn=14,sit=False,kneel=T(-3.35,0,-.46)@Y(35),arms=(19,7+57*phase(f,12,34)))
             camera((-.44,.69+u*1.05,-.66),8.56-.69*u,-5,45-24*u,0,.87)
         else:
-            camera((-.27,3.82,-2.45),6.35-.69*u,-8,2-10*u,0,.85)
+            camera((-.63,3.82,-2.45),5.88-.79*u,-8,2-7*u,0,.85)
     elif f<117:
         m=drag_pose(f)
         # Isolate the dragging foot, with a single planted support leg.
@@ -337,10 +344,13 @@ def opening(f,u):
         box(m@T(-.5,-2.8,.03),.995,.4,1.08,'fff8ee')
         box(T(2.28,1.2,-.75),.99,1.64,.99,'ea3b4d')
         box(T(2.28,.2,-.72),.995,.4,1.08,'fff8ee')
+        # Keep the trousers continuous above both shoes in the extreme close-up.
+        box(m@T(-.5,.85,0),.99,3.7,.99,'ea3b4d')
+        box(T(2.28,3.85,-.75),.99,3.7,.99,'ea3b4d')
         for j in range(9):
             k=clamp((f-88-j%4)/12)
             if 0<k<1:ball(T(.9+sin(j*4)*k*1.39,2.4*k*(1-k),-.51+cos(j*4)*k),.13,.18,.13,'151022')
-        camera((.53,.42,-.68+1.84*u),4.19-.63*u,-69,44,0,.84)
+        camera((.53,.42,-.68+1.84*u),3.54-.39*u,-61,32,0,.84)
     else:
         for i,(m,h) in enumerate(slap(f)):
             actor('ab'[i],m,'laugh',turn=24-48*i,nod=7+6*sin(.35*f),arms=(26,26),arm_pose={1-i:h},sit=False,leg=26*sin(.35*f)*phase(f,143,158))
@@ -349,7 +359,7 @@ def opening(f,u):
 def loss(f,u):
     if f<207:
         tip=work(f,-1.63-1.78*phase(f,167,197),-.73,0,22,'sad','wipe')
-        camera((tip[0],.32,-.24),3.69-.49*u,12,44,0,.81)
+        camera((tip[0],.32,-.24),3.69-.49*u,-19,49,0,.81)
     elif f<247:
         m=knee(-1.52,-.69,0,7)
         actor('j',m,'sad' if f<216 else 'cry',nod=3+6*u,turn=8-13*u,tear=u,sit=False,kneel=T(-1.52,0,-.69))
@@ -372,6 +382,9 @@ def paintwork(f,u):
         elif f<425:x,z=-2.65+2.93*u,-2.36+.42*cos(u*6)
         else:x,z=-.88+2.47*u,1.93+.23*sin(9*u)
         tip=work(f,x,z,0,13,'wow','draw')
+        for i in range(1,19):
+            offset=i*.048
+            box(T(tip[0]-offset,.012,tip[2]+.31+.04*sin(7*offset))@Y(14*cos(offset*7)),.082,.021,.081,'fff6cc')
         camera((tip[0],.44,tip[2]+.34),3.6-.72*u,6 if f<377 else -22,42 if f<425 else 28,0,.72)
     else:
         m=stand()
@@ -430,10 +443,11 @@ def lcd():
 def viewfinder(f,u):
     lcd()
     plaza(f)
+    rivals(f)
     q=stand()
     flat(q@T(0,0,.061),1.24,2.405,'finder06')
     actor('j',T(-2.17,3.05,8.92),'happy',nod=-16,sit=False,arms=(10,118+7*sin(.19*f)))
-    camera((-.91*(1-u),EY-.63*(1-u),EZ),4.73-3.46*u,6*(1-u),23+9*u,0,.72)
+    camera((-.91*(1-u),EY-.63*(1-u),EZ),4.73-3.49*u,6*(1-u),23+9*u,0,.72)
 
 def result(f,u):
     a=64+2.3*sin(.158*f)
@@ -477,7 +491,7 @@ def ending(f,u):
     elif f<1140:
         m,h=prod(f)
         actor('b',m,'wow',sit=False,nod=-5,turn=20,arm_pose={1:h},kneel=T(-1.31,0,-2.13))
-        camera((-.55,.84+.46*u,-.92),3.89-.43*u,23,13,0,.86)
+        camera((-.41,.8+.46*u,-.92),3.96-.43*u,23,15,0,.86)
     else:
         k=phase(f,1140,1155)
         actor('j',T(.2,3.04,1.11),'cool' if f<1164 else 'wink',sit=False,turn=-11+14*u,nod=9-18*k,fold=k,arms=(79*k,78*k))
