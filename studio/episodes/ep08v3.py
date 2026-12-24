@@ -192,9 +192,9 @@ def sleeper(f):
     ey=(57<=f<74 or 447<=f<461)
     n=t(f,425,448)-t(f,452,472)
     m1=m@T(-.76,3.41+.029*sin(f*.16)+.32*n,0)@Z(90-17*n)
-    actor('j',m1,rest_face(ey),turn=5+10*n,nod=3*sin(f*.26),sit=False)
+    actor('j',m1,rest_face(ey),turn=5+10*n,nod=3*sin(f*.26),sit=False,arm_pose={i:m1@T(.08,-.18,side*1.01) for i,side in enumerate([-1,1])})
     y=3.05+.038*sin(.19*f)
-    box(m@T(.94,y,0),5.22,1.73,3.3,'ad2836')
+    box(m@T(.94,y,0),5.22,1.79,3.33,'ad2836')
     for i,c in enumerate([WHITE,PINE,WHITE]):box(m@T(-1.51+.19*i,y,0),.17,1.79,3.36,c)
     for i in range(5):box(m@T(-.38+.8*i,y,1.66)@Z(45),.25,.25,.035,'f5c372')
 
@@ -218,7 +218,7 @@ def opening(f):
     pos=np.array([1.92-.026*u-.24*trip,3.06+.22*trip+.081*sin(f*.57),-6.96+.19*u+1.61*t(f,17,42)])
     if f>=105:pos=np.array([-.14,3.03,-.14])
     foot=pos+[-.56,.24-pos[1]+1.29*hop,.52+1.04*hop]
-    star(T(*(foot+[0,-.16,.46]))@X(-82+83*hop)@Z(16*f) if f>=15 else T(1,.17,-3.18)@X(-85))
+    star(T(*(foot+[0,-.16,.46]))@X(-82+83*hop)@Z(16*min(f,27)) if 15<=f<105 else T(.82,.14,-1.12)@X(-85) if f>=105 else T(1,.17,-3.18)@X(-85))
     reach=t(f,16,24)
     hands=[blend(p+[s*.83,0,0],pos+[2.06*s,1.24*trip,.51],reach) for s in (-1,1)]
     if f>=105:hands=[p+[.03,1.31+1.2*lift,0],None]
@@ -226,12 +226,12 @@ def opening(f):
     mom=T(-1.89,3.05+.024*sin(.17*f),-5.79)@Y(32)
     hands=[at(mom,s*(1.46-1.09*reach),-.71+1.94*reach,1.01) for s in (-1,1)]
     family_joints('m',mom,f,'wow' if f>=15 else 'smile',hands,yaw=12)
-    if f<52:camera((-.8,3.17,-.97),9.18-.83*t(f,2,39),-14,23,0,.53)
+    if f<52:camera((-.8,3.17,-.97),9.18-.83*t(f,2,39),-14,23+11*t(f,13,34),0,.53)
     elif f<82:camera((-3.51,3.41,3.91),2.97-.27*t(f,52,79),0,3,-90,.46)
-    elif f<105:camera((-.21,4,-3.73),6.41,-29,3,0,.54)
+    elif f<105:camera((-.21,3.65,-3.73),6.41-.54*t(f,82,105),9,15,0,.54)
     else:
-        k=t(f,116,138)
-        camera((-3.54+1.68*k,2.44+1.92*k,1.17),1.7+1.02*k,0,77-57*k,0,.57)
+        k=.08*t(f,105,116)+.92*t(f,116,138)
+        camera((-3.54+1.68*k,2.44+1.92*k,1.17),1.7+1.02*k,-33*k,77-42*k,0,.57)
 
 B=np.array([.87,TOP+.038,1.78])
 def glass_cover(m):
@@ -399,7 +399,7 @@ def dawn(f):
     u=t(f,727,767)
     k=t(f,851,882)
     y=3.04+.03*sin(f*.27)+.31*sin(pi*t(f,867,889))
-    p=np.array([-.88+.83*u,1.16+2.25*u-.51*k,1.67])
+    p=np.array([-.88+.83*u,1.16+2.25*u-.51*k+.024*sin(.17*f),1.67])
     m=T(0,y-.63*(1-u),0)@X(14*(1-u))
     e='wow' if f<866 else 'laugh' if f<886 else 'smile'
     hands=[p+[s*.78,-.2,-.15] for s in [-1,1]]
@@ -416,7 +416,7 @@ def dawn(f):
     if f<773:camera((-.64+.64*u,2.3+1.63*u,.97),5.9-2.43*u,16-16*u,20-19*u,0,.57)
     else:
         r=t(f,773,800)
-        camera((-.05,3.61-.56*r+.52*k,1.56),2.72-.86*r+2.59*k,0,1,0,.64)
+        camera((-.05,3.61-.68*r+.52*k,1.56),2.72-.86*r+2.59*k,0,1,0,.64)
 
 def reunion(f):
     table()
