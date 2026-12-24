@@ -6,7 +6,7 @@
 
 ## Current state
 
-[EP06 V1 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/86bb0f858d6d0596a6d59b8bc84c45926fa6ad1e/JAX-EP06-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v1/) · [Brief](studio/templates/ep06.brief.json). All five stages complete. Awaiting owner feedback on the movie. EP05 V1 remains unchanged.
+[EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Awaiting owner feedback on the movie. EP05 V1 remains unchanged.
 
 Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The next episode has no assigned ID or commission. The [production ledger](studio/production.json) is idle after archiving EP06. Begin with the [handoff guide](00-START.md).
 
@@ -19,7 +19,7 @@ Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use 
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [inactive build settings](studio/build.json) point at the completed EP06. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
+The [inactive build settings](studio/build.json) point at the completed EP06 V2. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
 ## Historical EP05 V3 brief (superseded)
 
