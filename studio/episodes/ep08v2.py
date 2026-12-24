@@ -44,9 +44,9 @@ def push_pose(f):
     u=phase(f,578,592)
     rise=pulse(f,551,574,593,611)
     angle=87-66*rise
-    body=T(-1.23-.51*rise,3.55+.70*rise+.034*sin(.14*f),-4.15-.33*rise+.46*u*rise)@Z(angle)
+    body=T(-1.23-.51*rise,3.55+.87*rise+.034*sin(.14*f),-4.15-.33*rise+.65*u*rise)@Z(angle)
     shoulder=body@T(-1.5,.58,.03)@Z(-angle)
-    hand=shoulder@Y(15)@X(-25-25*u-17*phase(f,591,599))@T(0,-.58,0)
+    hand=shoulder@Y(15)@X(-44-14*u-14*phase(f,592,603))@T(0,-.58,0)
     return body,hand
 
 def kid(f,show_pillow=True):
@@ -63,7 +63,7 @@ def kid(f,show_pillow=True):
         arms[0]=h
     if sit>.12:
         arms={i:arm(m,s,62+13*sit+3*sin(f*.12),36) for i,s in enumerate([-1,1])}
-    actor('j',m,e,sit=sit,turn=13+15*awake,nod=3+12*sit+2*sin(.18*f),roll=3*awake,arm_pose=arms)
+    actor('j',m,e,sit=sit,turn=13+15*awake-27*pulse(f,552,575,600,612),nod=3+12*sit+2*sin(.18*f),roll=3*awake,arm_pose=arms)
     if show_pillow and f<664:striped_pillow(*pillow_pose(f))
     if f<140 or 663<=f<715:
         lift=1-phase(f,28,69) if f<140 else phase(f,681,713)
@@ -135,7 +135,7 @@ def giant(f):
     # Hold the rim sideways then tip it upright. The inside seam breaks first.
     if f<416:return
     x=.34+.64*peek
-    y=2.94+2.24*rise-.21*split
+    y=2.94+2.24*rise-.21*split-.45*(1-phase(f,410,424))
     for s in [-1,1]:
         c=np.array([x+s*.32*split,y,1.53])
         if s>0:
@@ -192,7 +192,7 @@ def fall_scene(f,review=False):
         ginger(T(1.2,2.64,1.8)@X(-90),1.29,1,1)
         fixed()
     elif review:
-        camera((-3.09,3.46,-3.44),3.91,-51,20,0,.48)
+        camera((-3.09,3.46,-3.44),4.17,-45,22,0,.48)
     else:
         a=phase(f,605,618)
         b=phase(f,637,662)
@@ -226,14 +226,14 @@ def replay(f):
     d.text((134,81),'REPLAY',font=font(41),fill='white',anchor='mm')
     d.rectangle((27,995,27+int(486*(source-565)/45),1005),fill='#ff4759')
     christmas_room(f,False)
-    u=phase(f,886,919)
+    u=phase(f,882,915)
     m=T(0,3.05+.044*sin(f*.17),0)
-    h=arm(m,-1,70-17*u,36)
-    p=T(*(point(h,.5,-1,.67)+[-.32*u,.27-.36*u,0]))@Z(-4*u)
-    jax_dad(m,'wow',f,True,True,sit=False,arm_pose={0:h},nod=19-16*u,turn=-6-38*phase(f,902,919))
+    h=arm(m,-1,70-21*u,36)
+    p=T(*(point(h,.5,-1,.67)+[-.41*u,.025-.53*u,.43]))@Z(-4*u)
+    jax_dad(m,'wow',f,True,True,sit=False,arm_pose={0:h},nod=19-16*u,turn=-6-38*phase(f,899,919))
     viewer_phone(p,1.34,screen_frame(page,'second_look'))
     ease_in=phase(f,838,853)
-    camera(between(point(p,0,.05,.07),np.array([-.31,3.64,.61]),u),1.77-.34*ease_in+3.23*u,3*u,3*u,0,.66)
+    camera(between(point(p,0,.05,.07),np.array([-.31,3.35,.61]),u),1.77-.34*ease_in+3.38*u,3*u,3*u,0,.66)
 
 def return_pose(f):
     m=T(-1.25-1.09*phase(f,934,974),3.64+.044*sin(.18*f),-3.65)@Y(6)
@@ -248,13 +248,13 @@ def return_it(f):
     striped_pillow(pos,1,-12*(1-phase(f,936,966)),61*(1-phase(f,936,966)))
     a=pulse(f,958,979,983,996)
     quiet=pulse(f,982,997,1008,1015)
-    r=arm(m,1,48+52*a+72*quiet,6+4*a+50*quiet)
+    r=arm(m,1,48+28*a+69*quiet,6+3*a+53*quiet)
     actor('j',m,'smile' if f<1005 else 'wink',turn=16,nod=18*(1-phase(f,934,961))-7*a,sit=True,arm_pose={0:h,1:r})
-    dad=T(.82-.48*a,3.03+.04*sin(.22*f),-1.73)@Y(-34)
+    dad=T(.82-.81*a,3.03+.04*sin(.22*f),-1.73-.29*a)@Y(-34)
     head=jax_dad(dad,'wow' if f<993 else 'happy',f,True,False,sit=False,nod=9+13*a,turn=-12)
     dt=max(0,f-981)/30
     if dt<.48:
-        ball(T(*(point(head,-.28,-.68,.81)+[-1.5*dt,-9*dt**2,dt])),.19,.16,.16,'b65c18')
+        ball(T(*(point(head,.07,-.73,.84)+[-2.6*dt,-12*dt**2,dt])),.27,.22,.22,'b65c18')
     if f<960:
         u=phase(f,921,957)
         camera((-3.68+1.33*u,2.76+1.48*u,-3.92+.86*u),2.42+2.6*u,10,31-22*u,0,.57)
