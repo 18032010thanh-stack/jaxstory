@@ -159,7 +159,7 @@ def filmed(f):
     h=arm(m,1,111-33*u+28*back,11-5*u)
     actor('j',m,'smile',sit=False,nod=18,turn=18,arm_pose={1:h})
     # The first blue tile is already inside the left edge of this crop.
-    t=phase(f,280,335)
+    t=phase(f,274,342)
     camera((1.42+4.81*t,3.19,0),3.71+.59*t,-11-10*t,12+18*t,0,.61)
 
 def timeline_icon(d,x,y,color,side=0,scale=1):

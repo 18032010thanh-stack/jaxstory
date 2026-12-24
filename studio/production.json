@@ -210,39 +210,16 @@
           "step": "prepare",
           "previous": "39896098dc45230f8bd0441c8c7f5b2dc9cad0d168fc263c94a89f441bd042dd",
           "seal": "2358bd38f36484a689c750bd5142f18c7174b45215899de48f6c6f1e0d0b2adc"
-        },
-        {
-          "picture": "9c8f66fbd87464270664c3429a7bb39d03389f6b08ff533ba967e5ad0f1455de",
-          "runs": [
-            51527833039
-          ],
-          "shots": [
-            "a_smile",
-            "breakout",
-            "curve",
-            "depart",
-            "film_other_side",
-            "first_reply",
-            "gap",
-            "invitation",
-            "last_reply",
-            "missing_slot",
-            "recognition",
-            "replies",
-            "return_cut",
-            "rewind",
-            "snatched",
-            "splice",
-            "subscribe_loading",
-            "trophy"
-          ],
-          "notes": "Checked the fall, empty gap, blue entry, replay and reply edges. Second pass brings the hand to the yellow piece, starts the blue shot wider and clears the desk from the subscriber reveal. Ziggy is recognizable in the final response and Jax smiles after the connection.",
-          "step": "preview",
-          "previous": "77d49ea309660000b14ffd0fc25fe5133ec03201dfc87814d025b917df75adb3",
-          "seal": "f3e5ffd74faf9001496a3c1067be6f4a71424597512a8cc682a3616d9108c893"
         }
       ],
-      "from_pair": "ep06v2"
+      "from_pair": "ep06v2",
+      "revisions": [
+        {
+          "step": 3,
+          "reason": "Master 51528233445 rejected a repeated final frame in film_other_side at 337. Extend the tracking move into the cut and preview the changed camera.",
+          "old": "150f003cfcd8b4cca4952fccb4c2bc129ec403a3c2f6ec78ea51c5d151b7a2c1"
+        }
+      ]
     }
   ]
 }
