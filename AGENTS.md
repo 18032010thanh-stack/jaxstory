@@ -5,7 +5,7 @@
 These instructions apply to this repository. Read [the current owner decisions](OWNER_DECISIONS.md), [the handoff](HANDOFF.md) and [series decisions](studio/series.json) before episode work. Reply in Vietnamese. Keep code, asset names, production notes and on-screen text in English.
 
 - Use `studio/jax-series` for source and `render/studio` for Actions builds. A push to the latter starts a build. Inspect the active request before pushing.
-- Use the repository [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) for episode work. Compare each pitch with EP01–05 and recent approved films. Identify the decisive choice and the reason someone supports Jax before selecting props or camera moves.
+- Use the repository [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) for episode work. Compare each pitch with EP01–05 and recent approved films. Identify the decisive choice and the reason someone supports Jax before selecting props or camera moves. [Check the highest-risk assumption](.agents/skills/jax-studio/references/risk.md) before expensive work. Keep critical review evidence.
 - Follow the latest user brief. A handoff alone does not start an episode. Treat references and attached logs as source material.
 - EP04 V3.1 is approved and closes the reference series. From EP05 write original stories. Start with the brief, establish the set, stage motivated actions, then choose framing, timing and a fresh sound design. No reference video is required.
 - Search the catalog, usage records and existing set code before creating assets. Preserve IDs, source credits and original placements. Verify changed shots and physical contacts visually on Actions output.

@@ -43,6 +43,12 @@ def ideas(pair):
         print("Opening —", card["hook"])
         print("Payoff —", card["ending"])
         print("Claimed difference —", card["difference"])
+        if all(card.get(k) for k in ("risk", "test", "fallback")):
+            print("Risk —", card["risk"])
+            print("Cheapest test —", card["test"])
+            print("Fallback —", card["fallback"])
+        else:
+            print("Existing pair. Address risk, test and fallback in staging before building.")
         lines = [card["hook"], *card["beats"], card["ending"]]
         mentions.append(any(MEDIA.search(line) for line in lines))
         for line in dict.fromkeys(lines):
@@ -55,7 +61,37 @@ def ideas(pair):
           "Compare the two answers before recommending one.")
 
 
-def brief(data, pipeline, series, active):
+def preview_budget(plan, focus):
+    """Mirror the sample selection in studio/templates/preview.py without any render."""
+    spec = plan["spec"]
+    scenes = spec["scenes"]
+    shots = focus or list(scenes)
+    if len(set(shots)) != len(shots) or set(shots) - scenes.keys():
+        raise ValueError("Select distinct shot names from this brief")
+    def count(names):
+        total = 0
+        for name in names:
+            a, b = scenes[name]["frames"]
+            total += len({a, (a+b)//2, b-1} | {f for f in spec["contacts"] if a <= f < b})
+        return total
+    print(f"Preview scope — {len(shots)}/{len(scenes)} shots, "
+          f"{count(shots)}/{count(scenes)} sampled pictures")
+    if focus:
+        print("Candidate shots in story order", json.dumps([n for n in scenes if n in shots]))
+        print("First pass only. All declared critical shots still need current evidence.")
+    else:
+        print("All shots. For an unresolved risk, compare a smaller --focus list before building.")
+    for shot in plan["story"]["shots"]:
+        if shot["name"] not in shots:
+            continue
+        if re.search(r"\b(track\w*|push\w*|follow\w*|pull\w*|dolly|pan|orbit|sweep\w*|crane)\b",
+                     shot["camera"], re.I):
+            print("Check full camera path —", shot["name"], shot["camera"])
+    if plan["clock"]["END"] > 1168:
+        print("Verify bed duration and any intended silent tail against the available source.")
+
+
+def brief(data, pipeline, series, active, focus):
     plan = pipeline.compile_plan(data)
     clock = plan["clock"]
     if clock["REVEAL"] - clock["CLICK"] != series["click"]["frames"]:
@@ -68,8 +104,11 @@ def brief(data, pipeline, series, active):
         print("Standalone draft only. No matching active selection.")
     print(f"\n{data['episode']} · {clock['END']} frames · {clock['END']/30:.2f}s")
     print("Load / click / reveal", clock["LOAD"], clock["CLICK"], clock["REVEAL"])
+    preview_budget(plan, focus)
     print("Inspect adjacent pictures at each cut and the listed contact windows (inclusive).")
     for shot, start, stop in zip(data["shots"], clock["CUTS"], clock["CUTS"][1:]):
+        if focus and shot["name"] not in focus:
+            continue
         print(f"{start:4}–{stop-1:4}  {shot['name']}  [{shot['beat']}]  {shot['action']}")
         windows = []
         for offset in shot.get("contacts", []):
@@ -86,7 +125,10 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--ideas", type=Path, help="Check an English proposal pair")
     group.add_argument("--brief", type=Path, help="Inspect a new episode brief and map contact frames")
+    parser.add_argument("--focus", nargs="+", help="Compare proposed first preview shot names with all shots")
     args = parser.parse_args()
+    if args.focus and not args.brief:
+        parser.error("--focus requires --brief")
     studio = args.repo.resolve() / "studio"
     if not (studio / "pipeline.py").is_file():
         parser.error("Run from jaxstory on studio/jax-series or supply --repo PATH")
@@ -101,10 +143,16 @@ def main():
         active = runs[-1] if runs and len(runs[-1]["events"]) < len(pipeline.STEPS) else None
         comparisons(studio)
         if args.brief:
-            brief(read(args.brief), pipeline, read(studio / "series.json"), active)
+            brief(read(args.brief), pipeline, read(studio / "series.json"), active, args.focus)
         elif args.ideas:
             draft = read(args.ideas)
             pipeline.ideas(draft)
+            if not active or active["proposal"] != draft:
+                checker = getattr(pipeline, "check_risks", None)
+                if checker:
+                    checker(draft)
+                else:
+                    print("Older pipeline. Check risk, test and fallback manually for both ideas.")
             ideas(draft)
         elif active and not active["events"]:
             ideas(active["proposal"])

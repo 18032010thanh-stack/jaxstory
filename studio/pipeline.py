@@ -62,6 +62,21 @@ def ideas(proposal, past=()):
           'Premise already used. Compare against previous episodes.')
 
 
+def check_risks(proposal):
+    """Check fresh pitch notes only. Preserve sealed and already submitted pairs."""
+    sample = read(STUDIO/'automation/ideas.example.json')
+    fields = ('risk', 'test', 'fallback')
+    placeholders = {idea[k].strip().casefold() for idea in sample['ideas'] for k in fields}
+    for i, item in enumerate(proposal['ideas'], 1):
+        notes = []
+        for field in fields:
+            value = item.get(field)
+            check(text(value) and value.strip().casefold() not in placeholders,
+                  f'Idea {i} needs a specific {field} before submission')
+            notes.append(' '.join(value.casefold().split()))
+        check(len(set(notes)) == len(notes), f'Idea {i} repeats risk, test or fallback')
+
+
 def library():
     """Only catalog declarations, usage and published previews. Draft geometry stays separate."""
     base = STUDIO/'library'
@@ -106,6 +121,8 @@ def begin(state, ep, proposal, from_pair=None):
         archived = proposal['ideas'][2-choice]['premise']
         past = [p for p in past if p != archived]
     ideas(proposal, past)
+    if from_pair is None:
+        check_risks(proposal)
     runs.append(dict(episode=ep, id=secrets.token_hex(16), proposal=proposal,
                      library=digest(library()), base=subprocess.check_output(
                          ['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(), events=[]))

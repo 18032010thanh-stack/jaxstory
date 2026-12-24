@@ -68,7 +68,7 @@ The same reveal frame in EP01, EP03 and EP04 is a historical edit choice. Work b
 
 ## Compare the proposals
 
-For each draft, answer these in a short working note. Put the important distinction in its existing `difference` field. No additional approval or schema is needed.
+For each draft, answer these in a short working note. Put the important distinction in its existing `difference` field. Use the three risk fields on fresh proposals. No additional approval is needed.
 
 | Compare against | Question for both ideas |
 |---|---|

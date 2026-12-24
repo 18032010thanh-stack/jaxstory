@@ -6,7 +6,7 @@ State travels with [production.json](../production.json). Commit it with the cor
 
 ## 1 · Ideas — the only ordinary owner decision
 
-On commission, compare earlier stories and unused possibilities. Offer exactly **two** distinct, carefully developed stories with a clear hook, timed beats, emotional response, earned reversal, ending, distinctive feature and production cost. Prefer quality over extra variants. Make a recommendation. Use the [input shape](ideas.example.json), replacing every sample value. IDs must be unused. Use a new version ID for a commissioned replacement such as ep99v2. Never overwrite an old cut.
+On commission, compare earlier stories and unused possibilities. Offer exactly **two** distinct, carefully developed stories with a clear hook, timed beats, emotional response, earned reversal, ending, distinctive feature and production cost. Before submitting a fresh pair, include `risk` (what viewers could misunderstand), `test` (cheapest observable proof) and `fallback` (simpler staging preserving the payoff) for each proposal. The CLI checks completion. Evaluate their substance with the [direction guide](../../.agents/skills/jax-studio/references/risk.md). Existing pairs and explicit second assignments retain their original records. Prefer quality over extra variants. Make a recommendation. Use the [input shape](ideas.example.json), replacing every sample value. IDs must be unused. Use a new version ID for a commissioned replacement such as ep99v2. Never overwrite an old cut.
 
 ```sh
 python studio/pipeline.py propose EPISODE ideas.json
@@ -27,7 +27,7 @@ Use a first shot marked `hook` for a discovery or other opening, including famil
 python studio/pipeline.py prepare --critical OPENING PAYOFF --staging "Layout and contact notes" --reuse "What was searched and used"
 ```
 
-Include the first shot and the essential beats. The plan must use the 40-second cap, the rapid mouse action and a per-shot sound plan. Additional technical checks remain in [SCENES.md](../SCENES.md).
+Include the first shot and the essential beats. For older proposals add the risk, test and fallback to staging notes. Check camera paths through the proposed layout before costly detail. If a smaller first pass can settle the highest risk, compare the sample count with `python .agents/skills/jax-studio/scripts/review.py --brief PATH --focus SHOT_NAMES`. Cover all critical shots with matching evidence by the end of preview. The plan must use the 40-second cap, the rapid mouse action and a per-shot sound plan. Additional technical checks remain in [SCENES.md](../SCENES.md).
 
 ## 3 · Preview
 

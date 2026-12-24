@@ -8,7 +8,10 @@
       "beats": ["0–3 inciting action", "3–24 emotion and response", "24–32 reversal and ending"],
       "ending": "How the choice pays off",
       "difference": "How this differs from earlier episodes",
-      "cost": "Set, assets and hardest shot"
+      "cost": "Set, assets and hardest shot",
+      "risk": "The one misunderstanding that could ruin this idea",
+      "test": "Cheapest visible evidence that would settle it",
+      "fallback": "Simpler staging that preserves the same payoff"
     },
     {
       "title": "Second title",
@@ -18,7 +21,10 @@
       "beats": ["0–4 inciting action", "4–29 a different decision", "29–35 ending"],
       "ending": "A distinct ending",
       "difference": "Comparison with earlier episodes",
-      "cost": "Set and production risks"
+      "cost": "Set and production risks",
+      "risk": "The one misunderstanding that could ruin this idea",
+      "test": "Cheapest visible evidence that would settle it",
+      "fallback": "Simpler staging that preserves the same payoff"
     }
   ],
   "recommend": 1,

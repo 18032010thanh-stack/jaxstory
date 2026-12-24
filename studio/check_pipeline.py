@@ -21,6 +21,7 @@ def proposal():
     pair = deepcopy(EXAMPLE)
     for i, idea in enumerate(pair['ideas']):
         idea['premise'] = 'Gate test only '+str(i)
+        idea.update(risk=f'Hidden cue {i}', test=f'Check hand {i}', fallback=f'Hold wide {i}')
     return pair
 
 
@@ -54,6 +55,24 @@ class Gates(unittest.TestCase):
         with self.assertRaises(ValueError):g.ideas(duplicate)
         with self.assertRaises(ValueError):g.ideas(EXAMPLE)
         with self.assertRaises(ValueError):g.ideas(proposal(),['Gate test only 1'])
+
+    def test_risk_before_new_pitch_only(self):
+        old = proposal()
+        for idea in old['ideas']:
+            for key in ('risk', 'test', 'fallback'):
+                del idea[key]
+        g.ideas(old)  # Historical reading and existing choices still work.
+        for key in ('risk', 'test', 'fallback'):
+            for value in (' ', EXAMPLE['ideas'][1][key], None):
+                pair = proposal()
+                pair['ideas'][1][key] = value
+                with self.assertRaisesRegex(ValueError, 'Idea 2 needs'):
+                    g.begin(self.state,'ep99',pair)
+                self.assertEqual(self.state, {'runs':[]})
+        duplicate = proposal()
+        duplicate['ideas'][0]['test'] = duplicate['ideas'][0]['risk']
+        with self.assertRaisesRegex(ValueError, 'repeats'):
+            g.begin(self.state,'ep99',duplicate)
 
     def test_preserve_earlier_cuts(self):
         for ep in ('ep01','ep05','ep05v3','ep04v1','ep0010','../ep99'):

@@ -10,7 +10,7 @@ python "$SKILL/scripts/review.py" --ideas PAIR.json
 python studio/pipeline.py propose EPISODE PAIR.json
 ```
 
-For a new commission use an unused episode ID, including a fresh version ID for a commissioned replacement. Each English proposal needs title, hook, premise, duration in seconds, at least three timed beats, ending, difference and production cost. Include `recommend` and `why`. Present in Vietnamese and wait. Use `--replace` only for a requested new pair before selection. If the owner assigns both in order, follow the ledger's `--from-pair` procedure after the first archive.
+For a new commission use an unused episode ID, including a fresh version ID for a commissioned replacement. Each English proposal needs title, hook, premise, duration in seconds, at least three timed beats, ending, difference and production cost. Include `risk`, `test` and `fallback` on each new idea as described in [Risk and effort](risk.md), plus `recommend` and `why` on the pair. Present in Vietnamese and wait. Use `--replace` only for a requested new pair before selection. If the owner assigns both in order, follow the ledger's `--from-pair` procedure after the first archive.
 
 After the owner chooses the exact displayed story, record the decision using a short public-safe reference.
 
