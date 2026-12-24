@@ -6,7 +6,7 @@ Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/ser
 
 ## Codex skill
 
-Open this branch in Codex and invoke [`$jax-studio`](.agents/skills/jax-studio/SKILL.md). For example, ask it to compare the pending ideas with [the five selected stories](.agents/skills/jax-studio/references/direction.md) without changing production. For a portable install, place the `jax-studio` skill folder under `~/.agents/skills/` and work from a trusted studio checkout. The engine and library stay in this repository.
+Open this branch in Codex and invoke [`$jax-studio`](.agents/skills/jax-studio/SKILL.md). For example, ask it to compare new proposals with [the five selected stories](.agents/skills/jax-studio/references/direction.md) without changing production. For a portable install, place the `jax-studio` skill folder under `~/.agents/skills/` and work from a trusted studio checkout. The engine and library stay in this repository.
 
 Run `python .agents/skills/jax-studio/scripts/review.py` from this root for a read-only worksheet. Supply `--ideas PATH` to inspect a draft pair or `--brief PATH` to list shot and contact frames. [Production guide](.agents/skills/jax-studio/references/production.md)
 
@@ -17,6 +17,8 @@ Run `python .agents/skills/jax-studio/scripts/review.py` from this root for a re
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
 ## Cut selection and archived reviews
+
+[EP07 V1 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1b784e1b0040f87a6a8239b9103f883ffe626d76/JAX-EP07-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v1/) · [Brief](studio/templates/ep07.brief.json). Studio review complete. Awaiting owner feedback.
 
 [EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Owner approved EP06 V2. EP05 V1 remains unchanged.
 
