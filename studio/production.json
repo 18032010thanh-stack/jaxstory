@@ -145,6 +145,86 @@
           "seal": "fb48905453b62da166f71df6f2ea262cfc63f614e24b2e0a68833ac9ba674f5f"
         }
       ]
+    },
+    {
+      "episode": "ep06v2",
+      "id": "1ff8d4a2ff9c7e62ec6c36aeec05bb8b",
+      "proposal": {
+        "recommend": 1,
+        "why": "Owner commissioned a revision of selected story 1 with stronger depth and panic. The second original pitch remains unselected.",
+        "ideas": [
+          {
+            "title": "They Ruined His Art V2",
+            "hook": "Mimi pours black paint over the chalk sunset and Ziggy drags his sole through it.",
+            "premise": "Jax turns the stain into a chalk abyss. As Ziggy tries to stomp the art again, a plunge from his shoes into the painted jaws explains the fright caught on the phone.",
+            "seconds": 39,
+            "beats": [
+              "0-5 The paint attack and shoe drag",
+              "5-10 The stain reflects a crying face",
+              "10-19 Jax builds an illusion around the spill",
+              "19-23 The same shoe returns as the phone records",
+              "23-28 Their imagined plunge, double take and scramble",
+              "28-35 Fans imitate the trick, the channel grows",
+              "35-39 The bird and the touch reveal the flat drawing"
+            ],
+            "ending": "Jax folds his arms as Ziggy prods the flat chalk.",
+            "difference": "A perspective trick reuses the damage itself.",
+            "cost": "Medium, one plaza and a projected chalk painting."
+          },
+          {
+            "title": "They Cut His Strings",
+            "hook": "Scissors drop a dancing wooden double at a child's feet.",
+            "premise": "A spectator shows Jax how to turn his broken marionette into a puppet dancing on his shoes.",
+            "seconds": 38,
+            "beats": [
+              "0-5 Severed threads",
+              "5-16 A child stays and demonstrates a step",
+              "16-32 A dance draws back the crowd",
+              "32-38 A second attempt fails"
+            ],
+            "ending": "The stringless puppet shrugs at the scissors.",
+            "difference": "A mirrored step replaces the strings.",
+            "cost": "Higher, paired rigs and attachment points."
+          }
+        ]
+      },
+      "library": "73820ad22f45841b64afe18fe6f459245437e21d64eef21d0cf39600e8617e67",
+      "base": "67721a88601f2a843a792b128bb792b6c33c51dc",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner chose concept 1 for EP06 and explicitly commissioned V2 of that story with greater depth and stronger reactions. Keep the original choice.",
+          "step": "ideas",
+          "previous": "ae6a41f322aca4fc1753d5bc5d4106eede4d92ed129b57de52db5ab553ef8dd2",
+          "seal": "09a1694229947e87596496d474320e3d8bedad3a2a669496e4a212a621dbf73a"
+        },
+        {
+          "plan": "a2d714c0ea3ef871999a571e00dd3ef0823c88a9fca0ad177f097402502dabe1",
+          "critical": [
+            "black_rain",
+            "heel_drag",
+            "slap_palms",
+            "outline",
+            "second_attempt",
+            "evidence",
+            "same_sole",
+            "vertigo",
+            "scream",
+            "scramble",
+            "fearless",
+            "solid",
+            "photo_line",
+            "loading",
+            "jump"
+          ],
+          "staging": "Owner requested a three-still test only. Override the old monster design with scanned rock, fractured paving, pipe ends, and a planar projection at Ziggy eye height. Side view for the reveal and shoe clearance. No full movie until review.",
+          "reuse": "Checked EP06 shot usage, cast, art market, sparrow, leg rig, quality notes and catalog. Use Poly Haven scans and preserve the EP06 V1 sources.",
+          "step": "prepare",
+          "previous": "ab021afee0c879827bf1ea1564f2d9795d4edb38490820c1171ca6906b439fd6",
+          "seal": "81d9a07c8b2407c2d364a5dd34d7ea398803e6f5e5f7227251c1bb4c9db26d74"
+        }
+      ]
     }
   ]
 }

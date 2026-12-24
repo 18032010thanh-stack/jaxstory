@@ -1,0 +1,236 @@
+{
+  "episode": "ep06v2",
+  "renderer": "render06v2",
+  "mix": "mix06v2",
+  "checker": "check_ep06v2",
+  "routes": "check_routes06v2",
+  "contacts": [
+    7,
+    17,
+    35,
+    56,
+    88,
+    108,
+    133,
+    143,
+    187,
+    263,
+    360,
+    616,
+    644,
+    654,
+    673,
+    680,
+    744,
+    750,
+    760,
+    772,
+    780,
+    791,
+    803,
+    812,
+    822,
+    831,
+    850,
+    871,
+    899,
+    936,
+    1046,
+    1074,
+    1114
+  ],
+  "sets": {
+    "square": [
+      "studio/library/ep05/nature/",
+      "studio/library/ep05/city-commercial/",
+      "studio/library/ep06v2/stone/"
+    ]
+  },
+  "scenes": {
+    "black_rain": {
+      "frames": [
+        0,
+        44
+      ],
+      "set": "square"
+    },
+    "caught_red_handed": {
+      "frames": [
+        44,
+        80
+      ],
+      "set": "square"
+    },
+    "heel_drag": {
+      "frames": [
+        80,
+        117
+      ],
+      "set": "square"
+    },
+    "slap_palms": {
+      "frames": [
+        117,
+        162
+      ],
+      "set": "square"
+    },
+    "worse": {
+      "frames": [
+        162,
+        207
+      ],
+      "set": "square"
+    },
+    "one_tear": {
+      "frames": [
+        207,
+        247
+      ],
+      "set": "square"
+    },
+    "black_mirror": {
+      "frames": [
+        247,
+        282
+      ],
+      "set": "square"
+    },
+    "the_lens": {
+      "frames": [
+        282,
+        325
+      ],
+      "set": "square"
+    },
+    "outline": {
+      "frames": [
+        325,
+        377
+      ],
+      "set": "square"
+    },
+    "rock_faces": {
+      "frames": [
+        377,
+        425
+      ],
+      "set": "square"
+    },
+    "sightline": {
+      "frames": [
+        425,
+        472
+      ],
+      "set": "square"
+    },
+    "ivory": {
+      "frames": [
+        472,
+        533
+      ],
+      "set": "square"
+    },
+    "ready": {
+      "frames": [
+        533,
+        582
+      ],
+      "set": "square"
+    },
+    "second_attempt": {
+      "frames": [
+        582,
+        627
+      ],
+      "set": "square"
+    },
+    "evidence": {
+      "frames": [
+        627,
+        660
+      ],
+      "set": "square"
+    },
+    "same_sole": {
+      "frames": [
+        660,
+        682
+      ],
+      "set": "square"
+    },
+    "vertigo": {
+      "frames": [
+        682,
+        737
+      ],
+      "set": "square"
+    },
+    "scream": {
+      "frames": [
+        737,
+        766
+      ],
+      "set": "square"
+    },
+    "scramble": {
+      "frames": [
+        766,
+        836
+      ],
+      "set": "square"
+    },
+    "fearless": {
+      "frames": [
+        836,
+        882
+      ],
+      "set": "square"
+    },
+    "solid": {
+      "frames": [
+        882,
+        912
+      ],
+      "set": "square"
+    },
+    "photo_line": {
+      "frames": [
+        912,
+        962
+      ],
+      "set": "square"
+    },
+    "trending": {
+      "frames": [
+        962,
+        1003
+      ],
+      "set": "square"
+    },
+    "loading": {
+      "frames": [
+        1003,
+        1075
+      ],
+      "set": "square",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "jump": {
+      "frames": [
+        1075,
+        1128
+      ],
+      "set": "square"
+    },
+    "arms_folded": {
+      "frames": [
+        1128,
+        1170
+      ],
+      "set": "square"
+    }
+  }
+}
