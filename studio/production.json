@@ -210,6 +210,36 @@
           "step": "prepare",
           "previous": "39896098dc45230f8bd0441c8c7f5b2dc9cad0d168fc263c94a89f441bd042dd",
           "seal": "2358bd38f36484a689c750bd5142f18c7174b45215899de48f6c6f1e0d0b2adc"
+        },
+        {
+          "picture": "13ca57fcd5cf8714d7ea9c008541fe6a547756cc4e014b6b1ac577306a0eb314",
+          "runs": [
+            51528587622
+          ],
+          "shots": [
+            "a_smile",
+            "breakout",
+            "curve",
+            "depart",
+            "film_other_side",
+            "first_reply",
+            "gap",
+            "invitation",
+            "last_reply",
+            "missing_slot",
+            "recognition",
+            "replies",
+            "return_cut",
+            "rewind",
+            "snatched",
+            "splice",
+            "subscribe_loading",
+            "trophy"
+          ],
+          "notes": "Reviewed the extended blue move into frame 337 and the cut to the editor. The tabletop now clears the phone, Ziggy reaches the tile, the camera follows the first blue domino and the crossing and final handoff stay legible.",
+          "step": "preview",
+          "previous": "871fdd626d510824808a03141cfe823668e4182150b9c33d5f5da563a18824ca",
+          "seal": "fb4cfdb081dbbb7df369df993db54214003829da869422ea8912f9d013e00445"
         }
       ],
       "from_pair": "ep06v2",
