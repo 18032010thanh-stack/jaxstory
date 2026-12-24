@@ -6,14 +6,15 @@ Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/ser
 
 ## Scene production
 
-[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Last rendered timeline](studio/episodes/ep07.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Last rendered timeline](studio/episodes/ep07v2.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
-## Prior studio reviews
+## Studio reviews
 
 The owner selected EP05 V1. EP06 V1 and EP07 V1 remain on editorial hold. See the new V2 cuts and older exports below.
 
+- [EP07 V2 · Your Turn](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4d55e040f7bcb09848b3f13d45ada8403323cb88/JAX-EP07-V2-Your-Turn-1080p.mp4) · [34 s · Studio review](studio/history/ep07_v2/README.md) · [Shots](studio/episodes/ep07v2.scenes.json)
 - [EP06 V2 · The Last Finisher](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/bb90e22f69bf228ae60e36e4d46b5a447f035396/JAX-EP06-V2-The-Last-Finisher-1080p.mp4) · [36 s · Studio review](studio/history/ep06_v2/README.md) · [Shots](studio/episodes/ep06v2.scenes.json)
 - [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
 - [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)

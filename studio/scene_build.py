@@ -80,6 +80,14 @@ def plan_for(spec, force=()):
 
 def run(*cmd,cwd=ROOT):
     subprocess.run(list(cmd),cwd=cwd,check=True)
+def mix_dependencies(mixer,foley):
+    script=mixer.read_text()
+    if 'from mix_short import' in script:
+        return [Path('studio/mix_short.py')]
+    if 'from mix_pass import' in script:
+        return [Path('studio/mix_pass.py'),*sorted(foley.glob('*.wav'))]
+    return []
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('spec')
@@ -115,8 +123,7 @@ def main():
     mixer=Path('studio/'+spec['mix']+'.py')
     audio_inputs=[mixer,Path('studio/library/audio.py'),
                   Path('studio/episodes/'+spec['episode']+'_clock.py'),Path('studio/renderer.txt')]
-    if 'from mix_short import' in mixer.read_text():
-        audio_inputs.insert(0,Path('studio/mix_short.py'))
+    audio_inputs[:0]=mix_dependencies(mixer,Path('studio/foley')/spec['episode'])
     audio_key=digest([spec['episode'],*[checksum(p) for p in audio_inputs]])
     audio=CACHE/('audio-'+audio_key)
     stats['reuse_audio']=not args.cold and all((audio/k).exists() for k in ('mix.flac','audio.json'))

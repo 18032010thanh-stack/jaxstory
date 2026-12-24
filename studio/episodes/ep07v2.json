@@ -1,8 +1,16 @@
 {
   "name": "Your Turn",
   "version": 2,
-  "status": "draft",
+  "status": "studio-reviewed",
   "story": "A stolen domino stops Jax's chain. He invites viewers to continue the fall across separate videos until the missing tile finally returns on screen.",
   "frame_count": 1020,
-  "fps": 30
+  "fps": 30,
+  "source_commit": "0077e5f5fc9505482fdccf207465108d4e5b718b",
+  "delivery_commit": "4d55e040f7bcb09848b3f13d45ada8403323cb88",
+  "delivery_run": 51528808155,
+  "review": "studio/history/ep07_v2",
+  "production_file": "JAX-EP07-V2-Your-Turn-1080p.mp4",
+  "sha256": "7f4d7097baaf3c4b1ca5a5a22d5d3e55a4a8c2508dba80812d662ba387fb7580",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4d55e040f7bcb09848b3f13d45ada8403323cb88/JAX-EP07-V2-Your-Turn-1080p.mp4",
+  "review_notes": "Watched the full 34 seconds and listened to the complete mix. The red wave stops at the gap. Replies continue onto mint and purple tables. The yellow insert restores the original chain before Jax smiles. Fresh impacts and footsteps. Rechecked the extended blue tracking move after the first export flagged frame 337."
 }

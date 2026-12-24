@@ -11,6 +11,18 @@ def stale(spec,force=()):
 
 def check():
     load()
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        script=root/'mix.py'
+        script.write_text('from mix_pass import mix')
+        foley=root/'foley'
+        foley.mkdir()
+        assert b.mix_dependencies(script,foley)==[Path('studio/mix_pass.py')]
+        (foley/'hit.wav').write_bytes(b'fixture')
+        (foley/'ignored.dat').touch()
+        assert b.mix_dependencies(script,foley)==[Path('studio/mix_pass.py'),foley/'hit.wav']
+        script.write_text('from mix_short import mix')
+        assert b.mix_dependencies(script,foley)==[Path('studio/mix_short.py')]
     spec=b.read(Path('studio/episodes/ep03v2.scenes.json'))
     scenes=spec['scenes']
     assert len(scenes)==33

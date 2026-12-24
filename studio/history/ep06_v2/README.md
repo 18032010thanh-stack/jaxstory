@@ -1,4 +1,4 @@
-# EP06V2 · The Last Finisher V2
+# EP06 · The Last Finisher V2
 
 Studio review completed under delegated authority. Owner approvals are tracked separately.
 
