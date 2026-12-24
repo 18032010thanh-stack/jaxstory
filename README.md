@@ -4,6 +4,12 @@
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)
 
+## Codex skill
+
+Open this branch in Codex and invoke [`$jax-studio`](.agents/skills/jax-studio/SKILL.md). For example, ask it to compare the pending ideas with [the five selected stories](.agents/skills/jax-studio/references/direction.md) without changing production. For a portable install, place the `jax-studio` skill folder under `~/.agents/skills/` and work from a trusted studio checkout. The engine and library stay in this repository.
+
+Run `python .agents/skills/jax-studio/scripts/review.py` from this root for a read-only worksheet. Supply `--ideas PATH` to inspect a draft pair or `--brief PATH` to list shot and contact frames. [Production guide](.agents/skills/jax-studio/references/production.md)
+
 ## Scene production
 
 [Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Historical EP05 V3 timeline](studio/episodes/ep05.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)

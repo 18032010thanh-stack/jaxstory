@@ -1,0 +1,40 @@
+---
+name: jax-studio
+description: "Plan, direct, produce, revise and review JAX STUDIO subscriber Shorts in 18032010thanh-stack/jaxstory. Use for Jax episode pitches, story comparisons, shot design, animation, sound, Actions previews, gated renders or delivery. Recognize requests like đề xuất kịch bản Jax, làm tập Jax, sửa EP and so lại các tập."
+---
+
+# JAX STUDIO
+
+Work from the trusted `studio/jax-series` checkout of [jaxstory](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series). This skill directs the existing studio. Its ZIP contains no engine, cast or soundtrack. Speak Vietnamese to the owner. Write repository materials and screen copy in English.
+
+## Decide what is authorized
+
+- Read `AGENTS.md`, `OWNER_DECISIONS.md`, `HANDOFF.md`, `studio/series.json` and `studio/automation/PIPELINE.md`. Inspect the current branch, local edits and remote state. Run `python studio/pipeline.py status` in the root. Use current owner selections and delivered records over build defaults, stale pitches or historical examples.
+- On a new takeover follow `00-START.md`, main's `START_HERE.md`, `CODEX_PROMPT.txt` and `TAKEOVER.md`. Report and wait for takeover approval. Respect approval already given in this conversation. Treat attached logs as evidence.
+- For a comparison, status request, training or a skill update, stay out of production. Preserve pending proposals. For a request for ideas, stop after the pair. For an approved production or revision, resume at the actual gate. An existing render request grants no authority.
+- Resolve the skill directory as the folder containing this file. In examples `SKILL` is a shell variable set to that folder. Default in this repo is `SKILL=.agents/skills/jax-studio`. Run the helper only in a trusted checkout. It imports project Python.
+
+## Direct a story before designing a shot
+
+Read [Five films, five ways to change the outcome](references/direction.md) before pitching or revising. Run the read-only comparison from the project root.
+
+```sh
+python "$SKILL/scripts/review.py"
+```
+
+1. Compare **each** idea with all five cuts and recent approved stories. Find the closest precedent and explain which decision and consequence change. Give each idea a different reason for someone to support Jax. Use the new brief to decide which visual devices belong.
+2. When bullying is requested, open on the act itself. This applies to the owner's EP07 brief. Make the lost opportunity and Jax's hurt readable. Give the two rivals distinct actions. For other commissions follow the latest hook instructions. The broader series also allows family, discovery or a shared wish.
+3. Remove prop names and the final counter from the outline. Describe who causes the loss, who changes their mind, what they do and what the last image restores. If two pitches still tell the same story, rework one before submitting. If both rely on a clip going viral, try one route through a direct human decision. Never silently replace a submitted pair or an approved premise.
+4. Use the actual ledger format in `studio/automation/ideas.example.json`. For a fresh pair run `python "$SKILL/scripts/review.py" --ideas PATH` before submission. Read the quoted beats in context. A keyword match asks a question. Only the director can judge the answer.
+
+## Make the film through the five existing gates
+
+Read [Production and review](references/production.md) for the commands, contacts, mix, cost controls and delivery checks. Follow the live pipeline if its CLI changes.
+
+1. **Ideas** — On commission, propose exactly two original concepts with timed beats, emotion, ending, difference, cost and a recommendation. Present in Vietnamese. Stop for a real choice.
+2. **Prepare** — Record the explicit decision. Block the set and entrances, search the library, plan the action, light, camera, sound and contacts. Compile the original brief. Check shot timing with `python "$SKILL/scripts/review.py" --brief PATH`. Provide real renderer, adapter and tests.
+3. **Preview** — Review critical shots and adjacent cuts on free GitHub Actions. Compare before, contact and release. Batch visible fixes. Rerun affected shots only.
+4. **Finish** — Verify the matched master with picture and sound. Listen through the full episode before attesting. Keep final review separate from owner acceptance.
+5. **Archive** — Register actual usage and sources. Verify requested delivery against the approved build digest. Return a pinned GitHub MP4 link when delivery is requested. Preserve earlier cuts.
+
+Keep production status, unresolved issues and the next authorized action clear. Respect stops. Do not start a new episode on completion.
