@@ -318,7 +318,47 @@
       },
       "library": "8e24ba610182783367440418a21b507afc8c0c5a05e54df9a519413b7f77c235",
       "base": "314c8b96cc66b852ae3f53c5a4c023f8d414c6c3",
-      "events": []
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner selected the quiet gingerbread challenge, Mom saving the plate and Jax sharing the final cookie with his parents.",
+          "step": "ideas",
+          "previous": "c3843b97dc8ab83c49940e5518882e96fe696bc2f8c7ed5fe9034166bdf2cf44",
+          "seal": "fee21b3902e1f497cb08f36b4e42aee9c3d65bce226ab00823e03b62f6c92657"
+        },
+        {
+          "plan": "18e3dae8598cabaf10cb9448902fa4f363d5bd73efcfb222d7d4c4b2da6c257a",
+          "critical": [
+            "a_rustle",
+            "still_asleep",
+            "his_channel",
+            "an_idea",
+            "record",
+            "quiet",
+            "first_bite",
+            "a_turn",
+            "another",
+            "too_big",
+            "slipping",
+            "saved",
+            "did_he_wake",
+            "night_to_day",
+            "good_morning",
+            "subscribe_loading",
+            "breakout",
+            "the_clue",
+            "our_secret",
+            "last_star",
+            "together"
+          ],
+          "staging": "One bedroom. Jax sleeps to the left of the tree, behind the table. Three star sizes, a plate falling off the right edge into the rising palm, a mirrored hush and a final split. Keep Dad and the bed in one recording.",
+          "reuse": "Searched catalog, placements, EP01 family rigs, EP04 food grips, standard loading phone and incident reports. Reuse parents, lamp, bookcase, gift, existing tripod and short counter. New cookie, plate, sleeping rig, Santa accessories and modest tree fit this story.",
+          "step": "prepare",
+          "previous": "635c1838d785a2176d9db7f7c7c21536d911d6da5f01c7663b86fa1332c032eb",
+          "seal": "bfffcb0842133a5a9c0f35f8936d03d832cc2c52a2cac508e71a85a4966276de"
+        }
+      ]
     }
   ]
 }

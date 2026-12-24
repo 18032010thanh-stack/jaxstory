@@ -1,0 +1,452 @@
+{
+  "episode": "ep08",
+  "premise": "Finding Jax asleep beside a channel with zero subscribers, his parents secretly film a Christmas challenge on his channel. Can Santa eat increasingly crunchy gingerbread without waking Jax?",
+  "sets": {
+    "christmas": []
+  },
+  "shots": [
+    {
+      "name": "a_rustle",
+      "beat": "hook",
+      "set": "christmas",
+      "duration_frames": 56,
+      "action": "Dad tiptoes in with the present. Mom and Dad freeze when the bow springs up.",
+      "camera": "Push from the rustling gift to both pairs of eyes.",
+      "sound": "Cautious footsteps, crisp wrapping and a tiny gasp.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "jax_mom",
+        "gift",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        17,
+        25,
+        42
+      ]
+    },
+    {
+      "name": "still_asleep",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 36,
+      "action": "Jax curls toward the pillow and keeps sleeping.",
+      "camera": "Move in on the blanket rising under his chin.",
+      "sound": "Sleepy exhale and a sigh of relief.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "winter_bed"
+      ],
+      "contacts": [
+        11,
+        24
+      ]
+    },
+    {
+      "name": "his_channel",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 46,
+      "action": "Mom notices the zero on Jax's channel and points out his cookie video.",
+      "camera": "Look down past her hand, down to the phone beside a real iced star.",
+      "sound": "Hold back the bed. One concerned reaction.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_mom",
+        "viewing_phone",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        16,
+        28
+      ]
+    },
+    {
+      "name": "an_idea",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 46,
+      "action": "Dad looks from the actual cookies to the bed, then signals Mom.",
+      "camera": "Lift over the star and follow his glance.",
+      "sound": "Breath in. The wrapping settles.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "jax_mom",
+        "gift",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "record",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 48,
+      "action": "Mom leans in to start the camera. The red light comes on.",
+      "camera": "Look along her arm toward the recording light.",
+      "sound": "Small button contact and a soft cloth shift.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_mom",
+        "tripod",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        21,
+        29
+      ]
+    },
+    {
+      "name": "quiet",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 68,
+      "action": "Santa leans up into the recording. Dad mimics keeping quiet and checks on Jax.",
+      "camera": "Establish the sleeping child and Dad in the same frame.",
+      "sound": "Soft whiskers brushing and a quiet breath.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "santa_kit",
+        "jax",
+        "winter_bed",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        20,
+        50
+      ]
+    },
+    {
+      "name": "first_bite",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 57,
+      "action": "Dad raises the small star and bites the tip. A crumb sticks in his beard.",
+      "camera": "Close on the star and mouth.",
+      "sound": "One delicate crack, then hold.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "santa_kit",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        25,
+        30,
+        42
+      ]
+    },
+    {
+      "name": "a_turn",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 39,
+      "action": "Jax rolls and Dad looks back in alarm.",
+      "camera": "Return to the pillow without changing sides.",
+      "sound": "Blanket shuffle and an intake of breath.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "winter_bed"
+      ],
+      "contacts": [
+        13,
+        24
+      ]
+    },
+    {
+      "name": "another",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 74,
+      "action": "The next star is as wide as the beard. Dad nibbles carefully as people tune in.",
+      "camera": "Ease from the live count toward his glasses.",
+      "sound": "Two stronger snaps, muffled crunch and held breath.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "santa_kit",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        21,
+        43,
+        57
+      ]
+    },
+    {
+      "name": "too_big",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 78,
+      "action": "Dad raises an enormous star, bites and breaks it, then bumps the plate with his sleeve.",
+      "camera": "Widen for scale then move sharply down toward the rim.",
+      "sound": "Brittle snap, crumbs scattering and a scrape.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "santa_kit",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        18,
+        41,
+        57,
+        73
+      ]
+    },
+    {
+      "name": "slipping",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 35,
+      "action": "The plate slides off the right edge. Mom lunges low to stop it.",
+      "camera": "Track its path from the tabletop down to the catch.",
+      "sound": "Slide over wood and a short swish. Leave room for the catch.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "jax_mom",
+        "santa_kit",
+        "cookie_plate"
+      ],
+      "contacts": [
+        3,
+        16,
+        23,
+        26
+      ]
+    },
+    {
+      "name": "saved",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 41,
+      "action": "Mom absorbs the plate in her palm. Both parents look toward the bed.",
+      "camera": "Reveal Mom and the arrested plate together, then widen.",
+      "sound": "A padded ceramic tap, two held breaths.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_mom",
+        "jax_dad",
+        "santa_kit",
+        "cookie_plate"
+      ],
+      "contacts": [
+        8,
+        29
+      ]
+    },
+    {
+      "name": "did_he_wake",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 31,
+      "action": "Jax smiles in his sleep.",
+      "camera": "Glide in on one small movement.",
+      "sound": "Long sleepy breath.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "winter_bed"
+      ],
+      "contacts": [
+        19
+      ]
+    },
+    {
+      "name": "night_to_day",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 42,
+      "action": "The parents relax. The audience arrives and it is already getting light.",
+      "camera": "Reframe on the window as dawn warms the room.",
+      "sound": "Relieved laugh and bright room tone.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_mom",
+        "jax_dad",
+        "santa_kit",
+        "cookie_plate"
+      ],
+      "contacts": [
+        15,
+        35
+      ]
+    },
+    {
+      "name": "good_morning",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 54,
+      "action": "Jax sits up on the bed and spots his phone. Dad ducks behind the tree.",
+      "camera": "Follow Jax upright, catch the red hat moving at the edge.",
+      "sound": "Yawn and a quick rustle.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "winter_bed",
+        "studio_phone",
+        "jax_dad",
+        "santa_kit"
+      ],
+      "contacts": [
+        18,
+        42
+      ]
+    },
+    {
+      "name": "subscribe_loading",
+      "beat": "loading",
+      "set": "christmas",
+      "duration_frames": 65,
+      "action": "Jax lifts the phone and watches his channel load.",
+      "camera": "Keep the ring clear of the fast lower prompt.",
+      "sound": "Only the rapid click take above the lowered bed.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "studio_phone",
+        "subscribe_prompt",
+        "continuous_mouse_clicks"
+      ],
+      "contacts": [
+        36,
+        58
+      ]
+    },
+    {
+      "name": "breakout",
+      "beat": "reveal",
+      "set": "christmas",
+      "duration_frames": 64,
+      "action": "He beams as the number shoots past a million. A sound makes him turn.",
+      "camera": "Pull back to his joyful reaction and pan with his eyes.",
+      "sound": "Happy surprise then one tiny crunch nearby.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "studio_phone",
+        "rising_counter"
+      ],
+      "contacts": [
+        37,
+        55
+      ]
+    },
+    {
+      "name": "the_clue",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 60,
+      "action": "Santa is hiding behind the tree. A loose piece of icing and biscuit falls from the beard.",
+      "camera": "Start close on the beard then reveal the guilty face.",
+      "sound": "Little crumbs on the floor and a caught breath.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax_dad",
+        "santa_kit",
+        "ginger_star"
+      ],
+      "contacts": [
+        16,
+        26,
+        43
+      ]
+    },
+    {
+      "name": "our_secret",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 36,
+      "action": "Jax mirrors Dad's quiet gesture, grinning.",
+      "camera": "Cut on the look toward the tree.",
+      "sound": "A restrained giggle.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax"
+      ],
+      "contacts": [
+        21
+      ]
+    },
+    {
+      "name": "last_star",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 45,
+      "action": "He raises the last star and breaks it into two halves.",
+      "camera": "Close on both hands on either side of the icing seam.",
+      "sound": "A final big, unapologetic snap.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "ginger_star"
+      ],
+      "contacts": [
+        22,
+        25,
+        35
+      ]
+    },
+    {
+      "name": "together",
+      "beat": "action",
+      "set": "christmas",
+      "duration_frames": 59,
+      "action": "Seated at the table, Jax shares the two pieces with his parents. They take a bite together.",
+      "camera": "Back out gently to frame all three and the lit tree.",
+      "sound": "Happy crunches, the family laughs and the bed fades out.",
+      "assets": [
+        "christmas_room",
+        "lit_fir",
+        "jax",
+        "jax_dad",
+        "jax_mom",
+        "santa_kit",
+        "ginger_star",
+        "cookie_plate"
+      ],
+      "contacts": [
+        15,
+        34,
+        48
+      ]
+    }
+  ]
+}
