@@ -1,0 +1,365 @@
+{
+  "episode": "ep07v2",
+  "premise": "A stolen domino stops Jax's chain. He invites viewers to continue the fall across separate videos until the missing tile finally returns on screen.",
+  "sets": {
+    "maker_corner": []
+  },
+  "shots": [
+    {
+      "name": "snatched",
+      "beat": "bullying",
+      "set": "maker_corner",
+      "duration_frames": 48,
+      "action": "Ziggy lifts the only yellow tile just before the wave. The last red piece falls flat.",
+      "camera": "Slide left to right, stop on the empty spot.",
+      "sound": "Close chain of knocks. Grip, then flat slap and a sharp drop in the bed.",
+      "assets": [
+        "maker_desk",
+        "ziggy",
+        "jax",
+        "domino_piece"
+      ],
+      "contacts": [
+        16,
+        22,
+        31,
+        38,
+        45
+      ]
+    },
+    {
+      "name": "trophy",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 31,
+      "action": "Ziggy pockets the tile as Jax looks over at him.",
+      "camera": "Follow the stolen piece to the red and blue glasses.",
+      "sound": "Hard piece brushes the sleeve. Jax gasps.",
+      "assets": [
+        "maker_desk",
+        "ziggy",
+        "jax",
+        "domino_piece"
+      ],
+      "contacts": [
+        17
+      ]
+    },
+    {
+      "name": "depart",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 41,
+      "action": "Mimi and Ziggy leave Jax with a broken line.",
+      "camera": "Widen for the exits and close the distance to Jax.",
+      "sound": "Retreating steps die away.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "mimi",
+        "ziggy",
+        "domino_piece"
+      ],
+      "contacts": [
+        12,
+        29
+      ]
+    },
+    {
+      "name": "gap",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 51,
+      "action": "Jax looks from the gap to the upright blue run and lowers his head.",
+      "camera": "Rack up from the stranded tiles into a close expression.",
+      "sound": "No more clacks. A small sigh.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "domino_piece"
+      ],
+      "contacts": [
+        19,
+        42
+      ]
+    },
+    {
+      "name": "rewind",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 61,
+      "action": "Scrub the failed recording back. The red piece leaves the cropped edge.",
+      "camera": "Look into the moving recording on the phone.",
+      "sound": "Two short reverse scrubs, replayed impact.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "domino_piece",
+        "viewing_phone"
+      ],
+      "contacts": [
+        13,
+        39,
+        55
+      ]
+    },
+    {
+      "name": "recognition",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 38,
+      "action": "Jax glances up from the screen toward the intact far half.",
+      "camera": "Keep the reflection and eyes together.",
+      "sound": "Breath in as the cut occurs to him.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "viewing_phone",
+        "domino_piece"
+      ],
+      "contacts": [
+        20
+      ]
+    },
+    {
+      "name": "film_other_side",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 68,
+      "action": "He starts the untouched blue line at the other edge of the recording.",
+      "camera": "Left-edge entry travels right with the wave.",
+      "sound": "Firm tap starts the new recording and an accelerating row.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "domino_piece"
+      ],
+      "contacts": [
+        12,
+        21,
+        45,
+        59
+      ]
+    },
+    {
+      "name": "missing_slot",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 51,
+      "action": "Place the two recordings on either side of an empty reply slot.",
+      "camera": "Close on the edit in the phone.",
+      "sound": "Two dry clip placements with space in between.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "viewing_phone",
+        "domino_piece"
+      ],
+      "contacts": [
+        19,
+        43
+      ]
+    },
+    {
+      "name": "invitation",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 61,
+      "action": "Jax posts YOUR TURN with a right arrow and the blank in the middle.",
+      "camera": "Push past the tapping hand toward the outgoing clip.",
+      "sound": "Thumb contact. Hold the gap before the run.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "viewing_phone",
+        "domino_piece"
+      ],
+      "contacts": [
+        22,
+        32,
+        49
+      ]
+    },
+    {
+      "name": "first_reply",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 70,
+      "action": "The red row runs out of Jax's video into the first domino on Ben's mint desk.",
+      "camera": "Join both clips at the edge and keep tracking in the same direction.",
+      "sound": "The wooden hits pass into a brighter recording.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "ben",
+        "domino_piece"
+      ],
+      "contacts": [
+        21,
+        30,
+        44,
+        65
+      ]
+    },
+    {
+      "name": "curve",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 99,
+      "action": "Theo takes up the same beat with a curved run of purple blocks.",
+      "camera": "Track the advancing edge and climb to see the bend.",
+      "sound": "Panning run with a change of timbre across the seam.",
+      "assets": [
+        "maker_desk",
+        "ben",
+        "theo",
+        "domino_piece"
+      ],
+      "contacts": [
+        19,
+        33,
+        61,
+        88
+      ]
+    },
+    {
+      "name": "return_cut",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 71,
+      "action": "The arc curves back into Jax's second recording across the last edit.",
+      "camera": "Descend to the original line and let it go.",
+      "sound": "Continue without missing a hit as the two tables line up.",
+      "assets": [
+        "maker_desk",
+        "theo",
+        "jax",
+        "domino_piece"
+      ],
+      "contacts": [
+        17,
+        31,
+        60
+      ]
+    },
+    {
+      "name": "replies",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 48,
+      "action": "More people send clips into the channel.",
+      "camera": "Fill the phone with reply strips.",
+      "sound": "Short bursts of clacks multiply and stop.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "viewing_phone",
+        "domino_piece"
+      ],
+      "contacts": [
+        20,
+        35
+      ]
+    },
+    {
+      "name": "subscribe_loading",
+      "beat": "loading",
+      "set": "maker_corner",
+      "duration_frames": 68,
+      "action": "His channel starts loading and the cursor clicks once in a quick run.",
+      "camera": "Follow the loading ring without a lower bar.",
+      "sound": "Leave the entire rapid mouse take clear.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "short_counter",
+        "studio_phone",
+        "continuous_mouse_clicks",
+        "subscribe_prompt"
+      ],
+      "contacts": [
+        39,
+        58
+      ]
+    },
+    {
+      "name": "breakout",
+      "beat": "reveal",
+      "set": "maker_corner",
+      "duration_frames": 64,
+      "action": "Jax sees the rising subscriber count break a million.",
+      "camera": "Ease back to show his response.",
+      "sound": "An amazed intake and a laugh.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "short_counter",
+        "studio_phone",
+        "rising_counter"
+      ],
+      "contacts": [
+        34,
+        48
+      ]
+    },
+    {
+      "name": "last_reply",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 60,
+      "action": "The last reply opens on a familiar yellow domino and tilts up to Ziggy's glasses.",
+      "camera": "Start on the pips, lift to a hesitant look, then return to the tile.",
+      "sound": "Isolated piece on wood, no mocking reaction.",
+      "assets": [
+        "maker_desk",
+        "ziggy",
+        "domino_piece"
+      ],
+      "contacts": [
+        10,
+        32,
+        51
+      ]
+    },
+    {
+      "name": "splice",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 52,
+      "action": "Ziggy tips his piece in the center insert to connect the two original recordings.",
+      "camera": "Hold the shared tabletop horizon across all three cropped panels.",
+      "sound": "A single resonant missing click restores the pulse between the two halves.",
+      "assets": [
+        "maker_desk",
+        "ziggy",
+        "domino_piece"
+      ],
+      "contacts": [
+        11,
+        21,
+        26,
+        32,
+        46
+      ]
+    },
+    {
+      "name": "a_smile",
+      "beat": "action",
+      "set": "maker_corner",
+      "duration_frames": 38,
+      "action": "Jax watches the repaired recording and smiles.",
+      "camera": "Move from the back of his phone to his face.",
+      "sound": "Exhale and the quiet tail of the run.",
+      "assets": [
+        "maker_desk",
+        "jax",
+        "viewing_phone",
+        "domino_piece"
+      ],
+      "contacts": [
+        10,
+        31
+      ]
+    }
+  ]
+}
