@@ -414,6 +414,92 @@
           "seal": "198f86825c804f51a582742a90f88c954360e7a7b96c89c613ad63cbc7172fe0"
         }
       ]
+    },
+    {
+      "episode": "ep08v2",
+      "id": "d24df9142b89820f28e8eee4d8f5186d",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "The Loose Ribbon",
+            "premise": "A loose ribbon nearly wakes Jax when Dad brings a Christmas gift. Hours later it pulls Dad out of hiding after a giant gingerbread challenge saves Jax's channel.",
+            "seconds": 38,
+            "hook": "Dad catches a sliding present against his knee. One loop of ribbon trails onto the rug beside the tree. Jax cracks an eye, then drifts off.",
+            "beats": [
+              "0\u20135 A low wide view puts the gift, sleeping Jax and Dad in one room. Dad follows the loose ribbon to Jax's phone. Zero subscribers on a gingerbread video. He looks at the matching real star.",
+              "5\u201310 Mom puts the camera on the table. Dad pulls on his Santa hat and beard and signals quiet. One small crunch, one eye opens, Dad freezes.",
+              "10\u201320 In one stable frame Dad turns the second cookie sideways to bite. Mom helps hoist the last star, wider than Dad's reach. He peeks around it, leans back, then it snaps. The corner taps the plate. Mom catches it just off the edge. The live audience sees the save.",
+              "20\u201326 Jax stirs at dawn. Dad ducks behind the tree, his foot in the loose ribbon. Mom leaves the small last cookie by the phone. Jax picks the phone up.",
+              "26\u201331 Jax opens Studio. Fast mouse clicks during loading, then one million. Jax lights up. Dad peeks out, delighted, and steps back. The ribbon pulls taut.",
+              "31\u201338 Dad flails, cut during the fall to a wide landing on the soft foot of the bed. Mom covers her mouth. Jax looks from Dad's crumbs to the video thumbnail and returns the hush. The family shares the last star."
+            ],
+            "ending": "Dad is still trying to keep quiet after the loudest moment of the night. Jax hushes him with a smile and hands each parent half of the last cookie.",
+            "difference": "The loose gift ribbon ties the opening danger to the final discovery. Keep the tree standing. Stop emphasizing the number once Jax sees it.",
+            "cost": "Reuse the room, cast and props. Add one ribbon loop. Check the hand-off, the rim contact, the foot and the soft landing."
+          },
+          {
+            "title": "The Pillow Save",
+            "premise": "Jax briefly wakes during the secret Christmas stream. When Dad loses his balance wrestling a giant gingerbread star, a pillow slides under him. Only at dawn does Dad discover who helped.",
+            "seconds": 37,
+            "hook": "Jax sees zero subscribers on his gingerbread post, tucks his phone next to his pillow and goes to sleep. Dad finds the phone while pulling up the quilt.",
+            "beats": [
+              "0\u20136 Dad sees the failed gingerbread post, looks at the matching cookies, then at Mom. She brings the camera. Dad puts on the Santa hat and beard.",
+              "6\u201314 A small bite, then a much louder one. Jax peeks from under his quilt and sees Dad trying to make a video. Dad turns. Jax pretends to sleep.",
+              "14\u201323 A cookie wider than Dad's reach blocks his view. He leans back to lift it. A broken point pushes the plate. Mom saves the plate as Dad loses his balance toward the bedside. A pillow slides in under him for a muffled seated landing.",
+              "23\u201330 Dawn. The channel passes a million after the fast loading clicks. The replay shows Jax's blue sleeve pushing the pillow. Dad looks back at the bare mattress.",
+              "30\u201337 Jax catches a crumb off Dad's beard, quietly puts the pillow back and gives the same hush. He splits the last star for his parents."
+            ],
+            "ending": "Dad realizes Jax was protecting his secret too. Each gives the other a little hush and the family sits together.",
+            "difference": "Jax takes an active part in the rescue. The missing pillow and the replay reveal a second secret. The fall happens in the middle.",
+            "cost": "Reuse the same room and bed. Requires a clear path for the pillow, two staggered saves and a short replay using this cut's own frames."
+          }
+        ],
+        "recommend": 1,
+        "why": "The ribbon sets up a readable fall in two shots. The final discovery stays with Jax, and Mom's catch and Dad's fall each have their own moment."
+      },
+      "library": "9a88692b68ee717be03a8257a4a18911950620a5915a642b73bba21bca65ced0",
+      "base": "2e36389bcf6d0a998f220c865252b8ca94163198",
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner chose option 2, The Pillow Save, 37 seconds for EP08 V2.",
+          "step": "ideas",
+          "previous": "918923d16ba55f4c2e98ac4cedb6d31ba450f9de07839c0b6912b2df776b094b",
+          "seal": "94fbe0dfc3e187266e0bba4969ed5c2a12cb845216d65115e402ada684f8fb1f"
+        },
+        {
+          "plan": "2f13032dbd258871ee4967094a6af6643f2ab9d74fef3b4ec4ec93b112782c8f",
+          "critical": [
+            "zero",
+            "goodnight",
+            "idea",
+            "roll",
+            "secret",
+            "nibble",
+            "turn_it",
+            "peeking",
+            "bigger",
+            "crack",
+            "rescue",
+            "balance",
+            "landing",
+            "morning",
+            "subscribe_loading",
+            "breakout",
+            "replay",
+            "missing",
+            "hush",
+            "split",
+            "table"
+          ],
+          "staging": "Diagonal from the Christmas bed to the table. A striped pillow leaves the bed as Dad falls, squashes at contact and returns at dawn. Replay isolates the blue sleeve. Keep Mom and the plate on the right. Inspect rim, hand, seat, eyes and the closing touch.",
+          "reuse": "Read the EP08 shot usage, quality log, set code and catalog results for pillow, ginger_star and Christmas. Reuse the parents, fir, room, cookie wedges, phone and arm rigs. Stage a removable pillow with twin red bands for recognition.",
+          "step": "prepare",
+          "previous": "199c1c1617df7df204a01bf9948caf040f6a1f526a39b0e101baa692377c33b4",
+          "seal": "015f11e477c6db9773f90f24a734b38d0ae60a3c49fd26f53ba4912959fcf9fc"
+        }
+      ]
     }
   ]
 }
