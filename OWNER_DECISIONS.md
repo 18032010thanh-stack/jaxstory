@@ -10,6 +10,8 @@ EP05 V2 and V3 are historical alternatives. The owner rejected EP06 and EP07, in
 
 EP08 V1 and V2 are archived. For V3 the owner requested the first three seconds of the Christmas reference followed by distinct challenges, with gingerbread in just one round. Prioritize readable weight shifts, catches and reactions. Use R15-style articulated joints where the rigid rig constrains movement. Preserve the familiar faces and clothing. Keep the uploaded source private.
 
+The owner selected idea 1, Don't Ring the Bell, for EP08 V3 and requested a fresh production without earlier EP08 code. Dad intercepts the orange, bites the gingerbread man and takes a pancake to the face while protecting the bell. Jax rings it in the morning and hugs Dad. The new cut restages the opening with Jax and the EP01 family. The owner selected the idea. Final review was performed by the studio.
+
 ## Process
 
 Use the [five production gates](studio/automation/PIPELINE.md). Python records the current state and GitHub Actions checks it before building. n8n is optional monitoring only. The owner chooses between exactly two original concepts before production. Once the choice is explicit, the studio handles preparation, previews, final review and archiving. Only the owner can sign a waiver for one episode and step. Their signing key has no expiry.

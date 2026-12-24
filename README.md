@@ -6,14 +6,15 @@ Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/ser
 
 ## Scene production
 
-[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Last rendered timeline](studio/episodes/ep08v2.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
+[Selective build guide](studio/SCENES.md) · [Asset browser and scene recipes](studio/LIBRARY.md) · [Last rendered timeline](studio/episodes/ep08v3.scenes.json) · [Measured timings](studio/history/SCENE_RUNS.md) · [Workflow](.github/workflows/scenes.yml)
 
 Use the persistent `render/studio` branch for builds. The library and approved history live on `studio/jax-series`. [Optional read-only n8n check](studio/automation)
 
 ## Cut selection and archived reviews
 
-The owner selected [EP05 V1](studio/history/ep05_v1/). EP06 and EP07 are rejected in full. EP08 V3 is awaiting an idea choice. The previous versions below are archived.
+The owner selected [EP05 V1](studio/history/ep05_v1/). EP06 and EP07 are rejected in full. EP08 V3 has passed studio review. Earlier EP08 cuts remain archived.
 
+- [EP08 V3 · Don't Ring the Bell](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/53694ce187b3e9d5903eb5df6348bd84646797b3/JAX-EP08-V3-Dont-Ring-the-Bell-1080p.mp4) · [36 s · Studio review](studio/history/ep08_v3/README.md) · [Shots](studio/episodes/ep08v3.scenes.json)
 - [EP08 V2 · The Pillow Save](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3248477a9370f931f1e8640a41f38484a2ff1348/JAX-EP08-V2-The-Pillow-Save-1080p.mp4) · [37 s · Studio review](studio/history/ep08_v2/README.md) · [Shots](studio/episodes/ep08v2.scenes.json)
 - [EP08 V1 · One Quiet Bite](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/3e18380b0452c2ee200f2d2b731ffa6bdebbaaed/JAX-EP08-V1-One-Quiet-Bite-1080p.mp4) · [36 s · Studio review](studio/history/ep08_v1/README.md) · [Shots](studio/episodes/ep08.scenes.json)
 - [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
