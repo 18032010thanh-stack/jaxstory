@@ -4,13 +4,15 @@ from episodes.ep08 import *
 def distance(a,b):
     return float(np.linalg.norm(a-b))
 
-fall=[plate_pos(f)[0] for f in range(551,581)]
+# After contact the plate follows Mom's rotating wrist as she lifts it.
+fall=[plate_pos(f)[0] for f in range(551,573)]
 assert all(v[0]>=u[0]-1.e-5 for u,v in zip(fall,fall[1:]))
 assert all(plate_pos(i)[0][1]>plate_pos(i+1)[0][1] for i in range(557,572))
 assert plate_pos(557)[0][0]>TABLE
 assert plate_pos(572)[0][0]-1.02>TABLE
 assert plate_pos(572)[0][1]>.5 and plate_pos(572)[0][1]<TOP-.32
-for f in [572,573,580,599,612,620]:
+assert all(plate_pos(f)[0][1]>=plate_pos(f-1)[0][1]-1.e-5 for f in range(573,610))
+for f in range(572,624):
     assert distance(plate_pos(f)[0],catcher(f)[2]+[0,.06,0])<1e-5
 assert plate_pos(612)[0][1]>TOP+.6
 bites=[]
