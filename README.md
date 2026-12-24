@@ -12,6 +12,8 @@ Use the persistent `render/studio` branch for builds. The library and approved h
 
 ## Cut selection and archived reviews
 
+[EP06 V1 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/86bb0f858d6d0596a6d59b8bc84c45926fa6ad1e/JAX-EP06-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v1/) · [Brief](studio/templates/ep06.brief.json). All five stages complete. Awaiting owner feedback on the movie. EP05 V1 remains unchanged.
+
 The owner selected [EP05 V1](studio/history/ep05_v1/) unchanged. [Start here](00-START.md) for the current handoff. New production is locked.
 
 - [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
