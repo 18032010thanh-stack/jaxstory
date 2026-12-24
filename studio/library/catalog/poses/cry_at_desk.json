@@ -1,0 +1,24 @@
+{
+  "id": "072653cc-73ab-4005-82a3-0984bca29aff",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    138,
+    159,
+    176
+  ],
+  "notes": "Face close-up. Tears begin under both eyes.",
+  "clip": "cry_at_desk",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 39,
+  "anchor": [
+    0,
+    0.99,
+    0.09
+  ],
+  "preview": "studio/library/motion/cry_at_desk.webp",
+  "data": "studio/library/motion/cry_at_desk.json"
+}

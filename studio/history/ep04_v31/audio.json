@@ -1,0 +1,845 @@
+{
+  "clip_count": 65,
+  "music_start_frame": 0,
+  "music_in": 0,
+  "first_frame_dbfs": -45.82,
+  "music_speed": 0.82,
+  "original_pitch": false,
+  "cues": [
+    {
+      "frame": 1,
+      "clip": "chuckle",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 17640
+    },
+    {
+      "frame": 14,
+      "clip": "tap_2",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 8820
+    },
+    {
+      "frame": 18,
+      "clip": "swipe",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.2,
+      "samples": 13561
+    },
+    {
+      "frame": 28,
+      "clip": "hit",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -13,
+      "speed": 1.0,
+      "samples": 13891
+    },
+    {
+      "frame": 31,
+      "clip": "thump",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 14700
+    },
+    {
+      "frame": 35,
+      "clip": "gasp",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 12083
+    },
+    {
+      "frame": 52,
+      "clip": "raise_phone",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 14597
+    },
+    {
+      "frame": 59,
+      "clip": "laugh_mocking",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 27827
+    },
+    {
+      "frame": 77,
+      "clip": "giggle",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 27872
+    },
+    {
+      "frame": 95,
+      "clip": "laugh_bass",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 24990
+    },
+    {
+      "frame": 116,
+      "clip": "sniff",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 10187
+    },
+    {
+      "frame": 135,
+      "clip": "sigh",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 149,
+      "clip": "brush",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 14700
+    },
+    {
+      "frame": 155,
+      "clip": "bell_4",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 22932
+    },
+    {
+      "frame": 171,
+      "clip": "inhale",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 20065
+    },
+    {
+      "frame": 189,
+      "clip": "phone",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 17640
+    },
+    {
+      "frame": 204,
+      "clip": "oh",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 11686
+    },
+    {
+      "frame": 226,
+      "clip": "laugh_teasing",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 24990
+    },
+    {
+      "frame": 247,
+      "clip": "brush",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.0,
+      "samples": 8820
+    },
+    {
+      "frame": 253,
+      "clip": "bite",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 271,
+      "clip": "inhale",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 273,
+      "clip": "grow",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.45,
+      "samples": 14508
+    },
+    {
+      "frame": 284,
+      "clip": "wobble",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.19,
+      "samples": 15862
+    },
+    {
+      "frame": 296,
+      "clip": "laugh_short",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 10760
+    },
+    {
+      "frame": 313,
+      "clip": "whimper",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 330,
+      "clip": "bell_5",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 23520
+    },
+    {
+      "frame": 345,
+      "clip": "oh",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1.0,
+      "samples": 11686
+    },
+    {
+      "frame": 370,
+      "clip": "bite",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 1.13,
+      "samples": 11760
+    },
+    {
+      "frame": 378,
+      "clip": "pop",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.2,
+      "samples": 6358
+    },
+    {
+      "frame": 385,
+      "clip": "pop",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 1.46,
+      "samples": 5226
+    },
+    {
+      "frame": 392,
+      "clip": "wind",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.19,
+      "samples": 31500
+    },
+    {
+      "frame": 398,
+      "clip": "bell_8",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 21609
+    },
+    {
+      "frame": 404,
+      "clip": "startle",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 10011
+    },
+    {
+      "frame": 426,
+      "clip": "laugh_light",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 15612
+    },
+    {
+      "frame": 456,
+      "clip": "bell_6",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 20580
+    },
+    {
+      "frame": 466,
+      "clip": "brush",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.28,
+      "samples": 10290
+    },
+    {
+      "frame": 475,
+      "clip": "brush",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.44,
+      "samples": 10290
+    },
+    {
+      "frame": 483,
+      "clip": "brush",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.32,
+      "samples": 10290
+    },
+    {
+      "frame": 491,
+      "clip": "brush",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.5,
+      "samples": 10290
+    },
+    {
+      "frame": 510,
+      "clip": "pop",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.0,
+      "samples": 7629
+    },
+    {
+      "frame": 513,
+      "clip": "puff",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.86,
+      "samples": 15282
+    },
+    {
+      "frame": 521,
+      "clip": "surprise",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1.0,
+      "samples": 15876
+    },
+    {
+      "frame": 527,
+      "clip": "wind",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.31,
+      "samples": 28615
+    },
+    {
+      "frame": 542,
+      "clip": "puff",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.17,
+      "samples": 11233
+    },
+    {
+      "frame": 558,
+      "clip": "sigh",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1.0,
+      "samples": 23520
+    },
+    {
+      "frame": 576,
+      "clip": "laugh_loud",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 30782
+    },
+    {
+      "frame": 589,
+      "clip": "chuckle",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 26460
+    },
+    {
+      "frame": 600,
+      "clip": "thump",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.5,
+      "samples": 11760
+    },
+    {
+      "frame": 605,
+      "clip": "laugh_mocking",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 27827
+    },
+    {
+      "frame": 622,
+      "clip": "giggle",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 27872
+    },
+    {
+      "frame": 650,
+      "clip": "disappointed",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 660,
+      "clip": "bell_3",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 675,
+      "clip": "bell_5",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 680,
+      "clip": "oh",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1.0,
+      "samples": 11686
+    },
+    {
+      "frame": 690,
+      "clip": "bell_7",
+      "pan": -0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 22050
+    },
+    {
+      "frame": 713,
+      "clip": "wind",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.0,
+      "samples": 23520
+    },
+    {
+      "frame": 747,
+      "clip": "laugh_teasing",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 38220
+    },
+    {
+      "frame": 766,
+      "clip": "laugh_deep",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 24990
+    },
+    {
+      "frame": 790,
+      "clip": "brush",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 806,
+      "clip": "inhale",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 19110
+    },
+    {
+      "frame": 825,
+      "clip": "phone",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 18743
+    },
+    {
+      "frame": 851,
+      "clip": "grow",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 21036
+    },
+    {
+      "frame": 885,
+      "clip": "click_run",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.0,
+      "samples": 62755
+    },
+    {
+      "frame": 928,
+      "clip": "reveal",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.0,
+      "samples": 28312
+    },
+    {
+      "frame": 928,
+      "clip": "bell_9",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.0,
+      "samples": 19845
+    },
+    {
+      "frame": 942,
+      "clip": "laugh_joy",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 22579
+    },
+    {
+      "frame": 965,
+      "clip": "gasp",
+      "pan": 0.38,
+      "track": "reactions",
+      "target_db": -15,
+      "speed": 1.0,
+      "samples": 12083
+    },
+    {
+      "frame": 977,
+      "clip": "panic",
+      "pan": -0.38,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 22050
+    },
+    {
+      "frame": 994,
+      "clip": "tap_2",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 8820
+    },
+    {
+      "frame": 998,
+      "clip": "bell_4",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 1.0,
+      "samples": 22932
+    },
+    {
+      "frame": 1005,
+      "clip": "swipe",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 0.78,
+      "samples": 20863
+    },
+    {
+      "frame": 1027,
+      "clip": "thump",
+      "pan": 0.38,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 14700
+    },
+    {
+      "frame": 1043,
+      "clip": "relieved",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.0,
+      "samples": 14729
+    },
+    {
+      "frame": 1050,
+      "clip": "bow",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.0,
+      "samples": 13406
+    },
+    {
+      "frame": 1073,
+      "clip": "final_laugh",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1.0,
+      "samples": 21742
+    },
+    {
+      "frame": 1086,
+      "clip": "bell_7",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.0,
+      "samples": 22491
+    }
+  ],
+  "peak": 0.818830658350852,
+  "sections": [
+    [
+      0,
+      -20.59
+    ],
+    [
+      30,
+      -17.67
+    ],
+    [
+      60,
+      -19.06
+    ],
+    [
+      90,
+      -19.75
+    ],
+    [
+      120,
+      -19.97
+    ],
+    [
+      150,
+      -20.15
+    ],
+    [
+      180,
+      -19.42
+    ],
+    [
+      210,
+      -20.7
+    ],
+    [
+      240,
+      -21.23
+    ],
+    [
+      270,
+      -18.89
+    ],
+    [
+      300,
+      -20.41
+    ],
+    [
+      330,
+      -20.22
+    ],
+    [
+      360,
+      -19.84
+    ],
+    [
+      390,
+      -19.07
+    ],
+    [
+      420,
+      -20.65
+    ],
+    [
+      450,
+      -20.98
+    ],
+    [
+      480,
+      -21.26
+    ],
+    [
+      510,
+      -18.4
+    ],
+    [
+      540,
+      -19.24
+    ],
+    [
+      570,
+      -18.53
+    ],
+    [
+      600,
+      -18.59
+    ],
+    [
+      630,
+      -19.93
+    ],
+    [
+      660,
+      -19.58
+    ],
+    [
+      690,
+      -19.77
+    ],
+    [
+      720,
+      -19.99
+    ],
+    [
+      750,
+      -18.11
+    ],
+    [
+      780,
+      -20.18
+    ],
+    [
+      810,
+      -19.77
+    ],
+    [
+      840,
+      -21.1
+    ],
+    [
+      870,
+      -19.15
+    ],
+    [
+      900,
+      -21.47
+    ],
+    [
+      930,
+      -14.85
+    ],
+    [
+      960,
+      -17.22
+    ],
+    [
+      990,
+      -17.99
+    ],
+    [
+      1020,
+      -16.99
+    ],
+    [
+      1050,
+      -16.35
+    ],
+    [
+      1080,
+      -18.36
+    ]
+  ]
+}

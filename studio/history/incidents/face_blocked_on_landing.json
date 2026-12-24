@@ -1,0 +1,18 @@
+{
+  "id": "BUG_002",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    1020,
+    1050
+  ],
+  "source": "jax_donut/story.py",
+  "cause": "Body or legs crossed the face during a fall.",
+  "fix": "Move the reactions into the clear aisle and reframe.",
+  "check": "Keep both eyes visible through landing and recovery.",
+  "assets": [
+    "fall_back",
+    "turn_and_stumble"
+  ],
+  "evidence": []
+}

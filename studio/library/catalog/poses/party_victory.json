@@ -1,0 +1,24 @@
+{
+  "id": "c61b4c53-f71d-4514-bde5-245893fdea77",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    710,
+    725,
+    742
+  ],
+  "notes": "Celebrate with a wink and the recovered hat.",
+  "clip": "party_victory",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 33,
+  "anchor": [
+    0,
+    0.04,
+    0.94
+  ],
+  "preview": "studio/library/motion/party_victory.webp",
+  "data": "studio/library/motion/party_victory.json"
+}

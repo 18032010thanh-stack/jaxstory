@@ -1,0 +1,24 @@
+{
+  "id": "c584d07a-2404-4c59-8102-a937335ec608",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP01",
+  "frames": [
+    985,
+    1005,
+    1023
+  ],
+  "notes": "Keep the landing area clear behind the feet.",
+  "clip": "fall_back",
+  "performer": "Ziggy",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 39,
+  "anchor": [
+    0,
+    0,
+    -0.53
+  ],
+  "preview": "studio/library/motion/fall_back.webp",
+  "data": "studio/library/motion/fall_back.json"
+}

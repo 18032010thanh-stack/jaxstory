@@ -1,0 +1,17 @@
+{
+  "episode": "EP03",
+  "source": "studio/episodes/ep03.py",
+  "cause": "An overbroad substitution broke the reaction shot index before the first preview.",
+  "check": "Compile episode scripts before rendering on Actions.",
+  "frames": [],
+  "assets": [],
+  "evidence": [
+    "quality.md",
+    "runs.json"
+  ],
+  "id": "BUG_022",
+  "status": "resolved",
+  "fix": "Correct the list of shot indexes. Compile the project before installing the renderer.",
+  "opened": "2026-12-23T13:19:36+00:00",
+  "closed": "2026-12-23T13:19:36+00:00"
+}

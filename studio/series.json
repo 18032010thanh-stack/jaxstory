@@ -1,0 +1,87 @@
+{
+  "approved_through": "EP04 V3.1",
+  "next_episode": null,
+  "review_cut": null,
+  "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
+  "language": "en",
+  "profile": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio_hz": 44100,
+    "spoken_dialogue": false
+  },
+  "locked_cast": {
+    "Jax": "j / original Drive hair and blue outfit",
+    "Mimi": "a / red cap and green hoodie",
+    "Ziggy": "b / pink hair, red-blue glasses, yellow hoodie"
+  },
+  "wardrobe": "Keep EP01 faces, hair, outfits, colors and scale until explicitly changed. A removable party hat is a story prop.",
+  "recurring_guests": {
+    "Theo": "n / silver hair, headset, dark jacket",
+    "Ben": "k / cyan hair and varsity jacket",
+    "Ace": "c / dark hair, gold sunglasses and pendant"
+  },
+  "theme": "YouTube subscriber stories during the channel test",
+  "continuity": "Standalone episodes. Counts reset between stories. From EP04 the revealed subscriber count keeps rising through and beyond one million, with no plateau or reset.",
+  "music": "Royalty Funk by LXNGVX and Maestro Chives. Use a single uninterrupted 0.82x stem with lowered pitch from frame zero.",
+  "sound_design": "Create fresh action effects, cue timing and a new mix for each episode. Reuse music and isolated vocal reactions with new placement. Keep the mouse action. Listen through the final picture and sound together.",
+  "acting": "Reserve Jax\u2019s confident smirk for an earned success. Let hurt, hesitation and focus read before the win.",
+  "motion": "Full shoulder-connected arms for taps. Keep button state, count and faces readable. Allow natural bounce for steps, laughter, impact and surprise. Scale it to the action.",
+  "story_expansion": {
+    "from_episode": 4,
+    "positions": [
+      "beginning",
+      "middle",
+      "ending"
+    ],
+    "combine_positions": true,
+    "fixed_added_seconds": null,
+    "max_total_seconds": 40,
+    "max_frames_at_30fps": 1200
+  },
+  "hook": "Open on a clear story hook. A discovery, shared wish or act of family support can start the story. Bullying and recurring rivals are optional. Show the cause, the response and the payoff without dialogue.",
+  "subscribe_prompt": "Keep the rapid mouse action, cursor and rings below center. Preserve EP05 V1 unchanged.",
+  "compute": "All rendering, mixing, encoding and video analysis jobs on GitHub Actions.",
+  "asset_reuse": "Search the catalog and usage history before building. Preserve default placements when extracting reusable props. Record the source and rights of new assets.",
+  "production": "Follow studio/automation/PIPELINE.md. Use named shots and render/studio only after the applicable unlock. Reuse verified streams within an episode. Never carry a mixed soundtrack to another story.",
+  "review": "Inspect changed shots, adjacent cuts, contacts and flagged exceptions. Listen to the full mix with picture. Keep the automated checks of raw frames, full decode, audio, duration and delivery digest. Publish only on request.",
+  "changes": "Keep episode exceptions scoped to the episode. Require explicit direction before changing a locked character.",
+  "click": {
+    "rate": 1.5,
+    "frames": 29,
+    "source": "One complete EP01 click_run played faster, with no slicing, extra pop or confirmation. Cut directly to the count.",
+    "scope": "Fast mouse action for future work. Leave the original EP05 V1 click unchanged."
+  },
+  "direction": "Let the relationship drive each episode. When bullying occurs, treat it seriously and give the response room. Humor is optional. Never make a praised gag, prop, share or transition a formula. Keep camera moves selective.",
+  "economy": "Choose compact sets and existing pieces first. Keep a consistent floor plan, street edges and prop anchors across scales. Use small free licensed details only where the framing benefits.",
+  "delegated_review": "Present exactly two original concepts. The owner chooses one before production. Self-review the rest. Only accept signed waivers for the specified step. Register used items after completing the cut.",
+  "visibility": "Allow natural overlap from hands, props and characters. Rebuild for visibility only if viewers cannot read the action, consequence or essential text.",
+  "studio_reviewed": {
+    "EP05": "Zero Budget V3"
+  },
+  "owner_selection": {
+    "EP05": {
+      "version": 1,
+      "history": "studio/history/ep05_v1",
+      "preserve_unchanged": true
+    }
+  },
+  "editorial_hold": [],
+  "owner_decisions": "OWNER_DECISIONS.md",
+  "studio_review_scope": "Historical technical reviews only. Exclude rejected cuts and editorial holds from selection, publishing, and story templates. Owner acceptance is separate.",
+  "workflow": {
+    "state": "studio/production.json",
+    "ideas": 2,
+    "owner_decision": "ideas",
+    "steps": [
+      "ideas",
+      "prepare",
+      "preview",
+      "finish",
+      "archive"
+    ],
+    "preview_target": "Usually one or two rounds. Batch fixes and recheck affected shots only."
+  },
+  "rejected_cuts": []
+}

@@ -1,0 +1,25 @@
+{
+  "episode": "EP03",
+  "source": "studio/episodes/ep03v2.py",
+  "cause": "The outward slide began during the backward crossing. A sleeve could cross the doorpost.",
+  "check": "Require the same 3.04 center clearance on entry and exit.",
+  "frames": [
+    539,
+    550,
+    557
+  ],
+  "assets": [
+    "cross_the_porch",
+    "drop_both_phones"
+  ],
+  "evidence": [
+    "quality.md",
+    "ep03_v2/routes.json"
+  ],
+  "version": 2,
+  "id": "BUG_026",
+  "status": "resolved",
+  "fix": "Slide outward from frame 552, after clearing both posts. Retest the full path on the render worker.",
+  "opened": "2026-12-23T14:20:32+00:00",
+  "closed": "2026-12-23T14:26:49+00:00"
+}

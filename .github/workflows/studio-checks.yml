@@ -1,0 +1,96 @@
+name: Jax Studio library checks
+on:
+  push:
+    branches: [studio/pose-review, studio/jax-series, preview/jax-studio-gates]
+    paths: ['studio/**', 'jax_donut/**', '.github/workflows/studio-checks.yml']
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GLCONTEXT_LINUX_LIBEGL: libEGL.so.1
+      LP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Select checks for the actual change
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_REF_NAME" == preview/jax-studio-gates ]]; then
+            echo 'graphics=false' >> "$GITHUB_OUTPUT"
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- studio jax_donut .github/workflows ':!studio/history/**' ':!studio/*.md'; then
+            echo 'graphics=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'graphics=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test production gates without rendering
+        run: |
+          python3 studio/check_pipeline.py
+          python3 studio/pipeline.py status
+      - name: Check catalog, incidents and approved EP02 V2 records
+        run: |
+          python3 studio/selftest.py studio/history/ep02_v2
+          python3 studio/check_library.py
+          python3 studio/check_scenes.py
+          python3 studio/check_original.py
+          node studio/automation/check-monitor.cjs
+          python3 studio/check_ep03.py studio/history/ep03
+          python3 studio/check_ep03v2.py studio/history/ep03_v2
+          python3 studio/check_ep04.py studio/history/ep04_v31
+          python3 studio/check_ep05.py studio/history/ep05_v1
+          python3 studio/check_ep05.py studio/history/ep05_v2
+      - name: Restore validated runtime
+        if: steps.scope.outputs.graphics == 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            .runtime
+            .venv
+          key: checks-ubuntu24-${{ hashFiles('studio/setup_runner.sh', 'studio/renderer.txt') }}
+      - name: Prepare the renderer
+        if: steps.scope.outputs.graphics == 'true'
+        run: bash studio/setup_runner.sh
+      - name: Check poses, props, routes and rebased scene playback
+        if: steps.scope.outputs.graphics == 'true'
+        working-directory: jax_donut
+        run: |
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/verify_scene.py
+          mkdir -p ../out
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes_v2.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/check_routes04.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/inspect_kit.py
+          PYTHONPATH=. ../.venv/bin/python -u ../studio/templates/check_worker.py
+      - name: Exercise a targeted preview without exporting a second movie
+        if: steps.scope.outputs.graphics == 'true'
+        env:
+          PYTHONPATH: .
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          p=Path('studio/build.json')
+          req=json.loads(p.read_text())
+          req.update(mode='preview',shots=['subscribe_loading'],release=False,spec='ep03v2')
+          p.write_text(json.dumps(req))
+          PYTHON
+          (cd jax_donut && PYTHONPATH=. ../.venv/bin/python ../studio/templates/preview.py)
+          test -s out/review-1.jpg
+          python3 -c "import json; r=json.load(open('out/timing.json')); assert r['mode']=='preview' and min(r['review_frames'])==848 and max(r['review_frames'])==927"
+
+      - name: Export searchable offline library
+        run: python3 studio/catalog.py browse out/kit/JAX-Studio-Assets.html
+      - name: Save assets and offline library
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: studio-kit
+          path: out/kit/
+          if-no-files-found: error
+          retention-days: 7

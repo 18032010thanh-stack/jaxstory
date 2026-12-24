@@ -1,0 +1,114 @@
+{
+  "source_commits": {
+    "studio/jax-series": "7c13a9d9663ae6d8313459f995197f397a23b273",
+    "main": "abc8858a8b07549bd776fa5288bf66007d35a7aa",
+    "Main-Blender": "abc8858a8b07549bd776fa5288bf66007d35a7aa",
+    "EP04-V3.1": "6b243415103bca377bfdfe7c2dbfdff9b50f33ed",
+    "EP05-V1": "6777ea27a8e30ed229b4ea6a0915b2edea7a84a3",
+    "EP05-V2": "d11ce4d2292d805d6da2b685d3c633162e9fde9a",
+    "EP05-V3": "4fee9d914e89ba474a4575ac54d7ba9cc4642e2c",
+    "EP01": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+    "EP02-V1": "199fa5ad4208137a9f30df82cd718529538975d4",
+    "EP02-V2": "9ca77539854f897185b4ac46f1af2e25cbbb6822",
+    "EP03-V1": "b72d098bd9e03624d9665467e295c08163e5ccd0",
+    "EP03-V2": "70cc1803b34c91f5eabe3ba3544550e34f40472f",
+    "EP03-V2.1": "5501f36462cd87b94f73d7baf9f39b1e08e935b0"
+  },
+  "video_files": {
+    "Archive/EP01/Jax-Donut-v2.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Jax-Donut-v2.mp4",
+      "sha256": "4e6ad9344490dbbcfe902745833e14f9b43168893846c04e256ac670634840d6"
+    },
+    "Archive/EP01/Jax-Donut-v3.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Jax-Donut-v3.mp4",
+      "sha256": "d728119a6cff7b80eabc7534242d1c3d4428148fc8de58dd8877432cf001cdf0"
+    },
+    "Archive/EP01/Jax-Donut.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Jax-Donut.mp4",
+      "sha256": "0fda056ee1c8a9c72dec255019ab9f4da01f272031be69f0ee9678bd5b0f37b0"
+    },
+    "Archive/EP01/Jax-Donut-Royalty-Funk.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Royalty-Funk/Jax-Donut-Royalty-Funk.mp4",
+      "sha256": "48b040e9b08b3453c46d1f11c9b6e706f545b35f5b2e28c0cccbc498a0b76481"
+    },
+    "Archive/EP01/Jax-Royalty-07x.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Royalty-Funk/Slow/Jax-Royalty-07x.mp4",
+      "sha256": "80c38b6f99111bcf943bc53bff1f46009f3eafd5b1c8f0bedf29c06f46e47c38"
+    },
+    "Archive/EP01/Jax-Royalty-08x.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Royalty-Funk/Slow/Jax-Royalty-08x.mp4",
+      "sha256": "40a543fed06c92acc4249aee2a9829752f01a3a1eec3120e168715e8860fa913"
+    },
+    "Masters/EP01/Jax-Super-Slowed-082x.mp4": {
+      "commit": "a7e695e681bab026df74810e9a7d5f11dcbc7937",
+      "path": "Royalty-Funk/Slow/Jax-Super-Slowed-082x.mp4",
+      "sha256": "4793cf13f932ece2ef65e12b21ab69c8e5a73ab4188678c188c25dc3fa509c4e"
+    },
+    "Archive/EP02-V1/Jax-EP02-10-Subscribers-1080p.mp4": {
+      "commit": "199fa5ad4208137a9f30df82cd718529538975d4",
+      "path": "Jax-EP02-10-Subscribers-1080p.mp4",
+      "sha256": "967238786c6f5a13074eb00ae8e89cc26905c49ed11ca630e572b9e1f0e7497c"
+    },
+    "Masters/EP02-V2/Jax-EP02-10-Subscribers-1080p.mp4": {
+      "commit": "9ca77539854f897185b4ac46f1af2e25cbbb6822",
+      "path": "Jax-EP02-10-Subscribers-1080p.mp4",
+      "sha256": "e335d1f976fa9490d0960c0d8b5363f8cbd9b39ca04845affcb2df9dbbae573f"
+    },
+    "Archive/EP03-V1/Jax-EP03-100-Subscribers-1080p.mp4": {
+      "commit": "b72d098bd9e03624d9665467e295c08163e5ccd0",
+      "path": "Jax-EP03-100-Subscribers-1080p.mp4",
+      "sha256": "c3e2bbc203d878052c001c4f95ccfc0039cff1f6c147e91fe7fbe7cdb3c5fdbf"
+    },
+    "Archive/EP03-V2/Jax-EP03-V2-100-Subscribers-1080p.mp4": {
+      "commit": "70cc1803b34c91f5eabe3ba3544550e34f40472f",
+      "path": "Jax-EP03-V2-100-Subscribers-1080p.mp4",
+      "sha256": "053504f80ad1df287de2957cd9ba3f2402972953099efa2012adeed16ba83cbd"
+    },
+    "Masters/EP03-V2.1/Jax-EP03-V2.1-1080p.mp4": {
+      "commit": "5501f36462cd87b94f73d7baf9f39b1e08e935b0",
+      "path": "Jax-EP03-V2.1-1080p.mp4",
+      "sha256": "9c5b7efdf42bfe6688eaacd79679fe2058a436f794e861867e1f0365b34244e4"
+    },
+    "Archive/EP04-V1/JAX-EP04-Last-Take-1080p.mp4": {
+      "commit": "3915ec765214bc2cf09f48461f314afac963c30f",
+      "path": "JAX-EP04-Last-Take-1080p.mp4",
+      "sha256": "9f28639ccaba4da8341af36dd8a4f474a508f6512c72213f4b95be61e0f5e059"
+    },
+    "Archive/EP04-V2/JAX-EP04-V2-Last-Take-1080p.mp4": {
+      "commit": "08d7f40ac579eea39c69671baf943fc85027d182",
+      "path": "JAX-EP04-V2-Last-Take-1080p.mp4",
+      "sha256": "f59c8aeaa9efbc7b5b3dcd483dd3ab6ca2717f2f1707c41619c96b2e33024c3a"
+    },
+    "Archive/EP04-V3/JAX-EP04-V3-No-Reaction-1080p.mp4": {
+      "commit": "eef3f7433add9cfb08f710e71169c68a66c7f433",
+      "path": "JAX-EP04-V3-No-Reaction-1080p.mp4",
+      "sha256": "590ee1000925d9d06f8f2e2c55f6f3a75e3bdda05be3f61d1eb85640d848eb7d"
+    },
+    "Masters/EP04-V3.1/JAX-EP04-V3.1-No-Reaction-1080p.mp4": {
+      "commit": "a3e898950e40ccf823f6507e00d933f5155a570d",
+      "path": "JAX-EP04-V3.1-No-Reaction-1080p.mp4",
+      "sha256": "24bed73acd30cb724d2e1e904453fbbf36585cb106515b8c00d3bd9da92def45"
+    },
+    "Masters/EP05-V1/JAX-EP05-V1-Zero-Budget-1080p.mp4": {
+      "commit": "4402c8c00c46c3d9acc505ac217f8386910d1c32",
+      "path": "JAX-EP05-V1-Zero-Budget-1080p.mp4",
+      "sha256": "7e5447307665587af794635590acd67ad6947208675f4594960a7b5b4343bf2d"
+    },
+    "Archive/EP05-V2/JAX-EP05-V2-Zero-Budget-1080p.mp4": {
+      "commit": "89185424547dbbb9d7a6f369b8162a7f5e0d287a",
+      "path": "JAX-EP05-V2-Zero-Budget-1080p.mp4",
+      "sha256": "aa747d33c1d0ad9ef06a10b878238c46c257d50d30135a72f55976d5ae7b59e9"
+    },
+    "Archive/EP05-V3/JAX-EP05-V3-Zero-Budget-1080p.mp4": {
+      "commit": "f18e9f71365b1f098b9d4929089ca9cf7f8da5bd",
+      "path": "JAX-EP05-V3-Zero-Budget-1080p.mp4",
+      "sha256": "5b6d9233457556640d8408d02e764689200a20bed313bfc3d994081203ecf27d"
+    }
+  }
+}

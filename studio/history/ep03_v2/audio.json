@@ -1,0 +1,772 @@
+{
+  "clip_count": 65,
+  "music_start_frame": 0,
+  "music_in": 0,
+  "first_frame_dbfs": -46.78,
+  "music_speed": 0.82,
+  "original_pitch": false,
+  "cues": [
+    {
+      "frame": 0,
+      "clip": "ding_880",
+      "seconds": 0.0,
+      "target_db": -21
+    },
+    {
+      "frame": 11,
+      "clip": "laugh_light",
+      "seconds": 0.3667,
+      "target_db": -20
+    },
+    {
+      "frame": 14,
+      "clip": "ding_1046",
+      "seconds": 0.4667,
+      "target_db": -20
+    },
+    {
+      "frame": 27,
+      "clip": "ding_1319",
+      "seconds": 0.9,
+      "target_db": -19
+    },
+    {
+      "frame": 51,
+      "clip": "swipe",
+      "seconds": 1.7,
+      "target_db": -22
+    },
+    {
+      "frame": 59,
+      "clip": "puff",
+      "seconds": 1.9667,
+      "target_db": -17
+    },
+    {
+      "frame": 65,
+      "clip": "wobble",
+      "seconds": 2.1667,
+      "target_db": -21
+    },
+    {
+      "frame": 79,
+      "clip": "oh",
+      "seconds": 2.6333,
+      "target_db": -16
+    },
+    {
+      "frame": 88,
+      "clip": "laugh_teasing",
+      "seconds": 2.9333,
+      "target_db": -15
+    },
+    {
+      "frame": 104,
+      "clip": "giggle",
+      "seconds": 3.4667,
+      "target_db": -16
+    },
+    {
+      "frame": 120,
+      "clip": "raise_phone",
+      "seconds": 4.0,
+      "target_db": -19
+    },
+    {
+      "frame": 124,
+      "clip": "laugh_confident",
+      "seconds": 4.1333,
+      "target_db": -17
+    },
+    {
+      "frame": 142,
+      "clip": "raise_phone",
+      "seconds": 4.7333,
+      "target_db": -19
+    },
+    {
+      "frame": 148,
+      "clip": "laugh_mocking",
+      "seconds": 4.9333,
+      "target_db": -17
+    },
+    {
+      "frame": 165,
+      "clip": "flip",
+      "seconds": 5.5,
+      "target_db": -21
+    },
+    {
+      "frame": 181,
+      "clip": "tap_1",
+      "seconds": 6.0333,
+      "target_db": -15
+    },
+    {
+      "frame": 183,
+      "clip": "thump",
+      "seconds": 6.1,
+      "target_db": -17
+    },
+    {
+      "frame": 197,
+      "clip": "disappointed",
+      "seconds": 6.5667,
+      "target_db": -16
+    },
+    {
+      "frame": 215,
+      "clip": "wail",
+      "seconds": 7.1667,
+      "target_db": -16
+    },
+    {
+      "frame": 245,
+      "clip": "wind",
+      "seconds": 8.1667,
+      "target_db": -20
+    },
+    {
+      "frame": 248,
+      "clip": "laugh_party",
+      "seconds": 8.2667,
+      "target_db": -20
+    },
+    {
+      "frame": 249,
+      "clip": "camera_shutter",
+      "seconds": 8.3,
+      "target_db": -21
+    },
+    {
+      "frame": 257,
+      "clip": "camera_shutter",
+      "seconds": 8.5667,
+      "target_db": -21
+    },
+    {
+      "frame": 259,
+      "clip": "laugh_group",
+      "seconds": 8.6333,
+      "target_db": -21
+    },
+    {
+      "frame": 271,
+      "clip": "camera_shutter",
+      "seconds": 9.0333,
+      "target_db": -19
+    },
+    {
+      "frame": 279,
+      "clip": "camera_shutter",
+      "seconds": 9.3,
+      "target_db": -19
+    },
+    {
+      "frame": 291,
+      "clip": "camera_shutter",
+      "seconds": 9.7,
+      "target_db": -19
+    },
+    {
+      "frame": 295,
+      "clip": "ding_2093",
+      "seconds": 9.8333,
+      "target_db": -20
+    },
+    {
+      "frame": 302,
+      "clip": "camera_shutter",
+      "seconds": 10.0667,
+      "target_db": -19
+    },
+    {
+      "frame": 310,
+      "clip": "wind",
+      "seconds": 10.3333,
+      "target_db": -23
+    },
+    {
+      "frame": 313,
+      "clip": "push_up",
+      "seconds": 10.4333,
+      "target_db": -26
+    },
+    {
+      "frame": 321,
+      "clip": "push_up",
+      "seconds": 10.7,
+      "target_db": -26
+    },
+    {
+      "frame": 329,
+      "clip": "push_up",
+      "seconds": 10.9667,
+      "target_db": -26
+    },
+    {
+      "frame": 336,
+      "clip": "whimper",
+      "seconds": 11.2,
+      "target_db": -17
+    },
+    {
+      "frame": 337,
+      "clip": "push_up",
+      "seconds": 11.2333,
+      "target_db": -26
+    },
+    {
+      "frame": 345,
+      "clip": "push_up",
+      "seconds": 11.5,
+      "target_db": -26
+    },
+    {
+      "frame": 353,
+      "clip": "push_up",
+      "seconds": 11.7667,
+      "target_db": -26
+    },
+    {
+      "frame": 356,
+      "clip": "sob",
+      "seconds": 11.8667,
+      "target_db": -16
+    },
+    {
+      "frame": 361,
+      "clip": "push_up",
+      "seconds": 12.0333,
+      "target_db": -26
+    },
+    {
+      "frame": 370,
+      "clip": "push_up",
+      "seconds": 12.3333,
+      "target_db": -26
+    },
+    {
+      "frame": 370,
+      "clip": "sniff",
+      "seconds": 12.3333,
+      "target_db": -17
+    },
+    {
+      "frame": 379,
+      "clip": "raise_phone",
+      "seconds": 12.6333,
+      "target_db": -18
+    },
+    {
+      "frame": 380,
+      "clip": "push_up",
+      "seconds": 12.6667,
+      "target_db": -26
+    },
+    {
+      "frame": 389,
+      "clip": "ding_1175",
+      "seconds": 12.9667,
+      "target_db": -22
+    },
+    {
+      "frame": 405,
+      "clip": "surprise",
+      "seconds": 13.5,
+      "target_db": -15
+    },
+    {
+      "frame": 418,
+      "clip": "gasp",
+      "seconds": 13.9333,
+      "target_db": -17
+    },
+    {
+      "frame": 427,
+      "clip": "push_up",
+      "seconds": 14.2333,
+      "target_db": -26
+    },
+    {
+      "frame": 430,
+      "clip": "swipe",
+      "seconds": 14.3333,
+      "target_db": -19
+    },
+    {
+      "frame": 433,
+      "clip": "push_up",
+      "seconds": 14.4333,
+      "target_db": -26
+    },
+    {
+      "frame": 439,
+      "clip": "push_up",
+      "seconds": 14.6333,
+      "target_db": -26
+    },
+    {
+      "frame": 445,
+      "clip": "push_up",
+      "seconds": 14.8333,
+      "target_db": -26
+    },
+    {
+      "frame": 451,
+      "clip": "push_up",
+      "seconds": 15.0333,
+      "target_db": -26
+    },
+    {
+      "frame": 453,
+      "clip": "giggle",
+      "seconds": 15.1,
+      "target_db": -19
+    },
+    {
+      "frame": 457,
+      "clip": "push_up",
+      "seconds": 15.2333,
+      "target_db": -26
+    },
+    {
+      "frame": 463,
+      "clip": "push_up",
+      "seconds": 15.4333,
+      "target_db": -26
+    },
+    {
+      "frame": 469,
+      "clip": "push_up",
+      "seconds": 15.6333,
+      "target_db": -26
+    },
+    {
+      "frame": 475,
+      "clip": "push_up",
+      "seconds": 15.8333,
+      "target_db": -26
+    },
+    {
+      "frame": 475,
+      "clip": "raise_phone",
+      "seconds": 15.8333,
+      "target_db": -18
+    },
+    {
+      "frame": 481,
+      "clip": "push_up",
+      "seconds": 16.0333,
+      "target_db": -26
+    },
+    {
+      "frame": 483,
+      "clip": "laugh_loud",
+      "seconds": 16.1,
+      "target_db": -19
+    },
+    {
+      "frame": 502,
+      "clip": "phone",
+      "seconds": 16.7333,
+      "target_db": -22
+    },
+    {
+      "frame": 512,
+      "clip": "wobble",
+      "seconds": 17.0667,
+      "target_db": -21
+    },
+    {
+      "frame": 531,
+      "clip": "swipe",
+      "seconds": 17.7,
+      "target_db": -18
+    },
+    {
+      "frame": 539,
+      "clip": "hit",
+      "seconds": 17.9667,
+      "target_db": -16
+    },
+    {
+      "frame": 543,
+      "clip": "startle",
+      "seconds": 18.1,
+      "target_db": -16
+    },
+    {
+      "frame": 549,
+      "clip": "fall",
+      "seconds": 18.3,
+      "target_db": -20
+    },
+    {
+      "frame": 565,
+      "clip": "drop",
+      "seconds": 18.8333,
+      "target_db": -18
+    },
+    {
+      "frame": 568,
+      "clip": "drop",
+      "seconds": 18.9333,
+      "target_db": -18
+    },
+    {
+      "frame": 575,
+      "clip": "oh",
+      "seconds": 19.1667,
+      "target_db": -17
+    },
+    {
+      "frame": 582,
+      "clip": "push_up",
+      "seconds": 19.4,
+      "target_db": -26
+    },
+    {
+      "frame": 587,
+      "clip": "wind",
+      "seconds": 19.5667,
+      "target_db": -21
+    },
+    {
+      "frame": 590,
+      "clip": "push_up",
+      "seconds": 19.6667,
+      "target_db": -26
+    },
+    {
+      "frame": 598,
+      "clip": "push_up",
+      "seconds": 19.9333,
+      "target_db": -26
+    },
+    {
+      "frame": 606,
+      "clip": "push_up",
+      "seconds": 20.2,
+      "target_db": -26
+    },
+    {
+      "frame": 614,
+      "clip": "push_up",
+      "seconds": 20.4667,
+      "target_db": -26
+    },
+    {
+      "frame": 618,
+      "clip": "sniff",
+      "seconds": 20.6,
+      "target_db": -19
+    },
+    {
+      "frame": 622,
+      "clip": "push_up",
+      "seconds": 20.7333,
+      "target_db": -26
+    },
+    {
+      "frame": 630,
+      "clip": "push_up",
+      "seconds": 21.0,
+      "target_db": -26
+    },
+    {
+      "frame": 638,
+      "clip": "push_up",
+      "seconds": 21.2667,
+      "target_db": -26
+    },
+    {
+      "frame": 643,
+      "clip": "brush",
+      "seconds": 21.4333,
+      "target_db": -21
+    },
+    {
+      "frame": 646,
+      "clip": "push_up",
+      "seconds": 21.5333,
+      "target_db": -26
+    },
+    {
+      "frame": 651,
+      "clip": "relieved",
+      "seconds": 21.7,
+      "target_db": -16
+    },
+    {
+      "frame": 663,
+      "clip": "ding_1175",
+      "seconds": 22.1,
+      "target_db": -21
+    },
+    {
+      "frame": 675,
+      "clip": "chuckle",
+      "seconds": 22.5,
+      "target_db": -18
+    },
+    {
+      "frame": 686,
+      "clip": "raise_phone",
+      "seconds": 22.8667,
+      "target_db": -19
+    },
+    {
+      "frame": 722,
+      "clip": "tap_1",
+      "seconds": 24.0667,
+      "target_db": -16
+    },
+    {
+      "frame": 722,
+      "clip": "ding_1319",
+      "seconds": 24.0667,
+      "target_db": -19
+    },
+    {
+      "frame": 752,
+      "clip": "tap_2",
+      "seconds": 25.0667,
+      "target_db": -16
+    },
+    {
+      "frame": 752,
+      "clip": "ding_1568",
+      "seconds": 25.0667,
+      "target_db": -19
+    },
+    {
+      "frame": 768,
+      "clip": "laugh_joy",
+      "seconds": 25.6,
+      "target_db": -16
+    },
+    {
+      "frame": 796,
+      "clip": "raise_phone",
+      "seconds": 26.5333,
+      "target_db": -19
+    },
+    {
+      "frame": 816,
+      "clip": "tap_1",
+      "seconds": 27.2,
+      "target_db": -16
+    },
+    {
+      "frame": 819,
+      "clip": "wind",
+      "seconds": 27.3,
+      "target_db": -20
+    },
+    {
+      "frame": 823,
+      "clip": "ding_880",
+      "seconds": 27.4333,
+      "target_db": -23
+    },
+    {
+      "frame": 830,
+      "clip": "gasp",
+      "seconds": 27.6667,
+      "target_db": -16
+    },
+    {
+      "frame": 830,
+      "clip": "ding_1046",
+      "seconds": 27.6667,
+      "target_db": -23
+    },
+    {
+      "frame": 836,
+      "clip": "ding_1175",
+      "seconds": 27.8667,
+      "target_db": -23
+    },
+    {
+      "frame": 841,
+      "clip": "ding_1319",
+      "seconds": 28.0333,
+      "target_db": -23
+    },
+    {
+      "frame": 845,
+      "clip": "ding_1568",
+      "seconds": 28.1667,
+      "target_db": -23
+    },
+    {
+      "frame": 848,
+      "clip": "count_up",
+      "seconds": 28.2667,
+      "target_db": -20
+    },
+    {
+      "frame": 885,
+      "clip": "click_run",
+      "seconds": 29.5,
+      "target_db": -14
+    },
+    {
+      "frame": 928,
+      "clip": "reveal",
+      "seconds": 30.9333,
+      "target_db": -13
+    },
+    {
+      "frame": 928,
+      "clip": "ding_2093",
+      "seconds": 30.9333,
+      "target_db": -20
+    },
+    {
+      "frame": 934,
+      "clip": "laugh_party",
+      "seconds": 31.1333,
+      "target_db": -15
+    },
+    {
+      "frame": 948,
+      "clip": "ding_1175",
+      "seconds": 31.6,
+      "target_db": -24
+    },
+    {
+      "frame": 967,
+      "clip": "ding_1263",
+      "seconds": 32.2333,
+      "target_db": -24
+    },
+    {
+      "frame": 975,
+      "clip": "shock",
+      "seconds": 32.5,
+      "target_db": -14
+    },
+    {
+      "frame": 994,
+      "clip": "gasp",
+      "seconds": 33.1333,
+      "target_db": -16
+    },
+    {
+      "frame": 1013,
+      "clip": "ding_1351",
+      "seconds": 33.7667,
+      "target_db": -24
+    },
+    {
+      "frame": 1014,
+      "clip": "bow",
+      "seconds": 33.8,
+      "target_db": -22
+    },
+    {
+      "frame": 1024,
+      "clip": "bow",
+      "seconds": 34.1333,
+      "target_db": -22
+    },
+    {
+      "frame": 1034,
+      "clip": "bow",
+      "seconds": 34.4667,
+      "target_db": -22
+    },
+    {
+      "frame": 1040,
+      "clip": "ding_1439",
+      "seconds": 34.6667,
+      "target_db": -24
+    },
+    {
+      "frame": 1044,
+      "clip": "bow",
+      "seconds": 34.8,
+      "target_db": -22
+    },
+    {
+      "frame": 1052,
+      "clip": "ding_1527",
+      "seconds": 35.0667,
+      "target_db": -24
+    },
+    {
+      "frame": 1054,
+      "clip": "bow",
+      "seconds": 35.1333,
+      "target_db": -22
+    },
+    {
+      "frame": 1062,
+      "clip": "ding_1615",
+      "seconds": 35.4,
+      "target_db": -24
+    },
+    {
+      "frame": 1064,
+      "clip": "bow",
+      "seconds": 35.4667,
+      "target_db": -22
+    },
+    {
+      "frame": 1070,
+      "clip": "ding_1703",
+      "seconds": 35.6667,
+      "target_db": -24
+    },
+    {
+      "frame": 1074,
+      "clip": "bow",
+      "seconds": 35.8,
+      "target_db": -22
+    },
+    {
+      "frame": 1077,
+      "clip": "ding_1791",
+      "seconds": 35.9,
+      "target_db": -24
+    },
+    {
+      "frame": 1083,
+      "clip": "ding_1879",
+      "seconds": 36.1,
+      "target_db": -24
+    },
+    {
+      "frame": 1086,
+      "clip": "swipe",
+      "seconds": 36.2,
+      "target_db": -19
+    },
+    {
+      "frame": 1088,
+      "clip": "ding_1967",
+      "seconds": 36.2667,
+      "target_db": -24
+    },
+    {
+      "frame": 1104,
+      "clip": "boom",
+      "seconds": 36.8,
+      "target_db": -16
+    },
+    {
+      "frame": 1104,
+      "clip": "pop",
+      "seconds": 36.8,
+      "target_db": -15
+    },
+    {
+      "frame": 1108,
+      "clip": "final_laugh",
+      "seconds": 36.9333,
+      "target_db": -14
+    }
+  ]
+}

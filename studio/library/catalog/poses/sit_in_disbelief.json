@@ -1,0 +1,24 @@
+{
+  "id": "2383fa3a-4766-486d-ac7e-f357ac92d36b",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    133,
+    145,
+    161
+  ],
+  "notes": "Look up from a seated landing. Hat on the floor.",
+  "clip": "sit_in_disbelief",
+  "performer": "Jax",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 29,
+  "anchor": [
+    -1.24,
+    0.04,
+    1.23
+  ],
+  "preview": "studio/library/motion/sit_in_disbelief.webp",
+  "data": "studio/library/motion/sit_in_disbelief.json"
+}

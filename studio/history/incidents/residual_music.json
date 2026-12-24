@@ -1,0 +1,14 @@
+{
+  "id": "BUG_010",
+  "episode": "EP01",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/library/audio.py",
+  "cause": "Separated reaction clips can retain the old backing track.",
+  "fix": "Keep stems separate and audition each reused excerpt.",
+  "check": "Replace any contaminated clip before delivery.",
+  "assets": [
+    "reaction_and_effect_library"
+  ],
+  "evidence": []
+}

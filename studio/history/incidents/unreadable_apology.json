@@ -1,0 +1,19 @@
+{
+  "id": "BUG_009",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    1087,
+    1110
+  ],
+  "source": "jax_donut/story.py",
+  "cause": "Both bows and the viewing angle obscured the apology.",
+  "fix": "Alternate the kneeling actors and preserve floor contact.",
+  "check": "Compare both phases with no floating knees.",
+  "assets": [
+    "kneel_apology_front",
+    "kneel_and_bow",
+    "opposite_bow"
+  ],
+  "evidence": []
+}

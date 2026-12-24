@@ -1,0 +1,17 @@
+{
+  "id": "BUG_001",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    1110
+  ],
+  "source": "jax_donut/story.py",
+  "cause": "Overhead view crossed the classroom ceiling.",
+  "fix": "Open the ceiling for the overhead apology shot. Measure spread before graphics.",
+  "check": "Reject any raw spread below 12. Inspect the minimum and both sides of the cut.",
+  "assets": [
+    "orbit_camera",
+    "kneel_apology_front"
+  ],
+  "evidence": []
+}

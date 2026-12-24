@@ -1,0 +1,28 @@
+{
+  "episode": "EP03",
+  "source": "studio/library/street.py",
+  "cause": "Cutting from Ace alone in the entry to the group against the television skipped the rivals' approach.",
+  "check": "Follow both rivals from inside to outside. Confirm the same doorposts remain behind Ace until he has crossed the threshold.",
+  "frames": [
+    431,
+    462,
+    490,
+    523,
+    540,
+    567,
+    590
+  ],
+  "assets": [
+    "house_front",
+    "walk_with_award"
+  ],
+  "evidence": [
+    "ep03/previous_route.jpg",
+    "ep03/review.jpg"
+  ],
+  "id": "BUG_023",
+  "status": "resolved",
+  "fix": "Use common entrance coordinates across angles and show the rivals reaching the porch before Ace enters.",
+  "opened": "2026-12-23T13:28:41+00:00",
+  "closed": "2026-12-23T13:36:16+00:00"
+}

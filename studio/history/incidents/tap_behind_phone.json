@@ -1,0 +1,25 @@
+{
+  "id": "BUG_012",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    253,
+    258,
+    262,
+    551,
+    571
+  ],
+  "source": "studio/library/actions.py",
+  "cause": "Shoulder reach ended behind the display.",
+  "fix": "Bring the inside corner to the button edge, with a small overlap.",
+  "check": "Read the label during contact and verify the count after release.",
+  "assets": [
+    "cancel_subscription",
+    "press_subscribe",
+    "reach_ten"
+  ],
+  "evidence": [
+    "reviews/tap_before.jpg",
+    "reviews/tap_after.jpg"
+  ]
+}

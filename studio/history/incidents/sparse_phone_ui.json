@@ -1,0 +1,18 @@
+{
+  "id": "BUG_008",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    36,
+    69
+  ],
+  "source": "jax_donut/art.py",
+  "cause": "Minimal phone graphics lost the channel context.",
+  "fix": "Use Studio layout with current portrait, count, analytics and thumbnail.",
+  "check": "Check long counts and the correct portrait.",
+  "assets": [
+    "studio_phone",
+    "show_subscriber_count"
+  ],
+  "evidence": []
+}

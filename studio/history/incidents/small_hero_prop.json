@@ -1,0 +1,17 @@
+{
+  "id": "BUG_005",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    635,
+    713
+  ],
+  "source": "jax_donut/story.py",
+  "cause": "The growing pastry read as a normal snack.",
+  "fix": "Grow the ring in two stages behind the family.",
+  "check": "Compare the prop to the characters and keep the glaze behind them.",
+  "assets": [
+    "giant_donut"
+  ],
+  "evidence": []
+}

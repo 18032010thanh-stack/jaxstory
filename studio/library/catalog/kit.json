@@ -1,0 +1,114 @@
+[
+  {
+    "category": "props",
+    "name": "sofa",
+    "source": "studio/library/furnishings.py",
+    "entry": "sofa",
+    "notes": "West couch and cushions. Original anchor T(-10.86,0,4.41) @ Y(90)."
+  },
+  {
+    "category": "props",
+    "name": "plant",
+    "source": "studio/library/furnishings.py",
+    "entry": "plant",
+    "notes": "Potted plant. Pass a root and scale."
+  },
+  {
+    "category": "props",
+    "name": "bookcase",
+    "source": "studio/library/furnishings.py",
+    "entry": "bookcase",
+    "notes": "Oak shelf with books and a potted plant."
+  },
+  {
+    "category": "props",
+    "name": "floor_lamp",
+    "source": "studio/library/furnishings.py",
+    "entry": "floor_lamp",
+    "notes": "Standing lamp with a luminous linen shade."
+  },
+  {
+    "category": "props",
+    "name": "rug",
+    "source": "studio/library/furnishings.py",
+    "entry": "rug",
+    "notes": "Layered oval rug. Floor anchor at the center."
+  },
+  {
+    "category": "props",
+    "name": "gift",
+    "source": "studio/library/furnishings.py",
+    "entry": "gift",
+    "notes": "Ribbon gift. Pass a center, hex color and optional tall flag."
+  },
+  {
+    "category": "props",
+    "name": "console",
+    "source": "studio/library/furnishings.py",
+    "entry": "console",
+    "notes": "TV cabinet. Use T(0,0,3.51) to center the original base."
+  },
+  {
+    "category": "props",
+    "name": "club_gate",
+    "source": "studio/library/access.py",
+    "entry": "barrier",
+    "notes": "Move the whole barrier from a base. Set angle, switch depression, status and goal."
+  },
+  {
+    "category": "props",
+    "name": "tripod",
+    "source": "studio/library/tabletop.py",
+    "entry": "tripod",
+    "notes": "Countertop camera on three supports. Pass a base transform."
+  },
+  {
+    "category": "props",
+    "name": "triple_cone",
+    "source": "studio/library/tabletop.py",
+    "entry": "cone",
+    "notes": "Ice cream cone with zero to three scoops."
+  },
+  {
+    "category": "sets",
+    "name": "west_hall",
+    "source": "studio/episodes/ep04.py",
+    "entry": "hall",
+    "notes": "School corridor. Omit occluding wall at the original side inserts."
+  },
+  {
+    "category": "sets",
+    "name": "creator_club",
+    "source": "studio/episodes/ep04_montage.py",
+    "entry": "club",
+    "notes": "Creator lounge with seating and wall sign."
+  },
+  {
+    "category": "effects",
+    "name": "sour_lips",
+    "source": "studio/episodes/ep04_montage.py",
+    "entry": "sour_mesh",
+    "notes": "Two-lip surface with a crease. Apply stages 1\u201322 to the Jax head transform."
+  },
+  {
+    "category": "expressions",
+    "name": "bracing",
+    "source": "studio/episodes/ep04.py",
+    "entry": "straight_face",
+    "notes": "Level mouth. Use while Jax holds his nerve."
+  },
+  {
+    "category": "actions",
+    "name": "open_soda",
+    "source": "studio/episodes/ep04_montage.py",
+    "entry": "soda",
+    "notes": "Shake, tab contact at 510 and foam beard. Adapt the action clock."
+  },
+  {
+    "category": "actions",
+    "name": "ice_cream_freeze",
+    "source": "studio/episodes/ep04_montage.py",
+    "entry": "freeze",
+    "notes": "Three bites, breath and shiver."
+  }
+]

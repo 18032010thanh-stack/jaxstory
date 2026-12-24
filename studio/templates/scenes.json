@@ -1,0 +1,381 @@
+{
+  "subscriber_goal": {
+    "id": "f7cc7c5d-17ce-5a17-954d-31336c4e7217",
+    "spec": "ep03v2.scenes.json",
+    "source": "subscriber_goal",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "b9b90248-498e-4a15-96c7-aae5335df6c4",
+      "a56d6975-5258-4598-9922-749fdfa0d6b5",
+      "cc7c8ca1-965b-4d30-bc8d-75a5a30d28e6"
+    ]
+  },
+  "failed_popper": {
+    "id": "f634be4d-dab3-5736-a210-5e5bfe5b4c5a",
+    "spec": "ep03v2.scenes.json",
+    "source": "failed_popper",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "b9b90248-498e-4a15-96c7-aae5335df6c4",
+      "a56d6975-5258-4598-9922-749fdfa0d6b5",
+      "cc7c8ca1-965b-4d30-bc8d-75a5a30d28e6"
+    ]
+  },
+  "rivals_laugh": {
+    "id": "f1db8c96-0385-5420-b022-1bad05486f4e",
+    "spec": "ep03v2.scenes.json",
+    "source": "rivals_laugh",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8"
+    ]
+  },
+  "mimi_phone": {
+    "id": "f050a351-de68-5829-b9b8-a96310dd3b00",
+    "spec": "ep03v2.scenes.json",
+    "source": "mimi_phone",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8"
+    ]
+  },
+  "ziggy_phone": {
+    "id": "31a1c783-352f-5ee5-b4c2-ea4bbb35422c",
+    "spec": "ep03v2.scenes.json",
+    "source": "ziggy_phone",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8"
+    ]
+  },
+  "unsubscribe": {
+    "id": "4512fa59-3bb0-5606-bace-109c08c81dc4",
+    "spec": "ep03v2.scenes.json",
+    "source": "unsubscribe",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8"
+    ]
+  },
+  "warning": {
+    "id": "cbacfb3c-3715-58c6-bb1a-ba1104ff5eb7",
+    "spec": "ep03v2.scenes.json",
+    "source": "warning",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062"
+    ]
+  },
+  "jax_cries": {
+    "id": "e3544e18-e5dd-5dab-8ea8-818f1c1d078f",
+    "spec": "ep03v2.scenes.json",
+    "source": "jax_cries",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062"
+    ]
+  },
+  "press_line": {
+    "id": "dbf39571-44b1-596c-bf81-ba8621c0e3e7",
+    "spec": "ep03v2.scenes.json",
+    "source": "press_line",
+    "assets": [
+      "b2f1cd9d-2b08-48e2-94a7-7eac8a9e7500",
+      "e54524b6-43e0-499f-8a72-fc50c2a76fd5",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "award_pose": {
+    "id": "09dc8514-10f6-53e1-994c-46c5ea1010dd",
+    "spec": "ep03v2.scenes.json",
+    "source": "award_pose",
+    "assets": [
+      "b2f1cd9d-2b08-48e2-94a7-7eac8a9e7500",
+      "e54524b6-43e0-499f-8a72-fc50c2a76fd5",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "diamond_closeup": {
+    "id": "8e80f5b5-0052-5070-b7eb-e196c997b990",
+    "spec": "ep03v2.scenes.json",
+    "source": "diamond_closeup",
+    "assets": [
+      "b2f1cd9d-2b08-48e2-94a7-7eac8a9e7500",
+      "e54524b6-43e0-499f-8a72-fc50c2a76fd5",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "street_walk": {
+    "id": "9eddf68e-07bb-5c1d-8473-58be663a76cb",
+    "spec": "ep03v2.scenes.json",
+    "source": "street_walk",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a"
+    ]
+  },
+  "doorway_view": {
+    "id": "12fd91f1-96a4-5e47-8b16-a1da9830d718",
+    "spec": "ep03v2.scenes.json",
+    "source": "doorway_view",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a"
+    ]
+  },
+  "creator_phone": {
+    "id": "d1c08cc3-82c5-59d9-ad05-b23d034099f5",
+    "spec": "ep03v2.scenes.json",
+    "source": "creator_phone",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a"
+    ]
+  },
+  "rivals_turn": {
+    "id": "01f79817-3326-50af-b7f5-671773f92100",
+    "spec": "ep03v2.scenes.json",
+    "source": "rivals_turn",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "run_to_door": {
+    "id": "d1ef67c6-9780-540c-b17e-da8d246905e0",
+    "spec": "ep03v2.scenes.json",
+    "source": "run_to_door",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a"
+    ]
+  },
+  "raise_phones": {
+    "id": "92c30a2c-885c-59d4-965b-92fbf6fa1719",
+    "spec": "ep03v2.scenes.json",
+    "source": "raise_phones",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a"
+    ]
+  },
+  "shake_head": {
+    "id": "3961b2b2-170c-5c71-8e73-7ed38f92a125",
+    "spec": "ep03v2.scenes.json",
+    "source": "shake_head",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "fdbad5c1-d2c5-4110-b22a-7c4e5fbf4f7b",
+      "c0455cf6-b3fd-437e-b48b-1514b3ca8fd2"
+    ]
+  },
+  "dropped_phones": {
+    "id": "f97bec30-8682-5803-936c-3a7bd69ff342",
+    "spec": "ep03v2.scenes.json",
+    "source": "dropped_phones",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "fdbad5c1-d2c5-4110-b22a-7c4e5fbf4f7b",
+      "c0455cf6-b3fd-437e-b48b-1514b3ca8fd2"
+    ]
+  },
+  "enter_house": {
+    "id": "c71a9db6-f81c-5604-bec7-fa22e33cb0bd",
+    "spec": "ep03v2.scenes.json",
+    "source": "enter_house",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "290366d8-4dc6-49f5-9cee-7eea13d3d53c",
+      "70cd693a-2043-42b6-a29f-b66b70c7eaf8",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "297df1f5-a0f7-4fa2-b225-59b6b37d63b0",
+      "f3107399-dfe2-4426-a2f6-68ef36ceec1a",
+      "fdbad5c1-d2c5-4110-b22a-7c4e5fbf4f7b",
+      "c0455cf6-b3fd-437e-b48b-1514b3ca8fd2"
+    ]
+  },
+  "approach_jax": {
+    "id": "4c9a42dc-a94b-5a4b-a467-055e6926a811",
+    "spec": "ep03v2.scenes.json",
+    "source": "approach_jax",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "stand_up": {
+    "id": "09713aa4-e88e-594b-8eaa-a73983c65e5b",
+    "spec": "ep03v2.scenes.json",
+    "source": "stand_up",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "theo_reacts": {
+    "id": "77669559-bc66-5ad4-8325-54990a5d54f4",
+    "spec": "ep03v2.scenes.json",
+    "source": "theo_reacts",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "theo_subscribes": {
+    "id": "a357bdda-ac8f-5615-8f31-0ae7eb50316d",
+    "spec": "ep03v2.scenes.json",
+    "source": "theo_subscribes",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "f695700a-74d4-49bd-b632-5559633d0cd9"
+    ]
+  },
+  "ace_subscribes": {
+    "id": "f97f4a3f-1810-591f-85e6-e26da498842b",
+    "spec": "ep03v2.scenes.json",
+    "source": "ace_subscribes",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "f695700a-74d4-49bd-b632-5559633d0cd9"
+    ]
+  },
+  "victory_jump": {
+    "id": "bdf68329-3a37-5cb3-bc17-c92e295aacb1",
+    "spec": "ep03v2.scenes.json",
+    "source": "victory_jump",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "share_channel": {
+    "id": "cd4e0dcf-ebc2-5456-897a-cda055a776c9",
+    "spec": "ep03v2.scenes.json",
+    "source": "share_channel",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "10c0dbb0-f774-49d4-9117-0ff44fe68d12"
+    ]
+  },
+  "jax_waits": {
+    "id": "53144e90-bd9d-5870-94b6-a5ade88995da",
+    "spec": "ep03v2.scenes.json",
+    "source": "jax_waits",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003"
+    ]
+  },
+  "subscribe_loading": {
+    "id": "9596f4cc-c96a-50f1-a2ab-b98610ae64e9",
+    "spec": "ep03v2.scenes.json",
+    "source": "subscribe_loading",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "d4bbfda3-7719-41a3-8e53-ca1407ddd7e8",
+      "ca6e1009-0c7b-4233-a0f6-af7f4f05abd6",
+      "43f575ed-7b1e-4aca-9dcd-d6cbf7792b49"
+    ]
+  },
+  "live_reveal": {
+    "id": "48aab47a-a75d-5d11-98eb-c10e7a147780",
+    "spec": "ep03v2.scenes.json",
+    "source": "live_reveal",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "7d247ce5-b319-42f8-b9a1-547604a3e33c"
+    ]
+  },
+  "rivals_shocked": {
+    "id": "686c39d6-6873-58cd-adcb-d740afcddb79",
+    "spec": "ep03v2.scenes.json",
+    "source": "rivals_shocked",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "7d247ce5-b319-42f8-b9a1-547604a3e33c"
+    ]
+  },
+  "apology_bow": {
+    "id": "96c8cb90-4cc9-5ad3-840d-28fb626ae422",
+    "spec": "ep03v2.scenes.json",
+    "source": "apology_bow",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "4ba572ce-9de3-45ba-b334-ee77e2515b2c",
+      "d15edc8e-dee0-4688-8ee5-806e0d4f4003",
+      "7d247ce5-b319-42f8-b9a1-547604a3e33c",
+      "8b219fe5-1e71-4c1f-bd69-fbb6cb52c672"
+    ]
+  },
+  "popper_finale": {
+    "id": "183be209-6820-5692-bb38-0336aeaea7c3",
+    "spec": "ep03v2.scenes.json",
+    "source": "popper_finale",
+    "assets": [
+      "074abf30-7307-411b-9076-e1dd2eaf0062",
+      "7d247ce5-b319-42f8-b9a1-547604a3e33c",
+      "eaad549d-5ae8-4397-bcc5-ca69b517c3fe",
+      "095fb278-1fea-4445-8e29-f08e1e86afcf"
+    ]
+  }
+}
