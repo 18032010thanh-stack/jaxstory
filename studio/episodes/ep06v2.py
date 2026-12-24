@@ -60,8 +60,8 @@ def plaza(f):
         lit_sign(a@T(0,5.17,1.05),3.5,.87,['BLOOM','STUDIO','CAFE'][i%3],'25344c')
     for i in range(-3,4):
         x=i*6.9
-        kit('building-a',T(x,0,18)@Y(180)@S(6.8,7+i%3,6.8))
-        a=T(x,0,13)@Y(180)
+        kit('building-a',T(x,0,21)@Y(180)@S(6.8,7+i%3,6.8))
+        a=T(x,0,16)@Y(180)
         box(a@T(0,3,0),6.84,6,2,['ffc092','f69a76','f9d98c'][i%3])
         for j in (-1,0,1):
             box(a@T(j*2,2,1),1.85,3.64,.08,'1c3651')
@@ -97,7 +97,7 @@ def artwork(f):
     cut=(166,213,1114,1040)
     base.paste(im.crop(cut),(cut[0]+128,cut[1]+128))
     if f>=325:
-        x=round(1536*(.30*phase(f,325,377)+.32*phase(f,377,425)+.38*phase(f,472,532)))
+        x=round(1536*(.36*phase(f,325,377)+.25*phase(f,377,425)+.39*phase(f,472,532)))
         mask=Image.new('L',base.size)
         p=ImageDraw.Draw(mask)
         p.polygon([(0,0)]+[(x+int(35*sin(y*33)),y) for y in range(0,1550,8)]+[(0,1536)],255)
@@ -138,10 +138,10 @@ def pose(i,f):
     skid=phase(f,784,817+delay)
     step=sin((f-582)*.34+i*pi)*min(1,1.45*(1-walk))
     lean=sin(f*.93+i)*flinch*(1-fall)
-    x=(-4.36 if not i else .42)+s*(-.38*walk-.51*grab+.38*fall)
+    x=(-4.17 if not i else .38)+s*(-.38*walk-.32*grab+.40*fall)
     z=9.32-(5.51 if i else 5.03)*walk+.96*spring+1.12*back+.69*skid
     # Pivot about the heels, then settle the shoulder blades onto the pavement.
-    twist=-s*(4+22*grab+10*fall)
+    twist=-s*(4+9*grab+10*fall)
     turn=Y(180)@T(x,0,-z)@Y(twist)
     lift=.14*abs(step)+air*(.88 if i else .57)+.14*abs(sin(back*3*pi))
     a=88*fall+air*11+flinch*(1-fall)*(3.5+1.7*lean)
@@ -157,14 +157,14 @@ def duo(f):
         if panic>0:mood=fright('shriek' if panic>.21 and fall<.87 else 'alarm')
         if fall>.96 and f>826:mood='panic'
         glance=phase(f,642,674)
-        head=9+20*glance+6*sin(f*.33)*(1-glance)-panic*34+8*abs(tremble)+fall*38
+        head=9+12*glance+6*sin(f*.33)*(1-glance)-panic*34+8*abs(tremble)+fall*38
         nod=39*sin(f*.51+i)*panic*(1-fall)
         arms=[21+23*k,21-23*k]
         for j in range(2):
             arms[j]+=panic*(104+(-1)**j*nod+20*air-68*fall)+glance*(1-panic)*(27 if j==i else 3)
         poses={}
         if grab:
-            poses[1-i]=arm(m,-s,arms[1-i]*(1-grab)+86*grab,27*grab)
+            poses[1-i]=arm(m,-s,arms[1-i]*(1-grab)+86*grab,8*grab)
         leg=30*k+(1-fall)*panic*(s*air*42+32*sin(4*pi*back))+fall*13*sin(.45*f)
         actor('ab'[i],m,mood,sit=False,nod=head,turn=-s*(7+21*grab)+4*tremble,
               roll=4*tremble+air*s*9,leg=leg,arms=arms,arm_pose=poses,
@@ -207,6 +207,32 @@ def return_shot(f):
     u=phase(f,582,653)
     camera((1.83,3.33,9.32-5.34*u),8.46-.36*u,180,4,0,.74)
 
+def stand():
+    # Single phone on the far side of the square, facing the returning pair.
+    mark=Y(180)@T(0,v1.EY,v1.EZ)@X(-v1.ANGLE)
+    phone(mark,mode='off',w=1.34)
+    for i in range(3):
+        a=2*pi*i/3
+        link((0,2.5,-v1.EZ),(1.22*sin(a),.03,-v1.EZ+1.22*cos(a)),.061,'26243b')
+    cyl(T(0,(v1.EY+1.43)/2,-v1.EZ),.138,v1.EY-3.57,.138,'262337')
+    box(mark@T(0,-1.25,0),1.31,.27,.29,'141629')
+    link((0,v1.EY-1.15,-v1.EZ),point(mark,0,-1.22,0),.094,'212735')
+    ball(mark@T(.34,1.04,-.105),.073,.073,.056,'ff3030')
+    return mark
+
+def setup_camera(f,u):
+    stand()
+    if f<325:
+        camera((0,v1.EY-.24,-v1.EZ),3.41-.85*u,0,-18,0,.85)
+    elif f<472:
+        a=sin(f*.48)*(1-u)
+        m=Y(180)@T(-2.34,3.07+.17*abs(a),3.5+5.87*u)@Y(15+86*u)
+        actor('j',m,'wow',leg=31*a,arms=(22-52*a,22+52*a),sit=False,nod=-18*u)
+        camera((1.61,3.21+u,-5.84-3.16*u),6.3-1.25*u,83,10,0,.91)
+    else:
+        actor('j',Y(180)@T(-2.32,3.04,9.91)@Y(128+33*u),'smile',turn=-18+31*u,nod=-22+17*u,sit=False,arms=(30,97+44*sin(u*8)))
+        camera((1.23,4.78,-9.71),4.96-1.46*u,-2,5,0,.72)
+
 def phone_shot(f,u):
     plaza(f)
     return_shot(f)
@@ -219,12 +245,9 @@ def phone_shot(f,u):
     texture('screen62',im)
     plaza(f)
     duo(f)
-    # Film from the far end, opposite the incoming foot.
-    mark=Y(180)@T(0,v1.EY,v1.EZ)@X(-v1.ANGLE)
-    phone(mark,mode='off',w=1.34)
-    cyl(T(0,2.75,-v1.EZ),.14,5.5,.14,'202234')
+    mark=stand()
     flat(mark@T(0,0,.061),1.24,2.405,'screen62')
-    actor('j',Y(180)@T(-2.17,3.05,8.92),'smile',nod=-16,sit=False,arms=(10,118+7*sin(.19*f)))
+    actor('j',Y(180)@T(-2.04,3.05,8.62)@Y(33),'smile',turn=-9,nod=-12,sit=False,arms=(10,27+9*sin(.19*f)))
     camera((1.14*(1-u),v1.EY-1.02*(1-u),-v1.EZ),4.73-3.36*u,180+6*(1-u),21+11*u,0,.72)
 
 def revelation(f,u):
@@ -239,7 +262,7 @@ def revelation(f,u):
     sparrow(q,f*.43)
     for j,c in enumerate(['ffeebd','ff876a','8ad8ff','fffefa']):
         cyl(T(.78+j*.23,.053,-3.85+.095*sin(j*7))@Y(18+j*5)@X(90),.103,.63,.103,c)
-    camera((0,1.04,-.67),8.98+.33*u,85,13,0,.72)
+    camera((0,1.04,-.67),9.04+.40*u,85,13,0,.72)
 
 def frame(f):
     i=bisect_right(CUTS,f)-1
@@ -249,21 +272,22 @@ def frame(f):
         return render()
     plaza(f)
     if f<162:v1.opening(f,u)
-    elif f<325:v1.loss(f,u)
+    elif f<303:v1.loss(f,u)
+    elif f<325 or 425<=f<472 or 533<=f<582:setup_camera(f,u)
     elif f<582:
         v1.paintwork(f,u)
         if f<377:camera((-.81,.43,-.52),6.85-1.92*u,5,63,0,.78)
     elif f<627:return_shot(f)
     elif f<682:shoe(f)
-    elif f<705:sight(1.08+.12*u,6.04-.41*phase(f,682,705))
+    elif f<705:sight(1.08+.12*u,5.98-.62*phase(f,682,705))
     elif f<737:shoe(f)
     elif f<766:
         duo(f)
-        camera((1.91,4.52+.43*u,4.28),6.46-.92*u,179,1+6*u,-2,.73)
+        camera((1.88,4.49+.86*u,4.28),6.02-.43*u,179,10+5*u,-2,.73)
     elif f<836:
         duo(f)
         k=phase(f,766,818)
-        camera((1.91,3.86-2.28*k,4.97+3.87*k),7.56+2.86*k,180+6*k,6+31*k,0,.89)
+        camera((1.88,3.86-2.28*k,4.97+3.87*k),7.56+2.86*k,180+6*k,6+31*k,0,.89)
     elif f<882:revelation(f,u)
     elif f<912:v1.ending(f+223,u)
     elif f<1003:
