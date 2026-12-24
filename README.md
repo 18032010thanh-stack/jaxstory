@@ -12,8 +12,9 @@ Use the persistent `render/studio` branch for builds. The library and approved h
 
 ## Prior studio reviews
 
-The owner selected EP05 V1. EP06 and EP07 are on editorial hold. The following exports are historical.
+The owner selected EP05 V1. EP06 V1 and EP07 V1 remain on editorial hold. See the new V2 cuts and older exports below.
 
+- [EP06 V2 · The Last Finisher](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/bb90e22f69bf228ae60e36e4d46b5a447f035396/JAX-EP06-V2-The-Last-Finisher-1080p.mp4) · [36 s · Studio review](studio/history/ep06_v2/README.md) · [Shots](studio/episodes/ep06v2.scenes.json)
 - [EP07 V1 · Mute Me](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9341856d443433c256ecd6326dc8af4ee812fae7/JAX-EP07-Mute-Me-1080p.mp4) · [25 s](studio/history/ep07_v1/README.md) · [Shots](studio/episodes/ep07.scenes.json)
 - [EP06 V1 · Unicone](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/189cc7d281b021669a5cb4b66a33fe7d315b70de/JAX-EP06-Unicone-1080p.mp4) · [20.4 s](studio/history/ep06_v1/README.md) · [Shots](studio/episodes/ep06.scenes.json)
 - [EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
