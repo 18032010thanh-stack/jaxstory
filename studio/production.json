@@ -645,6 +645,42 @@
           "step": "prepare",
           "previous": "e5fb1c058811ddfe8d38b6f098e5e79e672cfc082eca11b5ecf1438a3b252d92",
           "seal": "41f8bfc91a4ebc7e3e6678872a37f7db1442b597fbf572c1400626538cbca957"
+        },
+        {
+          "picture": "883cfb6334c8f1ec9c8c61c93f17e386e2e94adb1844cf9f7cfcdc2a4c9ca07b",
+          "runs": [
+            51600058124,
+            51600565277,
+            51600812357
+          ],
+          "shots": [
+            "almost",
+            "awake",
+            "breakout",
+            "choice",
+            "discover",
+            "hug",
+            "live",
+            "look",
+            "one_bite",
+            "orange",
+            "peel",
+            "quiet",
+            "ring",
+            "safe",
+            "splat",
+            "still",
+            "stir",
+            "subscribe_loading",
+            "threshold",
+            "tower",
+            "uncover",
+            "zero"
+          ],
+          "notes": "Reviewed all 22 shots. Tilted over the falling parcel, kept the phone and bell in view during the lift, and hid sleeping limbs beneath the duvet. Rechecked the orange catch, bite, stirring, rescue, pancake, rising count, morning shake and hug.",
+          "step": "preview",
+          "previous": "46ea59626bdd1e8a808d55249776b7d2b06b8077d4ae41ad7f6e039d2f1db923",
+          "seal": "58add5fb194964e5736987f3f81018690378f339b670308527cf4c0398a56af6"
         }
       ]
     }
