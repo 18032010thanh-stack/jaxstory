@@ -2,7 +2,7 @@ from episodes.ep07v2 import *
 
 def verify():
     x0=push(0)[0]
-    hand=limb(T(2.45,3,.23),0,88,85)
+    hand=limb(T(1.34,3,1.57)@Y(-70),0,88,-15)
     tip=(hand@T(0,-1,0))[0,3]
     assert abs(tip-(x0+2))<.12
     assert push(8)[0]<x0-.99

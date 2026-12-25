@@ -26,5 +26,5 @@ def check(root):
     assert all(a<b for a,b in zip(counts,counts[1:])) and counts[0]<1000000<counts[-1]
     assert {(0,'bump'),(4,'rattle'),(49,'scrape'),(300,'note'),(572,'clink'),(984,'desk')} <= {(c['frame'],c['clip']) for c in cues}
     assert min(v for f,v in audio['sections'])>-45
-    print('EP07',END/30,'seconds',len(cues),'cues',counts[-1],'subscribers')
+    print('EP07 V2',END/30,'seconds',len(cues),'cues',counts[-1],'subscribers')
 if __name__=='__main__':check(Path(sys.argv[1]))

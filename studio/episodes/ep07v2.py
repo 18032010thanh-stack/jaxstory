@@ -36,9 +36,9 @@ def lunch_line(f,u):
     actor('a',a,'laugh' if f>52 else 'smile',turn=-28+36*pull-43*between(f,67,79),
           nod=11+6*sin(.3*f),sit=False,arm_pose={1:limb(a,1,21+49*pull,10)},leg=18*sin(f*.32)*sin(pi*between(f,49,75)))
     withdraw=between(f,8,29)
-    b=T(2.45-1.01*between(f,0,8)+2.19*withdraw,3,.23)
-    arm=limb(b,0,88-56*withdraw,85-45*withdraw)
-    actor('b',b,'laugh' if f>5 else 'smile',turn=-39,nod=6*sin(.38*f),sit=False,
+    b=T(1.34-1.10*between(f,0,8)+3.35*withdraw,3,1.57-1.47*withdraw)@Y(-70+31*withdraw)
+    arm=limb(b,0,88-56*withdraw,-15+12*withdraw)
+    actor('b',b,'laugh' if f>5 else 'smile',turn=32-27*withdraw,nod=6*sin(.38*f),sit=False,
           arm_pose={0:arm},arms=(0,19+37*withdraw),leg=13*sin(f*.31)*(1-withdraw))
     jx,roll=push(f)
     j=T(jx,3-.18*sin(pi*between(f,0,27)),.38)@Z(roll)
@@ -49,11 +49,11 @@ def lunch_line(f,u):
     base=j@T(0,.4,1.33)
     held_meal(base,wobble)
     if f<23:
-        camera((-.66,3.87,.7),7.59+.94*u,-3,7,-3*sin(pi*u),.8)
+        camera((-.74-.69*u,3.76,.7),7.94+.86*u,-9,12,-3*sin(pi*u),.8)
     elif f<44:
         camera((jx,3.72,1.71),4.34-.45*u,-6,21,1.2*sin(pi*u),.73)
     else:
-        camera((-.44,3.19,-.13),9.53-.44*u,-31,29,0,.85)
+        camera((-.41,3.06,-.26),9.27-.32*u,-24,35,0,.85)
 
 def compare(f,u):
     room07()
@@ -68,8 +68,8 @@ def compare(f,u):
         # Set the lunch down before checking the channel.
         desk(0,2)
         tray(T(0,2.52,1.89))
-        p=raise_phone('j',T(0,3,0),f/30,0,1,'sad',mode='stats')
-        camera(p[:3,3],1.38-.11*u,1,8,0,.68)
+        p=raise_phone('j',T(0,3.44,0),f/30,0,1,'sad',mode='stats')
+        camera(p[:3,3]+np.array([0,.25,0]),1.26-.12*u,1,14,0,.68)
 
 def solo(f,u):
     lunch()
@@ -141,12 +141,14 @@ def live(f):
     txt(110,660,'Lunch together' if f>=418 else 'Lunch alone',19,'#c0cddd',False)
     host=325<=f<418
     ok=621<=f<644 or 682<=f<697 or f>=734
-    if host:
+    if f>=750:
+        chip(d,312,609,209,62,'#273750','Live stats',24)
+    elif host:
         chip(d,318,611,194,58,'#303847','End stream',22)
     else:
         chip(d,312,609,209,62,'#185d56' if ok else '#f12848','Subscribed' if ok else 'Subscribe',24)
     d.line((0,694,540,694),'#343f50',2)
-    txt(25,732,'Live chat',28)
+    txt(25,732,'Live chat' if f<750 else 'Channel',28)
     txt(491,732,'×',37)
     if f<LOAD:
         if f>=331:
@@ -156,19 +158,26 @@ def live(f):
             avatar(pic,name,77,y+18,43)
             txt(144,y-7,name,25,'#6addff')
             txt(144,y+46,comment,37 if len(comment)<16 else 34)
-        elif f>=293:
+        elif 293<=f<300:
             avatar(pic,'Ben',72,849,39)
             txt(135,818,'Ben',24,'#79ddeb')
             txt(135,865,'I eat alone too.',37)
         else:txt(28,833,'Welcome to live chat!',26,'#a9b8ce',False)
         line='Chat...' if f<266 or f>=293 else 'I eat alone too.'[:max(1,int((f-264)*.85))]
-        if 720<=f<750:line='Everyone’s welcome!'
+        if 720<=f<750:
+            avatar(pic,'Jax',52,976,27)
+            txt(95,976,'Everyone’s welcome!',30,'#80ffe1')
+            return pic
         d.rounded_rectangle((18,948,458,1020),34,'#263246')
         txt(42,982,line,26,'#eff5ff',False)
         d.polygon(((476,957),(526,982),(476,1008),(485,982)),'#57c7ff')
     else:
         n,pct=screens(f)
         if f<REVEAL:
+            avatar(pic,'Ben',62,864,35)
+            avatar(pic,'Theo',116,864,35)
+            avatar(pic,'Jax',170,864,35)
+            txt(239,864,'Lunch club',31,'#80ffe1')
             for rad in range(172,132,-4):
                 glow=int((172-rad)*3.8)
                 d.ellipse((270-rad,390-rad,270+rad,390+rad),outline=(glow//3,glow,85+glow),width=5)
@@ -186,7 +195,7 @@ def player(f,u):
     # Move in from a real handset to the live view. Keep the host and sender distinct.
     scale=1.03+.08*u if f<300 else 1.02+.075*u
     if f>=LOAD:scale=1.04+.04*between(f,750,882)+.003*sin(f*.09)
-    if 325<=f<384:scale=1.03+.18*u
+    if 325<=f<384:scale=1.02+.11*u
     w=int(880*scale)
     h=round(w*1040/540)
     dx=(1080-w)//2
@@ -212,31 +221,31 @@ def contact_phone(f,u):
     flat(p@T(0,0,.045),.918,1.768,key)
     if f<600:
         t=between(f,556,572)-between(f,574,594)
-        a=limb(m,0,119,26+11*t,.51+.79*t)
-        center=palm(a)+np.array([.21,.04,.62])
-        can(T(*center)@T(0,-.45,0)@Z(-9))
-        actor('k',m,'happy',nod=6,arm_pose={0:a},arms=(0,74))
-        camera((.04,3.82,3.07),1.98-.39*u,196,6,0,.91)
+        a=limb(m,1,117,12+6*t,.32+1.18*t)
+        center=palm(a)+np.array([-.59,.19,.11])
+        can(T(*center)@Z(6)@T(0,-.45,0))
+        actor('k',m,'happy',nod=6,arm_pose={1:a},arms=(74,0))
+        camera((.24,3.86,3.07),2.04-.47*u,200,7,0,.93)
     else:
         t=between(f,605,621)-between(f,622,632)
-        a=limb(m,0,105,35*t,.18+1.2*t)
+        a=limb(m,0,95,47*t,.12+1.45*t)
         actor('k',m,'smile',nod=8,arm_pose={0:a},arms=(0,75))
-        camera((.14,3.6,3.07),1.48-.23*u,181,8,0,.83)
+        camera((.14,3.6,3.07),1.48-.23*u,172,8,0,.83)
 
 def ben(f,u):
     kitchen()
     m=T(0,2.59,0)
-    tray(T(0,2.52,1.78),drink=f<524)
+    tray(T(0,2.52,1.78)@Y(180),drink=f<524)
     phone(stand(.14,3.07),mode='off')
     if f<266:
         actor('k',m,'sad' if u<.6 else 'wow',turn=9,nod=13+3*sin(.21*f),arms=(79,78))
         camera((0,3.59,.98),5.73-.91*u,-28,14,0,.76)
     else:
         t=between(f,524,544)
-        a=limb(m,0,90+29*t,14+12*t,.51*t)
-        can(T(*(palm(a)+np.array([.21*t,-.53+.12*t,.62])))@Z(-9*t))
-        actor('k',m,'wow' if f<533 else 'laugh',turn=6,nod=8-13*t+4*sin(.32*f),arms=(0,74+54*t),arm_pose={0:a})
-        camera((0,3.86,.75),4.76-.92*u,-26,9,0,.7)
+        a=limb(m,1,90+27*t,14-2*t,.32*t)
+        can(T(*(palm(a)+np.array([-.59*t,-.53+.27*t,.62-.51*t])))@Z(6*t))
+        actor('k',m,'wow' if f<533 else 'laugh',turn=6,nod=8-13*t+4*sin(.32*f),arms=(74+54*t,0),arm_pose={1:a})
+        camera((0,3.86,.75),4.76-.44*u,-13,12,0,.7)
 
 # The centre pair stay fixed. Each new desk joins on the short edge.
 def gap(f,i):
