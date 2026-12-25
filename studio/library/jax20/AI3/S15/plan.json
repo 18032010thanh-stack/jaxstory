@@ -8,14 +8,14 @@
   "cameras": {
     "study": {
       "at": [
-        0,
-        3.35,
-        1.2
+        -0.02,
+        3.5,
+        1.1
       ],
-      "width": 7.55,
-      "yaw": -9,
-      "elev": 28,
-      "lens": 0.5,
+      "width": 8.68,
+      "yaw": -10,
+      "elev": 26,
+      "lens": 0.58,
       "reason": "Separate staff sample and fresh practice plate across the guard."
     },
     "reverse": {
@@ -32,14 +32,14 @@
     },
     "shove": {
       "at": [
-        -5.45,
-        2.99,
-        -3.97
+        -4.63,
+        3.28,
+        -3.71
       ],
-      "width": 10,
-      "yaw": -96,
-      "elev": 12,
-      "lens": 0.5,
+      "width": 10.8,
+      "yaw": -111,
+      "elev": 14,
+      "lens": 0.75,
       "reason": "Follow the hand toward the sliding cake box."
     },
     "trace": {

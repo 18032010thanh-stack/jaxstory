@@ -338,7 +338,7 @@
         "fan5"
       ],
       "anchors": "chest paper",
-      "check": "tear 561..569"
+      "check": "tear 561..566"
     },
     {
       "frame": 563,
@@ -376,7 +376,7 @@
   "effects": [
     {
       "id": "paper",
-      "control": "sag .071 at rest, release 561..569"
+      "control": "sag .071 at rest, release 561..566"
     },
     {
       "id": "stand",

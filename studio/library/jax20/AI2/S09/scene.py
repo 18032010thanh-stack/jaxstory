@@ -2,7 +2,7 @@
 from ..common.core import *
 from ..common.social import PHONE,phone,layout
 CAM={
- 'edge':cam((-.34,3.18,2.06),5.94,-8,6,'Low three-quarter view across rim gap and lit palm.',.41),
+ 'edge':cam((-0.17, 3.74, 2.06),7.5,-3,9,'Low three-quarter view across rim gap and lit palm.',0.54),
  'top':cam((-.35,3.32,2),5.45,55,51,'Compare the two docking cells. Axial air gap foreshortens.'),
  'rule':cam((0,3.9,0),15.5,0,8,'Read the rule, stop pin and right-hand record before play.'),
  'phone':PHONE}
@@ -104,6 +104,7 @@ def booth(g,f,s):
         for j in range(3):
             g.desk(x,-1,4.8,2.5+j*1.8,1.3)
             for i in range(3): g.box(T(x+(i-1)*1.2,2.91+j*1.8,-1),1.02,.8,1.1,(red,gold,mint)[i])
+    g.box(T(0,7,-6),30,17,.3,'345465')
     g.cyl(T(0,9,-1),14,.72,6,'edaf63')
     g.box(T(0,6.57,-4),9,3.17,.4,ink)
     g.plaque(T(0,7.46,-3.78),8.8,.92,'SPIN  /  USE ONE HAND',gold,ink)

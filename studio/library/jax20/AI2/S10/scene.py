@@ -7,7 +7,7 @@ CAM={
  'lobby':cam((0,4.1,-2),24,2,9,'The same stop, two o clock, empty seats and TV.'),
  'ask':cam((4,3.94,-6.5),11.7,-20,8,'Schedule and manager nod, before the screen lights.'),
  'team':cam((0,3.9,-6),20,0,4,'Camera at the entrance, supporters only.'),
- 'window':cam((0,4.6,-5.8),23.8,0,0,'Inside the return bus. Frame rail, stop and four raised scarves.',.96),
+ 'window':cam((0.85, 4.42, -5.8),25.1,3,0,'Inside the return bus. Frame rail, stop and four raised scarves.',0.97),
  'post':cam((0,4,-6),21,32,7,'Control across the right jamb.'),
  'phone':PHONE}
 PREVIEW=(1031,'window')
@@ -37,9 +37,9 @@ def state(f):
         people['a']=pose('a',-4,7,face='cool')
     if f<120 or f>=900:
         a=phase(f,46,92) if f<120 else 0
-        people['b']=pose('b',key(f,(0,6.8),(56,2.2),(900,3.66)),11.51,180,
+        people['b']=pose('b',key(f,(0,6.8),(56,2.2),(900,3.31)),11.51,180,
                          'cool' if f<120 else 'wow' if f<993 else 'smile',
-                         (91*a,91*a),turn=0 if f<120 else 41,nod=3,leg=walk(f,0,56),sit=phase(f,47,65) if f<120 else 0,y=3-.94*phase(f,47,65) if f<120 else 3)
+                         (91*a,91*a),turn=0 if f<120 else 63,nod=3,leg=walk(f,0,56),sit=phase(f,47,65) if f<120 else 0,y=3-.94*phase(f,47,65) if f<120 else 3)
     if f<120:
         people['staff']=pose('c',6,7,180,arms=(90,0))
     if 120<=f<600 or f>=900:
@@ -87,6 +87,7 @@ def cloth(g,p,u):
 
 def bus(g,f,s):
     g.box(T(0,-.16,14.5),30,.33,10,'27354b')
+    g.box(T(0,9.2,14),29,.42,10,'29415a')
     for x in (-10,-5.55,5.55,10):
         g.box(T(x,4,10),.32,8,.34,ink)
     for y,h in [(1.03,2.05),(8.44,1.1)]:

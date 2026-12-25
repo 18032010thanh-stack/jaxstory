@@ -8,14 +8,14 @@
   "cameras": {
     "study": {
       "at": [
-        0.23,
-        3.23,
+        0.28,
+        3.38,
         0
       ],
-      "width": 8.75,
+      "width": 10.18,
       "yaw": 2,
-      "elev": 18,
-      "lens": 0.5,
+      "elev": 16,
+      "lens": 0.53,
       "reason": "Separate the board, locked indicator and child."
     },
     "reverse": {
@@ -32,14 +32,14 @@
     },
     "shove": {
       "at": [
-        -2.3,
-        3.77,
-        0.4
+        -2.72,
+        3.51,
+        0.21
       ],
-      "width": 10.7,
-      "yaw": -58,
-      "elev": -7,
-      "lens": 0.5,
+      "width": 9.36,
+      "yaw": -65,
+      "elev": -3,
+      "lens": 0.71,
       "reason": "Low angle for the ball leaving the guide."
     },
     "guide": {

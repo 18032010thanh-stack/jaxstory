@@ -79,7 +79,7 @@ def booth(f):
             box(sp@T(-.31+.206*j,-.861,.478),.154,.085,.052,'5bff96' if led and j<3+sin(.49*f) else '4a6161','',1)
     return led
 
-def studio(f, *, clean=False):
+def studio(f, *, clean=True):
     led=booth(f)
     q=slider(f)
     film(T(-1.94,5.62,-4.17),loop(f),422<=f<561)
@@ -92,7 +92,7 @@ def studio(f, *, clean=False):
         box(T(-.64,2.618,1.415),1.13,.236,.89,INK)
         label(T(-.64,2.658,1.881),'PLAY',1.04,.27,TEAL if not led else '226c4a')
         box(T(.6,2.625,1.55),1.29,.5,.36,INK)
-        label(T(.6,2.75,1.74),'PLAY' if not led else 'ON AIR',1.16,.4,INK if not led else '00865d')
+        label(T(.6,2.67,1.74),'PLAY' if not led else 'ON AIR',1.16,.4,INK if not led else '00865d')
         pad=T(-.64,2.888-.065*down,1.415)
     else:
         pad=T(-.64,2.62-.065*down,1.415)@X(-28)
@@ -152,7 +152,7 @@ def studio(f, *, clean=False):
         person('b',b,'panic' if 815<=f<865 else 'wow',zippt,{0:mix(zippt+[.19,0,-.43],pt(b,-1.49,.21,1.38),t(f,814,828))} if 810<=f<=836 else None,roll=11*t(f,814,821))
     return {'play':play,'zip':zippt,'led':[.75,3.37,-1.56],'jaw':[-.37,5.76,-3.83]}
 
-def compose(frame,camera_id='auto', *, clean=False):
+def compose(frame,camera_id='auto', *, clean=True):
     f=frame
     view(__file__,f,camera_id)
     if 600<=f<780:

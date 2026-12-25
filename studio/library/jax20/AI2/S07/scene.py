@@ -2,7 +2,7 @@
 from ..common.core import *
 from ..common.social import PHONE,phone,layout
 CAM={
- 'line':cam((-4.7,3.55,2.6),19.7,0,12,'Locked both trials. The starter is left of the painted lane.',.4),
+ 'line':cam((-4.65, 3.03, 2.1),16.7,12,17,'Locked both trials. The starter is left of the painted lane.',0.52),
  'reverse':cam((-3.5,3.6,2),16.5,77,3,'Control looking across the near sprinter.'),
  'aid':cam((-.4,4,0),5.5,-38,6,'On request, see the aid and pointing hand.'),
  'phone':PHONE}
@@ -62,6 +62,13 @@ def state(f):
 
 def field(g,f):
     g.box(T(4,-.18,4),55,.3,75,'539865')
+    # Keep the sight line open between Ben's start mark and Jax's flag.
+    for i in range(4):
+        g.box(T(1,1.07+i*.98,-11-i*1.45),36,1.84,1.47,steel)
+        for j in range(24):
+            g.box(T(j*1.46-16,2.01+i*.98,-10.8-i*1.45),1.28,.26,1.12,'6382a3' if j%6 else cream)
+    g.box(T(0,6.66,-15.4),43,1.47,.24,ink)
+    g.plaque(T(-2,6.66,-15.24),13,1.26,'ATHLETICS   /   TRACK  01',ink,gold)
     g.box(T(10,-.1,4),32,.2,65,'b74b3b')
     for i in range(6):
         x=LANE+i*5.1

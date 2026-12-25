@@ -9,13 +9,13 @@
     "study": {
       "at": [
         0,
-        2.65,
-        2.45
+        2.68,
+        2.24
       ],
-      "width": 10,
-      "yaw": -19,
-      "elev": 59,
-      "lens": 0.5,
+      "width": 11.2,
+      "yaw": -15,
+      "elev": 55,
+      "lens": 0.73,
       "reason": "Retain the four released hands, both circles and ruler in one diagonal."
     },
     "reverse": {
@@ -32,14 +32,14 @@
     },
     "shove": {
       "at": [
-        -3.9,
-        3.01,
-        -5.79
+        -4.2,
+        3.45,
+        -5.6
       ],
-      "width": 11.5,
-      "yaw": -69,
-      "elev": 32,
-      "lens": 0.5,
+      "width": 10.16,
+      "yaw": -71,
+      "elev": 21,
+      "lens": 0.69,
       "reason": "See the marked lanes and the hand at the shoulder."
     },
     "spare": {

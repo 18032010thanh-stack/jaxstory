@@ -153,7 +153,7 @@ def bench(g,x,y,z,w,d,c=WOOD):
             g.box((x+s*(w/2-.22),(y-.35)/2,z+t*(d/2-.22)),.2,y-.35,.2,INK)
 
 def room(g,wall,band,floor='d6c2ae',back=-9):
-    g.box((0,-.12,0),36,.24,34,floor)
+    g.box((0,-.12,0),58,.24,34,floor)
     for x in range(-15,16,3):g.box((x,.003,0),.018,.005,34,'ad9880')
     # An open passage on the right. No fourth wall in the camera cutaway.
     g.box((-4,6,back),25,12,.3,wall,'rear.wall')
@@ -163,6 +163,14 @@ def room(g,wall,band,floor='d6c2ae',back=-9):
     g.box((10,3.5,back-5),5,7,.2,INK)
     for x in (-10,-6,6,8.5,12):
         g.box((x,5.9,back+.37),.34,11.8,.5,band,'post'+str(x))
+    for side in (-1,1):
+        g.box((side*27,6,1),.32,12,23,wall)
+        g.box((side*26.78,1.2,1),.15,2.4,23,band)
+        for z in (-6,-2,2,6):
+            g.box((side*26.81,7,z),.08,4,3.62,SKY)
+            g.box((side*26.72,7,z),.07,4,.1,MILK)
+    # Leave the overhead view clear for the measured race.
+    if getattr(g,'overhead',False):return
     for z in (back+1,-3,4):
         g.box((0,10.8,z),30,.35,.23,INK,'beam'+str(z))
         for x in (-5,2,7):g.box((x,10.56,z),3,.14,.49,'fffad4','lamp'+str((x,z)))
@@ -172,9 +180,10 @@ def room(g,wall,band,floor='d6c2ae',back=-9):
 
 def workshop(g):
     room(g,'f4dec4',TEAL,'baa995')
-    for x in (-8,4.8):
+    for x in ((-12.8,7.8) if getattr(g,"race",False) else (-8,4.8)):
         g.asset('bookcaseOpen',T(x,0,-6.5)@S(6.4))
         g.asset('chairDesk',T(x,0,-4.6)@Y(25)@S(5.1))
+    if getattr(g,"race",False):return
     bench(g,-.5,2.55,-6.9,7,2)
     g.asset('books',T(-3,2.55,-6.1)@S(6))
     g.asset('laptop',T(1,2.55,-6.35)@S(2.45),False)

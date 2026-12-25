@@ -8,14 +8,14 @@
   "cameras": {
     "edge": {
       "at": [
-        -0.34,
-        3.18,
+        -0.17,
+        3.74,
         2.06
       ],
-      "width": 5.94,
-      "yaw": -8,
-      "elev": 6,
-      "lens": 0.41,
+      "width": 7.5,
+      "yaw": -3,
+      "elev": 9,
+      "lens": 0.54,
       "reason": "Low three-quarter view across rim gap and lit palm."
     },
     "top": {
@@ -2441,10 +2441,10 @@
   ],
   "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
   "dependencies": [
-    "work.cast_bridge.actor",
-    "base/studio/library",
-    "base/jax_donut",
-    "work.AI2.common"
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
   ],
   "alternate_pin": {
     "handle_inner": 0.105,

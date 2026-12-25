@@ -11,7 +11,7 @@ TRIPOD=np.array([5.5,2.63,5.5])
 CAM={
  'club':cam((1,3.6,1.2),16,16,12,'Queue, vacant mark, shutter and low beam in depth.'),
  'shutter':cam((5.5,3.15,5.55),5,32,18,'Read button and hand before exposure.'),
- 'wall':cam((0,5,-1),11.4,0,1,'Keep the join above the eyes with a centered optical axis.',.37),
+ 'wall':cam((0, 5.32, -1),12.4,0,1,'Keep the join above the eyes with a centered optical axis.',0.4),
  'cross':cam((0,5,-1),10,57,4,'Oblique control for silhouette overlap.'),
  'print':cam((8,5,-4.5),5.8,0,1,'Read the mounted class portrait before the live demonstration.'),
  'home':cam((0,4,-1),9,0,4,'Desk lamp experiment.'),
@@ -93,7 +93,7 @@ def state(f):
     return s
 
 def gallery(g,f,s):
-    g.box(T(0,-.1,1),32,.2,25,'d5cabc')
+    g.box(T(0,-.1,6),34,.2,33,'d5cabc')
     g.box(T(0,7,-5.18),28,14,.34,'eee7d6')
     g.box(T(0,.12,-4.94),28,.24,.12,ink)
     for x in [-13,13]:

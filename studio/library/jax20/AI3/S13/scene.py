@@ -58,7 +58,7 @@ def studio(g,d):
     yard_signal(g,q,d['move'],d['drop'])
     g.rod((-2,0,2.7),(-2,3.24,2.7),.084,INK)
     g.text(T(-2,3.31,2.84),1.5,.42,'YARD IN',TEAL)
-    board=track(f,(0,(-10,1.7,-1.82)),(76,(-8.21,4.24,-1.52)))
+    board=track(f,(0,(-10,1.7,.41)),(76,(-8.21,4.24,-1.52)))
     g.box(board,3.23,2.07,.13,RED,'placard')
     g.text(T(*board)@T(0,0,.078),3.05,1.47,'GO!',RED)
     mic=track(f,(0,(-6.74,4.2,.4)),(66,(-8.09,4.4,.42)))
@@ -77,7 +77,7 @@ def studio(g,d):
             hat=T(-7.23-7*d['wind'],5.94+3*d['wind'],-.65)@Z(121*d['wind'])
             g.drum(hat,2.09,.15,1.9,TEAL)
             g.drum(hat@T(0,.26,0),1.49,.47,1.41,MINT)
-    g.person('mimi','a',(-10.83+.96*phase(f,19,70),.51-3.64*phase(f,19,70)),15,'smile' if f<77 else 'laugh',mic,
+    g.person('mimi','a',(-10.83+.96*phase(f,19,70),1.48-4.61*phase(f,19,70)),15,'smile' if f<77 else 'laugh',mic,
              {1:board,-1:(-10.7,5.5,-1.4)})
     grip=track(f,(0,(-3.05,3.07,-.49)),(303,(-3.05,3.07,-.49)),(368,(-1.9,3.59,-1.13)))
     a=d['aperture']
