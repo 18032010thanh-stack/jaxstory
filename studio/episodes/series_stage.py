@@ -98,6 +98,22 @@ class Player:
             self.scene.compose(original,view)
             if self.number<=5 and original in self.cfg['taps']:
                 self.tap=(f,stage.LAST_TAP)
+            if self.number>5 and original in self.cfg['taps']:
+                if self.number<=10:
+                    state=self.scene.state(original)
+                    ui=state.get('send') or state['ui']
+                    u,v,w,h=ui['button']
+                    x,y=ui['pixels']
+                    bounds=[(u-w/2)/360,(v-h/2)/640,(u+w/2)/360,(v+h/2)/640]
+                    tip=[x/360,y/640,ui['tip'][2]/3.6]
+                else:
+                    model=self.scene.build(original)
+                    x,y,z=model.state['finger']
+                    u,v,w=model.state['button']
+                    bounds=[.5+(u-.55)/1.39,.5-(v+.195-3.48)/2.55,
+                            .5+(u+.55)/1.39,.5-(v-.195-3.48)/2.55]
+                    tip=[.5+x/1.39,.5-(y-3.48)/2.55,(z-.085-w)/1.39]
+                self.tap=(f,dict(bounds=list(map(float,bounds)),tip=list(map(float,tip))))
             # A slow optical push keeps the held photograph alive without orbiting the set.
             zoom=1+(.049 if view in ('hero','old','feed') else .023)*t
             e.VP[:2]*=zoom

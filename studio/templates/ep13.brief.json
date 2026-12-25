@@ -1,0 +1,242 @@
+{
+  "episode": "ep13",
+  "premise": "Mimi shoves Jax out of the line and Ziggy points him to the shutter. Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 132,
+      "action": "Mimi shoves Jax out of the line and Ziggy points him to the shutter.",
+      "camera": "Queue, vacant mark, shutter and low beam in depth.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        36
+      ]
+    },
+    {
+      "name": "snap",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 56,
+      "action": "Press, see the stray shadow near Ben, trace the low fixture, wave and receive a wave.",
+      "camera": "Read button and hand before exposure.",
+      "sound": "Sync snap to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        29
+      ]
+    },
+    {
+      "name": "discovery",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 119,
+      "action": "Press, see the stray shadow near Ben, trace the low fixture, wave and receive a wave.",
+      "camera": "Queue, vacant mark, shutter and low beam in depth.",
+      "sound": "Sync discovery to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery",
+        "jax20_hand_shadow"
+      ],
+      "contacts": [
+        32
+      ]
+    },
+    {
+      "name": "timer",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 34,
+      "action": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "camera": "Read button and hand before exposure.",
+      "sound": "Sync timer to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        20
+      ]
+    },
+    {
+      "name": "run",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 54,
+      "action": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "camera": "Queue, vacant mark, shutter and low beam in depth.",
+      "sound": "Sync run to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        22
+      ]
+    },
+    {
+      "name": "heart",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 111,
+      "action": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "camera": "Keep the join above the eyes with a centered optical axis.",
+      "sound": "Sync heart to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery",
+        "jax20_hand_shadow"
+      ],
+      "contacts": [
+        55,
+        84
+      ]
+    },
+    {
+      "name": "partners",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 94,
+      "action": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "camera": "Queue, vacant mark, shutter and low beam in depth.",
+      "sound": "Sync partners to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        44
+      ]
+    },
+    {
+      "name": "demo",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 90,
+      "action": "Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync demo to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "copy",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 98,
+      "action": "Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+      "camera": "Desk lamp experiment.",
+      "sound": "Sync copy to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        66
+      ]
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 52,
+      "action": "Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync follow to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": [
+        25,
+        29
+      ],
+      "phone_taps": [
+        25
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "The class shares the light marks tutorial and a student recreates the heart at home before following.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "The class shares the light marks tutorial and a student recreates the heart at home before following.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "print",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 44,
+      "action": "Center Jax in the print and the room. Ben and the photographer friend complete both edges above him.",
+      "camera": "Read the mounted class portrait before the live demonstration.",
+      "sound": "Sync print to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "gallery",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 106,
+      "action": "Jax stands in the middle under a heart cast by his neighbors.",
+      "camera": "Keep the join above the eyes with a centered optical axis.",
+      "sound": "Sync gallery to the action track",
+      "assets": [
+        "jax20_s06_photo_gallery",
+        "jax20_hand_shadow"
+      ],
+      "contacts": [
+        59,
+        68
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Mimi shoves Jax out of the line and Ziggy points him to the shutter."
+    },
+    "BUG_048": {
+      "shot": "gallery",
+      "test": "Keep both hands, the lamp and the closing outline visible. Check the final state and its relation to Be included in the club picture he takes."
+    },
+    "BUG_046": {
+      "shot": "follow",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

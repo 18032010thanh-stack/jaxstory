@@ -1,0 +1,136 @@
+{
+  "episode": "ep13",
+  "renderer": "render13",
+  "mix": "mix13",
+  "checker": "check_ep13",
+  "routes": "check_routes13",
+  "contacts": [
+    0,
+    6,
+    36,
+    161,
+    220,
+    327,
+    363,
+    450,
+    479,
+    550,
+    756,
+    813,
+    817,
+    889,
+    918,
+    959,
+    1063,
+    1072
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        132
+      ],
+      "set": "location"
+    },
+    "snap": {
+      "frames": [
+        132,
+        188
+      ],
+      "set": "location"
+    },
+    "discovery": {
+      "frames": [
+        188,
+        307
+      ],
+      "set": "location"
+    },
+    "timer": {
+      "frames": [
+        307,
+        341
+      ],
+      "set": "location"
+    },
+    "run": {
+      "frames": [
+        341,
+        395
+      ],
+      "set": "location"
+    },
+    "heart": {
+      "frames": [
+        395,
+        506
+      ],
+      "set": "location"
+    },
+    "partners": {
+      "frames": [
+        506,
+        600
+      ],
+      "set": "location"
+    },
+    "demo": {
+      "frames": [
+        600,
+        690
+      ],
+      "set": "location"
+    },
+    "copy": {
+      "frames": [
+        690,
+        788
+      ],
+      "set": "location"
+    },
+    "follow": {
+      "frames": [
+        788,
+        840
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        840,
+        918
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        918,
+        960
+      ],
+      "set": "location"
+    },
+    "print": {
+      "frames": [
+        960,
+        1004
+      ],
+      "set": "location"
+    },
+    "gallery": {
+      "frames": [
+        1004,
+        1110
+      ],
+      "set": "location"
+    }
+  }
+}
