@@ -1,0 +1,26 @@
+{
+  "episode": "EP09",
+  "source": "studio/episodes/ep09v2.py",
+  "cause": "The standing name board obscured the low hand brace during the fall in the first Fan Fest preview.",
+  "check": "Check the hand against the floor before the seat lands. Check the name board separately as Jax closes it.",
+  "frames": [
+    17,
+    21,
+    23,
+    26,
+    300,
+    321
+  ],
+  "assets": [],
+  "evidence": [
+    "ep09_v2/README.md",
+    "ep09_v2/review.jpg",
+    "ep09_v2/routes.json"
+  ],
+  "version": 2,
+  "id": "BUG_052",
+  "status": "resolved",
+  "fix": "Separated the board and bracing hand in the fall framing. The board stays readable in the later closing shot.",
+  "opened": "2026-12-25T21:49:03+00:00",
+  "closed": "2026-12-25T21:49:03+00:00"
+}

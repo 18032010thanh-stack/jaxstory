@@ -1,0 +1,16 @@
+{
+  "category": "motions",
+  "source": "studio/episodes/ep09v2.py",
+  "entry": "elbow_hello",
+  "episode": "EP09",
+  "version": 2,
+  "frames": [
+    405,
+    735,
+    789,
+    795,
+    801
+  ],
+  "license": "Original JAX STUDIO geometry and staging",
+  "notes": "Jointed greeting arm. Use hello() with j, k or n to replace one straight arm. Inspect the waiting pose, closure and release."
+}

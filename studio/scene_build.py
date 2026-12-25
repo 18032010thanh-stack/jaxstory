@@ -163,7 +163,9 @@ def main():
             metrics.extend(read(p.with_suffix('.json')))
             with p.open('rb') as source:shutil.copyfileobj(source,stream)
     assert [m[0] for m in metrics]==list(range(stats['count']))
-    write(OUT/'frames.json',dict(count=len(metrics),min_raw_standard_deviation=min(metrics,key=lambda m:m[1]),identical_pairs=[]))
+    poses={str(row[0]):row[2] for row in metrics if len(row)>2}
+    write(OUT/'frames.json',dict(count=len(metrics),min_raw_standard_deviation=min(metrics,key=lambda m:m[1])[:2],
+              identical_pairs=[],**({'performance':poses} if poses else {})))
     target=OUT/(spec['episode']+'.mp4')
     run('ffmpeg','-v','error','-y','-r','30','-f','h264','-i',raw,'-i',OUT/'mix.flac','-c:v','copy','-c:a','aac','-b:a','288k','-movflags','+faststart',target)
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',target]))

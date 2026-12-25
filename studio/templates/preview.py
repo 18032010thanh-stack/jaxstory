@@ -23,6 +23,7 @@ from prevention import tap_frames, measure_tap
 brief_path=root/'templates'/(r['spec']+'.brief.json')
 taps=tap_frames(json.loads(brief_path.read_text())) if brief_path.exists() else {}
 measurements={}
+poses={}
 items=[]
 for key,scene in spec['scenes'].items():
     if r['shots'] and key not in r['shots']:continue
@@ -40,6 +41,8 @@ def render_preview(m,spec,name,f):
         return m.finish(m.frame(f,**params),f)
 for i,(name,f) in enumerate(items):
     im=render_preview(m,spec,name,f)
+    if hasattr(m,'performance'):
+        poses[str(f)]=m.performance()
     if f in taps:
         if not callable(getattr(m,'phone_tap',None)):
             raise ValueError('Implement renderer.phone_tap(frame) using the current layout and fingertip pose')
@@ -48,6 +51,6 @@ for i,(name,f) in enumerate(items):
     ImageDraw.Draw(thumb).text((6,6),str(f),font=m.font(18),fill='white',stroke_width=2,stroke_fill='black')
     sheet.paste(thumb,((i%6)*270,(i//6)*480))
 sheet.save('../out/review-1.jpg',quality=93)
-info=dict(mode='preview',phone_taps=measurements,episode=r['spec'],rendered=len(items),picture_s=round(time.monotonic()-start,2),review_frames=[f for _,f in items])
+info=dict(mode='preview',performance=poses,phone_taps=measurements,episode=r['spec'],rendered=len(items),picture_s=round(time.monotonic()-start,2),review_frames=[f for _,f in items])
 Path('../out/timing.json').write_text(json.dumps(info))
 print('BUILD_METRICS '+json.dumps(info))

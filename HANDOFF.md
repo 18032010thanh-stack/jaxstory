@@ -8,6 +8,8 @@
 
 The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [acting retests](studio/history/incidents/README.md).
 
+[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). All five gates complete. Awaiting owner review of the finished film.
+
 [EP08 V2 · He's My Dad](studio/history/ep08_v2/) · [Brief](studio/templates/ep08v2.brief.json) · [Production gates](studio/production.json). Owner approved this delivery.
 
 [EP07 V2 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/93bbf10fbf06b55612abaf2fb1f508345bc129fe/JAX-EP07-V2-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v2/) · [Brief](studio/templates/ep07v2.brief.json). Studio review complete. Awaiting owner feedback.
@@ -16,7 +18,7 @@ The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The 
 
 [EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Owner approved EP06 V2. EP05 V1 remains unchanged.
 
-Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the delegated EP07 selection and completed production. The owner commissioned V2. Wait for feedback on V2. Begin with the [handoff guide](00-START.md).
+Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the selection and completed production of EP09 V2. No subsequent production has been commissioned. Begin with the [handoff guide](00-START.md).
 
 - [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 

@@ -1,0 +1,22 @@
+{
+  "episode": "EP09",
+  "source": "studio/episodes/ep09v2.py",
+  "cause": "Nearly frontal camera and small zooms flattened the snatch, crossing, greeting and hug.",
+  "check": "Verify a motivated change of viewpoint, parallax, reaction reverse and foreground clearance. Exclude device inserts.",
+  "frames": [
+    172,
+    525,
+    657,
+    795,
+    938
+  ],
+  "assets": [],
+  "evidence": [
+    "ep09_v2/review.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_055",
+  "status": "open",
+  "fix": "",
+  "opened": "2026-12-25T21:56:49+00:00"
+}
