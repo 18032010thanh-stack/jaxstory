@@ -2531,6 +2531,225 @@
           "seal": "40abe64ff8b1d5644d75197fbdc6dea73c5b1587bbd05d35f8237d3f2d0e573a"
         }
       ]
+    },
+    {
+      "episode": "ep08v2",
+      "id": "a485b96765cc7473053424fef42d437c",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "He's My Dad",
+            "premise": "Ziggy knocks Jax off the photo mark and Mimi substitutes a mop for his father. Jax uncovers Dad's work badge and reverses their childhood tie portrait.",
+            "seconds": 40,
+            "hook": "Ziggy shoves Jax off the Family Photo Day mark at frame zero. His childhood print spins away.",
+            "beats": [
+              "0-4 Ziggy shoves Jax. The print skids past his protective hand. Dad leaves his trolley to help and Ziggy signals Mimi.",
+              "4-8 Mimi pins the print under her shoe, reads DAD + ME and substitutes a mop for Dad. Ziggy photographs the insult. They laugh. Jax rejects the mop and recovers the print.",
+              "8-12 Ziggy shows 100K and Mimi 50K against 99. Dad hides his badge and wheels away. Jax hears the caster and turns.",
+              "12-16 Guest photographer Ace and Theo see the chase through the doorway. The two fans run up. Ace declines their selfies.",
+              "16-22 Jax asks for their portrait. Dad indicates his uniform, shakes his head and lets go. Jax blocks the cart and uncovers the badge. Dad studies his face, pats his hair and nods.",
+              "22-27 Ace sees the childhood print. Jax shows the same tie. Dad leans down and lets him reverse their roles. Flash to both portraits.",
+              "27-32 Jax posts the pair. Theo subscribes at 99. Jax shows Dad 100. Ace follows and shares at 101.",
+              "32-36 More working families respond with their portraits. One rapid Subscribe sequence and a running count past one million.",
+              "36-40 The rivals try to pose again. Ace declines. Jax brings Dad to the center. Dad leaves his badge exposed and embraces Jax. Timed group portrait."
+            ],
+            "ending": "The badge stays in view as Dad draws Jax in for the group photograph.",
+            "difference": "Ace has a line of sight as in EP03, but the boy chooses Dad before Ace photographs them. The return of Dad's hand to his badge tests that decision twice.",
+            "cost": "One hall, one doorway and three device inserts. Focus on the ground, fingers and passing the striped tie.",
+            "risk": "The kneel to recover the photo could be mistaken for the impact, or Dad's change of heart for a timed smile.",
+            "test": "Keep the first landing uncut and hold the badge release until Dad looks back at Jax.",
+            "fallback": "Hold both faces on the badge axis and move the cart to the edge of the frame.",
+            "logic": {
+              "push_by": "Ziggy",
+              "actors": {
+                "Jax": {
+                  "presence": "He carries an old print onto the marked carpet.",
+                  "goal": "Remake a photo in Dad's work clothes.",
+                  "cue": "Ziggy knocks him down in front of Dad.",
+                  "seen": 1,
+                  "response": "Recovers their photo and stops Dad from leaving.",
+                  "acts": 5
+                },
+                "Mimi": {
+                  "presence": "Waiting to pose with the guest.",
+                  "goal": "Make Ziggy laugh at Jax's father.",
+                  "cue": "Jax reaches for the fallen photo.",
+                  "seen": 1,
+                  "response": "Steps on it and stages a mock father with a mop.",
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "He wants the photo mark for a celebrity selfie.",
+                  "goal": "Displace the boy with the small channel.",
+                  "cue": "Jax steps onto the mark holding a photo.",
+                  "seen": 1,
+                  "response": "Drives a hand through Jax's shoulder and signals Mimi.",
+                  "acts": 1
+                },
+                "Dad": {
+                  "presence": "Cleaning at the school.",
+                  "goal": "Spare his son further humiliation.",
+                  "cue": "The pair ridicules his job.",
+                  "seen": 2,
+                  "response": "Starts to leave and relents after Jax restores his badge.",
+                  "acts": 5
+                },
+                "Ace": {
+                  "presence": "Invited photographer with an open sightline.",
+                  "goal": "Photograph a real family connection.",
+                  "cue": "Jax brings his father back.",
+                  "seen": 5,
+                  "response": "Photographs their reversed pose and shares the series.",
+                  "acts": 7
+                },
+                "Theo": {
+                  "presence": "Accompanying Ace at the doorway.",
+                  "goal": "Find more true family recreations.",
+                  "cue": "Jax shows the posted pair.",
+                  "seen": 7,
+                  "response": "Chooses the hundredth subscription.",
+                  "acts": 7
+                }
+              },
+              "relationship": "School rivals seek Ace's attention. Dad works here. Ace and Theo arrive together as invited guests.",
+              "cause": "Jax changes Dad's choice by deliberately revealing what Dad tried to hide.",
+              "subscription": "Theo sees the published pair on Jax's phone. Ace shares it so more families can join the portrait series.",
+              "without_ending": "Jax would still ask for this picture if no one followed him.",
+              "bullying": {
+                "target": "A father and son portrait",
+                "intent": "Shame Dad into vacating the photo spot",
+                "escalator": "Mimi",
+                "tactic": "pins the print under her shoe",
+                "beat": 2,
+                "loss": "Dad refuses to pose and starts to leave",
+                "exchange": "Dad draws back. Jax exposes the badge. Dad returns the touch."
+              }
+            }
+          },
+          {
+            "title": "Last Light",
+            "seconds": 35,
+            "premise": "After losing the last school lantern slot, Jax guides a late classmate home with a pocket shadow show.",
+            "hook": "Mimi pushes Jax away from the school lantern switch at frame zero.",
+            "beats": [
+              "0-4 Mimi pushes Jax off the switch as he signals his waiting classmate.",
+              "4-10 Ziggy unplugs the guide lantern and mocks Jax's frantic signalling.",
+              "10-24 Jax casts a bird shadow with his torch. His classmate answers with her own shadow and follows him.",
+              "24-35 She subscribes for more shadow lessons. The two birds meet on the exit wall."
+            ],
+            "ending": "Both shadows finally cross the wall together.",
+            "difference": "A child answers a signal without needing a celebrity.",
+            "cost": "Corridor and two light rigs.",
+            "risk": "The answering shadow might look like Jax's own.",
+            "test": "Show the second wrist at the far wall.",
+            "fallback": "Hold a profile with both lights visible.",
+            "logic": {
+              "push_by": "Mimi",
+              "actors": {
+                "Jax": {
+                  "presence": "On lantern duty",
+                  "goal": "Guide a late pupil",
+                  "cue": "Mimi cuts him off",
+                  "seen": 1,
+                  "response": "Improvises a light",
+                  "acts": 3
+                },
+                "Mimi": {
+                  "presence": "Leaving class",
+                  "goal": "Keep the switch",
+                  "cue": "Jax reaches it",
+                  "seen": 1,
+                  "response": "Blocks Jax with a shove",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Next to the cord",
+                  "goal": "Amuse Mimi",
+                  "cue": "Jax falls",
+                  "seen": 1,
+                  "response": "Cuts the light",
+                  "acts": 2
+                },
+                "Pupil": {
+                  "presence": "Late at school",
+                  "goal": "Find the exit",
+                  "cue": "The bird moves",
+                  "seen": 3,
+                  "response": "Signals back",
+                  "acts": 3
+                }
+              },
+              "relationship": "The pupils share the same exit.",
+              "cause": "A moving silhouette gives a stranded pupil a route.",
+              "subscription": "She wants to learn the next sign.",
+              "without_ending": "Jax must lead her out safely.",
+              "bullying": {
+                "target": "The last guided walk",
+                "intent": "Leave the helper looking useless",
+                "escalator": "Ziggy",
+                "tactic": "unplugs the guide lantern",
+                "beat": 2,
+                "loss": "The exit goes dark",
+                "exchange": "A second bird answers and Jax changes direction."
+              }
+            }
+          }
+        ],
+        "recommend": 1,
+        "why": "The owner commissioned the specific photo rewrite. The second card is an internal comparison only, not presented for approval or commissioned."
+      },
+      "library": "eb6437d2b796994595f7050376b09e65669246f5e1f2f25f91dfcc61ce3de0b9",
+      "base": "e0a05047a08c63f98bb0e967a557cb9f5d536f6d",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner explicitly approved He's My Dad, the nine-scene EP08 V2 script, and commissioned production. The alternative is an uncommissioned internal comparison.",
+          "step": "ideas",
+          "previous": "bd1bd735ec53c800c5ba533952af2c81d90e5a5bf0b8f0f8adf3e761c7c3bc1c",
+          "seal": "2bcdd455581cc516047bc10da22f5ca3e574513aa957f0aa15ef39b2c6aad7a8"
+        },
+        {
+          "plan": "f2f301fa9076d423bd2ad6628372232c4a930dd3f8815e416b54289e13aed834",
+          "critical": [
+            "impact",
+            "help",
+            "pin",
+            "insult",
+            "substitute",
+            "resist",
+            "boast",
+            "taunt",
+            "ninety_nine",
+            "withdraw",
+            "door",
+            "refusal",
+            "catch",
+            "hesitate",
+            "block",
+            "badge",
+            "memory",
+            "reverse",
+            "then_now",
+            "post",
+            "theo",
+            "joy",
+            "share",
+            "disbelief",
+            "families",
+            "loading",
+            "growth",
+            "decline",
+            "center",
+            "portrait"
+          ],
+          "staging": "One hall, shoulder to seated landing in world space. Slide the print to the shoe. Keep the badge and both faces together through the refusal and recovery. Check presses at 820, 851, 905, 920 and the final exposed ID.",
+          "reuse": "Checked the gesture library, EP02 frame 94 and EP03 guest geography. Use static AI1 equipment, freshly staged actors, EP02 Studio, new printed images and 3D shutter. Keep S01 animation excluded.",
+          "step": "prepare",
+          "previous": "7e2446b5d222d316796b74c98922644bb74f1dab0fd00b353f53acabae9846aa",
+          "seal": "9426abfdc1ae5919b72605600f336a237c4b5cdda7b7c8d0f2da7606ad0b9c6d"
+        }
+      ]
     }
   ]
 }
