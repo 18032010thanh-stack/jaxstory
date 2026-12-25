@@ -28,7 +28,16 @@ def booth(f):
     box(T(0,-.16,0),60,.32,55,'ffdaa0')
     for i in range(-5,6):
         box(T(i*2.5,.009,-.4),2.48,.01,19,'ffd693' if i%2 else 'ffdda3')
-    box(T(0,6,-8),60,19,.4,'ffd5ab')
+    box(T(0,7,-8),60,28,.4,'ffdfae')
+    for i in range(-10,11):
+        x=1.32*i+.8
+        y=9.49+.014*x*x
+        box(T(x,y,-6.28)@Z(45+8*sin(.05*f+i)),.88,.88,.113,[SEA,'f96069',GOLD][i%3])
+        ball(T(x,y-.85,-6.28),.23,.23,.15,MILK)
+    if f>=1128:
+        for i in range(58):
+            fall=(.129*(f-1128)+i*1.73)%9
+            box(T((i*5.71)%17-10+sin(i+fall)*.26,14.9-fall-.079*(f-1128),.3+i%4)@Z(i*45+f*6)@Y(i*77+f*4),.17,.32,.08,[GOLD,'fa677c','40cdbe',MILK][i%4])
     box(T(.8,3.53,-4.95),12.62,7.12,.34,SEA)
     for side in (-1,1):
         x=.8+side*6.25
@@ -50,6 +59,10 @@ def booth(f):
         x=.7+i*1.15
         y=5.42+.029*(x-1)**2
         box(T(x,y,-4.66)@Z(45+5*sin(.063*f+i)),.5,.5,.13,[GOLD,'fa8e88','a8eee4'][i%3])
+    if 200<=f<240:
+        far=pose(7.93-.94*t(f,200,239),-1.22,-4,sin(.35*f))
+        ben(far,'smile',turn=-7,nod=12,step=sin(.35*f),arms=(57,65))
+        handset(far@T(0,-.14,1.56)@Y(180),mode='off')
     # One shallow wing. Keep every exchange on the near side of the wall.
     box(T(-3.88,2.56,-2.37),.31,5.16,2.06,'ff9672')
     box(T(-6.81,2.27,-3.42),6.11,4.54,.32,'9be1d0')
@@ -62,12 +75,12 @@ def booth(f):
         box(T(-1.25+i*.55,.071,.84),.77,.012,.09,MILK)
     # Swing sign and base share the same axle.
     down=t(f,307,321)
-    m=T(-4.67,.16,2.23)@X(89*down)@T(0,.69,0)
+    m=T(-5.96,.16,2.23)@X(89*down)@T(0,.69,0)
     if f<340:
         label(m,'JAX',2.44,1.26,INK)
-        box(T(-4.67,.116,2.23),2.53,.21,.43,GOLD)
+        box(T(-5.96,.116,2.23),2.53,.21,.43,GOLD)
     else:
-        box(T(-4.67,.094,2.92),2.39,.04,1.24,INK)
+        box(T(-5.96,.094,2.92),2.39,.04,1.24,INK)
     for side in (-1,1):
         for i in range(3):
             x=.8+side*(7.9+.77*i)
@@ -132,7 +145,7 @@ def fall(f):
     r=sin(pi*k)
     slide=t(f,0,23)
     bounce=0 if f<23 else .139*abs(sin(.373*(f-23)))*exp(-.116*(f-23))
-    j=T(-1.25-1.74*slide,3.082+.188*r-1.53*k*k+bounce,.53*slide)@Y(17*slide)@Z(25*r)@X(-19*r-3*slide)
+    j=T(-1.25-1.74*slide,3.082+.188*r-1.496*k*k+bounce,.53*slide)@Y(17*slide)@Z(25*r)@X(-19*r-3*slide)
     b=pose(3.76-.73*t(f,0,8)+.99*t(f,11,36),.1-1.86*t(f,9,46),-14-18*t(f,5,18))
     push=reach(b,0,mix(pt(j,2,.58,0),pt(arm(b,0,32),0,-1,0),t(f,4,17)))
     return j,b,push
@@ -144,7 +157,7 @@ def legs(j,f):
         hinge=j@T(.5*s,-1,0)@Z(14*sin(pi*u(f,1,19)))@X(-87*v+15*s*sin(pi*u(f,0,18)))
         for n in range(110):
             q=hinge@X(-n)@T(0,-1,0)
-            if low(q)>.068:break
+            if low(q)>.033:break
         out.append(q)
     return out
 
@@ -152,8 +165,8 @@ def flying(f):
     k=u(f,4,40)
     w=u(f,40,62)
     v=u(f,62,76)
-    x=-1.25+2.34*k+.79*w+.27*v
-    y=4.859+2.37*k-6.004*k*k+.91*4*w*(1-w)+.295*4*v*(1-v)
+    x=-1.25+2.34*(1-(1-k)**2)+.79*w+.27*v
+    y=4.859+4.12*k-7.75*k*k+.91*4*w*(1-w)+.295*4*v*(1-v)
     return T(x,y,.15+1.34*k+.32*w)@Y(-15*k)@Z(-360*t(f,4,40)-23*sin(pi*w)+8*sin(pi*v))
 
 def opening(f):
@@ -181,14 +194,14 @@ def theft(f):
     a=T(6.5-3.38*walk-1.35*enter+.27*retreat,3.06-1.49*squat+.11*sin(f*.42)*(1-walk),.39)@Y(-23+18*retreat)@X(16*squat)
     offer=t(f,121,148)
     on=t(f,178,194)
-    point=track(f,(96,[2.4,1.125,1.81]),(117,[1.25,3.04,1.77]),(130,[.64,3.11,1.8]),
+    point=track(f,(96,[2.4,1.229,1.81]),(117,[1.25,3.04,1.77]),(130,[.64,3.11,1.8]),
                 (151,[-.51,2.86,1.81]),(161,[-.51,2.86,1.81]),(172,[1.71,4.43,1.86]),(180,[2.04,6.63,.54]),(194,[2.04,4.837,.39]))
     hat=flying(f) if f<=96 else T(*point)@Y(-15+10*retreat)@Z(8*sin(.2*f)*(1-on))
     if f>=194:hat=hood(a,-5,0,6*sin(.36*f))
-    b=pose(3.82+.13*sin(.09*f),-1.64,-29)
+    b=pose(3.82+.13*sin(.09*f)-2.69*t(f,51,75),-1.64,-29)
     if f<120:
         sign=t(f,59,73)-t(f,80,94)
-        person('b',b,'laugh',turn=-16+58*sign,nod=18-16*sign,arms=(37,19+113*sign))
+        person('b',b,'laugh',turn=-16+69*sign,nod=18-16*sign,arms=(37,19+113*sign))
     elif f>=200:
         down=t(f,200,218)
         b=T(5.95-1.18*down,3.07-1.51*down,.6)@Z(24*sin(pi*down))@X(-15*sin(pi*down))
@@ -198,7 +211,7 @@ def theft(f):
     pos=len(engine.queue)
     person('a',a,'smile' if f<158 else 'laugh',turn=-21+11*retreat,nod=11-22*retreat,
            hands=targets,leg=26*sin(.38*f)*(1-walk),sit=squat)
-    if f>=184:del engine.queue[pos+5:]
+    if f>=189:del engine.queue[pos+5:]
     level=t(f,84,116)-t(f,211,237)
     tryit=pulse(f,128,150,161,173)
     aim=mix(pt(arm(j,1,24+49*level),0,-1,0),pt(hat,-1.16,-.28,.08),tryit)
@@ -210,7 +223,7 @@ def theft(f):
     elif f<120:lens(f,(.28,2.96,1.01),9.46-.87*enter,4,9)
     elif f<162:lens(f,(-.65,3.35,1.31),7.79-.98*offer,1,7)
     elif f<200:lens(f,(-.07,3.7,.69),8.44,0,6)
-    else:lens(f,(1.03,3.21,.52),12.39-1.08*t(f,207,239),4,8)
+    else:lens(f,(1.98,3.21,.52),14.88-1.03*t(f,207,239),4,8)
 
 def boast(f):
     who,n,start=('b',100000,240) if f<260 else ('a',10000,260) if f<280 else ('j',9,280)
@@ -224,12 +237,12 @@ def boast(f):
 
 def withdraw(f):
     k=t(f,320,339)
-    m=T(-3.13-2.92*k,1.55+.47*sin(pi*k),.61+1.27*k)@Y(-16+20*k)
-    aim=pt(T(-4.67,.16,2.23)@X(89*t(f,307,321)),.84,1.21,0)
+    m=T(-4.25-1.81*k,1.55+.47*sin(pi*k),.61+1.27*k)@Y(-16+20*k)
+    aim=pt(T(-5.96,.16,2.23)@X(89*t(f,307,321)),.84,1.21,0)
     hand=mix(pt(m,-1.4,-.69,.62),aim,pulse(f,300,307,318,328))
-    person('j',m,'sad' if f<315 else 'cry',turn=-14+23*k,nod=18+4*k,hands={0:hand},
+    person('j',m,'sad' if f<315 else 'cry',turn=-14+23*k,nod=13-6*k,hands={0:hand},
            arms=(13,11+48*sin(pi*k)),sit=1,tear=.91*t(f,305,323))
-    lens(f,(-3.91-1.85*k,2.22,1.28),5.79-1.67*k,-8,10)
+    lens(f,(-5.11-.88*k,2.22,1.28),5.79-1.67*k,-8,10)
 
 def knock(f,a,b):
     return max(pulse(f,i-5,i,i+1,i+6) for i in (a,b))
@@ -251,8 +264,8 @@ def segment(a,b,width,c):
 
 def elbow_points(m,s,amount):
     anchor=pt(m,1.45*s,.53,.01)
-    joint=pt(m,s*(1.46+.84*amount),-.23+.37*amount,.24+.11*amount)
-    fist=pt(m,s*(1.47-.48*amount),-.77+1.32*amount,.68+.45*amount)
+    joint=pt(m,s*(1.46+.84*amount),-.23-.15*amount,.24+.16*amount)
+    fist=pt(m,s*(1.47-.59*amount),-.77+1.47*amount,.68+.47*amount)
     return anchor,joint,fist
 
 def hello(code,m,expression,s,bend,**kw):
@@ -261,7 +274,7 @@ def hello(code,m,expression,s,bend,**kw):
     h=person(code,m,expression,**kw)
     if code=='j':
         del engine.queue[start+(2 if s<0 else 4)]
-    elif code=='k':
+    elif code in ('k','n'):
         idx=start+(3 if s<0 else 8)
         del engine.queue[idx:idx+3]
     else:raise ValueError(code)
@@ -270,7 +283,7 @@ def hello(code,m,expression,s,bend,**kw):
 
 def elbow_hello(code,m,s,bend):
     shoulder,elbow,fist=elbow_points(m,s,bend)
-    shirt='1877e5' if code=='j' else '0e9ecb'
+    shirt={'j':'1877e5','k':'0e9ecb','n':'262742'}[code]
     segment(shoulder,elbow,.793,shirt)
     box(T(*elbow),.74,.75,.78,shirt)
     segment(elbow,mix(elbow,fist,.73),.74,shirt)
@@ -301,12 +314,12 @@ def wrong(f):
     depart=t(f,591,616)
     lean=pulse(f,508,529,537,552)
     arrival=t(f,450,459)
-    mx=-1.37+.71*lean
-    x=3.86-.39*arrival-.51*lean-5.19*depart
+    mx=-1.37+.98*lean
+    x=3.86-.39*arrival-.65*lean-5.19*depart
     a=pose(mx,.73,17-12*lean)
     step=(1-arrival+depart)*sin(.48*f)
-    m=pose(x,1.18+1.53*depart,-7-49*depart,step)
-    raise_it=t(f,472,493)
+    m=pose(x,1.18+2.37*depart,-7-49*depart,step)
+    raise_it=t(f,472,493)-t(f,586,604)
     grab=pulse(f,510,525,536,550)
     selfie=pt(a,-1.66,.02+1.66*raise_it,.61+1.06*raise_it)
     reach_in=mix(pt(a,1.49,-.8,.42),pt(m,-1.03,.67,-.27),grab)
@@ -315,8 +328,8 @@ def wrong(f):
     ask=pulse(f,467,481,489,501)+pulse(f,516,526,533,546)
     glance=pulse(f,524,535,541,549)
     right=chest(m,1,f,458,469) if f<493 else chest(m,1,f,507,518)
-    if f>=522:
-        p=m@T(1.32,-1.51+1.68*glance,1.27)
+    if 522<=f<593:
+        p=m@T(1.32,-1.51+1.68*glance-.56*t(f,583,592),1.27)
         right=mix(right,pt(p,.05,-.31,-.22),t(f,522,532))
         handset(p@Y(174),mode='off',w=.69)
     ben(m,'smile' if f<483 else 'wow' if f<517 else 'sad' if f<585 else 'wow',
@@ -354,18 +367,18 @@ def exchange(f):
     tilt=pulse(f,724,734,738,750)
     k=t(f,609,634)
     if 649<=f<681:
-        masked('a',pose(1.71,-2.03,-18),-12,9,-9,arms=(33,87))
+        masked('a',pose(3.53,-.75,-18),-12,9,-9,arms=(33,87))
     jturn=12+16*k+11*point-13*tilt-14*t(f,782,801)
-    jnod=6-19*k+12*sit+19*tilt+7*wipe+7*knock(f,772,782)
-    cue=mix(pt(j,1.48,-.82,.56),pt(j,2.94,1.56,-.24),point)
+    jnod=6-19*k+12*sit+14*tilt+7*wipe+7*knock(f,772,782)
+    cue=mix(pt(j,1.48,-.82,.56),pt(j,2.91,2.08,-.24),point)
     if f>758:cue=chest(j,1,f,772,782)
     drying=mix(pt(j,-1.48,-.78,.59),pt(j,-.58,1.32,.85),wipe)
     mood='sad' if f<619 or 635<=f<699 else 'wow' if f<748 else 'shut' if f<763 else 'smile' if f<795 else 'happy'
     kw=dict(turn=jturn,nod=jnod,roll=-4+5*sin(.096*f),sit=True,tear=.67*(1-t(f,753,763)))
     if f<784:person('j',j,mood,hands={0:drying,1:cue},**kw)
     else:hello('j',j,mood,1,t(f,784,795),hands={0:drying},**kw)
-    turn=-21+86*turnaway+25*sin(.59*(f-665))*no
-    nod=18*(1-sit)-10*remove+8*lift+5*sin(.11*f)
+    turn=-26+84*turnaway+25*sin(.59*(f-665))*no
+    nod=18*(1-sit)-4*remove+8*lift+5*sin(.11*f)
     hat=hood(b,turn,nod,0)
     if f>=681:
         hat=T(*track(f,(681,pt(hat,0,0,0)),(695,[-.93,6.87,2.11]),(702,[.19,5.12,3.81]),(717,[.69,1.01,3.65])))@Y(-28+25*remove)@Z(-10*sin(pi*remove))
@@ -377,9 +390,9 @@ def exchange(f):
         ben(b,'wow' if 647<=f<676 else 'happy' if f>=795 else 'smile',turn,nod,
             bend=first+wait,cap=f<681,sit=sit,leg=29*sin(.43*f)*(1-t(f,605,621)),arms=(0,13+26*wait))
     if f<649:lens(f,(-3.25,3.12,1.87),9.45-.6*k,-3,8)
-    elif f<681:lens(f,(-2.05,3.16,1.7),11.17,-6,7)
+    elif f<681:lens(f,(-1.42,3.16,1.7),13.49,3,6)
     elif f<720:lens(f,(-3.18,3.7-1.13*sit,2),9.68-1.18*sit,0,8)
-    else:lens(f,(-3.52,2.52,2.19),7.87-1.16*t(f,721,753)-.37*t(f,785,797),0,6)
+    else:lens(f,(-3.52,2.52,2.19),8.09-.64*t(f,721,753)-.22*t(f,785,797),0,10)
 
 def crown(f):
     j,b=pair(f)
@@ -390,17 +403,17 @@ def crown(f):
     lean=11*bow-13*flop
     j=j@T(0,-.94,0)@X(21*bow)@Z(-9*bow)@T(0,.94,0)
     end=hood(j,9,7*bow,lean)
-    pos=track(f,(805,[.69,1.01,3.65]),(816,[-2.64,3.81,3.72]),(826,[-4.06,5.17,2.58]),(837,pt(end,0,0,0)))
+    pos=track(f,(805,[.69,1.01,3.65]),(816,[-2.44,3.54,3.67]),(826,[-4.05,4.83,2.58]),(837,pt(end,0,0,0)))
     hat=T(*pos)@Y(9+14*draw)@Z(lean)
     if f>=837:hat=end
     carton(hat,flop)
     person('j',j,'happy' if f<817 or f>=872 else 'smile' if f<849 else 'wink',turn=9,nod=7*bow,roll=lean,sit=True,
            arms=(22,33+32*bow))
-    hold=pulse(f,805,814,833,846)
+    hold=pulse(f,801,808,835,846)
     hands={i:mix(pt(b,1.48*s,-.91,.48),pt(hat,s*1.07,-.25,0),hold) for i,s in enumerate((-1,1))}
     hands[0]=mix(hands[0],pt(earbase(hat,1,flop),0,.6,.09),pat)
-    assist=pulse(f,810,823,832,845)+.8*pat
-    child=b@T(-.52*assist,1.12*assist,0)@Z(11*assist)
+    assist=pulse(f,810,823,832,845)+.93*pat
+    child=b@T(-.90*assist,1.35*assist,0)@Z(11*assist)
     ben(child,'laugh' if f>=867 else 'wow' if f>=848 else 'smile',-19,-10+7*sin(.27*f),cap=False,hands=hands,
         sit=1-.71*assist)
     lens(f,(-3.26,2.75+.79*hold,2.27),8.26-2.15*draw,1,6)
@@ -420,7 +433,7 @@ def clip(f):
             # Remove only hair and head after the articulated sleeve replaces one part.
             del engine.queue[mark+4:mark+6]
             bunny(hood(m,6,0,6*sin(.26*f)),f>404)
-        hello('k',friend,'happy' if f>=405 else 'smile',-1,t(f,394,405),turn=-17)
+        hello('n',friend,'happy' if f>=405 else 'smile',-1,t(f,394,405),turn=-17)
     else:
         for i,code in [(-1,'lead_m'),(1,'lead_f')]:
             m=pose(i*2.11)
@@ -498,15 +511,15 @@ def device(f,still):
 
 def hug(f):
     k=t(f,919,937)
-    b=pose(-1.02-.54*k,2,-11-33*k,sit=1)
-    j=pose(-4.65+.82*k,1.85,13+27*k,sit=1)
+    b=pose(-1.02-.54*k,2,-11-14*k,sit=1)
+    j=pose(-4.65+.82*k,1.85,13+11*k,sit=1)@Z(-11*k)
     jturn=13-11*k
     person('j',j,'wow' if f<918 else 'happy',turn=jturn,nod=11-14*k,roll=10*k,sit=True,
-           hands={1:mix(pt(j,1.5,-.7,.33),pt(b,0,.5,-.6),k)},arms=(20+75*k,55))
+           hands={1:mix(pt(j,1.5,-.7,.33),pt(b,.44,.53,-.7),k),0:mix(pt(j,-1.5,-.62,.64),pt(j,-.36,.12,1.43),k)})
     carton(hood(j,jturn,11-14*k,10*k))
     p=T(-2.83+3.87*k,2.29-.59*k,3.78-.88*k)@Z(-6+28*k)
     ben(b,'happy',-15,6-9*k,-7*k,cap=False,sit=True,
-        hands={1:pt(p,.34,-.18,-.27),0:mix(pt(b,-1.48,-.64,.64),pt(j,-.08,.52,.68),k)})
+        hands={1:pt(p,.34,-.18,-.27),0:mix(pt(b,-1.48,-.64,.64),pt(j,-.28,.28,1.14),k)})
     handset(p,10,'Jax','live_result',1.03)
     lens(f,(-2.76,2.92,2.2),6.73-.64*k,0,6)
 
@@ -538,11 +551,11 @@ def wave(f):
         turn=(23 if code=='j' else -20 if code=='k' else 0)*(1-k)
         m=pose(x,z,0,k*sin(.28*(f-start)))
         person(code,m,'wow' if f<start and i else 'happy',turn=turn,roll=nod,
-               arms=(27+143*k,25+145*k),out=(13+6*k,13+6*k),leg=9*k*sin(f*.42))
+               arms=(27+141*k,25+143*k),out=(13-9*k,13-9*k),leg=9*k*sin(f*.42))
         if code!='k':carton(hood(m,turn,0,nod),0,[PINK,PINK,GOLD,'55bcaf','dc3894'][i])
-    a=pose(4.16,.36,-17)
+    a=pose(4.16,.36,-9)
     h=T(4.21,2.65,1.78)@Z(-28)@Y(-15)
-    person('a',a,'sad',turn=18-47*t(f,1146,1164),nod=24-24*t(f,1146,1164),
+    person('a',a,'sad',turn=18-47*t(f,1146,1164),nod=12-17*t(f,1146,1164),
            hands={i:pt(h,s*1.12,-.25,0) for i,s in enumerate((-1,1))})
     bunny(h)
     lens(f,(-3.32+1.94*zoom,3.95,1.66),8.79+7.88*zoom,0,8+3*zoom)

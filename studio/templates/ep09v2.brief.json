@@ -133,7 +133,10 @@
         "jax20_mimi",
         "jax20_ziggy",
         "blue_bunny",
-        "fan_fair"
+        "fan_fair",
+        "ben",
+        "paper_bunny",
+        "studio_phone"
       ],
       "duration_frames": 40,
       "contacts": [
@@ -234,7 +237,7 @@
       "name": "lesson",
       "beat": "action",
       "set": "fair",
-      "action": "In an older post the blue bunny drums twice and bumps elbows with another fan.",
+      "action": "In an older post the blue bunny drums twice and bumps elbows with Theo. Ben watches the phone.",
       "camera": "Phone fills portrait",
       "sound": "Two knocks then bump",
       "assets": [
@@ -243,7 +246,8 @@
         "ben",
         "elbow_hello",
         "studio_phone",
-        "fan_fair"
+        "fan_fair",
+        "theo"
       ],
       "duration_frames": 58,
       "contacts": [
@@ -524,7 +528,9 @@
         "blue_bunny",
         "ben",
         "studio_phone",
-        "fan_fair"
+        "fan_fair",
+        "theo",
+        "elbow_hello"
       ],
       "duration_frames": 28,
       "contacts": [
@@ -570,7 +576,9 @@
         "blue_bunny",
         "ben",
         "studio_phone",
-        "fan_fair"
+        "fan_fair",
+        "theo",
+        "elbow_hello"
       ],
       "duration_frames": 18,
       "contacts": [
@@ -594,7 +602,6 @@
         "jax20_lead_f",
         "paper_bunny",
         "jax20_lead_m",
-        "elbow_hello",
         "fan_fair"
       ],
       "duration_frames": 27,
