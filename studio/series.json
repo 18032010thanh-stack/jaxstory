@@ -17,6 +17,16 @@
     "Ziggy": "b / pink hair, red-blue glasses, yellow hoodie"
   },
   "wardrobe": "Keep EP01 faces, hair, outfits, colors and scale until explicitly changed. A removable party hat is a story prop.",
+  "new_story_cast": {
+    "module": "library.jax20.actor",
+    "j": "Original Jax, unchanged",
+    "a": "Mimi with image-based green hoodie",
+    "b": "Ziggy with image-based yellow hoodie",
+    "d": "Friend of Jax in new stories. Keep historical roles in archived cuts.",
+    "father_new": "Jax's father with swept hair, gray temples, work shirt and badge",
+    "lead_m": "New male lead, working ID only",
+    "lead_f": "New female lead, working ID only"
+  },
   "recurring_guests": {
     "Theo": "n / silver hair, headset, dark jacket",
     "Ben": "k / cyan hair and varsity jacket",

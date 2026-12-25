@@ -6,6 +6,12 @@
 
 Look up existing items during preparation. Register only assets used in the completed film at step 5 of [the production gates](automation/PIPELINE.md). Start with the conflict and its consequences. The EP05 assets are optional references. Do not turn a praised joke, transition or share into a recurring story requirement. Read [owner decisions](../OWNER_DECISIONS.md). Check the live inventory with `python studio/catalog.py check` and `python studio/catalog.py uses rapid_subscribe`. Historical counts below refer to earlier snapshots.
 
+## JAX20 preproduction
+
+[Study guide, current stills and credits](library/jax20/README.md) · [Opening review](library/jax20/proof/index.json)
+
+Search with `python studio/catalog.py find jax20`. These are reusable development assets with no episode assignment. Search before rebuilding props, sets or effects. The opt-in cast leaves existing episodes intact. Log actual film usage only after review.
+
 ## Browse and reuse
 
 Download the **studio-kit** artifact from a recent successful [library check](../.github/workflows/studio-checks.yml) or run these commands at the repository root.

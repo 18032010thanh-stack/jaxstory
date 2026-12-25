@@ -49,6 +49,12 @@ def plan_for(spec, force=()):
     for name in files:
         if not name or name.startswith(('studio/history/','studio/library/catalog/','studio/mix','studio/check','studio/library/audio.py')):
             continue
+        # Library reviews never feed pixels. None of the frozen renderers imports JAX20.
+        if name.startswith('studio/library/jax20/proof/'):
+            continue
+        if (name.startswith('studio/library/jax20/') and name not in owners and
+                spec['episode'] in ('ep03v2','ep04','ep05','ep06','ep06v2','ep07','ep07v2')):
+            continue
         p=Path(name)
         if not (name.startswith(('jax_donut/','studio/library/','studio/episodes/')) or name in
                 ('studio/scene_worker.py','studio/renderer.txt','studio/'+spec['renderer']+'.py')):

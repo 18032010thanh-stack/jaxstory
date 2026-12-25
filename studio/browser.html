@@ -28,7 +28,7 @@ function show(r){
  if(r.image)d.append(preview(r));
  d.append(node('small',r.category),node('h2',title(r)),node('p',r.notes),node('code','python studio/catalog.py resolve '+r.name));
  const links=node('p');
- for(let [label,path] of [['Source · '+r.entry,r.source],['Model',r.file],['Motion',r.data]]){
+ for(let [label,path] of [['Source · '+r.entry,r.source],[r.role?'Texture':'Model',r.file],['Motion',r.data],['Study plan',r.plan],['Study guide',r.study||r.role?'studio/library/jax20/README.md':null]]){
   if(!path)continue;let a=node('a',label);a.href=source+path;a.target='_blank';a.rel='noopener noreferrer';links.append(a,'  ')
  }
  d.append(links,node('code',r.id));

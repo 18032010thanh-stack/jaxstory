@@ -100,6 +100,8 @@ if __name__=='__main__':
     assert timing.report()==(timing.R/'README.md').read_text()
     for file,digest in json.loads((STUDIO/'library/cast_assets.json').read_text()).items():
         assert hashlib.sha256((ROOT/file).read_bytes()).hexdigest()==digest,file
+    from check_jax20 import verify as check_studies
+    check_studies()
     motions()
     gesture_checks()
     verify_report(Path(sys.argv[1]) if len(sys.argv)>1 else REPORT)

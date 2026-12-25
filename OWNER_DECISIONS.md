@@ -8,6 +8,10 @@ Use the **original [EP05 V1 · Zero Budget](https://raw.githubusercontent.com/18
 
 EP05 V2 and V3 are historical alternatives. The owner approved [EP06 V2](studio/history/ep06_v2/). Preserve its delivered MP4. EP06 V1 remains historical. Start any future commission from a new brief. Never restore discarded work as an example or infer a commission from old branches.
 
+## New stories and asset reuse
+
+For new work use [the JAX20 cast](studio/library/jax20/README.md). Keep original Jax. Mimi and Ziggy wear textured clothing. Use `father_new` for Jax’s father. The old `d` model is a friend in new work. Do not change existing cuts. The two new lead IDs are provisional. Study stills establish neither final visual approval nor film usage.
+
 ## Process
 
 Use the [five production gates](studio/automation/PIPELINE.md). Python records the current state and GitHub Actions checks it before building. n8n is optional monitoring only. The owner chooses between exactly two original concepts before production. Once the choice is explicit, the studio handles preparation, previews, final review and archiving. Only the owner can sign a waiver for one episode and step. Their signing key has no expiry.
