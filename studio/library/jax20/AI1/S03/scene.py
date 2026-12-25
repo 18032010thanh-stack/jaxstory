@@ -105,6 +105,8 @@ def race(f):
 def compose(frame,camera_id='auto'):
     f=frame
     view(__file__,f,camera_id)
+    if 432<=f<529:camera((.4,2.72,-14.22+.16*max(0,f-474)),10.8,16,6,0,.81)
+    if f<20:camera((-.42,3.08,-1.0),10.4,-7,14,0,.69)
     if 600<=f<870:
         hall(f)
         im=Image.new('RGB',(480,404),'#bb543e')
