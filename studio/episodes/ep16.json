@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "Off Hand",
   "story": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol. Jax uses the rubber bench lip as leverage while keeping the right palm down.",
   "frame_count": 1047,
   "fps": 30,
-  "study": "S09"
+  "study": "S09",
+  "version": 1,
+  "production_file": "JAX-EP16-Off-Hand-1080p.mp4",
+  "review": "studio/history/ep16",
+  "source_commit": "d66db04ece693877f1e4dede44c0c263166638f4",
+  "delivery_commit": "65ca536d90db887394d0bb78299bfed29b85f59a",
+  "delivery_run": 51837720028,
+  "sha256": "921b2307c54186d4926b5f655493c2e4a125d9201f08495ac9ed2018924accfe",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/65ca536d90db887394d0bb78299bfed29b85f59a/JAX-EP16-Off-Hand-1080p.mp4",
+  "review_notes": "Reviewed contact and cut images with the full audio and a 2 fps sequence. Wheel, rim impacts, separation pops and timer distinguish the demonstration from the replay. The last gag ends on Ziggy bracing the cups."
 }

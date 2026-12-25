@@ -1,0 +1,35 @@
+{
+  "shove": [
+    "jax20_s09_stack_booth",
+    "jax20_ziggy",
+    "jax20_mimi"
+  ],
+  "lift": [
+    "jax20_s09_stack_booth",
+    "jax20_stacking_cup",
+    "jax20_cup_stack"
+  ],
+  "request": [
+    "jax20_s09_stack_booth"
+  ],
+  "slow": [
+    "jax20_s09_stack_booth",
+    "jax20_cup_stack"
+  ],
+  "follow": [
+    "jax20_s09_stack_booth"
+  ],
+  "edge": [
+    "jax20_s09_stack_booth",
+    "jax20_stacking_cup"
+  ],
+  "return_posts": [],
+  "audience": [],
+  "replay": [
+    "jax20_s09_stack_booth"
+  ],
+  "copy": [
+    "jax20_s09_stack_booth",
+    "jax20_cup_stack"
+  ]
+}

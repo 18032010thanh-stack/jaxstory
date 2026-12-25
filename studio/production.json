@@ -2507,6 +2507,28 @@
           "step": "preview",
           "previous": "0c99881c3b1e9f6dba165e3cff13ad107bbd86a5c950da3bf7ccb0c93fdb16e7",
           "seal": "634b0ef9b3b6213fbe32b5075eabf991f90f9ff4df0e144bee6863309d76fe7d"
+        },
+        {
+          "run": 51837720028,
+          "notes": "Reviewed contact and cut images with the full audio and a 2 fps sequence. Wheel, rim impacts, separation pops and timer distinguish the demonstration from the replay. The last gag ends on Ziggy bracing the cups.",
+          "watched": true,
+          "listened": true,
+          "cues": "fedb89ffc89714306d2844abed202b1e39f1ee1b3798213ba954f2c4c57d0b41",
+          "source": "a759f35e0aea75703c708f92ca736bd92cbfe989023888c21e7b17f0cb5d024f",
+          "master": "921b2307c54186d4926b5f655493c2e4a125d9201f08495ac9ed2018924accfe",
+          "audio": "54577ae2a5342e3b1776645128533fddd6ee2571968df23c56b7ccbecd9bd3eb",
+          "step": "finish",
+          "previous": "0b4f88e4d994f65ea862b3367ff8252c8f9f594095be3f9b0f23e81a9aaec027",
+          "seal": "a083c847d0f597a2196ac31abca32cfc52923ec44b4d83a7f50e6171c80838e7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/65ca536d90db887394d0bb78299bfed29b85f59a/JAX-EP16-Off-Hand-1080p.mp4",
+          "notes": "S09 V2 story. SHA-256 pinned MP4. Archive the new take and its contact and sound checks for owner review.",
+          "usage": "20e28e7d08bc716b7e41f0d382619dc086d4817a26d28de1ab36be070ee7fe3a",
+          "assets": 5,
+          "step": "archive",
+          "previous": "f5b1f7547e9dbd70aedb6debce5eb17cf5b54431513288dc8f6fd61ef077ca0d",
+          "seal": "40abe64ff8b1d5644d75197fbdc6dea73c5b1587bbd05d35f8237d3f2d0e573a"
         }
       ]
     }
