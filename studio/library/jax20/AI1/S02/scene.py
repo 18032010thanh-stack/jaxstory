@@ -148,7 +148,9 @@ def replay():
 
 def compose(frame,camera_id='auto'):
     view(__file__,frame,camera_id)
-    if frame<86:camera((1,3.02,.2),10.85,-19,19,0,.6)
+    if frame<20:camera((1.5,3.25,-.54),8.6,48,31,0,.62)
+    elif frame<86:camera((1,3.02,.2),10.85,-19,19,0,.6)
+    elif frame>=810:camera((1.97,2.94,1.92),6.3,176,24,0,.54)
     if 600<=frame<810:
         workshop(frame)
         viewer(frame,777,'n','B2','DOUBLE BELL NEXT',replay())
