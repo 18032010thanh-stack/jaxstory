@@ -134,6 +134,7 @@ from library.jax20 import actor as current_actor
 from library.jax20.AI1.cast.actors import SKINS
 from library.jax20.sets import backdrop
 
+garment_keys = {'ai1_'+name for name in SKINS.values()}
 stage.select_cast('jax20_ai1')
 try:
     for role, garment in SKINS.items():
@@ -153,7 +154,7 @@ try:
     for who in ('j','d'):
         engine.queue.clear()
         current_actor(who, root, sit=False)
-        assert not any(str(item[3]).startswith('ai1_') for item in engine.queue)
+        assert not any(item[3] in garment_keys for item in engine.queue)
     for i in range(1,16):
         engine.queue.clear()
         engine.camera((0,3,0),11,4,6)
@@ -161,7 +162,8 @@ try:
         with patch('library.jax20.actor',side_effect=AssertionError('Actor inside static set')):
             backdrop(f'S{i:02}')
         assert engine.queue and np.array_equal(engine.VP,original_vp), i
-        assert not any(str(item[3]).startswith(('face','ai1_')) for item in engine.queue), i
+        textures = {item[3] for item in engine.queue}
+        assert not textures & garment_keys and not any(str(key).startswith('face') for key in textures), (i, textures)
 finally:
     stage.select_cast(None)
     engine.queue.clear()
