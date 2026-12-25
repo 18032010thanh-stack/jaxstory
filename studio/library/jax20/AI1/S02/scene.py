@@ -40,7 +40,7 @@ def workshop(f):
         for z in range(-5,19,4):
             box(T(x*.981,5.9,z),.14,2.8,3.74,'bce7ff','',1,False)
             box(T(x*.98,2.25,z),.36,3,3.94,'699289')
-    for z in range(-4,20,5):
+    for z in [-4]:
         box(T(0,8,z),22,.35,.25,INK)
         box(T(0,7.71,z),6,.14,.47,'fff2ba','',1,False)
     for s in [-1,1]:bench(R*s,6.21,1.72,11.62,TOP)
@@ -148,6 +148,7 @@ def replay():
 
 def compose(frame,camera_id='auto'):
     view(__file__,frame,camera_id)
+    if frame<86:camera((1,3.02,.2),10.85,-19,19,0,.6)
     if 600<=frame<810:
         workshop(frame)
         viewer(frame,777,'n','B2','DOUBLE BELL NEXT',replay())
