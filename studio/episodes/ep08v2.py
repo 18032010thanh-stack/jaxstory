@@ -19,6 +19,10 @@ def pulse(f,a,b,c,d):
 def place(x,z=0,yaw=0,step=0):
     return T(x,3.04+.121*abs(step),z)@Y(yaw)
 
+def reaction(m,point,limit=29):
+    local=(np.linalg.inv(m)@[*point,1])[:3]
+    return float(np.clip(np.degrees(np.arctan2(local[0],local[2])),-limit,limit))
+
 def room(f,entrance=False):
     hall(f,back=-8,wide=44)
     for i in (-1,1):
@@ -112,7 +116,7 @@ def opening(f):
     right=arm(j,1,16+94*p+48*up-18*kick+22*getup,11+12*p)
     start=len(engine.queue)
     person('j',j,'shut' if f<5 or 21<=f<26 else 'panic' if f<21 else 'sad' if f<55 else 'wow',
-           look,roll=9*p,nod=-9*p+11*t(f,25,45)+16*up,arm_pose={0:brace,1:right})
+           look,turn=16+12*p-10*up,roll=9*p,nod=-7*p+3*t(f,25,45)+11*up,arm_pose={0:brace,1:right})
     for idx,leg in zip((1,3),slip(f,j)):
         pos=start+idx
         va,_,c,tx,k,cast=engine.queue[pos]
@@ -123,7 +127,7 @@ def opening(f):
     print_card(skidding(f))
     if f<52:
         shake=3.2*sin(f*.93)*exp(-f*.15)
-        lens(f,(.66-1.85*t(f,1,31),3.17-1.14*t(f,1,26),.6),8.6+.85*t(f,1,22),-5,9,shake)
+        lens(f,(.07-2.82*t(f,3,34),3.07-.94*t(f,1,26),.6),9.67-3.66*t(f,8,37),5+9*t(f,6,29),5,shake)
     else:
         k=t(f,52,90)
         cleaning_cart(T(-7,0,-2.25))
@@ -135,9 +139,9 @@ def pin(f):
     # Palm and shoe converge on opposite edges of the print in one camera.
     q=skidding(48)
     lower=t(f,97,111)
-    shoe=T(1.83-.4*lower,3.05+.35*sin(pi*lower),2.97)@Y(-18)
+    shoe=T(1.98-.94*lower,3.05+.35*sin(pi*lower),2.97)@Y(-18)
     j=T(-3.01,3.05-1.51*t(f,96,109),2.27)@Y(25)@X(24*t(f,96,111))
-    hand=mix([-1.65,1.67,3.48],[-.9,.15,3.32],t(f,96,114)-.42*t(f,115,129))
+    hand=mix([-1.65,1.67,3.48],[-.69,.15,3.32],t(f,96,114)-.42*t(f,115,129))
     person('j',j,'sad',pt(q,0,0,0),{1:hand},kneel=T(-3,.05,2.36))
     person('a',shoe,'cool',hand,leg=-24*sin(pi*lower))
     print_card(q)
@@ -161,7 +165,10 @@ def prank(f):
         for i,code in enumerate(('b','a')):
             m=place(3.69*i-1.845,0,19-38*i,sin(.48*f+i)*.72)
             person(code,m,'laugh',[0,3,2],arms=(64,72),nod=8*sin(.45*f+i))
-        phone(T(0,3.17,1.98)@Z(4*sin(.27*f)),'taunt',pictures()['mock'],1.31)
+        shot=Image.new('RGB',(500,900),'#152433')
+        shot.paste(pictures()['mock'].resize((500,445)),(0,212))
+        text_at(ImageDraw.Draw(shot),250,112,'CAMERA',48,'white')
+        phone(T(0,3.17,1.98)@Z(4*sin(.27*f)),'taunt',shot,1.64)
         lens(f,(0,3.63,1.19),5.39,1,5)
         return
     swing=t(f,166,184)
@@ -174,8 +181,8 @@ def prank(f):
     grip=pt(stick,0,3.08,0)
     hand=mix(pt(j,1.5,-.9,.42),grip,t(f,213,220))
     hand=mix(hand,card+[.62,-.15,0],t(f,222,227))
-    person('j',j,'wow' if f<181 else 'sad' if f<226 else 'shut',mix(grip,card,t(f,222,235)),
-           {1:hand},arms=(16+50*take,20),tear=.82*t(f,182,223))
+    person('j',j,'wow' if f<181 else 'sad' if f<226 else 'shut',mix(grip,card,t(f,222,235)),turn=18-22*take,nod=9+4*take,
+           hands={1:hand},arms=(16+50*take,20),tear=.82*t(f,182,223))
     person('a',a,'laugh' if f<227 else 'wow',pt(j,0,1.45,0),
            {0:mix(grip,pt(a,-1.5,-.8,0),swat),1:mix(card+[.59,.04,-.18],pt(a,1.47,-.81,.44),take)},roll=6*sin(.41*f))
     mop(stick)
@@ -183,10 +190,10 @@ def prank(f):
     if f<206:
         # Ziggy steps in from camera right with the back of his phone facing us.
         k=t(f,183,198)
-        m=T(6.3-2.97*k,3,4.32)@Y(-148)
+        m=T(6.3-2.31*k,2.78,4.29)@Y(-127)
         if f>=184:
             person('b',m,'cool',arms=(86,81))
-            studio_phone(m@T(.09,.77,1.75),mode='off',w=1.02)
+            studio_phone(m@T(.53,.71,1.94),mode='off',w=1.04)
     lens(f,(0,3.23,1.01),7.65-.6*t(f,166,203),-8,6)
 
 def stats(f):
@@ -208,8 +215,8 @@ def leave(f):
     point=mix(pt(d,1.5,-.85,.4),badge(d),cover)
     person(DAD,d,'sad',mix([2,4,.1],point,cover),{1:point,0:pt(cart,1.02,2.34,0)},step=go*sin(.32*f))
     j=place(2.03-3.92*run,.37,-15-40*run,sin(.44*f)*run)
-    person('j',j,'sad' if f<341 else 'panic',mix([2,1,2],pt(d,0,1.49,0),t(f,335,347)),step=run*sin(.44*f),tear=.64*(1-run))
-    lens(f,(-1.45+2.55*t(f,320,343)-2*run,3.74,0),4.58+3.02*t(f,318,347),-3,4)
+    person('j',j,'sad' if f<341 else 'panic',mix([2,1,2],pt(d,0,1.49,0),t(f,335,347)),turn=-5-17*t(f,335,347),nod=9-14*t(f,335,347),step=run*sin(.44*f),tear=.64*(1-run))
+    lens(f,(-1.45+.99*t(f,320,343)-3.95*run,3.52,0),4.58+5.72*t(f,318,343),-3,4)
 
 def guest(f):
     if f<408:
@@ -218,7 +225,7 @@ def guest(f):
             m=place(-1.85+3.7*i,-5.75+3.3*k,0,sin(.32*f+i)*(1-k))
             person(code,m,'smile' if f<381+5*i else 'wow',turn=-34*t(f,378+4*i,399+3*i),
                    arms=(57,57) if not i else (18,24),step=sin(.32*f+i)*(1-k))
-            if i==0:dslr(m@T(0,.25+.62*(1-k),1.32)@S(.79),f==361)
+            if i==0:dslr(m@T(-.48,-.36+.96*(1-k),1.32)@S(.66),f==361)
         if f>383:
             for i,code in enumerate((DAD,'j')):
                 x=3.95+4.95*i-(f-383)*.57
@@ -227,7 +234,23 @@ def guest(f):
         lens(f,(0,3.94,-3.24),9.64-.75*k,3,3)
         return
     late=f>=1080
-    q=(f-1080)*1.81 if late else f-408
+    if late:
+        # Now they want to get into the family portrait, not another selfie.
+        enter=t(f,1080,1094)
+        lower=t(f,1094,1106)
+        m=place(0,-1.02)
+        person('c',m,'smile' if f<1095 else 'sad',turn=22*sin((f-1094)*.49)*lower,
+               arms=(33,24+62*lower),out=(15,35*lower))
+        dslr(m@T(-1.19,-.41,1.16)@S(.55),False)
+        for side,code in ((-1,'a'),(1,'b')):
+            k=place(side*(5.6-2.48*enter+1.13*lower),1.13,-side*25,sin(.38*f))
+            person(code,k,'panic' if f<1087 else 'happy' if f<1104 else 'sad',
+                   turn=-side*23*lower,nod=17*(1-enter),arms=(57-36*enter,72+39*enter-65*lower),
+                   leg=24*sin(.38*f)*(1-enter))
+            studio_phone(k@T(-1.45,-.4-.73*enter,1.22),mode='off',w=.84)
+        lens(f,(0,3.26,0),10.9-1.28*enter,6,6)
+        return
+    q=f-408
     passing=t(q,32,64)
     enter=t(q,0,18)
     decline=t(q,18,25)
@@ -235,7 +258,7 @@ def guest(f):
     person('c',center,'smile' if q<17 else 'sad' if q<41 else 'smile',
            turn=24*sin((q-18)*.44)*pulse(q,17,21,32,38)-22*passing,nod=10*(1-decline),
            arms=(65-33*decline,65-33*decline),step=sin(q*.35)*passing)
-    dslr(center@T(0,.64-1.1*decline,1.41)@X(24*decline)@S(.68),False)
+    dslr(center@T(-.51,.07-.58*decline,1.41)@X(24*decline)@S(.63),False)
     if not late:person('n',place(2.78-2.48*passing,-5.43+3.5*passing,-22),'wow',turn=14*sin(.11*f))
     for side,who in [(-1,'a'),(1,'b')]:
         x=side*(6.41-3.53*enter+1.48*passing)
@@ -249,15 +272,15 @@ def family_pose(f):
     # Both actors share the same hand path at the refusal and badge.
     walk=t(f,472,490)
     back=t(f,548,579)
-    cross=t(f,565,597)
+    cross=t(f,557,582)
     stop=t(f,579,605)
     dadx=-1.79-1.22*back
     dadx+=1.46*stop
     d=place(dadx,-.13,-38+48*walk-41*back+41*stop,back*(1-stop)*sin(.32*f))
-    x=5.34-3.42*walk-1.22*back-6.62*cross+7.51*t(f,590,621)
-    z=.09+3.03*sin(pi*u(f,559,619))
+    x=5.34-3.42*walk-1.22*back-7.71*cross+8.71*t(f,586,608)
+    z=.09+3.22*sin(pi*u(f,554,610))
     stride=sin(.44*f)*(1-walk+pulse(f,560,568,606,621))
-    j=place(x,z,-32-38*pulse(f,557,565,577,594)+65*pulse(f,582,596,602,618),stride)
+    j=place(x,z,-12-52*pulse(f,557,565,573,581)+86*pulse(f,577,584,591,605),stride)
     return j,d,stride
 
 def reconcile(f):
@@ -266,17 +289,17 @@ def reconcile(f):
     deyes=pt(d,0,1.62,0)
     badge_pos=badge(d)
     linked=(pt(j,-1.5,-.63,.76)+pt(d,1.5,-.65,.76))/2
-    card=pt(j,-.48,.05,1.59)
+    card=pt(j,-.48,-.94+1.02*t(f,491,513),1.39)
     show=pulse(f,493,515,543,565)
     clasp=pulse(f,475,489,498,513)
     hide=t(f,511,533)
-    approach=t(f,598,616)
+    approach=t(f,608,617)
     clear=t(f,617,637)
     pat=pulse(f,640,651,656,672)
     dhand=mix(pt(d,1.5,-.79,.54),linked,clasp)
     dhand=mix(dhand,badge_pos,hide)
     dhand=mix(dhand,linked,clear)
-    dhand=mix(dhand,pt(j,-.82,2.22,.08),pat)
+    dhand=mix(dhand,pt(j,-.74,2.59,-.19),pat)
     jf=mix(pt(j,-1.49,-.76,.45),linked,clasp)
     jf=mix(jf,card+[-.78,0,0],show)
     jf=mix(jf,pt(j,-2.92,.35,.22),pulse(f,569,582,591,602))
@@ -289,30 +312,30 @@ def reconcile(f):
     dadlook=mix(dadlook,badge_pos,hide*(1-see)*(1-pulse(f,567,579,599,614)))
     dadlook=mix(dadlook,[-7,4,-1],lookback)
     dadlook=mix(dadlook,[-8,2.5,2],pulse(f,554,565,571,587))
-    if f<606:
+    if f<609:
         cart=T(-4.81-1.21*t(f,548,580),0,.58)
         cleaning_cart(cart)
         free={0:pt(cart,1,2.3,0)}
     else: free={}
     dadface='sad' if f<578 else 'wow' if f<594 else 'sad' if f<638 else 'smile' if f<653 else 'happy'
     person(DAD,d,dadface,dadlook,{1:dhand,**free},roll=3*sin(.12*f),
-           turn=float(np.clip(np.degrees(np.arctan2(*(np.linalg.inv(d)@[*dadlook,1])[[0,2]])),-42,42))+29*sin(.54*(f-532))*refuse,
+           turn=reaction(d,dadlook,29)+23*sin(.54*(f-532))*refuse,
            nod=nod+18*hide*(1-see)-11*pulse(f,569,581,593,604))
     jlook=mix(deyes,badge_pos,pulse(f,535,544,555,560)+pulse(f,600,608,627,635))
     jface='wow' if f<489 else 'smile' if f<532 else 'sad' if f<573 else 'wow' if f<605 else 'smile' if f<653 else 'happy'
-    person('j',j,jface,jlook,{0:jf},step=stride,arms=(15,20+66*show+65*pulse(f,565,582,591,606)),
+    person('j',j,jface,jlook,{0:jf},turn=reaction(j,jlook,20),nod=5+12*pulse(f,531,543,550,562)+9*pulse(f,607,619,628,639)-9*pat,step=stride,arms=(15,20+66*show+65*pulse(f,565,582,591,606)),
            out=(8,68*pulse(f,564,580,590,605)),roll=4*sin(.1*f)-8*pat)
-    if f<568:print_card(T(*card)@X(-11)@Z(32*(1-show)),1.77)
+    if f<560:print_card(T(*card)@X(-11)@Z(32*(1-show)),1.77)
     if f<522:lens(f,(.28,3.15,.2),10.62-3.35*t(f,472,508),-3,7)
     elif f<568:lens(f,(-.24-1.02*t(f,551,568),3.67,.36),6.41+.47*t(f,544,564),3,4)
-    elif f<606:lens(f,(-4,2.75,1),10.36,-6,21)
+    elif f<606:lens(f,(-4+3*t(f,589,606),2.75,1),11.23,-4,18)
     else:lens(f,(.0,3.87,.54),6.07-.79*pulse(f,607,622,631,648),-3,4)
 
 def father_son(f,final=False):
     if final:
         draw=t(f,1114,1131)
         pat=t(f,1141,1156)
-        lean=1-pat
+        lean=.45*(1-pat)
         hand=t(f,1120,1133)-t(f,1134,1148)
     else:
         draw=t(f,722,739)
@@ -320,26 +343,26 @@ def father_son(f,final=False):
         lean=draw*(1-pat)
         hand=0
     d=T(-1.86+.32*draw+.25*pat,3.04,-.16)@Y(14-10*pat)@T(0,-1,0)@X(18*lean)@Z(-10*lean)@T(0,1,0)
-    j=T(1.89-.27*draw-.24*pat+(.0 if not final else 1.7*(1-draw)),3.04+.12*sin(pi*draw),.39)@Y(-27+19*pat)
+    j=T(1.89-.27*draw-.24*pat+(.0 if not final else 1.04*(1-draw)),3.04+.12*sin(pi*draw),.39)@Y(-27+19*pat)
     eyes=pt(j,0,1.48,0)
     knot=pt(d,0,.71,.655)
     k=t(f,720,742)
-    tie_top=knot if final else mix(pt(j,-1.39,.07,1.29),knot,k)
-    tie(T(*tie_top)@Y(9)@Z(5*lean),1 if final else t(f,704,725))
+    tie_top=knot if final else mix(pt(j,-.94,.41,1.74),knot,k)
+    tie(T(*(tie_top+[0,0,.075]))@Y(9)@Z(5*lean),1 if final else .6+.4*t(f,704,725))
     target=mix(pt(d,1.5,-.89,.49),badge(d),hand)
     if not final:target=mix(target,tie_top+[.05,-.41,-.05],pulse(f,708,718,720,734))
     target=mix(target,pt(j,-.98,.64,-.52),pat)
     dlook=mix(tie_top,eyes,t(f,715,726)) if not final else mix(eyes,badge(d),hand)
     dlook=mix(dlook,[0,4,9],pat)
     face='wow' if not final and f<718 else 'smile' if pat<.58 else 'happy'
-    person(DAD,d,face,dlook,{1:target},nod=13*lean+3*sin(.16*f)-5*pat,arms=(14,36))
+    person(DAD,d,face,dlook,{1:target},turn=reaction(d,dlook,24),nod=6*lean+3*sin(.16*f)-5*pat,arms=(14,36))
     if final:
         left=mix(pt(j,-1.49,-.7,.52),target+[.29,0,.23],pulse(f,1125,1134,1146,1152))
     else:
-        left=mix(tie_top+[.24,-.25,.26],pt(j,-1.41,-.77,.03),pat)
+        left=mix(tie_top+[.49,-.06,-.03],pt(j,-1.41,-.77,.03),pat)
     person('j',j,'cool' if final and f<1122 else 'happy' if pat>.54 else 'smile',
            mix(tie_top if not final else badge(d),[0,4,9],pat),{0:left},
-           nod=-7*sin(pi*draw)+3*sin(.2*f),roll=6*pat,arms=(30,14+15*pat))
+           turn=-9*(1-pat)+5*sin(f*.2),nod=8*(1-pat)+3*sin(.2*f),roll=6*pat,arms=(30,14+15*pat))
     return j,d
 
 def memory(f):
@@ -348,7 +371,7 @@ def memory(f):
     j=place(1.82,0,-23)
     pos=mix([.98,2.84,1.46],[-.03,3.37,1.88],k)
     person('c',c,'wow' if f<689 else 'smile',pos,{1:pos+[-.94,0,0]},nod=23*k)
-    person('j',j,'smile',pt(c,0,1.48,0),{0:pos+[.96,0,0]})
+    person('j',j,'smile',pt(c,0,1.48,0),{0:pos+[.96,0,0]},turn=-11)
     dslr(c@T(-.43,-.31,1)@S(.63),False)
     print_card(T(*pos)@X(-5),2.22)
     lens(f,(0,3.7,1.45),6.17-3.43*t(f,680,701),0,7)
@@ -375,8 +398,8 @@ def pictures():
             d=T(-1.11,2.01,-.08)@Y(17)@X(12)
             j=T(1.7,2.14,.52)@Y(-14)@S(.71)
             knot=pt(j,0,.53,.62)
-            person(DAD,d,'smile',pt(j,0,1,0),{1:knot+[-.33,-.18,.26]},kneel=T(-1.1,.04,0))
-            person('j',j,'happy',pt(d,0,1,0),arms=(10,28))
+            person(DAD,d,'smile',pt(j,0,1,0),{1:knot+[-.48,.05,-.07]},turn=19,nod=7,kneel=T(-1.1,.04,0))
+            person('j',j,'happy',pt(d,0,1,0),turn=-15,nod=-6,arms=(10,28))
             tie(T(*knot)@S(.82),1)
             camera((.18,2.32,0),6.33,0,4)
         elif kind=='now':
@@ -388,8 +411,8 @@ def pictures():
             camera((0,3,.1),6.48,0,4)
         else:
             dad=kind=='garage'
-            person('d' if dad else 'm',place(-1.4,0,6),'happy',roll=-4,arms=(29,68))
-            person('lead_m' if dad else 'lead_f',T(1.64,2.45,.33)@S(.79),'smile',roll=7)
+            person('lead_m' if dad else 'm',place(-1.4,0,6),'happy',roll=-4,arms=(29,68))
+            person('k' if dad else 'lead_f',T(1.64,2.45,.33)@S(.79),'smile',roll=7)
             label(T(-1.39,2.98,.59),'GARAGE' if dad else 'DELIVERY',1.44,.37,TEAL)
             camera((0,3.39,0),7,0,3)
         shot=Image.fromarray(render())
@@ -412,7 +435,7 @@ def paired(f):
         q=T(.06*side,4.86-index*(3.62+.91*(1-k)),.04*index)@Z(side*(3.5+1.2*sin(f*.09)))
         print_card(q,3.93,kind)
         label(q@T(-1.21,1.46,.041),kind.upper(),1.28,.44,INK)
-    lens(f,(0,3.09,0),4.82-.33*k)
+    lens(f,(0,3.09,0),5.11-.23*k)
 
 # Screens use one 500 x 900 design space. All tap tests project the mesh
 # corner used to render the press, including the share button on the right.
@@ -458,10 +481,10 @@ def feed(f):
             d.line([(48+11*i,732-4*i-.095*i*i+10*sin(i*.88)) for i in range(min(37,2+f-REVEAL))],fill='#078279',width=9)
         return im
     if f>=954:
-        for i,(kind,words) in enumerate((('garage','PROUD OF YOUR DAD!'),('bakery','MY DAD TOO!'))):
+        for i,(kind,words) in enumerate((('garage','MY DAD TOO!'),('bakery','PROUD OF YOUR DAD!'))):
             y=125+i*375+round(245*(1-t(f,952+11*i,962+11*i)))
             im.paste(pics[kind].resize((346,308)),(77,y))
-            text_at(d,250,y+333,words if i==0 else 'MY MOM TOO!',28,red)
+            text_at(d,250,y+333,words,28,red)
         return im
     who='Jax' if f<835 else 'Theo' if f<887 else 'Ace'
     text_at(d,250,156,"HE'S MY DAD",41)
@@ -508,9 +531,19 @@ def frame(f):
         lens(f,(0,3.81,.61),6.13-.76*pulse(f,708,731,746,760),-2,4)
     elif f<807:paired(f)
     elif 864<=f<887:
-        father_son(f)
+        d=place(-1.71,0,11)
+        j=place(1.84,.25,-12)
+        person(DAD,d,'wow' if f<874 else 'happy',turn=17,nod=15-12*t(f,872,883),arms=(14,54))
+        tie(d@T(0,.72,.63),1)
+        person('j',j,'happy',turn=-19,nod=-4+8*sin(.31*f),hands={0:[.42,2.66,1.92]})
         studio_phone(T(.06,2.94,1.98)@Z(4*sin(.18*f)),100,'Jax','live_result',1.31)
         lens(f,(0,3.76,1.16),5.42,1,5)
+    elif 835<=f<843 or 887<=f<897:
+        code='n' if f<843 else 'c'
+        m=place(0)
+        person(code,m,'smile',arms=(73,66),nod=12-8*sin(.23*f))
+        studio_phone(m@T(0,.13,1.63)@Y(180),mode='off')
+        lens(f,(0,3.86,.8),4.38,0,4)
     elif 930<=f<954:
         for i,code in [(-1,'a'),(1,'b')]:
             person(code,place(1.91*i),'panic',turn=-i*52*t(f,932,946),arms=(54,32),nod=6*sin(.41*f))
@@ -519,7 +552,7 @@ def frame(f):
     elif f<1114:guest(f)
     elif f<1155:
         father_son(f,True)
-        lens(f,(.24,3.78,.3),6.67,0,5)
+        lens(f,(.42,3.78,.3),7.15,0,5)
     elif f<1180:
         group(f)
         lens(f,(0,3.37,0),13.41,0,5)
