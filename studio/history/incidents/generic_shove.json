@@ -14,10 +14,12 @@
   ],
   "evidence": [
     "ep08/README.md",
-    "ep08/review.jpg"
+    "ep08/review.jpg",
+    "ep08_v2/README.md",
+    "ep08_v2/review.jpg"
   ],
   "id": "BUG_049",
-  "status": "open",
-  "fix": "",
+  "status": "monitor",
+  "fix": "V2 retest at frames 0, 11, 22, 36, 111 and 197. Show the loaded shoulder, seated impact, print pinned underfoot and the camera framing the insult.",
   "opened": "2026-12-25T20:06:48+00:00"
 }

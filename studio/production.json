@@ -2790,6 +2790,28 @@
           "step": "preview",
           "previous": "6cdd3c34dd336e1b031a5d6ab626db8211bfed7b6e3efbff65e96d83e589592f",
           "seal": "e2437c16d2c9a4fac4642568c1a28e6814e106fee285c2fa8601f5ca905ed0e3"
+        },
+        {
+          "run": 51848847589,
+          "notes": "Reviewed the Actions monitor on the original timeline, including a muted motion pass on the key exchanges, the full frame sequence in sheets, and all 40 seconds of the revised mix in four consecutive ten-second intervals. BUG_049 the sleeve hits before Jax tips away, tries to brace and lands on the seat at f22. The paper trails the thud. Mimi blocks the print, checks Dad and puts the mop in his place for Ziggy to photograph. Jax swats it away before recovering the print. BUG_050 Jax offers the old portrait. Dad looks away, covers the badge and shakes his head. The run around the trolley briefly crosses Dad at about 19 s. It clears before the hand release, return gaze, pat and nod. Dad bends for Jax to straighten the striped tie. The final portrait shows the ID and both smiles with the embracing arm mostly behind Jax. The softer fabric sound leaves room for the relieved breath. Four distinct taps, a single rapid click run, three timer ticks, shutter and laughter close the cut. Owner review pending.",
+          "watched": true,
+          "listened": true,
+          "cues": "e30c75dc96d7190ecbacad7c9c660a08fc7fa1de00f51782c8589a85003b3ab5",
+          "source": "c3e3abb90fe52dc85424784ed60089d106808ef51bfb8adf297b738c1cad0dde",
+          "master": "30142e91a8ffe6e8c2c2a45b9a394c537936a1ff21164f01691139baa3a210be",
+          "audio": "e8ebfd4e7139758b9e6b3edb70c4c45e15d822f934723dcdec30e31b9c8a1eac",
+          "step": "finish",
+          "previous": "d06438270e6f27341a04fa868a0e3e75f5342bc8ac4c0e499718bcbbba23f2d2",
+          "seal": "275ad99be24d89fac9587102ce33fbf918ab975935aaad240844e9af9231b0ac"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/217f3c036ff8fcc8c0f28c0422e31398b6114b66/JAX-EP08-V2-Hes-My-Dad-1080p.mp4",
+          "notes": "Owner authorized public GitHub delivery. Reused the existing AI1 wardrobe, the original Jax, an independent cart, tie and Studio display. Registered the pictured family prints, the mop and the mother pose. The oblique fall view, separate leg timing and reaction to a covered work badge were checked in the encoded picture. Audio-only refinement retained the verified picture. Keep V1 excluded and await owner review.",
+          "usage": "372a2801e0cd6e8ef1d10d3e5b1269c51c853e42a509c03890c4f33812f0084c",
+          "assets": 17,
+          "step": "archive",
+          "previous": "da6445bc7ec8e28fb44f6b1ab368bdde4a15dbd20e5b322895b7d4634da26c3b",
+          "seal": "87543643b33351b23f044c9b6488e7e281c254f80380837872a6a5caa9e26261"
         }
       ],
       "revisions": [
@@ -2797,6 +2819,216 @@
           "step": 2,
           "reason": "Credit the actual actors in the reply portraits and the final family print. Retest shoulder-to-seat arc, lens and badge.",
           "old": "a9a68d4dd1244e9d4f703ca4f71e58398a98650e6a648377da15ca94f6ffb11e"
+        }
+      ]
+    },
+    {
+      "episode": "ep09v2",
+      "id": "d3aa007b9f2554d3360b99fdf2be2f2b",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Hit It For Real",
+            "seconds": 40,
+            "premise": "Denied a third save at a school keeper challenge, Jax sends back an easy ball and asks guest striker Ace for three honest shots.",
+            "hook": "Mimi shoves Jax outside the post on the last ball.",
+            "beats": [
+              "0-3 Mimi shoves Jax out of goal at two saves. His heel fails and he braces as he lands beside the post. Ziggy waits over the last ball.",
+              "3-7 Mimi signals. Ziggy waits for Jax to crawl back before tapping the ball beyond his glove. The third lamp turns red. Ziggy imitates the failed reach and Mimi laughs.",
+              "7-10 Studio dashboards 10K and 100K versus Jax at 99. Jax takes his gloves off.",
+              "10-14 Guest striker Ace saw the foul from the next lane. He ignores the selfie, brings the gloves and rolls Jax an easy ball.",
+              "14-19 Jax stops the ball underfoot and returns it firmly. He points at three balls and pulls the gloves back on. Ace resets all three lights and takes a long run-up.",
+              "19-27 Two saves. Ace feints. Jax watches the planted foot, waits, dives and catches the third on the side where he lost.",
+              "27-32 Ace asks how. Jax demonstrates the planted boot and shows his keeper tips channel. Ace subscribes at 100 and shares the tip.",
+              "32-36 Over the next days, saves draw new subscribers. Rapid click then rising count past a million.",
+              "36-40 Ziggy brings another ball. Jax offers him the line and stands ready. Three green lights."
+            ],
+            "ending": "Jax invites the boy who needed an empty goal to shoot again with a keeper in it.",
+            "difference": "Unlike EP02 the three chances must be won through play. Unlike EP03 Jax refuses the guest\u2019s first offer.",
+            "cost": "One pitch. Moderate effort for three catches and a convincing dive.",
+            "risk": "An easy pass could be mistaken for the first scored save.",
+            "test": "Read the foot stop and reset in order. No scoring light before the run-up.",
+            "fallback": "Show three unused balls in one fixed side view before the new set.",
+            "logic": {
+              "push_by": "Mimi",
+              "actors": {
+                "Jax": {
+                  "presence": "Keeper at the third ball",
+                  "goal": "Complete a clean set",
+                  "cue": "He is knocked outside the post",
+                  "seen": 1,
+                  "response": "Demands a full reset and genuine shots",
+                  "acts": 5
+                },
+                "Mimi": {
+                  "presence": "Ziggy\u2019s teammate at the post",
+                  "goal": "Help him beat the keeper",
+                  "cue": "Jax is one save away",
+                  "seen": 1,
+                  "response": "Pushes him out of goal",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Taking the last shot",
+                  "goal": "Make the keeper look slow",
+                  "cue": "Mimi signals the goal is open",
+                  "seen": 2,
+                  "response": "Delays the tap until the glove approaches",
+                  "acts": 2
+                },
+                "Ace": {
+                  "presence": "Guest striker beside the lane",
+                  "goal": "Offer a fair test",
+                  "cue": "Jax returns the soft ball and asks for three",
+                  "seen": 5,
+                  "response": "Resets and shoots at pace",
+                  "acts": 5
+                }
+              },
+              "relationship": "Opposing school players and a visiting striker.",
+              "cause": "The keeper rejects charity and earns a clean set.",
+              "subscription": "Ace wants more foot-reading tips.",
+              "without_ending": "A complete fair test is the goal.",
+              "bullying": {
+                "target": "Third save",
+                "intent": "Set up a humiliating miss",
+                "escalator": "Ziggy",
+                "tactic": "waits for Jax to crawl back before tapping the ball beyond his glove",
+                "beat": 2,
+                "loss": "The last chance is spent and the light turns red.",
+                "exchange": "A hard pass back changes Ace\u2019s gentle consolation into a test."
+              }
+            }
+          },
+          {
+            "title": "I Came to See You",
+            "seconds": 39,
+            "premise": "A boy passes the stolen mascot head to finish a secret greeting with its creator.",
+            "hook": "Ziggy shoves a costumed Jax off the fan greeting mark.",
+            "beats": [
+              "0-4 Ziggy shoves Jax from the marked fan spot as a child approaches. Jax staggers, catches himself on one hand and sits down. The blue mascot head rolls off.",
+              "4-8 Ziggy signals Mimi. Mimi offers the head back then slips it over her own head. Ziggy mimics Jax falling for her and laughs. Jax slowly lowers both empty hands.",
+              "8-11 Studio comparison 100K and 10K versus 9. Jax turns his channel sign facedown.",
+              "11-15 Ben in a cardboard hood replays the blue mascot greeting on Jax\u2019s channel. Two chest taps then a side elbow bump.",
+              "15-20 Ben taps twice. Mimi poses for a selfie instead. Ben drops his elbow. Off to the side Jax taps twice in reply.",
+              "20-25 Ben sees Jax and offers his elbow. Jax points him back to the mascot. Ben removes his cardboard hood and sits beside him, elbow still out.",
+              "25-29 Jax wipes a tear, taps twice and bumps elbows. He bows for the cardboard hood, tilts its ear down and Ben straightens it, laughing.",
+              "29-35 Ben subscribes at ten and they hug. Ben shares. Over the next days, viewer variations and one rapid click lead to rising numbers past a million.",
+              "35-39 Children in homemade hoods bypass the glossy mascot. Jax waits for Ben to invent the next move and follows him."
+            ],
+            "ending": "Ben leads and the real creator copies his new greeting in a cardboard hood.",
+            "difference": "The fan chooses a person through a shared ritual, with no family portrait or celebrity endorsement.",
+            "cost": "One booth and two rigid heads. Moderate work for the removal and elbow contact.",
+            "risk": "Ben could seem to know an unmasked stranger by chance.",
+            "test": "Check clip, unanswered elbow and exact reply silently in succession.",
+            "fallback": "Keep both candidates in view until Ben turns to the sound.",
+            "logic": {
+              "push_by": "Ziggy",
+              "actors": {
+                "Jax": {
+                  "presence": "Performing at his booth",
+                  "goal": "Greet fans in character",
+                  "cue": "He loses his costume head",
+                  "seen": 1,
+                  "response": "Answers the disappointed fan",
+                  "acts": 5
+                },
+                "Ziggy": {
+                  "presence": "Waiting to film near the booth",
+                  "goal": "Take the fan line for Mimi",
+                  "cue": "A child approaches",
+                  "seen": 1,
+                  "response": "Pushes Jax off the mark",
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "Beside Ziggy",
+                  "goal": "Pose with fans instead",
+                  "cue": "Ziggy signals her",
+                  "seen": 2,
+                  "response": "Keeps the mascot head",
+                  "acts": 2
+                },
+                "Ben": {
+                  "presence": "Fan wearing a homemade hood",
+                  "goal": "Complete the greeting in the video",
+                  "cue": "Only Jax replies correctly",
+                  "seen": 5,
+                  "response": "Leaves the mascot to sit beside Jax",
+                  "acts": 6
+                }
+              },
+              "relationship": "A fan knows the routine without knowing who wears the head.",
+              "cause": "Ben abandons the photo op to finish the greeting.",
+              "subscription": "Ben wants the next greeting after being welcomed personally.",
+              "without_ending": "The two still get to meet.",
+              "bullying": {
+                "target": "Meet the waiting child",
+                "intent": "Divert the fans to Mimi",
+                "escalator": "Mimi",
+                "tactic": "offers the head back then slips it over her own head",
+                "beat": 2,
+                "loss": "Jax loses the chance to greet his own fan.",
+                "exchange": "Jax directs Ben back. Ben takes off his own hood, stays and offers his elbow again."
+              }
+            }
+          }
+        ],
+        "recommend": 2,
+        "why": "A returned gesture lets a single fan restore Jax\u2019s identity before the count moves."
+      },
+      "library": "80b5b14568fbdfc66f1b9a299ead92ae4e18f951c25f4f95f67f5f39d9569db2",
+      "base": "81f3fb7a17d599a15bab5115db7f49f047089678",
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner approved the second of the two EP09 V2 scripts, I Came to See You, commissioned full production and authorized public GitHub delivery.",
+          "step": "ideas",
+          "previous": "2eea41bda0e9bf8558265af26baa06ce1f402d0080873a0aeaf90fa6f7f3e76a",
+          "seal": "9923d30037d05826b0759d0f29387989529c2b36bffbc80436f22f242a183341"
+        },
+        {
+          "plan": "08d13337233ae86882bdefa37ae4d53bcb5672e863b81c9ed45b69aee6ed87ca",
+          "critical": [
+            "drive",
+            "bounce",
+            "pickup",
+            "offer",
+            "snatch",
+            "mock",
+            "ziggy",
+            "mimi",
+            "nine",
+            "close",
+            "arrival",
+            "lesson",
+            "eager",
+            "wrong",
+            "again",
+            "answer",
+            "turn",
+            "invite",
+            "refuse",
+            "unmask",
+            "wait",
+            "hello",
+            "crown",
+            "ear",
+            "ten",
+            "hug",
+            "share",
+            "remix",
+            "loading",
+            "rise",
+            "bypass",
+            "lead"
+          ],
+          "staging": "Single fan fair with a side bay and walk-in aisle. Shoulder, failed step, palm and seat in one take. Preserve the false handoff and both elbow offers. Test recognition in silence, matching the old post to Ben's greeting. If unclear hold both choices in one view. Check the moving contact and both projected taps.",
+          "reuse": "Searched JAX20 sets, movement, Ben usage, booth, phone, elbow, hat and prior issues. Use original Jax, approved AI1 rivals, Ben and the Studio panel. New independent fan fair, hinged paper ears, blue bunny and jointed elbow. No historical animation.",
+          "step": "prepare",
+          "previous": "28c7c51ccc07c1c6e4bcc612f79b03f6583d5fdcb6836a7b463966ea254bad81",
+          "seal": "210529a75749beecd43d69eb26d583c8815df87d72b6039a8167fbba3443e004"
         }
       ]
     }

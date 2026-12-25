@@ -6,7 +6,9 @@
 
 ## Current state
 
-The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The next request is a written EP08 revision for review only. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [open acting incidents](studio/history/incidents/README.md).
+The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [acting retests](studio/history/incidents/README.md).
+
+[EP08 V2 · He's My Dad](studio/history/ep08_v2/) · [Brief](studio/templates/ep08v2.brief.json) · [Production gates](studio/production.json). Owner approved this delivery.
 
 [EP07 V2 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/93bbf10fbf06b55612abaf2fb1f508345bc129fe/JAX-EP07-V2-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v2/) · [Brief](studio/templates/ep07v2.brief.json). Studio review complete. Awaiting owner feedback.
 

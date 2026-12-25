@@ -1,0 +1,26 @@
+{
+  "episode": "EP08",
+  "source": "studio/mix08v2.py",
+  "cause": "The pulsed cloth sound masked the tenderness of the hand release and tie adjustment. Repeated shutters distracted from the count.",
+  "check": "Listen through the badge, tie, photo, count and timer after an audio-only pass. Check the encoded picture hash is unchanged.",
+  "frames": [
+    616,
+    652,
+    709,
+    733,
+    1043,
+    1179
+  ],
+  "assets": [],
+  "evidence": [
+    "ep08_v2/picture-timing.json",
+    "ep08_v2/README.md",
+    "ep08_v2/audio.json"
+  ],
+  "version": 2,
+  "id": "BUG_051",
+  "status": "resolved",
+  "fix": "Use a filtered non-periodic brush and lower it 13 dB. Reduce shutter density. Auditioned the revised 40 s mix with matched picture.",
+  "opened": "2026-12-25T21:16:48+00:00",
+  "closed": "2026-12-25T21:16:48+00:00"
+}

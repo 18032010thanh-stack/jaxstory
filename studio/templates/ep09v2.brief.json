@@ -1,0 +1,756 @@
+{
+  "episode": "ep09v2",
+  "premise": "A boy passes the stolen mascot head to finish a secret greeting with its creator.",
+  "goal": 10,
+  "sets": {
+    "fair": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "drive",
+      "beat": "bullying",
+      "set": "fair",
+      "action": "Ziggy knocks Jax off his greeting mark. Foot folds, hand braces, hips hit, headpiece escapes.",
+      "camera": "Track hand through landing from three quarters",
+      "sound": "Shoulder, sole, palm then seat",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 53,
+      "contacts": [
+        0,
+        5,
+        11,
+        17,
+        21,
+        23,
+        26,
+        32,
+        39,
+        47
+      ]
+    },
+    {
+      "name": "bounce",
+      "beat": "action",
+      "set": "fair",
+      "action": "Second bounce to Mimi. Ziggy signals, Jax looks after the head.",
+      "camera": "Ground-level catchment",
+      "sound": "Foam bounces, little gasp",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 33,
+      "contacts": [
+        7,
+        14,
+        22,
+        28
+      ]
+    },
+    {
+      "name": "pickup",
+      "beat": "action",
+      "set": "fair",
+      "action": "Mimi squats and lifts the head as Jax reaches.",
+      "camera": "Wide with sign",
+      "sound": "Pick up, sleeve",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 34,
+      "contacts": [
+        12,
+        23,
+        31
+      ]
+    },
+    {
+      "name": "offer",
+      "beat": "action",
+      "set": "fair",
+      "action": "Mimi extends the rabbit until Jax touches it and smiles.",
+      "camera": "Tight paired reach",
+      "sound": "Hopeful breath",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 42,
+      "contacts": [
+        15,
+        27,
+        33,
+        39
+      ]
+    },
+    {
+      "name": "snatch",
+      "beat": "action",
+      "set": "fair",
+      "action": "Mimi yanks it away, wears it and takes the mark.",
+      "camera": "Follow the lift in profile",
+      "sound": "Snap, hollow cap",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 38,
+      "contacts": [
+        2,
+        10,
+        23,
+        32
+      ]
+    },
+    {
+      "name": "mock",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ziggy copies the flailing fall, Mimi laughs and Jax lowers his hands.",
+      "camera": "Keep the real and fake fall together",
+      "sound": "Mock thump and laughter",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 40,
+      "contacts": [
+        12,
+        22,
+        34
+      ]
+    },
+    {
+      "name": "ziggy",
+      "beat": "action",
+      "set": "fair",
+      "action": "Studio comparison, 100000 then 10000 then 9.",
+      "camera": "Same dashboard size",
+      "sound": "Phone rise, laugh or sniff",
+      "assets": [
+        "jax20_ziggy",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 20,
+      "contacts": [
+        13
+      ]
+    },
+    {
+      "name": "mimi",
+      "beat": "action",
+      "set": "fair",
+      "action": "Studio comparison, 100000 then 10000 then 9.",
+      "camera": "Same dashboard size",
+      "sound": "Phone rise, laugh or sniff",
+      "assets": [
+        "jax20_mimi",
+        "blue_bunny",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 20,
+      "contacts": [
+        13
+      ]
+    },
+    {
+      "name": "nine",
+      "beat": "action",
+      "set": "fair",
+      "action": "Studio comparison, 100000 then 10000 then 9.",
+      "camera": "Same dashboard size",
+      "sound": "Phone rise, laugh or sniff",
+      "assets": [
+        "jax",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 20,
+      "contacts": [
+        13
+      ]
+    },
+    {
+      "name": "close",
+      "beat": "action",
+      "set": "fair",
+      "action": "Jax folds down his sign and backs into the side bay.",
+      "camera": "Follow sign down to eyes",
+      "sound": "Hinge and sigh",
+      "assets": [
+        "jax",
+        "fan_fair"
+      ],
+      "duration_frames": 40,
+      "contacts": [
+        9,
+        21,
+        34
+      ]
+    },
+    {
+      "name": "arrival",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben approaches watching a clip on his phone.",
+      "camera": "Walk into lens",
+      "sound": "Paper and footsteps",
+      "assets": [
+        "ben",
+        "paper_bunny",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 22,
+      "contacts": [
+        16
+      ]
+    },
+    {
+      "name": "lesson",
+      "beat": "action",
+      "set": "fair",
+      "action": "In an older post the blue bunny drums twice and bumps elbows with another fan.",
+      "camera": "Phone fills portrait",
+      "sound": "Two knocks then bump",
+      "assets": [
+        "jax",
+        "blue_bunny",
+        "ben",
+        "elbow_hello",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 58,
+      "contacts": [
+        11,
+        22,
+        31,
+        43,
+        50
+      ]
+    },
+    {
+      "name": "eager",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben rehearses the greeting and runs in.",
+      "camera": "Track approach",
+      "sound": "Light steps",
+      "assets": [
+        "ben",
+        "paper_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 30,
+      "contacts": [
+        7,
+        19,
+        26
+      ]
+    },
+    {
+      "name": "wrong",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben repeats the greeting. Mimi raises a phone for a selfie.",
+      "camera": "Two-shot on extended elbow",
+      "sound": "Two taps, selfie click",
+      "assets": [
+        "jax20_mimi",
+        "ben",
+        "paper_bunny",
+        "blue_bunny",
+        "studio_phone",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 50,
+      "contacts": [
+        8,
+        19,
+        31,
+        46
+      ]
+    },
+    {
+      "name": "again",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben offers his elbow again. Mimi pulls him into the selfie. He checks his screen then drops his arm.",
+      "camera": "Close profile",
+      "sound": "Two taps, disappointed exhale",
+      "assets": [
+        "jax20_mimi",
+        "ben",
+        "paper_bunny",
+        "blue_bunny",
+        "studio_phone",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 51,
+      "contacts": [
+        7,
+        18,
+        26,
+        36,
+        48
+      ]
+    },
+    {
+      "name": "answer",
+      "beat": "action",
+      "set": "fair",
+      "action": "Jax sees the failed greeting from the side bay and taps back twice.",
+      "camera": "Close from Ben\u2019s side",
+      "sound": "Quiet. Blue sleeve taps",
+      "assets": [
+        "jax",
+        "fan_fair"
+      ],
+      "duration_frames": 33,
+      "contacts": [
+        12,
+        17,
+        28
+      ]
+    },
+    {
+      "name": "turn",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben turns to the sound and leaves Mimi posing.",
+      "camera": "Pan left",
+      "sound": "Gasp, patter",
+      "assets": [
+        "jax20_mimi",
+        "ben",
+        "paper_bunny",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 25,
+      "contacts": [
+        5,
+        16
+      ]
+    },
+    {
+      "name": "invite",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben offers his elbow to Jax. Jax points back to the booth.",
+      "camera": "Pair at seated height",
+      "sound": "Step stop and uncertain breath",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 40,
+      "contacts": [
+        9,
+        19,
+        33
+      ]
+    },
+    {
+      "name": "refuse",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben looks back at the mascot then shakes his head at Jax.",
+      "camera": "Return sightline to booth",
+      "sound": "Soft no and paper",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "jax20_mimi",
+        "elbow_hello",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 32,
+      "contacts": [
+        8,
+        25
+      ]
+    },
+    {
+      "name": "unmask",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben removes his hood and sits beside Jax.",
+      "camera": "Follow the handmade ears down",
+      "sound": "Carton flex, seated thump",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 39,
+      "contacts": [
+        7,
+        15,
+        26,
+        34
+      ]
+    },
+    {
+      "name": "wait",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben offers again. Jax looks down at the waiting elbow then meets his gaze.",
+      "camera": "Hold the gap",
+      "sound": "Quiet breath",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 36,
+      "contacts": [
+        5,
+        15,
+        22,
+        31
+      ]
+    },
+    {
+      "name": "hello",
+      "beat": "action",
+      "set": "fair",
+      "action": "Jax wipes a tear, taps twice, touches Ben\u2019s elbow and releases.",
+      "camera": "Tight on their faces and the joint",
+      "sound": "Two matching taps then warm bump",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 49,
+      "contacts": [
+        5,
+        16,
+        26,
+        33,
+        39,
+        45
+      ]
+    },
+    {
+      "name": "crown",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben lifts the box. Jax bows before Ben crowns him.",
+      "camera": "Rise with handmade hood",
+      "sound": "Cardboard settling",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 41,
+      "contacts": [
+        7,
+        18,
+        29,
+        38
+      ]
+    },
+    {
+      "name": "ear",
+      "beat": "action",
+      "set": "fair",
+      "action": "Jax tips his ear down and Ben reaches up to fix it.",
+      "camera": "Favor folded ear and Ben\u2019s laugh",
+      "sound": "Fold and flick",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 35,
+      "contacts": [
+        8,
+        16,
+        25,
+        31
+      ]
+    },
+    {
+      "name": "ten",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben chooses to become number ten on the original channel.",
+      "camera": "Show button, count and release",
+      "sound": "One touch and cheer",
+      "assets": [
+        "jax",
+        "blue_bunny",
+        "ben",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 28,
+      "contacts": [
+        4,
+        10,
+        16,
+        23
+      ],
+      "phone_taps": [
+        10
+      ]
+    },
+    {
+      "name": "hug",
+      "beat": "action",
+      "set": "fair",
+      "action": "Jax sees ten and folds Ben into a hug.",
+      "camera": "Push in over result phone",
+      "sound": "Laugh and squeeze",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 36,
+      "contacts": [
+        5,
+        17,
+        29
+      ]
+    },
+    {
+      "name": "share",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben shares the greeting.",
+      "camera": "Same viewer phone",
+      "sound": "Share tap",
+      "assets": [
+        "jax",
+        "blue_bunny",
+        "ben",
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 18,
+      "contacts": [
+        1,
+        7,
+        15
+      ],
+      "phone_taps": [
+        7
+      ]
+    },
+    {
+      "name": "remix",
+      "beat": "action",
+      "set": "fair",
+      "action": "Two fans reply with their cardboard versions on successive days.",
+      "camera": "Portrait feed",
+      "sound": "Two reply sounds",
+      "assets": [
+        "studio_phone",
+        "jax20_lead_f",
+        "paper_bunny",
+        "jax20_lead_m",
+        "elbow_hello",
+        "fan_fair"
+      ],
+      "duration_frames": 27,
+      "contacts": [
+        6,
+        22
+      ]
+    },
+    {
+      "name": "loading",
+      "beat": "loading",
+      "set": "fair",
+      "action": "Channel progresses to 99 percent for the one rapid prompt.",
+      "camera": "Centered phone",
+      "sound": "Rapid click only over bed",
+      "assets": [
+        "studio_phone",
+        "subscribe_prompt",
+        "fan_fair"
+      ],
+      "duration_frames": 45,
+      "contacts": [
+        15,
+        16,
+        44
+      ]
+    },
+    {
+      "name": "rise",
+      "beat": "reveal",
+      "set": "fair",
+      "action": "Running count climbs past one million.",
+      "camera": "Channel remains on the device",
+      "sound": "Crowd builds",
+      "assets": [
+        "studio_phone",
+        "fan_fair"
+      ],
+      "duration_frames": 34,
+      "contacts": [
+        19,
+        31
+      ]
+    },
+    {
+      "name": "bypass",
+      "beat": "action",
+      "set": "fair",
+      "action": "Mimi waits at the booth. Handmade ears pass her. She takes off the stolen head.",
+      "camera": "Track the incoming fan line",
+      "sound": "Staggered feet, empty cap",
+      "assets": [
+        "jax20_mimi",
+        "blue_bunny",
+        "jax20_lead_f",
+        "paper_bunny",
+        "theo",
+        "jax20_lead_m",
+        "fan_fair"
+      ],
+      "duration_frames": 43,
+      "contacts": [
+        8,
+        23,
+        37
+      ]
+    },
+    {
+      "name": "lead",
+      "beat": "action",
+      "set": "fair",
+      "action": "Ben invents the ears-up greeting. Jax copies, fans follow. Mimi looks between them and the empty head.",
+      "camera": "Widen from the pair to their circle",
+      "sound": "New double beat, group laugh",
+      "assets": [
+        "jax",
+        "ben",
+        "paper_bunny",
+        "jax20_lead_m",
+        "theo",
+        "jax20_lead_f",
+        "jax20_mimi",
+        "blue_bunny",
+        "fan_fair"
+      ],
+      "duration_frames": 58,
+      "contacts": [
+        12,
+        26,
+        36,
+        51
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "drive",
+      "test": "See actual palm on shoulder at frame zero."
+    },
+    "BUG_049": {
+      "shot": "snatch",
+      "test": "Check hand on the offered head before it is pulled away and the fall mimicked."
+    },
+    "BUG_050": {
+      "shot": "refuse",
+      "test": "Read the direction back to Mimi, refusal, second offer and eventual contact."
+    },
+    "BUG_048": {
+      "shot": "lead",
+      "test": "Fans follow Ben and Jax while Mimi holds the empty mascot."
+    },
+    "BUG_046": {
+      "shot": "ten",
+      "test": "Measure both taps, releases and updated display."
+    },
+    "BUG_042": {
+      "shot": "nine",
+      "test": "Match Studio phone controls on all three counts."
+    },
+    "BUG_002": {
+      "shot": "wait",
+      "test": "Keep both faces visible above the waiting arm."
+    },
+    "BUG_051": {
+      "shot": "ear",
+      "test": "Check gentle ear fold leaves room for Ben\u2019s laugh."
+    }
+  },
+  "interaction": {
+    "imbalance": [
+      "drive",
+      11
+    ],
+    "landing": [
+      "drive",
+      23
+    ],
+    "settle": [
+      "drive",
+      39
+    ],
+    "sabotage": [
+      "snatch",
+      10
+    ],
+    "cue": [
+      "invite",
+      33
+    ],
+    "reply": [
+      "refuse",
+      25
+    ],
+    "adjustment": [
+      "hello",
+      39
+    ]
+  }
+}

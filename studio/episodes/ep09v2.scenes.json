@@ -1,0 +1,353 @@
+{
+  "episode": "ep09v2",
+  "renderer": "render09v2",
+  "mix": "mix09v2",
+  "checker": "check_ep09v2",
+  "routes": "check_routes09v2",
+  "contacts": [
+    0,
+    5,
+    11,
+    17,
+    21,
+    23,
+    26,
+    32,
+    39,
+    47,
+    60,
+    67,
+    75,
+    81,
+    98,
+    109,
+    117,
+    135,
+    147,
+    153,
+    159,
+    164,
+    172,
+    185,
+    194,
+    212,
+    222,
+    234,
+    253,
+    273,
+    293,
+    309,
+    321,
+    334,
+    356,
+    373,
+    384,
+    393,
+    405,
+    412,
+    427,
+    439,
+    446,
+    458,
+    469,
+    481,
+    496,
+    507,
+    518,
+    526,
+    536,
+    548,
+    563,
+    568,
+    579,
+    589,
+    600,
+    618,
+    628,
+    642,
+    657,
+    674,
+    688,
+    696,
+    707,
+    715,
+    725,
+    735,
+    742,
+    751,
+    761,
+    772,
+    782,
+    789,
+    795,
+    801,
+    812,
+    823,
+    834,
+    843,
+    854,
+    862,
+    871,
+    877,
+    885,
+    891,
+    897,
+    904,
+    914,
+    926,
+    938,
+    946,
+    952,
+    960,
+    969,
+    985,
+    1005,
+    1006,
+    1034,
+    1054,
+    1066,
+    1077,
+    1092,
+    1106,
+    1124,
+    1138,
+    1148,
+    1163
+  ],
+  "sets": {
+    "fair": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "drive": {
+      "frames": [
+        0,
+        53
+      ],
+      "set": "fair"
+    },
+    "bounce": {
+      "frames": [
+        53,
+        86
+      ],
+      "set": "fair"
+    },
+    "pickup": {
+      "frames": [
+        86,
+        120
+      ],
+      "set": "fair"
+    },
+    "offer": {
+      "frames": [
+        120,
+        162
+      ],
+      "set": "fair"
+    },
+    "snatch": {
+      "frames": [
+        162,
+        200
+      ],
+      "set": "fair"
+    },
+    "mock": {
+      "frames": [
+        200,
+        240
+      ],
+      "set": "fair"
+    },
+    "ziggy": {
+      "frames": [
+        240,
+        260
+      ],
+      "set": "fair"
+    },
+    "mimi": {
+      "frames": [
+        260,
+        280
+      ],
+      "set": "fair"
+    },
+    "nine": {
+      "frames": [
+        280,
+        300
+      ],
+      "set": "fair"
+    },
+    "close": {
+      "frames": [
+        300,
+        340
+      ],
+      "set": "fair"
+    },
+    "arrival": {
+      "frames": [
+        340,
+        362
+      ],
+      "set": "fair"
+    },
+    "lesson": {
+      "frames": [
+        362,
+        420
+      ],
+      "set": "fair"
+    },
+    "eager": {
+      "frames": [
+        420,
+        450
+      ],
+      "set": "fair"
+    },
+    "wrong": {
+      "frames": [
+        450,
+        500
+      ],
+      "set": "fair"
+    },
+    "again": {
+      "frames": [
+        500,
+        551
+      ],
+      "set": "fair"
+    },
+    "answer": {
+      "frames": [
+        551,
+        584
+      ],
+      "set": "fair"
+    },
+    "turn": {
+      "frames": [
+        584,
+        609
+      ],
+      "set": "fair"
+    },
+    "invite": {
+      "frames": [
+        609,
+        649
+      ],
+      "set": "fair"
+    },
+    "refuse": {
+      "frames": [
+        649,
+        681
+      ],
+      "set": "fair"
+    },
+    "unmask": {
+      "frames": [
+        681,
+        720
+      ],
+      "set": "fair"
+    },
+    "wait": {
+      "frames": [
+        720,
+        756
+      ],
+      "set": "fair"
+    },
+    "hello": {
+      "frames": [
+        756,
+        805
+      ],
+      "set": "fair"
+    },
+    "crown": {
+      "frames": [
+        805,
+        846
+      ],
+      "set": "fair"
+    },
+    "ear": {
+      "frames": [
+        846,
+        881
+      ],
+      "set": "fair"
+    },
+    "ten": {
+      "frames": [
+        881,
+        909
+      ],
+      "set": "fair"
+    },
+    "hug": {
+      "frames": [
+        909,
+        945
+      ],
+      "set": "fair"
+    },
+    "share": {
+      "frames": [
+        945,
+        963
+      ],
+      "set": "fair"
+    },
+    "remix": {
+      "frames": [
+        963,
+        990
+      ],
+      "set": "fair"
+    },
+    "loading": {
+      "frames": [
+        990,
+        1035
+      ],
+      "set": "fair",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "rise": {
+      "frames": [
+        1035,
+        1069
+      ],
+      "set": "fair"
+    },
+    "bypass": {
+      "frames": [
+        1069,
+        1112
+      ],
+      "set": "fair"
+    },
+    "lead": {
+      "frames": [
+        1112,
+        1170
+      ],
+      "set": "fair"
+    }
+  },
+  "cast_profile": "jax20_ai1"
+}
