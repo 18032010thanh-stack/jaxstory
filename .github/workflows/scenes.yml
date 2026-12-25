@@ -4,6 +4,7 @@ on:
     branches: [render/studio]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: scene-build-v2-${{ github.ref }}
   cancel-in-progress: false
@@ -57,6 +58,7 @@ jobs:
           path: .scene-cache
           key: scenes-v2-${{ steps.request.outputs.spec }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        id: verified
         with:
           name: verified-build
           path: |
@@ -70,6 +72,62 @@ jobs:
             out/SHA256SUMS
           compression-level: 0
           retention-days: 7
+      - name: Assemble review samples and byte-exact transfer parts
+        if: steps.request.outputs.mode != 'preview'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir monitor
+          ffmpeg -v error -i out/*.mp4 -vf 'fps=2,scale=100:178,tile=10x8' -frames:v 1 -q:v 3 monitor/watch.jpg
+          ffmpeg -v error -i out/*.mp4 -vn -ac 1 -ar 16000 monitor/listen.wav
+          if (( $(stat -c %s out/*.mp4) > 25000000 )); then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.verified.outputs.artifact-id }}/zip" > verified.zip
+            echo '${{ steps.verified.outputs.artifact-digest }}  verified.zip' | sha256sum -c -
+            split -b 24M verified.zip part
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('monitor/**','monitor') != ''
+        with:
+          name: monitor
+          path: monitor
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('partaa/**','partaa') != ''
+        with:
+          name: partaa
+          path: partaa
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('partab/**','partab') != ''
+        with:
+          name: partab
+          path: partab
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('partac/**','partac') != ''
+        with:
+          name: partac
+          path: partac
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('partad/**','partad') != ''
+        with:
+          name: partad
+          path: partad
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.request.outputs.mode != 'preview' && hashFiles('partae/**','partae') != ''
+        with:
+          name: partae
+          path: partae
+          compression-level: 0
+          retention-days: 1
   publish:
     if: needs.build.outputs.release == 'true'
     needs: build

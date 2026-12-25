@@ -117,19 +117,19 @@ def family(f,cart):
         if f<19:jhands[0]=card+[0,0,-.04]
         if f>184:jhands[0]=card+[-.46,0,-.04]
     person('j',j,'panic' if f<58 else 'sad' if f<360 else 'smile',
-           card if 102<=f<263 else knot,jhands,step=sin(f*.29) if 360<f<485 else 0,
+           card if 102<=f<263 else [-1,4.6,6.3] if f>=620 else knot,jhands,step=sin(f*.29) if 360<f<485 else 0,
            kneel=T(-5.25,0,2) if 188<=f<229 else None)
     person('father_new',dad,'sad' if f<487 else 'smile' if f<630 else 'happy',
-           pt(j,0,1.5,0) if f<396 or f>481 else pt(dad,-1,-.3,.5),dadHands,
-           nod=16*sin(pi*u(f,632,653)) if f>=632 else 14,roll=-3)
-    shutter=camera_stand(-1,6.3,4.03,170,658<=f<661)
-    person('d',T(-.36,3,7.51)@Y(173),'smile',knot,{1:shutter} if f>=642 else None,arms=(50,33))
+           [-1,4.6,6.3] if f>=630 else pt(j,0,1.5,0) if f<396 or f>481 else pt(dad,-1,-.3,.5),dadHands,
+           nod=10*sin(pi*u(f,632,653)) if f>=632 else 14*(1-t(f,610,632)),roll=-3)
+    if f>=255:shutter=camera_stand(-1,6.3,4.03,170,658<=f<661)
+    if f>=255:person('d',T(-.36,3,7.51)@Y(173),'smile',knot,{1:shutter} if f>=642 else None,arms=(50,33))
     return {'jax_eye':pt(j,0,1.5,.61),'knot':knot,'badge':pt(dad,.54,.2,.56),'eyes':pt(dad,0,1.6,.68)}
 
 def compose(frame,camera_id='auto'):
     f=frame
     view(__file__,f,camera_id)
-    if f<92:camera((-1.64,3.1,1.6),10.9,4,10,0,.57)
+    if f<92:camera((-1.64,3.1,1.6),10.7,1,10,0,.57)
     elif f<151:camera((-1.1,3.04,-.45),13,8,14,0,.58)
     elif 642<=f<703:camera((0,3.65,1.92),9.35,44,18,0,.55)
     if 703<=f<930:
