@@ -159,6 +159,7 @@ def hall(g,f,s):
     for angle in (0,180):
         g.plaque(q@Y(angle)@T(0,.36,.1),3.48,.85,'FAN BUS   07','145279')
         g.plaque(q@Y(angle)@T(0,-.47,.1),3.48,.74,'KICKOFF 3 PM',gold,ink)
+    if f<120:return
     clk=T(-2,7.4,.05)
     g.cyl(clk@X(90),1.97,.19,1.97,cream)
     for a in range(0,360,30):
@@ -188,12 +189,12 @@ def compose(frame,camera_id):
     from library import creator
     s=state(frame)
     g=Stage(CAM[camera_id],s['people'])
-    if frame<36:g.e.camera((-1.39,3.49,6.27),11.82,193,16,0,1.13)
-    elif frame<120:g.e.camera((1.28,3.82,8.19),18.03,147,16,0,1.25)
+    if frame<36:g.e.camera((-1.39,3.49,6.27),10.61,189,15,0,1.59)
+    elif frame<120:g.e.camera((1.04,3.88,8.9),17.3,219,14,0,1.16)
     elif frame<300:g.e.camera((0,3.91,3.04),20.23,-19,10,0,.82)
     elif frame<385:g.e.camera((4,3.92,-6),10.1,8,9,0,.97)
     elif 462<=frame<500:g.e.camera((-11.7,5.5,-6.05),9.2,69,6,0,1.15)
-    if 500<=frame<600:g.e.camera((0,3.91,-5.84),19.89,-9,8,0,.87)
+    if 500<=frame<600:g.e.camera((0,3.91,-5.84),19.89,0,6,0,.95)
     if s['act']=='live':
         broadcast(g,frame,s)
         return
