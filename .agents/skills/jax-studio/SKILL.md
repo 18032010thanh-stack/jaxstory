@@ -45,3 +45,7 @@ Read [Production and review](references/production.md) for the commands, contact
 5. **Archive** — Update the central incident register for newly observed failures and their retests. Register actual usage and sources. Verify requested delivery against the approved build digest. Return a pinned GitHub MP4 link when delivery is requested. Preserve earlier cuts.
 
 Keep production status, unresolved issues and the next authorized action clear. Respect stops. Do not start a new episode on completion.
+
+## Rigid movement and direction
+
+Apply the [acting and camera requirements](../../../studio/automation/PIPELINE.md#acting-and-camera-evidence-for-new-runs) throughout the existing gates. Read BUG_053–055. For an owner-commissioned unchanged screenplay use the exact archived proposal with `--revision-of`, then record the new explicit approval. Keep every previous film intact. For a new story retain both pitches and the normal owner decision. Preview the body turn and footwork, eye lines, motivated changes of angle, joint lengths and prop clearance. Examine the moving sequence before accepting a contact. A passing technical report never replaces the acting review.
