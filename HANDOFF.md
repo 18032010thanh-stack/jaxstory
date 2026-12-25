@@ -6,11 +6,13 @@
 
 ## Current state
 
-[EP07 V1 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1b784e1b0040f87a6a8239b9103f883ffe626d76/JAX-EP07-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v1/) · [Brief](studio/templates/ep07.brief.json). Studio review complete. Awaiting owner feedback.
+[EP07 V2 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/93bbf10fbf06b55612abaf2fb1f508345bc129fe/JAX-EP07-V2-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v2/) · [Brief](studio/templates/ep07v2.brief.json). Studio review complete. Awaiting owner feedback.
+
+[EP07 V1 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1b784e1b0040f87a6a8239b9103f883ffe626d76/JAX-EP07-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v1/) · [Brief](studio/templates/ep07.brief.json). Superseded for review by V2.
 
 [EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Owner approved EP06 V2. EP05 V1 remains unchanged.
 
-Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the delegated EP07 selection and completed production. Wait for owner feedback on V1. Begin with the [handoff guide](00-START.md).
+Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the delegated EP07 selection and completed production. The owner commissioned V2. Wait for feedback on V2. Begin with the [handoff guide](00-START.md).
 
 - [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
@@ -21,7 +23,7 @@ Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use 
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [inactive build settings](studio/build.json) point at the completed EP07 V1. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
+The [inactive build settings](studio/build.json) point at the completed EP07 V2. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
 ## Historical EP05 V3 brief (superseded)
 

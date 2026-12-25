@@ -1,0 +1,882 @@
+{
+  "music_start_frame": 0,
+  "music_in": 0,
+  "music_speed": 0.82,
+  "original_pitch": false,
+  "first_frame_dbfs": -54.88,
+  "peak": 0.5802824194300144,
+  "cues": [
+    {
+      "frame": 0,
+      "clip": "bump",
+      "pan": 0.11,
+      "track": "effects",
+      "target_db": -11,
+      "speed": 1,
+      "offset": 0.34,
+      "samples": 19110,
+      "source_episode": "ep07v2",
+      "source_sha256": "a1e38e086e35f685bbd8462720f18c2983959725ae76bfc8c4acda316ba07be9"
+    },
+    {
+      "frame": 3,
+      "clip": "gasp",
+      "pan": -0.36,
+      "track": "reactions",
+      "target_db": -14,
+      "speed": 1,
+      "offset": 0,
+      "samples": 12083
+    },
+    {
+      "frame": 4,
+      "clip": "rattle",
+      "pan": -0.22,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.06,
+      "offset": 0.235,
+      "samples": 42630,
+      "source_episode": "ep07v2",
+      "source_sha256": "0b23375c08b77c940c3fb564b43758e995df7acce1c1dd3c0e7d640be9804ace"
+    },
+    {
+      "frame": 27,
+      "clip": "inhale",
+      "pan": -0.1,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20065
+    },
+    {
+      "frame": 36,
+      "clip": "clink",
+      "pan": 0.03,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 0.7,
+      "offset": 0.27,
+      "samples": 13230,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 49,
+      "clip": "scrape",
+      "pan": 0.32,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 0.78,
+      "offset": 0.46,
+      "samples": 41160,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 65,
+      "clip": "laugh_teasing",
+      "pan": 0.31,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 33810
+    },
+    {
+      "frame": 76,
+      "clip": "desk",
+      "pan": 0.3,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.32,
+      "offset": 0.289,
+      "samples": 13230,
+      "source_episode": "ep07v2",
+      "source_sha256": "4126d68b2777d0c904fd85e3182ad338d05e720b49c715d28dc89c2139ed8c73"
+    },
+    {
+      "frame": 83,
+      "clip": "laugh_deep",
+      "pan": 0.26,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 33516
+    },
+    {
+      "frame": 97,
+      "clip": "note",
+      "pan": 0.18,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.26,
+      "offset": 0.075,
+      "samples": 10290,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 111,
+      "clip": "giggle",
+      "pan": -0.31,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 27872
+    },
+    {
+      "frame": 124,
+      "clip": "note",
+      "pan": -0.29,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.43,
+      "offset": 0.07,
+      "samples": 14700,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 145,
+      "clip": "disappointed",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20903
+    },
+    {
+      "frame": 173,
+      "clip": "sniff",
+      "pan": 0.06,
+      "track": "reactions",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 10187
+    },
+    {
+      "frame": 191,
+      "clip": "whimper",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1,
+      "offset": 0,
+      "samples": 26592
+    },
+    {
+      "frame": 204,
+      "clip": "scrape",
+      "pan": -0.18,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.41,
+      "offset": 0.6,
+      "samples": 22050,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 237,
+      "clip": "sigh",
+      "pan": 0.23,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1,
+      "offset": 0,
+      "samples": 31972
+    },
+    {
+      "frame": 267,
+      "clip": "clink",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.39,
+      "offset": 0.287,
+      "samples": 4410,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 271,
+      "clip": "clink",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.48,
+      "offset": 0.287,
+      "samples": 4410,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 275,
+      "clip": "clink",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.5699999999999998,
+      "offset": 0.287,
+      "samples": 4410,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 279,
+      "clip": "clink",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.66,
+      "offset": 0.287,
+      "samples": 4410,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 283,
+      "clip": "clink",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.75,
+      "offset": 0.287,
+      "samples": 4410,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 293,
+      "clip": "note",
+      "pan": 0.18,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 1.37,
+      "offset": 0.084,
+      "samples": 13230,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 300,
+      "clip": "note",
+      "pan": -0.28,
+      "track": "effects",
+      "target_db": -13,
+      "speed": 0.83,
+      "offset": 0.06,
+      "samples": 26460,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 312,
+      "clip": "oh",
+      "pan": -0.1,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11686
+    },
+    {
+      "frame": 332,
+      "clip": "note",
+      "pan": 0.21,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1.14,
+      "offset": 0.07,
+      "samples": 20580,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 380,
+      "clip": "inhale",
+      "pan": 0.04,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20065
+    },
+    {
+      "frame": 401,
+      "clip": "relieved",
+      "pan": 0.16,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 14729
+    },
+    {
+      "frame": 449,
+      "clip": "scrape",
+      "pan": 0.14,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.21,
+      "offset": 0.47,
+      "samples": 29400,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 468,
+      "clip": "rattle",
+      "pan": 0.23,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 1.43,
+      "offset": 0.59,
+      "samples": 13230,
+      "source_episode": "ep07v2",
+      "source_sha256": "0b23375c08b77c940c3fb564b43758e995df7acce1c1dd3c0e7d640be9804ace"
+    },
+    {
+      "frame": 488,
+      "clip": "clink",
+      "pan": -0.19,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 0.78,
+      "offset": 0.26,
+      "samples": 16170,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 503,
+      "clip": "chuckle",
+      "pan": -0.18,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 27930
+    },
+    {
+      "frame": 524,
+      "clip": "surprise",
+      "pan": 0.33,
+      "track": "reactions",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 15876
+    },
+    {
+      "frame": 540,
+      "clip": "laugh_joy",
+      "pan": 0.28,
+      "track": "reactions",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 22579
+    },
+    {
+      "frame": 572,
+      "clip": "clink",
+      "pan": 0.02,
+      "track": "effects",
+      "target_db": -10,
+      "speed": 1,
+      "offset": 0.248,
+      "samples": 24990,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 580,
+      "clip": "giggle",
+      "pan": 0.14,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 27872
+    },
+    {
+      "frame": 621,
+      "clip": "note",
+      "pan": 0.09,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1.21,
+      "offset": 0.078,
+      "samples": 17640,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 650,
+      "clip": "note",
+      "pan": -0.28,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 1.4,
+      "offset": 0.047,
+      "samples": 14700,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 682,
+      "clip": "note",
+      "pan": 0.24,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1.11,
+      "offset": 0.073,
+      "samples": 16170,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 700,
+      "clip": "note",
+      "pan": -0.25,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 1.5,
+      "offset": 0.05,
+      "samples": 14700,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 717,
+      "clip": "laugh_short",
+      "pan": 0.11,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 10760
+    },
+    {
+      "frame": 734,
+      "clip": "note",
+      "pan": 0.24,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.27,
+      "offset": 0.08,
+      "samples": 13230,
+      "source_episode": "ep07v2",
+      "source_sha256": "a8becca62322a84d4394c713967902b516515a07dad17d8ac14de519bd998173"
+    },
+    {
+      "frame": 750,
+      "clip": "clink",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.57,
+      "offset": 0.226,
+      "samples": 29400,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 791,
+      "clip": "click_run",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.5,
+      "offset": 0,
+      "samples": 41837
+    },
+    {
+      "frame": 820,
+      "clip": "laugh_light",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 15612
+    },
+    {
+      "frame": 866,
+      "clip": "gasp",
+      "pan": -0.27,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 12083
+    },
+    {
+      "frame": 891,
+      "clip": "oh",
+      "pan": 0.3,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11686
+    },
+    {
+      "frame": 910,
+      "clip": "scrape",
+      "pan": 0.33,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.96,
+      "offset": 0.53,
+      "samples": 29400,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 926,
+      "clip": "rattle",
+      "pan": 0.31,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.18,
+      "offset": 0.31,
+      "samples": 19110,
+      "source_episode": "ep07v2",
+      "source_sha256": "0b23375c08b77c940c3fb564b43758e995df7acce1c1dd3c0e7d640be9804ace"
+    },
+    {
+      "frame": 946,
+      "clip": "scrape",
+      "pan": -0.24,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 0.69,
+      "offset": 0.41,
+      "samples": 47040,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 953,
+      "clip": "scrape",
+      "pan": 0.32,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 0.6,
+      "offset": 0.42,
+      "samples": 48510,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 984,
+      "clip": "desk",
+      "pan": 0.36,
+      "track": "effects",
+      "target_db": -13,
+      "speed": 1,
+      "offset": 0.285,
+      "samples": 24990,
+      "source_episode": "ep07v2",
+      "source_sha256": "4126d68b2777d0c904fd85e3182ad338d05e720b49c715d28dc89c2139ed8c73"
+    },
+    {
+      "frame": 990,
+      "clip": "desk",
+      "pan": -0.34,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1.12,
+      "offset": 0.273,
+      "samples": 22050,
+      "source_episode": "ep07v2",
+      "source_sha256": "4126d68b2777d0c904fd85e3182ad338d05e720b49c715d28dc89c2139ed8c73"
+    },
+    {
+      "frame": 1001,
+      "clip": "scrape",
+      "pan": -0.13,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.68,
+      "offset": 0.46,
+      "samples": 49980,
+      "source_episode": "ep07v2",
+      "source_sha256": "a18f873739170dd8b0b4256c35948ce369bb9ead521afd37e48643fc1590bb96"
+    },
+    {
+      "frame": 1017,
+      "clip": "laugh_short",
+      "pan": 0.24,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1,
+      "offset": 0,
+      "samples": 10760
+    },
+    {
+      "frame": 1034,
+      "clip": "desk",
+      "pan": -0.31,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 0.88,
+      "offset": 0.28,
+      "samples": 26460,
+      "source_episode": "ep07v2",
+      "source_sha256": "4126d68b2777d0c904fd85e3182ad338d05e720b49c715d28dc89c2139ed8c73"
+    },
+    {
+      "frame": 1040,
+      "clip": "desk",
+      "pan": 0.33,
+      "track": "effects",
+      "target_db": -13,
+      "speed": 1.26,
+      "offset": 0.29,
+      "samples": 27930,
+      "source_episode": "ep07v2",
+      "source_sha256": "4126d68b2777d0c904fd85e3182ad338d05e720b49c715d28dc89c2139ed8c73"
+    },
+    {
+      "frame": 1052,
+      "clip": "laugh_joy",
+      "pan": 0.21,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 22579
+    },
+    {
+      "frame": 1070,
+      "clip": "clink",
+      "pan": 0.4,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 0.82,
+      "offset": 0.25,
+      "samples": 20580,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 1074,
+      "clip": "clink",
+      "pan": -0.4,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.0,
+      "offset": 0.25,
+      "samples": 20580,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 1078,
+      "clip": "clink",
+      "pan": 0.4,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.18,
+      "offset": 0.25,
+      "samples": 20580,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 1082,
+      "clip": "clink",
+      "pan": -0.4,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1.3599999999999999,
+      "offset": 0.25,
+      "samples": 20580,
+      "source_episode": "ep07v2",
+      "source_sha256": "5ef142f5a3afd72ac21ecdd37ea3416516eea9f0c0abbd299a21b79847badf3c"
+    },
+    {
+      "frame": 1086,
+      "clip": "laugh_group",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 37838
+    },
+    {
+      "frame": 1113,
+      "clip": "laugh_light",
+      "pan": -0.3,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1.18,
+      "offset": 0.03,
+      "samples": 12110
+    }
+  ],
+  "sections": [
+    [
+      0,
+      -20.99
+    ],
+    [
+      30,
+      -24.69
+    ],
+    [
+      60,
+      -20.89
+    ],
+    [
+      90,
+      -23.82
+    ],
+    [
+      120,
+      -25.88
+    ],
+    [
+      150,
+      -25.06
+    ],
+    [
+      180,
+      -25.44
+    ],
+    [
+      210,
+      -28.93
+    ],
+    [
+      240,
+      -25.84
+    ],
+    [
+      270,
+      -27.92
+    ],
+    [
+      300,
+      -24.5
+    ],
+    [
+      330,
+      -28.69
+    ],
+    [
+      360,
+      -25.94
+    ],
+    [
+      390,
+      -25.94
+    ],
+    [
+      420,
+      -29.6
+    ],
+    [
+      450,
+      -25.25
+    ],
+    [
+      480,
+      -27.01
+    ],
+    [
+      510,
+      -24.81
+    ],
+    [
+      540,
+      -23.9
+    ],
+    [
+      570,
+      -25.71
+    ],
+    [
+      600,
+      -26.42
+    ],
+    [
+      630,
+      -26.65
+    ],
+    [
+      660,
+      -26.14
+    ],
+    [
+      690,
+      -26.45
+    ],
+    [
+      720,
+      -26.81
+    ],
+    [
+      750,
+      -30.0
+    ],
+    [
+      780,
+      -28.66
+    ],
+    [
+      810,
+      -24.99
+    ],
+    [
+      840,
+      -27.37
+    ],
+    [
+      870,
+      -24.18
+    ],
+    [
+      900,
+      -24.71
+    ],
+    [
+      930,
+      -24.31
+    ],
+    [
+      960,
+      -21.58
+    ],
+    [
+      990,
+      -24.22
+    ],
+    [
+      1020,
+      -23.56
+    ],
+    [
+      1050,
+      -22.46
+    ],
+    [
+      1080,
+      -21.22
+    ],
+    [
+      1110,
+      -25.82
+    ]
+  ]
+}
