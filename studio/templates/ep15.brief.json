@@ -1,0 +1,201 @@
+{
+  "episode": "ep15",
+  "premise": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben’s hiding place. A child copies Ben. Jax brings him out to deliberately mistime the bouquet together.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 36,
+      "action": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben’s hiding place.",
+      "camera": "See Mimi push Jax and the cart handle before the curtain opens.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s08_school_stage",
+        "jax20_magic_cart",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        25
+      ]
+    },
+    {
+      "name": "expose",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 168,
+      "action": "Mimi bumps Jax at cart. Ziggy draws the skirt aside to expose seated Ben and flowers.",
+      "camera": "Fixed recital angle preserves hands and the face under the deck.",
+      "sound": "Sync expose to the action track",
+      "assets": [
+        "jax20_s08_school_stage",
+        "jax20_magic_cart",
+        "jax20_paper_bouquet"
+      ],
+      "contacts": [
+        55,
+        74
+      ]
+    },
+    {
+      "name": "mimic",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 44,
+      "action": "First laughter. Ben hides, tries the wing. A child mirrors his bouquet, Jax notices.",
+      "camera": "Story cut to row A. Never the festival feed.",
+      "sound": "Sync mimic to the action track",
+      "assets": [
+        "jax20_s08_school_stage",
+        "jax20_paper_bouquet"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "invite",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 352,
+      "action": "First laughter. Ben hides, tries the wing. A child mirrors his bouquet, Jax notices.",
+      "camera": "Fixed recital angle preserves hands and the face under the deck.",
+      "sound": "Sync invite to the action track",
+      "assets": [
+        "jax20_s08_school_stage",
+        "jax20_magic_cart",
+        "jax20_paper_bouquet"
+      ],
+      "contacts": [
+        32,
+        79,
+        119,
+        165,
+        299,
+        312
+      ]
+    },
+    {
+      "name": "act",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 77,
+      "action": "Share the fixed front recording. Siblings rehearse the mistimed trick before following.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync act to the action track",
+      "assets": [
+        "jax20_s08_school_stage"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "practice",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 83,
+      "action": "Share the fixed front recording. Siblings rehearse the mistimed trick before following.",
+      "camera": "Story cut to row A. Never the festival feed.",
+      "sound": "Sync practice to the action track",
+      "assets": [
+        "jax20_s08_school_stage"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 80,
+      "action": "Share the fixed front recording. Siblings rehearse the mistimed trick before following.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync follow to the action track",
+      "assets": [
+        "jax20_s08_school_stage"
+      ],
+      "contacts": [
+        52,
+        58
+      ],
+      "phone_taps": [
+        52
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "Two siblings repeat the joke and follow for the next double act.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "Two siblings repeat the joke and follow for the next double act.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "wings",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 65,
+      "action": "Ben starts to retreat. Jax waits, extends half the wand, both take it and bow.",
+      "camera": "Fixed recital angle preserves hands and the face under the deck.",
+      "sound": "Sync wings to the action track",
+      "assets": [
+        "jax20_s08_school_stage"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "bow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 85,
+      "action": "The performers take the same wand and bow as equals.",
+      "camera": "Shared grip and voluntary bow.",
+      "sound": "Sync bow to the action track",
+      "assets": [
+        "jax20_s08_school_stage"
+      ],
+      "contacts": [
+        31,
+        40
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Mimi knocks Jax into the light and Ziggy strips the cloth from Ben’s hiding place."
+    },
+    "BUG_048": {
+      "shot": "bow",
+      "test": "Keep the invitation and both hands on the shared wand visible. Check the final state and its relation to Save Ben from humiliation and finish their act."
+    },
+    "BUG_046": {
+      "shot": "follow",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

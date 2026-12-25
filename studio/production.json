@@ -2148,6 +2148,154 @@
           "seal": "035c4b59fd5f8ed51417599bbc857d6afbe2ed7626dbec8c7212db00c4cb435a"
         }
       ]
+    },
+    {
+      "episode": "ep15",
+      "id": "6515b4846d003f790a2c602ac7fb3f60",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Start Together",
+            "premise": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag. Jax follows a runner\u2019s eye signal and synchronizes the flag with the coach.",
+            "seconds": 33,
+            "hook": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag.",
+            "beats": [
+              "0s Ziggy displaces Jax. Mimi rolls the flag. Other lanes go but the nearest athlete waits.",
+              "4s Recover. Athlete requests a visual start with eye and flag gesture. Coach stops practice.",
+              "10s Unroll, face athlete, exchange nods. Same cue for hand and flag, then launch.",
+              "20s Coach posts both views. Joint drill shows how to start, second team follows.",
+              "28s Swap starter and runner. Nod, signal, launch Jax without moving the camera."
+            ],
+            "ending": "The runner takes the flag and starts Jax with a shared nod.",
+            "difference": "Jax follows a runner\u2019s eye signal and synchronizes the flag with the coach.",
+            "cost": "Existing stage. Prioritize Check the stationary lane and show a visible drop before the restart.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "School track practice with a coach, a flag assistant and a runner using a hearing aid.",
+                  "goal": "Make the start visible for every runner.",
+                  "cue": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag.",
+                  "response": "Jax follows a runner\u2019s eye signal and synchronizes the flag with the coach.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "School track practice with a coach, a flag assistant and a runner using a hearing aid.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Make the start visible for every runner.",
+                  "response": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "School track practice with a coach, a flag assistant and a runner using a hearing aid.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Make the start visible for every runner.",
+                  "response": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "School track practice with a coach, a flag assistant and a runner using a hearing aid.",
+              "cause": "Jax follows a runner\u2019s eye signal and synchronizes the flag with the coach.",
+              "subscription": "Another squad follows the two-angle lesson to try it in practice.",
+              "without_ending": "Make the start visible for every runner.",
+              "push_by": "Ziggy"
+            },
+            "risk": "It may look like a false start by the athlete.",
+            "test": "Check the stationary lane and show a visible drop before the restart.",
+            "fallback": "Keep the whole start line and the hand stop together."
+          },
+          {
+            "title": "The Visible Assistant",
+            "premise": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben\u2019s hiding place. A child copies Ben. Jax brings him out to deliberately mistime the bouquet together.",
+            "seconds": 33,
+            "hook": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben\u2019s hiding place.",
+            "beats": [
+              "0s Mimi bumps Jax at cart. Ziggy draws the skirt aside to expose seated Ben and flowers.",
+              "4s First laughter. Ben hides, tries the wing. A child mirrors his bouquet, Jax notices.",
+              "10s Finish lift, help Ben up, point to child, wink and wait for nod. Bouquet beats the wand and is given away next.",
+              "20s Share the fixed front recording. Siblings rehearse the mistimed trick before following.",
+              "28s Ben starts to retreat. Jax waits, extends half the wand, both take it and bow."
+            ],
+            "ending": "The performers take the same wand and bow as equals.",
+            "difference": "A child copies Ben. Jax brings him out to deliberately mistime the bouquet together.",
+            "cost": "Existing stage. Prioritize Keep the invitation and both hands on the shared wand visible.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "School talent show crew roll a magic cart into a lit performance area.",
+                  "goal": "Save Ben from humiliation and finish their act.",
+                  "cue": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben\u2019s hiding place.",
+                  "response": "A child copies Ben. Jax brings him out to deliberately mistime the bouquet together.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Mimi": {
+                  "presence": "School talent show crew roll a magic cart into a lit performance area.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Save Ben from humiliation and finish their act.",
+                  "response": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben\u2019s hiding place.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "School talent show crew roll a magic cart into a lit performance area.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Save Ben from humiliation and finish their act.",
+                  "response": "Mimi knocks Jax into the light and Ziggy strips the cloth from Ben\u2019s hiding place.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "School talent show crew roll a magic cart into a lit performance area.",
+              "cause": "A child copies Ben. Jax brings him out to deliberately mistime the bouquet together.",
+              "subscription": "Two siblings repeat the joke and follow for the next double act.",
+              "without_ending": "Save Ben from humiliation and finish their act.",
+              "push_by": "Mimi"
+            },
+            "risk": "Ben may look like the target of a second joke.",
+            "test": "Keep the invitation and both hands on the shared wand visible.",
+            "fallback": "Hold the shared bow in a front view."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner selected the V2 stories in sequence. First payoff: The runner takes the flag and starts Jax with a shared nod."
+      },
+      "library": "4ea60092d754bb5b4a11331f7057aae81732c62f63e924e2f3819e5f4f13dda7",
+      "base": "bb516c9d7c712b6a969405d555b401febe41b1b3",
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S08 is assigned to EP15.",
+          "step": "ideas",
+          "previous": "1dc39209e3c7af80141c0139023cfefa6b26d7bcd28af55b9571cd6651b95821",
+          "seal": "6ae1ec1768f654a61bd239dcbe2d0d55c2de1cc772fd7fb7cd801c5b4933faca"
+        },
+        {
+          "plan": "617bf7f3c6048a3d9e633b845a53891bbea6d318262fdcefe9cb86d528af2103",
+          "critical": [
+            "shove",
+            "expose",
+            "mimic",
+            "invite",
+            "act",
+            "practice",
+            "follow",
+            "return_posts",
+            "audience",
+            "wings",
+            "bow"
+          ],
+          "staging": "School talent show crew roll a magic cart into a lit performance area. Ben may look like the target of a second joke. Keep the invitation and both hands on the shared wand visible. Hold the shared bow in a front view.",
+          "reuse": "jax20_s08_school_stage with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "step": "prepare",
+          "previous": "83b05f116a2560ad7d69caa37120b72614457887448afd6186daf18149a9c943",
+          "seal": "660df4fe2fd968cf9b836db87cc159a9469abe09fc0f9c5deb90a3fa91ce6950"
+        }
+      ],
+      "from_pair": "ep14"
     }
   ]
 }

@@ -1,0 +1,115 @@
+{
+  "episode": "ep15",
+  "renderer": "render15",
+  "mix": "mix15",
+  "checker": "check_ep15",
+  "routes": "check_routes15",
+  "contacts": [
+    0,
+    6,
+    25,
+    91,
+    110,
+    280,
+    327,
+    367,
+    413,
+    547,
+    560,
+    812,
+    818,
+    889,
+    918,
+    959,
+    1056,
+    1065
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        36
+      ],
+      "set": "location"
+    },
+    "expose": {
+      "frames": [
+        36,
+        204
+      ],
+      "set": "location"
+    },
+    "mimic": {
+      "frames": [
+        204,
+        248
+      ],
+      "set": "location"
+    },
+    "invite": {
+      "frames": [
+        248,
+        600
+      ],
+      "set": "location"
+    },
+    "act": {
+      "frames": [
+        600,
+        677
+      ],
+      "set": "location"
+    },
+    "practice": {
+      "frames": [
+        677,
+        760
+      ],
+      "set": "location"
+    },
+    "follow": {
+      "frames": [
+        760,
+        840
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        840,
+        918
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        918,
+        960
+      ],
+      "set": "location"
+    },
+    "wings": {
+      "frames": [
+        960,
+        1025
+      ],
+      "set": "location"
+    },
+    "bow": {
+      "frames": [
+        1025,
+        1110
+      ],
+      "set": "location"
+    }
+  }
+}
