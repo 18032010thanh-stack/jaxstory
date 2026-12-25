@@ -1,0 +1,179 @@
+{
+  "episode": "ep10",
+  "premise": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon. Jax finds the last runner giving up and slows down so the child can cross independently.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 121,
+      "action": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon.",
+      "camera": "Show grass and lost ribbon.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s03_charity_finish",
+        "jax20_finish_ribbon",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        35,
+        40,
+        97
+      ]
+    },
+    {
+      "name": "bib",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 179,
+      "action": "Get up, turn to last runner and loose bib.",
+      "camera": "Ben can see the withdrawn bib.",
+      "sound": "Sync bib to the action track",
+      "assets": [
+        "jax20_s03_charity_finish"
+      ],
+      "contacts": [
+        62,
+        80
+      ]
+    },
+    {
+      "name": "help",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 132,
+      "action": "Return on verge, signal, run beside child and slow.",
+      "camera": "Grass return outside white paint.",
+      "sound": "Sync help to the action track",
+      "assets": [
+        "jax20_s03_charity_finish"
+      ],
+      "contacts": [
+        52,
+        90
+      ]
+    },
+    {
+      "name": "pace",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 97,
+      "action": "Return on verge, signal, run beside child and slow.",
+      "camera": "Align starting shoulders.",
+      "sound": "Sync pace to the action track",
+      "assets": [
+        "jax20_s03_charity_finish",
+        "jax20_finish_ribbon"
+      ],
+      "contacts": [
+        31,
+        68
+      ]
+    },
+    {
+      "name": "ribbon",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 71,
+      "action": "Return on verge, signal, run beside child and slow.",
+      "camera": "Read the track stripe between 27 and 08 after the ribbon tears.",
+      "sound": "Sync ribbon to the action track",
+      "assets": [
+        "jax20_s03_charity_finish",
+        "jax20_finish_ribbon"
+      ],
+      "contacts": [
+        32,
+        34,
+        43,
+        48
+      ]
+    },
+    {
+      "name": "invite",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 270,
+      "action": "Family reviews club finish and slow schedule.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Sync invite to the action track",
+      "assets": [
+        "jax20_s03_charity_finish"
+      ],
+      "contacts": [
+        224,
+        235
+      ],
+      "phone_taps": [
+        224
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "The family sees the club clip and follows the Sunday group run schedule.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "The family sees the club clip and follows the Sunday group run schedule.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "sunday",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 150,
+      "action": "The child is back at the line with a ribbon for Jax.",
+      "camera": "Arrow signs enter from back.",
+      "sound": "Sync sunday to the action track",
+      "assets": [
+        "jax20_s03_charity_finish",
+        "jax20_finish_ribbon"
+      ],
+      "contacts": [
+        100,
+        121
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon."
+    },
+    "BUG_048": {
+      "shot": "sunday",
+      "test": "Keep the charity sign and the child crossing without a tow in the shot. Check the final state and its relation to Get everyone across the finish at the fundraiser."
+    },
+    "BUG_046": {
+      "shot": "invite",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

@@ -1182,6 +1182,151 @@
           "old": "383a6de635b944f0b00096d02eaf23ff41f4292bc93c7e95b83401ef0709c2a9"
         }
       ]
+    },
+    {
+      "episode": "ep10",
+      "id": "0aaf8a5243760fb40daab3f28b2f4a45",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Last Across",
+            "premise": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon. Jax finds the last runner giving up and slows down so the child can cross independently.",
+            "seconds": 34,
+            "hook": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon.",
+            "beats": [
+              "0s Shoulder sends Jax to grass. Mimi breaks first paper.",
+              "4s Get up, turn to last runner and loose bib.",
+              "10s Return on verge, signal, run beside child and slow.",
+              "20s Family reviews club finish and slow schedule.",
+              "29s Collect signs. Child holds new ribbon."
+            ],
+            "ending": "The child is back at the line with a ribbon for Jax.",
+            "difference": "Jax finds the last runner giving up and slows down so the child can cross independently.",
+            "cost": "Existing stage. Prioritize Keep the charity sign and the child crossing without a tow in the shot.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "A school charity run where everyone earns a finish. Ben works at the water table.",
+                  "goal": "Get everyone across the finish at the fundraiser.",
+                  "cue": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon.",
+                  "response": "Jax finds the last runner giving up and slows down so the child can cross independently.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "A school charity run where everyone earns a finish. Ben works at the water table.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Get everyone across the finish at the fundraiser.",
+                  "response": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "A school charity run where everyone earns a finish. Ben works at the water table.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Get everyone across the finish at the fundraiser.",
+                  "response": "Ziggy shoulder-checks Jax into the grass as Mimi takes the ribbon.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "A school charity run where everyone earns a finish. Ben works at the water table.",
+              "cause": "Jax finds the last runner giving up and slows down so the child can cross independently.",
+              "subscription": "The family sees the club clip and follows the Sunday group run schedule.",
+              "without_ending": "Get everyone across the finish at the fundraiser.",
+              "push_by": "Ziggy"
+            },
+            "risk": "An ordinary race might make helping look like cheating.",
+            "test": "Keep the charity sign and the child crossing without a tow in the shot.",
+            "fallback": "Use a side shot of the two separate crossings."
+          },
+          {
+            "title": "Roar in the Bag",
+            "premise": "Mimi pushes Jax from the desk and Ziggy seizes the microphone. The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
+            "seconds": 31,
+            "hook": "Mimi pushes Jax from the desk and Ziggy seizes the microphone.",
+            "beats": [
+              "0s Dislodge Jax while Ziggy takes mic and shows entry.",
+              "4s Hear coincidence and pull back.",
+              "10s Record zipper and shoes, stretch and pitch. Ben turns.",
+              "20s Guess, see source, choose next riddle.",
+              "26s Withdraw at playback then hear real zipper."
+            ],
+            "ending": "Ziggy jumps at playback but the actual zipper only squeaks.",
+            "difference": "The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
+            "cost": "Existing stage. Prioritize Show the shared motion, playback light and the quiet final pull.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Sound contest entrants share a recording bench and one microphone.",
+                  "goal": "Give his silent dinosaur a voice for the screening.",
+                  "cue": "Mimi pushes Jax from the desk and Ziggy seizes the microphone.",
+                  "response": "The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Mimi": {
+                  "presence": "Sound contest entrants share a recording bench and one microphone.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Give his silent dinosaur a voice for the screening.",
+                  "response": "Mimi pushes Jax from the desk and Ziggy seizes the microphone.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Sound contest entrants share a recording bench and one microphone.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Give his silent dinosaur a voice for the screening.",
+                  "response": "Mimi pushes Jax from the desk and Ziggy seizes the microphone.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "Sound contest entrants share a recording bench and one microphone.",
+              "cause": "The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
+              "subscription": "Ben follows to guess the source of the next effect.",
+              "without_ending": "Give his silent dinosaur a voice for the screening.",
+              "push_by": "Mimi"
+            },
+            "risk": "Viewers might think there is a monster inside the bag.",
+            "test": "Show the shared motion, playback light and the quiet final pull.",
+            "fallback": "Hold the bag and playback side by side."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner selected the V2 stories in sequence. First payoff: The child is back at the line with a ribbon for Jax."
+      },
+      "library": "70afb72223bb5d3a6ec55cba870bbbe6862a13a158e131a1b0d9477d5c7fd828",
+      "base": "ddbb7c6631fde0cebb6779c198020e9f76f8aa5d",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S03 is assigned to EP10.",
+          "step": "ideas",
+          "previous": "4250ee68a96f69f5b5d08ff5d824ffb9b3825b6d0027795af322d442f3a5360f",
+          "seal": "9358f66a7d27e3984a3c6b4ce27534a962419f2d8dc86b03fac5de8f4f4435fa"
+        },
+        {
+          "plan": "a362b5c87af47fc3b69c59c5edd1da98738ae997f23e5bd85746b2ff67ed0037",
+          "critical": [
+            "shove",
+            "bib",
+            "help",
+            "pace",
+            "ribbon",
+            "invite",
+            "return_posts",
+            "audience",
+            "sunday"
+          ],
+          "staging": "A school charity run where everyone earns a finish. Ben works at the water table. An ordinary race might make helping look like cheating. Keep the charity sign and the child crossing without a tow in the shot. Use a side shot of the two separate crossings.",
+          "reuse": "jax20_s03_charity_finish with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "step": "prepare",
+          "previous": "d67ec3cab4bd0793ee062b0f9e2bbfeb8bb8b4a360324e240912bf1553b14128",
+          "seal": "313262e642fc1ede142bea91eff18511a97fa5eb0fa3ad82f2845878c5a4da2a"
+        }
+      ]
     }
   ]
 }

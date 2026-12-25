@@ -111,7 +111,7 @@ def compose(frame,camera_id='auto'):
         p=ImageDraw.Draw(im)
         for x in (15,236,465):p.line((x,0,x,404),'white',8)
         p.line((0,276,480,276),'white',15)
-        for x,y,n,c in [(125,272,'27','#af84e8'),(343,182,'08','#2675ff')]:
+        for x,y,n,c in [(125,35+287*t(f,614,757),'27','#af84e8'),(343,35+265*t(f,626,781),'08','#2675ff')]:
             p.rounded_rectangle((x-67,y-110,x+67,y+54),17,c)
             p.text((x,y-39),n,font=font(63),anchor='mm',fill='white')
         viewer(f,824,'m','RUN CLUB','SUNDAY  /  EASY  9 AM',im,other='fan5')

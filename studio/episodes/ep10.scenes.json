@@ -1,0 +1,105 @@
+{
+  "episode": "ep10",
+  "renderer": "render10",
+  "mix": "mix10",
+  "checker": "check_ep10",
+  "routes": "check_routes10",
+  "contacts": [
+    0,
+    6,
+    35,
+    40,
+    97,
+    183,
+    201,
+    352,
+    390,
+    463,
+    500,
+    561,
+    563,
+    572,
+    577,
+    824,
+    835,
+    919,
+    948,
+    989,
+    1090,
+    1111
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        121
+      ],
+      "set": "location"
+    },
+    "bib": {
+      "frames": [
+        121,
+        300
+      ],
+      "set": "location"
+    },
+    "help": {
+      "frames": [
+        300,
+        432
+      ],
+      "set": "location"
+    },
+    "pace": {
+      "frames": [
+        432,
+        529
+      ],
+      "set": "location"
+    },
+    "ribbon": {
+      "frames": [
+        529,
+        600
+      ],
+      "set": "location"
+    },
+    "invite": {
+      "frames": [
+        600,
+        870
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        870,
+        948
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        948,
+        990
+      ],
+      "set": "location"
+    },
+    "sunday": {
+      "frames": [
+        990,
+        1140
+      ],
+      "set": "location"
+    }
+  }
+}
