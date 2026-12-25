@@ -91,8 +91,8 @@ def studio(f, *, clean=True):
         box(T(0,8.01,-4.8),30,.11,.27,'724b9d')
         box(T(-.64,2.618,1.415),1.13,.236,.89,INK)
         label(T(-.64,2.658,1.881),'PLAY',1.04,.27,TEAL if not led else '226c4a')
-        box(T(.6,2.625,1.55),1.29,.5,.36,INK)
-        label(T(.6,2.67,1.74),'PLAY' if not led else 'ON AIR',1.16,.4,INK if not led else '00865d')
+        box(T(-.64,2.4,1.9),1.68,.48,.11,INK)
+        label(T(-.64,2.4,1.971),'PLAY' if not led else 'ON AIR',1.16,.4,INK if not led else '00865d')
         pad=T(-.64,2.888-.065*down,1.415)
     else:
         pad=T(-.64,2.62-.065*down,1.415)@X(-28)

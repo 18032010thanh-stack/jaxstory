@@ -150,6 +150,7 @@ def build(f):
     d=signals(f)
     g.state.update(d)
     room(g,'393550','211f37','58536c')
+    g.box((0,11.64,-1),43,.22,29,'292841')
     g.box((6,.011,1),12,.02,15,'bdaca0')
     studio(g,d)
     yard(g,d)
