@@ -129,11 +129,14 @@ def family(f,cart):
 def compose(frame,camera_id='auto'):
     f=frame
     view(__file__,f,camera_id)
+    if f<92:camera((-1.64,3.1,1.6),10.9,4,10,0,.57)
+    elif f<151:camera((-1.1,3.04,-.45),13,8,14,0,.58)
+    elif 642<=f<703:camera((0,3.65,1.92),9.35,44,18,0,.55)
     if 703<=f<930:
         hall(f)
         im=Image.new('RGB',(480,404),'#ffd490')
         for i in range(2):im.paste(portrait(i).resize((236,216)),(i*241,89))
-        if f<864:viewer(f,828,'k','FAMILY DAY','REMAKE YOUR PHOTO',im,button='JOIN')
+        if f<864:viewer(f,828,'k','FAMILY DAY','REMAKE YOUR PHOTO',im,button='FOLLOW')
         else:person('k',T(-8*t(f,864,929),3,0)@Y(-79),'happy',step=sin(f*.39))
     elif 930<=f<1000:
         bench(0,0,5,2)

@@ -3,11 +3,8 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 from bisect import bisect_right
-from functools import lru_cache
 import engine as e
 from art import font
-from library import friends
-from library.jax20 import actor
 from engine import T, X, Y, Z, S, box, flat, ball
 
 
@@ -54,14 +51,14 @@ class Player:
         if f<c.REVEAL:
             progress=ease(n/(c.CLICK-c.LOAD-1))
             for j,name in enumerate(self.cfg['dates']):
-                y=255+j*92
+                y=245+j*84
                 shown=n>=j*max(4,(c.CLICK-c.LOAD)//3)
                 d.rounded_rectangle((29,y-37,511,y+37),16,'#263448' if shown else '#1a2230')
                 if shown:
                     word(48,y,'DAY '+str((1,8,30)[j]),19,accent)
                     word(185,y,name,27)
-            d.arc((177,517,363,703),-90,-90+356*progress,accent,12)
-            word(270,610,str(round(progress*99))+'%',50,'white','mm')
+            d.arc((187,477,353,643),-90,-90+356*progress,accent,12)
+            word(270,560,str(round(progress*99))+'%',50,'white','mm')
         else:
             word(270,329,'Subscribers',42,'#cce1ea','mm')
             word(270,438,format(count(c,f),','),76,'white','mm')
@@ -73,8 +70,6 @@ class Player:
         return im
 
     def phone(self,f,cam):
-        from library.jax20.AI1.common.stagecraft import person,reach,pt
-        from library.jax20.AI1 import common
         c=self.clock
         progress=(f-c.LOAD)/(c.REVEAL+42-c.LOAD)
         m=T(0,3.42,0)@Y(5-5*ease(progress))@X(-6+4*ease(progress))

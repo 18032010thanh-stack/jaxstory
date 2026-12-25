@@ -151,10 +151,16 @@ def viewer(f,tap,who,headline,subtitle,picture,offset=0,x=0,button='FOLLOW',othe
     m=T(x,3.41,0)
     phone(m,headline+subtitle+button+str(confirmed)+str(offset),im)
     hand=control(m,rect)
+    hand[0]-=.9*(1-t(f,tap-14,tap)+t(f,tap+2,tap+13))
     hand[2]+=.66*(1-t(f,tap-14,tap)+t(f,tap+2,tap+13))
     body=T(x+.73,2.94,1.29)@Y(180)
-    person(who,body,'happy' if confirmed else 'smile',control(m,rect),{0:pt(m,.88,-.18,.02),**({1:hand} if show_action else {})})
-    if other:person(other,T(x-2.02,2.52,1.02)@Y(155)@S(.84),'happy',pt(m,0,.3,0),{0:pt(m,-.72,.26,.19)})
+    # In the reader's POV the wrist enters from below the screen.
+    camera((x,3.41,0),2.02,1,1,0,.48)
+    if show_action:
+        tip=(np.linalg.inv(m)@reach(body,1,hand)@[0,-1,0,1])[:3]
+        base=m@T(*tip)
+        ball(base@T(0,0,.094),.20,.24,.19,'ffd1ac')
+        link(pt(base,0,0,.094),pt(base,-.42,-1.13,.82),.105,'ffd1ac')
     if f==tap and show_action:
         global LAST_TAP
         tip=np.linalg.inv(m)@reach(body,1,hand)@[0,-1,0,1]
