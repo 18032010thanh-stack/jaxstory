@@ -8,14 +8,14 @@
   "cameras": {
     "house": {
       "at": [
-        0.45,
+        0,
         3.2,
-        2.4
+        1.65
       ],
-      "width": 15.7,
+      "width": 14.9,
       "yaw": 0,
-      "elev": 6,
-      "lens": 0.39,
+      "elev": 10,
+      "lens": 0.64,
       "reason": "Fixed recital angle preserves hands and the face under the deck."
     },
     "wing": {
@@ -4680,9 +4680,9 @@
   ],
   "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
   "dependencies": [
-    "work.cast_bridge.actor",
-    "base/studio/library",
-    "base/jax_donut",
-    "work.AI2.common"
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
   ]
 }

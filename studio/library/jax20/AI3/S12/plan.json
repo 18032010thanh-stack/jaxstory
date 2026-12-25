@@ -8,14 +8,14 @@
   "cameras": {
     "study": {
       "at": [
-        0.35,
-        4.33,
-        0
+        0.32,
+        3.9,
+        0.2
       ],
-      "width": 8.92,
-      "yaw": -14,
-      "elev": 13,
-      "lens": 0.5,
+      "width": 10.8,
+      "yaw": -12,
+      "elev": 16,
+      "lens": 0.55,
       "reason": "Keep the red lens, screen, name and outside witness in frame."
     },
     "reverse": {
@@ -32,14 +32,14 @@
     },
     "shove": {
       "at": [
-        2.07,
-        3.32,
-        -2.76
+        2.4,
+        3.54,
+        -2.44
       ],
-      "width": 8.7,
-      "yaw": -109,
-      "elev": 17,
-      "lens": 0.5,
+      "width": 8.3,
+      "yaw": -101,
+      "elev": 10,
+      "lens": 0.7,
       "reason": "Look past the display edge toward the gift."
     },
     "inside": {

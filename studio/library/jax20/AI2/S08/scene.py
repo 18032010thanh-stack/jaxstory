@@ -3,7 +3,7 @@ from ..common.core import *
 from ..common.social import PHONE,layout,phone
 CAM={
  'impact':cam((-4.65,3.28,3.95),11.9,-9,9,'See Mimi push Jax and the cart handle before the curtain opens.',.48),
- 'house':cam((.45,3.2,2.4),15.7,0,6,'Fixed recital angle preserves hands and the face under the deck.',.39),
+ 'house':cam((0, 3.2, 1.65),14.9,0,10,'Fixed recital angle preserves hands and the face under the deck.',0.64),
  'wing':cam((0,3,2),13,62,10,'Test the front upright against the seated face.'),
  'child':cam((-1,2.8,7.6),7,145,6,'Story cut to row A. Never the festival feed.'),
  'bow':cam((0,3.2,5.6),10.4,0,4,'Shared grip and voluntary bow.'),
@@ -95,6 +95,8 @@ def flowers(g,p,scale,c):
 
 def hall(g,f):
     g.planks(34,19,-1)
+    g.box(T(0,14.3,-7.46),36,5,.38,ink)
+    g.box(T(0,-1.22,16),36,.34,36,ink)
     g.box(T(0,6,-7.45),34,14,.36,'542737')
     for x in range(-14,15):
         g.cyl(T(x,6,-6.9),1.27,12,1.32,'702038' if x%2 else '932a41')
@@ -106,11 +108,11 @@ def hall(g,f):
             g.cyl(T(i*6,10,2*j)@X(20),.55,.93,.55,ink)
             g.cyl(T(i*6,9.53,2*j-.17)@X(20),.49,.05,.49,cream)
     g.plaque(T(0,7.5,-6.11),11,1.45,'SPRING SHOW',ink,gold)
-    for i in range(4):
-        y=-.77+i*.65
-        g.box(T(0,y-.22,10.8+i*3.4),36,.44,3.4,ink)
+    for i in range(3):
+        y=-1.1+i*.53
+        g.box(T(0,y-.22,13.8+i*3.4),36,.44,3.4,ink)
         for j in (-3,-2,-1,0,1,2):
-            g.seat(T(j*4.9+2.45,y,10.8+i*3.4)@Y(180),'67353c')
+            g.seat(T(j*4.9+2.45,y,13.8+i*3.4)@Y(180),'67353c')
     for x in range(-8,9,2):
         g.cyl(T(x,.06,8.27),.39,.13,.39,cream if f<447+x else gold)
 

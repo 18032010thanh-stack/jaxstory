@@ -112,6 +112,8 @@ def camera_stand(x,z,y,yaw,flash=False):
     return pt(m,-.39,.36,.07)
 
 def hall(f,back=-9,wide=30):
+    box(T(0,12.7,back),wide+18,6,.22,MILK)
+    box(T(0,10,back+5),wide+18,.16,10,INK)
     for i in range(11):box(T(0,-.1,back+1.5+i*3),wide,.2,2.99,['dfd2be','ebdecc','e7d8c7'][i%3])
     for i in range(-4,5):
         box(T(i*3.4,5,back),3.38,10,.13,'b5e3f5','',1,False)

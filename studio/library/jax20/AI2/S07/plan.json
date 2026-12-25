@@ -8,14 +8,14 @@
   "cameras": {
     "line": {
       "at": [
-        -4.7,
-        3.55,
-        2.6
+        -4.65,
+        3.03,
+        2.1
       ],
-      "width": 19.7,
-      "yaw": 0,
-      "elev": 12,
-      "lens": 0.4,
+      "width": 16.7,
+      "yaw": 12,
+      "elev": 17,
+      "lens": 0.52,
       "reason": "Locked both trials. The starter is left of the painted lane."
     },
     "reverse": {
@@ -5298,9 +5298,9 @@
   ],
   "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
   "dependencies": [
-    "work.cast_bridge.actor",
-    "base/studio/library",
-    "base/jax_donut",
-    "work.AI2.common"
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
   ]
 }

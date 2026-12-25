@@ -88,6 +88,8 @@ def vehicle(g,s,race,wind):
 
 def build(f):
     g=Set(f)
+    g.race=True
+    g.overhead=f>=104
     workshop(g)
     course(g)
     bench(g,-4.05,DECK,-1.67,2.04,2,TEAL)

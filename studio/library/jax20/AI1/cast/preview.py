@@ -3,7 +3,7 @@ from engine import T,Y,Z,box,camera,cyl
 from library.jax20 import actor
 from ..common.stagecraft import label as sign
 
-def compose(label, *, clean=False):
+def compose(label, *, clean=True):
     label_id=label
     if label_id not in ('CAST1','CAST2'):raise ValueError(label_id)
     first=label_id=='CAST1'
