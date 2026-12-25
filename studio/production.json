@@ -1905,6 +1905,32 @@
           "step": "prepare",
           "previous": "59a6f5821efc826d25fe6eb84dcb3c01c95d7493831b55cb0cbeb7d8d323f360",
           "seal": "de2aeeed2f9dd2cd175ae1d241a5f129e5a2800350603d5e3defc7a540709c81"
+        },
+        {
+          "picture": "d0e7e9c1f2e61ddd66dc7b94413b3aa5b7b0b3ba0356cb3dcca77334da28f6b4",
+          "runs": [
+            51835776720
+          ],
+          "shots": [
+            "audience",
+            "copy",
+            "demo",
+            "discovery",
+            "follow",
+            "gallery",
+            "heart",
+            "partners",
+            "print",
+            "return_posts",
+            "run",
+            "shove",
+            "snap",
+            "timer"
+          ],
+          "notes": "BUG_040 Mimi presses the shoulder in front of the photo wall before Jax leaves the group. BUG_046 The side entry now lands on Follow without hiding the control. BUG_048 Both hands connect the shadow in the gallery and the student reproduces the shape at home before the class picture.",
+          "step": "preview",
+          "previous": "363d22f016119070bd9808886a2e4e40666b12baae9340506a9429af8ffec290",
+          "seal": "50d08462307e2da761ab1f589e58da0763cc79ca83ef53ab7955e53d4a23cb0a"
         }
       ],
       "from_pair": "ep12"
