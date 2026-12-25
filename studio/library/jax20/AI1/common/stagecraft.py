@@ -155,4 +155,9 @@ def viewer(f,tap,who,headline,subtitle,picture,offset=0,x=0,button='FOLLOW',othe
     body=T(x+.73,2.94,1.29)@Y(180)
     person(who,body,'happy' if confirmed else 'smile',control(m,rect),{0:pt(m,.88,-.18,.02),**({1:hand} if show_action else {})})
     if other:person(other,T(x-2.02,2.52,1.02)@Y(155)@S(.84),'happy',pt(m,0,.3,0),{0:pt(m,-.72,.26,.19)})
+    if f==tap and show_action:
+        global LAST_TAP
+        tip=np.linalg.inv(m)@reach(body,1,hand)@[0,-1,0,1]
+        LAST_TAP=dict(bounds=[float(k/v) for k,v in zip(rect,(500,900,500,900))],
+                      tip=[float(.5+tip[0]/1.62),float(.5-tip[1]/2.916),float((tip[2]-.053)/1.62)])
     return hand

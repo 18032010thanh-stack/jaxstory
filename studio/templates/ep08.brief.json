@@ -1,0 +1,244 @@
+{
+  "episode": "ep08",
+  "premise": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor. Jax retrieves their childhood photo and ties the hesitant cleaner’s tie himself.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 92,
+      "action": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor.",
+      "camera": "Hold marks, rivals and mop across separate depths.",
+      "sound": "Sleeve slap to shoe scuff",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_father_new"
+      ],
+      "contacts": [
+        0,
+        6,
+        42
+      ]
+    },
+    {
+      "name": "mock",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 59,
+      "action": "Force Jax off the photo mark. Mimi mocks the cleaner.",
+      "camera": "Hold marks, rivals and mop across separate depths.",
+      "sound": "Muffled laugh into card contact",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_mimi",
+        "jax20_father_new"
+      ],
+      "contacts": [
+        1
+      ]
+    },
+    {
+      "name": "invitation",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 104,
+      "action": "Retrieve DAD + ME while the cart moves back.",
+      "camera": "Readable invitation and hinge.",
+      "sound": "Paper hinge then intake of breath",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_photo_card"
+      ],
+      "contacts": [
+        14,
+        56,
+        91
+      ]
+    },
+    {
+      "name": "retreat",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 117,
+      "action": "Retrieve DAD + ME while the cart moves back.",
+      "camera": "Hold marks, rivals and mop across separate depths.",
+      "sound": "Mop and squeaking wheels",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_father_new"
+      ],
+      "contacts": [
+        56
+      ]
+    },
+    {
+      "name": "hesitation",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 126,
+      "action": "Finish cleaning, check sleeve, hand over tie.",
+      "camera": "Follow the sleeve check before the offer.",
+      "sound": "Fabric and restrained sigh",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        43,
+        86,
+        122
+      ]
+    },
+    {
+      "name": "tie",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 144,
+      "action": "Finish cleaning, check sleeve, hand over tie.",
+      "camera": "Separate the badge and knot with the receiving hand on the left.",
+      "sound": "Knot tightening",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        76,
+        106
+      ]
+    },
+    {
+      "name": "portrait",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 61,
+      "action": "Wait for nod, expose. Ben joins the remake.",
+      "camera": "Profile of the shutter and the nod.",
+      "sound": "Mechanical camera shutter",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "remake",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 161,
+      "action": "Wait for nod, expose. Ben joins the remake.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Phone tap and happy breath",
+      "assets": [
+        "jax20_s01_family_foyer"
+      ],
+      "contacts": [
+        125,
+        129
+      ],
+      "phone_taps": [
+        125
+      ]
+    },
+    {
+      "name": "search",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 66,
+      "action": "Wait for nod, expose. Ben joins the remake.",
+      "camera": "Give Ben room to leave.",
+      "sound": "Departing footfalls",
+      "assets": [
+        "jax20_s01_family_foyer"
+      ],
+      "contacts": [
+        14
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 48,
+      "action": "Ben sees the matched photos and joins the next family portrait challenge.",
+      "camera": "calendar viewer insert",
+      "sound": "Departing footfalls",
+      "assets": [],
+      "contacts": [
+        19
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "Ben sees the matched photos and joins the next family portrait challenge.",
+      "camera": "growth viewer insert",
+      "sound": "Departing footfalls",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "then",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 70,
+      "action": "Match old portrait to present adjustment.",
+      "camera": "Match cut on the indigo collar.",
+      "sound": "Print sliding into frame",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_photo_card"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "now",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 110,
+      "action": "The badge stays visible as the boy adjusts Dad’s collar in the new photo.",
+      "camera": "Separate the badge and knot with the receiving hand on the left.",
+      "sound": "Soft exhale at the collar",
+      "assets": [
+        "jax20_s01_family_foyer",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        51
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Ziggy shoves Jax off the photo mark while Mimi mocks the janitor."
+    },
+    "BUG_048": {
+      "shot": "now",
+      "test": "Match DAD + ME, the hair, the tie and the badge in the two portraits. Check the final state and its relation to Jax wants a picture with his father in his work clothes."
+    },
+    "BUG_046": {
+      "shot": "remake",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

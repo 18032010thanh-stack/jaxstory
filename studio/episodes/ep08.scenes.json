@@ -1,0 +1,133 @@
+{
+  "episode": "ep08",
+  "renderer": "render08",
+  "mix": "mix08",
+  "checker": "check_ep08",
+  "routes": "check_routes08",
+  "contacts": [
+    0,
+    6,
+    42,
+    93,
+    165,
+    207,
+    242,
+    311,
+    415,
+    458,
+    494,
+    574,
+    604,
+    650,
+    658,
+    828,
+    832,
+    878,
+    949,
+    978,
+    1019,
+    1141
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        92
+      ],
+      "set": "location"
+    },
+    "mock": {
+      "frames": [
+        92,
+        151
+      ],
+      "set": "location"
+    },
+    "invitation": {
+      "frames": [
+        151,
+        255
+      ],
+      "set": "location"
+    },
+    "retreat": {
+      "frames": [
+        255,
+        372
+      ],
+      "set": "location"
+    },
+    "hesitation": {
+      "frames": [
+        372,
+        498
+      ],
+      "set": "location"
+    },
+    "tie": {
+      "frames": [
+        498,
+        642
+      ],
+      "set": "location"
+    },
+    "portrait": {
+      "frames": [
+        642,
+        703
+      ],
+      "set": "location"
+    },
+    "remake": {
+      "frames": [
+        703,
+        864
+      ],
+      "set": "location"
+    },
+    "search": {
+      "frames": [
+        864,
+        930
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        930,
+        978
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        978,
+        1020
+      ],
+      "set": "location"
+    },
+    "then": {
+      "frames": [
+        1020,
+        1090
+      ],
+      "set": "location"
+    },
+    "now": {
+      "frames": [
+        1090,
+        1200
+      ],
+      "set": "location"
+    }
+  }
+}
