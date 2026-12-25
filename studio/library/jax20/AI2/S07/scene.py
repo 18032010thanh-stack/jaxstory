@@ -95,8 +95,8 @@ def compose(frame,camera_id):
     s=state(frame)
     post=600<=frame<840
     g=Stage(CAM[camera_id],{} if post else s['people'])
-    if frame<36:g.e.camera((-3.83,3.52,5.85),10.52,5,22,0,1.39)
-    elif frame<145 or 228<=frame<330:g.e.camera((-4,3.22,4.5),16.8,53,24,0,.71)
+    if frame<36:g.e.camera((-3.83,3.52,5.85),10.96,162,25,0,.74)
+    elif frame<145 or 228<=frame<330:g.e.camera((-4,3.22,4.5),18.8,143,34,0,.73)
     elif 145<=frame<228:g.e.camera((-.34,3.91,-.67),5.39,-22,4,0,.84)
     if post:
         field(g,frame)
