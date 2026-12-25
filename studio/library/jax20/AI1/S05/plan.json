@@ -1,0 +1,484 @@
+{
+  "id": "S05",
+  "frames": 1050,
+  "fps": 30,
+  "script_sha256": "050f6b392b1daa1b771e8676232149d18bdecf67966ca26fae6e39a4a0545197",
+  "preview_frame": 710,
+  "preview_camera": "hero",
+  "cameras": {
+    "start": {
+      "at": [
+        -0.35,
+        3.36,
+        4.02
+      ],
+      "width": 14.4,
+      "yaw": -24,
+      "elev": 22,
+      "lens": 0.55,
+      "reason": "Keep Ziggy, Jax and the service edge inside the opening."
+    },
+    "tray": {
+      "at": [
+        -3.19,
+        3,
+        0.12
+      ],
+      "width": 6.9,
+      "yaw": 26,
+      "elev": 32,
+      "lens": 0.55,
+      "reason": "Clear counter lip."
+    },
+    "veto": {
+      "at": [
+        -1.57,
+        3.72,
+        1.92
+      ],
+      "width": 5.9,
+      "yaw": 46,
+      "elev": 24,
+      "lens": 0.55,
+      "reason": "Keep shielding hand and lens."
+    },
+    "listing": {
+      "at": [
+        -2.6,
+        3.5,
+        2
+      ],
+      "width": 3.98,
+      "yaw": 4,
+      "elev": 6,
+      "lens": 0.55,
+      "reason": "Public photo contains ear and desk number."
+    },
+    "home": {
+      "at": [
+        -2.4,
+        3,
+        0.47
+      ],
+      "width": 7.23,
+      "yaw": 19,
+      "elev": 21,
+      "lens": 0.55,
+      "reason": "Retrieve duplicate from shelf."
+    },
+    "arrival": {
+      "at": [
+        1.44,
+        3.18,
+        2
+      ],
+      "width": 10.26,
+      "yaw": -34,
+      "elev": 22,
+      "lens": 0.55,
+      "reason": "Visitor side handover."
+    },
+    "hero": {
+      "at": [
+        -0.06,
+        3.54,
+        1.59
+      ],
+      "width": 3.76,
+      "yaw": -14,
+      "elev": 32,
+      "lens": 0.86,
+      "reason": "Front-facing pair of matching kite prints at phone scale."
+    },
+    "alternate": {
+      "at": [
+        -0.06,
+        3.54,
+        1.59
+      ],
+      "width": 3.76,
+      "yaw": 56,
+      "elev": 10,
+      "lens": 0.86,
+      "reason": "Rejected. The child head crosses both print centres."
+    },
+    "board": {
+      "at": [
+        1.97,
+        3.97,
+        1
+      ],
+      "width": 6.86,
+      "yaw": 4,
+      "elev": 10,
+      "lens": 0.55,
+      "reason": "One pivot for LOST and HOME."
+    },
+    "feed": {
+      "at": [
+        0,
+        3.41,
+        0
+      ],
+      "width": 2.57,
+      "yaw": -31,
+      "elev": 14,
+      "lens": 0.77,
+      "reason": "Over the free shoulder. Read the control before its colour changes."
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end_exclusive": 152,
+      "camera": "start"
+    },
+    {
+      "start": 152,
+      "end_exclusive": 239,
+      "camera": "tray"
+    },
+    {
+      "start": 239,
+      "end_exclusive": 331,
+      "camera": "veto"
+    },
+    {
+      "start": 331,
+      "end_exclusive": 476,
+      "camera": "listing"
+    },
+    {
+      "start": 476,
+      "end_exclusive": 591,
+      "camera": "feed"
+    },
+    {
+      "start": 591,
+      "end_exclusive": 630,
+      "camera": "home"
+    },
+    {
+      "start": 630,
+      "end_exclusive": 684,
+      "camera": "arrival"
+    },
+    {
+      "start": 684,
+      "end_exclusive": 747,
+      "camera": "hero"
+    },
+    {
+      "start": 747,
+      "end_exclusive": 817,
+      "camera": "arrival"
+    },
+    {
+      "start": 817,
+      "end_exclusive": 870,
+      "camera": "feed"
+    },
+    {
+      "start": 870,
+      "end_exclusive": 1050,
+      "camera": "board"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Armory north information desk",
+      "size": [
+        30,
+        9,
+        33
+      ],
+      "entrances": [
+        "visitor +Z",
+        "staff -Z"
+      ],
+      "light": "Side daylight with long floor strips and overhead string lamps.",
+      "collision": [
+        "counter x +/-6.4 z .56..2.7",
+        "bin z -.41 x -4.88"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "bin",
+      "pivot": [
+        -4.88,
+        2.24,
+        -0.41
+      ],
+      "states": [
+        "empty",
+        "received",
+        "staff lift"
+      ]
+    },
+    {
+      "id": "teddy",
+      "pivot": "bearpos in desk(f)",
+      "states": [
+        "held",
+        "mocked",
+        "thrown",
+        "checked",
+        "posted",
+        "returned"
+      ]
+    },
+    {
+      "id": "proof pair",
+      "pivot": "pocket and duplicate",
+      "states": [
+        "shielded",
+        "withdrawn",
+        "compare",
+        "stow"
+      ]
+    },
+    {
+      "id": "board",
+      "pivot": [
+        3.64,
+        3.32,
+        1.39
+      ],
+      "states": [
+        "LOST",
+        "HOME"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 150,
+      "actor": "b",
+      "cue": "Push volunteer into service edge. Mimi throws bear.",
+      "pose": "press and release"
+    },
+    {
+      "start": 150,
+      "end_exclusive": 330,
+      "actor": "fan6",
+      "cue": "Staff finds private print and covers it.",
+      "pose": "open pocket, stop lens"
+    },
+    {
+      "start": 330,
+      "end_exclusive": 630,
+      "actor": "j",
+      "cue": "Shoot ear beside number. Staff shares. Family fetches copy.",
+      "pose": "aim from visitor side"
+    },
+    {
+      "start": 630,
+      "end_exclusive": 870,
+      "actor": "fan6",
+      "cue": "Compare both kite prints then give bear back. Mother follows.",
+      "pose": "hold edges"
+    },
+    {
+      "start": 870,
+      "end_exclusive": 1050,
+      "actor": "j",
+      "cue": "See second patch and turn sign.",
+      "pose": "rotate about Y"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "smile",
+      "look_at": "Jax"
+    },
+    {
+      "frame": 150,
+      "actor": "fan6",
+      "face": "wow",
+      "look_at": "photo"
+    },
+    {
+      "frame": 330,
+      "actor": "j",
+      "face": "smile",
+      "look_at": "ear"
+    },
+    {
+      "frame": 630,
+      "actor": "fan6",
+      "face": "smile",
+      "look_at": "two prints"
+    },
+    {
+      "frame": 870,
+      "actor": "j",
+      "face": "happy",
+      "look_at": "HOME"
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "j local (2,.53,0)",
+      "check": "release after load"
+    },
+    {
+      "frame": 42,
+      "actors": [
+        "a",
+        "j"
+      ],
+      "anchors": "patched bear",
+      "check": "transfer"
+    },
+    {
+      "frame": 145,
+      "actors": [
+        "a"
+      ],
+      "anchors": "bin floor",
+      "check": "staff side only"
+    },
+    {
+      "frame": 211,
+      "actors": [
+        "fan6"
+      ],
+      "anchors": "bear side",
+      "check": "lift over lip"
+    },
+    {
+      "frame": 261,
+      "actors": [
+        "fan6"
+      ],
+      "anchors": "pocket print",
+      "check": "block photo"
+    },
+    {
+      "frame": 367,
+      "actors": [
+        "j"
+      ],
+      "anchors": "lens",
+      "check": "ear and number only"
+    },
+    {
+      "frame": 510,
+      "actors": [
+        "fan6"
+      ],
+      "anchors": "share",
+      "check": "public listing only"
+    },
+    {
+      "frame": 648,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "pocket direction",
+      "check": "Guest points to pocket with right, offers copy with left."
+    },
+    {
+      "frame": 710,
+      "actors": [
+        "fan6"
+      ],
+      "anchors": "outer edges",
+      "check": "match kite"
+    },
+    {
+      "frame": 791,
+      "actors": [
+        "fan6",
+        "fan5"
+      ],
+      "anchors": "bear",
+      "check": "pass over counter"
+    },
+    {
+      "frame": 846,
+      "actors": [
+        "m"
+      ],
+      "anchors": "follow",
+      "check": "after return"
+    },
+    {
+      "frame": 1007,
+      "actors": [
+        "j"
+      ],
+      "anchors": "sign pivot",
+      "check": "second patch then HOME"
+    }
+  ],
+  "effects": [
+    {
+      "id": "light",
+      "control": "soft floor bands and warm string bulbs"
+    },
+    {
+      "id": "flap",
+      "control": "227..251 and 634..658 open"
+    },
+    {
+      "id": "sign",
+      "control": "rotate 954..1007"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Frame zero: pushing arm on Jax before displacement. Check landing and second rival without the object.",
+      "fallback": "Keep the two shoulders in the first cut and hold the reaction."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Shift the button by 48 px. Compare the tip in phone space at load and release.",
+      "fallback": "Lock the layout through the press and cut after confirmation."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Without counters check second patch then board flip.",
+      "fallback": "Hold HOME."
+    },
+    {
+      "incident": "BUG_043",
+      "test": "Confirm public branch has no kite or personal print.",
+      "fallback": "Keep only ear and desk number."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.seattlecenter.com/visitor-info/amenities",
+      "credit": "Seattle Center",
+      "observed": "Amenities locates main-level Customer Service at north end of Food and Event Hall.",
+      "application": "Back of desk to north. No direct photograph of this specific desk verified.",
+      "rights": "study only, no image redistribution",
+      "status": "page opened"
+    },
+    {
+      "url": "https://www.seattlecenter.com/assets/Images/Explore/FoodAndDrink/FoodAndDrinkHeroImage.jpg",
+      "credit": "Seattle Center",
+      "observed": "High open hall with tall glazing, square floor highlights, bright stools, exposed overhead wood and small hanging lamps.",
+      "application": "Interpret daylight and lamps. Tray and counter are fictional.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    }
+  ],
+  "assets": [
+    "S05.scene.teddy",
+    "S05.scene.listing",
+    "S05.scene.proof"
+  ]
+}

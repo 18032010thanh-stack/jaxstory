@@ -1,0 +1,483 @@
+{
+  "id": "S04",
+  "frames": 930,
+  "fps": 30,
+  "script_sha256": "2215114cadbc7be63626801576aa8c405c499150b95db95fa1c94e583f0dc5ec",
+  "preview_frame": 818,
+  "preview_camera": "hero",
+  "cameras": {
+    "start": {
+      "at": [
+        0.31,
+        3.61,
+        0.3
+      ],
+      "width": 15.7,
+      "yaw": 13,
+      "elev": 13,
+      "lens": 0.55,
+      "reason": "Two desks connected by boom."
+    },
+    "zip": {
+      "at": [
+        0.24,
+        4.17,
+        0.2
+      ],
+      "width": 7.5,
+      "yaw": 14,
+      "elev": 12,
+      "lens": 0.55,
+      "reason": "Jaws above zipper."
+    },
+    "record": {
+      "at": [
+        -1,
+        3.47,
+        1.61
+      ],
+      "width": 6.55,
+      "yaw": 5,
+      "elev": 35,
+      "lens": 0.55,
+      "reason": "Two shoes, board and recording phone."
+    },
+    "mix": {
+      "at": [
+        1,
+        3.57,
+        -1
+      ],
+      "width": 13.9,
+      "yaw": 2,
+      "elev": 12,
+      "lens": 0.55,
+      "reason": "Turn follows edit."
+    },
+    "ask": {
+      "at": [
+        -2.1,
+        4.53,
+        -1.28
+      ],
+      "width": 10.1,
+      "yaw": -10,
+      "elev": 6,
+      "lens": 0.55,
+      "reason": "Question before reveal."
+    },
+    "hero": {
+      "at": [
+        0.51,
+        3.62,
+        0.38
+      ],
+      "width": 9.44,
+      "yaw": 18,
+      "elev": 14,
+      "lens": 0.82,
+      "reason": "Play, speaker light and startled rival share one view."
+    },
+    "alternate": {
+      "at": [
+        0.51,
+        3.62,
+        0.38
+      ],
+      "width": 9.44,
+      "yaw": -36,
+      "elev": 6,
+      "lens": 0.82,
+      "reason": "Rejected. The right arm hides the speaker light."
+    },
+    "feed": {
+      "at": [
+        0,
+        3.41,
+        0
+      ],
+      "width": 2.57,
+      "yaw": -31,
+      "elev": 14,
+      "lens": 0.77,
+      "reason": "Over the free shoulder. Read the control before its colour changes."
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end_exclusive": 122,
+      "camera": "start"
+    },
+    {
+      "start": 122,
+      "end_exclusive": 303,
+      "camera": "zip"
+    },
+    {
+      "start": 303,
+      "end_exclusive": 440,
+      "camera": "record"
+    },
+    {
+      "start": 440,
+      "end_exclusive": 600,
+      "camera": "mix"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 669,
+      "camera": "ask"
+    },
+    {
+      "start": 669,
+      "end_exclusive": 780,
+      "camera": "feed"
+    },
+    {
+      "start": 780,
+      "end_exclusive": 865,
+      "camera": "hero"
+    },
+    {
+      "start": 865,
+      "end_exclusive": 930,
+      "camera": "zip"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Foley suite",
+      "size": [
+        31,
+        8,
+        28
+      ],
+      "entrances": [
+        "front aisle +Z",
+        "right editing bay"
+      ],
+      "light": "Purple wall strips and dark acoustic modules. Warm desk. Screen emissive.",
+      "collision": [
+        "front bench z .775..2.565 y 2.5",
+        "chair centres -2.14 and 6.14"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "boom",
+      "pivot": [
+        3.99,
+        2.5,
+        1.38
+      ],
+      "states": [
+        "Jax",
+        "stolen"
+      ]
+    },
+    {
+      "id": "zip",
+      "pivot": [
+        1.356,
+        2.5,
+        1.24
+      ],
+      "states": [
+        "open",
+        "closed",
+        "reverse",
+        "record",
+        "dry pull"
+      ]
+    },
+    {
+      "id": "jaw",
+      "pivot": [
+        -3.58,
+        5.757,
+        -3.88
+      ],
+      "states": [
+        "17 degrees per side",
+        "closed"
+      ]
+    },
+    {
+      "id": "board",
+      "pivot": [
+        -2.75,
+        2.5,
+        1.99
+      ],
+      "states": [
+        "tap L",
+        "tap R"
+      ]
+    },
+    {
+      "id": "play",
+      "pivot": [
+        -0.64,
+        2.62,
+        1.415
+      ],
+      "states": [
+        "ready",
+        "loaded",
+        "lit",
+        "released"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": "a",
+      "cue": "Dislodge Jax while Ziggy takes mic and shows entry.",
+      "pose": "slide off chair"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": "j",
+      "cue": "Hear coincidence and pull back.",
+      "pose": "stop and turn up"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": "j",
+      "cue": "Record zipper and shoes, stretch and pitch. Ben turns.",
+      "pose": "phone then keys"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 780,
+      "actor": "k",
+      "cue": "Guess, see source, choose next riddle.",
+      "pose": "tap"
+    },
+    {
+      "start": 780,
+      "end_exclusive": 930,
+      "actor": "b",
+      "cue": "Withdraw at playback then hear real zipper.",
+      "pose": "snap back"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "smile",
+      "look_at": "shoulder"
+    },
+    {
+      "frame": 120,
+      "actor": "j",
+      "face": "wow",
+      "look_at": "zip then teeth"
+    },
+    {
+      "frame": 300,
+      "actor": "j",
+      "face": "smile",
+      "look_at": "board"
+    },
+    {
+      "frame": 600,
+      "actor": "k",
+      "face": "smile",
+      "look_at": "reveal"
+    },
+    {
+      "frame": 780,
+      "actor": "b",
+      "face": "wow",
+      "look_at": "bag then light"
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "a",
+        "j"
+      ],
+      "anchors": "seated j local (2,.53,0)",
+      "check": "seat loss"
+    },
+    {
+      "frame": 80,
+      "actors": [
+        "b"
+      ],
+      "anchors": "mic end",
+      "check": "hold entry"
+    },
+    {
+      "frame": 141,
+      "actors": [
+        "j"
+      ],
+      "anchors": "zip start",
+      "check": "close"
+    },
+    {
+      "frame": 189,
+      "actors": [
+        "j"
+      ],
+      "anchors": "slider stop",
+      "check": "jaw shut"
+    },
+    {
+      "frame": 265,
+      "actors": [
+        "j"
+      ],
+      "anchors": "reverse stop",
+      "check": "jaw open"
+    },
+    {
+      "frame": 355,
+      "actors": [
+        "j"
+      ],
+      "anchors": "recorded stop",
+      "check": "phone facing bag"
+    },
+    {
+      "frame": 378,
+      "actors": [
+        "j"
+      ],
+      "anchors": "shoe 1",
+      "check": "board top 2.62"
+    },
+    {
+      "frame": 411,
+      "actors": [
+        "j"
+      ],
+      "anchors": "shoe 2",
+      "check": "board top 2.62"
+    },
+    {
+      "frame": 749,
+      "actors": [
+        "k"
+      ],
+      "anchors": "follow",
+      "check": "after reveal"
+    },
+    {
+      "frame": 814,
+      "actors": [
+        "j",
+        "b"
+      ],
+      "anchors": "PLAY upper face",
+      "check": "button depressed, LED on"
+    },
+    {
+      "frame": 818,
+      "actors": [
+        "j"
+      ],
+      "anchors": "PLAY",
+      "check": "light remains on"
+    },
+    {
+      "frame": 911,
+      "actors": [
+        "j"
+      ],
+      "anchors": "slider",
+      "check": "dry, LED off"
+    }
+  ],
+  "effects": [
+    {
+      "id": "meters",
+      "control": "490..572 and 814..860 only"
+    },
+    {
+      "id": "jaw",
+      "control": "17*(1-loop(f)) degrees each. Zip mechanically linked at discovery, recording and dry pull."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Frame zero: pushing arm on Jax before displacement. Check landing and second rival without the object.",
+      "fallback": "Keep the two shoulders in the first cut and hold the reaction."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Shift the button by 48 px. Compare the tip in phone space at load and release.",
+      "fallback": "Lock the layout through the press and cut after confirmation."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Read the lit speaker and button even muted.",
+      "fallback": "Hold the wide reveal."
+    },
+    {
+      "incident": "BUG_014",
+      "test": "Do not let the boom cover impact.",
+      "fallback": "Raise the elbow of the stand."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nfts.co.uk/production-facilities",
+      "credit": "National Film and Television School",
+      "observed": "Opened Production Facilities.",
+      "application": "Dubbing stage as layout anchor.",
+      "rights": "study only, no image redistribution",
+      "status": "page opened"
+    },
+    {
+      "url": "https://nfts.co.uk/sites/default/files/2026-10/Dolby_Suite.jpg",
+      "credit": "National Film and Television School",
+      "observed": "Symmetric side speakers, purple lines over red absorption panels and large front screen.",
+      "application": "Shorten distance from desk to screen.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    },
+    {
+      "url": "https://nfts.co.uk/sites/default/files/2023-01/recording_studio_1.jpg",
+      "credit": "National Film and Television School",
+      "observed": "Small track display, narrow meters and monitor speaker.",
+      "application": "Use two coloured step cues.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    },
+    {
+      "url": "https://nfts.co.uk/sites/default/files/2023-01/cinema.jpg",
+      "credit": "National Film and Television School",
+      "observed": "Rows of red seats in dark cinema.",
+      "application": "Reference for viewing, screening staged in same suite.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    }
+  ],
+  "cue_text": {
+    "189": "dry zip closes",
+    "355": "record pull",
+    "378": "left shoe",
+    "411": "right shoe",
+    "490": "stretch to 0.60 speed and shift -7 semitones",
+    "814": "playback at speaker",
+    "911": "dry zip only"
+  },
+  "assets": [
+    "ep04/food/cutting-board.glb",
+    "S04.scene.film",
+    "S04.scene.pack"
+  ]
+}

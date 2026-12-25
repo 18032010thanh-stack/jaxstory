@@ -1,0 +1,2778 @@
+{
+  "id": "S06",
+  "script_sha256": "8c7cba7bf8a1ef39fe2cf626a9fa2a71a1ef58cab62d198d94fddb1f18f98aff",
+  "fps": 30,
+  "frames": 990,
+  "preview_frame": 952,
+  "preview_camera": "wall",
+  "cameras": {
+    "club": {
+      "at": [
+        1,
+        3.6,
+        1.2
+      ],
+      "width": 16,
+      "yaw": 16,
+      "elev": 12,
+      "lens": 0.5,
+      "reason": "Queue, vacant mark, shutter and low beam in depth."
+    },
+    "shutter": {
+      "at": [
+        5.5,
+        3.15,
+        5.55
+      ],
+      "width": 5,
+      "yaw": 32,
+      "elev": 18,
+      "lens": 0.5,
+      "reason": "Read button and hand before exposure."
+    },
+    "wall": {
+      "at": [
+        0,
+        5,
+        -1
+      ],
+      "width": 11.4,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.37,
+      "reason": "Keep the join above the eyes with a centered optical axis."
+    },
+    "cross": {
+      "at": [
+        0,
+        5,
+        -1
+      ],
+      "width": 10,
+      "yaw": 57,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Oblique control for silhouette overlap."
+    },
+    "print": {
+      "at": [
+        8,
+        5,
+        -4.5
+      ],
+      "width": 5.8,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.5,
+      "reason": "Read the mounted class portrait before the live demonstration."
+    },
+    "home": {
+      "at": [
+        0,
+        4,
+        -1
+      ],
+      "width": 9,
+      "yaw": 0,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Desk lamp experiment."
+    },
+    "phone": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 4.65,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.38,
+      "reason": "Portrait insert. Keep the bezel, identity and footer."
+    }
+  },
+  "shot_entries": [
+    {
+      "frame": 0,
+      "camera": "club"
+    },
+    {
+      "frame": 132,
+      "camera": "shutter"
+    },
+    {
+      "frame": 188,
+      "camera": "club"
+    },
+    {
+      "frame": 307,
+      "camera": "shutter"
+    },
+    {
+      "frame": 341,
+      "camera": "club"
+    },
+    {
+      "frame": 395,
+      "camera": "wall"
+    },
+    {
+      "frame": 506,
+      "camera": "club"
+    },
+    {
+      "frame": 600,
+      "camera": "phone"
+    },
+    {
+      "frame": 690,
+      "camera": "home"
+    },
+    {
+      "frame": 788,
+      "camera": "phone"
+    },
+    {
+      "frame": 840,
+      "camera": "print"
+    },
+    {
+      "frame": 884,
+      "camera": "wall"
+    }
+  ],
+  "cast": "k Ben, d photographer friend, n classmate, m local viewer at home",
+  "sets": [
+    {
+      "name": "Gallery and photo club",
+      "size": [
+        26,
+        14,
+        20
+      ],
+      "entrances_and_light": "Open side bays at z 5.5 to 8.5. Continuous practical changes mark at the timer cut. White ceiling grid."
+    },
+    {
+      "name": "Home test",
+      "size": [
+        22,
+        10,
+        18
+      ],
+      "entrances_and_light": "Desk on left, working lamp on short stand, blank back wall."
+    }
+  ],
+  "props": [
+    {
+      "id": "tripod",
+      "pivot": [
+        5.5,
+        2.63,
+        5.5
+      ],
+      "states": "fixed base, rear display, shutter cap, timer, exposed once per trigger"
+    },
+    {
+      "id": "low fixture",
+      "pivot": [
+        -0.38,
+        1.45,
+        0
+      ],
+      "states": "first mark [6.53,1.45,9], demo mark, home table variant"
+    },
+    {
+      "id": "receiver",
+      "pivot": [
+        0,
+        7,
+        -5
+      ],
+      "states": "blank / stray silhouette / moving halves / centered final"
+    },
+    {
+      "id": "tape",
+      "pivot": [
+        -0.2318,
+        0,
+        -1.95
+      ],
+      "states": "paired marks offset 3.38 on either side"
+    },
+    {
+      "id": "exhibition",
+      "pivot": [
+        8,
+        5,
+        -4.8
+      ],
+      "states": "mounted group with Jax centered"
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "cue": "Mimi shoves Jax out. Ziggy takes the center mark and directs him to the camera.",
+      "sound_note_only": "shoe skid",
+      "state": "scene.state(frame)",
+      "samples": [
+        {
+          "frame": 0,
+          "camera": "club",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                0.0,
+                3.0,
+                0.0
+              ],
+              "body_yaw": 0.0,
+              "turn": -38,
+              "nod": 0,
+              "roll": 0,
+              "expression": "wow",
+              "arms": [
+                12,
+                25
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.5,
+                  2.249719,
+                  0.28276
+                ],
+                [
+                  1.5,
+                  2.347421,
+                  0.574761
+                ]
+              ],
+              "look_axis": [
+                -0.615662,
+                0.0,
+                0.788011
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "a": {
+              "rig": "a",
+              "root": [
+                -3.58,
+                3.0,
+                1.5
+              ],
+              "body_yaw": 90.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                90
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -3.58,
+                  2.22,
+                  3.0
+                ],
+                [
+                  -2.22,
+                  3.58,
+                  0.0
+                ]
+              ],
+              "look_axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "world_matrix": [
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -3.58
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  1.5
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "b": {
+              "rig": "b",
+              "root": [
+                0.0,
+                3.0,
+                -3.4
+              ],
+              "body_yaw": 28.000001,
+              "turn": 15,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.324421,
+                  2.22,
+                  -2.695793
+                ],
+                [
+                  1.324421,
+                  2.22,
+                  -4.104208
+                ]
+              ],
+              "look_axis": [
+                0.681998,
+                0.0,
+                0.731354
+              ],
+              "world_matrix": [
+                [
+                  0.882948,
+                  0.0,
+                  0.469472,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -0.469472,
+                  0.0,
+                  0.882948,
+                  -3.4
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  2.22,
+                  -2.0
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "camera": "club",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                2.411721,
+                3.0,
+                0.636668
+              ],
+              "body_yaw": 0.0,
+              "turn": -38,
+              "nod": 0,
+              "roll": 0,
+              "expression": "panic",
+              "arms": [
+                66.898148,
+                54.28333
+              ],
+              "out": [
+                29,
+                21
+              ],
+              "leg": 20.692225,
+              "sit": false,
+              "palms": [
+                [
+                  0.774101,
+                  3.651211,
+                  1.887608
+                ],
+                [
+                  4.059087,
+                  2.295238,
+                  1.740871
+                ]
+              ],
+              "look_axis": [
+                -0.585529,
+                0.19025,
+                0.788011
+              ],
+              "world_matrix": [
+                [
+                  0.951057,
+                  0.309017,
+                  0.0,
+                  2.411721
+                ],
+                [
+                  -0.309017,
+                  0.951057,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.636668
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "a": {
+              "rig": "a",
+              "root": [
+                -4.211179,
+                3.0,
+                1.5
+              ],
+              "body_yaw": 90.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                55.007513
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -4.211179,
+                  2.22,
+                  3.0
+                ],
+                [
+                  -3.09703,
+                  2.800082,
+                  0.0
+                ]
+              ],
+              "look_axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "world_matrix": [
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -4.211179
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  1.5
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "b": {
+              "rig": "b",
+              "root": [
+                0.0,
+                3.0,
+                -3.4
+              ],
+              "body_yaw": 28.000001,
+              "turn": 15,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.324421,
+                  2.22,
+                  -2.695793
+                ],
+                [
+                  1.324421,
+                  2.22,
+                  -4.104208
+                ]
+              ],
+              "look_axis": [
+                0.681998,
+                0.0,
+                0.731354
+              ],
+              "world_matrix": [
+                [
+                  0.882948,
+                  0.0,
+                  0.469472,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -0.469472,
+                  0.0,
+                  0.882948,
+                  -3.4
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  2.22,
+                  -2.0
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 85,
+          "camera": "club",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                6.955974,
+                3.0,
+                1.987791
+              ],
+              "body_yaw": 0.0,
+              "turn": -22.516276,
+              "nod": 26.18989,
+              "roll": 0,
+              "expression": "sad",
+              "arms": [
+                15.0,
+                5
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 14.444346,
+              "sit": false,
+              "palms": [
+                [
+                  5.455974,
+                  2.266341,
+                  2.339785
+                ],
+                [
+                  8.455974,
+                  2.225175,
+                  2.106323
+                ]
+              ],
+              "look_axis": [
+                -0.343631,
+                -0.441348,
+                0.828933
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  6.955974
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  1.987791
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "a": {
+              "rig": "a",
+              "root": [
+                -5.7,
+                3.0,
+                -1.9
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -7.2,
+                  2.22,
+                  -1.9
+                ],
+                [
+                  -4.2,
+                  2.22,
+                  -1.9
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -5.7
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.9
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "b": {
+              "rig": "b",
+              "root": [
+                0.0,
+                3.0,
+                -1.7
+              ],
+              "body_yaw": 28.000001,
+              "turn": 15,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                83
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.324421,
+                  2.22,
+                  -0.995793
+                ],
+                [
+                  1.958144,
+                  3.414258,
+                  -1.212349
+                ]
+              ],
+              "look_axis": [
+                0.681998,
+                0.0,
+                0.731354
+              ],
+              "world_matrix": [
+                [
+                  0.882948,
+                  0.0,
+                  0.469472,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -0.469472,
+                  0.0,
+                  0.882948,
+                  -1.7
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  2.22,
+                  -2.0
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "cue": "Press, see the stray shadow near Ben, trace the low fixture, wave and receive a wave.",
+      "sound_note_only": "one shutter after contact",
+      "state": "scene.state(frame)",
+      "samples": [
+        {
+          "frame": 161,
+          "camera": "shutter",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                7.0,
+                3.0,
+                3.52
+              ],
+              "body_yaw": 0.0,
+              "turn": -37.146686,
+              "nod": 36.972772,
+              "roll": 0,
+              "expression": "wow",
+              "arms": [
+                90.0,
+                5
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  5.5,
+                  3.58,
+                  4.88
+                ],
+                [
+                  8.5,
+                  2.225175,
+                  3.638532
+                ]
+              ],
+              "look_axis": [
+                -0.482435,
+                -0.601435,
+                0.636814
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  7.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  3.52
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "a": {
+              "rig": "a",
+              "root": [
+                -5.7,
+                3.0,
+                -1.9
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -7.2,
+                  2.22,
+                  -1.9
+                ],
+                [
+                  -4.2,
+                  2.22,
+                  -1.9
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -5.7
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.9
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "b": {
+              "rig": "b",
+              "root": [
+                0.0,
+                3.0,
+                -1.7
+              ],
+              "body_yaw": 28.000001,
+              "turn": 15,
+              "nod": 0,
+              "roll": 0,
+              "expression": "cool",
+              "arms": [
+                0,
+                83
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.324421,
+                  2.22,
+                  -0.995793
+                ],
+                [
+                  1.958144,
+                  3.414258,
+                  -1.212349
+                ]
+              ],
+              "look_axis": [
+                0.681998,
+                0.0,
+                0.731354
+              ],
+              "world_matrix": [
+                [
+                  0.882948,
+                  0.0,
+                  0.469472,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  -0.469472,
+                  0.0,
+                  0.882948,
+                  -1.7
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  2.22,
+                  -2.0
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 253,
+          "camera": "club",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                2.2,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": -78.0,
+              "nod": -33.615103,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                177.857681,
+                5
+              ],
+              "out": [
+                24,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  1.252775,
+                  4.821554,
+                  -1.899161
+                ],
+                [
+                  3.7,
+                  2.225175,
+                  -1.831468
+                ]
+              ],
+              "look_axis": [
+                -0.814577,
+                0.553611,
+                0.173144
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  2.2
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": -63,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                58.305312,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  2.865466,
+                  -0.842831
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                -0.891007,
+                0.0,
+                0.45399
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "cue": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "sound_note_only": "timer ticks, click at 470",
+      "state": "scene.state(frame)",
+      "samples": [
+        {
+          "frame": 327,
+          "camera": "shutter",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                7.0,
+                3.0,
+                3.52
+              ],
+              "body_yaw": 0.0,
+              "turn": -37.146686,
+              "nod": 36.972772,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                90.0,
+                5
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  5.5,
+                  3.58,
+                  4.88
+                ],
+                [
+                  8.5,
+                  2.225175,
+                  3.638532
+                ]
+              ],
+              "look_axis": [
+                -0.482435,
+                -0.601435,
+                0.636814
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  7.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  3.52
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                4.0,
+                3.0,
+                -2.0
+              ],
+              "body_yaw": 0.0,
+              "turn": -63,
+              "nod": 0,
+              "roll": 0,
+              "expression": "smile",
+              "arms": [
+                158,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  2.5,
+                  4.84097,
+                  -1.490535
+                ],
+                [
+                  5.5,
+                  2.22,
+                  -2.0
+                ]
+              ],
+              "look_axis": [
+                -0.891007,
+                0.0,
+                0.45399
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 470,
+          "camera": "wall",
+          "poses": {
+            "j": {
+              "rig": "j",
+              "root": [
+                -3.611818,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": 6,
+              "nod": -8,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                8,
+                180
+              ],
+              "out": [
+                0,
+                -42
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -5.111817,
+                  2.233235,
+                  -1.760725
+                ],
+                [
+                  -1.2018,
+                  4.590677,
+                  -1.95
+                ]
+              ],
+              "look_axis": [
+                0.103511,
+                0.139173,
+                0.984843
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -3.611818
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "k": {
+              "rig": "k",
+              "root": [
+                3.148218,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": -6,
+              "nod": -8,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                180,
+                8
+              ],
+              "out": [
+                -42,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  0.7382,
+                  4.590677,
+                  -1.95
+                ],
+                [
+                  4.648218,
+                  2.233235,
+                  -1.760725
+                ]
+              ],
+              "look_axis": [
+                -0.103511,
+                0.139173,
+                0.984843
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  3.148218
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": 600,
+      "end_exclusive": 840,
+      "cue": "Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+      "sound_note_only": "message chime",
+      "state": "scene.state(frame)",
+      "samples": [
+        {
+          "frame": 642,
+          "camera": "phone",
+          "poses": {}
+        },
+        {
+          "frame": 757,
+          "camera": "home",
+          "poses": {
+            "classmate": {
+              "rig": "m",
+              "root": [
+                -0.063889,
+                3.0,
+                -1.7
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "wow",
+              "arms": [
+                180,
+                180
+              ],
+              "out": [
+                22.9362,
+                22.9362
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.033889,
+                  4.832478,
+                  -1.7
+                ],
+                [
+                  0.906111,
+                  4.832478,
+                  -1.7
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -0.063889
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.7
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 813,
+          "camera": "phone",
+          "poses": {
+            "viewer_hand_insert": {
+              "rig": "m",
+              "root": [
+                1.71,
+                5.48,
+                1.99
+              ],
+              "body_yaw": -90.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                90,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  0.35,
+                  6.06,
+                  0.49
+                ],
+                [
+                  1.71,
+                  4.7,
+                  3.49
+                ]
+              ],
+              "look_axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "world_matrix": [
+                [
+                  0.0,
+                  0.0,
+                  -1.0,
+                  1.71
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  5.48
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.99
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": 840,
+      "end_exclusive": 990,
+      "cue": "Center Jax in the print and the room. Ben and the photographer friend complete both edges above him.",
+      "sound_note_only": "gallery hush",
+      "state": "scene.state(frame)",
+      "samples": [
+        {
+          "frame": 893,
+          "camera": "wall",
+          "poses": {
+            "k": {
+              "rig": "k",
+              "root": [
+                -3.611818,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": 27,
+              "nod": -8,
+              "roll": 0,
+              "expression": "wow",
+              "arms": [
+                8,
+                74
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -5.111817,
+                  2.233235,
+                  -1.760725
+                ],
+                [
+                  -2.111818,
+                  3.205133,
+                  -0.642684
+                ]
+              ],
+              "look_axis": [
+                0.449572,
+                0.139173,
+                0.882335
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -3.611818
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "d": {
+              "rig": "d",
+              "root": [
+                3.148218,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": -27,
+              "nod": -8,
+              "roll": 0,
+              "expression": "wow",
+              "arms": [
+                74,
+                8
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  1.648218,
+                  3.205133,
+                  -0.642684
+                ],
+                [
+                  4.648218,
+                  2.233235,
+                  -1.760725
+                ]
+              ],
+              "look_axis": [
+                -0.449572,
+                0.139173,
+                0.882335
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  3.148218
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "j": {
+              "rig": "j",
+              "root": [
+                -0.2318,
+                3.0,
+                2.05
+              ],
+              "body_yaw": 0.0,
+              "turn": 15,
+              "nod": 0,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.7318,
+                  2.22,
+                  2.05
+                ],
+                [
+                  1.2682,
+                  2.22,
+                  2.05
+                ]
+              ],
+              "look_axis": [
+                0.258819,
+                0.0,
+                0.965926
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -0.2318
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  2.05
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        },
+        {
+          "frame": 952,
+          "camera": "wall",
+          "poses": {
+            "k": {
+              "rig": "k",
+              "root": [
+                -3.611818,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": 6,
+              "nod": -8,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                8,
+                180
+              ],
+              "out": [
+                0,
+                -42
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -5.111817,
+                  2.233235,
+                  -1.760725
+                ],
+                [
+                  -1.2018,
+                  4.590677,
+                  -1.95
+                ]
+              ],
+              "look_axis": [
+                0.103511,
+                0.139173,
+                0.984843
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -3.611818
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "d": {
+              "rig": "d",
+              "root": [
+                3.148218,
+                3.0,
+                -1.95
+              ],
+              "body_yaw": 0.0,
+              "turn": -6,
+              "nod": -8,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                180,
+                8
+              ],
+              "out": [
+                -42,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  0.7382,
+                  4.590677,
+                  -1.95
+                ],
+                [
+                  4.648218,
+                  2.233235,
+                  -1.760725
+                ]
+              ],
+              "look_axis": [
+                -0.103511,
+                0.139173,
+                0.984843
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  3.148218
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  -1.95
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            },
+            "j": {
+              "rig": "j",
+              "root": [
+                -0.2318,
+                3.0,
+                2.05
+              ],
+              "body_yaw": 0.0,
+              "turn": 0,
+              "nod": 0,
+              "roll": 0,
+              "expression": "happy",
+              "arms": [
+                0,
+                0
+              ],
+              "out": [
+                0,
+                0
+              ],
+              "leg": 0,
+              "sit": false,
+              "palms": [
+                [
+                  -1.7318,
+                  2.22,
+                  2.05
+                ],
+                [
+                  1.2682,
+                  2.22,
+                  2.05
+                ]
+              ],
+              "look_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "world_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -0.2318
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  2.05
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "overrides": {}
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.615662,
+        0.0,
+        0.788011
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "j",
+      "face": "panic",
+      "look_axis": [
+        -0.585529,
+        0.19025,
+        0.788011
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        -0.343631,
+        -0.441348,
+        0.828933
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.482435,
+        -0.601435,
+        0.636814
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 253,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        -0.814577,
+        0.553611,
+        0.173144
+      ]
+    },
+    {
+      "frame": 253,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.891007,
+        0.0,
+        0.45399
+      ]
+    },
+    {
+      "frame": 327,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        -0.482435,
+        -0.601435,
+        0.636814
+      ]
+    },
+    {
+      "frame": 327,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.891007,
+        0.0,
+        0.45399
+      ]
+    },
+    {
+      "frame": 470,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 470,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        -0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 757,
+      "actor": "classmate",
+      "face": "wow",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 813,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "k",
+      "face": "wow",
+      "look_axis": [
+        0.449572,
+        0.139173,
+        0.882335
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "d",
+      "face": "wow",
+      "look_axis": [
+        -0.449572,
+        0.139173,
+        0.882335
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.258819,
+        0.0,
+        0.965926
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        -0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "practicals",
+      "control": "Low warm iris aligned to active palms. Separate projected edge geometry. Display countdown and two single exposure cues.",
+      "key_direction": [
+        -0.52,
+        0.9,
+        0.53
+      ],
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "enter": 0,
+      "frame": 0,
+      "load": 4,
+      "release_or_last_hold": 6,
+      "anchors": "a > j outer shoulder",
+      "check": "Reach 1.58, initial center separation 3.58, load .38 then release."
+    },
+    {
+      "enter": 159,
+      "frame": 161,
+      "load": 161,
+      "release_or_last_hold": 165,
+      "anchors": "j.0 > shutter",
+      "check": "Cap top y3.155, fingertip underside y3.09. Allow .065 switch travel."
+    },
+    {
+      "enter": 324,
+      "frame": 327,
+      "load": 327,
+      "release_or_last_hold": 333,
+      "anchors": "j.0 > timer",
+      "check": "Same cap, delayed action only."
+    },
+    {
+      "enter": 387,
+      "frame": 450,
+      "load": 450,
+      "release_or_last_hold": 505,
+      "anchors": "j.1 + k.0 > receiver",
+      "check": "Use ray intersections, two seams on z -5."
+    },
+    {
+      "enter": 719,
+      "frame": 756,
+      "load": 756,
+      "release_or_last_hold": 787,
+      "anchors": "m.0 + m.1 > desk wall",
+      "check": "Recompute for small desk, wall z -4."
+    },
+    {
+      "enter": 805,
+      "frame": 813,
+      "load": 813,
+      "release_or_last_hold": 824,
+      "anchors": "viewer > Follow",
+      "check": "Check local Z, pixel bounds and Follow to Following with the arm withdrawn."
+    },
+    {
+      "enter": 896,
+      "frame": 943,
+      "load": 943,
+      "release_or_last_hold": 989,
+      "anchors": "k.1 + d.0 > wall",
+      "check": "Shadows meet above j, hands stay apart."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "visible": "Mimi shoves Jax out. Ziggy takes the center mark and directs him to the camera.",
+      "test": "Mute. Compare contact, displaced Jax at 16, balance and rival action.",
+      "fallback": "Hold the opening wide until Jax separates."
+    },
+    {
+      "incident": "BUG_048",
+      "visible": "Center Jax in the print and the room. Ben and the photographer friend complete both edges above him.",
+      "test": "Mask all counters. Compare intermediate and last physical states.",
+      "fallback": "Hold the two physical poses longer, omit the extra insert."
+    },
+    {
+      "incident": "BUG_046",
+      "visible": "Only the viewer follows after the demonstration.",
+      "test": "Move button in both directions, project actual palm face and recheck withdrawal.",
+      "fallback": "Use a front-on close insert, keep the active rectangle."
+    },
+    {
+      "incident": "staging",
+      "visible": "A shutter without a press",
+      "test": "Check cap at 159, 161 and release.",
+      "fallback": "Keep a direct close view of cap travel."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.southbankcentre.co.uk/venues/hayward-gallery/",
+      "credit": "Hayward Gallery, Southbank Centre",
+      "observed": "Venue page opened. See the inspected wide and detail image entries below.",
+      "application": "Scale and blocking reference. Set geometry is fictional.",
+      "rights": "reference only"
+    },
+    {
+      "url": "https://www.sothebys.com/en/articles/a-new-hayward-gallery-sees-the-light-of-day",
+      "credit": "Mark Blower / Sotheby’s",
+      "observed": "Perimeter prints around a clear pale floor. Keep a broad center receiver.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.wallpaper.com/architecture/hayward-gallery-feilden-clegg-bradley-london",
+      "credit": "Wallpaper*",
+      "observed": "Rectangular luminous bays with small spots and a dark skirting line. Repeat both.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.com/au/en/p/norberg-wall-mounted-drop-leaf-table-white-90365793/",
+      "credit": "IKEA NORBERG",
+      "observed": "Study desk against a wall with shelf, compact task lamp and open work area.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.lv/en/stay-inspired-productive-and-well-organised",
+      "credit": "IKEA Latvia",
+      "observed": "Black adjustable desk lamp and storage above the table. Use as secondary insert setting only.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    }
+  ],
+  "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
+  "dependencies": [
+    "work.cast_bridge.actor",
+    "base/studio/library",
+    "base/jax_donut",
+    "work.AI2.common"
+  ]
+}

@@ -1,0 +1,2407 @@
+{
+  "id": "S15",
+  "script_sha256": "cf457bb129bc49279611244c3616c35da572e64415c3916b5613b0b7e149a386",
+  "fps": 30,
+  "frames": 1050,
+  "preview_camera": "study",
+  "preview_frame": 590,
+  "cameras": {
+    "study": {
+      "at": [
+        0,
+        3.35,
+        1.2
+      ],
+      "width": 7.55,
+      "yaw": -9,
+      "elev": 28,
+      "lens": 0.5,
+      "reason": "Separate staff sample and fresh practice plate across the guard."
+    },
+    "reverse": {
+      "at": [
+        0,
+        3.35,
+        1.2
+      ],
+      "width": 7.55,
+      "yaw": 37,
+      "elev": 28,
+      "lens": 0.5,
+      "reason": "Reject due to [('new', 'child.head')]"
+    },
+    "shove": {
+      "at": [
+        -5.45,
+        2.99,
+        -3.97
+      ],
+      "width": 10,
+      "yaw": -96,
+      "elev": 12,
+      "lens": 0.5,
+      "reason": "Follow the hand toward the sliding cake box."
+    },
+    "trace": {
+      "at": [
+        -2,
+        3.26,
+        1
+      ],
+      "width": 5.1,
+      "yaw": -36,
+      "elev": 16,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for trace"
+    },
+    "sink": {
+      "at": [
+        -5.2,
+        3,
+        -4
+      ],
+      "width": 5.36,
+      "yaw": 55,
+      "elev": 15,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for sink"
+    },
+    "close": {
+      "at": [
+        0,
+        2.6,
+        0.64
+      ],
+      "width": 12,
+      "yaw": 0,
+      "elev": 16,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for close"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "hall",
+      "size": [
+        32,
+        12,
+        25
+      ],
+      "entrances": [
+        "public Z > 3.4",
+        "staff Z < -1.48",
+        "service return X -5.55"
+      ],
+      "light": "clerestory and pendants / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "D00",
+      "pivot": [
+        -4.99,
+        2.47,
+        -0.26
+      ],
+      "states": [
+        "sealed",
+        "sheared",
+        "tagged",
+        "guarded",
+        "open",
+        "display"
+      ]
+    },
+    {
+      "id": "glass",
+      "pivot": [
+        -2.03,
+        2.47,
+        1.47
+      ],
+      "states": [
+        "down",
+        "raised"
+      ]
+    },
+    {
+      "id": "P01",
+      "pivot": [
+        2.72,
+        2.58,
+        -0.61
+      ],
+      "states": [
+        "stock",
+        "paid",
+        "practice"
+      ]
+    },
+    {
+      "id": "P02-P06",
+      "pivot": [
+        3.83,
+        2.58,
+        -0.1
+      ],
+      "states": [
+        "plain",
+        "sold"
+      ]
+    },
+    {
+      "id": "fund",
+      "pivot": [
+        0.78,
+        3.16,
+        0.07
+      ],
+      "states": [
+        "empty",
+        "deposited"
+      ]
+    },
+    {
+      "id": "bag_demo",
+      "pivot": [
+        -2.1,
+        3.21,
+        0.73
+      ],
+      "states": [
+        "pipe",
+        "retired"
+      ]
+    },
+    {
+      "id": "bag_public",
+      "pivot": [
+        2.22,
+        2.05,
+        2.31
+      ],
+      "states": [
+        "ready",
+        "draw"
+      ]
+    },
+    {
+      "id": "photos",
+      "pivot": [
+        -3.23,
+        1.77,
+        1.56
+      ],
+      "states": [
+        "six_cards"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "mimi",
+        "guest0",
+        "guest1"
+      ],
+      "cue": "Ziggy pushes. The sealed box stops at the lip. Mimi diverts the queue.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "guest0",
+        "guest1",
+        "child"
+      ],
+      "cue": "Jax isolates and tags D00. The child traces teeth on the outside.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "child",
+        "guest0",
+        "guest1"
+      ],
+      "cue": "Staff washes, opens the sample and pipes teeth. Child buys and decorates P01.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 900,
+      "actor": [
+        "jax",
+        "child",
+        "guest0",
+        "guest1",
+        "mother",
+        "viewer"
+      ],
+      "cue": "Mother opens the lesson. Child chooses dragon. Follow and deposit.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 900,
+      "end_exclusive": 1050,
+      "actor": [
+        "jax",
+        "child",
+        "guest0",
+        "guest1"
+      ],
+      "cue": "Stock empty. Keep labelled demo behind glass with customer pictures.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -4.99,
+        2.47,
+        -0.26
+      ],
+      "root": [
+        -4.98,
+        3.0,
+        -3.82
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -0.1609,
+        29.6928,
+        -0.0
+      ],
+      "hands": [
+        [
+          -6.48,
+          2.8874,
+          -2.3999
+        ],
+        [
+          -3.48,
+          3.4698,
+          -2.2438
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -4.98,
+        4.5,
+        -3.82
+      ],
+      "root": [
+        -4.98,
+        3.0,
+        -5.9
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        0.0,
+        2.7525,
+        0
+      ],
+      "hands": [
+        [
+          -6.48,
+          3.58,
+          -4.32
+        ],
+        [
+          -3.48,
+          2.0087,
+          -5.7348
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 0,
+      "actor": "mimi",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        4.0,
+        3.5,
+        5.0
+      ],
+      "root": [
+        7.35,
+        3.0,
+        1.12
+      ],
+      "forward": [
+        -0.309,
+        0.0,
+        0.9511
+      ],
+      "head_angles": [
+        -22.8074,
+        12.1113,
+        0
+      ],
+      "hands": [
+        [
+          7.1942,
+          3.6194,
+          1.5945
+        ],
+        [
+          8.7255,
+          2.0087,
+          1.7406
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 0,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        -4.99,
+        2.47,
+        -0.26
+      ],
+      "root": [
+        4.96,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        62.9768,
+        6.2373,
+        0
+      ],
+      "hands": [
+        [
+          6.1803,
+          1.627,
+          5.42
+        ],
+        [
+          3.7537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 0,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        -4.99,
+        2.47,
+        -0.26
+      ],
+      "root": [
+        8.36,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        4.9386,
+        0
+      ],
+      "hands": [
+        [
+          9.5803,
+          1.627,
+          5.42
+        ],
+        [
+          7.1537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 233,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -2.27,
+        3.58,
+        1.156
+      ],
+      "root": [
+        -3.61,
+        3.0,
+        -2.02
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        22.8756,
+        14.9434,
+        0
+      ],
+      "hands": [
+        [
+          -5.11,
+          2.0087,
+          -1.8548
+        ],
+        [
+          -2.11,
+          2.0087,
+          -1.8548
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 233,
+      "actor": "child",
+      "model": "fan9",
+      "face": "wow",
+      "look_at": [
+        -2.27,
+        3.58,
+        1.156
+      ],
+      "root": [
+        -1.2995,
+        2.651,
+        2.0153
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        48.4778,
+        4.6837,
+        0
+      ],
+      "hands": [
+        [
+          -0.329,
+          2.0096,
+          1.9084
+        ],
+        [
+          -2.27,
+          3.58,
+          1.156
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 233,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        9.57,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        48.9058,
+        -4.3786,
+        0
+      ],
+      "hands": [
+        [
+          10.7903,
+          1.627,
+          5.42
+        ],
+        [
+          8.3637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 233,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        12.97,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        -2.4256,
+        0
+      ],
+      "hands": [
+        [
+          14.1903,
+          1.627,
+          5.42
+        ],
+        [
+          11.7637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 328,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -5.55,
+        3.04,
+        -4.2
+      ],
+      "root": [
+        -4.05,
+        3.0,
+        -2.73
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "head_angles": [
+        45.5787,
+        34.8058,
+        0
+      ],
+      "hands": [
+        [
+          -2.55,
+          2.0087,
+          -2.8952
+        ],
+        [
+          -5.55,
+          3.0352,
+          -4.2131
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 328,
+      "actor": "child",
+      "model": "fan9",
+      "face": "wow",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        -1.495,
+        1.941,
+        4.1384
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        7.3661,
+        6.9167,
+        0
+      ],
+      "hands": [
+        [
+          -0.5245,
+          1.2996,
+          4.0315
+        ],
+        [
+          -2.4655,
+          1.2996,
+          4.0315
+        ]
+      ],
+      "stride": 1.5307
+    },
+    {
+      "frame": 328,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        9.57,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        48.9058,
+        -4.3786,
+        0
+      ],
+      "hands": [
+        [
+          10.7903,
+          1.627,
+          5.42
+        ],
+        [
+          8.3637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 328,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        12.97,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        -2.4256,
+        0
+      ],
+      "hands": [
+        [
+          14.1903,
+          1.627,
+          5.42
+        ],
+        [
+          11.7637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 410,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -2.3448,
+        3.4909,
+        0.1503
+      ],
+      "root": [
+        -3.8448,
+        2.9449,
+        -1.5402
+      ],
+      "forward": [
+        0.0,
+        -0.1908,
+        0.9816
+      ],
+      "head_angles": [
+        43.9639,
+        16.5348,
+        0
+      ],
+      "hands": [
+        [
+          -5.3448,
+          1.9402,
+          -1.5672
+        ],
+        [
+          -2.3448,
+          3.4909,
+          0.1503
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 410,
+      "actor": "child",
+      "model": "fan9",
+      "face": "wow",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        0.7176,
+        1.941,
+        3.8493
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        35.5193,
+        6.1093,
+        0
+      ],
+      "hands": [
+        [
+          1.6881,
+          1.2996,
+          3.7424
+        ],
+        [
+          -0.2529,
+          1.2996,
+          3.7424
+        ]
+      ],
+      "stride": 14.349
+    },
+    {
+      "frame": 410,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        9.57,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        48.9058,
+        -4.3786,
+        0
+      ],
+      "hands": [
+        [
+          10.7903,
+          1.627,
+          5.42
+        ],
+        [
+          8.3637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 410,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        12.97,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        -2.4256,
+        0
+      ],
+      "hands": [
+        [
+          14.1903,
+          1.627,
+          5.42
+        ],
+        [
+          11.7637,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 518,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        1.25,
+        2.58,
+        2.46
+      ],
+      "root": [
+        0.5147,
+        3.0,
+        -1.9464
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        9.4733,
+        23.2573,
+        0
+      ],
+      "hands": [
+        [
+          -0.9853,
+          2.0087,
+          -1.7813
+        ],
+        [
+          2.0147,
+          2.0087,
+          -1.7813
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 518,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        1.2854,
+        2.9014,
+        3.206
+      ],
+      "root": [
+        2.2559,
+        2.233,
+        4.1853
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        44.7406,
+        14.8978,
+        0
+      ],
+      "hands": [
+        [
+          3.2264,
+          1.5916,
+          4.0784
+        ],
+        [
+          1.2854,
+          2.9014,
+          3.206
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 518,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        9.2423,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        45.0039,
+        -4.6747,
+        0
+      ],
+      "hands": [
+        [
+          10.4627,
+          1.627,
+          5.42
+        ],
+        [
+          8.036,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": -10.2528
+    },
+    {
+      "frame": 518,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        7.0,
+        4.0,
+        3.0
+      ],
+      "root": [
+        12.9684,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        -2.4261,
+        0
+      ],
+      "hands": [
+        [
+          14.1887,
+          1.627,
+          5.42
+        ],
+        [
+          11.762,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": -10.2528
+    },
+    {
+      "frame": 590,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        1.25,
+        2.58,
+        2.46
+      ],
+      "root": [
+        -2.3569,
+        3.0,
+        -1.881
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        39.723,
+        18.7877,
+        0
+      ],
+      "hands": [
+        [
+          -3.8569,
+          2.0087,
+          -1.7158
+        ],
+        [
+          -0.8569,
+          2.0087,
+          -1.7158
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 590,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        1.3,
+        2.58,
+        2.4
+      ],
+      "root": [
+        1.9411,
+        2.233,
+        3.6728
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        26.7343,
+        25.7766,
+        0
+      ],
+      "hands": [
+        [
+          2.9116,
+          1.5916,
+          3.5659
+        ],
+        [
+          0.9706,
+          1.5916,
+          3.5659
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 590,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        4.9994,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        55.0098,
+        8.0157,
+        0
+      ],
+      "hands": [
+        [
+          6.2197,
+          1.627,
+          5.42
+        ],
+        [
+          3.793,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 1.5015
+    },
+    {
+      "frame": 590,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        8.8687,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        5.8764,
+        0
+      ],
+      "hands": [
+        [
+          10.089,
+          1.627,
+          5.42
+        ],
+        [
+          7.6623,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 1.5015
+    },
+    {
+      "frame": 772,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        1.25,
+        2.58,
+        2.46
+      ],
+      "root": [
+        -2.4,
+        3.0,
+        -1.88
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        40.0643,
+        18.7049,
+        0
+      ],
+      "hands": [
+        [
+          -3.9,
+          2.0087,
+          -1.7148
+        ],
+        [
+          -0.9,
+          2.0087,
+          -1.7148
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 772,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        1.3,
+        2.58,
+        2.4
+      ],
+      "root": [
+        2.1078,
+        2.233,
+        4.0964
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        25.462,
+        20.1164,
+        0
+      ],
+      "hands": [
+        [
+          3.0783,
+          1.5916,
+          3.9896
+        ],
+        [
+          1.1373,
+          1.5916,
+          3.9896
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 772,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        4.96,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        54.8536,
+        8.0433,
+        0
+      ],
+      "hands": [
+        [
+          6.1803,
+          1.627,
+          5.42
+        ],
+        [
+          3.7537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 772,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        8.36,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        6.1007,
+        0
+      ],
+      "hands": [
+        [
+          9.5803,
+          1.627,
+          5.42
+        ],
+        [
+          7.1537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 772,
+      "actor": "viewer",
+      "model": "m",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ],
+      "root": [
+        0.11,
+        3.0,
+        10.02
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "head_angles": [
+        3.117,
+        28.9704,
+        0
+      ],
+      "hands": [
+        [
+          1.0632,
+          2.6426,
+          8.8717
+        ],
+        [
+          -0.8562,
+          3.3665,
+          8.5483
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 901,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        1.25,
+        2.58,
+        2.46
+      ],
+      "root": [
+        -2.4,
+        3.0,
+        -1.88
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        40.0643,
+        18.7049,
+        0
+      ],
+      "hands": [
+        [
+          -3.9,
+          2.0087,
+          -1.7148
+        ],
+        [
+          -0.9,
+          2.0087,
+          -1.7148
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 901,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        1.3,
+        2.58,
+        2.4
+      ],
+      "root": [
+        2.18,
+        2.233,
+        4.28
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.647
+      ],
+      "head_angles": [
+        25.0836,
+        18.3424,
+        0
+      ],
+      "hands": [
+        [
+          3.1505,
+          1.5916,
+          4.1731
+        ],
+        [
+          1.2095,
+          1.5916,
+          4.1731
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 901,
+      "actor": "guest0",
+      "model": "fan2",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        4.96,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        54.8536,
+        8.0433,
+        0
+      ],
+      "hands": [
+        [
+          6.1803,
+          1.627,
+          5.42
+        ],
+        [
+          3.7537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 901,
+      "actor": "guest1",
+      "model": "fan7",
+      "face": "smile",
+      "look_at": [
+        -2.03,
+        2.47,
+        0.0
+      ],
+      "root": [
+        8.36,
+        2.43,
+        5.49
+      ],
+      "forward": [
+        0.0424,
+        0.0,
+        -0.8089
+      ],
+      "head_angles": [
+        65,
+        6.1007,
+        0
+      ],
+      "hands": [
+        [
+          9.5803,
+          1.627,
+          5.42
+        ],
+        [
+          7.1537,
+          1.627,
+          5.2928
+        ]
+      ],
+      "stride": 0.0
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Glaze shear 26–55 in local space. Customer return staggered by 14 frames.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units",
+      "points": [
+        -6.48,
+        3.58,
+        -4.32
+      ]
+    },
+    {
+      "frame": 37,
+      "actors": [
+        "box"
+      ],
+      "anchors": "lip",
+      "check": "inspect build(37).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": false,
+        "washed": false,
+        "open": 0,
+        "glaze": 0.3225,
+        "guard": 0,
+        "paid": false,
+        "sample": [
+          -3.77,
+          2.47,
+          -0.26
+        ],
+        "mouth": [
+          -3.8506,
+          3.18,
+          -0.1187
+        ],
+        "lidGrip": [
+          -5.04,
+          2.79,
+          -1.24
+        ],
+        "shoulder": [
+          -6.48,
+          3.58,
+          -2.53
+        ]
+      }
+    },
+    {
+      "frame": 55,
+      "actors": [
+        "cream"
+      ],
+      "anchors": "shear",
+      "check": "inspect build(55).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": false,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 0,
+        "paid": false,
+        "sample": [
+          -3.77,
+          2.47,
+          -0.26
+        ],
+        "mouth": [
+          -4.02,
+          3.18,
+          0.01
+        ],
+        "lidGrip": [
+          -5.04,
+          2.79,
+          -1.24
+        ],
+        "shoulder": [
+          -6.48,
+          3.58,
+          -2.53
+        ]
+      }
+    },
+    {
+      "frame": 155,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "transfer sealed",
+      "check": "inspect build(155).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": false,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 0,
+        "paid": false,
+        "sample": [
+          -2.8025,
+          2.6341,
+          -0.1777
+        ],
+        "mouth": [
+          -3.0525,
+          3.3441,
+          0.0923
+        ],
+        "lidGrip": [
+          -4.0725,
+          2.9541,
+          -1.1577
+        ]
+      }
+    },
+    {
+      "frame": 172,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "DEMO",
+      "check": "inspect build(172).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 0,
+        "paid": false,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.79,
+          -0.98
+        ]
+      }
+    },
+    {
+      "frame": 233,
+      "actors": [
+        "child"
+      ],
+      "anchors": "outer trace",
+      "check": "inspect build(233).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 0,
+        "paid": false,
+        "trace": [
+          -2.27,
+          3.58,
+          1.156
+        ],
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.79,
+          -0.98
+        ]
+      }
+    },
+    {
+      "frame": 280,
+      "actors": [
+        "child"
+      ],
+      "anchors": "withdraw",
+      "check": "inspect build(280).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 0,
+        "paid": false,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.79,
+          -0.98
+        ]
+      }
+    },
+    {
+      "frame": 301,
+      "actors": [
+        "guard"
+      ],
+      "anchors": "up",
+      "check": "inspect build(301).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 1,
+        "paid": false,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.79,
+          -0.98
+        ]
+      }
+    },
+    {
+      "frame": 328,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "wash",
+      "check": "inspect build(328).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": false,
+        "open": 0,
+        "glaze": 1,
+        "guard": 1,
+        "paid": false,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.79,
+          -0.98
+        ]
+      }
+    },
+    {
+      "frame": 379,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "hinge",
+      "check": "inspect build(379).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": true,
+        "open": 0.5576,
+        "glaze": 1,
+        "guard": 1,
+        "paid": false,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.8214,
+          -1.2177
+        ]
+      }
+    },
+    {
+      "frame": 410,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "pipe",
+      "check": "inspect build(410).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": false,
+        "staffGrip": [
+          -2.3448,
+          3.4909,
+          0.1503
+        ],
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ]
+      }
+    },
+    {
+      "frame": 459,
+      "actors": [
+        "P01"
+      ],
+      "anchors": "purchase",
+      "check": "inspect build(459).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [
+          "P01"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "peel": [
+          2.6,
+          3.25,
+          -0.54
+        ],
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ]
+      }
+    },
+    {
+      "frame": 518,
+      "actors": [
+        "child"
+      ],
+      "anchors": "practice bag",
+      "check": "inspect build(518).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [
+          "P01"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "childGrip": [
+          1.2854,
+          2.9014,
+          3.206
+        ],
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ]
+      }
+    },
+    {
+      "frame": 698,
+      "actors": [
+        "child"
+      ],
+      "anchors": "dragon",
+      "check": "inspect build(698).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [
+          "P01"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ],
+        "viewer": "mother",
+        "button": [
+          -0.09,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.68,
+          2.82,
+          8.535
+        ],
+        "follow": false
+      }
+    },
+    {
+      "frame": 772,
+      "actors": [
+        "mother"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(772).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [
+          "P01",
+          "P02"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ],
+        "viewer": "mother",
+        "button": [
+          -0.09,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.2,
+          2.82,
+          8.195
+        ],
+        "follow": false
+      }
+    },
+    {
+      "frame": 835,
+      "actors": [
+        "fund"
+      ],
+      "anchors": "deposit",
+      "check": "inspect build(835).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "served": [
+          "P01",
+          "P02",
+          "P03"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ],
+        "viewer": "mother",
+        "button": [
+          -0.09,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.68,
+          2.82,
+          8.535
+        ],
+        "follow": true
+      }
+    },
+    {
+      "frame": 901,
+      "actors": [
+        "photos"
+      ],
+      "anchors": "mount",
+      "check": "inspect build(901).state and people at this cue",
+      "points": {
+        "demo": "D00",
+        "stock": [],
+        "served": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "tagged": true,
+        "washed": true,
+        "open": 1,
+        "glaze": 1,
+        "guard": 1,
+        "paid": true,
+        "sample": [
+          -2.03,
+          2.47,
+          0.0
+        ],
+        "mouth": [
+          -2.28,
+          3.18,
+          0.27
+        ],
+        "lidGrip": [
+          -3.3,
+          2.6962,
+          -1.3645
+        ]
+      }
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "A viewer could mistake the sample for a sale. Verify the label and two physically separate cakes at once, then an empty stock tray with D00 left.",
+      "fallback": "Keep the sample behind the guard in a locked close shot while the clean plate comes in from the right."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.seattlecenter.com/explore/attractions/armory",
+      "author": "Seattle Center",
+      "observed": "Long shared counter with stools, pendant bulbs and order boards above the service line.",
+      "application": "Keep a wide front aisle. Locate the sink on the staff return and the workshop on a lower public bench.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.seattlecenter.com/explore/attractions",
+      "author": "Seattle Center",
+      "observed": "Atrium floor photo shows high trusses, clerestory glazing, perimeter kiosks and room between table clusters.",
+      "application": "Simplify to three beams and leave a foreground queue.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.seattlecenter.com/explore/food-and-drink",
+      "author": "Seattle Center",
+      "observed": "Stalls have bright stools and string lights against tall windows.",
+      "application": "Use alternating trim and warm pendants.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "mother",
+    "press": 772,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local."
+}

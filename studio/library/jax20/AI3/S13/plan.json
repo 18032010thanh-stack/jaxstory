@@ -1,0 +1,2442 @@
+{
+  "id": "S13",
+  "script_sha256": "302b14ff4b7c9052c67149cc3b7b179f30c08296cd80b0f732699e3a2859c4fc",
+  "fps": 30,
+  "frames": 930,
+  "preview_camera": "study",
+  "preview_frame": 432,
+  "cameras": {
+    "study": {
+      "at": [
+        1.75,
+        4.1,
+        -1.5
+      ],
+      "width": 16.9,
+      "yaw": -9,
+      "elev": 9,
+      "lens": 0.5,
+      "reason": "Compare the studio action and the matching porch insert."
+    },
+    "reverse": {
+      "at": [
+        1.75,
+        4.1,
+        -1.5
+      ],
+      "width": 16.9,
+      "yaw": -65,
+      "elev": 9,
+      "lens": 0.5,
+      "reason": "Reject due to [('jax', 'ziggy.head')]"
+    },
+    "shove": {
+      "at": [
+        -7.72,
+        3.35,
+        -3.61
+      ],
+      "width": 12.2,
+      "yaw": -54,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Keep the news microphone and placard in context."
+    },
+    "drop": {
+      "at": [
+        1,
+        4,
+        -1.12
+      ],
+      "width": 2.5,
+      "yaw": 22,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for drop"
+    },
+    "yard": {
+      "at": [
+        5,
+        3.32,
+        0.7
+      ],
+      "width": 10,
+      "yaw": -23,
+      "elev": 16,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for yard"
+    },
+    "switch": {
+      "at": [
+        1,
+        3.4,
+        7
+      ],
+      "width": 10.3,
+      "yaw": 4,
+      "elev": 14,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for switch"
+    },
+    "wind": {
+      "at": [
+        -5,
+        4,
+        -0.8
+      ],
+      "width": 10,
+      "yaw": 19,
+      "elev": 11,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for wind"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "floor",
+      "size": [
+        12,
+        9,
+        13
+      ],
+      "entrances": [
+        "stage left X -11",
+        "control Z 7"
+      ],
+      "light": "violet grid and pale backdrop / engine key (-0.52,0.90,0.53)"
+    },
+    {
+      "name": "porch",
+      "size": [
+        12,
+        8,
+        13
+      ],
+      "entrances": [
+        "tables via positive X"
+      ],
+      "light": "cool shade beneath teal roof / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "studio",
+      "pivot": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "states": [
+        "red_tally",
+        "porch",
+        "replay"
+      ]
+    },
+    {
+      "id": "return",
+      "pivot": [
+        -2,
+        3.3,
+        2.7
+      ],
+      "states": [
+        "yard",
+        "drop",
+        "clearance"
+      ]
+    },
+    {
+      "id": "mic",
+      "pivot": [
+        -6.74,
+        4.2,
+        0.4
+      ],
+      "states": [
+        "centre",
+        "diverted"
+      ]
+    },
+    {
+      "id": "sign",
+      "pivot": [
+        -10,
+        1.7,
+        -1.82
+      ],
+      "states": [
+        "low",
+        "covers_map"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "pivot": [
+        -3.05,
+        3.07,
+        -0.49
+      ],
+      "states": [
+        "rack",
+        "held",
+        "open"
+      ]
+    },
+    {
+      "id": "painting",
+      "pivot": [
+        1.33,
+        2.96,
+        2.42
+      ],
+      "states": [
+        "table",
+        "carried",
+        "sheltered"
+      ]
+    },
+    {
+      "id": "fan",
+      "pivot": [
+        -1.9,
+        3.59,
+        -1.13
+      ],
+      "states": [
+        "fold",
+        "open",
+        "gust"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "mimi",
+        "artist0",
+        "artist1",
+        "ziggy"
+      ],
+      "cue": "Ziggy displaces Jax. Mimi diverts the boom and masks the map.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Brace at the table. Read the yard and its lens drop.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Jax shelters the sample. Artists see the TV and take paper under cover ahead of rain.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 780,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1",
+        "ben",
+        "viewer"
+      ],
+      "cue": "Ben pairs the replay. The art club follows the visual forecast.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 780,
+      "end_exclusive": 930,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Next day Jax opens a fan. Hold hats. Ziggy loses his.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -4.0,
+        2.6,
+        -0.74
+      ],
+      "root": [
+        -7.0,
+        3.0,
+        -3.16
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        51.108,
+        26.2407,
+        -0.0
+      ],
+      "hands": [
+        [
+          -8.5,
+          2.8874,
+          -1.7399
+        ],
+        [
+          -5.5,
+          3.4698,
+          -1.5838
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -7.0,
+        4.5,
+        -3.16
+      ],
+      "root": [
+        -7.0,
+        3.0,
+        -5.24
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        0.0,
+        2.7525,
+        0
+      ],
+      "hands": [
+        [
+          -8.5,
+          3.58,
+          -3.66
+        ],
+        [
+          -5.5,
+          2.0087,
+          -5.0748
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 0,
+      "actor": "mimi",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        -6.74,
+        4.2,
+        0.4
+      ],
+      "root": [
+        -10.83,
+        3.0,
+        0.51
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        65,
+        5.5837,
+        0
+      ],
+      "hands": [
+        [
+          -11.542,
+          4.4761,
+          -0.1744
+        ],
+        [
+          -9.7338,
+          2.5087,
+          -0.9847
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 0,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        2.17,
+        8.0,
+        1.0
+      ],
+      "root": [
+        2.17,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        -49,
+        0
+      ],
+      "hands": [
+        [
+          3.4356,
+          2.4172,
+          2.9534
+        ],
+        [
+          0.9459,
+          2.4172,
+          2.9099
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 0,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        5.72,
+        8.0,
+        1.0
+      ],
+      "root": [
+        5.72,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        -49,
+        0
+      ],
+      "hands": [
+        [
+          6.9856,
+          2.4172,
+          2.9534
+        ],
+        [
+          4.4959,
+          2.4172,
+          2.9099
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 110,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -2.0,
+        3.3,
+        2.7
+      ],
+      "root": [
+        -4.55,
+        3.0,
+        -1.98
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        28.5847,
+        12.6889,
+        0
+      ],
+      "hands": [
+        [
+          -6.0,
+          2.6008,
+          -0.741
+        ],
+        [
+          -3.05,
+          2.0087,
+          -1.8148
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 110,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 110,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 110,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        2.17,
+        8.0,
+        1.0
+      ],
+      "root": [
+        2.17,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        -49,
+        0
+      ],
+      "hands": [
+        [
+          3.4356,
+          2.4172,
+          2.9534
+        ],
+        [
+          0.9459,
+          2.4172,
+          2.9099
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 110,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        5.72,
+        8.0,
+        1.0
+      ],
+      "root": [
+        5.72,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        -49,
+        0
+      ],
+      "hands": [
+        [
+          6.9856,
+          2.4172,
+          2.9534
+        ],
+        [
+          4.4959,
+          2.4172,
+          2.9099
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 271,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -2.0,
+        3.3,
+        2.7
+      ],
+      "root": [
+        -4.55,
+        3.0,
+        -1.98
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        28.5847,
+        12.6889,
+        0
+      ],
+      "hands": [
+        [
+          -6.0,
+          2.6008,
+          -0.741
+        ],
+        [
+          -3.05,
+          2.0087,
+          -1.8148
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 271,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 271,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 271,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        2.17,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        -0.3135,
+        -5.8454,
+        0
+      ],
+      "hands": [
+        [
+          3.8716,
+          2.4172,
+          3.8605
+        ],
+        [
+          1.8319,
+          2.4172,
+          2.4323
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 271,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        5.72,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        23.5021,
+        -7.009,
+        0
+      ],
+      "hands": [
+        [
+          7.4216,
+          2.4172,
+          3.8605
+        ],
+        [
+          5.3819,
+          2.4172,
+          2.4323
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 432,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ],
+      "root": [
+        -3.65,
+        3.0,
+        -2.42
+      ],
+      "forward": [
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "head_angles": [
+        -27.354,
+        4.4273,
+        0
+      ],
+      "hands": [
+        [
+          -5.0985,
+          2.0087,
+          -1.9969
+        ],
+        [
+          -1.899,
+          3.59,
+          -1.1244
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 432,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 432,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 432,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "wow",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        2.17,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        -0.3135,
+        -5.8454,
+        0
+      ],
+      "hands": [
+        [
+          3.8716,
+          2.4172,
+          3.8605
+        ],
+        [
+          1.8319,
+          2.4172,
+          2.4323
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 432,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "wow",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        5.72,
+        2.49,
+        4.12
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        23.5021,
+        -7.009,
+        0
+      ],
+      "hands": [
+        [
+          7.4216,
+          2.4172,
+          3.8605
+        ],
+        [
+          5.3819,
+          2.4172,
+          2.4323
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 567,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ],
+      "root": [
+        -3.65,
+        3.0,
+        -2.42
+      ],
+      "forward": [
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "head_angles": [
+        -27.354,
+        4.4273,
+        0
+      ],
+      "hands": [
+        [
+          -5.0985,
+          2.0087,
+          -1.9969
+        ],
+        [
+          -1.899,
+          3.59,
+          -1.1244
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 567,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 567,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 567,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        7.8,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          9.0656,
+          2.4172,
+          0.4734
+        ],
+        [
+          6.5759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 567,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        11.2,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          12.4656,
+          2.4172,
+          0.4734
+        ],
+        [
+          9.9759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 640,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ],
+      "root": [
+        -3.65,
+        3.0,
+        -2.42
+      ],
+      "forward": [
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "head_angles": [
+        -27.354,
+        4.4273,
+        0
+      ],
+      "hands": [
+        [
+          -5.0985,
+          2.0087,
+          -1.9969
+        ],
+        [
+          -1.899,
+          3.59,
+          -1.1244
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 640,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 640,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 640,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        7.8,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          9.0656,
+          2.4172,
+          0.4734
+        ],
+        [
+          6.5759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 640,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        11.2,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          12.4656,
+          2.4172,
+          0.4734
+        ],
+        [
+          9.9759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 640,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        0.0,
+        3.94,
+        6.73
+      ],
+      "root": [
+        4.68,
+        3.0,
+        7.13
+      ],
+      "forward": [
+        -0.9336,
+        0.0,
+        0.3584
+      ],
+      "head_angles": [
+        -25.8852,
+        7.9985,
+        0
+      ],
+      "hands": [
+        [
+          3.3862,
+          3.0105,
+          6.9946
+        ],
+        [
+          5.0634,
+          2.0087,
+          8.5896
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 756,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ],
+      "root": [
+        -3.65,
+        3.0,
+        -2.42
+      ],
+      "forward": [
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "head_angles": [
+        -27.354,
+        4.4273,
+        0
+      ],
+      "hands": [
+        [
+          -5.0985,
+          2.0087,
+          -1.9969
+        ],
+        [
+          -1.899,
+          3.59,
+          -1.1244
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 756,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 756,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 756,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        7.8,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          9.0656,
+          2.4172,
+          0.4734
+        ],
+        [
+          6.5759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 756,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ],
+      "root": [
+        11.2,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.0145,
+        0.0,
+        -0.8299
+      ],
+      "head_angles": [
+        1.0,
+        26.7803,
+        0
+      ],
+      "hands": [
+        [
+          12.4656,
+          2.4172,
+          0.4734
+        ],
+        [
+          9.9759,
+          2.4172,
+          0.4299
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 756,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        0.0,
+        3.94,
+        6.73
+      ],
+      "root": [
+        4.68,
+        3.0,
+        7.13
+      ],
+      "forward": [
+        -0.9336,
+        0.0,
+        0.3584
+      ],
+      "head_angles": [
+        -25.8852,
+        7.9985,
+        0
+      ],
+      "hands": [
+        [
+          3.3862,
+          3.0105,
+          6.9946
+        ],
+        [
+          5.0634,
+          2.0087,
+          8.5896
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 756,
+      "actor": "viewer",
+      "model": "fan0",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ],
+      "root": [
+        0.11,
+        3.0,
+        10.02
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "head_angles": [
+        3.117,
+        28.9704,
+        0
+      ],
+      "hands": [
+        [
+          1.0632,
+          2.6426,
+          8.8717
+        ],
+        [
+          -0.8562,
+          3.3665,
+          8.5483
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 882,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ],
+      "root": [
+        -3.65,
+        3.0,
+        -2.42
+      ],
+      "forward": [
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "head_angles": [
+        -27.354,
+        4.4273,
+        0
+      ],
+      "hands": [
+        [
+          -5.0985,
+          2.0087,
+          -1.9969
+        ],
+        [
+          -1.899,
+          3.59,
+          -1.1244
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 882,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "panic",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "root": [
+        -7.23,
+        3.0,
+        -0.65
+      ],
+      "forward": [
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "head_angles": [
+        1.1543,
+        6.9782,
+        0
+      ],
+      "hands": [
+        [
+          -8.7783,
+          2.0953,
+          -0.2694
+        ],
+        [
+          -5.8718,
+          2.6513,
+          0.778
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 882,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ],
+      "root": [
+        -9.87,
+        3.0,
+        -3.13
+      ],
+      "forward": [
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "head_angles": [
+        11.6296,
+        2.8831,
+        0
+      ],
+      "hands": [
+        [
+          -10.9153,
+          4.8321,
+          -1.8667
+        ],
+        [
+          -8.2634,
+          4.0731,
+          -2.0254
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 882,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        7.8,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        43.1301,
+        -10.8629,
+        0
+      ],
+      "hands": [
+        [
+          9.2184,
+          4.0835,
+          1.7848
+        ],
+        [
+          7.1898,
+          4.0712,
+          0.3408
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 882,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ],
+      "root": [
+        11.2,
+        2.49,
+        1.64
+      ],
+      "forward": [
+        0.4761,
+        0.0,
+        -0.6799
+      ],
+      "head_angles": [
+        65,
+        -8.2389,
+        0
+      ],
+      "hands": [
+        [
+          12.6184,
+          4.0835,
+          1.7848
+        ],
+        [
+          10.5898,
+          4.0712,
+          0.3408
+        ]
+      ],
+      "stride": -0.0
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Drop 261–285 precedes deterministic streaks at 557. Wind lifts hat after 844.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units",
+      "points": [
+        -8.5,
+        3.58,
+        -3.66
+      ]
+    },
+    {
+      "frame": 76,
+      "actors": [
+        "mimi"
+      ],
+      "anchors": "placard over chart",
+      "check": "inspect build(76).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 0,
+        "rain": 0,
+        "drop": 0,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -3.05,
+          3.07,
+          -0.49
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 110,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "brace on table",
+      "check": "inspect build(110).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 0,
+        "rain": 0,
+        "drop": 0,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -3.05,
+          3.07,
+          -0.49
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 271,
+      "actors": [
+        "drop"
+      ],
+      "anchors": "yard lens",
+      "check": "inspect build(271).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 0,
+        "rain": 0,
+        "drop": 0.3762,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -3.05,
+          3.07,
+          -0.49
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 303,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "take umbrella",
+      "check": "inspect build(303).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 0,
+        "rain": 0,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -3.05,
+          3.07,
+          -0.49
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 416,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "full aperture",
+      "check": "inspect build(416).state and people at this cue",
+      "points": {
+        "aperture": 1,
+        "move": 0,
+        "rain": 0,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 455,
+      "actors": [
+        "artist0"
+      ],
+      "anchors": "point at clouds",
+      "check": "inspect build(455).state and people at this cue",
+      "points": {
+        "aperture": 1,
+        "move": 0,
+        "rain": 0,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 553,
+      "actors": [
+        "paper"
+      ],
+      "anchors": "under roof",
+      "check": "inspect build(553).state and people at this cue",
+      "points": {
+        "aperture": 1,
+        "move": 1,
+        "rain": 0,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 567,
+      "actors": [
+        "rain"
+      ],
+      "anchors": "empty table",
+      "check": "inspect build(567).state and people at this cue",
+      "points": {
+        "aperture": 1,
+        "move": 1,
+        "rain": 0.2915,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 640,
+      "actors": [
+        "ben"
+      ],
+      "anchors": "replay console",
+      "check": "inspect build(640).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 1,
+        "rain": 1,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 756,
+      "actors": [
+        "club"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(756).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 1,
+        "rain": 1,
+        "drop": 1,
+        "fan": 0,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ],
+        "viewer": "art club",
+        "button": [
+          0.0,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.29,
+          2.82,
+          8.195
+        ],
+        "follow": false
+      }
+    },
+    {
+      "frame": 829,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "fan",
+      "check": "inspect build(829).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 1,
+        "rain": 1,
+        "drop": 1,
+        "fan": 1,
+        "wind": 0,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    },
+    {
+      "frame": 882,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "hat gone",
+      "check": "inspect build(882).state and people at this cue",
+      "points": {
+        "aperture": 0,
+        "move": 1,
+        "rain": 1,
+        "drop": 1,
+        "fan": 1,
+        "wind": 1,
+        "monitor": "YARD_CAMERA",
+        "porch": "STUDIO_CAMERA",
+        "replay": [
+          "STUDIO_416",
+          "YARD_581"
+        ],
+        "studio_grip": [
+          -1.9,
+          3.59,
+          -1.13
+        ],
+        "board": [
+          -8.21,
+          4.24,
+          -1.52
+        ]
+      }
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "A viewer could believe that the children hear a forecast. Verify the tally, drop, glance, gesture and removal of the papers without dialogue.",
+      "fallback": "Cut from the matching umbrella pose to the porch. Keep the first impact on the cleared table."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    },
+    {
+      "incident": "BUG_044",
+      "test": "Broadcast TV has separate source and audience. Look for tally and yard return. No social LIVE chat in this story.",
+      "fallback": "Separate the studio and viewer shots at frame 416."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nfts.co.uk/production-facilities",
+      "author": "National Film and Television School",
+      "observed": "The TV stage has a luminous curved backing and dark overhead grid. The gallery has several banks of monitors above the console.",
+      "application": "Place the gallery at the foreground return. Teal identifies yard return, gold the outgoing program.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "author": "Exploratorium",
+      "observed": "Outdoor event image shows a broad pier apron beside a long building with a shaded edge.",
+      "application": "Route artwork from a free table to the covered strip. The TV is fictional.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "art club",
+    "press": 756,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local."
+}

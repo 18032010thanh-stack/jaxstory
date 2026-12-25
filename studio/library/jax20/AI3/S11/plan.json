@@ -1,0 +1,1820 @@
+{
+  "id": "S11",
+  "script_sha256": "b484cac4aa3108354335933a705228a9f8606b62af4b7b031dfdb7504043be1e",
+  "fps": 30,
+  "frames": 960,
+  "preview_camera": "study",
+  "preview_frame": 539,
+  "cameras": {
+    "study": {
+      "at": [
+        0.23,
+        3.23,
+        0
+      ],
+      "width": 8.75,
+      "yaw": 2,
+      "elev": 18,
+      "lens": 0.5,
+      "reason": "Separate the board, locked indicator and child."
+    },
+    "reverse": {
+      "at": [
+        0.23,
+        3.23,
+        0
+      ],
+      "width": 8.75,
+      "yaw": 55,
+      "elev": 18,
+      "lens": 0.5,
+      "reason": "Reject due to [('rim', 'backboard'), ('ball', 'backboard')]"
+    },
+    "shove": {
+      "at": [
+        -2.3,
+        3.77,
+        0.4
+      ],
+      "width": 10.7,
+      "yaw": -58,
+      "elev": -7,
+      "lens": 0.5,
+      "reason": "Low angle for the ball leaving the guide."
+    },
+    "guide": {
+      "at": [
+        -3,
+        3.5,
+        -2
+      ],
+      "width": 5,
+      "yaw": 7,
+      "elev": 6,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for guide"
+    },
+    "photo": {
+      "at": [
+        0,
+        3.65,
+        0
+      ],
+      "width": 6.6,
+      "yaw": 5,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for photo"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "court",
+      "size": [
+        28,
+        12,
+        26
+      ],
+      "entrances": [
+        "queue X < -6.25",
+        "service Z < -1.25",
+        "rear exit X 10"
+      ],
+      "light": "cool wall and amber court / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "rim",
+      "pivot": [
+        1.67,
+        6.4,
+        0
+      ],
+      "states": [
+        "high",
+        "free",
+        "lowering",
+        "locked-low"
+      ]
+    },
+    {
+      "id": "pin",
+      "pivot": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "states": [
+        "seated",
+        "pulled",
+        "reseated"
+      ]
+    },
+    {
+      "id": "last_ball",
+      "pivot": [
+        -5.1,
+        1.88,
+        0.1
+      ],
+      "states": [
+        "held",
+        "released",
+        "bank",
+        "rim",
+        "exit"
+      ]
+    },
+    {
+      "id": "guide",
+      "pivot": [
+        -3.77,
+        3.46,
+        -2.24
+      ],
+      "states": [
+        "inverted",
+        "upright"
+      ]
+    },
+    {
+      "id": "whale",
+      "pivot": [
+        2.6,
+        3,
+        -1.9
+      ],
+      "states": [
+        "award",
+        "hug",
+        "exit",
+        "reappearance"
+      ]
+    },
+    {
+      "id": "badge",
+      "pivot": [
+        0.47,
+        0.28,
+        0.541
+      ],
+      "states": [
+        "chest",
+        "code"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "mimi",
+        "attendant"
+      ],
+      "cue": "Ziggy pushes during the demo. Mimi inverts the guide and points at zero.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "child",
+        "attendant"
+      ],
+      "cue": "Jax sees the badge. The child tries the last ball below head height.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "child",
+        "attendant",
+        "mother"
+      ],
+      "cue": "Jax flips the guide. The attendant lowers and locks. The child banks independently.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 810,
+      "actor": [
+        "jax",
+        "child",
+        "mother",
+        "attendant",
+        "viewer"
+      ],
+      "cue": "Mother records, opens the drill. Child selects the next drill before mother follows.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 810,
+      "end_exclusive": 960,
+      "actor": [
+        "jax",
+        "child",
+        "mother",
+        "attendant"
+      ],
+      "cue": "Attendant offers whale. Child leaves and returns beside Jax for mother.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -1.0,
+        4.06,
+        2.6
+      ],
+      "root": [
+        -2.5,
+        3.0,
+        0.76
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        39.1875,
+        10.5004,
+        -0.0
+      ],
+      "hands": [
+        [
+          -4.0,
+          2.8874,
+          2.1801
+        ],
+        [
+          -1.0,
+          3.9788,
+          2.2888
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -2.5,
+        4.5,
+        0.76
+      ],
+      "root": [
+        -2.5,
+        3.0,
+        -1.32
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        0.0,
+        2.7525,
+        0
+      ],
+      "hands": [
+        [
+          -4.0,
+          3.58,
+          0.26
+        ],
+        [
+          -1.0,
+          2.0087,
+          -1.1548
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 0,
+      "actor": "mimi",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        -5.0,
+        3.59,
+        -2.28
+      ],
+      "root": [
+        -5.13,
+        3.0,
+        -3.79
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        4.9206,
+        33.6798,
+        0
+      ],
+      "hands": [
+        [
+          -5.4709,
+          3.5871,
+          -2.7163
+        ],
+        [
+          -3.7717,
+          3.4585,
+          -2.2211
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 0,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -43.7923,
+        29.7735,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 154,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -2.0,
+        3.12,
+        2.2
+      ],
+      "root": [
+        -2.1204,
+        3.0,
+        0.8582
+      ],
+      "forward": [
+        0.1392,
+        0.0,
+        0.9903
+      ],
+      "head_angles": [
+        -2.8712,
+        45.6894,
+        0
+      ],
+      "hands": [
+        [
+          -3.5828,
+          2.0087,
+          1.2305
+        ],
+        [
+          -0.612,
+          2.0087,
+          0.813
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 154,
+      "actor": "child",
+      "model": "fan9",
+      "face": "wow",
+      "look_at": [
+        -4.8952,
+        2.0204,
+        0.1
+      ],
+      "root": [
+        -5.6072,
+        1.89,
+        0.1
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.0,
+        50.9447,
+        0
+      ],
+      "hands": [
+        [
+          -4.8952,
+          1.9304,
+          0.43
+        ],
+        [
+          -4.8952,
+          1.9304,
+          -0.23
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 154,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -43.7923,
+        29.7735,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 321,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "root": [
+        -2.3609,
+        3.0,
+        -0.8741
+      ],
+      "forward": [
+        0.1392,
+        0.0,
+        0.9903
+      ],
+      "head_angles": [
+        65,
+        10.595,
+        0
+      ],
+      "hands": [
+        [
+          -3.7701,
+          3.4601,
+          -2.2389
+        ],
+        [
+          -0.8525,
+          2.0087,
+          -0.9193
+        ]
+      ],
+      "stride": -3.068
+    },
+    {
+      "frame": 321,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        6.4,
+        0.0
+      ],
+      "root": [
+        -4.5862,
+        1.89,
+        0.0795
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.7278,
+        -29.2366,
+        0
+      ],
+      "hands": [
+        [
+          -3.9073,
+          1.8659,
+          0.4095
+        ],
+        [
+          -3.9073,
+          1.8659,
+          -0.2505
+        ]
+      ],
+      "stride": 13.1731
+    },
+    {
+      "frame": 321,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -43.7923,
+        29.7735,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 467,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        2.68,
+        4.5,
+        0.0
+      ],
+      "root": [
+        -2.604,
+        3.0,
+        -3.0002
+      ],
+      "forward": [
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "head_angles": [
+        15.4122,
+        -0.0,
+        0
+      ],
+      "hands": [
+        [
+          -3.5479,
+          2.0087,
+          -1.8228
+        ],
+        [
+          -0.4182,
+          3.8251,
+          -2.979
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 467,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        3.65,
+        0.0
+      ],
+      "root": [
+        -2.6695,
+        1.89,
+        0.0
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.0,
+        -9.8312,
+        0
+      ],
+      "hands": [
+        [
+          -2.0,
+          1.85,
+          0.33
+        ],
+        [
+          -2.0,
+          1.85,
+          -0.33
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 467,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        3.65,
+        0.0
+      ],
+      "root": [
+        -5.9,
+        3.0,
+        3.2
+      ],
+      "forward": [
+        0.9336,
+        0.0,
+        -0.3584
+      ],
+      "head_angles": [
+        1.9148,
+        6.5937,
+        0
+      ],
+      "hands": [
+        [
+          -3.9017,
+          3.3601,
+          4.0397
+        ],
+        [
+          -4.9645,
+          3.4973,
+          1.2342
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 467,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -43.7923,
+        29.7735,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 501,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ],
+      "root": [
+        -2.63,
+        3.0,
+        -3.02
+      ],
+      "forward": [
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "head_angles": [
+        -31.7701,
+        27.4277,
+        0
+      ],
+      "hands": [
+        [
+          -3.5739,
+          2.0087,
+          -1.8426
+        ],
+        [
+          -1.4526,
+          2.0087,
+          -3.9639
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 501,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ],
+      "root": [
+        -2.4821,
+        1.89,
+        0.0
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.0,
+        0.8153,
+        0
+      ],
+      "hands": [
+        [
+          -1.92,
+          2.8,
+          0.33
+        ],
+        [
+          -1.92,
+          2.8,
+          -0.33
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 501,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ],
+      "root": [
+        -5.9,
+        3.0,
+        3.2
+      ],
+      "forward": [
+        0.9336,
+        0.0,
+        -0.3584
+      ],
+      "head_angles": [
+        17.8,
+        18.5127,
+        0
+      ],
+      "hands": [
+        [
+          -3.9017,
+          3.3601,
+          4.0397
+        ],
+        [
+          -4.9645,
+          3.4973,
+          1.2342
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 501,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -65,
+        12.5433,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 539,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ],
+      "root": [
+        -2.63,
+        3.0,
+        -3.02
+      ],
+      "forward": [
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "head_angles": [
+        13.2223,
+        1.2348,
+        0
+      ],
+      "hands": [
+        [
+          -3.5739,
+          2.0087,
+          -1.8426
+        ],
+        [
+          -1.4526,
+          2.0087,
+          -3.9639
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 539,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ],
+      "root": [
+        -2.89,
+        1.89,
+        0.0
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.0,
+        -16.0613,
+        0
+      ],
+      "hands": [
+        [
+          -2.0194,
+          2.738,
+          0.945
+        ],
+        [
+          -2.0194,
+          2.738,
+          -0.945
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 539,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ],
+      "root": [
+        -5.9,
+        3.0,
+        3.2
+      ],
+      "forward": [
+        0.9336,
+        0.0,
+        -0.3584
+      ],
+      "head_angles": [
+        0.4488,
+        1.4637,
+        0
+      ],
+      "hands": [
+        [
+          -3.9017,
+          3.3601,
+          4.0397
+        ],
+        [
+          -4.9645,
+          3.4973,
+          1.2342
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 539,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -46.2835,
+        3.1096,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 764,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ],
+      "root": [
+        -2.63,
+        3.0,
+        -3.02
+      ],
+      "forward": [
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "head_angles": [
+        -7.349,
+        47.6188,
+        0
+      ],
+      "hands": [
+        [
+          -3.5739,
+          2.0087,
+          -1.8426
+        ],
+        [
+          -1.4526,
+          2.0087,
+          -3.9639
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 764,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ],
+      "root": [
+        -2.89,
+        1.89,
+        0.0
+      ],
+      "forward": [
+        0.63,
+        0.0,
+        0.0
+      ],
+      "head_angles": [
+        0.0,
+        44.867,
+        0
+      ],
+      "hands": [
+        [
+          -2.8032,
+          1.2638,
+          0.945
+        ],
+        [
+          -2.8032,
+          1.2638,
+          -0.945
+        ]
+      ],
+      "stride": -0.0
+    },
+    {
+      "frame": 764,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ],
+      "root": [
+        5.22,
+        3.0,
+        -2.8446
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -62.7367,
+        34.5757,
+        0
+      ],
+      "hands": [
+        [
+          3.72,
+          2.0087,
+          -2.6795
+        ],
+        [
+          6.72,
+          2.0087,
+          -2.6795
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 764,
+      "actor": "viewer",
+      "model": "m",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ],
+      "root": [
+        0.11,
+        3.0,
+        10.02
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "head_angles": [
+        3.117,
+        28.9704,
+        0
+      ],
+      "hands": [
+        [
+          1.0632,
+          2.6426,
+          8.8717
+        ],
+        [
+          -0.8562,
+          3.3665,
+          8.5483
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 945,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        1.0,
+        3.0,
+        1.0
+      ],
+      "root": [
+        -1.0,
+        3.0,
+        -1.0
+      ],
+      "forward": [
+        0.2079,
+        0.0,
+        0.9781
+      ],
+      "head_angles": [
+        33.0,
+        27.9384,
+        0
+      ],
+      "hands": [
+        [
+          -2.4329,
+          2.0087,
+          -0.5266
+        ],
+        [
+          0.5016,
+          2.0087,
+          -1.1503
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 945,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        0.41,
+        3.73,
+        -0.3
+      ],
+      "root": [
+        1.6092,
+        1.89,
+        0.3587
+      ],
+      "forward": [
+        -0.5223,
+        0.0,
+        0.3523
+      ],
+      "head_angles": [
+        -62.7767,
+        -31.3035,
+        0
+      ],
+      "hands": [
+        [
+          0.7957,
+          3.2012,
+          -0.3024
+        ],
+        [
+          2.0658,
+          1.2638,
+          1.1906
+        ]
+      ],
+      "stride": 0.0
+    },
+    {
+      "frame": 945,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        0.41,
+        3.73,
+        -0.3
+      ],
+      "root": [
+        -5.9,
+        3.0,
+        3.2
+      ],
+      "forward": [
+        0.9336,
+        0.0,
+        -0.3584
+      ],
+      "head_angles": [
+        8.016,
+        6.875,
+        0
+      ],
+      "hands": [
+        [
+          -3.9017,
+          3.3601,
+          4.0397
+        ],
+        [
+          -4.9645,
+          3.4973,
+          1.2342
+        ]
+      ],
+      "stride": 0
+    },
+    {
+      "frame": 945,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ],
+      "root": [
+        2.53,
+        3.0,
+        -0.9017
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "head_angles": [
+        -65,
+        51,
+        0
+      ],
+      "hands": [
+        [
+          1.03,
+          2.0087,
+          -0.7366
+        ],
+        [
+          4.03,
+          2.0087,
+          -0.7366
+        ]
+      ],
+      "stride": 0
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Ball seams rotate with frame. Carriage status changes after positive detent.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units",
+      "points": [
+        -4.0,
+        3.58,
+        0.26
+      ]
+    },
+    {
+      "frame": 39,
+      "actors": [
+        "rim"
+      ],
+      "anchors": "demo deflects out",
+      "check": "inspect build(39).state and people at this cue",
+      "points": {
+        "height": 6.4,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          0.77,
+          6.77,
+          0.0
+        ],
+        "shoulder": [
+          -3.3772,
+          3.58,
+          1.4589
+        ]
+      }
+    },
+    {
+      "frame": 321,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "guide flip",
+      "check": "inspect build(321).state and people at this cue",
+      "points": {
+        "height": 6.4,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -3.9073,
+          1.9559,
+          0.0795
+        ]
+      }
+    },
+    {
+      "frame": 375,
+      "actors": [
+        "attendant"
+      ],
+      "anchors": "pull",
+      "check": "inspect build(375).state and people at this cue",
+      "points": {
+        "height": 6.4,
+        "locked": false,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -2.8448,
+          1.947,
+          0.0352
+        ]
+      }
+    },
+    {
+      "frame": 392,
+      "actors": [
+        "mast"
+      ],
+      "anchors": "begin descent",
+      "check": "inspect build(392).state and people at this cue",
+      "points": {
+        "height": 6.4,
+        "locked": false,
+        "pin": 1,
+        "handle": [
+          3.72,
+          3.36,
+          -1.67
+        ],
+        "ball": [
+          -2.5271,
+          1.9444,
+          0.022
+        ]
+      }
+    },
+    {
+      "frame": 449,
+      "actors": [
+        "mast"
+      ],
+      "anchors": "align",
+      "check": "inspect build(449).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": false,
+        "pin": 1,
+        "handle": [
+          3.72,
+          3.36,
+          -1.67
+        ],
+        "ball": [
+          -2.0,
+          1.94,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 467,
+      "actors": [
+        "attendant"
+      ],
+      "anchors": "seat detent",
+      "check": "inspect build(467).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -2.0,
+          1.94,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 501,
+      "actors": [
+        "child"
+      ],
+      "anchors": "release",
+      "check": "inspect build(501).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -1.92,
+          2.89,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 537,
+      "actors": [
+        "ball"
+      ],
+      "anchors": "board face x=2.68",
+      "check": "inspect build(537).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          2.36,
+          4.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 549,
+      "actors": [
+        "ball"
+      ],
+      "anchors": "rim centre",
+      "check": "inspect build(549).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          1.67,
+          3.65,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 705,
+      "actors": [
+        "child"
+      ],
+      "anchors": "next drill",
+      "check": "inspect build(705).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -0.3,
+          0.32,
+          0.0
+        ],
+        "viewer": "mother",
+        "button": [
+          0.0,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.77,
+          2.82,
+          8.535
+        ],
+        "follow": false
+      }
+    },
+    {
+      "frame": 764,
+      "actors": [
+        "mother"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(764).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -0.3,
+          0.32,
+          0.0
+        ],
+        "viewer": "mother",
+        "button": [
+          0.0,
+          2.8,
+          8.11
+        ],
+        "finger": [
+          0.29,
+          2.82,
+          8.195
+        ],
+        "follow": false
+      }
+    },
+    {
+      "frame": 845,
+      "actors": [
+        "child"
+      ],
+      "anchors": "take whale",
+      "check": "inspect build(845).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -0.3,
+          0.32,
+          0.0
+        ],
+        "whale": [
+          0.4938,
+          2.3691,
+          0.2159
+        ]
+      }
+    },
+    {
+      "frame": 945,
+      "actors": [
+        "mother"
+      ],
+      "anchors": "frame photo",
+      "check": "inspect build(945).state and people at this cue",
+      "points": {
+        "height": 3.65,
+        "locked": true,
+        "pin": 0,
+        "handle": [
+          3.72,
+          3.36,
+          -1.28
+        ],
+        "ball": [
+          -0.3,
+          0.32,
+          0.0
+        ],
+        "whale": [
+          0.41,
+          3.73,
+          -0.3
+        ]
+      }
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "The score might imply that Mimi controls turns. Check the height marks, actual rebound and guide card with the counter covered.",
+      "fallback": "Frame the lower collar and pin in a fixed insert. Retain the same operator."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.salford.ac.uk/our-facilities/sports-hall-and-3g-pitch",
+      "author": "University of Salford",
+      "observed": "Blue wall with mounted boards, multi-sport lines and a monitoring station beside the playing floor.",
+      "application": "Keep the score post off the throw axis. Separate the cable control from the net.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.salford.ac.uk/sports-centre",
+      "author": "University of Salford",
+      "observed": "Two boards on a blue wall with radial metal supports and layered painted floor markings.",
+      "application": "Expose the bracket silhouette and repeat the floor stripes.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "mother",
+    "press": 764,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local."
+}
