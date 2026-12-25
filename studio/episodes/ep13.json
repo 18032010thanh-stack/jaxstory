@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "The Missing Face",
   "story": "Mimi shoves Jax out of the line and Ziggy points him to the shutter. Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
   "frame_count": 1110,
   "fps": 30,
-  "study": "S06"
+  "study": "S06",
+  "version": 1,
+  "production_file": "JAX-EP13-The-Missing-Face-1080p.mp4",
+  "review": "studio/history/ep13",
+  "source_commit": "5928c7986cf7153c586c53640ad00f53942886b3",
+  "delivery_commit": "f19d06f477292601c8196bb6c331c388c6b184f2",
+  "delivery_run": 51835900020,
+  "sha256": "7bc2cb58fbdcb770f00487c8022a0ff7fa34ad15a297954ba7d49d85aebf9ebb",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f19d06f477292601c8196bb6c331c388c6b184f2/JAX-EP13-The-Missing-Face-1080p.mp4",
+  "review_notes": "Full audio and sampled picture review. The shutter and timer distinguish the failed and successful pictures. Checked the shove, hand shadow, screen tap and last shared heart. The class print is a stylized group graphic."
 }
