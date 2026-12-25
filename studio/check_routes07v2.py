@@ -11,7 +11,12 @@ def verify():
         row=[table_z(f,i) for i in range(-2,3)]
         assert min(np.diff(row))>=2.7899
     assert max(np.diff(row))<2.791
-    report=dict(shove_tip=float(tip),seat_end=chair_center(75),desks=len(row)*2,
+    phone_pose=T(.14,3.64,3.07)@Y(180)@X(-8)
+    _,arm=fingertip_pose(phone_pose,621)
+    touch=(arm@T(-.49,-1,-.49))[:3,3]
+    error=float(np.linalg.norm(touch-button(phone_pose)[:3,3]))
+    assert error<.001
+    report=dict(button_error=error,shove_tip=float(tip),seat_end=chair_center(75),desks=len(row)*2,
         spacing={str(f):[table_z(f,i) for i in range(-2,3)] for f in [996,1010,1044]},
         million_frame=next(f for f in range(REVEAL,885) if screens(f)[0]>1000000))
     Path('../out/routes.json').write_text(json.dumps(report,indent=2))

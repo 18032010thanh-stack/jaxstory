@@ -49,7 +49,7 @@ def lunch_line(f,u):
     base=j@T(0,.4,1.33)
     held_meal(base,wobble)
     if f<23:
-        camera((-.74-.69*u,3.76,.7),7.94+.86*u,-9,12,-3*sin(pi*u),.8)
+        camera((-.74-1.11*u,3.76,.7),8.05+.86*u,-9,12,-3*sin(pi*u),.8)
     elif f<44:
         camera((jx,3.72,1.71),4.34-.45*u,-6,21,1.2*sin(pi*u),.73)
     else:
@@ -254,6 +254,17 @@ def player(f,u):
     bg.paste(pic.resize((w,h)),(dx,dy))
     return np.array(bg)
 
+def button(p):
+    return p@T(.918*(214/540-.5),1.768*(.5-82/1040),.045)
+
+def fingertip_pose(p,f):
+    reach=between(f,606,621)-between(f,622,635)
+    # Phone axes +X to screen right, +Y up and +Z out.
+    # The leading bottom corner touches the button, then clears the label.
+    m=button(p)@T(1.58+.76*(1-reach),.49+.27*(1-reach),.49+.29*(1-reach))@Y(-90)
+    arm=m@X(-90)@T(0,-.58,0)
+    return m@T(-1.5,-.58,0),arm
+
 def contact_phone(f,u):
     key='screen07v2'
     pic=live(f)
@@ -273,9 +284,8 @@ def contact_phone(f,u):
         actor('k',m,'happy',nod=6,arm_pose={1:a},arms=(74,0))
         camera((.24,3.86,3.07),2.04-.47*u,200,7,0,.93)
     else:
-        t=between(f,605,621)-between(f,622,632)
-        a=limb(m,0,127,60*t,.26+1.76*t)
-        actor('k',m,'smile',nod=8,arm_pose={0:a},arms=(0,75))
+        body,a=fingertip_pose(p,f)
+        actor('k',body,'smile',nod=8,arm_pose={1:a},arms=(75,0),sit=False)
         camera((.14,3.72,3.07),1.53-.19*u,177,9,0,.83)
 
 def ben(f,u):
@@ -291,7 +301,7 @@ def ben(f,u):
         a=limb(m,1,90+27*t,14-2*t,.32*t)
         can(T(*(palm(a)+np.array([-.59*t,-.53+.27*t,.62-.51*t])))@Z(6*t))
         actor('k',m,'wow' if f<533 else 'laugh',turn=6,nod=8-13*t+4*sin(.32*f),arms=(74+54*t,0),arm_pose={1:a})
-        camera((0,3.86,.75),4.76-.44*u,-13,12,0,.7)
+        camera((0,3.86,.75),4.76-.44*u,26,15,0,.7)
 
 # The centre pair stay fixed. Each new desk joins on the short edge.
 def gap(f,i):
