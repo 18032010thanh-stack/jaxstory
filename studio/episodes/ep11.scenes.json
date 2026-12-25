@@ -1,0 +1,115 @@
+{
+  "episode": "ep11",
+  "renderer": "render11",
+  "mix": "mix11",
+  "checker": "check_ep11",
+  "routes": "check_routes11",
+  "contacts": [
+    0,
+    6,
+    36,
+    80,
+    100,
+    141,
+    170,
+    189,
+    265,
+    333,
+    355,
+    378,
+    411,
+    456,
+    553,
+    749,
+    753,
+    829,
+    858,
+    899,
+    934,
+    938,
+    952,
+    1025,
+    1031
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        122
+      ],
+      "set": "location"
+    },
+    "teeth": {
+      "frames": [
+        122,
+        303
+      ],
+      "set": "location"
+    },
+    "take": {
+      "frames": [
+        303,
+        440
+      ],
+      "set": "location"
+    },
+    "pitch": {
+      "frames": [
+        440,
+        600
+      ],
+      "set": "location"
+    },
+    "guess": {
+      "frames": [
+        600,
+        669
+      ],
+      "set": "location"
+    },
+    "behind": {
+      "frames": [
+        669,
+        780
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        780,
+        858
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        858,
+        900
+      ],
+      "set": "location"
+    },
+    "prank": {
+      "frames": [
+        900,
+        985
+      ],
+      "set": "location"
+    },
+    "zipper": {
+      "frames": [
+        985,
+        1050
+      ],
+      "set": "location"
+    }
+  }
+}

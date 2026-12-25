@@ -165,8 +165,8 @@ def compose(frame,camera_id='auto', *, clean=True):
         else:
             im=Image.new('RGB',(480,404),'#196890')
             p=ImageDraw.Draw(im)
-            for i in range(18):p.rectangle((27+i*24,172,43+i*24,220),'white')
-            p.rounded_rectangle((211,151,264,286),13,'#ffc85e')
+            for i in range(18):p.rectangle((27+i*24,162-43*abs(sin(.19*f+i)),43+i*24,234+43*abs(sin(.19*f+i))),'white')
+            p.rounded_rectangle((24+round(t(f,675,744)*395),151,77+round(t(f,675,744)*395),286),13,'#ffc85e')
             p.text((240,63),'ZIP = ROAR',font=font(58),anchor='mm',fill='white')
             viewer(f,749,'k','FOLEY','NEXT  /  GUESS THE RAIN',im)
     else:return studio(f,clean=clean)

@@ -1,0 +1,198 @@
+{
+  "episode": "ep11",
+  "premise": "Mimi pushes Jax from the desk and Ziggy seizes the microphone. The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 122,
+      "action": "Mimi pushes Jax from the desk and Ziggy seizes the microphone.",
+      "camera": "Two desks connected by boom.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_dinosaur_display",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        36,
+        80,
+        100
+      ]
+    },
+    {
+      "name": "teeth",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 181,
+      "action": "Hear coincidence and pull back.",
+      "camera": "Jaws above zipper.",
+      "sound": "Sync teeth to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_zipper_backpack",
+        "jax20_dinosaur_display"
+      ],
+      "contacts": [
+        19,
+        48,
+        67,
+        143
+      ]
+    },
+    {
+      "name": "take",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 137,
+      "action": "Record zipper and shoes, stretch and pitch. Ben turns.",
+      "camera": "Two shoes, board and recording phone.",
+      "sound": "Sync take to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_zipper_backpack"
+      ],
+      "contacts": [
+        30,
+        52,
+        75,
+        108
+      ]
+    },
+    {
+      "name": "pitch",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 160,
+      "action": "Record zipper and shoes, stretch and pitch. Ben turns.",
+      "camera": "Turn follows edit.",
+      "sound": "Sync pitch to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_dinosaur_display"
+      ],
+      "contacts": [
+        16,
+        113
+      ]
+    },
+    {
+      "name": "guess",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 69,
+      "action": "Guess, see source, choose next riddle.",
+      "camera": "Question before reveal.",
+      "sound": "Sync guess to the action track",
+      "assets": [
+        "jax20_s04_foley_booth"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "behind",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 111,
+      "action": "Guess, see source, choose next riddle.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Sync behind to the action track",
+      "assets": [
+        "jax20_s04_foley_booth"
+      ],
+      "contacts": [
+        80,
+        84
+      ],
+      "phone_taps": [
+        80
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "Ben follows to guess the source of the next effect.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "Ben follows to guess the source of the next effect.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "prank",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 85,
+      "action": "Withdraw at playback then hear real zipper.",
+      "camera": "Play, speaker light and startled rival share one view.",
+      "sound": "Sync prank to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_zipper_backpack"
+      ],
+      "contacts": [
+        34,
+        38,
+        52
+      ]
+    },
+    {
+      "name": "zipper",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 65,
+      "action": "Ziggy jumps at playback but the actual zipper only squeaks.",
+      "camera": "Jaws above zipper.",
+      "sound": "Sync zipper to the action track",
+      "assets": [
+        "jax20_s04_foley_booth",
+        "jax20_zipper_backpack"
+      ],
+      "contacts": [
+        40,
+        46
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Mimi pushes Jax from the desk and Ziggy seizes the microphone."
+    },
+    "BUG_048": {
+      "shot": "zipper",
+      "test": "Show the shared motion, playback light and the quiet final pull. Check the final state and its relation to Give his silent dinosaur a voice for the screening."
+    },
+    "BUG_046": {
+      "shot": "behind",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}
