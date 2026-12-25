@@ -137,12 +137,16 @@ def rescue(f):
     tile(T(*sample)@Y(180),GOLD,fall(GAP,clock))
     return {'red':pt(red_pose,0,H/2,.05) if not later else shelf,'spare':sample+[0,H/2,0],'bell':[R+.53,TOP+.20,.87]}
 
-def replay():
+def replay(frame):
     im=Image.new('RGB',(480,404),'#293749')
     p=ImageDraw.Draw(im)
     for i in range(9):
-        x=i*49+19
-        p.rounded_rectangle((x,142 if i<6 else 96,x+33,271),6,'#ffba36' if i==6 else '#34baa9')
+        x=i*47+13
+        y=269-(1-t(frame,626,693))*211*(i==6)
+        theta=1.13*t(frame,607+16*i,633+16*i)
+        points=[(x+a*cos(theta)-b*sin(theta),y+b*cos(theta)+a*sin(theta)) for a,b in [(0,0),(26,0),(26,-102),(0,-102)]]
+        p.polygon(points,'#ffba36' if i==6 else '#34baa9',outline='#0c222f',width=3)
+    p.rounded_rectangle((23,290,23+int(422*t(frame,601,762)),299),4,'#f65061')
     p.text((237,341),'0.25x   /   B2',font=font(43),anchor='mm',fill='white')
     return im
 
@@ -153,5 +157,5 @@ def compose(frame,camera_id='auto'):
     elif frame>=810:camera((1.97,2.94,1.92),6.1,168,38,0,.86)
     if 600<=frame<810:
         workshop(frame)
-        viewer(frame,777,'n','B2','DOUBLE BELL NEXT',replay())
+        viewer(frame,777,'n','B2','DOUBLE BELL NEXT',replay(frame))
     else:return rescue(frame)

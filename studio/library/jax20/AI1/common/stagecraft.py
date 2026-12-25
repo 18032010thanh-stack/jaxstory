@@ -126,7 +126,8 @@ def hall(f,back=-9,wide=30):
 
 def phone(m,key,im,w=1.62):
     key='ai1_display_'+key
-    if key not in texs:texture(key,im)
+    if key in texs:texs.pop(key).release()
+    texture(key,im)
     box(m,w+.105,w*1.8+.12,.102,INK)
     flat(m@T(0,0,.053),w,w*1.8,key)
 
