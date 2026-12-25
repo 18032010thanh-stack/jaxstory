@@ -1129,6 +1129,27 @@
           "step": "prepare",
           "previous": "ac642c13a6ae53d7f2f1d75bcc77a4f766d93b9ae3da21995eaa89d1098e9234",
           "seal": "95e49565ceda656f2a032975edf042bf1883887bc2ff5749c1193bfcc0b62ded"
+        },
+        {
+          "picture": "8bfc9fb72bad716bed7f0a8678a295a34bb85e624dbb9b05a4832f1cca1df5c6",
+          "runs": [
+            51832460008
+          ],
+          "shots": [
+            "audience",
+            "chime",
+            "pair",
+            "refusal",
+            "replay",
+            "rescue",
+            "return_posts",
+            "shove",
+            "wave"
+          ],
+          "notes": "BUG_040 Mimi is behind Jax as he is shoved toward the left row. His arm loads the first tile. BUG_046 The double bell post shows Follow before and Following after the tap. BUG_048 The U path is now unobstructed, the spare is placed and the bell-side view separates the child from the two yellow bells.",
+          "step": "preview",
+          "previous": "8b318f403aec326f2c3de28f1e7c82785860ab6de543381e02ed30427e26dd20",
+          "seal": "93ec963a9d97fd5804b7c4fb0cdfe278b3ff65db5ce9ef8b100901a0c9000a22"
         }
       ],
       "from_pair": "ep08"
