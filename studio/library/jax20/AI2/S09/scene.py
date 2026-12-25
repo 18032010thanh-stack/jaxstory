@@ -147,6 +147,8 @@ def booth(g,f,s):
 def compose(frame,camera_id):
     s=state(frame)
     g=Stage(CAM[camera_id],{} if s['ui'] else s['people'])
+    if frame<36:g.e.camera((-2.24,3.71,-1.8),10.3,4,12,0,.7)
+    if 302<=frame<412 or 615<=frame<690 or frame>=891:g.e.camera((-1.53,3.35,2.29),4.49,6,18,0,.64)
     if s['ui']:
         g.home()
         phone(g,'Jax','Stack tips',frame,s['ui'],group=[('Rim',red),('Lift','2b96ab')],alert='Slow replay')
