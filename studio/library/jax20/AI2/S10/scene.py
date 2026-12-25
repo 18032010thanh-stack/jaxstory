@@ -87,6 +87,7 @@ def cloth(g,p,u):
 
 def bus(g,f,s):
     g.box(T(0,-.16,14.5),30,.33,10,'27354b')
+    if f<120:g.box(T(0,4.5,19.3),29,9.1,.28,'577087')
     g.box(T(0,9.2,14),29,.42,10,'29415a')
     for x in (-10,-5.55,6.52,10):
         g.box(T(x,4,10),.32,8,.34,ink)
@@ -113,7 +114,7 @@ def bus(g,f,s):
 def hall(g,f,s):
     g.planks(34,20,-10)
     g.box(T(0,6.2,-16.5),33,12.4,.39,'e7d7bc')
-    g.box(T(0,-.14,5),36,.28,10,'98a6b1')
+    g.box(T(0,-.18,5),150,.26,155,'98a6b1')
     for z in range(-16,1,4):
         for sign in (-1,1):
             x=sign*13.2
@@ -186,6 +187,11 @@ def compose(frame,camera_id):
     from library import creator
     s=state(frame)
     g=Stage(CAM[camera_id],s['people'])
+    if frame<36:g.e.camera((-1.39,3.49,6.27),11.82,165,14,0,1.13)
+    elif frame<120:g.e.camera((1.28,3.82,8.19),17.39,176,7,0,1.07)
+    elif frame<300:g.e.camera((0,3.91,3.04),20.23,-19,10,0,.82)
+    elif frame<385:g.e.camera((4,3.92,-6),10.1,8,9,0,.97)
+    elif 462<=frame<500:g.e.camera((-11.7,5.5,-6.05),9.2,53,6,0,.93)
     if s['act']=='live':
         broadcast(g,frame,s)
         return
