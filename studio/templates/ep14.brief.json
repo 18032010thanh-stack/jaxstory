@@ -1,0 +1,202 @@
+{
+  "episode": "ep14",
+  "premise": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag. Jax follows a runner’s eye signal and synchronizes the flag with the coach.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 79,
+      "action": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s07_training_track",
+        "jax20_track_grandstand",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        26,
+        51
+      ]
+    },
+    {
+      "name": "miss",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 66,
+      "action": "Ziggy displaces Jax. Mimi rolls the flag. Other lanes go but the nearest athlete waits.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync miss to the action track",
+      "assets": [
+        "jax20_s07_training_track",
+        "jax20_track_grandstand"
+      ],
+      "contacts": [
+        41
+      ]
+    },
+    {
+      "name": "signal",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 83,
+      "action": "Recover. Athlete requests a visual start with eye and flag gesture. Coach stops practice.",
+      "camera": "On request, see the aid and pointing hand.",
+      "sound": "Sync signal to the action track",
+      "assets": [
+        "jax20_s07_training_track"
+      ],
+      "contacts": [
+        28
+      ]
+    },
+    {
+      "name": "stop",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 102,
+      "action": "Recover. Athlete requests a visual start with eye and flag gesture. Coach stops practice.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync stop to the action track",
+      "assets": [
+        "jax20_s07_training_track"
+      ],
+      "contacts": [
+        30
+      ]
+    },
+    {
+      "name": "assist",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 135,
+      "action": "Unroll, face athlete, exchange nods. Same cue for hand and flag, then launch.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync assist to the action track",
+      "assets": [
+        "jax20_s07_training_track"
+      ],
+      "contacts": [
+        25,
+        69
+      ]
+    },
+    {
+      "name": "drop",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 135,
+      "action": "Unroll, face athlete, exchange nods. Same cue for hand and flag, then launch.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync drop to the action track",
+      "assets": [
+        "jax20_s07_training_track",
+        "jax20_track_grandstand"
+      ],
+      "contacts": [
+        16,
+        28
+      ]
+    },
+    {
+      "name": "lesson",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 73,
+      "action": "Coach posts both views. Joint drill shows how to start, second team follows.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync lesson to the action track",
+      "assets": [
+        "jax20_s07_training_track"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 167,
+      "action": "Coach posts both views. Joint drill shows how to start, second team follows.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync follow to the action track",
+      "assets": [
+        "jax20_s07_training_track"
+      ],
+      "contacts": [
+        142,
+        148
+      ],
+      "phone_taps": [
+        142
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "Another squad follows the two-angle lesson to try it in practice.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "Another squad follows the two-angle lesson to try it in practice.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "swap",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 150,
+      "action": "The runner takes the flag and starts Jax with a shared nod.",
+      "camera": "Locked both trials. The starter is left of the painted lane.",
+      "sound": "Sync swap to the action track",
+      "assets": [
+        "jax20_s07_training_track",
+        "jax20_track_grandstand"
+      ],
+      "contacts": [
+        104,
+        116
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag."
+    },
+    "BUG_048": {
+      "shot": "swap",
+      "test": "Check the stationary lane and show a visible drop before the restart. Check the final state and its relation to Make the start visible for every runner."
+    },
+    "BUG_046": {
+      "shot": "follow",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

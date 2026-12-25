@@ -1,0 +1,115 @@
+{
+  "episode": "ep14",
+  "renderer": "render14",
+  "mix": "mix14",
+  "checker": "check_ep14",
+  "routes": "check_routes14",
+  "contacts": [
+    0,
+    6,
+    26,
+    51,
+    120,
+    173,
+    258,
+    355,
+    399,
+    481,
+    493,
+    815,
+    821,
+    889,
+    918,
+    959,
+    1064,
+    1076
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        79
+      ],
+      "set": "location"
+    },
+    "miss": {
+      "frames": [
+        79,
+        145
+      ],
+      "set": "location"
+    },
+    "signal": {
+      "frames": [
+        145,
+        228
+      ],
+      "set": "location"
+    },
+    "stop": {
+      "frames": [
+        228,
+        330
+      ],
+      "set": "location"
+    },
+    "assist": {
+      "frames": [
+        330,
+        465
+      ],
+      "set": "location"
+    },
+    "drop": {
+      "frames": [
+        465,
+        600
+      ],
+      "set": "location"
+    },
+    "lesson": {
+      "frames": [
+        600,
+        673
+      ],
+      "set": "location"
+    },
+    "follow": {
+      "frames": [
+        673,
+        840
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        840,
+        918
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        918,
+        960
+      ],
+      "set": "location"
+    },
+    "swap": {
+      "frames": [
+        960,
+        1110
+      ],
+      "set": "location"
+    }
+  }
+}
