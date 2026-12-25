@@ -23,3 +23,14 @@ Read the worksheet in order. The CLI checks required evidence, beat references a
 
 - **Autograph queue.** A mother came to support her son. Mockery aimed at him gives her a reason to comfort him. Having her walk out simply to set up a chase contradicts her original intent without a new cue. Also establish why a novice has access to an event. Reject the unexplained departure even if a form mentions embarrassment.
 - **Cup challenge.** Two classmates can encounter Jax at school. That tells us nothing about why he would trust them to run a blindfolded broadcast. Reject the partnership without prior evidence. Uninvited rivals interfering with something he already does alone have a different, observable route into the action.
+
+## Locked direction for new cuts from EP07 V2
+
+1. **Physical bullying.** When bullying opens a story, start on direct bodily contact at frame zero. Stage a visible push, a loss of balance and recovery, then the social consequence. A prop obstruction alone is insufficient. Keep separate objectives for both rivals. Check the actual contact frame and the reaction in sequence.
+2. **Functional sets first.** Walk the action from the character's position before choosing a camera. A lunch seat needs a reachable table and a route in. Preserve furniture, sightlines, ownership and object states across cuts. Move the camera to solve occlusion. Partial overlap is fine if the cause and effect read.
+3. **Evidence inside the scene.** Let viewers discover what the character sees. For a message show sender, send, alert, gaze, readable recipient screen and response in order. Give live chat a real avatar, name, text, input and status within the phone or broadcast. Avoid explanatory subtitles. Block the path of the lens against heads and forearms.
+4. **Subscriber comparison.** Use EP02's Studio dashboard for every boast and comparison, including zero. Follow studio/episodes/ep02.py and library.actions.raise_phone with mode='stats', which calls jax_donut/art.py screen. Preview at phone size. Separate this from live chat, subscription controls and the result screen.
+5. **Voluntary support.** Show value, then a viewer choosing to subscribe. Preserve the lower pointer, rings and fast click run. Keep the host engaged in the activity. Place the reveal on a motivated display. Avoid having Jax interrupt an activity to hold up a call to action.
+6. **Visible consequence.** Hide the digits and check that the final image still shows how the original loss was reversed at a convincing scale. Show who changes the environment, how and why. Check an intermediate state before the wide reveal.
+
+For the lunch revision only, keep every food item on the tilted tray, pull the chair away, let Ben clink his can against the live screen and have pupils join tables. Future stories need their own actions.

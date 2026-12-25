@@ -12,7 +12,7 @@ EP05 V2 and V3 are historical alternatives. The owner approved [EP06 V2](studio/
 
 Use the [five production gates](studio/automation/PIPELINE.md). Python records the current state and GitHub Actions checks it before building. n8n is optional monitoring only. The owner chooses between exactly two original concepts before production. Once the choice is explicit, the studio handles preparation, previews, final review and archiving. Only the owner can sign a waiver for one episode and step. Their signing key has no expiry.
 
-Use compact sets and prioritize the opening incident, Jax's reaction and the payoff. Review critical shots together. One or two preview rounds will often suffice. Fix readability or continuity problems visible at normal speed. Accept incidental overlap with hair, a hand or part of a display. Composite captions and comments in post. Keep in-world labels tied to the action. Check existing assets before building and register only items actually used after the cut is complete.
+Use compact sets and prioritize the opening incident, Jax's reaction and the payoff. Review critical shots together. One or two preview rounds will often suffice. Fix readability or continuity problems visible at normal speed. Accept incidental overlap with hair, a hand or part of a display. Show messages in their actual screen context. Follow the [six direction rules](.agents/skills/jax-studio/references/logic.md#locked-direction-for-new-cuts-from-ep07-v2). Keep in-world labels tied to the action. Check existing assets before building and register only items actually used after the cut is complete.
 
 ## Story and sound
 

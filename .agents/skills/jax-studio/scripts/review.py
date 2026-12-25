@@ -129,6 +129,9 @@ def brief(data, pipeline, series, active, focus):
             windows.append(f"{max(0, frame-1)}..{min(clock['END']-1, frame+1)}")
         if windows:
             print("           Contact review", ", ".join(windows))
+    if any(shot["beat"] == "bullying" for shot in plan["story"]["shots"]):
+        print("Check the frame-zero push, bodily contact, loss of balance and recovery.")
+    print("Review usable sets, messages inside devices, EP02 stats, voluntary taps and a physical payoff.")
     print("Check actual Actions frames, contact timing, sound and counter progression in the film.")
 
 
