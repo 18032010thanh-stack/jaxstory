@@ -2,7 +2,7 @@
   "episode": "ep99",
   "premise": "Pipeline example only. One rival shoves Jax while another unplugs the amp. The crowd joins his rhythm with their feet.",
   "sets": {
-    "platform": [],
+    "platform": ["studio/library/jax20/AI1/cast/"],
     "crowd": []
   },
   "shots": [
@@ -26,8 +26,8 @@
       ],
       "assets": [
         "jax",
-        "mimi",
-        "ziggy"
+        "jax20_mimi",
+        "jax20_ziggy"
       ]
     },
     {

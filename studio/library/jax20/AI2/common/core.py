@@ -97,7 +97,7 @@ class Stage:
         self.box=engine.box
         self.ball=engine.ball
         self.cyl=engine.cyl
-        engine.camera(**optics(camera))
+        if camera is not None: engine.camera(**optics(camera))
         for spec in people.values(): actor(**spec)
 
     def bar(self,a,b,d,c):

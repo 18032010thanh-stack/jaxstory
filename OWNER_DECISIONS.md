@@ -14,7 +14,7 @@ EP05 V2 and V3 are historical alternatives. The owner approved [EP06 V2](studio/
 
 ## New stories and asset reuse
 
-For new work use [the JAX20 cast](studio/library/jax20/README.md). Keep original Jax. Mimi and Ziggy wear textured clothing. Use `father_new` for Jax’s father. The old `d` model is a friend in new work. Do not change existing cuts. The two new lead IDs are provisional. Study stills establish neither final visual approval nor film usage.
+For new work use [the JAX20 cast](studio/library/jax20/README.md). Keep original Jax. Mimi and Ziggy wear textured clothing. Use `father_new` for Jax’s father. The old `d` model is a friend in new work. Do not change existing cuts. The owner approved all five AI1 character designs and their original clothing textures. Use them across AI1, AI2 and AI3 sets, including phone poses and channel portraits. The lead names are still working IDs. The approval covers appearances only. The old Mimi and Ziggy are historical. Keep rejected cuts and performances out of new stories. Use the independent set and prop entries and stage the actors from scratch.
 
 ## Process
 

@@ -312,8 +312,8 @@ def plan(run):
           'Brief and scene plan differ')
     for key, shot in draft['spec']['scenes'].items():
         check(all(spec['scenes'][key].get(k) == v for k,v in shot.items()), 'Mismatch in '+key)
-    for k in ('renderer','mix','checker','routes'):
-        check(spec[k] == draft['spec'][k], 'Use episode-specific '+k)
+    for k in ('renderer','mix','checker','routes','cast_profile'):
+        check(spec.get(k) == draft['spec'][k], 'Recompile current brief for '+k)
     return draft, spec
 
 

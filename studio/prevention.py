@@ -49,6 +49,11 @@ def review(brief):
 def interaction(brief):
     """Map physical and acting samples to existing preview contacts, without extra builds."""
     shots = brief['shots']
+    from catalog import lookup
+    for old in ('mimi', 'ziggy'):
+        _, record = lookup(old)
+        if any({old, record['id'], *record.get('aliases', [])}.intersection(s.get('assets', [])) for s in shots):
+            raise ValueError('Historical appearance. Use '+record['replacement']+' for new cuts')
     first = shots[0]['name']
     points = brief.get('interaction')
     if not isinstance(points, dict):

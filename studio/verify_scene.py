@@ -128,3 +128,44 @@ for index in range(878,909):
         assert tuple(canvas[1290,475])==(245,27,49)
         assert canvas[1330:1490,690:825].max()==255
 print('Verified all 29 rapid CTA frames and clean footer.')
+
+# The shared legacy helpers must draw the same AI1 look as direct calls in new work.
+from library.jax20 import actor as current_actor
+from library.jax20.AI1.cast.actors import SKINS
+from library.jax20.sets import backdrop
+
+stage.select_cast('jax20_ai1')
+try:
+    for role, garment in SKINS.items():
+        engine.queue.clear()
+        root = stage.T(0,3,0)
+        stage.actor(role, root, sit=False)
+        assert sum(item[3]=='ai1_'+garment for item in engine.queue)==5, role
+        expected = list(engine.queue)
+        engine.queue.clear()
+        current_actor(role, root, sit=False)
+        assert engine.queue == expected
+    for who in ('a','b'):
+        engine.queue.clear()
+        with patch.object(actions,'phone'):
+            actions.raise_phone(who, root, 0, 10000)
+        assert sum(item[3]=='ai1_'+SKINS[who] for item in engine.queue)==5
+    for who in ('j','d'):
+        engine.queue.clear()
+        current_actor(who, root, sit=False)
+        assert not any(str(item[3]).startswith('ai1_') for item in engine.queue)
+    for i in range(1,16):
+        engine.queue.clear()
+        engine.camera((0,3,0),11,4,6)
+        original_vp = engine.VP.copy()
+        with patch('library.jax20.actor',side_effect=AssertionError('Actor inside static set')):
+            backdrop(f'S{i:02}')
+        assert engine.queue and np.array_equal(engine.VP,original_vp), i
+        assert not any(str(item[3]).startswith(('face','ai1_')) for item in engine.queue), i
+finally:
+    stage.select_cast(None)
+    engine.queue.clear()
+stage.actor('a',root,sit=False)
+assert not any(item[3]=='ai1_mimi' for item in engine.queue)
+engine.queue.clear()
+print('Verified AI1 wardrobe, legacy isolation, phone helper and all 15 static set queues.')

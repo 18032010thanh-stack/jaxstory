@@ -16,7 +16,7 @@ Work from the trusted `studio/jax-series` checkout of [jaxstory](https://github.
 
 ## Look up JAX20 during preparation
 
-Run `python studio/catalog.py find jax20` and consult `studio/library/jax20/README.md` in the studio checkout. For new stories import `actor` from `library.jax20`. Use `father_new` for the father and `d` as a friend. Preserve the released cast in existing cuts. Check the first frame and the payoff separately. Check both heads and the point of contact, the entire depth of the set, and props occluding the action. Compare the rival, framing and impact timing with earlier openings. A catalog study does not authorize rendering or replace a gate.
+Run `python studio/catalog.py find jax20` and consult `studio/library/jax20/README.md` in the studio checkout. For new stories import `actor` from `library.jax20`. The owner approved the five AI1 looks and original PNG outfits. Keep them for all new work, including AI2 and AI3 settings, inserts and phone poses. Use `jax20_mimi` and `jax20_ziggy` in the brief. Keep the compiled `jax20_ai1` profile. Retain Jax's original appearance. Use `library.jax20.sets.backdrop('S01')` through `S15` for static layouts. Reblock all acting and camera work. Never transfer owner approval from appearance to animation, study shots or rejected cuts. Use `father_new` for the father and `d` as a friend. Preserve the released cast in existing cuts. Check the first frame and the payoff separately. Check both heads and the point of contact, the entire depth of the set, and props occluding the action. Compare the rival, framing and impact timing with earlier openings. A catalog study does not authorize rendering or replace a gate.
 
 ## Direct a story before designing a shot
 

@@ -35,6 +35,18 @@ def photo(m,now=False,w=1.4):
     box(m,w+.12,w*.84+.14,.05,MILK)
     flat(m@T(0,0,.029),w,w*.84,key)
 
+def floor_sign(m):
+    for side in (-1,1):
+        box(m@T(0,.8,-.58+side*.29)@X(-side*19),1.11,1.7,.085,GOLD)
+    label(m@T(0,.87,-.2)@X(-19),'WET',1,.46,GOLD,INK)
+
+def cleaning_cart(c):
+    for x in (-.84,.84):
+        for z in (-.45,.45):cyl(c@T(x,.21,z)@X(90),.42,.16,.42,INK)
+        box(c@T(x,1.39,0),.13,2.02,.96,TEAL)
+    for y in (.47,1.62):box(c@T(0,y,0),2.06,.14,1.16,'317f94')
+    cyl(c@T(.19,2.14,0),1.17,.91,.97,GOLD)
+
 def foyer(f):
     hall(f)
     for x in [-10,-4,9.69,13]:
@@ -47,15 +59,10 @@ def foyer(f):
     wet=1-t(f,270,361)
     if wet>0:
         for i in range(4):ball(T(3+i*.26,.016,-2.2+i*.23),1.04*wet,.024,1.23*wet,'87c4d0')
-    for s in (-1,1):box(T(5.6,.8,-.58+s*.29)@X(-s*19),1.11,1.7,.085,GOLD)
-    label(T(5.6,.87,-.2)@X(-19),'WET',1,.46,GOLD,INK)
+    floor_sign(T(5.6,0,0))
     q=t(f,237,311)
     c=T(5.25+2.63*q,0,-2.02-2.38*t(f,287,311))
-    for x in (-.84,.84):
-        for z in (-.45,.45):cyl(c@T(x,.21,z)@X(90),.42,.16,.42,INK)
-        box(c@T(x,1.39,0),.13,2.02,.96,TEAL)
-    for y in (.47,1.62):box(c@T(0,y,0),2.06,.14,1.16,'317f94')
-    cyl(c@T(.19,2.14,0),1.17,.91,.97,GOLD)
+    cleaning_cart(c)
     return c
 
 def tie(m,unfold):

@@ -6,11 +6,13 @@
 header strong,small,.label{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}header strong{margin-right:auto;letter-spacing:2px}header b{display:inline-block;margin-right:9px;color:#152443;background:#ffd570;border-radius:6px;padding:5px 7px}
 header span{font-size:13px;color:#bdd0f2}h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.047em;margin:29px 0 0}h2{margin:.4em 0;line-height:1.2}header p{color:#c6d2e8;margin:12px 0 0}.toolbar{padding:24px 0 14px}input,select,button{color:inherit;background:white;border:1px solid #d0d4dd;padding:11px 14px;font:inherit;border-radius:10px;max-width:100%}input{flex:1 1 310px}button,select{cursor:pointer}button:hover,.card:focus-visible{border-color:#225ac6;box-shadow:0 2px 8px #19275818}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #729cf0}
 .actions{margin:2px 0 18px;color:#596278;font-size:14px}output{margin-right:auto}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(211px,100%),1fr));gap:17px;padding-bottom:48px}.card{overflow:hidden;text-align:left;padding:0 0 15px;border-radius:15px;display:flex;flex-direction:column;gap:10px}.card>*:not(.media){margin:0 15px}.media{width:100%;aspect-ratio:1.38;background:#c3d7f7;display:grid;place-items:center;overflow:hidden}.media img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}.card strong{font-size:17px;line-height:1.28;overflow-wrap:anywhere}.card small,.label{color:#1f589d}.card em{font-size:13px;color:#657087;margin-top:auto!important;font-style:normal}.noimage{font:bold 22px ui-monospace,monospace;color:#435979;background:#e5eaf0}.card small{padding-top:4px}dialog{border:none;border-radius:18px;width:min(550px,94vw);color:inherit;padding:22px 26px;max-height:92dvh}dialog::backdrop{background:#0b1938a6}dialog form{justify-content:space-between;margin-bottom:12px}dialog img{max-width:100%;height:190px;display:block;margin:auto;border-radius:10px}dialog code{display:block;padding:10px;background:#f3f5fa;overflow-wrap:anywhere;border-radius:6px;font-size:13px}a{color:#1a4d95}li{font-size:14px;padding:3px 0}ul{padding-left:21px}p{overflow-wrap:anywhere}label{display:flex;align-items:center;gap:6px}label input{accent-color:#244bad;flex:none}label{white-space:nowrap}#empty{padding:40px 0;text-align:center}
+.toolbar{flex-wrap:wrap}.card .approved{color:#07644b}.historical{color:#8b391c!important}
+@media(max-width:620px){.toolbar select{flex:1 1 135px;min-width:0}.actions{flex-wrap:wrap}}
 </style>
 <header><div><strong><b>JX</b> JAX STUDIO</strong><span>Production library &nbsp; / &nbsp; Original story toolkit</span></div>
 <div><h1>Asset library</h1></div><div><p>Find a prop, inspect its source, or revisit a shot before building something new.</p></div></header>
 <main><div class="toolbar"><input id="search" type="search" aria-label="Search library" placeholder="Search props, poses, shots or IDs…">
-<select id="category" aria-label="Category"><option value="">All categories</option></select><select id="episode" aria-label="Episode"><option value="">All episodes</option></select><button id="reset">Reset</button></div>
+<select id="collection" aria-label="Collection"><option value="">Current library</option><option value="approved">AI1 · Approved looks</option><option>AI1</option><option>AI2</option><option>AI3</option><option value="historical">Historical only</option></select><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="episode" aria-label="Episode"><option value="">All episodes</option></select><button id="reset">Reset</button></div>
 <div class="actions"><output id="count" aria-live="polite"></output><label><input id="visual" type="checkbox">With preview</label></div>
 <section id="grid" aria-label="Catalog results"></section><p id="empty" hidden>No items match. Try a different spelling or reset the filters.</p></main>
 <dialog id="detail"><form method="dialog"><span class="label">Asset details</span><button>Close</button></form><article id="info"></article></dialog>
@@ -23,15 +25,21 @@ const episodes=r=>[...new Set(r.uses.map(u=>u.episode))];
 function options(id,values){for(let v of [...new Set(values)].sort())el(id).add(new Option(id==='episode'?ep(v):v,v))}
 options('category',rows.map(r=>r.category));options('episode',rows.flatMap(episodes));
 function preview(r){let im=node('img');im.src=r.image;im.alt=title(r);im.loading='lazy';return im}
+const historical=r=>r.historical||r.appearance==='legacy';
+const badge=r=>historical(r)?'Historical only':r.appearance==='approved'?'AI1 · Approved '+(r.outfit?'outfit':'look'):r.collection?r.collection+' · '+r.category:r.category;
 function show(r){
  let d=el('info');d.replaceChildren();
  if(r.image)d.append(preview(r));
- d.append(node('small',r.category),node('h2',title(r)),node('p',r.notes),node('code','python studio/catalog.py resolve '+r.name));
+ d.append(node('small',badge(r)),node('h2',title(r)),node('p',r.notes),node('code','python studio/catalog.py resolve '+r.name));
  const links=node('p');
- for(let [label,path] of [['Source · '+r.entry,r.source],[r.role?'Texture':'Model',r.file],['Motion',r.data],['Study plan',r.plan],['Study guide',r.study||r.role?'studio/library/jax20/README.md':null]]){
+ for(let [label,path] of [['Source · '+r.entry,r.source],[r.role||r.outfit?'Texture':'Model',r.file],['Motion',r.data],['Study plan',r.plan],['Study guide',r.collection?'studio/library/jax20/README.md':null]]){
   if(!path)continue;let a=node('a',label);a.href=source+path;a.target='_blank';a.rel='noopener noreferrer';links.append(a,'  ')
  }
  d.append(links,node('code',r.id));
+ if(r.outfit){
+  let download=node('a','Save original AI1 texture · PNG');
+  download.href=r.image;download.download=r.outfit+'.png';d.append(download);
+ }
  if(r.aliases)d.append(node('p','Also indexed as '+r.aliases.join(', ')));
  if(r.license)d.append(node('p',r.license));
  d.append(node('h3','Recorded use'));
@@ -39,23 +47,29 @@ function show(r){
  let list=node('ul');
  for(let u of r.uses){
   let label=u.kind==='shot'?u.shot.replaceAll('_',' ')+' · frames '+u.frames[0]+'–'+(u.frames[1]-1):'sample frames '+u.frames.join(', ');
-  list.append(node('li',ep(u.episode)+' · '+label))
+  list.append(node('li',ep(u.episode)+(u.rejected?' · Rejected cut':'')+' · '+label))
  }
  d.append(list);el('detail').showModal();el('detail').scrollTop=0
 }
 function render(){
  let q=el('search').value.toLowerCase().replaceAll('_',' ').trim().split(/\s+/),c=el('category').value,e=el('episode').value,grid=el('grid');grid.replaceChildren();
+ let pool=el('collection').value, key=el('search').value.trim().toLowerCase();
+ if(key.startsWith('jax20_')) q=[];
  for(let r of rows){
+  if(historical(r)!==(pool==='historical'))continue;
+  if(key.startsWith('jax20_')&&!r.name.startsWith(key))continue;
+  if(pool==='approved'&&r.appearance!=='approved')continue;
+  if(pool.startsWith('AI')&&r.collection!==pool)continue;
   if(c&&r.category!==c||e&&!episodes(r).includes(e)||el('visual').checked&&!r.image)continue;
-  let text=[title(r),r.name,r.id,r.category,r.notes,r.entry,r.source,r.performer,r.aliases,...r.uses.map(u=>u.shot)].join(' ').toLowerCase().replaceAll('_',' ');
+  let text=[title(r),r.name,r.id,r.category,r.collection,r.appearance,r.notes,r.entry,r.source,r.performer,r.aliases,...r.uses.map(u=>u.shot)].join(' ').toLowerCase().replaceAll('_',' ');
   if(!q.every(k=>text.includes(k)))continue;
   let card=node('button',undefined,'card'),media=node('span',undefined,'media');
   if(r.image)media.append(preview(r));else{media.classList.add('noimage');media.textContent=r.category.toUpperCase()}
-  card.append(media,node('small',r.category),node('strong',title(r)),node('em',episodes(r).map(ep).join(' · ')||'No recorded use'));
+  card.append(media,node('small',badge(r),historical(r)?'historical':r.appearance),node('strong',title(r)),node('em',episodes(r).map(id=>ep(id)+(r.uses.some(u=>u.episode===id&&u.rejected)?' (rejected)':'')).join(' · ')||'No recorded use'));
   card.onclick=()=>show(r);grid.append(card)
  }
  el('empty').hidden=grid.children.length>0;el('count').textContent=grid.children.length+' of '+rows.length+' assets'
 }
-for(let id of ['search','category','episode','visual'])el(id).oninput=render;
-el('reset').onclick=()=>{for(let id of ['search','category','episode'])el(id).value='';el('visual').checked=false;render()};render()
+for(let id of ['search','collection','category','episode','visual'])el(id).oninput=render;
+el('reset').onclick=()=>{for(let id of ['search','collection','category','episode'])el(id).value='';el('visual').checked=false;render()};render()
 </script></html>
