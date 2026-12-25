@@ -1,0 +1,108 @@
+{
+  "episode": "ep09",
+  "renderer": "render09",
+  "mix": "mix09",
+  "checker": "check_ep09",
+  "routes": "check_routes09",
+  "contacts": [
+    0,
+    6,
+    12,
+    19,
+    28,
+    47,
+    205,
+    305,
+    368,
+    414,
+    422,
+    506,
+    511,
+    544,
+    548,
+    551,
+    777,
+    785,
+    853,
+    882,
+    923,
+    1010,
+    1016,
+    1050,
+    1051
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        120
+      ],
+      "set": "location"
+    },
+    "wave": {
+      "frames": [
+        120,
+        267
+      ],
+      "set": "location"
+    },
+    "refusal": {
+      "frames": [
+        267,
+        394
+      ],
+      "set": "location"
+    },
+    "rescue": {
+      "frames": [
+        394,
+        525
+      ],
+      "set": "location"
+    },
+    "chime": {
+      "frames": [
+        525,
+        600
+      ],
+      "set": "location"
+    },
+    "replay": {
+      "frames": [
+        600,
+        810
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        810,
+        882
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        882,
+        924
+      ],
+      "set": "location"
+    },
+    "pair": {
+      "frames": [
+        924,
+        1074
+      ],
+      "set": "location"
+    }
+  }
+}

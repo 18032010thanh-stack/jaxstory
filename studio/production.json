@@ -986,6 +986,152 @@
           "seal": "89d5ef290c17cea74feef9ddb1bd4646c039533a87a485e739c2ffececbe6dfa"
         }
       ]
+    },
+    {
+      "episode": "ep09",
+      "id": "7dfd5aef8aa551a955bc55d0d14321d3",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Dad, Your Turn",
+            "premise": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor. Jax retrieves their childhood photo and ties the hesitant cleaner\u2019s tie himself.",
+            "seconds": 37,
+            "hook": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor.",
+            "beats": [
+              "0s Force Jax off the photo mark. Mimi mocks the cleaner.",
+              "5s Retrieve DAD + ME while the cart moves back.",
+              "11s Finish cleaning, check sleeve, hand over tie.",
+              "21s Wait for nod, expose. Ben joins the remake.",
+              "31s Match old portrait to present adjustment."
+            ],
+            "ending": "The badge stays visible as the boy adjusts Dad\u2019s collar in the new photo.",
+            "difference": "Jax retrieves their childhood photo and ties the hesitant cleaner\u2019s tie himself.",
+            "cost": "Existing stage. Prioritize Match DAD + ME, the hair, the tie and the badge in the two portraits.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Family day at the school photo station. Jax has a booking, Dad cleans the hall and the rivals want the marked spot.",
+                  "goal": "Jax wants a picture with his father in his work clothes.",
+                  "cue": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor.",
+                  "response": "Jax retrieves their childhood photo and ties the hesitant cleaner\u2019s tie himself.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "Family day at the school photo station. Jax has a booking, Dad cleans the hall and the rivals want the marked spot.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Jax wants a picture with his father in his work clothes.",
+                  "response": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "Family day at the school photo station. Jax has a booking, Dad cleans the hall and the rivals want the marked spot.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Jax wants a picture with his father in his work clothes.",
+                  "response": "Ziggy shoves Jax off the photo mark while Mimi mocks the janitor.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "Family day at the school photo station. Jax has a booking, Dad cleans the hall and the rivals want the marked spot.",
+              "cause": "Jax retrieves their childhood photo and ties the hesitant cleaner\u2019s tie himself.",
+              "subscription": "Ben sees the matched photos and joins the next family portrait challenge.",
+              "without_ending": "Jax wants a picture with his father in his work clothes.",
+              "push_by": "Ziggy"
+            },
+            "risk": "The janitor might read as a passerby.",
+            "test": "Match DAD + ME, the hair, the tie and the badge in the two portraits.",
+            "fallback": "Hold the old photo longer and cut directly to the real collar."
+          },
+          {
+            "title": "One Missing Domino",
+            "premise": "Mimi shoves Jax into the first tile and Ziggy steals the last domino. Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
+            "seconds": 32,
+            "hook": "Mimi shoves Jax into the first tile and Ziggy steals the last domino.",
+            "beats": [
+              "0s Push Jax, contact the first tile, b steals red.",
+              "4s Trace the curve back to the silent bell.",
+              "10s Ask, spot the identical spare, insert and clear.",
+              "20s Review slow rescue, open B2 and follow next challenge.",
+              "27s Young guest fills gap on purpose."
+            ],
+            "ending": "A child places the missing tile on the next run.",
+            "difference": "Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
+            "cost": "Existing stage. Prioritize Check the elbow, theft, hidden red tile and bell contact against the wide path.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "A school demonstration with a public domino table and a tray of sample tiles.",
+                  "goal": "Keep the chain moving until the bell rings.",
+                  "cue": "Mimi shoves Jax into the first tile and Ziggy steals the last domino.",
+                  "response": "Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Mimi": {
+                  "presence": "A school demonstration with a public domino table and a tray of sample tiles.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Keep the chain moving until the bell rings.",
+                  "response": "Mimi shoves Jax into the first tile and Ziggy steals the last domino.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "A school demonstration with a public domino table and a tray of sample tiles.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Keep the chain moving until the bell rings.",
+                  "response": "Mimi shoves Jax into the first tile and Ziggy steals the last domino.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "A school demonstration with a public domino table and a tray of sample tiles.",
+              "cause": "Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
+              "subscription": "Theo replays the rescue and follows for the two-bell challenge.",
+              "without_ending": "Keep the chain moving until the bell rings.",
+              "push_by": "Mimi"
+            },
+            "risk": "Viewers could mistake a planned gap for a cheating cut.",
+            "test": "Check the elbow, theft, hidden red tile and bell contact against the wide path.",
+            "fallback": "Cut from the empty slot to the replacement and show the hammer in profile."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner selected the V2 stories in sequence. First payoff: The badge stays visible as the boy adjusts Dad\u2019s collar in the new photo."
+      },
+      "library": "8497dc90e5c3ad9331dbbdea47ccfd1dadeba0e9ca90fd7ba4c0b8a292ce3a87",
+      "base": "2a4341db909efd02c36c22fe2cdaf3a09fba0956",
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S02 is assigned to EP09.",
+          "step": "ideas",
+          "previous": "6961132d9b797ba097b431e7cb4f6600eb5a4bceb03e10240e5baec6e68dc53c",
+          "seal": "341bf7ce92f19e9fe07f04d7a61d9b11783fa5c99fc2af52fe71a6742867576d"
+        },
+        {
+          "plan": "ecc92148adef10ab4eff4d544bdc3cfb8296e9cf436c93246c2566ce9f582444",
+          "critical": [
+            "shove",
+            "wave",
+            "refusal",
+            "rescue",
+            "chime",
+            "replay",
+            "return_posts",
+            "audience",
+            "pair"
+          ],
+          "staging": "A school demonstration with a public domino table and a tray of sample tiles. Viewers could mistake a planned gap for a cheating cut. Check the elbow, theft, hidden red tile and bell contact against the wide path. Cut from the empty slot to the replacement and show the hammer in profile.",
+          "reuse": "jax20_s02_domino_workshop with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "step": "prepare",
+          "previous": "ac642c13a6ae53d7f2f1d75bcc77a4f766d93b9ae3da21995eaa89d1098e9234",
+          "seal": "95e49565ceda656f2a032975edf042bf1883887bc2ff5749c1193bfcc0b62ded"
+        }
+      ],
+      "from_pair": "ep08"
     }
   ]
 }

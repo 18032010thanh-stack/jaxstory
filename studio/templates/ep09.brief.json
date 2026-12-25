@@ -1,0 +1,184 @@
+{
+  "episode": "ep09",
+  "premise": "Mimi shoves Jax into the first tile and Ziggy steals the last domino. Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 120,
+      "action": "Mimi shoves Jax into the first tile and Ziggy steals the last domino.",
+      "camera": "Strike and pickup in one field.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        12,
+        19,
+        28,
+        47
+      ]
+    },
+    {
+      "name": "wave",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 147,
+      "action": "Trace the curve back to the silent bell.",
+      "camera": "Both ends below the turn.",
+      "sound": "Sync wave to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_domino_fall"
+      ],
+      "contacts": [
+        85
+      ]
+    },
+    {
+      "name": "refusal",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 127,
+      "action": "Trace the curve back to the silent bell.",
+      "camera": "Show denied request before reveal.",
+      "sound": "Sync refusal to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_domino_tile"
+      ],
+      "contacts": [
+        38,
+        101
+      ]
+    },
+    {
+      "name": "rescue",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 131,
+      "action": "Ask, spot the identical spare, insert and clear.",
+      "camera": "Show both faces above the return, rotate the visible hand out and leave the offset bell clear.",
+      "sound": "Sync rescue to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_domino_tile",
+        "jax20_domino_fall"
+      ],
+      "contacts": [
+        20,
+        28,
+        112,
+        117
+      ]
+    },
+    {
+      "name": "chime",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 75,
+      "action": "Ask, spot the identical spare, insert and clear.",
+      "camera": "Separate striker and housing.",
+      "sound": "Sync chime to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_domino_fall"
+      ],
+      "contacts": [
+        19,
+        23,
+        26
+      ]
+    },
+    {
+      "name": "replay",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 210,
+      "action": "Review slow rescue, open B2 and follow next challenge.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Sync replay to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop"
+      ],
+      "contacts": [
+        177,
+        185
+      ],
+      "phone_taps": [
+        177
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 72,
+      "action": "Theo replays the rescue and follows for the two-bell challenge.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        43
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "Theo replays the rescue and follows for the two-bell challenge.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "pair",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 150,
+      "action": "A child places the missing tile on the next run.",
+      "camera": "Leave the tray, child and second bell in frame.",
+      "sound": "Sync pair to the action track",
+      "assets": [
+        "jax20_s02_domino_workshop",
+        "jax20_domino_tile"
+      ],
+      "contacts": [
+        86,
+        92,
+        126,
+        127
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Mimi shoves Jax into the first tile and Ziggy steals the last domino."
+    },
+    "BUG_048": {
+      "shot": "pair",
+      "test": "Check the elbow, theft, hidden red tile and bell contact against the wide path. Check the final state and its relation to Keep the chain moving until the bell rings."
+    },
+    "BUG_046": {
+      "shot": "replay",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}
