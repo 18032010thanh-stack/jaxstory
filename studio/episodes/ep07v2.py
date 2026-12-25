@@ -12,7 +12,7 @@ def push(f):
 
 def chair_center(f):
     t=between(f,49,75)
-    return .06+2.23*t,-.27-1.06*t
+    return .06+2.42*t,.88-1.91*t
 
 def held_meal(base,t):
     box(base@T(0,.05,0),2.98,.1,1.47,'187d97')
@@ -26,8 +26,8 @@ def held_meal(base,t):
 
 def lunch_line(f,u):
     room07()
-    desk(.06,1.79)
-    tray(T(1.18,2.52,1.92))
+    desk(.06,3.12)
+    tray(T(1.18,2.52,3.4))
     x,z=chair_center(f)
     chair(x,z)
     # The hand travels with the chair back after contact.
@@ -36,9 +36,9 @@ def lunch_line(f,u):
     actor('a',a,'laugh' if f>52 else 'smile',turn=-28+36*pull-43*between(f,67,79),
           nod=11+6*sin(.3*f),sit=False,arm_pose={1:limb(a,1,21+49*pull,10)},leg=18*sin(f*.32)*sin(pi*between(f,49,75)))
     withdraw=between(f,8,29)
-    b=T(1.34-1.10*between(f,0,8)+3.35*withdraw,3,1.57-1.47*withdraw)@Y(-70+31*withdraw)
-    arm=limb(b,0,88-56*withdraw,-15+12*withdraw)
-    actor('b',b,'laugh' if f>5 else 'smile',turn=32-27*withdraw,nod=6*sin(.38*f),sit=False,
+    b=T(2.17-1.1*between(f,0,8)+2.63*withdraw,3,1.09-1.17*withdraw)@Y(-35+5*withdraw)
+    arm=limb(b,0,88-56*withdraw,-50+47*withdraw)
+    actor('b',b,'laugh' if f>5 else 'smile',turn=2-7*withdraw,nod=6*sin(.38*f),sit=False,
           arm_pose={0:arm},arms=(0,19+37*withdraw),leg=13*sin(f*.31)*(1-withdraw))
     jx,roll=push(f)
     j=T(jx,3-.18*sin(pi*between(f,0,27)),.38)@Z(roll)
@@ -123,71 +123,117 @@ def chip(d,x,y,w,h,color,label,size,ink='white'):
     d.rounded_rectangle((x,y,x+w,y+h),h//2,color)
     d.text((x+w/2,y+h/2-2),label,anchor='mm',font=font(size),fill=ink)
 
+def heart(d,x,y,r,col):
+    d.ellipse((x-r,y-r*.75,x+.04*r,y+.27*r),col)
+    d.ellipse((x-.04*r,y-r*.75,x+r,y+.27*r),col)
+    d.polygon([(x-r*.94,y-.02*r),(x+r*.94,y-.02*r),(x,y+r)],col)
+
+@lru_cache(None)
+def shade():
+    a=np.arange(1040)
+    opacity=np.clip(1-a/196,0,1)*157+np.clip((a-552)/440,0,1)*173
+    g=Image.new('RGBA',(540,1040),(12,9,22))
+    g.putalpha(Image.fromarray(np.repeat(opacity[:,None],540,axis=1).astype('uint8')))
+    return g
+
 def live(f):
-    """540 by 1040 live player with separate sender, host and viewer states."""
+    """Edge-to-edge phone feed. Viewer and host see different controls."""
     src=Image.fromarray(meal_feed(f))
-    pic=Image.new('RGB',(540,1040),'#101622')
-    d=ImageDraw.Draw(pic)
+    pic=src.resize((540,1040),Image.Resampling.BILINEAR)
+    pic=Image.alpha_composite(pic.convert('RGBA'),shade()).convert('RGB')
+    d=ImageDraw.Draw(pic,'RGBA')
+    glass=(17,14,28,102)
     def txt(x,y,s,size,ink='white',bold=True,where='lm'):
-        d.text((x,y),s,anchor=where,font=font(size,bold),fill=ink)
-    txt(30,27,'12:15',19)
-    txt(508,27,'5G    86%',18,where='rm')
-    pic.paste(src.crop((0,427,1080,1479)).resize((540,526)),(0,54))
-    chip(d,18,69,108,45,'#ea2046','LIVE',25)
-    count='1' if f<644 else '148' if f<697 else '12.8K' if f<750 else '281K'
-    chip(d,134,69,160,45,'#1b2435',count+' watching',17)
-    avatar(pic,'Jax',56,640,38)
-    txt(110,624,'Jax',30)
-    txt(110,660,'Lunch together' if f>=418 else 'Lunch alone',19,'#c0cddd',False)
+        d.text((x,y),s,anchor=where,font=font(size,bold),fill=ink,
+               stroke_width=1,stroke_fill=(22,16,29,95))
+    def face(name,x,y,r):
+        d.ellipse((x-r-2,y-r-2,x+r+2,y+r+2),'white')
+        avatar(pic,name,x,y,r)
     host=325<=f<418
-    ok=621<=f<644 or 682<=f<697 or f>=734
-    if f>=750:
-        chip(d,312,609,209,62,'#273750','Live stats',24)
-    elif host:
-        chip(d,318,611,194,58,'#303847','End stream',22)
-    else:
-        chip(d,312,609,209,62,'#185d56' if ok else '#f12848','Subscribed' if ok else 'Subscribe',24)
-    d.line((0,694,540,694),'#343f50',2)
-    txt(25,732,'Live chat' if f<750 else 'Channel',28)
-    txt(491,732,'×',37)
+    following=621<=f<644 or 682<=f<697 or f>=734
+    txt(31,21,'12:15',16)
+    txt(502,21,'5G   86%',16,where='rm')
+    d.rounded_rectangle((12,49,280,115),32,glass)
+    face('Jax',46,82,27)
+    txt(85,69,'Jax',23)
+    heart(d,93,98,7,'white')
+    likes=str(max(0,(f-320)//28)) if f<644 else '1.2K' if f<697 else '49.7K' if f<750 else '892K'
+    txt(106,98,likes,15)
+    if host:chip(d,173,59,93,46,'#fc2155','LIVE',20)
+    elif following:chip(d,165,59,107,46,glass,'Following',17)
+    else:chip(d,157,58,115,48,'#fe2757','+ Follow',21)
+    count='1' if f<644 else '148' if f<697 else '12.8K' if f<750 else '281K'
+    if f>=644:face('Theo',309,80,18)
+    face('Ben',337,80,18)
+    d.rounded_rectangle((363,58,448,103),22,glass)
+    txt(406,80,count,18,where='mm')
+    d.ellipse((456,67,481,92),outline='white',width=2)
+    d.line([(462,78),(468,84),(475,78)],'white',2)
+    for s in (-1,1):d.line([(497,80+11*s),(519,80-11*s)],'white',3)
+    chip(d,14,128,141,34,glass,'Lunch club',18)
+    chip(d,365,128,158,34,glass,'Daily ranking',16)
+    for i in range(6 if f>=644 else 2 if f>=420 else 0):
+        age=((f+i*13)%67)/67
+        x=487+sin(age*7+i*3)*19
+        heart(d,x,919-age*389,10+age*10,[(255,55,99),(255,126,182),(245,62,123)][i%3]+(int(249*(1-age**2)),))
+    def message(name,y,line,icon='Ben',big=False):
+        face(icon,50,y+14,27 if big else 22)
+        txt(91,y-9,name,25 if big else 20,'#cce8ff')
+        txt(91,y+32,line,36 if big else 27)
     if f<LOAD:
-        if f>=331:
-            y=811+int(68*(1-between(f,331,339)))
-            name,comment=('Ben','I eat alone too.') if f<644 else ('Ben','Back for lunch!') if f<697 else ('Theo','Can we join you?')
-            d.rounded_rectangle((14,y-42,526,y+97),19,'#202c40')
-            avatar(pic,name,77,y+18,43)
-            txt(144,y-7,name,25,'#6addff')
-            txt(144,y+46,comment,37 if len(comment)<16 else 34)
-        elif 293<=f<300:
-            avatar(pic,'Ben',72,849,39)
-            txt(135,818,'Ben',24,'#79ddeb')
-            txt(135,865,'I eat alone too.',37)
-        else:txt(28,833,'Welcome to live chat!',26,'#a9b8ce',False)
-        line='Chat...' if f<266 or f>=293 else 'I eat alone too.'[:max(1,int((f-264)*.85))]
-        if 720<=f<750:
-            avatar(pic,'Jax',52,976,27)
-            txt(95,976,'Everyone’s welcome!',30,'#80ffe1')
-            return pic
-        d.rounded_rectangle((18,948,458,1020),34,'#263246')
-        txt(42,982,line,26,'#eff5ff',False)
-        d.polygon(((476,957),(526,982),(476,1008),(485,982)),'#57c7ff')
+        if f<384:
+            txt(30,708,'Ben joined',23,'#e2e7f1',False)
+            if 293<=f<300 or f>=331:
+                message('Ben',827+int(55*(1-between(f,330,338))) if f>=331 else 827,'I eat alone too.',big=True)
+        elif f<644:
+            message('Ben',746,'I eat alone too.')
+            message('Jax   •   Host',857,'Sit with me, Ben!','Jax')
+        elif f<697:
+            txt(27,684,'Theo joined',21,'#e5e6ed',False)
+            message('Ben',768,'Back for lunch!')
+            if f>660:message('Theo',862,'That looks good!','Theo')
+        else:
+            message('Theo',759,'Can we join you?','Theo')
+            if f>=716:message('Jax   •   Host',855,'Everyone’s welcome!','Jax')
     else:
         n,pct=screens(f)
         if f<REVEAL:
-            avatar(pic,'Ben',62,864,35)
-            avatar(pic,'Theo',116,864,35)
-            avatar(pic,'Jax',170,864,35)
-            txt(239,864,'Lunch club',31,'#80ffe1')
-            for rad in range(172,132,-4):
-                glow=int((172-rad)*3.8)
-                d.ellipse((270-rad,390-rad,270+rad,390+rad),outline=(glow//3,glow,85+glow),width=5)
-            d.ellipse((132,252,408,528),fill='#142442',outline='#78e6ff',width=6)
-            d.arc((147,267,393,513),-90,-90+pct*3.6,fill='#ff385b',width=13)
-            txt(270,391,f'{pct}%',69,where='mm')
+            # Preserve the live picture, with the pointer below the ring.
+            for i in range(14,0,-1):
+                r=134+i*2
+                d.ellipse((270-r,518-r,270+r,518+r),outline=(29,251,238,155-10*i),width=4)
+            d.ellipse((136,384,404,652),fill=(12,12,22,188),outline='#abfff8',width=5)
+            d.arc((148,396,392,640),-90,-90+3.6*pct,fill='#ff255a',width=12)
+            txt(270,517,str(pct)+'%',70,where='mm')
+            txt(32,864,'Ben liked the LIVE',23)
         else:
-            d.rounded_rectangle((12,696,528,984),36,'#1d354e',outline='#55def0',width=4)
-            txt(270,789,format(n,','),76,where='mm')
-            txt(270,896,'Subscribers',44,'#92f4ff',where='mm')
+            d.rounded_rectangle((26,660,514,884),41,(16,13,30,180),outline='#7efded',width=3)
+            txt(270,736,format(n,','),77,where='mm')
+            txt(270,824,'Subscribers',40,'#c8fff6',where='mm')
+    # Input, co-host, rose, gift and share attached to the bottom safe area.
+    typing=266<=f<293
+    d.rounded_rectangle((14,938,304,1004),33,(10,12,20,120))
+    line='I eat alone too.'[:max(1,int((f-264)*.85))]+'|' if typing else 'Add comment...'
+    txt(34,971,line,24,'white',False)
+    if typing:
+        d.polygon([(264,953),(297,971),(264,987),(270,972)],'#70ffff')
+    else:
+        d.ellipse((259,956,289,986),outline='white',width=2)
+        for x in (269,279):d.ellipse((x-1,965,x+1,968),'white')
+        d.arc((266,963,282,979),20,160,'white',2)
+    for x,c in ((328,'#fa1662'),(345,'#44f7ef')):
+        d.ellipse((x-7,954,x+7,968),c)
+        d.rounded_rectangle((x-11,970,x+11,986),7,c)
+    d.line((398,954,382,992),'#56df76',5)
+    d.ellipse((373,965,391,973),'#74ec6d')
+    d.ellipse((384,949,408,970),'#ff1451')
+    d.arc((389,952,407,964),0,240,'#ff90b4',3)
+    d.rounded_rectangle((426,961,461,989),5,'#fd1762')
+    d.rectangle((423,957,464,966),'#ff759c')
+    d.rectangle((441,957,447,989),'#fff899')
+    for v in (-1,1):d.ellipse((438+v*7,946,450+v*7,959),outline='#ffed95',width=3)
+    d.polygon([(477,980),(487,963),(502,960),(502,950),(524,969),(502,985),(502,976),(490,975)],'white')
+    d.rounded_rectangle((179,1020,361,1025),3,'white')
     return pic
 
 def player(f,u):
@@ -195,11 +241,11 @@ def player(f,u):
     # Move in from a real handset to the live view. Keep the host and sender distinct.
     scale=1.03+.08*u if f<300 else 1.02+.075*u
     if f>=LOAD:scale=1.04+.04*between(f,750,882)+.003*sin(f*.09)
-    if 325<=f<384:scale=1.02+.11*u
+    if 325<=f<384:scale=1.02+.045*u
     w=int(880*scale)
     h=round(w*1040/540)
     dx=(1080-w)//2
-    dy=(1920-h)//2-int(90*u if 325<=f<384 else 0)
+    dy=(1920-h)//2-int(20*u if 325<=f<384 else 0)
     bg=Image.new('RGB',(1080,1920),'#985337' if f<300 or 556<=f<644 else '#dca675')
     d=ImageDraw.Draw(bg)
     for i in range(18):
@@ -228,9 +274,9 @@ def contact_phone(f,u):
         camera((.24,3.86,3.07),2.04-.47*u,200,7,0,.93)
     else:
         t=between(f,605,621)-between(f,622,632)
-        a=limb(m,0,95,47*t,.12+1.45*t)
+        a=limb(m,0,127,60*t,.26+1.76*t)
         actor('k',m,'smile',nod=8,arm_pose={0:a},arms=(0,75))
-        camera((.14,3.6,3.07),1.48-.23*u,172,8,0,.83)
+        camera((.14,3.72,3.07),1.53-.19*u,177,9,0,.83)
 
 def ben(f,u):
     kitchen()
@@ -346,7 +392,7 @@ def frame(f):
     elif 234<=f<266 or 524<=f<556:ben(f,u)
     elif 266<=f<300 or 325<=f<384 or 644<=f<885:return player(f,u)
     elif f<418:solo(f,u)
-    elif f<524:return meal_feed(f)
+    elif f<524:return np.array(live(f).resize((1080,1920),Image.Resampling.LANCZOS))
     elif f<644:contact_phone(f,u)
     elif f<945:welcome(f,u)
     else:banquet(f,u)
