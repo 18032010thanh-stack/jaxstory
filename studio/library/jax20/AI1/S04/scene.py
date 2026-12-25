@@ -46,8 +46,8 @@ def pack(m,q):
     return pt(z,0,-.144,.111)
 
 def booth(f):
-    box(T(0,-.11,0),31,.22,28,'4a4258')
-    box(T(0,4,-5),30,8,.2,'21243a')
+    box(T(0,-.11,0),90,.22,82,'4a4258')
+    box(T(0,6,-5),80,40,.2,'21243a')
     for i in range(-10,11):
         box(T(i*.92,4,-4.67),.85,7.7,.27,'332942' if i%2 else '392f4a')
     for s in (-1,1):
@@ -155,6 +155,9 @@ def studio(f, *, clean=True):
 def compose(frame,camera_id='auto', *, clean=True):
     f=frame
     view(__file__,f,camera_id)
+    if f<32:camera((.03,3.4,0),9.5,-51,38,0,.72)
+    elif f<122:camera((.15,3.5,.3),14,-17,16,0,.62)
+    elif 600<=f<669:camera((-1.76,4.3,-2.4),8.9,0,6,0,.69)
     if 600<=f<780:
         booth(f)
         film(T(-1.94,5.62,-4.17),loop(f),False)
