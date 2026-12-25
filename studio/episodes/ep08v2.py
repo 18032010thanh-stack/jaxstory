@@ -127,7 +127,7 @@ def opening(f):
     print_card(skidding(f))
     if f<52:
         shake=3.2*sin(f*.93)*exp(-f*.15)
-        lens(f,(.07-2.82*t(f,3,34),3.07-.94*t(f,1,26),.6),9.67-3.66*t(f,8,37),5+9*t(f,6,29),5,shake)
+        lens(f,(.07-2.82*t(f,3,34),3.07-.94*t(f,1,26),.6+.54*t(f,10,27)),9.67-3.09*t(f,8,37),5+29*t(f,4,25),5+6*t(f,9,26),shake)
     else:
         k=t(f,52,90)
         cleaning_cart(T(-7,0,-2.25))
@@ -141,7 +141,7 @@ def pin(f):
     lower=t(f,97,111)
     shoe=T(1.98-.94*lower,3.05+.35*sin(pi*lower),2.97)@Y(-18)
     j=T(-3.01,3.05-1.51*t(f,96,109),2.27)@Y(25)@X(24*t(f,96,111))
-    hand=mix([-1.65,1.67,3.48],[-.69,.15,3.32],t(f,96,114)-.42*t(f,115,129))
+    hand=mix([-1.65,1.67,3.48],[-.69,.15,3.32],t(f,96,114)-.42*pulse(f,115,122,123,131))
     person('j',j,'sad',pt(q,0,0,0),{1:hand},kneel=T(-3,.05,2.36))
     person('a',shoe,'cool',hand,leg=-24*sin(pi*lower))
     print_card(q)
@@ -190,10 +190,14 @@ def prank(f):
     if f<206:
         # Ziggy steps in from camera right with the back of his phone facing us.
         k=t(f,183,198)
-        m=T(6.3-2.31*k,2.78,4.29)@Y(-127)
+        m=T(6.3-2.87*k,2.62,4.28)@Y(-122)
         if f>=184:
-            person('b',m,'cool',arms=(86,81))
-            studio_phone(m@T(.53,.71,1.94),mode='off',w=1.04)
+            device=m@T(1.17,.29,1.82)@Y(100)
+            person('b',m,'cool',hands={1:pt(device,.52,-.3,.1)},arms=(15,81))
+            view=Image.new('RGB',(500,900),'#152433')
+            view.paste(pictures()['mock'].resize((500,445)),(0,212))
+            ImageDraw.Draw(view).ellipse((195,710,305,820),fill='#ff3456',outline='white',width=10)
+            phone(device,'bully_lens',view,1.08)
     lens(f,(0,3.23,1.01),7.65-.6*t(f,166,203),-8,6)
 
 def stats(f):
@@ -275,7 +279,7 @@ def family_pose(f):
     cross=t(f,557,582)
     stop=t(f,579,605)
     dadx=-1.79-1.22*back
-    dadx+=1.46*stop
+    dadx+=1.46*stop+.16*pulse(f,640,650,660,668)
     d=place(dadx,-.13,-38+48*walk-41*back+41*stop,back*(1-stop)*sin(.32*f))
     x=5.34-3.42*walk-1.22*back-7.71*cross+8.71*t(f,586,608)
     z=.09+3.22*sin(pi*u(f,554,610))
@@ -299,11 +303,11 @@ def reconcile(f):
     dhand=mix(pt(d,1.5,-.79,.54),linked,clasp)
     dhand=mix(dhand,badge_pos,hide)
     dhand=mix(dhand,linked,clear)
-    dhand=mix(dhand,pt(j,-.74,2.59,-.19),pat)
+    dhand=mix(dhand,pt(j,-.82,2.24,-.19),pat)
     jf=mix(pt(j,-1.49,-.76,.45),linked,clasp)
     jf=mix(jf,card+[-.78,0,0],show)
     jf=mix(jf,pt(j,-2.92,.35,.22),pulse(f,569,582,591,602))
-    jf=mix(jf,dhand+[.32,.03,.28],approach*(1-pat))
+    jf=mix(jf,dhand+[.32,.03,.28],approach*(1-t(f,640,650)))
     lookback=pulse(f,514,525,528,537)
     refuse=pulse(f,532,539,552,559)
     nod=17*sin(pi*u(f,652,665))
@@ -385,6 +389,9 @@ def group(f):
 def text_at(d,x,y,title,size,color='#1a2638',anchor='mm'):
     d.text((x,y),title,font=font(size),anchor=anchor,fill=color)
 
+def family_mom(m):
+    person('m',m,'happy',roll=-4,arms=(29,68))
+
 @lru_cache(None)
 def pictures():
     # Render the actual cast for the small childhood keepsake and in-world posts.
@@ -411,7 +418,8 @@ def pictures():
             camera((0,3,.1),6.48,0,4)
         else:
             dad=kind=='garage'
-            person('lead_m' if dad else 'm',place(-1.4,0,6),'happy',roll=-4,arms=(29,68))
+            if dad:person('lead_m',place(-1.4,0,6),'happy',roll=-4,arms=(29,68))
+            else:family_mom(place(-1.4,0,6))
             person('k' if dad else 'lead_f',T(1.64,2.45,.33)@S(.79),'smile',roll=7)
             label(T(-1.39,2.98,.59),'GARAGE' if dad else 'DELIVERY',1.44,.37,TEAL)
             camera((0,3.39,0),7,0,3)
