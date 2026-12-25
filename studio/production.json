@@ -1514,6 +1514,28 @@
           "step": "prepare",
           "previous": "91e0da60188ed274753b697525e5240f6b38c548076cecb2d149cca214679049",
           "seal": "b97692acdd9cf864a652383cf0ac6f26507a27e756412eefb54a278efd5d55d4"
+        },
+        {
+          "picture": "3ef3dcc7eabe03f34bc98713c2ac97bedcb66f0f34258a7ffeff0dac11011bd1",
+          "runs": [
+            51834321503
+          ],
+          "shots": [
+            "audience",
+            "behind",
+            "guess",
+            "pitch",
+            "prank",
+            "return_posts",
+            "shove",
+            "take",
+            "teeth",
+            "zipper"
+          ],
+          "notes": "BUG_040 High angle reveals Mimi against the blue shoulder before Jax slides off the stool. BUG_048 The jaw closes with the slider, the question now clears Ben, the hand at playback and the last zip are distinct. BUG_046 The moving waveform and the next riddle precede the change to Following.",
+          "step": "preview",
+          "previous": "2c4fc213f8c72777bb8a22923baa2b39a46869fb263d476450494702d08448f9",
+          "seal": "9d7f4cd5c9b2e33a9ed900fdd79ceeab2a0a883ea56ecd016e37908a55ebbd3d"
         }
       ],
       "from_pair": "ep10"
