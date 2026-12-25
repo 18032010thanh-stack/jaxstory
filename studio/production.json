@@ -937,6 +937,31 @@
           "step": "prepare",
           "previous": "94806837c2fa963fb17feadc74588a529ed34e006a2fb98a36e7556ceba3f585",
           "seal": "11ec2378a45651161fb49c88ddfa607a5ff9bda605e280f0e72616e2d84df0ac"
+        },
+        {
+          "picture": "8b05e4b858ba8a753cd72284509c3ce9e9496c2d0fe47fd54ee6c92906b56866",
+          "runs": [
+            51831119516
+          ],
+          "shots": [
+            "audience",
+            "hesitation",
+            "invitation",
+            "mock",
+            "now",
+            "portrait",
+            "remake",
+            "retreat",
+            "return_posts",
+            "search",
+            "shove",
+            "then",
+            "tie"
+          ],
+          "notes": "BUG_040 The yellow sleeve contacts Jax in clear view at frame zero, photographer clear. BUG_046 The two photos and FOLLOW are visible and the fingertip changes the control to FOLLOWING. BUG_048 The old card and present pair match, with a tie over the janitor uniform and both faces turned to camera.",
+          "step": "preview",
+          "previous": "db271471f34ea800458dbf66aa9319bfef1951355f44ef233215a489c8f817f6",
+          "seal": "559948503c7030ab9c36a6746868bacf3a17ad851e3f23e912e4b87a22b2cdfc"
         }
       ]
     }
