@@ -1,0 +1,563 @@
+{
+  "episode": "ep07v2",
+  "premise": "After a shove and a stolen lunch seat, Jax welcomes a lonely live viewer. Other students bring their own tables to share his lunch.",
+  "sets": {
+    "school": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ],
+    "home": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "school",
+      "duration_frames": 23,
+      "action": "Ziggy shoves Jax at the lunch table",
+      "camera": "See the shoulder and seat",
+      "sound": "Sleeve hit and gasp",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy"
+      ],
+      "contacts": [
+        0,
+        3,
+        7,
+        12
+      ]
+    },
+    {
+      "name": "save",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 21,
+      "action": "Jax steadies a sliding lunch",
+      "camera": "Follow tray tilt",
+      "sound": "Dish rattle",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": [
+        1,
+        6,
+        14
+      ]
+    },
+    {
+      "name": "steal",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 36,
+      "action": "Mimi drags his chair away from the desk",
+      "camera": "High three shot",
+      "sound": "Chair scrape then a laugh",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy"
+      ],
+      "contacts": [
+        1,
+        7,
+        18,
+        31
+      ]
+    },
+    {
+      "name": "boast",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 30,
+      "action": "Ziggy thrusts his channel toward Jax",
+      "camera": "EP02 dashboard push",
+      "sound": "Short laugh",
+      "assets": [
+        "classroom",
+        "ziggy",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "flaunt",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 30,
+      "action": "Mimi shows hers too",
+      "camera": "Match on phone",
+      "sound": "Teasing laugh",
+      "assets": [
+        "classroom",
+        "mimi",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "zero",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 31,
+      "action": "The phone on Jax\u2019s tray says zero",
+      "camera": "Insert onto dashboard",
+      "sound": "Sad breath",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "hurt",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 31,
+      "action": "Jax fights tears",
+      "camera": "Hold his face",
+      "sound": "Sniff",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "alone",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 32,
+      "action": "Jax streams at a different table facing an empty chair",
+      "camera": "Look across the table",
+      "sound": "Quiet scoot",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "discover",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 32,
+      "action": "At home Ben sees a lunch stream",
+      "camera": "Kitchen with handset",
+      "sound": "Small sigh",
+      "assets": [
+        "kitchen",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "send",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 34,
+      "action": "He types and sends his comment",
+      "camera": "Ben phone insert",
+      "sound": "Key taps and send",
+      "assets": [
+        "kitchen",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone",
+        "live_lunch"
+      ],
+      "contacts": [
+        23,
+        27,
+        30
+      ]
+    },
+    {
+      "name": "alert",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 25,
+      "action": "Jax hears the incoming message and looks down",
+      "camera": "Eye line to stand",
+      "sound": "Chat alert",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "read",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 59,
+      "action": "Ben\u2019s portrait, name and comment arrive in the live chat",
+      "camera": "Jax phone close",
+      "sound": "Let text breathe",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone",
+        "live_lunch"
+      ],
+      "contacts": [
+        9,
+        15
+      ]
+    },
+    {
+      "name": "idea",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 34,
+      "action": "He looks up to the vacant place",
+      "camera": "Over chair",
+      "sound": "Inhale",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "offer",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 65,
+      "action": "Jax shares one sandwich with the lens",
+      "camera": "Broadcast table axis",
+      "sound": "Sliding plate",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "live_lunch"
+      ],
+      "contacts": [
+        30,
+        33,
+        43,
+        51
+      ]
+    },
+    {
+      "name": "raise_can",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 41,
+      "action": "Jax raises his drink into the broadcast",
+      "camera": "Push toward the can",
+      "sound": "Chuckle and can lift",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "live_lunch"
+      ],
+      "contacts": [
+        2,
+        7,
+        19
+      ]
+    },
+    {
+      "name": "excited",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 32,
+      "action": "Ben beams and raises his can",
+      "camera": "From behind his phone",
+      "sound": "Delighted gasp",
+      "assets": [
+        "kitchen",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone"
+      ],
+      "contacts": [
+        2,
+        19
+      ]
+    },
+    {
+      "name": "clink",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 44,
+      "action": "Ben touches the on-screen can with his own",
+      "camera": "Match to live display",
+      "sound": "Glass tap",
+      "assets": [
+        "kitchen",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone",
+        "live_lunch"
+      ],
+      "contacts": [
+        12,
+        16,
+        20,
+        29
+      ]
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 44,
+      "action": "Ben taps Subscribe on the stream",
+      "camera": "Stay with phone",
+      "sound": "Tap and confirmation",
+      "assets": [
+        "kitchen",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone",
+        "live_lunch"
+      ],
+      "contacts": [
+        16,
+        21,
+        27
+      ]
+    },
+    {
+      "name": "returning",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 53,
+      "action": "Ben returns for lunch. New guests subscribe",
+      "camera": "Tuesday live chat",
+      "sound": "Two notes",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "studio_phone",
+        "live_lunch"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "friends",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 53,
+      "action": "Another schoolmate asks to come. Jax welcomes everyone",
+      "camera": "Wednesday live chat",
+      "sound": "Reply note",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben",
+        "theo",
+        "studio_phone",
+        "live_lunch",
+        "giant_donut"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "loading",
+      "beat": "loading",
+      "set": "school",
+      "duration_frames": 70,
+      "action": "A luminous ring grows inside the stream while Jax keeps eating",
+      "camera": "Phone centered",
+      "sound": "Mouse only during hold",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone",
+        "live_lunch",
+        "continuous_mouse_clicks",
+        "subscribe_prompt",
+        "rapid_subscribe",
+        "giant_donut"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "growth",
+      "beat": "reveal",
+      "set": "school",
+      "duration_frames": 65,
+      "action": "The subscriber total rises on the live screen",
+      "camera": "Stay on stream",
+      "sound": "Delight",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "studio_phone",
+        "live_lunch",
+        "giant_donut"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "welcome",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 60,
+      "action": "Theo approaches with lunch and sits when welcomed",
+      "camera": "Two shot at school",
+      "sound": "Chair slide",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo",
+        "studio_phone"
+      ],
+      "contacts": [
+        31,
+        37,
+        43
+      ]
+    },
+    {
+      "name": "bring_desks",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 51,
+      "action": "Pupils push two tables against the first pair",
+      "camera": "Show hand and closing gap",
+      "sound": "Two wooden knocks",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo",
+        "lunch_tables"
+      ],
+      "contacts": [
+        2,
+        22,
+        39,
+        45
+      ]
+    },
+    {
+      "name": "join_rows",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 54,
+      "action": "More desks move in to join the first four",
+      "camera": "High view along central seam",
+      "sound": "Furniture sliding into place",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo",
+        "lunch_tables"
+      ],
+      "contacts": [
+        14,
+        38,
+        48
+      ]
+    },
+    {
+      "name": "banquet",
+      "beat": "action",
+      "set": "school",
+      "duration_frames": 90,
+      "action": "Ten joined tables. Pull up from the toasts to reveal the full lunch party",
+      "camera": "Elevated pullback",
+      "sound": "Many cans and happy group",
+      "assets": [
+        "classroom",
+        "jax",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo",
+        "lunch_tables"
+      ],
+      "contacts": [
+        10,
+        24,
+        60
+      ]
+    }
+  ]
+}

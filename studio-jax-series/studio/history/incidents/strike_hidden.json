@@ -1,0 +1,22 @@
+{
+  "id": "BUG_014",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    94,
+    101,
+    111
+  ],
+  "source": "studio/episodes/ep02.py",
+  "cause": "Jax raised his arm through the strike and the hat crossed his face.",
+  "fix": "Lower both arms before contact and send the hat toward the open side.",
+  "check": "Review contact on local frame 4 and the hat path through landing.",
+  "assets": [
+    "shoulder_strike",
+    "fall_and_drop_hat"
+  ],
+  "evidence": [
+    "reviews/strike_before.jpg",
+    "reviews/strike_after.jpg"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "BUG_045",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [
+    572
+  ],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "The hand masked the drink and a guest head could block the camera.",
+  "fix": "Check sightlines through the whole lift. Offset the forearm to expose the actual contact.",
+  "check": "At phone size inspect approach, touch and release. Accept harmless overlap.",
+  "assets": [],
+  "evidence": [
+    "ep07_v2/README.md",
+    "ep07_v2/review.jpg",
+    "ep07_v1/README.md"
+  ],
+  "version": 2
+}

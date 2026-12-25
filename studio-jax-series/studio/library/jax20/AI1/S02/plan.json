@@ -1,0 +1,481 @@
+{
+  "id": "S02",
+  "frames": 960,
+  "fps": 30,
+  "script_sha256": "000efac1585a82e18d0f33d9ad76ba474fcfc628b456b90acdddf16ad15c000d",
+  "preview_frame": 498,
+  "preview_camera": "hero",
+  "cameras": {
+    "start": {
+      "at": [
+        0.65,
+        3.08,
+        0.72
+      ],
+      "width": 10.8,
+      "yaw": 17,
+      "elev": 22,
+      "lens": 0.55,
+      "reason": "Strike and pickup in one field."
+    },
+    "map": {
+      "at": [
+        0,
+        2.4,
+        6.5
+      ],
+      "width": 11.9,
+      "yaw": 3,
+      "elev": 64,
+      "lens": 0.55,
+      "reason": "Both ends below the turn."
+    },
+    "request": {
+      "at": [
+        2,
+        3.26,
+        1
+      ],
+      "width": 9.3,
+      "yaw": 23,
+      "elev": 17,
+      "lens": 0.55,
+      "reason": "Show denied request before reveal."
+    },
+    "hero": {
+      "at": [
+        3.25,
+        3.1,
+        1.35
+      ],
+      "width": 7.1,
+      "yaw": 35,
+      "elev": 18,
+      "lens": 0.63,
+      "reason": "Show both faces above the return, rotate the visible hand out and leave the offset bell clear."
+    },
+    "alternate": {
+      "at": [
+        2.66,
+        3.15,
+        1.12
+      ],
+      "width": 5.92,
+      "yaw": -39,
+      "elev": 18,
+      "lens": 0.77,
+      "reason": "Rejected. The spare and front box overlap the bell in projection."
+    },
+    "bell": {
+      "at": [
+        2.14,
+        2.81,
+        1.35
+      ],
+      "width": 2.79,
+      "yaw": 62,
+      "elev": 29,
+      "lens": 0.55,
+      "reason": "Separate striker and housing."
+    },
+    "end": {
+      "at": [
+        2.18,
+        3,
+        2.23
+      ],
+      "width": 7.75,
+      "yaw": 28,
+      "elev": 27,
+      "lens": 0.55,
+      "reason": "Leave the tray, child and second bell in frame."
+    },
+    "feed": {
+      "at": [
+        0,
+        3.41,
+        0
+      ],
+      "width": 2.57,
+      "yaw": -31,
+      "elev": 14,
+      "lens": 0.77,
+      "reason": "Over the free shoulder. Read the control before its colour changes."
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "camera": "start"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 267,
+      "camera": "map"
+    },
+    {
+      "start": 267,
+      "end_exclusive": 394,
+      "camera": "request"
+    },
+    {
+      "start": 394,
+      "end_exclusive": 525,
+      "camera": "hero"
+    },
+    {
+      "start": 525,
+      "end_exclusive": 600,
+      "camera": "bell"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 810,
+      "camera": "feed"
+    },
+    {
+      "start": 810,
+      "end_exclusive": 960,
+      "camera": "end"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Tinkering island",
+      "size": [
+        22,
+        8,
+        37
+      ],
+      "entrances": [
+        "between legs at z .4",
+        "audience x < -3 or > 3"
+      ],
+      "light": "Overhead bars and high side glass. Matte oak and cool tiles.",
+      "collision": [
+        "sides x +/-1.86 half .86, z .4..12.02",
+        "bridge z 12.02..14.10",
+        "table y 2.46"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "chain",
+      "pivot": [
+        -1.86,
+        2.46,
+        1.42
+      ],
+      "states": [
+        "upright",
+        "leading edge",
+        "rest"
+      ]
+    },
+    {
+      "id": "red",
+      "pivot": [
+        1.86,
+        2.46,
+        1.642
+      ],
+      "states": [
+        "gap",
+        "held",
+        "behind back"
+      ]
+    },
+    {
+      "id": "spare",
+      "pivot": [
+        1.23,
+        2.59,
+        1.09
+      ],
+      "states": [
+        "shelf",
+        "pinch",
+        "slot",
+        "fall"
+      ]
+    },
+    {
+      "id": "hammer",
+      "pivot": [
+        1.86,
+        2.46,
+        1.273
+      ],
+      "states": [
+        "idle",
+        "strike",
+        "return",
+        "double"
+      ]
+    },
+    {
+      "id": "camera",
+      "pivot": [
+        9.46,
+        4.85,
+        3.3
+      ],
+      "states": [
+        "fixed"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": "a",
+      "cue": "Push Jax, contact the first tile, b steals red.",
+      "pose": "left strike"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": "j",
+      "cue": "Trace the curve back to the silent bell.",
+      "pose": "steady at return leg"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": "j",
+      "cue": "Ask, spot the identical spare, insert and clear.",
+      "pose": "right hand to shelf then gap"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 810,
+      "actor": "n",
+      "cue": "Review slow rescue, open B2 and follow next challenge.",
+      "pose": "control press"
+    },
+    {
+      "start": 810,
+      "end_exclusive": 960,
+      "actor": "fan5",
+      "cue": "Young guest fills gap on purpose.",
+      "pose": "one hand from tray"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "smile",
+      "look_at": "shoulder"
+    },
+    {
+      "frame": 120,
+      "actor": "j",
+      "face": "wow",
+      "look_at": "red"
+    },
+    {
+      "frame": 300,
+      "actor": "j",
+      "face": "wow",
+      "look_at": "gap"
+    },
+    {
+      "frame": 600,
+      "actor": "n",
+      "face": "smile",
+      "look_at": "replay"
+    },
+    {
+      "frame": 810,
+      "actor": "fan5",
+      "face": "wow",
+      "look_at": "two bells"
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "a",
+        "j"
+      ],
+      "anchors": "j local (1.55,.53,-.50)",
+      "check": "release by 22"
+    },
+    {
+      "frame": 19,
+      "actors": [
+        "j"
+      ],
+      "anchors": [
+        -1.846805227100849,
+        2.910951817035675,
+        1.3759999871253967
+      ],
+      "check": "start propagation"
+    },
+    {
+      "frame": 28,
+      "actors": [
+        "b"
+      ],
+      "anchors": "red face",
+      "check": "lift until 61"
+    },
+    {
+      "frame": 368,
+      "actors": [
+        "b"
+      ],
+      "anchors": "behind back",
+      "check": "hold through save"
+    },
+    {
+      "frame": 414,
+      "actors": [
+        "j"
+      ],
+      "anchors": "spare top",
+      "check": "raise at 455"
+    },
+    {
+      "frame": 511,
+      "actors": [
+        "j"
+      ],
+      "anchors": "slot",
+      "check": "release before 534"
+    },
+    {
+      "frame": 544,
+      "actors": [
+        "j"
+      ],
+      "anchors": "hammer",
+      "check": "first compression"
+    },
+    {
+      "frame": 551,
+      "actors": [
+        "j"
+      ],
+      "anchors": "bell crown",
+      "check": "rebound"
+    },
+    {
+      "frame": 777,
+      "actors": [
+        "n"
+      ],
+      "anchors": "B2 follow",
+      "check": "release"
+    },
+    {
+      "frame": 902,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "last empty slot",
+      "check": "clear 909"
+    },
+    {
+      "frame": 937,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "crossbar",
+      "check": "check both crowns"
+    }
+  ],
+  "effects": [
+    {
+      "id": "wave",
+      "control": "4.41 frames per pitch, 74 degree overlap stop"
+    },
+    {
+      "id": "witness",
+      "control": "slight head roll and delayed surprise after 544"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Frame zero: pushing arm on Jax before displacement. Check landing and second rival without the object.",
+      "fallback": "Keep the two shoulders in the first cut and hold the reaction."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Shift the button by 48 px. Compare the tip in phone space at load and release.",
+      "fallback": "Lock the layout through the press and cut after confirmation."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Check second striker spans two bells with counts hidden.",
+      "fallback": "Isolate return in end cut."
+    },
+    {
+      "incident": "BUG_034",
+      "test": "Count the one empty slot and verify red remains with Ziggy.",
+      "fallback": "Hold before insertion."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "credit": "Exploratorium",
+      "observed": "Opened Tinkering landing page.",
+      "application": "Collaborative hand work.",
+      "rights": "study only, no image redistribution",
+      "status": "page opened"
+    },
+    {
+      "url": "https://www.exploratorium.edu/sites/default/files/styles/responsive_16_9_350w/public/calendar/Tinkering760x426.jpg.webp?h=c7245158&itok=XT5zX2-i",
+      "credit": "Exploratorium",
+      "observed": "Open work area below a lit curved sign and high industrial glazing.",
+      "application": "Keep audience outside the long return.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    },
+    {
+      "url": "https://www.exploratorium.edu/sites/default/files/styles/webp/public/2023-03/learning-studio.jpeg.webp?itok=_ne4A5GO",
+      "credit": "Exploratorium",
+      "observed": "Pale shared tables, shelves and exposed strip lights.",
+      "application": "Use strips above wood.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    },
+    {
+      "url": "https://www.exploratorium.edu/sites/default/files/styles/responsive_16_9_350w/public/2026-02/wind%20table.png.webp?h=7cf5ac59&itok=pbZr7Rm7",
+      "credit": "Exploratorium",
+      "observed": "Several hands reach across a common table.",
+      "application": "Keep sample within reach. U and bell mechanism invented.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    }
+  ],
+  "mechanism": {
+    "length": 26.44336,
+    "intervals": 119,
+    "height": 0.47,
+    "depth": 0.088,
+    "onset": "19 + 4.41*i",
+    "units": "R6 and frames, choreographed",
+    "pitch": 0.22221312887123543,
+    "clearance": 0.13408100097206968,
+    "angle": 16.592316330035754,
+    "arrival": 539.38,
+    "second_arrival": 914.6666666666666,
+    "hammer": 543.79
+  },
+  "assets": [
+    "library.press.dslr",
+    "S02.scene.tile",
+    "S02.scene.replay"
+  ],
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

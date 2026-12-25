@@ -1,0 +1,16 @@
+{
+  "id": "BUG_006",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    928
+  ],
+  "source": "studio/mix.py",
+  "cause": "Stitched music segments broke continuity.",
+  "fix": "Use one uninterrupted approved 0.82x stem with pitch lowered.",
+  "check": "Check the continuous source interval and listen across cuts.",
+  "assets": [
+    "royalty_funk_082"
+  ],
+  "evidence": []
+}

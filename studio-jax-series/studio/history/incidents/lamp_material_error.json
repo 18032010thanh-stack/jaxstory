@@ -1,0 +1,21 @@
+{
+  "episode": "EP03",
+  "source": "studio/library/home.py",
+  "cause": "The plain cylinder helper did not accept a material mode.",
+  "check": "Render the eight empty views before staging a cast.",
+  "frames": [
+    102
+  ],
+  "assets": [
+    "jax_house"
+  ],
+  "evidence": [
+    "ep03_v2/empty_sets.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_025",
+  "status": "resolved",
+  "fix": "Send the cylinder through the general draw function with the luminous shader.",
+  "opened": "2026-12-23T14:19:22+00:00",
+  "closed": "2026-12-23T14:19:22+00:00"
+}

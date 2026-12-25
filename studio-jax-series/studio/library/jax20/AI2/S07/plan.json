@@ -1,0 +1,944 @@
+{
+  "id": "S07",
+  "script_sha256": "3f4cb4f13b63facd2b9da3d9ce5266d4292845b6abcd0ba9126de28379f12a13",
+  "fps": 30,
+  "frames": 990,
+  "preview_frame": 470,
+  "preview_camera": "line",
+  "cameras": {
+    "line": {
+      "at": [
+        -4.65,
+        3.03,
+        2.1
+      ],
+      "width": 16.7,
+      "yaw": 12,
+      "elev": 17,
+      "lens": 0.52,
+      "reason": "Locked both trials. The starter is left of the painted lane."
+    },
+    "reverse": {
+      "at": [
+        -3.5,
+        3.6,
+        2
+      ],
+      "width": 16.5,
+      "yaw": 77,
+      "elev": 3,
+      "lens": 0.5,
+      "reason": "Control looking across the near sprinter."
+    },
+    "aid": {
+      "at": [
+        -0.4,
+        4,
+        0
+      ],
+      "width": 5.5,
+      "yaw": -38,
+      "elev": 6,
+      "lens": 0.5,
+      "reason": "On request, see the aid and pointing hand."
+    },
+    "phone": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 4.65,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.38,
+      "reason": "Portrait insert. Keep the bezel, identity and footer."
+    }
+  },
+  "shot_entries": [
+    {
+      "frame": 0,
+      "camera": "line"
+    },
+    {
+      "frame": 145,
+      "camera": "aid"
+    },
+    {
+      "frame": 228,
+      "camera": "line"
+    },
+    {
+      "frame": 600,
+      "camera": "phone"
+    },
+    {
+      "frame": 840,
+      "camera": "line"
+    }
+  ],
+  "cast": "k hearing-aid athlete, m guest coach, d and n other athletes. The viewer insert uses the d rig for a different practice team.",
+  "sets": [
+    {
+      "name": "Practice straight",
+      "size": [
+        32,
+        9,
+        65
+      ],
+      "entrances_and_light": "Clear approach from negative Z. Grass apron outside x -2.35. Canopy shade to either side."
+    }
+  ],
+  "props": [
+    {
+      "id": "stripe",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "states": "start, stop, reset, start together"
+    },
+    {
+      "id": "signal",
+      "pivot": [
+        -5.3,
+        3,
+        5.85
+      ],
+      "states": "palm anchored pole / rolled / open / dropping / swapped"
+    },
+    {
+      "id": "timer",
+      "pivot": [
+        -9.8,
+        3.24,
+        2.3
+      ],
+      "states": "practice sign and timing desk"
+    },
+    {
+      "id": "whistle",
+      "pivot": [
+        0,
+        -0.26,
+        0.87
+      ],
+      "states": "coach mouth in head space"
+    },
+    {
+      "id": "hearing aid",
+      "pivot": [
+        -0.68,
+        0,
+        0.04
+      ],
+      "states": "left of k head, constant across roles"
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "cue": "Ziggy displaces Jax. Mimi rolls the flag. Other lanes go but the nearest athlete waits.",
+      "sound_note_only": "first whistle at 79",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "cue": "Recover. Athlete requests a visual start with eye and flag gesture. Coach stops practice.",
+      "sound_note_only": "practice stop",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "cue": "Unroll, face athlete, exchange nods. Same cue for hand and flag, then launch.",
+      "sound_note_only": "whistle at 462",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 840,
+      "cue": "Coach posts both views. Joint drill shows how to start, second team follows.",
+      "sound_note_only": "message cue",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 840,
+      "end_exclusive": 990,
+      "cue": "Swap starter and runner. Nod, signal, launch Jax without moving the camera.",
+      "sound_note_only": "whistle at 944",
+      "state": "scene.state(frame)"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.541922,
+        -0.080197,
+        0.836594
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        0.615662,
+        0.0,
+        0.788011
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.104274,
+        -0.069756,
+        -0.992099
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.640812,
+        0.062094,
+        0.765183
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "j",
+      "face": "panic",
+      "look_axis": [
+        0.585529,
+        0.19025,
+        0.788011
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.104274,
+        -0.069756,
+        -0.992099
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.198411,
+        0.980119
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.198411,
+        0.980119
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.682785,
+        -0.019721,
+        0.730353
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        0.718614,
+        -0.028428,
+        -0.694828
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.104274,
+        -0.069756,
+        -0.992099
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        -0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 90,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.65844,
+        -0.010883,
+        0.752555
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        0.65844,
+        0.010883,
+        -0.752555
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.104274,
+        -0.069756,
+        -0.992099
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 173,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.669427,
+        -0.049623,
+        0.741219
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "coach",
+      "face": "wow",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        0.623217,
+        0.011759,
+        -0.781961
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.104274,
+        -0.069756,
+        -0.992099
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "frame": 260,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "frame": 430,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.871153,
+        0.014227,
+        0.490805
+      ]
+    },
+    {
+      "frame": 430,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 430,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        0.646331,
+        -0.258819,
+        -0.717823
+      ]
+    },
+    {
+      "frame": 430,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 430,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 482,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.693387,
+        -0.441131,
+        0.569752
+      ]
+    },
+    {
+      "frame": 482,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 482,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        0.669131,
+        0.0,
+        -0.743145
+      ]
+    },
+    {
+      "frame": 482,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 482,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 632,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        -0.068024,
+        0.997684
+      ]
+    },
+    {
+      "frame": 632,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 632,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.669131,
+        0.0,
+        -0.743145
+      ]
+    },
+    {
+      "frame": 632,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 632,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        -0.068024,
+        0.997684
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.669131,
+        0.0,
+        -0.743145
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 815,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 912,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        -0.869698,
+        0.023699,
+        0.493014
+      ]
+    },
+    {
+      "frame": 912,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 912,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.646331,
+        -0.258819,
+        -0.717823
+      ]
+    },
+    {
+      "frame": 912,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 912,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 964,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        -0.696025,
+        -0.430267,
+        0.574821
+      ]
+    },
+    {
+      "frame": 964,
+      "actor": "coach",
+      "face": "smile",
+      "look_axis": [
+        0.71934,
+        0.0,
+        0.694658
+      ]
+    },
+    {
+      "frame": 964,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.669131,
+        0.0,
+        -0.743145
+      ]
+    },
+    {
+      "frame": 964,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    },
+    {
+      "frame": 964,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        -0.241922,
+        0.970296
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "practicals",
+      "control": "Wind ripple amplitude .13 times unfurled fraction. Crouch, nod and stride use independent phases.",
+      "key_direction": [
+        -0.52,
+        0.9,
+        0.53
+      ],
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "enter": 0,
+      "frame": 0,
+      "load": 4,
+      "release_or_last_hold": 6,
+      "anchors": "b > j outer shoulder",
+      "check": "Reach 1.58, initial center separation 3.58, load .38 then release."
+    },
+    {
+      "enter": 17,
+      "frame": 51,
+      "load": 51,
+      "release_or_last_hold": 328,
+      "anchors": "a.1 > rolled pole",
+      "check": "Grip pivot follows palm. Keep roller outside eyes."
+    },
+    {
+      "enter": 152,
+      "frame": 173,
+      "load": 173,
+      "release_or_last_hold": 248,
+      "anchors": "k.0 > eye then flag",
+      "check": "Point near the temple, no strike or imitation."
+    },
+    {
+      "enter": 329,
+      "frame": 355,
+      "load": 355,
+      "release_or_last_hold": 599,
+      "anchors": "j.1 > shaft",
+      "check": "Unroll only after exchange."
+    },
+    {
+      "enter": 462,
+      "frame": 481,
+      "load": 481,
+      "release_or_last_hold": 482,
+      "anchors": "coach.0 + j.1",
+      "check": "One drop parameter. Feet advance only at 482."
+    },
+    {
+      "enter": 807,
+      "frame": 815,
+      "load": 815,
+      "release_or_last_hold": 826,
+      "anchors": "viewer > Follow",
+      "check": "Check local Z, pixel bounds and Follow to Following with the arm withdrawn."
+    },
+    {
+      "enter": 840,
+      "frame": 944,
+      "load": 944,
+      "release_or_last_hold": 964,
+      "anchors": "k.1 > shaft",
+      "check": "Identical cue. Jax starts at 964."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "visible": "Ziggy displaces Jax. Mimi rolls the flag. Other lanes go but the nearest athlete waits.",
+      "test": "Mute. Compare contact, displaced Jax at 16, balance and rival action.",
+      "fallback": "Hold the opening wide until Jax separates."
+    },
+    {
+      "incident": "BUG_048",
+      "visible": "Swap starter and runner. Nod, signal, launch Jax without moving the camera.",
+      "test": "Mask all counters. Compare intermediate and last physical states.",
+      "fallback": "Hold the two physical poses longer, omit the extra insert."
+    },
+    {
+      "incident": "BUG_046",
+      "visible": "Only the viewer follows after the demonstration.",
+      "test": "Move button in both directions, project actual palm face and recheck withdrawal.",
+      "fallback": "Use a front-on close insert, keep the active rectangle."
+    },
+    {
+      "incident": "staging",
+      "visible": "False start mistaken for competition",
+      "test": "Check PRACTICE, request and stop before reset.",
+      "fallback": "Let coach handle both whistle and flag on the corrected start."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.lboro.ac.uk/sport/facilities/athletics-centre/",
+      "credit": "Loughborough University, Paula Radcliffe track",
+      "observed": "Venue page opened. See the inspected wide and detail image entries below.",
+      "application": "Scale and blocking reference. Set geometry is fictional.",
+      "rights": "reference only"
+    },
+    {
+      "url": "https://www.lboro.ac.uk/internal/news/2024/april/lia-information/",
+      "credit": "Loughborough University",
+      "observed": "Stand roof runs parallel to red track. Retain open grassy apron.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.lboro.ac.uk/research/internationally-recognised/sport-exercise/",
+      "credit": "Loughborough University",
+      "observed": "White numbers and broken lane markings, triangulated roof supports.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    }
+  ],
+  "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
+  "dependencies": [
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
+  ],
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

@@ -1,0 +1,465 @@
+{
+  "id": "S01",
+  "frames": 1110,
+  "fps": 30,
+  "script_sha256": "d823833626c61564682829908c2cd2ddfa5590dc92bf72264f7674aaf0d902bb",
+  "preview_frame": 604,
+  "preview_camera": "hero",
+  "cameras": {
+    "start": {
+      "at": [
+        -2,
+        3,
+        0
+      ],
+      "width": 14,
+      "yaw": -21,
+      "elev": 16,
+      "lens": 0.55,
+      "reason": "Hold marks, rivals and mop across separate depths."
+    },
+    "card": {
+      "at": [
+        -6.18,
+        2.16,
+        3.35
+      ],
+      "width": 3.85,
+      "yaw": -29,
+      "elev": 27,
+      "lens": 0.55,
+      "reason": "Readable invitation and hinge."
+    },
+    "offer": {
+      "at": [
+        2.1,
+        3.55,
+        -1.58
+      ],
+      "width": 9,
+      "yaw": 13,
+      "elev": 15,
+      "lens": 0.55,
+      "reason": "Follow the sleeve check before the offer."
+    },
+    "shutter": {
+      "at": [
+        -1,
+        3.54,
+        3.46
+      ],
+      "width": 9,
+      "yaw": 78,
+      "elev": 15,
+      "lens": 0.55,
+      "reason": "Profile of the shutter and the nod."
+    },
+    "room": {
+      "at": [
+        -4,
+        3,
+        0
+      ],
+      "width": 11,
+      "yaw": 0,
+      "elev": 6,
+      "lens": 0.55,
+      "reason": "Give Ben room to leave."
+    },
+    "old": {
+      "at": [
+        0,
+        4.1,
+        0
+      ],
+      "width": 4.13,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 0.55,
+      "reason": "Match cut on the indigo collar."
+    },
+    "hero": {
+      "at": [
+        0.23,
+        3.75,
+        0.69
+      ],
+      "width": 6.46,
+      "yaw": 19,
+      "elev": 8,
+      "lens": 0.75,
+      "reason": "Separate the badge and knot with the receiving hand on the left."
+    },
+    "alternate": {
+      "at": [
+        0.28,
+        3.96,
+        0.73
+      ],
+      "width": 5.14,
+      "yaw": -40,
+      "elev": 8,
+      "lens": 0.89,
+      "reason": "Rejected. Left arm and head overlap the collar and badge from the child side."
+    },
+    "feed": {
+      "at": [
+        0,
+        3.41,
+        0
+      ],
+      "width": 2.57,
+      "yaw": -31,
+      "elev": 14,
+      "lens": 0.77,
+      "reason": "Over the free shoulder. Read the control before its colour changes."
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end_exclusive": 151,
+      "camera": "start"
+    },
+    {
+      "start": 151,
+      "end_exclusive": 255,
+      "camera": "card"
+    },
+    {
+      "start": 255,
+      "end_exclusive": 372,
+      "camera": "start"
+    },
+    {
+      "start": 372,
+      "end_exclusive": 498,
+      "camera": "offer"
+    },
+    {
+      "start": 498,
+      "end_exclusive": 642,
+      "camera": "hero"
+    },
+    {
+      "start": 642,
+      "end_exclusive": 703,
+      "camera": "shutter"
+    },
+    {
+      "start": 703,
+      "end_exclusive": 864,
+      "camera": "feed"
+    },
+    {
+      "start": 864,
+      "end_exclusive": 930,
+      "camera": "room"
+    },
+    {
+      "start": 930,
+      "end_exclusive": 1000,
+      "camera": "old"
+    },
+    {
+      "start": 1000,
+      "end_exclusive": 1110,
+      "camera": "hero"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Level 1 family day",
+      "size": [
+        30,
+        8,
+        33
+      ],
+      "entrances": [
+        "open centre +Z",
+        "service bay +X"
+      ],
+      "light": "Warm spots under timber, cool glazing at -Z. Engine key upper left.",
+      "collision": [
+        "carpet x -8..-2 z -1.5..5.5",
+        "columns at z -4 radius .565",
+        "cart x +/-1.03"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "card",
+      "pivot": [
+        -6.56,
+        0.095,
+        3.21
+      ],
+      "states": [
+        "fall",
+        "hinge",
+        "lift",
+        "reprise"
+      ]
+    },
+    {
+      "id": "cart",
+      "pivot": [
+        5.25,
+        0,
+        -2.02
+      ],
+      "states": [
+        "park",
+        "back into recess",
+        "stow mop"
+      ]
+    },
+    {
+      "id": "tie",
+      "pivot": "dad local -0.51 0.32 0.57",
+      "states": [
+        "in pocket",
+        "offer",
+        "hesitation",
+        "child takes",
+        "knot"
+      ]
+    },
+    {
+      "id": "DSLR",
+      "pivot": [
+        -1,
+        4.03,
+        6.3
+      ],
+      "states": [
+        "wait",
+        "flash"
+      ]
+    },
+    {
+      "id": "carpet",
+      "pivot": [
+        -5,
+        0.022,
+        2
+      ],
+      "states": [
+        "fixed"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 150,
+      "actor": "b",
+      "cue": "Force Jax off the photo mark. Mimi mocks the cleaner.",
+      "pose": "left arm, roll then recover"
+    },
+    {
+      "start": 150,
+      "end_exclusive": 330,
+      "actor": "j",
+      "cue": "Retrieve DAD + ME while the cart moves back.",
+      "pose": "kneel and lift"
+    },
+    {
+      "start": 330,
+      "end_exclusive": 630,
+      "actor": "father_new",
+      "cue": "Finish cleaning, check sleeve, hand over tie.",
+      "pose": "bend and hold still"
+    },
+    {
+      "start": 630,
+      "end_exclusive": 930,
+      "actor": "d",
+      "cue": "Wait for nod, expose. Ben joins the remake.",
+      "pose": "shutter press"
+    },
+    {
+      "start": 930,
+      "end_exclusive": 1110,
+      "actor": "j",
+      "cue": "Match old portrait to present adjustment.",
+      "pose": "tiptoe at knot"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "smile",
+      "look_at": "Jax shoulder"
+    },
+    {
+      "frame": 150,
+      "actor": "j",
+      "face": "sad",
+      "look_at": "card"
+    },
+    {
+      "frame": 330,
+      "actor": "father_new",
+      "face": "sad",
+      "look_at": "cuff then Jax"
+    },
+    {
+      "frame": 630,
+      "actor": "d",
+      "face": "smile",
+      "look_at": "pair"
+    },
+    {
+      "frame": 930,
+      "actor": "j",
+      "face": "smile",
+      "look_at": "father"
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "j local (2,.53,0)",
+      "check": "load to 6, retract by 22"
+    },
+    {
+      "frame": 93,
+      "actors": [
+        "j"
+      ],
+      "anchors": "card floor",
+      "check": "hinge at 113"
+    },
+    {
+      "frame": 207,
+      "actors": [
+        "j"
+      ],
+      "anchors": "left edge",
+      "check": "lift to 250"
+    },
+    {
+      "frame": 311,
+      "actors": [
+        "father_new"
+      ],
+      "anchors": "cart rail",
+      "check": "release to stow"
+    },
+    {
+      "frame": 415,
+      "actors": [
+        "father_new"
+      ],
+      "anchors": "left hand to tie",
+      "check": "return halfway 458"
+    },
+    {
+      "frame": 494,
+      "actors": [
+        "father_new",
+        "j"
+      ],
+      "anchors": "tip and knot",
+      "check": "transfer by 506"
+    },
+    {
+      "frame": 604,
+      "actors": [
+        "j",
+        "father_new"
+      ],
+      "anchors": "knot left edge",
+      "check": "remain through shutter"
+    },
+    {
+      "frame": 658,
+      "actors": [
+        "d"
+      ],
+      "anchors": "DSLR top",
+      "check": "after nod"
+    },
+    {
+      "frame": 828,
+      "actors": [
+        "k"
+      ],
+      "anchors": "JOIN",
+      "check": "finish at 831"
+    },
+    {
+      "frame": 1051,
+      "actors": [
+        "j",
+        "father_new"
+      ],
+      "anchors": "reprise 635",
+      "check": "badge stays on"
+    }
+  ],
+  "effects": [
+    {
+      "id": "wet",
+      "control": "wipe 270..361, cart 237..311"
+    },
+    {
+      "id": "flash",
+      "control": "658..660 after nod 632..653"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Frame zero: pushing arm on Jax before displacement. Check landing and second rival without the object.",
+      "fallback": "Keep the two shoulders in the first cut and hold the reaction."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Shift the button by 48 px. Compare the tip in phone space at load and release.",
+      "fallback": "Lock the layout through the press and cut after confirmation."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Cover the caption and read the unchanged badge on the final adjustment.",
+      "fallback": "Cut from the held baby directly to the knot."
+    },
+    {
+      "incident": "BUG_005",
+      "test": "Read DAD + ME from the floor.",
+      "fallback": "Hold the card insert after lift."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.southbankcentre.co.uk/venues/level-1-foyer-royal-festival-hall/",
+      "credit": "Southbank Centre",
+      "observed": "Opened venue page.",
+      "application": "Divide the family queue from service.",
+      "rights": "study only, no image redistribution",
+      "status": "page opened"
+    },
+    {
+      "url": "https://bynder.southbankcentre.co.uk/transform/ddcbc6ee-63d1-4bfd-9a11-e74973ebf888/Level-1-Foyer-Royal-Festival-Hall?io=transform%3Afit%2Cwidth%3A1024%2Cheight%3A1024",
+      "credit": "Southbank Centre",
+      "observed": "Round pale columns with dark bases, wood header, glazed side, reflective rectangular floor and balcony opening.",
+      "application": "Keep central floor clear. Wet streak and cart bay are inventions.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    }
+  ],
+  "assets": [
+    "cast/father_new.png",
+    "library.press.dslr",
+    "S01.scene.portrait"
+  ],
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

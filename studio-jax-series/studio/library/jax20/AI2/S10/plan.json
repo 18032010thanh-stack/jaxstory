@@ -1,0 +1,852 @@
+{
+  "id": "S10",
+  "script_sha256": "05a7447c3bd1c6bee865edf3396c8c7f825207887548eb098a6493c8708bbf6d",
+  "fps": 30,
+  "frames": 1050,
+  "preview_frame": 1031,
+  "preview_camera": "window",
+  "cameras": {
+    "queue": {
+      "at": [
+        0,
+        3.65,
+        7
+      ],
+      "width": 17.4,
+      "yaw": 174,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Street side facing the parked bus, last window and stop marker."
+    },
+    "lobby": {
+      "at": [
+        0,
+        4.1,
+        -2
+      ],
+      "width": 24,
+      "yaw": 2,
+      "elev": 9,
+      "lens": 0.5,
+      "reason": "The same stop, two o clock, empty seats and TV."
+    },
+    "ask": {
+      "at": [
+        4,
+        3.94,
+        -6.5
+      ],
+      "width": 11.7,
+      "yaw": -20,
+      "elev": 8,
+      "lens": 0.5,
+      "reason": "Schedule and manager nod, before the screen lights."
+    },
+    "team": {
+      "at": [
+        0,
+        3.9,
+        -6
+      ],
+      "width": 20,
+      "yaw": 0,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Camera at the entrance, supporters only."
+    },
+    "window": {
+      "at": [
+        0.41,
+        4.46,
+        -5.8
+      ],
+      "width": 24.6,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 0.9,
+      "reason": "Inside the return bus. Frame rail, stop and four raised scarves."
+    },
+    "post": {
+      "at": [
+        0,
+        4,
+        -6
+      ],
+      "width": 21,
+      "yaw": 32,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Control across the right jamb."
+    },
+    "phone": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 4.65,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.38,
+      "reason": "Portrait insert. Keep the bezel, identity and footer."
+    }
+  },
+  "shot_entries": [
+    {
+      "frame": 0,
+      "camera": "queue"
+    },
+    {
+      "frame": 120,
+      "camera": "lobby"
+    },
+    {
+      "frame": 300,
+      "camera": "ask"
+    },
+    {
+      "frame": 385,
+      "camera": "team"
+    },
+    {
+      "frame": 462,
+      "camera": "lobby"
+    },
+    {
+      "frame": 500,
+      "camera": "team"
+    },
+    {
+      "frame": 600,
+      "camera": "phone"
+    },
+    {
+      "frame": 900,
+      "camera": "window"
+    }
+  ],
+  "cast": "n k d are the three stranded friends, c local bus attendant, m manager. Separate home insert uses the existing m model for a viewer.",
+  "sets": [
+    {
+      "name": "Food and event hall",
+      "size": [
+        34,
+        12,
+        20
+      ],
+      "entrances_and_light": "Roof trusses, side concessions and a central glazed entry facing positive Z."
+    },
+    {
+      "name": "Free bus stop",
+      "size": [
+        36,
+        9,
+        10
+      ],
+      "entrances_and_light": "Fixed marker and clock. Bus appears in two parked states only."
+    },
+    {
+      "name": "Home viewer",
+      "size": [
+        22,
+        10,
+        18
+      ],
+      "entrances_and_light": "Desk and lamp. Screen only receives the cheering group."
+    }
+  ],
+  "props": [
+    {
+      "id": "bus rail",
+      "pivot": [
+        0,
+        2.09,
+        10
+      ],
+      "states": "parked departure / absent / same parked arrival"
+    },
+    {
+      "id": "stop",
+      "pivot": [
+        -3.13,
+        7.22,
+        5.2
+      ],
+      "states": "immutable two-sided FAN BUS 07 and KICKOFF 3 PM"
+    },
+    {
+      "id": "clock",
+      "pivot": [
+        -2,
+        7.4,
+        0.05
+      ],
+      "states": "2 pm, 3 pm, postgame 5 pm staging assumption"
+    },
+    {
+      "id": "full board",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "states": "staff.0 pivot, flip on X, FREE BUS to BUS FULL"
+    },
+    {
+      "id": "school TV",
+      "pivot": [
+        -12.4,
+        5.65,
+        -6
+      ],
+      "states": "standby / play only inside hall"
+    },
+    {
+      "id": "scarf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "states": "both wrists, raised arc, echoed by all four"
+    },
+    {
+      "id": "fan channel",
+      "pivot": [
+        0,
+        3.9,
+        0
+      ],
+      "states": "team room link, viewer, reaction, host alert, viewer follow"
+    },
+    {
+      "id": "lid and spoons",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "states": "Jax hand 0 banner and hand 1 two beaters"
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "cue": "Mimi shoves Jax out of line. Ziggy takes last seat, shows scarf against glass. Attendant flips board.",
+      "sound_note_only": "seat click, flip",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "cue": "Cut directly to empty curb. Four friends see kickoff notice, clock at two and available hall TV.",
+      "sound_note_only": "quiet street",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "cue": "Show schedule, manager agrees. Align seats. Cut to three, school match and lid plus spoons. Phone aimed at friends.",
+      "sound_note_only": "two spoon taps",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 900,
+      "cue": "Team lists fan room. Viewers join, send scarves and hearts. Host sees alert, looks down and responds. Viewer follows.",
+      "sound_note_only": "notification at 733",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 900,
+      "end_exclusive": 1050,
+      "cue": "Return to identical stop. Ziggy sees all four stand and echo his scarf gesture.",
+      "sound_note_only": "crowd swell",
+      "state": "scene.state(frame)"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.615662,
+        0.0,
+        0.788011
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        -0.052336,
+        -0.99863
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "staff",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "j",
+      "face": "panic",
+      "look_axis": [
+        -0.585529,
+        0.19025,
+        0.788011
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        -0.052336,
+        -0.99863
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "staff",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "frame": 94,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        -0.075736,
+        0.157783,
+        0.984565
+      ]
+    },
+    {
+      "frame": 94,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 94,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        -0.052336,
+        -0.99863
+      ]
+    },
+    {
+      "frame": 94,
+      "actor": "staff",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "frame": 171,
+      "actor": "n",
+      "face": "sad",
+      "look_axis": [
+        0.772209,
+        0.428156,
+        -0.469442
+      ]
+    },
+    {
+      "frame": 171,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        0.082594,
+        0.684347,
+        -0.724464
+      ]
+    },
+    {
+      "frame": 171,
+      "actor": "k",
+      "face": "sad",
+      "look_axis": [
+        -0.72312,
+        0.465457,
+        -0.51034
+      ]
+    },
+    {
+      "frame": 171,
+      "actor": "d",
+      "face": "sad",
+      "look_axis": [
+        -0.908791,
+        0.281173,
+        -0.308286
+      ]
+    },
+    {
+      "frame": 241,
+      "actor": "n",
+      "face": "wow",
+      "look_axis": [
+        -0.50555,
+        0.09922,
+        -0.857073
+      ]
+    },
+    {
+      "frame": 241,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.739711,
+        0.084644,
+        -0.66758
+      ]
+    },
+    {
+      "frame": 241,
+      "actor": "k",
+      "face": "wow",
+      "look_axis": [
+        -0.850275,
+        0.060528,
+        -0.522847
+      ]
+    },
+    {
+      "frame": 241,
+      "actor": "d",
+      "face": "wow",
+      "look_axis": [
+        -0.905219,
+        0.048868,
+        -0.422125
+      ]
+    },
+    {
+      "frame": 359,
+      "actor": "n",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 359,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        0.956305,
+        0.0,
+        0.292372
+      ]
+    },
+    {
+      "frame": 359,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 359,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 359,
+      "actor": "manager",
+      "face": "happy",
+      "look_axis": [
+        -0.893582,
+        -0.406737,
+        0.189937
+      ]
+    },
+    {
+      "frame": 542,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 542,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 542,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 542,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 706,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 878,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 946,
+      "actor": "b",
+      "face": "wow",
+      "look_axis": [
+        -0.65516,
+        -0.052336,
+        -0.753675
+      ]
+    },
+    {
+      "frame": 946,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 946,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 946,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 946,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 1031,
+      "actor": "b",
+      "face": "smile",
+      "look_axis": [
+        -0.65516,
+        -0.052336,
+        -0.753675
+      ]
+    },
+    {
+      "frame": 1031,
+      "actor": "n",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 1031,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 1031,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    },
+    {
+      "frame": 1031,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.139173,
+        0.990268
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "practicals",
+      "control": "Separate viewer and host rails, three delayed reaction markers, four staggered rises, edge highlights and roof lights.",
+      "key_direction": [
+        -0.52,
+        0.9,
+        0.53
+      ],
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "enter": 0,
+      "frame": 0,
+      "load": 4,
+      "release_or_last_hold": 6,
+      "anchors": "a > j outer shoulder",
+      "check": "Reach 1.58, initial center separation 3.58, load .38 then release."
+    },
+    {
+      "enter": 46,
+      "frame": 92,
+      "load": 92,
+      "release_or_last_hold": 119,
+      "anchors": "b.0 + b.1 > scarf",
+      "check": "Seat and window at z 10. Cloth faces hall."
+    },
+    {
+      "enter": 72,
+      "frame": 94,
+      "load": 94,
+      "release_or_last_hold": 119,
+      "anchors": "staff.0 > sign",
+      "check": "Rotate the local hinge, keep the stop fixed."
+    },
+    {
+      "enter": 300,
+      "frame": 348,
+      "load": 348,
+      "release_or_last_hold": 384,
+      "anchors": "j.1 > schedule",
+      "check": "Show schedule before manager nod."
+    },
+    {
+      "enter": 386,
+      "frame": 426,
+      "load": 426,
+      "release_or_last_hold": 449,
+      "anchors": "group > chair backs",
+      "check": "Keep chair centers on individual tracks."
+    },
+    {
+      "enter": 462,
+      "frame": 542,
+      "load": 542,
+      "release_or_last_hold": 599,
+      "anchors": "j.0 + j.1 > lid and spoons",
+      "check": "Keep both handles together and banner in other hand."
+    },
+    {
+      "enter": 698,
+      "frame": 706,
+      "load": 706,
+      "release_or_last_hold": 717,
+      "anchors": "viewer > heart",
+      "check": "Surface at depth 0. Alert at 733, gaze 746, reply 760."
+    },
+    {
+      "enter": 870,
+      "frame": 878,
+      "load": 878,
+      "release_or_last_hold": 889,
+      "anchors": "viewer > Follow",
+      "check": "Check local Z, pixel bounds and Follow to Following with the arm withdrawn."
+    },
+    {
+      "enter": 932,
+      "frame": 998,
+      "load": 998,
+      "release_or_last_hold": 1049,
+      "anchors": "group > scarves",
+      "check": "Stagger standing then lift one scarf per pair of palms."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "visible": "Mimi shoves Jax out of line. Ziggy takes last seat, shows scarf against glass. Attendant flips board.",
+      "test": "Mute. Compare contact, displaced Jax at 16, balance and rival action.",
+      "fallback": "Hold the opening wide until Jax separates."
+    },
+    {
+      "incident": "BUG_048",
+      "visible": "Return to identical stop. Ziggy sees all four stand and echo his scarf gesture.",
+      "test": "Mask all counters. Compare intermediate and last physical states.",
+      "fallback": "Hold the two physical poses longer, omit the extra insert."
+    },
+    {
+      "incident": "BUG_046",
+      "visible": "Only the viewer follows after the demonstration.",
+      "test": "Move button in both directions, project actual palm face and recheck withdrawal.",
+      "fallback": "Use a front-on close insert, keep the active rectangle."
+    },
+    {
+      "incident": "staging",
+      "visible": "Wrong stop or match in fan room",
+      "test": "Check fixed sign from both sides. Isolate phone draw calls.",
+      "fallback": "Remove edge glints. Keep the straight view through both openings."
+    },
+    {
+      "incident": "BUG_044",
+      "visible": "Team link to separate fan feed. Viewer sends, host looks down and answers.",
+      "test": "Inspect 706, 733, 746, 760 and 878. No Follow in host mode. No match in group feed.",
+      "fallback": "Keep a single reaction with a longer response."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.seattlecenter.com/explore/attractions/armory",
+      "credit": "Seattle Center Armory",
+      "observed": "Venue page opened. See the inspected wide and detail image entries below.",
+      "application": "Scale and blocking reference. Set geometry is fictional.",
+      "rights": "reference only"
+    },
+    {
+      "url": "https://www.grahambaba.com/the-armory",
+      "credit": "Graham Baba Architects",
+      "observed": "Wide hall, exposed roof trusses, side counters and loose tables.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.meteor-lighting.com/project/seattle-armory",
+      "credit": "Meteor Lighting",
+      "observed": "Hanging fixtures, timber roof planes and high windows.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.com/au/en/p/norberg-wall-mounted-drop-leaf-table-white-90365793/",
+      "credit": "IKEA NORBERG",
+      "observed": "Study desk against a wall with shelf, compact task lamp and open work area.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.lv/en/stay-inspired-productive-and-well-organised",
+      "credit": "IKEA Latvia",
+      "observed": "Black adjustable desk lamp and storage above the table. Use as secondary insert setting only.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    }
+  ],
+  "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
+  "dependencies": [
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
+  ],
+  "broadcast_events": {
+    "600": "team link",
+    "650": "join",
+    "681": "wave",
+    "706": "send",
+    "733": "alert",
+    "746": "look",
+    "760": "answer",
+    "807": "return hearts",
+    "878": "follow"
+  },
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

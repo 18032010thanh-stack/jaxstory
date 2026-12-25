@@ -1,0 +1,20 @@
+{
+  "id": "BUG_040",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [
+    0
+  ],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "Blocking a seat with books left the physical attack unclear.",
+  "fix": "Start with a rival pushing Jax at frame zero. Show balance loss, recovery and the second rival acting.",
+  "check": "See shoulder contact, displacement and recovery. A moving prop alone fails.",
+  "assets": [],
+  "evidence": [
+    "ep07_v2/README.md",
+    "ep07_v2/review.jpg",
+    "ep07_v2/routes.json",
+    "ep07_v1/README.md"
+  ],
+  "version": 2
+}

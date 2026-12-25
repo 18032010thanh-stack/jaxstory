@@ -1,0 +1,15 @@
+{
+  "id": "BUG_042",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "An improvised counter weakened the comparison between rivals and Jax.",
+  "fix": "Reuse EP02 Studio stats including zero. Keep LIVE and Subscribe separate.",
+  "check": "Read all portraits and counts at phone size before the reaction.",
+  "assets": [],
+  "evidence": [
+    "ep07_v2/review.jpg"
+  ],
+  "version": 2
+}

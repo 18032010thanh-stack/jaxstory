@@ -1,0 +1,15 @@
+{
+  "id": "BUG_039",
+  "episode": "EP06",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/history/ep06_v1/README.md",
+  "cause": "A long cut risks exhausting the available music interval.",
+  "fix": "Compare usable stem length at playback speed with the planned end before a full build.",
+  "check": "Verify the final audible beat and any intentional silence.",
+  "assets": [],
+  "evidence": [
+    "ep06_v1/audio.json",
+    "ep06_v1/README.md"
+  ]
+}

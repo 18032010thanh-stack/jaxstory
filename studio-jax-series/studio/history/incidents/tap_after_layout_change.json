@@ -1,0 +1,20 @@
+{
+  "id": "BUG_046",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [
+    621
+  ],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "A fixed hand target can miss a moved Follow chip.",
+  "fix": "Use the rendered control bounds and project the actual fingertip into the same phone coordinates.",
+  "check": "Test a shifted target. Verify contact on the front surface, withdrawal and changed button state.",
+  "assets": [
+    "live_lunch"
+  ],
+  "evidence": [
+    "ep07_v2/routes.json",
+    "ep07_v2/README.md"
+  ],
+  "version": 2
+}

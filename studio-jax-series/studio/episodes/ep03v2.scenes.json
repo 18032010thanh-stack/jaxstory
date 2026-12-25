@@ -1,0 +1,249 @@
+{
+  "episode": "ep03v2",
+  "renderer": "render03v2",
+  "mix": "mix03v2",
+  "contacts": [181, 539, 544, 565, 568, 722, 752, 816, 885, 891, 904, 927, 928],
+  "checker": "check_ep03v2",
+  "routes": "check_routes_v2",
+  "sets": {"home": ["studio/library/surfaces/"], "press": []},
+  "scenes": {
+    "subscriber_goal": {
+      "frames": [
+        0,
+        53
+      ],
+      "set": "home",
+      "overlay": {
+        "heading": "Will Jax hit 100 subs?"
+      }
+    },
+    "failed_popper": {
+      "frames": [
+        53,
+        87
+      ],
+      "set": "home"
+    },
+    "rivals_laugh": {
+      "frames": [
+        87,
+        120
+      ],
+      "set": "home"
+    },
+    "mimi_phone": {
+      "frames": [
+        120,
+        142
+      ],
+      "set": "home"
+    },
+    "ziggy_phone": {
+      "frames": [
+        142,
+        165
+      ],
+      "set": "home"
+    },
+    "unsubscribe": {
+      "frames": [
+        165,
+        196
+      ],
+      "set": "home"
+    },
+    "warning": {
+      "frames": [
+        196,
+        214
+      ],
+      "set": "home"
+    },
+    "jax_cries": {
+      "frames": [
+        214,
+        245
+      ],
+      "set": "home"
+    },
+    "press_line": {
+      "frames": [
+        245,
+        267
+      ],
+      "set": "press"
+    },
+    "award_pose": {
+      "frames": [
+        267,
+        283
+      ],
+      "set": "press"
+    },
+    "diamond_closeup": {
+      "frames": [
+        283,
+        310
+      ],
+      "set": "press"
+    },
+    "street_walk": {
+      "frames": [
+        310,
+        352
+      ],
+      "set": "home"
+    },
+    "doorway_view": {
+      "frames": [
+        352,
+        377
+      ],
+      "set": "home"
+    },
+    "creator_phone": {
+      "frames": [
+        377,
+        404
+      ],
+      "set": "home"
+    },
+    "rivals_turn": {
+      "frames": [
+        404,
+        429
+      ],
+      "set": "home"
+    },
+    "run_to_door": {
+      "frames": [
+        429,
+        479
+      ],
+      "set": "home"
+    },
+    "raise_phones": {
+      "frames": [
+        479,
+        510
+      ],
+      "set": "home"
+    },
+    "shake_head": {
+      "frames": [
+        510,
+        543
+      ],
+      "set": "home"
+    },
+    "dropped_phones": {
+      "frames": [
+        543,
+        578
+      ],
+      "set": "home"
+    },
+    "enter_house": {
+      "frames": [
+        578,
+        611
+      ],
+      "set": "home"
+    },
+    "approach_jax": {
+      "frames": [
+        611,
+        654
+      ],
+      "set": "home"
+    },
+    "stand_up": {
+      "frames": [
+        654,
+        686
+      ],
+      "set": "home"
+    },
+    "theo_reacts": {
+      "frames": [
+        686,
+        708
+      ],
+      "set": "home"
+    },
+    "theo_subscribes": {
+      "frames": [
+        708,
+        738
+      ],
+      "set": "home"
+    },
+    "ace_subscribes": {
+      "frames": [
+        738,
+        768
+      ],
+      "set": "home"
+    },
+    "victory_jump": {
+      "frames": [
+        768,
+        797
+      ],
+      "set": "home"
+    },
+    "share_channel": {
+      "frames": [
+        797,
+        831
+      ],
+      "set": "home"
+    },
+    "jax_waits": {
+      "frames": [
+        831,
+        848
+      ],
+      "set": "home"
+    },
+    "subscribe_loading": {
+      "frames": [
+        848,
+        928
+      ],
+      "set": "home",
+      "camera_drop": 1.3,
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "live_reveal": {
+      "frames": [
+        928,
+        975
+      ],
+      "set": "home"
+    },
+    "rivals_shocked": {
+      "frames": [
+        975,
+        1013
+      ],
+      "set": "home"
+    },
+    "apology_bow": {
+      "frames": [
+        1013,
+        1080
+      ],
+      "set": "home"
+    },
+    "popper_finale": {
+      "frames": [
+        1080,
+        1160
+      ],
+      "set": "home"
+    }
+  }
+}

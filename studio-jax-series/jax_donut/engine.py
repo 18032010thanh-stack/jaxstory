@@ -1,0 +1,171 @@
+import os
+os.environ.setdefault('LP_NUM_THREADS','4')
+import moderngl as gl, numpy as np, cv2, math, json,random
+from math import sin,cos,pi,radians,sqrt
+from functools import lru_cache
+from PIL import Image,ImageDraw,ImageFont,ImageColor
+cv2.setNumThreads(1)
+ctx=gl.create_standalone_context(backend='egl')
+I=np.eye(4,dtype='f')
+def T(x=0,y=0,z=0):
+ m=I.copy();m[:3,3]=(x,y,z);return m
+def S(x,y=None,z=None):
+ m=I.copy();m[0,0]=x;m[1,1]=x if y==None else y;m[2,2]=x if z==None else z;return m
+def rot(d,i,j):
+ c,s=cos(radians(d)),sin(radians(d));m=I.copy();m[i,i]=m[j,j]=c;m[i,j]=-s;m[j,i]=s;return m
+def X(d):return rot(d,1,2)
+def Y(d):return rot(d,2,0)
+def Z(d):return rot(d,0,1)
+def unit(v):return v/np.linalg.norm(v)
+def look(pos,at):
+ z=unit(np.array(pos)-at);x=unit(np.cross([0,1,0],z));v=I.copy();v[:3,:3]=[x,np.cross(z,x),z];return v@T(*-np.array(pos))
+def camera(at,width,yaw=0,elev=0,roll=0,lens=.5):
+ global eye,VP
+ eye=(T(*at)@Y(yaw)@X(-elev)@T(0,0,width/lens))[:3,3]
+ p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.002,-.1001],[0,0,-1,0]],dtype='f')
+ VP=p@Z(roll)@look(eye,at)
+L=unit(np.array([-0.52,0.90,0.53]))
+light=S(.096,.096,-.036)@look(L*12+[0,2,0],[0,2,0])
+vs='''#version 330
+in vec3 pos,norm;in vec2 uv;
+uniform mat4 vp,model;
+out vec3 P,N,localPos;out vec2 tc;
+void main(){vec4 p=model*vec4(pos,1);gl_Position=vp*p;P=p.xyz;localPos=pos;N=transpose(inverse(mat3(model)))*norm;tc=uv;}'''
+fs='''#version 330
+in vec3 P,N,localPos;in vec2 tc;
+uniform vec3 eye,col;
+uniform mat4 light;
+uniform sampler2D tex;
+uniform sampler2DShadow sh;
+uniform float kind;
+out vec4 f;
+void main(){
+ vec3 n=normalize(N),v=normalize(eye-P),l=normalize(vec3(-.52,.9,.53));
+ vec2 uv=tc;
+ if(kind==2.)uv=fract(uv);
+ if(kind==3.)uv=clamp(uv,0.001,.999);
+ vec4 t=texture(tex,uv);
+ vec3 c=mix(col,t.rgb*col,t.a);
+ if(kind==3.)c=mix(col,t.rgb,t.a);
+ if(kind==1.){f=vec4(c,1);return;}
+ if(kind>=4.){
+  vec3 ray=reflect(-v,n);
+  float k=ray.y+.45*ray.x;
+  float strip=abs(fract((ray.x+.35*ray.y)*1.47)-.5);
+  float glare=1.-smoothstep(.03,.12,strip);
+  float glint=pow(max(dot(ray,normalize(vec3(-.27,.54,.82))),0.),62.);
+  vec3 silver=mix(vec3(.15,.14,.21),vec3(.96,.96,.99),.48+.43*sin(8.*k+1.));
+  float band=pow(max(0.,cos(16.*k+.35)),24.);
+  silver+=.32*glare+.28*glint+.24*band;
+  silver=mix(silver,silver*vec3(.7,.9,1.15),.26+.22*sin(11.*ray.y));
+  silver+=vec3(.22,.08,.03)*pow(max(0.,sin(k*10.)),6.);
+  if(kind==6.){
+   // Model the reflected pavilion behind the small table of the stone.
+   vec3 r=refract(-v,n,1./1.765);
+   vec2 loc=localPos.xy+vec2(.083,0.);
+   vec2 q=loc+.105*r.xy;
+   float wedge=floor((atan(q.y,q.x)+3.141593)*2.864789);
+   float rad=length(q);
+   float tri=floor(5.*rad+.62*sin(wedge*3.14159+1.57));
+   float facet=fract(sin(wedge*12.21+tri*34.71)*452.99);
+   float flash=pow(max(0.,sin(9.*ray.x+7.*ray.y+facet*16.)),8.);
+   float ridge=pow(max(0.,cos(48.*rad+facet*4.+k*3.)),4.);
+   float value=clamp(.09+.46*facet+.39*sin(11.*k+facet*3.)+.4*flash,0.,1.);
+   vec3 gem=mix(vec3(.29,.002,.065),vec3(1.22,.006,.112),value);
+   gem+=vec3(.27,.022,.038)*ridge+vec3(.95,.35,.21)*flash;
+   gem+=vec3(1.5,1.17,1.29)*glint+vec3(.87,.61,.47)*band*.63;
+   gem+=vec3(.28,.012,.21)*pow(1.-abs(dot(n,v)),2.);
+   f=vec4(gem,1.);
+  }
+  else if(kind==4.)f=vec4(col*silver,1.);
+  else {
+   float red=.61+.32*sin(10.*k+2.)+.28*glare;
+   float fire=.5+.5*cos(17.*ray.y+9.*ray.x+P.y*13.);
+   vec3 gem=mix(vec3(.37,.001,.057),vec3(1.35,.026,.081),red*.75+.24*fire);
+   gem+=vec3(.31,.085,.095)*band+vec3(1.1,.86,.67)*glint;
+   f=vec4(gem,1.);
+  }
+  return;
+ }
+ vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
+ float d=dot(n,l);float shade=1.;
+ if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
+ q.z-=.00032+.00055*(1.-abs(d));
+ shade=0.;
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
+ shade+=texture(sh,q+vec3(float(i),float(j),0.)*.00086)/9.;
+ }
+ float h=pow(max(dot(n,normalize(v+l)),0.),44.);
+ float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
+ vec3 amb=vec3(.703,.705,.76)+n.y*.108+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.105;
+ float contact=.84+.16*smoothstep(0.,.68,P.y);
+ vec3 rgb=c*(amb+vec3(.412,.367,.29)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
+ rgb+=vec3(1.,.95,.87)*h*shade*(kind==2.?.038:.15)+rim*vec3(.087,.106,.136);
+ f=vec4(rgb,1);
+}'''
+prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
+dp=ctx.program(vertex_shader='''#version 330
+in vec3 pos;uniform mat4 model,vp;
+void main(){gl_Position=vp*model*vec4(pos,1);}''',fragment_shader='#version 330\nvoid main(){}')
+prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobytes());dp['vp'].write(light.T.tobytes())
+shadow=ctx.depth_texture((1536,1536));shadow.repeat_x=shadow.repeat_y=False
+sf=ctx.framebuffer(depth_attachment=shadow)
+texs={}; meshes={};queue=[]
+def texture(name,img,mips=True):
+ img=img.convert('RGBA');t=ctx.texture(img.size,4,img.tobytes())
+ if mips:t.build_mipmaps()
+ t.repeat_x=t.repeat_y=False
+ texs[name]=t
+texture('',Image.new('RGBA',(1,1),'white'))
+def geo(name,pos,nor,uv,ind):
+ a=np.hstack([np.array(i).reshape(-1,s) for i,s in zip((pos,nor,uv),(3,3,2))]).astype('f')
+ b=ctx.buffer(a);idx=ctx.buffer(np.array(ind,'i'))
+ meshes[name]=ctx.vertex_array(prog,[(b,'3f 3f 2f','pos','norm','uv')],idx),ctx.vertex_array(dp,[(b,'3f 20x','pos')],idx)
+def grid(name,a):
+ a=np.array(a);h,w=a.shape[:2]
+ ids=[(k,k+1,k+w,k+w,k+1,k+w+1) for i in range(h-1) for j in range(w-1) for k in [i*w+j]]
+ geo(name,a[:,:,:3],a[:,:,3:6],a[:,:,6:],ids)
+def cube():
+ V=[];N=[];U=[];idx=[]
+ for m in [I,Y(90),Y(180),Y(-90),X(90),X(-90)]:
+  k=len(V)
+  for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]:
+   V.append((m@[x*.5,y*.5,.5,1])[:3]);N.append(m[:3,2]);U.append([.5+x*.5,.5-y*.5])
+  idx.extend([k,k+1,k+2,k,k+2,k+3])
+ geo('box',V,N,U,idx);geo('plane',V[:4],N[:4],U[:4],idx[:6])
+cube()
+def lathe(name,profile,segments,face=False):
+ arr=[]
+ for r,y,nr,ny in profile:
+  row=[]
+  for a in np.linspace(-pi,pi,segments+1):
+   row.append([sin(a)*r,y,cos(a)*r,sin(a)*nr,ny,cos(a)*nr,.5+a/(2.20 if face else 2*pi),.5-y/(1.24 if face else 1)])
+  arr.append(row)
+ grid(name,arr)
+lathe('head',[(0,-.65,0,-1),(.48,-.65,0,-1),(.58,-.62,.62,-.78),(.65,-.55,.94,-.38),(.665,-.47,1,0),(.665,.47,1,0),(.65,.55,.94,.38),(.58,.62,.62,.78),(.48,.65,0,1),(0,.65,0,1)],64,True)
+lathe('cyl',[(0,-.5,0,-1),(.5,-.5,0,-1),(.5,-.5,1,0),(.5,.5,1,0),(.5,.5,0,1),(0,.5,0,1)],48)
+lathe('ball',[(cos(a)*.5,sin(a)*.5,cos(a),sin(a)) for a in np.linspace(-pi/2,pi/2,15)],24)
+@lru_cache(None)
+def rgb(s):return tuple(x/255 for x in ImageColor.getrgb('#'+s))
+def draw(g,m,c='ffffff',tex='',kind=0,cast=True):queue.append((meshes[g],m.T.tobytes(),rgb(c),tex,kind,cast))
+def box(m,w,h,d,c,tex='',kind=0,cast=True):draw('box',m@S(w,h,d),c,tex,kind,cast)
+def ball(m,w,h,d,c):draw('ball',m@S(w,h,d),c)
+def cyl(m,w,h,d,c):draw('cyl',m@S(w,h,d),c)
+def flat(m,w,h,tex):draw('plane',m@T(0,0,-.5)@S(w,h,1),'ffffff',tex,1,False)
+def setup(w):
+ global W,H,fbo
+ W=w;H=w*16//9;fbo=ctx.simple_framebuffer((W,H))
+ ctx.enable(gl.DEPTH_TEST)
+def render():
+ sf.use();sf.clear(depth=1.)
+ mod=dp['model']
+ for va,m,c,t,k,cast in queue:
+  if cast:mod.write(m);va[1].render()
+ fbo.use();fbo.clear(.77,.85,.97)
+ shadow.use(1);prog['vp'].write(VP.T.tobytes());prog['eye'].value=tuple(eye)
+ mod=prog['model'];col=prog['col'];kind=prog['kind'];prev=None
+ for va,m,c,t,k,cast in queue:
+  if t!=prev:texs[t].use(0);prev=t
+  mod.write(m);col.value=c;kind.value=k;va[0].render()
+ queue.clear()
+ return np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)[::-1].copy()

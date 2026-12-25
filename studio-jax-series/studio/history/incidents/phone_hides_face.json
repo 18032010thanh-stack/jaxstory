@@ -1,0 +1,23 @@
+{
+  "id": "BUG_011",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    211,
+    237,
+    474,
+    508
+  ],
+  "source": "studio/library/actions.py",
+  "cause": "Phone reached the face at an 89 degree lift.",
+  "fix": "Cap the normal lift at 68 degrees.",
+  "check": "Check both eyes and mouth while reading the count.",
+  "assets": [
+    "raise_phone",
+    "show_subscriber_count"
+  ],
+  "evidence": [
+    "reviews/phone_before.jpg",
+    "reviews/phone_after.jpg"
+  ]
+}

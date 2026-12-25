@@ -1,0 +1,442 @@
+{
+  "episode": "ep07",
+  "premise": "Excluded at school lunch, Jax makes the empty place across his table a daily lunch invitation for viewers who eat alone.",
+  "sets": {
+    "lunch": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ],
+    "home": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "last_seat",
+      "beat": "bullying",
+      "set": "lunch",
+      "duration_frames": 45,
+      "action": "Ziggy drops a stack on the chair as Jax arrives with lunch",
+      "camera": "Punch in on impact then reveal the three",
+      "sound": "Hard slam, gasp, chuckle",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy",
+        "blocked_seat"
+      ],
+      "contacts": [
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "small_channel",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 33,
+      "action": "Mimi singles out the zero on the phone propped on his tray",
+      "camera": "Insert over lunch",
+      "sound": "Tap, teasing",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy",
+        "blocked_seat"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "zero_seats",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 42,
+      "action": "She plants a matching red zero on the chair and laughs with Ziggy",
+      "camera": "Keep her hand and seat aligned",
+      "sound": "Sticker pat and two laughs",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy",
+        "blocked_seat"
+      ],
+      "contacts": [
+        13,
+        16,
+        19
+      ]
+    },
+    {
+      "name": "hurt",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 35,
+      "action": "Jax lowers his eyes",
+      "camera": "Tight face",
+      "sound": "Sniff",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "mimi",
+        "ziggy",
+        "blocked_seat"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "away",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 45,
+      "action": "He leaves with his own tray",
+      "camera": "Follow past a second row",
+      "sound": "Tray rattle, sigh",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "alone",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 35,
+      "action": "At the other table he faces one vacant place",
+      "camera": "Wide high angle",
+      "sound": "Chair squeal",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "lunch_live",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 35,
+      "action": "His phone shows the lunch feed and earlier lunches",
+      "camera": "Near screen",
+      "sound": "Go live tap",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "across_town",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 50,
+      "action": "Ben eating alone sees the public lunch feed at home",
+      "camera": "Kitchen medium to phone",
+      "sound": "Sigh and tap",
+      "assets": [
+        "kitchen",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben"
+      ],
+      "contacts": [
+        27
+      ]
+    },
+    {
+      "name": "message",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 45,
+      "action": "Ben posts that he eats alone too",
+      "camera": "Food live with incoming reply",
+      "sound": "Message tick",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "spare",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 55,
+      "action": "Jax looks up from his phone to the chair opposite",
+      "camera": "Widen along his gaze",
+      "sound": "Inhale",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "invitation",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 45,
+      "action": "The stream tilts up from lunch to Jax",
+      "camera": "Tilt to guest POV",
+      "sound": "Swivel, relieved breath",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "half",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 54,
+      "action": "Jax nudges one sandwich toward the viewer",
+      "camera": "Lower to the plate",
+      "sound": "Plate slide",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": [
+        7,
+        11,
+        15,
+        27,
+        34
+      ]
+    },
+    {
+      "name": "cheers",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 41,
+      "action": "Jax offers a toast to the lens",
+      "camera": "Short push",
+      "sound": "Can sounds",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": [
+        1,
+        4,
+        8
+      ]
+    },
+    {
+      "name": "answer",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 40,
+      "action": "Ben mirrors the toast to his phone",
+      "camera": "Match drink in the kitchen",
+      "sound": "Answering clink",
+      "assets": [
+        "kitchen",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben"
+      ],
+      "contacts": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "name": "come_back",
+      "beat": "action",
+      "set": "home",
+      "duration_frames": 55,
+      "action": "Ben sees the invitation for tomorrow and subscribes",
+      "camera": "Phone button close",
+      "sound": "Single tap, soft laugh",
+      "assets": [
+        "kitchen",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "ben"
+      ],
+      "contacts": [
+        33,
+        36,
+        39
+      ]
+    },
+    {
+      "name": "tuesday",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 47,
+      "action": "Jax returns with fruit and the viewer returns",
+      "camera": "Same live axis",
+      "sound": "Happy reaction",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "wednesday",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 48,
+      "action": "More people join the next lunch",
+      "camera": "Another menu from the same place",
+      "sound": "Second message",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "giant_donut"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "loading",
+      "beat": "loading",
+      "set": "lunch",
+      "duration_frames": 65,
+      "action": "Jax checks his channel",
+      "camera": "Centered phone, room below",
+      "sound": "Isolated rapid mouse run",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "continuous_mouse_clicks",
+        "subscribe_prompt",
+        "rapid_subscribe"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "count",
+      "beat": "reveal",
+      "set": "lunch",
+      "duration_frames": 41,
+      "action": "Subscribers rise past a million",
+      "camera": "Continue the insert",
+      "sound": "Gasp",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "room_for_one",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 54,
+      "action": "Theo arrives with a tray. Jax gestures to the free seat",
+      "camera": "Two shot, chair center",
+      "sound": "Tray, chair scoot",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo"
+      ],
+      "contacts": [
+        38,
+        43,
+        48
+      ]
+    },
+    {
+      "name": "together",
+      "beat": "action",
+      "set": "lunch",
+      "duration_frames": 50,
+      "action": "Both seated, Jax and Theo toast their viewers",
+      "camera": "Paired live portrait",
+      "sound": "Double clink and laughs",
+      "assets": [
+        "classroom",
+        "jax",
+        "studio_phone",
+        "lunch_tray",
+        "orange",
+        "soda_can",
+        "theo"
+      ],
+      "contacts": [
+        2,
+        5,
+        8
+      ]
+    }
+  ]
+}

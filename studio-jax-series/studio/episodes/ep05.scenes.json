@@ -1,0 +1,358 @@
+{
+  "episode": "ep05",
+  "renderer": "render05",
+  "checker": "check_ep05",
+  "mix": "mix05",
+  "routes": "check_routes05",
+  "sets": {
+    "city": [
+      "studio/library/surfaces/",
+      "studio/library/ep05/canary_wharf.jpg",
+      "studio/library/ep05/asphalt_02.jpg",
+      "studio/library/ep05/concrete_tile_facade.jpg"
+    ],
+    "club": [
+      "studio/library/surfaces/",
+      "studio/library/ep05/canary_wharf.jpg",
+      "studio/library/ep05/asphalt_02.jpg",
+      "studio/library/ep05/concrete_tile_facade.jpg",
+      "studio/library/ep05/furniture/"
+    ]
+  },
+  "contacts": [
+    0,
+    9,
+    19,
+    29,
+    37,
+    42,
+    48,
+    55,
+    59,
+    60,
+    64,
+    67,
+    69,
+    73,
+    79,
+    86,
+    95,
+    102,
+    111,
+    116,
+    120,
+    123,
+    127,
+    131,
+    135,
+    140,
+    150,
+    170,
+    194,
+    209,
+    228,
+    242,
+    248,
+    258,
+    279,
+    298,
+    306,
+    311,
+    318,
+    322,
+    323,
+    331,
+    334,
+    342,
+    361,
+    379,
+    386,
+    394,
+    403,
+    405,
+    406,
+    411,
+    417,
+    425,
+    429,
+    433,
+    438,
+    441,
+    445,
+    448,
+    451,
+    452,
+    456,
+    459,
+    467,
+    473,
+    483,
+    492,
+    508,
+    524,
+    541,
+    552,
+    557,
+    563,
+    570,
+    580,
+    591,
+    607,
+    615,
+    631,
+    654,
+    662,
+    667,
+    669,
+    671,
+    676,
+    682,
+    685,
+    689,
+    695,
+    699,
+    702,
+    703,
+    707,
+    711,
+    715,
+    720,
+    723,
+    725,
+    730,
+    733,
+    734,
+    737,
+    739,
+    740,
+    742,
+    744,
+    745,
+    746,
+    751,
+    755,
+    758,
+    760,
+    762,
+    766,
+    768,
+    773,
+    779,
+    780,
+    785,
+    788,
+    795,
+    801,
+    802,
+    805,
+    810,
+    813,
+    820,
+    849,
+    864,
+    865,
+    879,
+    884,
+    890,
+    906,
+    909,
+    932,
+    965,
+    983,
+    1012,
+    1037,
+    1054,
+    1070,
+    1102
+  ],
+  "scenes": {
+    "downtown": {
+      "frames": [
+        0,
+        76
+      ],
+      "set": "city"
+    },
+    "scale_reveal": {
+      "frames": [
+        76,
+        108
+      ],
+      "set": "club"
+    },
+    "tower_grab": {
+      "frames": [
+        108,
+        145
+      ],
+      "set": "club"
+    },
+    "no_subs": {
+      "frames": [
+        145,
+        181
+      ],
+      "set": "club"
+    },
+    "two_hecklers": {
+      "frames": [
+        181,
+        216
+      ],
+      "set": "club"
+    },
+    "the_ruins": {
+      "frames": [
+        216,
+        253
+      ],
+      "set": "club"
+    },
+    "still_rolling": {
+      "frames": [
+        253,
+        292
+      ],
+      "set": "club"
+    },
+    "playback": {
+      "frames": [
+        292,
+        340
+      ],
+      "set": "club"
+    },
+    "an_idea": {
+      "frames": [
+        340,
+        376
+      ],
+      "set": "club"
+    },
+    "rebuild": {
+      "frames": [
+        376,
+        420
+      ],
+      "set": "club"
+    },
+    "paper_tank": {
+      "frames": [
+        420,
+        458
+      ],
+      "set": "club"
+    },
+    "set_the_shot": {
+      "frames": [
+        458,
+        496
+      ],
+      "set": "club"
+    },
+    "edit": {
+      "frames": [
+        496,
+        535
+      ],
+      "set": "club"
+    },
+    "premiere": {
+      "frames": [
+        535,
+        582
+      ],
+      "set": "city",
+      "overlay": {
+        "heading": "ZERO BUDGET"
+      }
+    },
+    "the_giant": {
+      "frames": [
+        582,
+        624
+      ],
+      "set": "city"
+    },
+    "defender": {
+      "frames": [
+        624,
+        666
+      ],
+      "set": "city"
+    },
+    "rocket": {
+      "frames": [
+        666,
+        693
+      ],
+      "set": "city"
+    },
+    "paper_hit": {
+      "frames": [
+        693,
+        731
+      ],
+      "set": "club"
+    },
+    "audience": {
+      "frames": [
+        731,
+        782
+      ],
+      "set": "club"
+    },
+    "the_buzz": {
+      "frames": [
+        782,
+        828
+      ],
+      "set": "club"
+    },
+    "subscribe_loading": {
+      "frames": [
+        828,
+        908
+      ],
+      "set": "club",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "breakout": {
+      "frames": [
+        908,
+        953
+      ],
+      "set": "club"
+    },
+    "can_we_join": {
+      "frames": [
+        953,
+        1004
+      ],
+      "set": "club"
+    },
+    "casting": {
+      "frames": [
+        1004,
+        1044
+      ],
+      "set": "club"
+    },
+    "monsters": {
+      "frames": [
+        1044,
+        1086
+      ],
+      "set": "club"
+    },
+    "director": {
+      "frames": [
+        1086,
+        1116
+      ],
+      "set": "club"
+    }
+  }
+}

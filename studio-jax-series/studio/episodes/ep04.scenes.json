@@ -1,0 +1,280 @@
+{
+  "episode": "ep04",
+  "renderer": "render04",
+  "mix": "mix04",
+  "checker": "check_ep04",
+  "routes": "check_routes04",
+  "contacts": [
+    4,
+    12,
+    14,
+    18,
+    24,
+    28,
+    36,
+    56,
+    71,
+    84,
+    91,
+    103,
+    120,
+    134,
+    140,
+    149,
+    168,
+    178,
+    199,
+    212,
+    224,
+    246,
+    254,
+    261,
+    267,
+    274,
+    279,
+    282,
+    285,
+    291,
+    299,
+    304,
+    311,
+    316,
+    323,
+    347,
+    367,
+    370,
+    371,
+    377,
+    379,
+    384,
+    403,
+    431,
+    470,
+    494,
+    524,
+    541,
+    552,
+    580,
+    611,
+    620,
+    622,
+    625,
+    635,
+    669,
+    671,
+    673,
+    676,
+    704,
+    735,
+    767,
+    792,
+    814,
+    876,
+    885,
+    900,
+    920,
+    928,
+    953,
+    973,
+    980,
+    991,
+    994,
+    1010,
+    1024,
+    1038,
+    1054,
+    1061,
+    1088
+  ],
+  "sets": {"hall": [], "montage": ["studio/library/surfaces/", "studio/library/ep04/"]},
+  "scenes": {
+    "lockout": {
+      "frames": [
+        0,
+        21
+      ],
+      "set": "hall",
+      "overlay": {
+        "heading": "0 SUBS? GET OUT!"
+      }
+    },
+    "barrier": {
+      "frames": [
+        21,
+        54
+      ],
+      "set": "hall"
+    },
+    "boast": {
+      "frames": [
+        54,
+        87
+      ],
+      "set": "hall"
+    },
+    "double_team": {
+      "frames": [
+        87,
+        118
+      ],
+      "set": "hall"
+    },
+    "resolve": {
+      "frames": [
+        118,
+        153
+      ],
+      "set": "hall"
+    },
+    "live_bet": {
+      "frames": [
+        153,
+        188
+      ],
+      "set": "montage"
+    },
+    "found_stream": {
+      "frames": [
+        188,
+        218
+      ],
+      "set": "montage"
+    },
+    "lemon": {
+      "frames": [
+        218,
+        264
+      ],
+      "set": "montage"
+    },
+    "sour_face": {
+      "frames": [
+        264,
+        329
+      ],
+      "set": "montage"
+    },
+    "triple_scoop": {
+      "frames": [
+        329,
+        388
+      ],
+      "set": "montage"
+    },
+    "brain_freeze": {
+      "frames": [
+        388,
+        455
+      ],
+      "set": "montage"
+    },
+    "shaken": {
+      "frames": [
+        455,
+        510
+      ],
+      "set": "montage"
+    },
+    "fizz": {
+      "frames": [
+        510,
+        568
+      ],
+      "set": "montage"
+    },
+    "foam_beard": {
+      "frames": [
+        568,
+        601
+      ],
+      "set": "montage"
+    },
+    "mockery": {
+      "frames": [
+        601,
+        650
+      ],
+      "set": "montage"
+    },
+    "live_audience": {
+      "frames": [
+        650,
+        716
+      ],
+      "set": "montage"
+    },
+    "return": {
+      "frames": [
+        716,
+        747
+      ],
+      "set": "hall"
+    },
+    "not_again": {
+      "frames": [
+        747,
+        785
+      ],
+      "set": "hall"
+    },
+    "secret": {
+      "frames": [
+        785,
+        817
+      ],
+      "set": "hall"
+    },
+    "check_channel": {
+      "frames": [
+        817,
+        848
+      ],
+      "set": "hall"
+    },
+    "subscribe_loading": {
+      "frames": [
+        848,
+        928
+      ],
+      "set": "hall",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "proof": {
+      "frames": [
+        928,
+        964
+      ],
+      "set": "hall"
+    },
+    "double_take": {
+      "frames": [
+        964,
+        999
+      ],
+      "set": "hall"
+    },
+    "open_gate": {
+      "frames": [
+        999,
+        1032
+      ],
+      "set": "hall"
+    },
+    "guest_of_honor": {
+      "frames": [
+        1032,
+        1074
+      ],
+      "set": "hall"
+    },
+    "last_laugh": {
+      "frames": [
+        1074,
+        1110
+      ],
+      "set": "hall"
+    }
+  }
+}

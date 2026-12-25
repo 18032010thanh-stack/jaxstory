@@ -1,0 +1,24 @@
+{
+  "id": "32b7c8c2-3ce6-40e5-8569-042ac0c91916",
+  "source": "studio/library/poses.py",
+  "entry": "play",
+  "episode": "EP02",
+  "frames": [
+    560,
+    571,
+    579
+  ],
+  "notes": "Second press. Counter reaches ten on contact.",
+  "clip": "reach_ten",
+  "performer": "Ben",
+  "rig": "R6",
+  "fps": 30,
+  "frame_count": 20,
+  "anchor": [
+    0,
+    0.04,
+    0
+  ],
+  "preview": "studio/library/motion/reach_ten.webp",
+  "data": "studio/library/motion/reach_ten.json"
+}

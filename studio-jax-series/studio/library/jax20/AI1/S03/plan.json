@@ -1,0 +1,441 @@
+{
+  "id": "S03",
+  "frames": 1020,
+  "fps": 30,
+  "script_sha256": "0037052f923592fda182b03dd2fda13fec7d0cc85b7a4c6ac4aa61d02c597094",
+  "preview_frame": 565,
+  "preview_camera": "hero",
+  "cameras": {
+    "start": {
+      "at": [
+        -1.6,
+        3,
+        0
+      ],
+      "width": 11,
+      "yaw": 28,
+      "elev": 15,
+      "lens": 0.55,
+      "reason": "Show grass and lost ribbon."
+    },
+    "grass": {
+      "at": [
+        -4,
+        2.7,
+        -6
+      ],
+      "width": 14,
+      "yaw": -40,
+      "elev": 21,
+      "lens": 0.55,
+      "reason": "Ben can see the withdrawn bib."
+    },
+    "route": {
+      "at": [
+        -3,
+        2.7,
+        -9
+      ],
+      "width": 14,
+      "yaw": 20,
+      "elev": 46,
+      "lens": 0.55,
+      "reason": "Grass return outside white paint."
+    },
+    "pair": {
+      "at": [
+        0.4,
+        2.52,
+        -10
+      ],
+      "width": 11,
+      "yaw": 8,
+      "elev": 18,
+      "lens": 0.55,
+      "reason": "Align starting shoulders."
+    },
+    "hero": {
+      "at": [
+        0.4,
+        2.68,
+        -0.7
+      ],
+      "width": 9.8,
+      "yaw": 48,
+      "elev": 19,
+      "lens": 0.62,
+      "reason": "Read the track stripe between 27 and 08 after the ribbon tears."
+    },
+    "alternate": {
+      "at": [
+        0.64,
+        2.41,
+        -0.31
+      ],
+      "width": 7.61,
+      "yaw": 79,
+      "elev": 7,
+      "lens": 0.86,
+      "reason": "Rejected. Holder and runner obscure both bibs, the stripe and tear."
+    },
+    "sunday": {
+      "at": [
+        0.2,
+        2.73,
+        -1.1
+      ],
+      "width": 9.4,
+      "yaw": 21,
+      "elev": 12,
+      "lens": 0.55,
+      "reason": "Arrow signs enter from back."
+    },
+    "feed": {
+      "at": [
+        0,
+        3.41,
+        0
+      ],
+      "width": 2.57,
+      "yaw": -31,
+      "elev": 14,
+      "lens": 0.77,
+      "reason": "Over the free shoulder. Read the control before its colour changes."
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end_exclusive": 121,
+      "camera": "start"
+    },
+    {
+      "start": 121,
+      "end_exclusive": 300,
+      "camera": "grass"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 432,
+      "camera": "route"
+    },
+    {
+      "start": 432,
+      "end_exclusive": 529,
+      "camera": "pair"
+    },
+    {
+      "start": 529,
+      "end_exclusive": 600,
+      "camera": "hero"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 870,
+      "camera": "feed"
+    },
+    {
+      "start": 870,
+      "end_exclusive": 1020,
+      "camera": "sunday"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Charity straight",
+      "size": [
+        55,
+        11,
+        62
+      ],
+      "entrances": [
+        "track -Z",
+        "return x -5.65"
+      ],
+      "light": "Outdoor key, soft green bounce from verge and white canopy.",
+      "collision": [
+        "lane x -3.45..9.45",
+        "water x -12..-8 z -5..-3",
+        "gate posts x -4.05 and 10"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "ribbon",
+      "pivot": [
+        -1.14,
+        2.16,
+        0
+      ],
+      "states": [
+        "first tear",
+        "roll",
+        "taut",
+        "split",
+        "Sunday"
+      ]
+    },
+    {
+      "id": "bib",
+      "pivot": "child chest",
+      "states": [
+        "pinned",
+        "peeling",
+        "pinned"
+      ]
+    },
+    {
+      "id": "finish",
+      "pivot": [
+        3,
+        0.017,
+        0
+      ],
+      "states": [
+        "fixed"
+      ]
+    },
+    {
+      "id": "camera",
+      "pivot": [
+        8.6,
+        3.67,
+        4.7
+      ],
+      "states": [
+        "fixed"
+      ]
+    },
+    {
+      "id": "water",
+      "pivot": [
+        -10,
+        2.5,
+        -4
+      ],
+      "states": [
+        "roll",
+        "bottles"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": "b",
+      "cue": "Shoulder sends Jax to grass. Mimi breaks first paper.",
+      "pose": "load and release"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": "j",
+      "cue": "Get up, turn to last runner and loose bib.",
+      "pose": "kneel then look back"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": "j",
+      "cue": "Return on verge, signal, run beside child and slow.",
+      "pose": "opposed strides, hands apart"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 870,
+      "actor": "m",
+      "cue": "Family reviews club finish and slow schedule.",
+      "pose": "mother follows"
+    },
+    {
+      "start": 870,
+      "end_exclusive": 1020,
+      "actor": "j",
+      "cue": "Collect signs. Child holds new ribbon.",
+      "pose": "return run"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "smile",
+      "look_at": "Jax"
+    },
+    {
+      "frame": 120,
+      "actor": "j",
+      "face": "sad",
+      "look_at": "bib"
+    },
+    {
+      "frame": 300,
+      "actor": "j",
+      "face": "smile",
+      "look_at": "child then gate"
+    },
+    {
+      "frame": 600,
+      "actor": "m",
+      "face": "happy",
+      "look_at": "phone"
+    },
+    {
+      "frame": 870,
+      "actor": "j",
+      "face": "happy",
+      "look_at": "Sunday ribbon"
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "j local (2,.53,0)",
+      "check": "load then grass by 20"
+    },
+    {
+      "frame": 40,
+      "actors": [
+        "a"
+      ],
+      "anchors": "ribbon 1",
+      "check": "drape"
+    },
+    {
+      "frame": 201,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "bib corner",
+      "check": "release by 422"
+    },
+    {
+      "frame": 390,
+      "actors": [
+        "j"
+      ],
+      "anchors": "verge",
+      "check": "point only"
+    },
+    {
+      "frame": 463,
+      "actors": [
+        "k",
+        "n"
+      ],
+      "anchors": "paper ends",
+      "check": "separate holders"
+    },
+    {
+      "frame": 561,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "chest paper",
+      "check": "tear 561..566"
+    },
+    {
+      "frame": 563,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "root z=0 region",
+      "check": "solo crossing"
+    },
+    {
+      "frame": 577,
+      "actors": [
+        "j"
+      ],
+      "anchors": "line plane",
+      "check": "Jax follows after the child clears the line."
+    },
+    {
+      "frame": 824,
+      "actors": [
+        "m"
+      ],
+      "anchors": "schedule follow",
+      "check": "mother, not child"
+    },
+    {
+      "frame": 991,
+      "actors": [
+        "fan5"
+      ],
+      "anchors": "two ends",
+      "check": "child holds new strip"
+    }
+  ],
+  "effects": [
+    {
+      "id": "paper",
+      "control": "sag .071 at rest, release 561..566"
+    },
+    {
+      "id": "stand",
+      "control": "four tiers react with 3-frame stagger"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Frame zero: pushing arm on Jax before displacement. Check landing and second rival without the object.",
+      "fallback": "Keep the two shoulders in the first cut and hold the reaction."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Shift the button by 48 px. Compare the tip in phone space at load and release.",
+      "fallback": "Lock the layout through the press and cut after confirmation."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Check that Jax also crosses after bib 27 without pulling.",
+      "fallback": "Hold both roots against the same stripe."
+    },
+    {
+      "incident": "BUG_029",
+      "test": "Trace Ben from table to endpoint.",
+      "fallback": "Stay wide through unrolling."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.lboro.ac.uk/sport/facilities/athletics-centre/",
+      "credit": "Loughborough University",
+      "observed": "Opened Athletics Centre facilities page.",
+      "application": "Outdoor track is the running reference.",
+      "rights": "study only, no image redistribution",
+      "status": "page opened"
+    },
+    {
+      "url": "https://www.lboro.ac.uk/media/media/sport/images/facilities/newimages/hipac-outdoor-960x720.jpg",
+      "credit": "Loughborough University",
+      "observed": "Rust-red track, thin white lanes, grass, spectators and a covered stand with sloping braces.",
+      "application": "Use the straight and keep a clear grass path. Gate and collection desk invented.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    },
+    {
+      "url": "https://www.lboro.ac.uk/media/media/sport/images/facilities/newimages/hipac-indoor-960x720.jpg",
+      "credit": "Loughborough University",
+      "observed": "Indoor lanes parallel to glass and roof trusses.",
+      "application": "Use repeated braces only, stay outdoors.",
+      "rights": "study only, no image redistribution",
+      "status": "image inspected"
+    }
+  ],
+  "assets": [
+    "ep04/food/soda-bottle.glb",
+    "library.press.dslr",
+    "S03.scene.ribbon"
+  ],
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

@@ -1,0 +1,22 @@
+{
+  "episode": "EP03",
+  "source": "studio/mix03.py",
+  "cause": "The doorway used a phone-tap sample and broke the four-event contact check.",
+  "check": "Check the doorbell pair separately. Keep exactly four phone contacts.",
+  "frames": [
+    414,
+    420
+  ],
+  "assets": [
+    "house_front"
+  ],
+  "evidence": [
+    "quality.md",
+    "ep03/audio.json"
+  ],
+  "id": "BUG_021",
+  "status": "resolved",
+  "fix": "Use two separate bell notes for the door. Keep phone contacts independent.",
+  "opened": "2026-12-23T13:19:36+00:00",
+  "closed": "2026-12-23T13:36:16+00:00"
+}

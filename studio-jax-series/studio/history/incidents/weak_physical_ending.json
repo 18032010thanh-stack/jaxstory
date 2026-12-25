@@ -1,0 +1,21 @@
+{
+  "id": "BUG_048",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [
+    996,
+    1044
+  ],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "A high count alone leaves the missing seat unresolved.",
+  "fix": "Show who moves what and why. In the lunch story classmates join ten desks in two waves.",
+  "check": "Hide the digits. Verify an intermediate state, contact, spacing and a readable final change.",
+  "assets": [
+    "lunch_tables"
+  ],
+  "evidence": [
+    "ep07_v2/review.jpg",
+    "ep07_v2/routes.json"
+  ],
+  "version": 2
+}

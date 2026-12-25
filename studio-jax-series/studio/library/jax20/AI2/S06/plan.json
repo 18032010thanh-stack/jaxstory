@@ -1,0 +1,689 @@
+{
+  "id": "S06",
+  "script_sha256": "8c7cba7bf8a1ef39fe2cf626a9fa2a71a1ef58cab62d198d94fddb1f18f98aff",
+  "fps": 30,
+  "frames": 990,
+  "preview_frame": 952,
+  "preview_camera": "wall",
+  "cameras": {
+    "club": {
+      "at": [
+        1,
+        3.6,
+        1.2
+      ],
+      "width": 16,
+      "yaw": 16,
+      "elev": 12,
+      "lens": 0.5,
+      "reason": "Queue, vacant mark, shutter and low beam in depth."
+    },
+    "shutter": {
+      "at": [
+        5.5,
+        3.15,
+        5.55
+      ],
+      "width": 5,
+      "yaw": 32,
+      "elev": 18,
+      "lens": 0.5,
+      "reason": "Read button and hand before exposure."
+    },
+    "wall": {
+      "at": [
+        0,
+        5.32,
+        -1
+      ],
+      "width": 12.4,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.4,
+      "reason": "Keep the join above the eyes with a centered optical axis."
+    },
+    "cross": {
+      "at": [
+        0,
+        5,
+        -1
+      ],
+      "width": 10,
+      "yaw": 57,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Oblique control for silhouette overlap."
+    },
+    "print": {
+      "at": [
+        8,
+        5,
+        -4.5
+      ],
+      "width": 5.8,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.5,
+      "reason": "Read the mounted class portrait before the live demonstration."
+    },
+    "home": {
+      "at": [
+        0,
+        4,
+        -1
+      ],
+      "width": 9,
+      "yaw": 0,
+      "elev": 4,
+      "lens": 0.5,
+      "reason": "Desk lamp experiment."
+    },
+    "phone": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 4.65,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.38,
+      "reason": "Portrait insert. Keep the bezel, identity and footer."
+    }
+  },
+  "shot_entries": [
+    {
+      "frame": 0,
+      "camera": "club"
+    },
+    {
+      "frame": 132,
+      "camera": "shutter"
+    },
+    {
+      "frame": 188,
+      "camera": "club"
+    },
+    {
+      "frame": 307,
+      "camera": "shutter"
+    },
+    {
+      "frame": 341,
+      "camera": "club"
+    },
+    {
+      "frame": 395,
+      "camera": "wall"
+    },
+    {
+      "frame": 506,
+      "camera": "club"
+    },
+    {
+      "frame": 600,
+      "camera": "phone"
+    },
+    {
+      "frame": 690,
+      "camera": "home"
+    },
+    {
+      "frame": 788,
+      "camera": "phone"
+    },
+    {
+      "frame": 840,
+      "camera": "print"
+    },
+    {
+      "frame": 884,
+      "camera": "wall"
+    }
+  ],
+  "cast": "k Ben, d photographer friend, n classmate, m local viewer at home",
+  "sets": [
+    {
+      "name": "Gallery and photo club",
+      "size": [
+        26,
+        14,
+        20
+      ],
+      "entrances_and_light": "Open side bays at z 5.5 to 8.5. Continuous practical changes mark at the timer cut. White ceiling grid."
+    },
+    {
+      "name": "Home test",
+      "size": [
+        22,
+        10,
+        18
+      ],
+      "entrances_and_light": "Desk on left, working lamp on short stand, blank back wall."
+    }
+  ],
+  "props": [
+    {
+      "id": "tripod",
+      "pivot": [
+        5.5,
+        2.63,
+        5.5
+      ],
+      "states": "fixed base, rear display, shutter cap, timer, exposed once per trigger"
+    },
+    {
+      "id": "low fixture",
+      "pivot": [
+        -0.38,
+        1.45,
+        0
+      ],
+      "states": "first mark [6.53,1.45,9], demo mark, home table variant"
+    },
+    {
+      "id": "receiver",
+      "pivot": [
+        0,
+        7,
+        -5
+      ],
+      "states": "blank / stray silhouette / moving halves / centered final"
+    },
+    {
+      "id": "tape",
+      "pivot": [
+        -0.2318,
+        0,
+        -1.95
+      ],
+      "states": "paired marks offset 3.38 on either side"
+    },
+    {
+      "id": "exhibition",
+      "pivot": [
+        8,
+        5,
+        -4.8
+      ],
+      "states": "mounted group with Jax centered"
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "cue": "Mimi shoves Jax out. Ziggy takes the center mark and directs him to the camera.",
+      "sound_note_only": "shoe skid",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "cue": "Press, see the stray shadow near Ben, trace the low fixture, wave and receive a wave.",
+      "sound_note_only": "one shutter after contact",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "cue": "Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+      "sound_note_only": "timer ticks, click at 470",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 840,
+      "cue": "Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+      "sound_note_only": "message chime",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 840,
+      "end_exclusive": 990,
+      "cue": "Center Jax in the print and the room. Ben and the photographer friend complete both edges above him.",
+      "sound_note_only": "gallery hush",
+      "state": "scene.state(frame)"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.615662,
+        0.0,
+        0.788011
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "j",
+      "face": "panic",
+      "look_axis": [
+        -0.585529,
+        0.19025,
+        0.788011
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        -0.343631,
+        -0.441348,
+        0.828933
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 85,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.482435,
+        -0.601435,
+        0.636814
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        0.681998,
+        0.0,
+        0.731354
+      ]
+    },
+    {
+      "frame": 161,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 253,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        -0.814577,
+        0.553611,
+        0.173144
+      ]
+    },
+    {
+      "frame": 253,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.891007,
+        0.0,
+        0.45399
+      ]
+    },
+    {
+      "frame": 327,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        -0.482435,
+        -0.601435,
+        0.636814
+      ]
+    },
+    {
+      "frame": 327,
+      "actor": "k",
+      "face": "smile",
+      "look_axis": [
+        -0.891007,
+        0.0,
+        0.45399
+      ]
+    },
+    {
+      "frame": 470,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 470,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        -0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 757,
+      "actor": "classmate",
+      "face": "wow",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 813,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "k",
+      "face": "wow",
+      "look_axis": [
+        0.449572,
+        0.139173,
+        0.882335
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "d",
+      "face": "wow",
+      "look_axis": [
+        -0.449572,
+        0.139173,
+        0.882335
+      ]
+    },
+    {
+      "frame": 893,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.258819,
+        0.0,
+        0.965926
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "k",
+      "face": "happy",
+      "look_axis": [
+        0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "d",
+      "face": "happy",
+      "look_axis": [
+        -0.103511,
+        0.139173,
+        0.984843
+      ]
+    },
+    {
+      "frame": 952,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "practicals",
+      "control": "Low warm iris aligned to active palms. Separate projected edge geometry. Display countdown and two single exposure cues.",
+      "key_direction": [
+        -0.52,
+        0.9,
+        0.53
+      ],
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "enter": 0,
+      "frame": 0,
+      "load": 4,
+      "release_or_last_hold": 6,
+      "anchors": "a > j outer shoulder",
+      "check": "Reach 1.58, initial center separation 3.58, load .38 then release."
+    },
+    {
+      "enter": 159,
+      "frame": 161,
+      "load": 161,
+      "release_or_last_hold": 165,
+      "anchors": "j.0 > shutter",
+      "check": "Cap top y3.155, fingertip underside y3.09. Allow .065 switch travel."
+    },
+    {
+      "enter": 324,
+      "frame": 327,
+      "load": 327,
+      "release_or_last_hold": 333,
+      "anchors": "j.0 > timer",
+      "check": "Same cap, delayed action only."
+    },
+    {
+      "enter": 387,
+      "frame": 450,
+      "load": 450,
+      "release_or_last_hold": 505,
+      "anchors": "j.1 + k.0 > receiver",
+      "check": "Use ray intersections, two seams on z -5."
+    },
+    {
+      "enter": 719,
+      "frame": 756,
+      "load": 756,
+      "release_or_last_hold": 787,
+      "anchors": "m.0 + m.1 > desk wall",
+      "check": "Recompute for small desk, wall z -4."
+    },
+    {
+      "enter": 805,
+      "frame": 813,
+      "load": 813,
+      "release_or_last_hold": 824,
+      "anchors": "viewer > Follow",
+      "check": "Check local Z, pixel bounds and Follow to Following with the arm withdrawn."
+    },
+    {
+      "enter": 896,
+      "frame": 943,
+      "load": 943,
+      "release_or_last_hold": 989,
+      "anchors": "k.1 + d.0 > wall",
+      "check": "Shadows meet above j, hands stay apart."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "visible": "Mimi shoves Jax out. Ziggy takes the center mark and directs him to the camera.",
+      "test": "Mute. Compare contact, displaced Jax at 16, balance and rival action.",
+      "fallback": "Hold the opening wide until Jax separates."
+    },
+    {
+      "incident": "BUG_048",
+      "visible": "Center Jax in the print and the room. Ben and the photographer friend complete both edges above him.",
+      "test": "Mask all counters. Compare intermediate and last physical states.",
+      "fallback": "Hold the two physical poses longer, omit the extra insert."
+    },
+    {
+      "incident": "BUG_046",
+      "visible": "Only the viewer follows after the demonstration.",
+      "test": "Move button in both directions, project actual palm face and recheck withdrawal.",
+      "fallback": "Use a front-on close insert, keep the active rectangle."
+    },
+    {
+      "incident": "staging",
+      "visible": "A shutter without a press",
+      "test": "Check cap at 159, 161 and release.",
+      "fallback": "Keep a direct close view of cap travel."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.southbankcentre.co.uk/venues/hayward-gallery/",
+      "credit": "Hayward Gallery, Southbank Centre",
+      "observed": "Venue page opened. See the inspected wide and detail image entries below.",
+      "application": "Scale and blocking reference. Set geometry is fictional.",
+      "rights": "reference only"
+    },
+    {
+      "url": "https://www.sothebys.com/en/articles/a-new-hayward-gallery-sees-the-light-of-day",
+      "credit": "Mark Blower / Sotheby’s",
+      "observed": "Perimeter prints around a clear pale floor. Keep a broad center receiver.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.wallpaper.com/architecture/hayward-gallery-feilden-clegg-bradley-london",
+      "credit": "Wallpaper*",
+      "observed": "Rectangular luminous bays with small spots and a dark skirting line. Repeat both.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.com/au/en/p/norberg-wall-mounted-drop-leaf-table-white-90365793/",
+      "credit": "IKEA NORBERG",
+      "observed": "Study desk against a wall with shelf, compact task lamp and open work area.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.lv/en/stay-inspired-productive-and-well-organised",
+      "credit": "IKEA Latvia",
+      "observed": "Black adjustable desk lamp and storage above the table. Use as secondary insert setting only.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    }
+  ],
+  "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
+  "dependencies": [
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
+  ],
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

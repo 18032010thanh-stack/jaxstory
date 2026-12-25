@@ -1,0 +1,719 @@
+{
+  "id": "S14",
+  "script_sha256": "1a208352e9bc4f5642b5b6c25449247accf405b578b98fa9072a7028e288ae07",
+  "fps": 30,
+  "frames": 1020,
+  "preview_camera": "study",
+  "preview_frame": 627,
+  "cameras": {
+    "study": {
+      "at": [
+        0,
+        2.68,
+        2.24
+      ],
+      "width": 11.2,
+      "yaw": -15,
+      "elev": 55,
+      "lens": 0.73,
+      "reason": "Retain the four released hands, both circles and ruler in one diagonal."
+    },
+    "reverse": {
+      "at": [
+        0,
+        2.65,
+        2.45
+      ],
+      "width": 10,
+      "yaw": 68,
+      "elev": 59,
+      "lens": 0.5,
+      "reason": "Reject due to [('car-1', 'beam4'), ('car-1', 'lamp(2, 4)')]"
+    },
+    "shove": {
+      "at": [
+        -4.2,
+        3.45,
+        -5.6
+      ],
+      "width": 10.16,
+      "yaw": -71,
+      "elev": 21,
+      "lens": 0.69,
+      "reason": "See the marked lanes and the hand at the shoulder."
+    },
+    "spare": {
+      "at": [
+        -2.71,
+        3,
+        -2.91
+      ],
+      "width": 5.9,
+      "yaw": -12,
+      "elev": 43,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for spare"
+    },
+    "rule": {
+      "at": [
+        2,
+        3,
+        1
+      ],
+      "width": 9.3,
+      "yaw": -22,
+      "elev": 27,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for rule"
+    },
+    "snail": {
+      "at": [
+        0,
+        3,
+        -3.27
+      ],
+      "width": 7.6,
+      "yaw": 19,
+      "elev": 23,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for snail"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "lab",
+      "size": [
+        30,
+        12,
+        24
+      ],
+      "entrances": [
+        "west repair bay",
+        "east official return"
+      ],
+      "light": "overhead strips, coloured paper tabs / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "slow",
+      "pivot": [
+        -1.36,
+        2.887,
+        -3.6
+      ],
+      "states": [
+        "empty",
+        "engaged",
+        "wound",
+        "stopped",
+        "shell"
+      ]
+    },
+    {
+      "id": "fast",
+      "pivot": [
+        1.36,
+        2.887,
+        -3.6
+      ],
+      "states": [
+        "ready",
+        "overshoot"
+      ]
+    },
+    {
+      "id": "tray",
+      "pivot": [
+        -1.36,
+        3.12,
+        -3.51
+      ],
+      "states": [
+        "installed",
+        "removed"
+      ]
+    },
+    {
+      "id": "axle",
+      "pivot": [
+        -3.97,
+        2.88,
+        -1.94
+      ],
+      "states": [
+        "spare",
+        "mounted",
+        "turning",
+        "coast"
+      ]
+    },
+    {
+      "id": "ruler",
+      "pivot": [
+        0,
+        2.687,
+        2.35
+      ],
+      "states": [
+        "single_try",
+        "nearest"
+      ]
+    },
+    {
+      "id": "goal",
+      "pivot": [
+        -1.36,
+        2.62,
+        2.35
+      ],
+      "states": [
+        "flat",
+        "paired"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "ziggy",
+        "referee"
+      ],
+      "cue": "Mimi pushes. Ziggy lifts the battery tray and changes lanes.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "ziggy",
+        "referee"
+      ],
+      "cue": "Official shows the rule. Fast car overshoots. Jax sees the spare.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "ziggy",
+        "referee"
+      ],
+      "cue": "Insert the axle, match three turns, wait for green and release.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 870,
+      "actor": [
+        "jax",
+        "ziggy",
+        "referee",
+        "ben",
+        "viewer"
+      ],
+      "cue": "Stop near centre. Ben compares the ruler and opens the experiment.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 870,
+      "end_exclusive": 1020,
+      "actor": [
+        "jax",
+        "ziggy",
+        "referee"
+      ],
+      "cue": "Attach the paper snail in the next heat. Ziggy leans closer.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -1.36,
+        3.0,
+        -3.6
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        -3.98,
+        4.5,
+        -4.92
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -1.36,
+        3.12,
+        -3.51
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 141,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        3.63,
+        4.0,
+        1.12
+      ]
+    },
+    {
+      "frame": 141,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        3.63,
+        4.0,
+        1.12
+      ]
+    },
+    {
+      "frame": 141,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 353,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -2.11,
+        3.117,
+        -4.13
+      ]
+    },
+    {
+      "frame": 353,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -2.11,
+        3.117,
+        -4.13
+      ]
+    },
+    {
+      "frame": 353,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 421,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -2.11,
+        3.117,
+        -4.13
+      ]
+    },
+    {
+      "frame": 421,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -2.11,
+        3.117,
+        -4.13
+      ]
+    },
+    {
+      "frame": 421,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 463,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -1.36,
+        3.0,
+        -3.6
+      ]
+    },
+    {
+      "frame": 463,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -1.36,
+        3.0,
+        -3.6
+      ]
+    },
+    {
+      "frame": 463,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 627,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -1.36,
+        3.0,
+        2.1491
+      ]
+    },
+    {
+      "frame": 627,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "wow",
+      "look_at": [
+        -1.36,
+        3.0,
+        2.1491
+      ]
+    },
+    {
+      "frame": 627,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 627,
+      "actor": "ben",
+      "model": "k",
+      "face": "wow",
+      "look_at": [
+        -0.15,
+        2.69,
+        2.35
+      ]
+    },
+    {
+      "frame": 820,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -1.36,
+        3.0,
+        2.1491
+      ]
+    },
+    {
+      "frame": 820,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "wow",
+      "look_at": [
+        -1.36,
+        3.0,
+        2.1491
+      ]
+    },
+    {
+      "frame": 820,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    },
+    {
+      "frame": 820,
+      "actor": "ben",
+      "model": "k",
+      "face": "smile",
+      "look_at": [
+        -0.15,
+        2.69,
+        2.35
+      ]
+    },
+    {
+      "frame": 820,
+      "actor": "viewer",
+      "model": "k",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ]
+    },
+    {
+      "frame": 917,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -1.36,
+        3.0,
+        -3.6
+      ]
+    },
+    {
+      "frame": 917,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "wow",
+      "look_at": [
+        -1.36,
+        3.0,
+        -3.6
+      ]
+    },
+    {
+      "frame": 917,
+      "actor": "referee",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.0,
+        3.0,
+        2.35
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Wheel spin follows travel/R. Green after 448. Work light moves 0.04 units.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "a",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units"
+    },
+    {
+      "frame": 41,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "lift tray",
+      "check": "inspect build(41).state and people at this cue"
+    },
+    {
+      "frame": 141,
+      "actors": [
+        "referee"
+      ],
+      "anchors": "one attempt",
+      "check": "inspect build(141).state and people at this cue"
+    },
+    {
+      "frame": 182,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "release",
+      "check": "inspect build(182).state and people at this cue"
+    },
+    {
+      "frame": 260,
+      "actors": [
+        "fast"
+      ],
+      "anchors": "overshoot",
+      "check": "inspect build(260).state and people at this cue"
+    },
+    {
+      "frame": 324,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "spare",
+      "check": "inspect build(324).state and people at this cue"
+    },
+    {
+      "frame": 353,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "axle engages",
+      "check": "inspect build(353).state and people at this cue"
+    },
+    {
+      "frame": 421,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "three turns",
+      "check": "inspect build(421).state and people at this cue"
+    },
+    {
+      "frame": 448,
+      "actors": [
+        "light"
+      ],
+      "anchors": "green",
+      "check": "inspect build(448).state and people at this cue"
+    },
+    {
+      "frame": 463,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "release",
+      "check": "inspect build(463).state and people at this cue"
+    },
+    {
+      "frame": 592,
+      "actors": [
+        "slow"
+      ],
+      "anchors": "rest",
+      "check": "inspect build(592).state and people at this cue"
+    },
+    {
+      "frame": 820,
+      "actors": [
+        "ben"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(820).state and people at this cue"
+    },
+    {
+      "frame": 917,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "shell seated",
+      "check": "inspect build(917).state and people at this cue"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "Fastest might be read as winner. Hide the readout, compare the ring offsets and show both released hands.",
+      "fallback": "Hold the overhead ruler view and use the case diagram to show three turns."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "author": "Exploratorium",
+      "observed": "Visitors lean in from several sides of the activity table. Materials are within reach on the tabletop.",
+      "application": "Use two equal parallel strips on one bench and put the repair tray on a side return.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.exploratorium.edu/tinkering/about",
+      "author": "Exploratorium",
+      "observed": "Long grouped pale tables beneath strip lights, storage at the wall and chairs around the open sides.",
+      "application": "Keep the target horizontal. Place the referee outside the lanes.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "ben",
+    "press": 820,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local.",
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

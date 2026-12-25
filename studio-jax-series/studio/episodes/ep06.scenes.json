@@ -1,0 +1,209 @@
+{
+  "episode": "ep06",
+  "renderer": "render06",
+  "mix": "mix06",
+  "checker": "check_ep06",
+  "routes": "check_routes06",
+  "contacts": [
+    7,
+    17,
+    35,
+    56,
+    88,
+    108,
+    133,
+    143,
+    187,
+    263,
+    360,
+    670,
+    689,
+    741,
+    777,
+    806,
+    849,
+    970,
+    997,
+    1038,
+    1125
+  ],
+  "sets": {
+    "square": [
+      "studio/library/ep05/nature/",
+      "studio/library/ep05/city-commercial/"
+    ]
+  },
+  "scenes": {
+    "black_rain": {
+      "frames": [
+        0,
+        44
+      ],
+      "set": "square"
+    },
+    "caught_red_handed": {
+      "frames": [
+        44,
+        80
+      ],
+      "set": "square"
+    },
+    "heel_drag": {
+      "frames": [
+        80,
+        117
+      ],
+      "set": "square"
+    },
+    "slap_palms": {
+      "frames": [
+        117,
+        162
+      ],
+      "set": "square"
+    },
+    "worse": {
+      "frames": [
+        162,
+        207
+      ],
+      "set": "square"
+    },
+    "one_tear": {
+      "frames": [
+        207,
+        247
+      ],
+      "set": "square"
+    },
+    "black_mirror": {
+      "frames": [
+        247,
+        282
+      ],
+      "set": "square"
+    },
+    "the_lens": {
+      "frames": [
+        282,
+        325
+      ],
+      "set": "square"
+    },
+    "outline": {
+      "frames": [
+        325,
+        377
+      ],
+      "set": "square"
+    },
+    "rock_faces": {
+      "frames": [
+        377,
+        425
+      ],
+      "set": "square"
+    },
+    "sightline": {
+      "frames": [
+        425,
+        472
+      ],
+      "set": "square"
+    },
+    "ivory": {
+      "frames": [
+        472,
+        533
+      ],
+      "set": "square"
+    },
+    "ready": {
+      "frames": [
+        533,
+        582
+      ],
+      "set": "square"
+    },
+    "another_go": {
+      "frames": [
+        582,
+        637
+      ],
+      "set": "square"
+    },
+    "look_here": {
+      "frames": [
+        637,
+        678
+      ],
+      "set": "square"
+    },
+    "the_drop": {
+      "frames": [
+        678,
+        758
+      ],
+      "set": "square"
+    },
+    "tumble": {
+      "frames": [
+        758,
+        827
+      ],
+      "set": "square"
+    },
+    "photo_line": {
+      "frames": [
+        827,
+        882
+      ],
+      "set": "square"
+    },
+    "trending": {
+      "frames": [
+        882,
+        927
+      ],
+      "set": "square"
+    },
+    "loading": {
+      "frames": [
+        927,
+        999
+      ],
+      "set": "square",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "jump": {
+      "frames": [
+        999,
+        1052
+      ],
+      "set": "square"
+    },
+    "fearless": {
+      "frames": [
+        1052,
+        1105
+      ],
+      "set": "square"
+    },
+    "solid": {
+      "frames": [
+        1105,
+        1140
+      ],
+      "set": "square"
+    },
+    "arms_folded": {
+      "frames": [
+        1140,
+        1170
+      ],
+      "set": "square"
+    }
+  }
+}

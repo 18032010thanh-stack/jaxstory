@@ -1,0 +1,935 @@
+{
+  "id": "S13",
+  "script_sha256": "302b14ff4b7c9052c67149cc3b7b179f30c08296cd80b0f732699e3a2859c4fc",
+  "fps": 30,
+  "frames": 930,
+  "preview_camera": "study",
+  "preview_frame": 432,
+  "cameras": {
+    "study": {
+      "at": [
+        1.2,
+        3.65,
+        -1.4
+      ],
+      "width": 18.1,
+      "yaw": -4,
+      "elev": 12,
+      "lens": 0.67,
+      "reason": "Compare the studio action and the matching porch insert."
+    },
+    "reverse": {
+      "at": [
+        1.75,
+        4.1,
+        -1.5
+      ],
+      "width": 16.9,
+      "yaw": -65,
+      "elev": 9,
+      "lens": 0.5,
+      "reason": "Reject due to [('jax', 'ziggy.head')]"
+    },
+    "shove": {
+      "at": [
+        -7.42,
+        3.55,
+        -3.82
+      ],
+      "width": 9.61,
+      "yaw": -81,
+      "elev": 6,
+      "lens": 0.76,
+      "reason": "Keep the news microphone and placard in context."
+    },
+    "drop": {
+      "at": [
+        1,
+        4,
+        -1.12
+      ],
+      "width": 2.5,
+      "yaw": 22,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for drop"
+    },
+    "yard": {
+      "at": [
+        5,
+        3.32,
+        0.7
+      ],
+      "width": 10,
+      "yaw": -23,
+      "elev": 16,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for yard"
+    },
+    "switch": {
+      "at": [
+        1,
+        3.4,
+        7
+      ],
+      "width": 10.3,
+      "yaw": 4,
+      "elev": 14,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for switch"
+    },
+    "wind": {
+      "at": [
+        -5,
+        4,
+        -0.8
+      ],
+      "width": 10,
+      "yaw": 19,
+      "elev": 11,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for wind"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "floor",
+      "size": [
+        12,
+        9,
+        13
+      ],
+      "entrances": [
+        "stage left X -11",
+        "control Z 7"
+      ],
+      "light": "violet grid and pale backdrop / engine key (-0.52,0.90,0.53)"
+    },
+    {
+      "name": "porch",
+      "size": [
+        12,
+        8,
+        13
+      ],
+      "entrances": [
+        "tables via positive X"
+      ],
+      "light": "cool shade beneath teal roof / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "studio",
+      "pivot": [
+        -7.72,
+        3.89,
+        5.13
+      ],
+      "states": [
+        "red_tally",
+        "porch",
+        "replay"
+      ]
+    },
+    {
+      "id": "return",
+      "pivot": [
+        -2,
+        3.3,
+        2.7
+      ],
+      "states": [
+        "yard",
+        "drop",
+        "clearance"
+      ]
+    },
+    {
+      "id": "mic",
+      "pivot": [
+        -6.74,
+        4.2,
+        0.4
+      ],
+      "states": [
+        "centre",
+        "diverted"
+      ]
+    },
+    {
+      "id": "sign",
+      "pivot": [
+        -10,
+        1.7,
+        -1.82
+      ],
+      "states": [
+        "low",
+        "covers_map"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "pivot": [
+        -3.05,
+        3.07,
+        -0.49
+      ],
+      "states": [
+        "rack",
+        "held",
+        "open"
+      ]
+    },
+    {
+      "id": "painting",
+      "pivot": [
+        1.33,
+        2.96,
+        2.42
+      ],
+      "states": [
+        "table",
+        "carried",
+        "sheltered"
+      ]
+    },
+    {
+      "id": "fan",
+      "pivot": [
+        -1.9,
+        3.59,
+        -1.13
+      ],
+      "states": [
+        "fold",
+        "open",
+        "gust"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "mimi",
+        "artist0",
+        "artist1",
+        "ziggy"
+      ],
+      "cue": "Ziggy displaces Jax. Mimi diverts the boom and masks the map.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Brace at the table. Read the yard and its lens drop.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Jax shelters the sample. Artists see the TV and take paper under cover ahead of rain.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 780,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1",
+        "ben",
+        "viewer"
+      ],
+      "cue": "Ben pairs the replay. The art club follows the visual forecast.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 780,
+      "end_exclusive": 930,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "artist0",
+        "artist1"
+      ],
+      "cue": "Next day Jax opens a fan. Hold hats. Ziggy loses his.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -4.0,
+        2.6,
+        -0.74
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -7.0,
+        4.5,
+        -3.16
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "mimi",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        -6.74,
+        4.2,
+        0.4
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        2.17,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        5.72,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 110,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -2.0,
+        3.3,
+        2.7
+      ]
+    },
+    {
+      "frame": 110,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 110,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 110,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        2.17,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 110,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        5.72,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 271,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -2.0,
+        3.3,
+        2.7
+      ]
+    },
+    {
+      "frame": 271,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 271,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 271,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    },
+    {
+      "frame": 271,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    },
+    {
+      "frame": 432,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ]
+    },
+    {
+      "frame": 432,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 432,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 432,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "wow",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    },
+    {
+      "frame": 432,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "wow",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    },
+    {
+      "frame": 567,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ]
+    },
+    {
+      "frame": 567,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 567,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 567,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 567,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 640,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        0.0,
+        3.94,
+        6.73
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.8,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        11.2,
+        2.96,
+        -0.06
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        0.0,
+        3.94,
+        6.73
+      ]
+    },
+    {
+      "frame": 756,
+      "actor": "viewer",
+      "model": "fan0",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ]
+    },
+    {
+      "frame": 882,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        -6.0,
+        3.89,
+        5.1
+      ]
+    },
+    {
+      "frame": 882,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "panic",
+      "look_at": [
+        -7.72,
+        3.89,
+        5.13
+      ]
+    },
+    {
+      "frame": 882,
+      "actor": "mimi",
+      "model": "a",
+      "face": "laugh",
+      "look_at": [
+        -8.09,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "frame": 882,
+      "actor": "artist0",
+      "model": "fan0",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    },
+    {
+      "frame": 882,
+      "actor": "artist1",
+      "model": "fan4",
+      "face": "smile",
+      "look_at": [
+        7.15,
+        4.7,
+        -2.91
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Drop 261–285 precedes deterministic streaks at 557. Wind lifts hat after 844.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units"
+    },
+    {
+      "frame": 76,
+      "actors": [
+        "mimi"
+      ],
+      "anchors": "placard over chart",
+      "check": "inspect build(76).state and people at this cue"
+    },
+    {
+      "frame": 110,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "brace on table",
+      "check": "inspect build(110).state and people at this cue"
+    },
+    {
+      "frame": 271,
+      "actors": [
+        "drop"
+      ],
+      "anchors": "yard lens",
+      "check": "inspect build(271).state and people at this cue"
+    },
+    {
+      "frame": 303,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "take umbrella",
+      "check": "inspect build(303).state and people at this cue"
+    },
+    {
+      "frame": 416,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "full aperture",
+      "check": "inspect build(416).state and people at this cue"
+    },
+    {
+      "frame": 455,
+      "actors": [
+        "artist0"
+      ],
+      "anchors": "point at clouds",
+      "check": "inspect build(455).state and people at this cue"
+    },
+    {
+      "frame": 553,
+      "actors": [
+        "paper"
+      ],
+      "anchors": "under roof",
+      "check": "inspect build(553).state and people at this cue"
+    },
+    {
+      "frame": 567,
+      "actors": [
+        "rain"
+      ],
+      "anchors": "empty table",
+      "check": "inspect build(567).state and people at this cue"
+    },
+    {
+      "frame": 640,
+      "actors": [
+        "ben"
+      ],
+      "anchors": "replay console",
+      "check": "inspect build(640).state and people at this cue"
+    },
+    {
+      "frame": 756,
+      "actors": [
+        "club"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(756).state and people at this cue"
+    },
+    {
+      "frame": 829,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "fan",
+      "check": "inspect build(829).state and people at this cue"
+    },
+    {
+      "frame": 882,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "hat gone",
+      "check": "inspect build(882).state and people at this cue"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "A viewer could believe that the children hear a forecast. Verify the tally, drop, glance, gesture and removal of the papers without dialogue.",
+      "fallback": "Cut from the matching umbrella pose to the porch. Keep the first impact on the cleared table."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    },
+    {
+      "incident": "BUG_044",
+      "test": "Broadcast TV has separate source and audience. Look for tally and yard return. No social LIVE chat in this story.",
+      "fallback": "Separate the studio and viewer shots at frame 416."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nfts.co.uk/production-facilities",
+      "author": "National Film and Television School",
+      "observed": "The TV stage has a luminous curved backing and dark overhead grid. The gallery has several banks of monitors above the console.",
+      "application": "Place the gallery at the foreground return. Teal identifies yard return, gold the outgoing program.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "author": "Exploratorium",
+      "observed": "Outdoor event image shows a broad pier apron beside a long building with a shaded edge.",
+      "application": "Route artwork from a free table to the covered strip. The TV is fictional.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "art club",
+    "press": 756,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local.",
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

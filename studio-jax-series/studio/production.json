@@ -1,0 +1,795 @@
+{
+  "runs": [
+    {
+      "episode": "ep06",
+      "id": "250a56cdca7445cd6ebef7bb54298d93",
+      "proposal": {
+        "recommend": 1,
+        "why": "The puddle that destroys the landscape becomes the source of the optical illusion.",
+        "ideas": [
+          {
+            "title": "They Ruined His Art",
+            "hook": "Mimi pours black paint over the chalk sunset and Ziggy drags his sole through it.",
+            "premise": "Jax transforms the bullies' spilled black paint into a sidewalk abyss that fools them through his camera.",
+            "seconds": 39,
+            "beats": [
+              "0-5 The spill and the high five",
+              "5-10 A failed wipe, a tear and a reflection",
+              "10-21 Jax draws from a fixed viewpoint",
+              "21-28 The bullies see the jaws on the phone and fall back",
+              "28-35 The plaza lines up for pictures and the channel takes off",
+              "35-39 A bird crosses and Ziggy tests the floor"
+            ],
+            "ending": "Jax folds his arms as Ziggy prods the flat chalk.",
+            "difference": "A perspective trick reuses the damage itself.",
+            "cost": "Medium, one plaza and a projected chalk painting."
+          },
+          {
+            "title": "They Cut His Strings",
+            "hook": "Scissors drop a dancing wooden double at a child's feet.",
+            "premise": "A spectator shows Jax how to turn his broken marionette into a puppet dancing on his shoes.",
+            "seconds": 38,
+            "beats": [
+              "0-5 Severed threads",
+              "5-16 A child stays and demonstrates a step",
+              "16-32 A dance draws back the crowd",
+              "32-38 A second attempt fails"
+            ],
+            "ending": "The stringless puppet shrugs at the scissors.",
+            "difference": "A mirrored step replaces the strings.",
+            "cost": "Higher, paired rigs and attachment points."
+          }
+        ]
+      },
+      "library": "27520df3d99887a0eac64e9b44c43105f0980a24857d6d422f21e89dd023f719",
+      "base": "7c13a9d9663ae6d8313459f995197f397a23b273",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner selected concept 1 for EP06 and requested full five-step production and GitHub delivery",
+          "step": "ideas",
+          "previous": "d678853eef1a430934040b83420ce2faa83720955ff517a5cb17561d8f819cfb",
+          "seal": "7fdfbc4a10ae5a0492ad9cf922232e28d228989a13fe7434075ead56946d423f"
+        },
+        {
+          "plan": "ba8dd057e99774531c95a880028532d7e205742c13ef3028cc6a58d1c1b21064",
+          "critical": [
+            "black_rain",
+            "caught_red_handed",
+            "heel_drag",
+            "slap_palms",
+            "worse",
+            "one_tear",
+            "black_mirror",
+            "the_lens",
+            "outline",
+            "rock_faces",
+            "sightline",
+            "ivory",
+            "ready",
+            "another_go",
+            "look_here",
+            "the_drop",
+            "tumble",
+            "photo_line",
+            "trending",
+            "loading",
+            "jump",
+            "fearless",
+            "solid",
+            "arms_folded"
+          ],
+          "staging": "Five-unit paving half-width, camera directly above center mark at measured angle. Check pail, stamp, high five, chalk, fall, phone and toe test together.",
+          "reuse": "Catalog search for chalk, tripod, tree and rapid subscribe. Kenney city and tree, existing cast and phone. New anamorphic drawing and custom tall stand.",
+          "step": "prepare",
+          "previous": "cb97dd57bbaa001619ee48948c39c756175971de9c3e0a776d55a56ed1417643",
+          "seal": "c3e62bb513ba688779bb684e8c22b25325aff9ab0648f251574446cc1625b5fe"
+        },
+        {
+          "picture": "78824fc67f2fa3571f795195a4ba847689dd21edee33f5dd2857658350e452cf",
+          "runs": [
+            51608508587
+          ],
+          "shots": [
+            "another_go",
+            "arms_folded",
+            "black_mirror",
+            "black_rain",
+            "caught_red_handed",
+            "fearless",
+            "heel_drag",
+            "ivory",
+            "jump",
+            "loading",
+            "look_here",
+            "one_tear",
+            "outline",
+            "photo_line",
+            "ready",
+            "rock_faces",
+            "sightline",
+            "slap_palms",
+            "solid",
+            "the_drop",
+            "the_lens",
+            "trending",
+            "tumble",
+            "worse"
+          ],
+          "notes": "Reviewed the full 24-shot sheet, including first splash, shoe trail, high five, reflected tear, chalk, lens, collapse, phone clearance, sparrow and floor contact. Fixed earlier hair occlusion, clipped trouser tops, stand crossing the screen and cliff projection. During their fall the two reach for one another.",
+          "step": "preview",
+          "previous": "aca18ad828ae188db5a58812f14dbe5ca332c0fed98ed0e90a4813e5b3cd5e68",
+          "seal": "74333795b0cd5d3cee4cbecde3140106e2ac35b265b9b06bfc7a23284e579fb2"
+        },
+        {
+          "run": 51608845437,
+          "notes": "Reviewed the master with sound. After the preview fixes the spill, shoe stripe, high five and tears are visible. The phone push lines up with the painted jaws and the low hit. The bullies touch arms and fall back separately. The sparrow crosses the same paving with soft steps. The click and continued subscriber rise past 1M are readable. Music finishes with a two-frame silent tail.",
+          "watched": true,
+          "listened": true,
+          "cues": "b8ddfb5c62aee56bfba02cb44ebbe4936d0b63c95aade85d9eee4900b999b140",
+          "source": "fa555ba93fca14597513965717e7176e87d4b591afd1ba8ef185014fb13d7630",
+          "master": "a58b364d16d89f3c58609d8da5302ab15bc0bbaac6c75cdc5b164449717f8a1a",
+          "audio": "d83447d1b6d8748d0304530c8c25746cebcf12f62c9f690e400afe62673752cb",
+          "step": "finish",
+          "previous": "c6569927d20dc05c72d86f48ac248ef8330a569e921e08dc52bf823b1fdf0ae1",
+          "seal": "1e59dc9a8f46ac35e8a5fe89ad5ad5493a6c9c7a520a022dc3e481905d7415dd"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/86bb0f858d6d0596a6d59b8bc84c45926fa6ad1e/JAX-EP06-They-Ruined-His-Art-1080p.mp4",
+          "notes": "Used a single plaza with a fixed sight line and projected rock layers. Check screen alignment, hair clearance and paint streaks from the shoe side. Keep the natural end of short library beds. Reviewed 24 shots and registered six new assets.",
+          "usage": "a208b92c7d2ebce2147c66c9c73f0ab7dcb1dcedef27aa662e27cb42497b0792",
+          "assets": 18,
+          "step": "archive",
+          "previous": "5d23bbb375e7634704d3640418aeeee0ec76b0c5871195b982dcdd01b3fd4893",
+          "seal": "fb48905453b62da166f71df6f2ea262cfc63f614e24b2e0a68833ac9ba674f5f"
+        }
+      ]
+    },
+    {
+      "episode": "ep06v2",
+      "id": "1ff8d4a2ff9c7e62ec6c36aeec05bb8b",
+      "proposal": {
+        "recommend": 1,
+        "why": "Owner commissioned a revision of selected story 1 with stronger depth and panic. The second original pitch remains unselected.",
+        "ideas": [
+          {
+            "title": "They Ruined His Art V2",
+            "hook": "Mimi pours black paint over the chalk sunset and Ziggy drags his sole through it.",
+            "premise": "Jax turns the stain into a chalk abyss. As Ziggy tries to stomp the art again, a plunge from his shoes into the painted jaws explains the fright caught on the phone.",
+            "seconds": 39,
+            "beats": [
+              "0-5 The paint attack and shoe drag",
+              "5-10 The stain reflects a crying face",
+              "10-19 Jax builds an illusion around the spill",
+              "19-23 The same shoe returns as the phone records",
+              "23-28 Their imagined plunge, double take and scramble",
+              "28-35 Fans imitate the trick, the channel grows",
+              "35-39 The bird and the touch reveal the flat drawing"
+            ],
+            "ending": "Jax folds his arms as Ziggy prods the flat chalk.",
+            "difference": "A perspective trick reuses the damage itself.",
+            "cost": "Medium, one plaza and a projected chalk painting."
+          },
+          {
+            "title": "They Cut His Strings",
+            "hook": "Scissors drop a dancing wooden double at a child's feet.",
+            "premise": "A spectator shows Jax how to turn his broken marionette into a puppet dancing on his shoes.",
+            "seconds": 38,
+            "beats": [
+              "0-5 Severed threads",
+              "5-16 A child stays and demonstrates a step",
+              "16-32 A dance draws back the crowd",
+              "32-38 A second attempt fails"
+            ],
+            "ending": "The stringless puppet shrugs at the scissors.",
+            "difference": "A mirrored step replaces the strings.",
+            "cost": "Higher, paired rigs and attachment points."
+          }
+        ]
+      },
+      "library": "73820ad22f45841b64afe18fe6f459245437e21d64eef21d0cf39600e8617e67",
+      "base": "67721a88601f2a843a792b128bb792b6c33c51dc",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner chose concept 1 for EP06 and explicitly commissioned V2 of that story with greater depth and stronger reactions. Keep the original choice.",
+          "step": "ideas",
+          "previous": "ae6a41f322aca4fc1753d5bc5d4106eede4d92ed129b57de52db5ab553ef8dd2",
+          "seal": "09a1694229947e87596496d474320e3d8bedad3a2a669496e4a212a621dbf73a"
+        },
+        {
+          "plan": "347c3450a26148147ddf6b07f525f383a72e160e562fcea1f6071401a60123a4",
+          "critical": [
+            "black_rain",
+            "caught_red_handed",
+            "heel_drag",
+            "slap_palms",
+            "worse",
+            "one_tear",
+            "black_mirror",
+            "the_lens",
+            "outline",
+            "rock_faces",
+            "sightline",
+            "ivory",
+            "ready",
+            "second_attempt",
+            "evidence",
+            "same_sole",
+            "vertigo",
+            "scream",
+            "scramble",
+            "fearless",
+            "solid",
+            "photo_line",
+            "trending",
+            "loading",
+            "jump",
+            "arms_folded"
+          ],
+          "staging": "Approved sinkhole. Approach from the eye side. Align the rays, tighten the toe and hold the bird crossing before the post. Show the reaction from the opposite angle.",
+          "reuse": "Checked the EP06 tests, plaza, usage logs, four CC0 materials, cast and visitor rigs. Preserve V1 and its reviewed source.",
+          "step": "prepare",
+          "previous": "5e265d34cf962ee04c2b2fd04fb75c0e7b130e368894bff7e86947b07dd3a0e6",
+          "seal": "20152d88eb0d38cb62deb5fce5dcc1e11364eb72cfde1026c70930876dbf8025"
+        },
+        {
+          "picture": "0594341d3a573b291b3159279790c227f1366a78b24a39a7ce0f75806b3aab29",
+          "runs": [
+            51676381755
+          ],
+          "shots": [
+            "arms_folded",
+            "black_mirror",
+            "black_rain",
+            "caught_red_handed",
+            "evidence",
+            "fearless",
+            "heel_drag",
+            "ivory",
+            "jump",
+            "loading",
+            "one_tear",
+            "outline",
+            "photo_line",
+            "ready",
+            "rock_faces",
+            "same_sole",
+            "scramble",
+            "scream",
+            "second_attempt",
+            "sightline",
+            "slap_palms",
+            "solid",
+            "the_lens",
+            "trending",
+            "vertigo",
+            "worse"
+          ],
+          "notes": "Reviewed 128 samples. Restaged phone sight lines clear of the tree and awning. Compared the aligned sinkhole to the shoe, the staggered face close-ups and double fall, then Jax and the bird on the flat chalk. The red trousers match the opening stomp. The bird crossing and the cautious hand test precede the crowd.",
+          "step": "preview",
+          "previous": "1f4a28e2dde8ea65a0ef7f6befa60a2edf3ce22e231452a2c480ed08ea0c26cd",
+          "seal": "8e629169d90bd065b3c8379af087487cf33a1f179d2d419c65edec64f2a127e1"
+        },
+        {
+          "run": 51676562871,
+          "notes": "Reviewed MP4 picture samples across all 39 seconds with the full soundtrack. The black smear and white shoe set up the repeat stomp. The low hit punctuates the eye view, the toe hangs over the near rim and retreats, then distinct gasps and impacts accompany separate close-ups and falls. Ziggy's glasses hide his eyes, so his mouth and arms carry the alarm. The oblique bird crossing and hand contact expose the flat drawing before visitors pose. Heard the rapid clicks into the rising count.",
+          "watched": true,
+          "listened": true,
+          "cues": "94f892d5ac404ed31ff5c5b75ce97150835cee9c27cf924af2ec24f719e3cd81",
+          "source": "6e02882704b476d58af17666912bcad2800e516e906567387a77d6ebdc2cb97b",
+          "master": "6aa10e08c4401cc322519b72f76449356b7b610fb20693622da41d793d95866e",
+          "audio": "18a530816684ecc653ce034065de3850badb0d6534a463a045d9572e6973cf5b",
+          "step": "finish",
+          "previous": "beb309fad9b19eedf335414e1007cc50d8ad2b1da780e1eb9c599dbcb4e27c17",
+          "seal": "b0bb5a2c07598f7df1af8c0124fe1c20d17f801a790091925a7cab7eade080d0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4",
+          "notes": "Used one ray projection across the eye, closer shoe and oblique bird views. Keep all three views together when checking width. The third preview cleared a tree and awnings and separated the panic close-ups. Recorded the material credits and added bottomless_chalk.",
+          "usage": "92f2df0d8d6a213c05dcf6d10771dcd1fc05eba0d581b131c08ab0da9caa48e6",
+          "assets": 18,
+          "step": "archive",
+          "previous": "b2b658c2f749bdcd05fd4b473d5449549af93628bf959b739befb4396d972a62",
+          "seal": "2f5e216b1da96cc3f3ac5cf208d21ba4b6c52efc3488e1988f98de2dee4c663c"
+        }
+      ],
+      "revisions": [
+        {
+          "step": 2,
+          "reason": "Owner approved the projection test and requested the full cut with stronger size matching, toe peril, surprise and a readable reversal.",
+          "old": "0dcab2d334711b2fe0308888c2792f1e29c0d11cfa5987b8d5c96bf8d9148a0a"
+        }
+      ]
+    },
+    {
+      "episode": "ep07",
+      "id": "4a931b39365b5d1e2a3574f538d8070b",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "I Saved You a Seat",
+            "seconds": 32,
+            "hook": "As Jax reaches the last chair at lunch, Ziggy slams his books on it. Mimi points at the zero on Jax's channel, tapes a huge 0 to the chair and laughs.",
+            "premise": "Excluded at school lunch, Jax makes the empty place across his table a daily lunch invitation for viewers who eat alone.",
+            "beats": [
+              "0-4 At school lunch Ziggy drops books onto the last chair just ahead of Jax. Mimi points from Jax's phone showing zero subscribers to a big zero she sticks on the chair. The pair laugh.",
+              "4-9 Jax turns away with his lunch. Alone at another table he props his phone on a stand for his lunch stream. A row of earlier lunch thumbnails shows what he makes.",
+              "9-14 At home Ben eats alone, finds Jax's public lunch live in his feed and comments 'I eat alone too'. Jax looks from the comment to the empty chair opposite him.",
+              "14-20 Jax turns the camera from his food to face himself from that chair, slides a second portion toward the lens and raises his drink. Ben raises his drink back at his screen.",
+              "20-25 Ben sees 'Lunch tomorrow?' and subscribes. Across later lunches more viewers take the same seat online. Show new food and replies.",
+              "25-32 Lower prompt and rapid click into the rising count past a million. At the next school lunch Jax spots Theo standing alone with food. He offers him the spare chair. Theo sits and the two raise their drinks to viewers."
+            ],
+            "ending": "Jax keeps the chair open for a student who needs it, with their lunch audience still at the table.",
+            "difference": "EP01 gave Jax comfort from his family. He now gives the kind of company he needed to a stranger, then to a schoolmate.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Lunch break with his food and channel phone",
+                  "goal": "Eat with someone and host his regular lunch stream",
+                  "cue": "Ben says he eats alone too",
+                  "seen": 3,
+                  "response": "Turns the empty place into an invitation to eat together",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Already eating beside Ziggy",
+                  "goal": "Get a laugh from Ziggy at the expense of a smaller channel",
+                  "cue": "The zero on Jax\u2019s phone",
+                  "seen": 1,
+                  "response": "Labels the chair with a zero",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Eating with Mimi at their usual table",
+                  "goal": "Keep Jax away and amuse Mimi",
+                  "cue": "Jax approaches the spare chair",
+                  "seen": 1,
+                  "response": "Blocks it with schoolbooks",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Eating at home while scrolling public streams",
+                  "goal": "Find company during his meal",
+                  "cue": "Sees another person eating alone, then gets a personal invitation",
+                  "seen": 4,
+                  "response": "Subscribes to come back tomorrow",
+                  "acts": 5
+                },
+                "Theo": {
+                  "presence": "Another pupil looking for a lunch seat",
+                  "goal": "Sit down to eat",
+                  "cue": "Jax points to an available seat",
+                  "seen": 6,
+                  "response": "Joins Jax for lunch",
+                  "acts": 6
+                }
+              },
+              "relationship": "The schoolmates share a lunch area. The rivals exclude Jax. He runs his own channel at a different table. Ben discovers it independently.",
+              "cause": "A stranger recognizes his own loneliness. Jax responds by framing the viewer as a tablemate, then makes room in person.",
+              "subscription": "Ben finds the public lunch stream and sees his comment answered. A recurring lunch invitation gives him and later viewers a reason to return.",
+              "without_ending": "Jax remembers the blocked chair and would offer a seat to someone left standing even without channel growth."
+            },
+            "cost": "Moderate. Reuse school desks, chairs, kitchen and food. Coordinate two drink lifts, a phone stand and one blocked seat.",
+            "risk": "The viewer could miss whose view the empty chair represents or assume Ben is physically in the classroom.",
+            "test": "Read the phone screen at the kitchen table, then match Jax\u2019s offer to Ben\u2019s answering drink. Check book landing and seat position in a single school view.",
+            "fallback": "Hold the classroom axis and use a split view of the two different rooms for the toast. Keep the phone on a table stand."
+          },
+          {
+            "title": "They Stole Page One",
+            "seconds": 34,
+            "hook": "At the class comic exhibition Ziggy rips the JAX name strip off his comic. Mimi covers it with their names and shoves Jax out of the way as readers approach.",
+            "premise": "When two classmates claim his cliffhanger comic at the school exhibition, Jax wins back the readers by showing how he drew the next page.",
+            "beats": [
+              "0-5 The rivals take over the display and hide the JAX name. They point at the zero on his channel sticker and laugh.",
+              "5-10 Jax retreats with his sketchbook. At the class exhibit Ben sees a drawn astronaut falling toward a planet. He flips to the back. TO BE CONTINUED.",
+              "10-15 Ben asks for page two with two raised fingers. Mimi flips the same page again. Ziggy shrugs. Jax hears the pages and opens his sketchbook at the next panel.",
+              "15-23 Jax shows the draft under the exhibit document camera. His pencil finishes the curve of a giant baseball glove catching the astronaut. The earlier rough panels and matching blue helmet show how the strip was made.",
+              "23-28 Ben follows Jax\u2019s channel tag for the next installment. He peels off the false label, revealing the original JAX signature on the artwork.",
+              "28-34 More episodes appear over subsequent weeks. Rapid lower click, count climbing through a million. The next reader hands Jax a blank page and a pencil."
+            ],
+            "ending": "The credit is back on the picture and readers wait for Jax to draw another page.",
+            "difference": "A reader follows the author for an unfinished adventure. The artistic evidence settles a false claim rather than salvaging a wrecked set.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Showing his school assignment",
+                  "goal": "Have people read his serial",
+                  "cue": "A reader wants the continuation",
+                  "seen": 3,
+                  "response": "Shows his own working pages and finishes the catch",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Exhibiting in the same class",
+                  "goal": "Claim a better exhibit",
+                  "cue": "Readers are approaching Jax\u2019s work",
+                  "seen": 1,
+                  "response": "Covers the original signature with a new label",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Mimi\u2019s classmate at the exhibit",
+                  "goal": "Get attention for their booth without drawing",
+                  "cue": "Jax is setting up a finished comic",
+                  "seen": 1,
+                  "response": "Removes the name strip",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Visiting class displays",
+                  "goal": "Discover what happens to the astronaut",
+                  "cue": "Sees an unfinished story",
+                  "seen": 2,
+                  "response": "Looks for the real artist and subscribes for more",
+                  "acts": 5
+                }
+              },
+              "relationship": "Classmates share exhibit space. The rivals take over a visible display while Jax keeps his private sketchbook.",
+              "cause": "The thieves have only one page. The drafts, next drawing and signature identify the creator to the reader.",
+              "subscription": "The next chapter is on the channel marked on the art. Readers come back for new installments.",
+              "without_ending": "Jax wants to finish a story for his interested reader even if the exhibit brings no followers."
+            },
+            "cost": "Moderate to high. New comic panels, paper contacts and document-camera continuity.",
+            "risk": "Viewers could mistake the second drawing for an unrelated comic.",
+            "test": "Compare the blue helmet across the last printed panel and the first new panel before adding a background.",
+            "fallback": "Use a direct overhead insert with the pages side by side and one strong glove silhouette."
+          }
+        ],
+        "recommend": 1,
+        "why": "The occupied chair and the final invitation work without dialogue or a special effect. One gesture makes Ben want to return."
+      },
+      "library": "ac1eefc32383b74a347ce9ea98095c6bc1a7d4820f11cb4f9270222fb159907a",
+      "base": "252cbac5c0295291fabfabb4d07bd11583b0bd61",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner explicitly delegated choice and production of EP07. Studio selected option 1, I Saved You a Seat.",
+          "step": "ideas",
+          "previous": "144f0e4b6eb79b6877d72dd5b7570c43e31cf951323f6c35ba8668bc9b68e942",
+          "seal": "91083b80745b200a450d2a0fd964c25205b0d71ac89ed31ea33f3e9a96f04257"
+        },
+        {
+          "plan": "421f4091ca12de2ff43aae17dc27865b4a2165d185703c49ccadeb6164714d77",
+          "critical": [
+            "last_seat",
+            "small_channel",
+            "zero_seats",
+            "hurt",
+            "alone",
+            "lunch_live",
+            "across_town",
+            "message",
+            "spare",
+            "invitation",
+            "half",
+            "cheers",
+            "answer",
+            "come_back",
+            "loading",
+            "count",
+            "room_for_one",
+            "together"
+          ],
+          "staging": "The seat faces the aisle. Move the table behind the blocked chair to keep the books and zero visible. Jax walks left to a separate desk in the same school. Camera faces down the lunch axis. Match the open spot to the portrait lens, and separate the guest by the brick kitchen, cyan shirt and home label. Light from high camera left. Return to an unblocked blue chair at school.",
+          "reuse": "Checked classroom and kitchen, seated guests, daylight school set, studio phone and food kits in catalog and episodes. Reuse the Kenney can and orange, a pink donut, guest rigs, original headshots and rapid prompt. Build the blocking books and tray as local geometry. Five fresh Sound effects, isolated reactions and the authorized local stem only.",
+          "step": "prepare",
+          "previous": "71b643fe610e38a0ad4fa9fdc9685627b291f42d5f6db5d9d6ec261a0118831d",
+          "seal": "774a0a6258fa500ae9e045e4bf40f4dc43c290e0e1ff6b6ad2f7ac63537b66e9"
+        },
+        {
+          "picture": "313cdf5e93a3673c780a9ce8b46f36cb1c67501192507acc4ba188e63cecb09e",
+          "runs": [
+            51686722500
+          ],
+          "shots": [
+            "across_town",
+            "alone",
+            "answer",
+            "away",
+            "cheers",
+            "come_back",
+            "count",
+            "half",
+            "hurt",
+            "invitation",
+            "last_seat",
+            "loading",
+            "lunch_live",
+            "message",
+            "room_for_one",
+            "small_channel",
+            "spare",
+            "together",
+            "tuesday",
+            "wednesday",
+            "zero_seats"
+          ],
+          "notes": "Reviewed all 89 selected frames, including before, touch and release. Widened the opening to retain Jax, cleared Ziggy\u2019s arm and shortened Mimi\u2019s hold over the sticker. The zero is legible by frame 99. Cleared Ben\u2019s camera path. The plate approaches the viewer and the can lifts match across two rooms. Ben touches red and reveals green. The stand overlaps part of Jax in the invitation wide but the chair, gesture, arrival and both final faces read.",
+          "step": "preview",
+          "previous": "bfeff851a0b08edb3677ada0cf2ea3b46cae56d9c4f776855f90b99ccbb376cc",
+          "seal": "7fc29e4370bfbe541087d713a509aa5819830bd87c64a3648ca1e66b517f9acf"
+        },
+        {
+          "run": 51686840485,
+          "notes": "Reviewed the encoded picture at one-second intervals and all 89 cut and contact samples, listening through the full 32 seconds. The book hit and two laughs give way to a sniff and chair scrape. Ben replies with a matching can lift. The taps and rapid mouse run precede the accelerating count. Both guests are distinct. The phone briefly masks part of Jax as he welcomes Theo around 29s. Both smiles and drinks are visible in the closing shot.",
+          "watched": true,
+          "listened": true,
+          "cues": "c5a5943e1d2ee55c4d84f40d78846f99aaa00c3299fff1383d34e75cad8b66fb",
+          "source": "8d0f7b6f4cd9a540ab37f7f0d94dcb755bb86c356ba0c35cd79f781772eea5d4",
+          "master": "ca238c52999c9b245cfad28126a4f23dfabc57a20045fbe350c5b8328de257b0",
+          "audio": "115d001a43d00f6eb826435dc05da260c2df1f0942e725be3692739ace0780df",
+          "step": "finish",
+          "previous": "b5de3444f720cfbdc10be14157137685426e5c643dd0cfe59b14cd99eb3b2542",
+          "seal": "eeea8309422c738705578e25e8137b03230689e3032e02510241e3fc1b10d039"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1b784e1b0040f87a6a8239b9103f883ffe626d76/JAX-EP07-I-Saved-You-a-Seat-1080p.mp4",
+          "notes": "Used original blocking stack, zero sticker, two-portion lunch tray, two studio sets, licensed food, guest rigs, rapid prompt and five new action effects. Keep the audience seat clear. Include hair and forearms in phone sightline checks. Verified the GitHub download against the review digest. Owner feedback pending.",
+          "usage": "539bcbfc8777fe15585d74f46391f15a226c16d275a359e6af60538d117bd30a",
+          "assets": 16,
+          "step": "archive",
+          "previous": "1e046017e890422131b7538948e82eaf910fe1dd655217cfac2c7d43250cba8d",
+          "seal": "b0a7ed351f98c51a014bcebbe35b72f12ab5f4652ac8e8cfff027912aceb0f99"
+        }
+      ]
+    },
+    {
+      "episode": "ep07v2",
+      "id": "69c8f8dde93b6d735a77e164a31b204a",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "I Saved You a Seat V2",
+            "seconds": 38,
+            "hook": "Ziggy shoves Jax. He catches the tipping tray but Mimi pulls his chair from the table.",
+            "premise": "After a shove and a stolen lunch seat, Jax welcomes a lonely live viewer. Other students bring their own tables to share his lunch.",
+            "beats": [
+              "0-6 Ziggy shoves Jax at lunch. Jax steadies his food. Mimi drags the chair aside. Both show their Studio stats and laugh at his zero.",
+              "6-10 At another table Jax streams his solo lunch. At home Ben sees him in his live feed and sends a message.",
+              "10-14 Jax hears the notification and reads Ben\u2019s comment on his phone. He looks at the empty chair.",
+              "14-20 He offers a sandwich and raises a drink. Excited, Ben taps his can against Jax\u2019s can on the phone.",
+              "20-25 Ben subscribes. New viewers follow. At later lunches Ben returns and classmates ask to join.",
+              "25-30 A ring lights up on the livestream. Viewers click and the number climbs past a million while Jax continues his lunch.",
+              "30-38 Theo arrives with his tray and Jax welcomes him. More pupils push their desks together and the camera reveals a shared banquet."
+            ],
+            "ending": "The chair taken away in the opening becomes ten desks full of company.",
+            "difference": "A real contact between places via the toast and a physical gathering replace the V1 title cards and two-shot.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Lunch break with his food and channel phone",
+                  "goal": "Eat with someone and host his regular lunch stream",
+                  "cue": "Ben says he eats alone too",
+                  "seen": 3,
+                  "response": "Turns the empty place into an invitation to eat together",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Already eating beside Ziggy",
+                  "goal": "Get a laugh from Ziggy at the expense of a smaller channel",
+                  "cue": "Jax tries to steady his tray after the shove.",
+                  "seen": 1,
+                  "response": "Takes the chair and shows her own channel.",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Eating with Mimi at their usual table",
+                  "goal": "Keep Jax away and amuse Mimi",
+                  "cue": "Jax approaches the spare chair",
+                  "seen": 1,
+                  "response": "Shoves Jax away from the chair and shows his larger channel.",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Eating at home while scrolling public streams",
+                  "goal": "Find company during his meal",
+                  "cue": "Sees another person eating alone, then gets a personal invitation",
+                  "seen": 4,
+                  "response": "Subscribes to come back tomorrow",
+                  "acts": 5
+                },
+                "Theo": {
+                  "presence": "Another pupil looking for a lunch seat",
+                  "goal": "Sit down to eat",
+                  "cue": "Jax points to an available seat",
+                  "seen": 7,
+                  "response": "Joins Jax for lunch",
+                  "acts": 7
+                },
+                "Students": {
+                  "presence": "Pupils on the same lunch break",
+                  "goal": "Join the shared meal",
+                  "cue": "The live host invites people to his table and seats Theo",
+                  "seen": 7,
+                  "response": "Push additional tables together to make room",
+                  "acts": 7
+                }
+              },
+              "relationship": "The schoolmates share a lunch area. The rivals exclude Jax. He runs his own channel at a different table. Ben discovers it independently.",
+              "cause": "A stranger recognizes his own loneliness. Jax responds by framing the viewer as a tablemate, then makes room in person.",
+              "subscription": "Ben finds the public lunch stream and sees his comment answered. A recurring lunch invitation gives him and later viewers a reason to return.",
+              "without_ending": "Jax remembers the blocked chair and would offer a seat to someone left standing even without channel growth."
+            },
+            "cost": "Reuse the studio dashboard, school, kitchen and food. Spend new work on the phone feed and shared furniture motion.",
+            "risk": "Viewers must read the chat on the correct phone and see hands move the desks before the final reveal.",
+            "test": "Review the first shove, chair path, both phone faces, can contact and intermediate desk spacing before export.",
+            "fallback": "Keep a fixed side view on contact and a high view over the joined tables."
+          },
+          {
+            "title": "They Stole Page One",
+            "seconds": 34,
+            "hook": "At the class comic exhibition Ziggy rips the JAX name strip off his comic. Mimi covers it with their names and shoves Jax out of the way as readers approach.",
+            "premise": "When two classmates claim his cliffhanger comic at the school exhibition, Jax wins back the readers by showing how he drew the next page.",
+            "beats": [
+              "0-5 The rivals take over the display and hide the JAX name. They point at the zero on his channel sticker and laugh.",
+              "5-10 Jax retreats with his sketchbook. At the class exhibit Ben sees a drawn astronaut falling toward a planet. He flips to the back. TO BE CONTINUED.",
+              "10-15 Ben asks for page two with two raised fingers. Mimi flips the same page again. Ziggy shrugs. Jax hears the pages and opens his sketchbook at the next panel.",
+              "15-23 Jax shows the draft under the exhibit document camera. His pencil finishes the curve of a giant baseball glove catching the astronaut. The earlier rough panels and matching blue helmet show how the strip was made.",
+              "23-28 Ben follows Jax\u2019s channel tag for the next installment. He peels off the false label, revealing the original JAX signature on the artwork.",
+              "28-34 More episodes appear over subsequent weeks. Rapid lower click, count climbing through a million. The next reader hands Jax a blank page and a pencil."
+            ],
+            "ending": "The credit is back on the picture and readers wait for Jax to draw another page.",
+            "difference": "A reader follows the author for an unfinished adventure. The artistic evidence settles a false claim rather than salvaging a wrecked set.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Showing his school assignment",
+                  "goal": "Have people read his serial",
+                  "cue": "A reader wants the continuation",
+                  "seen": 3,
+                  "response": "Shows his own working pages and finishes the catch",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Exhibiting in the same class",
+                  "goal": "Claim a better exhibit",
+                  "cue": "Readers are approaching Jax\u2019s work",
+                  "seen": 1,
+                  "response": "Covers the original signature with a new label",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Mimi\u2019s classmate at the exhibit",
+                  "goal": "Get attention for their booth without drawing",
+                  "cue": "Jax is setting up a finished comic",
+                  "seen": 1,
+                  "response": "Removes the name strip",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Visiting class displays",
+                  "goal": "Discover what happens to the astronaut",
+                  "cue": "Sees an unfinished story",
+                  "seen": 2,
+                  "response": "Looks for the real artist and subscribes for more",
+                  "acts": 5
+                }
+              },
+              "relationship": "Classmates share exhibit space. The rivals take over a visible display while Jax keeps his private sketchbook.",
+              "cause": "The thieves have only one page. The drafts, next drawing and signature identify the creator to the reader.",
+              "subscription": "The next chapter is on the channel marked on the art. Readers come back for new installments.",
+              "without_ending": "Jax wants to finish a story for his interested reader even if the exhibit brings no followers."
+            },
+            "cost": "Moderate to high. New comic panels, paper contacts and document-camera continuity.",
+            "risk": "Viewers could mistake the second drawing for an unrelated comic.",
+            "test": "Compare the blue helmet across the last printed panel and the first new panel before adding a background.",
+            "fallback": "Use a direct overhead insert with the pages side by side and one strong glove silhouette."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner commissioned the V2 lunch revision of option one. The unselected comic story stays a record of the original pair."
+      },
+      "library": "c78660c0245f55c7d5c3f2fe5e3a07210e7d8ef45854122756dc506e0a7cd465",
+      "base": "02d2f0615ccc27e695beacae50710dac65c85159",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner confirmed the revised lunch direction and explicitly commissioned EP07 V2 of option one. Preserve V1.",
+          "step": "ideas",
+          "previous": "56d23b7b236c3b666ac6413704b19d183a505e223b91e9514748d9d01542cf99",
+          "seal": "34e30663b2ba7950b55a94c5a40a2b73a163ada3d788172566d89acc3526962f"
+        },
+        {
+          "plan": "8648c277dd21851b8aabd3bf47214031c4a94284aaa7eed499c249e2a8c455a4",
+          "critical": [
+            "shove",
+            "save",
+            "steal",
+            "boast",
+            "flaunt",
+            "zero",
+            "hurt",
+            "alone",
+            "send",
+            "alert",
+            "read",
+            "idea",
+            "offer",
+            "raise_can",
+            "excited",
+            "clink",
+            "follow",
+            "returning",
+            "friends",
+            "loading",
+            "growth",
+            "welcome",
+            "bring_desks",
+            "join_rows",
+            "banquet"
+          ],
+          "staging": "Hold the school table in front of the chair. At frame zero Ziggy hits the outside shoulder. Keep food in tray coordinates. Mimi pulls the backrest. Face the studio dashboard out. Show both locations then the same message on the live screen. Reveal ten desks in two columns. Check before contact, load, release and width on Actions.",
+          "reuse": "Checked EP02 raise_phone stats, catalog lunch_tray, school seating, kitchen, Kenney food and guest rigs. Reuse EP07 tray and seated pose. New live feed and two-by-five lunch layout. No imported location needed.",
+          "step": "prepare",
+          "previous": "5de6e25a8c5ea319da3bfb5a0405d8623c5b6c75342533c997353db7cdaa09fb",
+          "seal": "051b034053fa17de055935f203e63bf845eea99a73aab79a278ceca8df4beea3"
+        },
+        {
+          "picture": "74b7e9c0f2f079baee481590fa857b07f1f04a1b4632f09e60bd071ab1ba83b2",
+          "runs": [
+            51742853453
+          ],
+          "shots": [
+            "alert",
+            "alone",
+            "banquet",
+            "boast",
+            "bring_desks",
+            "clink",
+            "discover",
+            "excited",
+            "flaunt",
+            "follow",
+            "friends",
+            "growth",
+            "hurt",
+            "idea",
+            "join_rows",
+            "loading",
+            "offer",
+            "raise_can",
+            "read",
+            "returning",
+            "save",
+            "send",
+            "shove",
+            "steal",
+            "welcome",
+            "zero"
+          ],
+          "notes": "Checked the shoulder push, tray catch, backrest travel and EP02 screens. Reviewed the live feed after switching to the owner\u2019s mobile direction. The first preview hid the can. The next showed it against the phone. After moving Follow to the header the tap initially missed. Final contact at 621 covers the top edge then releases to Following. Host reads Ben\u2019s avatar and message. Both waves of tables close the gaps before the high ten-place reveal.",
+          "step": "preview",
+          "previous": "9915bbc45c9c0b3d3adcd84636deae34915f157fb221465a49d7fbe700f8abcd",
+          "seal": "3227be6d47faee8712ce1debe940f4028c2bc9903571b971c7193e3829ad0923"
+        },
+        {
+          "run": 51743027876,
+          "notes": "Reviewed encoded frame samples and listened through all 38 seconds. Tray clatter and laughter lead into a quieter tear beat. Ben's typed comment is legible in the host view, followed by the return greeting and matched toast. The raised can briefly hides Ben's mouth. The tap and floating hearts precede the separate series counter. Two audible desk moves align with the two waves in the overhead sequence. The joined table holds for the closing reaction.",
+          "watched": true,
+          "listened": true,
+          "cues": "f79c50fcdd15b8c059df368a2a5915a6528c690d7a7305473a7435adaa660ec2",
+          "source": "f19d23e3fa892b906c66e1d54997b5acce2c8af43344179368417a08212c1fe9",
+          "master": "e4ceb1095e04330c52e98764d78113b80c13a89e5be0deb061acb102b030e7da",
+          "audio": "431f9f7d7a676530f2230f22581e98215cd9b6229c54b22f5a2ae717e602a873",
+          "step": "finish",
+          "previous": "b89fd6d84a696a1781ef4c0e627411f694cccac22a66f4a73b80a14934f09f2d",
+          "seal": "d49d7a59e90c5a3a1cf61e48c43cf9c2e9e201623df6b254ddbe72d4b3d4ddf7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/93bbf10fbf06b55612abaf2fb1f508345bc129fe/JAX-EP07-V2-I-Saved-You-a-Seat-1080p.mp4",
+          "notes": "EP02 stats, live host and viewer layouts, original lunch tray recovery, two waves of joining desks, and six new effects. Anchor touches to controls whenever mobile layouts change. Checked pinned GitHub bytes against the reviewed MP4. Owner review pending.",
+          "usage": "99a160fd01fe638370999881228317112dd1d0eb1e13fc56327f6366c788b95b",
+          "assets": 17,
+          "step": "archive",
+          "previous": "fb9b49447b41586aff1cb6fd860c36fdda9c8ecc57bb931c882d1e4739b606a2",
+          "seal": "81e94fe16778eb9a1af2699e584943aa646ef747021dac9755058825fff300ae"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "BUG_041",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "A seat without a reachable table fails to explain the intended lunch.",
+  "fix": "Block the table, route and chair first. Pull the chair away and keep food on the tray.",
+  "check": "Check object states across the near spill and the return to lunch.",
+  "assets": [],
+  "evidence": [
+    "ep07_v2/README.md",
+    "ep07_v2/review.jpg"
+  ],
+  "version": 2
+}

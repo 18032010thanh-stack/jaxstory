@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAX Studio · Khóa chủ dự án</title>
+<style>
+body{max-width:620px;margin:8vh auto;padding:20px;color:#182a44;background:#f4f6fb;font:17px/1.55 system-ui}
+small{font-weight:bold;letter-spacing:2px}input,button,textarea{box-sizing:border-box;width:100%;padding:12px;margin:8px 0 16px;border:1px solid #a9b9cb;border-radius:8px;font-size:16px}
+button{background:#123663;color:white;cursor:pointer}button:disabled{opacity:.55}p{margin:10px 0}textarea{height:110px}
+</style>
+<small>JAX STUDIO / OFFLINE</small><h1>Cho phép bỏ qua một bước</h1>
+<p><b>Đây là khóa riêng của bạn.</b> Giữ tệp này trên máy cá nhân. Không gửi tệp lên chat, GitHub hoặc trang web. Mở bằng Chrome hoặc Edge mới. Tệp hoạt động ngoại tuyến.</p>
+<label>Mã yêu cầu do Studio cung cấp<input id="request" autocomplete="off" spellcheck="false" placeholder="JAX1/ep…"></label>
+<p id="scope"></p><button id="sign" disabled>Xác nhận bỏ qua</button>
+<label>Chỉ gửi mã bên dưới cho Studio<textarea id="answer" readonly></textarea></label>
+<script>
+const by=id=>document.getElementById(id), req=by('request'), answer=by('answer'), button=by('sign');
+const names=['','Duyệt ý tưởng','Chuẩn bị','Xem thử','Tự kiểm duyệt','Lưu thư viện'];
+req.oninput=()=>{
+  answer.value='';
+  const m=/^JAX1\/(ep\d{2,}(?:v\d+)?)\/([1-5])\/(?:[12]|0)\/[0-9a-f]{64}$/.exec(req.value.trim());
+  button.disabled=!m;
+  by('scope').textContent=m?m[1].toUpperCase()+' · Bước '+m[2]+' · '+names[m[2]]+(m[2]==='1'?' · Chọn phương án '+m[0].split('/')[3]:''):'Mã yêu cầu chưa hợp lệ.';
+};
+button.onclick=async()=>{
+  const text=req.value.trim();
+  try{
+    const key=await crypto.subtle.importKey('pkcs8',Uint8Array.from(atob('PRIVATE_KEY_PLACEHOLDER'),c=>c.charCodeAt(0)),'Ed25519',false,['sign']);
+    const sig=await crypto.subtle.sign('Ed25519',key,new TextEncoder().encode(text));
+    if(text===req.value.trim()){answer.value=btoa(String.fromCharCode(...new Uint8Array(sig)));answer.select()}
+  }catch{answer.value='Hãy mở tệp trên trình duyệt Chrome hoặc Edge mới hỗ trợ Ed25519.'}
+};
+</script></html>

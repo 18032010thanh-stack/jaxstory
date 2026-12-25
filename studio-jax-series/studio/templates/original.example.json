@@ -1,0 +1,77 @@
+{
+  "episode": "ep99",
+  "premise": "Pipeline example only. One rival shoves Jax while another unplugs the amp. The crowd joins his rhythm with their feet.",
+  "sets": {
+    "platform": [],
+    "crowd": []
+  },
+  "shots": [
+    {
+      "name": "unplug",
+      "beat": "bullying",
+      "set": "platform",
+      "duration_frames": 97,
+      "action": "Mimi pushes Jax off balance. Ziggy pulls the plug while Jax catches himself.",
+      "camera": "Hold shoulder contact, faces and plug in frame.",
+      "sound": "Abrupt cut in the amp effect. Keep the music bed.",
+      "contacts": [
+        0,
+        8,
+        26
+      ],
+      "assets": [
+        "jax",
+        "mimi",
+        "ziggy"
+      ]
+    },
+    {
+      "name": "footbeat",
+      "beat": "answer",
+      "set": "crowd",
+      "duration_frames": 376,
+      "action": "Jax taps the case. The crowd picks up the beat and films.",
+      "camera": "Start low and cut to listeners.",
+      "sound": "Build the rhythm from a single knock.",
+      "assets": [
+        "jax",
+        "studio_phone"
+      ]
+    },
+    {
+      "name": "wait",
+      "beat": "loading",
+      "set": "crowd",
+      "duration_frames": 80,
+      "action": "A listener chooses to support the performance. Jax keeps playing.",
+      "camera": "Frame the phone above the lower prompt.",
+      "sound": "Leave space for the original uncut clicks.",
+      "assets": [
+        "subscribe_prompt",
+        "continuous_mouse_clicks"
+      ]
+    },
+    {
+      "name": "encore",
+      "beat": "reveal",
+      "set": "platform",
+      "duration_frames": 142,
+      "action": "The count sails past a million. The crowd asks for an encore.",
+      "camera": "Pull back to show the unplugged amp.",
+      "sound": "Bell, reveal and footbeats.",
+      "assets": [
+        "rising_counter"
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "unplug",
+      "test": "At frame zero see the palm on the shoulder. Check the stumble before the cable moves."
+    },
+    "BUG_048": {
+      "shot": "encore",
+      "test": "Cover the count and verify the crowd calls for more without the amp."
+    }
+  }
+}

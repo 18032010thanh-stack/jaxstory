@@ -1,0 +1,559 @@
+{
+  "id": "S09",
+  "script_sha256": "efab81b711f84dc8600e3d5d1c845597faaf86816741f5a441bb6cc41b13669d",
+  "fps": 30,
+  "frames": 930,
+  "preview_frame": 384,
+  "preview_camera": "edge",
+  "cameras": {
+    "edge": {
+      "at": [
+        -0.17,
+        3.74,
+        2.06
+      ],
+      "width": 7.5,
+      "yaw": -3,
+      "elev": 9,
+      "lens": 0.54,
+      "reason": "Low three-quarter view across rim gap and lit palm."
+    },
+    "top": {
+      "at": [
+        -0.35,
+        3.32,
+        2
+      ],
+      "width": 5.45,
+      "yaw": 55,
+      "elev": 51,
+      "lens": 0.5,
+      "reason": "Compare the two docking cells. Axial air gap foreshortens."
+    },
+    "rule": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 15.5,
+      "yaw": 0,
+      "elev": 8,
+      "lens": 0.5,
+      "reason": "Read the rule, stop pin and right-hand record before play."
+    },
+    "phone": {
+      "at": [
+        0,
+        3.9,
+        0
+      ],
+      "width": 4.65,
+      "yaw": 0,
+      "elev": 1,
+      "lens": 0.38,
+      "reason": "Portrait insert. Keep the bezel, identity and footer."
+    }
+  },
+  "shot_entries": [
+    {
+      "frame": 0,
+      "camera": "rule"
+    },
+    {
+      "frame": 206,
+      "camera": "edge"
+    },
+    {
+      "frame": 574,
+      "camera": "rule"
+    },
+    {
+      "frame": 605,
+      "camera": "edge"
+    },
+    {
+      "frame": 690,
+      "camera": "phone"
+    },
+    {
+      "frame": 739,
+      "camera": "edge"
+    },
+    {
+      "frame": 818,
+      "camera": "rule"
+    },
+    {
+      "frame": 891,
+      "camera": "edge"
+    }
+  ],
+  "cast": "d waiting pupil, b Ziggy at the replay station",
+  "sets": [
+    {
+      "name": "Maker bench",
+      "size": [
+        28,
+        10,
+        23
+      ],
+      "entrances_and_light": "Free left edge, storage either side and timer facing positive Z. Amber circular header."
+    }
+  ],
+  "props": [
+    {
+      "id": "wheel",
+      "pivot": [
+        4.69,
+        3.58,
+        0.72
+      ],
+      "states": "free rotation, blocked at L by a.0, pin on left"
+    },
+    {
+      "id": "stack",
+      "pivot": [
+        -1.87,
+        2.46,
+        2.26
+      ],
+      "states": "3 hollow nested cups, two jams, tilt 13 degrees, lift, transfer pair then top"
+    },
+    {
+      "id": "sensor",
+      "pivot": [
+        1.5,
+        2.57916,
+        1.31712
+      ],
+      "states": "idle / lit under right palm / reset"
+    },
+    {
+      "id": "rubber lip",
+      "pivot": [
+        -2.49572,
+        3.22614,
+        2.26
+      ],
+      "states": "two stops on negative X side of base seats, catch at raised rim"
+    },
+    {
+      "id": "screen",
+      "pivot": [
+        0,
+        6.57,
+        -4
+      ],
+      "states": "rule and right-hand record, countdown, slow replay"
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "cue": "Show one-hand rule first. Ziggy shoves Jax. Mimi arrests spin at left. Ziggy imitates him.",
+      "sound_note_only": "stop pin click",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "cue": "Record shows right hand. Right palm lands on sensor. Left hand lifts nested cups together.",
+      "sound_note_only": "sensor latch",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "cue": "Tilt onto rubber lip, lift along cup axis, transfer nested pair. Separate again then settle top just before zero.",
+      "sound_note_only": "two soft rim ticks, timer expires at 596",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 780,
+      "cue": "Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
+      "sound_note_only": "replay cue",
+      "state": "scene.state(frame)"
+    },
+    {
+      "start": 780,
+      "end_exclusive": 930,
+      "cue": "Ziggy pulls, checks both sides, replays, then seats the rim on the lip.",
+      "sound_note_only": "short rewind click",
+      "state": "scene.state(frame)"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.615662,
+        0.0,
+        0.788011
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "j",
+      "face": "panic",
+      "look_axis": [
+        -0.585529,
+        0.19025,
+        0.788011
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "b",
+      "face": "cool",
+      "look_axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 65,
+      "actor": "j",
+      "face": "sad",
+      "look_axis": [
+        0.633071,
+        -0.308161,
+        0.710111
+      ]
+    },
+    {
+      "frame": 65,
+      "actor": "b",
+      "face": "laugh",
+      "look_axis": [
+        0.573576,
+        0.0,
+        0.819152
+      ]
+    },
+    {
+      "frame": 65,
+      "actor": "a",
+      "face": "cool",
+      "look_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 183,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.703537,
+        -0.333649,
+        0.627467
+      ]
+    },
+    {
+      "frame": 247,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.724509,
+        -0.252716,
+        0.641266
+      ]
+    },
+    {
+      "frame": 384,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        -0.868573,
+        -0.018984,
+        0.495198
+      ]
+    },
+    {
+      "frame": 571,
+      "actor": "j",
+      "face": "happy",
+      "look_axis": [
+        -0.594956,
+        -0.223428,
+        0.77208
+      ]
+    },
+    {
+      "frame": 666,
+      "actor": "j",
+      "face": "smile",
+      "look_axis": [
+        -0.760531,
+        -0.301665,
+        0.574971
+      ]
+    },
+    {
+      "frame": 666,
+      "actor": "d",
+      "face": "wow",
+      "look_axis": [
+        -0.819152,
+        0.0,
+        0.573576
+      ]
+    },
+    {
+      "frame": 719,
+      "actor": "j",
+      "face": "wow",
+      "look_axis": [
+        -0.703537,
+        -0.333649,
+        0.627467
+      ]
+    },
+    {
+      "frame": 719,
+      "actor": "viewer_hand_insert",
+      "face": "happy",
+      "look_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 769,
+      "actor": "d",
+      "face": "smile",
+      "look_axis": [
+        -0.7951,
+        -0.22685,
+        0.562454
+      ]
+    },
+    {
+      "frame": 850,
+      "actor": "b",
+      "face": "wow",
+      "look_axis": [
+        -0.95031,
+        0.078273,
+        0.301303
+      ]
+    },
+    {
+      "frame": 925,
+      "actor": "b",
+      "face": "smile",
+      "look_axis": [
+        -0.724669,
+        -0.397262,
+        0.563061
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "practicals",
+      "control": "Lathed open walls and rim segments, bright sensor annulus, readable rule display and frame-based timer.",
+      "key_direction": [
+        -0.52,
+        0.9,
+        0.53
+      ],
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "enter": 0,
+      "frame": 0,
+      "load": 4,
+      "release_or_last_hold": 6,
+      "anchors": "b > j outer shoulder",
+      "check": "Reach 1.58, initial center separation 3.58, load .38 then release."
+    },
+    {
+      "enter": 32,
+      "frame": 65,
+      "load": 65,
+      "release_or_last_hold": 119,
+      "anchors": "a.0 > wheel stop",
+      "check": "Palm edge at z .41 meets pin at x 3.53."
+    },
+    {
+      "enter": 183,
+      "frame": 184,
+      "load": 184,
+      "release_or_last_hold": 599,
+      "anchors": "j.1 > sensor",
+      "check": "Fixed low corner under right palm. Verify light beyond wrist."
+    },
+    {
+      "enter": 221,
+      "frame": 247,
+      "load": 247,
+      "release_or_last_hold": 300,
+      "anchors": "j.0 > nested stack",
+      "check": "Translation .235 with no separation."
+    },
+    {
+      "enter": 300,
+      "frame": 335,
+      "load": 335,
+      "release_or_last_hold": 391,
+      "anchors": "cup0 > rubber A",
+      "check": "Hold the lower lip until axial clearance."
+    },
+    {
+      "enter": 443,
+      "frame": 478,
+      "load": 478,
+      "release_or_last_hold": 534,
+      "anchors": "cup1 > rubber B",
+      "check": "Repeat using the second seat."
+    },
+    {
+      "enter": 534,
+      "frame": 571,
+      "load": 571,
+      "release_or_last_hold": 599,
+      "anchors": "cup2 > lower pair",
+      "check": "Stable center between two lower rims."
+    },
+    {
+      "enter": 711,
+      "frame": 719,
+      "load": 719,
+      "release_or_last_hold": 730,
+      "anchors": "viewer > Follow",
+      "check": "Check local Z, pixel bounds and Follow to Following with the arm withdrawn."
+    },
+    {
+      "enter": 740,
+      "frame": 755,
+      "load": 755,
+      "release_or_last_hold": 779,
+      "anchors": "d.0 > pair",
+      "check": "Reproduce tilt and lift."
+    },
+    {
+      "enter": 891,
+      "frame": 923,
+      "load": 923,
+      "release_or_last_hold": 929,
+      "anchors": "b.0 > rubber A",
+      "check": "Finish at rim contact before any successful lift."
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "visible": "Show one-hand rule first. Ziggy shoves Jax. Mimi arrests spin at left. Ziggy imitates him.",
+      "test": "Mute. Compare contact, displaced Jax at 16, balance and rival action.",
+      "fallback": "Hold the opening wide until Jax separates."
+    },
+    {
+      "incident": "BUG_048",
+      "visible": "Ziggy pulls, checks both sides, replays, then seats the rim on the lip.",
+      "test": "Mask all counters. Compare intermediate and last physical states.",
+      "fallback": "Hold the two physical poses longer, omit the extra insert."
+    },
+    {
+      "incident": "BUG_046",
+      "visible": "Only the viewer follows after the demonstration.",
+      "test": "Move button in both directions, project actual palm face and recheck withdrawal.",
+      "fallback": "Use a front-on close insert, keep the active rectangle."
+    },
+    {
+      "incident": "staging",
+      "visible": "Rim slips or sensor goes dark",
+      "test": "Calculate both clearances and test the right palm for all timed samples.",
+      "fallback": "Use the handle and pin dimensions in PIN."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "credit": "Exploratorium, The Tinkering Studio",
+      "observed": "Venue page opened. See the inspected wide and detail image entries below.",
+      "application": "Scale and blocking reference. Set geometry is fictional.",
+      "rights": "reference only"
+    },
+    {
+      "url": "https://www.exploratorium.edu/tinkering/our-work/the-tinkering-studio-itself",
+      "credit": "Exploratorium",
+      "observed": "Curved overhead fascia, open activity floor and a display wall.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.louisapenfold.com/post/the-tinkering-studio-at-the-exploratorium-in-san-francisco-usa",
+      "credit": "Louisa Penfold",
+      "observed": "Heavy worktop, blue metal legs, bright bins and grouped materials.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.com/au/en/p/norberg-wall-mounted-drop-leaf-table-white-90365793/",
+      "credit": "IKEA NORBERG",
+      "observed": "Study desk against a wall with shelf, compact task lamp and open work area.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    },
+    {
+      "url": "https://www.ikea.lv/en/stay-inspired-productive-and-well-organised",
+      "credit": "IKEA Latvia",
+      "observed": "Black adjustable desk lamp and storage above the table. Use as secondary insert setting only.",
+      "rights": "Reference only. Inspected image preview, no photo files used."
+    }
+  ],
+  "screen_units": "360 x 640, top left origin. Boxes in scene units, Y up. Distances are staging estimates.",
+  "dependencies": [
+    "library.jax20.actor",
+    "studio/library",
+    "jax_donut",
+    "library.jax20.AI2.common"
+  ],
+  "alternate_pin": {
+    "handle_inner": 0.105,
+    "handle_offset": 0.58,
+    "pin_radius": 0.075,
+    "pin_length": 0.31,
+    "release_angle": 18
+  },
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

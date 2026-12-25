@@ -1,0 +1,17 @@
+{
+  "id": "BUG_004",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    0
+  ],
+  "source": "jax_donut/stage.py",
+  "cause": "Changes to hair tint and scale broke the approved silhouette.",
+  "fix": "Restore original Jax mesh and material. Keep party hats separate.",
+  "check": "Verify asset digests and visually compare portraits.",
+  "assets": [
+    "jax",
+    "party_countdown"
+  ],
+  "evidence": []
+}

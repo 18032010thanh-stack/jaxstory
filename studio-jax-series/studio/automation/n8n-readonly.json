@@ -1,0 +1,88 @@
+{
+  "name": "Jax Studio \u00b7 Read-only build check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c708b59-02f1-5d5a-be25-61c6317375f2",
+      "name": "Check on demand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ea7853b7-1c9e-5b6e-a26e-c1bb94bd22c0",
+      "name": "Read public render runs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        220
+      ],
+      "parameters": {
+        "url": "https://api.github.com/repos/18032010thanh-stack/jaxstory/actions/runs?branch=render%2Fstudio&per_page=10",
+        "method": "GET",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Jax-Studio-Monitor"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "d45fdddf-4a96-5cd6-b1e3-7455595ac3ab",
+      "name": "Summarize latest studio build",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        530,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The manual trigger reads only public metadata. Never infer approval from a build.\nconst runs = $input.first().json.workflow_runs;\nif (!Array.isArray(runs)) throw new Error('Expected a GitHub workflow list');\nconst row = runs.find(r => r.path === '.github/workflows/scenes.yml' &&\n    r.head_branch === 'render/studio' && r.repository?.full_name === '18032010thanh-stack/jaxstory');\nif (!row) return [{json:{state:'No matching build among recent runs'}}];\nconst start = Date.parse(row.created_at);\nconst elapsed = row.status === 'completed' ? Math.round((Date.parse(row.updated_at)-start)/1000) : null;\nconst next = row.status !== 'completed' ? 'Wait for the runner' :\n  row.conclusion === 'success' ? 'Check artifact type, requested scope, changed contacts, sound and digest' :\n  'Inspect the failed or interrupted step before retrying';\nreturn [{json:{run:row.id,commit:row.head_sha,status:row.status,conclusion:row.conclusion,\n    elapsed_seconds:elapsed,report:row.html_url,next}}];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Check on demand": {
+      "main": [
+        [
+          {
+            "node": "Read public render runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read public render runs": {
+      "main": [
+        [
+          {
+            "node": "Summarize latest studio build",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

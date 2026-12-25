@@ -1,0 +1,27 @@
+{
+  "id": "BUG_015",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    580,
+    597,
+    614,
+    659,
+    660
+  ],
+  "source": "studio/episodes/ep02.py",
+  "cause": "TV started at 19 percent while the phone still showed ten.",
+  "fix": "Drive both screens from one value. Zero is active. Reserve None for no loading.",
+  "check": "Compare every frame of the load, hold and direct reveal.",
+  "assets": [
+    "dual_display_reveal",
+    "hold_loading_phone",
+    "jump_with_phone"
+  ],
+  "evidence": [
+    "ep02/review.jpg",
+    "ep02_v2/check_580.jpg",
+    "ep02_v2/check_659.jpg",
+    "ep02_v2/check_660.jpg"
+  ]
+}

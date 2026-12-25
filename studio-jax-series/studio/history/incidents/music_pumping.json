@@ -1,0 +1,17 @@
+{
+  "id": "BUG_007",
+  "episode": "EP01",
+  "status": "resolved",
+  "frames": [
+    884,
+    928
+  ],
+  "source": "studio/mix.py",
+  "cause": "Deep ducking made the level jump around reactions.",
+  "fix": "Use a gentle opening ramp and stable music bed.",
+  "check": "Listen through the click sequence and compare loudness with the approved mix.",
+  "assets": [
+    "royalty_funk_082"
+  ],
+  "evidence": []
+}

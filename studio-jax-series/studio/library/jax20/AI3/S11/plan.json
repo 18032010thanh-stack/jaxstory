@@ -1,0 +1,743 @@
+{
+  "id": "S11",
+  "script_sha256": "b484cac4aa3108354335933a705228a9f8606b62af4b7b031dfdb7504043be1e",
+  "fps": 30,
+  "frames": 960,
+  "preview_camera": "study",
+  "preview_frame": 539,
+  "cameras": {
+    "study": {
+      "at": [
+        0.28,
+        3.38,
+        0
+      ],
+      "width": 10.18,
+      "yaw": 2,
+      "elev": 16,
+      "lens": 0.53,
+      "reason": "Separate the board, locked indicator and child."
+    },
+    "reverse": {
+      "at": [
+        0.23,
+        3.23,
+        0
+      ],
+      "width": 8.75,
+      "yaw": 55,
+      "elev": 18,
+      "lens": 0.5,
+      "reason": "Reject due to [('rim', 'backboard'), ('ball', 'backboard')]"
+    },
+    "shove": {
+      "at": [
+        -2.72,
+        3.51,
+        0.21
+      ],
+      "width": 9.36,
+      "yaw": -65,
+      "elev": -3,
+      "lens": 0.71,
+      "reason": "Low angle for the ball leaving the guide."
+    },
+    "guide": {
+      "at": [
+        -3,
+        3.5,
+        -2
+      ],
+      "width": 5,
+      "yaw": 7,
+      "elev": 6,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for guide"
+    },
+    "photo": {
+      "at": [
+        0,
+        3.65,
+        0
+      ],
+      "width": 6.6,
+      "yaw": 5,
+      "elev": 7,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for photo"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "court",
+      "size": [
+        28,
+        12,
+        26
+      ],
+      "entrances": [
+        "queue X < -6.25",
+        "service Z < -1.25",
+        "rear exit X 10"
+      ],
+      "light": "cool wall and amber court / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "rim",
+      "pivot": [
+        1.67,
+        6.4,
+        0
+      ],
+      "states": [
+        "high",
+        "free",
+        "lowering",
+        "locked-low"
+      ]
+    },
+    {
+      "id": "pin",
+      "pivot": [
+        3.72,
+        3.36,
+        -1.28
+      ],
+      "states": [
+        "seated",
+        "pulled",
+        "reseated"
+      ]
+    },
+    {
+      "id": "last_ball",
+      "pivot": [
+        -5.1,
+        1.88,
+        0.1
+      ],
+      "states": [
+        "held",
+        "released",
+        "bank",
+        "rim",
+        "exit"
+      ]
+    },
+    {
+      "id": "guide",
+      "pivot": [
+        -3.77,
+        3.46,
+        -2.24
+      ],
+      "states": [
+        "inverted",
+        "upright"
+      ]
+    },
+    {
+      "id": "whale",
+      "pivot": [
+        2.6,
+        3,
+        -1.9
+      ],
+      "states": [
+        "award",
+        "hug",
+        "exit",
+        "reappearance"
+      ]
+    },
+    {
+      "id": "badge",
+      "pivot": [
+        0.47,
+        0.28,
+        0.541
+      ],
+      "states": [
+        "chest",
+        "code"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "mimi",
+        "attendant"
+      ],
+      "cue": "Ziggy pushes during the demo. Mimi inverts the guide and points at zero.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "child",
+        "attendant"
+      ],
+      "cue": "Jax sees the badge. The child tries the last ball below head height.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "child",
+        "attendant",
+        "mother"
+      ],
+      "cue": "Jax flips the guide. The attendant lowers and locks. The child banks independently.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 810,
+      "actor": [
+        "jax",
+        "child",
+        "mother",
+        "attendant",
+        "viewer"
+      ],
+      "cue": "Mother records, opens the drill. Child selects the next drill before mother follows.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 810,
+      "end_exclusive": 960,
+      "actor": [
+        "jax",
+        "child",
+        "mother",
+        "attendant"
+      ],
+      "cue": "Attendant offers whale. Child leaves and returns beside Jax for mother.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -1.0,
+        4.06,
+        2.6
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "b",
+      "face": "smile",
+      "look_at": [
+        -2.5,
+        4.5,
+        0.76
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "mimi",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        -5.0,
+        3.59,
+        -2.28
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ]
+    },
+    {
+      "frame": 154,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -2.0,
+        3.12,
+        2.2
+      ]
+    },
+    {
+      "frame": 154,
+      "actor": "child",
+      "model": "fan9",
+      "face": "wow",
+      "look_at": [
+        -4.8952,
+        2.0204,
+        0.1
+      ]
+    },
+    {
+      "frame": 154,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ]
+    },
+    {
+      "frame": 321,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ]
+    },
+    {
+      "frame": 321,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        6.4,
+        0.0
+      ]
+    },
+    {
+      "frame": 321,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ]
+    },
+    {
+      "frame": 467,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        2.68,
+        4.5,
+        0.0
+      ]
+    },
+    {
+      "frame": 467,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        3.65,
+        0.0
+      ]
+    },
+    {
+      "frame": 467,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        1.67,
+        3.65,
+        0.0
+      ]
+    },
+    {
+      "frame": 467,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        3.72,
+        3.36,
+        -1.28
+      ]
+    },
+    {
+      "frame": 501,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ]
+    },
+    {
+      "frame": 501,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ]
+    },
+    {
+      "frame": 501,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ]
+    },
+    {
+      "frame": 501,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -1.92,
+        2.89,
+        0.0
+      ]
+    },
+    {
+      "frame": 539,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ]
+    },
+    {
+      "frame": 539,
+      "actor": "child",
+      "model": "fan9",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ]
+    },
+    {
+      "frame": 539,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ]
+    },
+    {
+      "frame": 539,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        2.245,
+        4.3764,
+        0.0
+      ]
+    },
+    {
+      "frame": 764,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ]
+    },
+    {
+      "frame": 764,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ]
+    },
+    {
+      "frame": 764,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ]
+    },
+    {
+      "frame": 764,
+      "actor": "viewer",
+      "model": "m",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ]
+    },
+    {
+      "frame": 945,
+      "actor": "jax",
+      "model": "j",
+      "face": "happy",
+      "look_at": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 945,
+      "actor": "child",
+      "model": "fan9",
+      "face": "happy",
+      "look_at": [
+        0.41,
+        3.73,
+        -0.3
+      ]
+    },
+    {
+      "frame": 945,
+      "actor": "mother",
+      "model": "m",
+      "face": "smile",
+      "look_at": [
+        0.41,
+        3.73,
+        -0.3
+      ]
+    },
+    {
+      "frame": 945,
+      "actor": "attendant",
+      "model": "fan6",
+      "face": "smile",
+      "look_at": [
+        -0.3,
+        0.32,
+        0.0
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Ball seams rotate with frame. Carriage status changes after positive detent.",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "b",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units"
+    },
+    {
+      "frame": 39,
+      "actors": [
+        "rim"
+      ],
+      "anchors": "demo deflects out",
+      "check": "inspect build(39).state and people at this cue"
+    },
+    {
+      "frame": 321,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "guide flip",
+      "check": "inspect build(321).state and people at this cue"
+    },
+    {
+      "frame": 375,
+      "actors": [
+        "attendant"
+      ],
+      "anchors": "pull",
+      "check": "inspect build(375).state and people at this cue"
+    },
+    {
+      "frame": 392,
+      "actors": [
+        "mast"
+      ],
+      "anchors": "begin descent",
+      "check": "inspect build(392).state and people at this cue"
+    },
+    {
+      "frame": 449,
+      "actors": [
+        "mast"
+      ],
+      "anchors": "align",
+      "check": "inspect build(449).state and people at this cue"
+    },
+    {
+      "frame": 467,
+      "actors": [
+        "attendant"
+      ],
+      "anchors": "seat detent",
+      "check": "inspect build(467).state and people at this cue"
+    },
+    {
+      "frame": 501,
+      "actors": [
+        "child"
+      ],
+      "anchors": "release",
+      "check": "inspect build(501).state and people at this cue"
+    },
+    {
+      "frame": 537,
+      "actors": [
+        "ball"
+      ],
+      "anchors": "board face x=2.68",
+      "check": "inspect build(537).state and people at this cue"
+    },
+    {
+      "frame": 549,
+      "actors": [
+        "ball"
+      ],
+      "anchors": "rim centre",
+      "check": "inspect build(549).state and people at this cue"
+    },
+    {
+      "frame": 705,
+      "actors": [
+        "child"
+      ],
+      "anchors": "next drill",
+      "check": "inspect build(705).state and people at this cue"
+    },
+    {
+      "frame": 764,
+      "actors": [
+        "mother"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(764).state and people at this cue"
+    },
+    {
+      "frame": 845,
+      "actors": [
+        "child"
+      ],
+      "anchors": "take whale",
+      "check": "inspect build(845).state and people at this cue"
+    },
+    {
+      "frame": 945,
+      "actors": [
+        "mother"
+      ],
+      "anchors": "frame photo",
+      "check": "inspect build(945).state and people at this cue"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "The score might imply that Mimi controls turns. Check the height marks, actual rebound and guide card with the counter covered.",
+      "fallback": "Frame the lower collar and pin in a fixed insert. Retain the same operator."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.salford.ac.uk/our-facilities/sports-hall-and-3g-pitch",
+      "author": "University of Salford",
+      "observed": "Blue wall with mounted boards, multi-sport lines and a monitoring station beside the playing floor.",
+      "application": "Keep the score post off the throw axis. Separate the cable control from the net.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.salford.ac.uk/sports-centre",
+      "author": "University of Salford",
+      "observed": "Two boards on a blue wall with radial metal supports and layered painted floor markings.",
+      "application": "Expose the bracket silhouette and repeat the floor stripes.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "mother",
+    "press": 764,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local.",
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

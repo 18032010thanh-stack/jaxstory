@@ -1,0 +1,21 @@
+{
+  "id": "BUG_018",
+  "episode": "EP02",
+  "status": "resolved",
+  "frames": [
+    633,
+    659
+  ],
+  "source": "studio/render.py",
+  "cause": "Red prompt covered the phone readout.",
+  "fix": "Place prompt and cursor above the TV.",
+  "check": "Both numbers remain visible during the entire hold.",
+  "assets": [
+    "subscribe_prompt",
+    "hold_loading_phone"
+  ],
+  "evidence": [
+    "reviews/prompt_before.jpg",
+    "ep02_v2/check_633.jpg"
+  ]
+}

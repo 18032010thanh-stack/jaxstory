@@ -1,0 +1,64 @@
+name: Blender render
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render.yml'
+      - 'scripts/**'
+      - 'assets/sub-v2/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Public phone demo, calibration or cleared shot
+        options: [phone, smoke, silent, preview, final]
+        default: phone
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.mode || 'phone' }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.mode == 'final' && 180 || (inputs.mode == 'preview' || inputs.mode == 'silent') && 45 || 15 }}
+    container: debian:13-slim
+    env:
+      MODE: ${{ inputs.mode || 'phone' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install signed Debian packages
+        run: |
+          set -euo pipefail
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg python3 git ca-certificates fonts-dejavu-core
+          blender --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preflight and render
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -v
+          args=()
+          if [[ "$MODE" != smoke && "$MODE" != phone ]]; then
+            test -s public/shot.blend
+            if [[ "$MODE" != silent ]]; then test -s public/mix.wav; fi
+            args+=(public/shot.blend)
+          fi
+          blender -b --factory-startup --disable-autoexec "${args[@]}" --python-exit-code 1 -P scripts/render.py -- "$MODE"
+      - name: Encode, decode and validate
+        run: python3 scripts/encode.py "$MODE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: render-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/video.mp4
+            out/probe.json
+            out/frames/0001.png
+            out/phone-*.png
+          if-no-files-found: error
+          retention-days: 2

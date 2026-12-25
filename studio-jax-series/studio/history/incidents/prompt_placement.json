@@ -1,0 +1,22 @@
+{
+  "id": "BUG_027",
+  "episode": "EP03",
+  "version": 2,
+  "status": "resolved",
+  "source": "studio/library/subscribe.py",
+  "frames": [
+    885,
+    904,
+    927
+  ],
+  "assets": [
+    "subscribe_prompt"
+  ],
+  "cause": "The inherited EP02 top prompt competed with the TV and sat outside the preferred lower viewing area.",
+  "fix": "Use the EP01 scale and lower position. Aim the loading camera downward to lift the phone in the frame.",
+  "check": "Check the cursor, button and transition at frames 884 through 928. Keep the first 1150 rows untouched.",
+  "evidence": [
+    "ep03_v2/review.jpg",
+    "SCENE_RUNS.md"
+  ]
+}

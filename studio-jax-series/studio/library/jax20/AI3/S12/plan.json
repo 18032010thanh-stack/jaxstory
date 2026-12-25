@@ -1,0 +1,585 @@
+{
+  "id": "S12",
+  "script_sha256": "839561c1ed5b35c2dffa151fcf35ce694856a8830dbbaf5b06926c95a392f4c3",
+  "fps": 30,
+  "frames": 960,
+  "preview_camera": "study",
+  "preview_frame": 134,
+  "cameras": {
+    "study": {
+      "at": [
+        0.32,
+        3.9,
+        0.2
+      ],
+      "width": 10.8,
+      "yaw": -12,
+      "elev": 16,
+      "lens": 0.55,
+      "reason": "Keep the red lens, screen, name and outside witness in frame."
+    },
+    "reverse": {
+      "at": [
+        0.35,
+        4.33,
+        0
+      ],
+      "width": 8.92,
+      "yaw": 55,
+      "elev": 13,
+      "lens": 0.5,
+      "reason": "Reject due to [('port_rim', 'flap'), ('port_rim', 'mimi.head'), ('name', 'mimi.head'), ('reader', 'flap'), ('reader', 'mimi.head')]"
+    },
+    "shove": {
+      "at": [
+        2.4,
+        3.54,
+        -2.44
+      ],
+      "width": 8.3,
+      "yaw": -101,
+      "elev": 10,
+      "lens": 0.7,
+      "reason": "Look past the display edge toward the gift."
+    },
+    "inside": {
+      "at": [
+        0,
+        4,
+        0
+      ],
+      "width": 5.82,
+      "yaw": -28,
+      "elev": 16,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for inside"
+    },
+    "home": {
+      "at": [
+        -0.5,
+        1.71,
+        0
+      ],
+      "width": 6.9,
+      "yaw": -22,
+      "elev": 12,
+      "lens": 0.5,
+      "reason": "Fixed blocking insert for home"
+    },
+    "phone": {
+      "at": [
+        0,
+        3.48,
+        8
+      ],
+      "width": 2.23,
+      "yaw": 0,
+      "elev": 0,
+      "lens": 1.64,
+      "reason": "Viewer side, at button height"
+    }
+  },
+  "sets": [
+    {
+      "name": "studio",
+      "size": [
+        30,
+        12,
+        24
+      ],
+      "entrances": [
+        "Ben via X -8, Z -3",
+        "cabinet X 5.77"
+      ],
+      "light": "soft desk pool / engine key (-0.52,0.90,0.53)"
+    },
+    {
+      "name": "home",
+      "size": [
+        18,
+        10,
+        15
+      ],
+      "entrances": [
+        "rug from right"
+      ],
+      "light": "warm bounced peach / engine key (-0.52,0.90,0.53)"
+    }
+  ],
+  "props": [
+    {
+      "id": "BEN",
+      "pivot": [
+        1.1,
+        2.7,
+        0
+      ],
+      "states": [
+        "wrapped",
+        "stolen",
+        "unwrapped",
+        "home"
+      ]
+    },
+    {
+      "id": "port",
+      "pivot": [
+        -1.448,
+        3.95,
+        0
+      ],
+      "states": [
+        "eye",
+        "hall",
+        "nose",
+        "dark",
+        "paw"
+      ]
+    },
+    {
+      "id": "flap",
+      "pivot": [
+        1.4,
+        2.7,
+        1
+      ],
+      "states": [
+        "shut",
+        "101deg",
+        "shut"
+      ]
+    },
+    {
+      "id": "wire",
+      "pivot": [
+        -0.51,
+        3.95,
+        0
+      ],
+      "states": [
+        "lens",
+        "lid"
+      ]
+    },
+    {
+      "id": "paw",
+      "pivot": [
+        -2.3,
+        0.3,
+        0.53
+      ],
+      "states": [
+        "reach",
+        "cover",
+        "retreat"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "start": 0,
+      "end_exclusive": 120,
+      "actor": [
+        "jax",
+        "pusher",
+        "ziggy",
+        "mimi"
+      ],
+      "cue": "Mimi pushes Jax against the cabinet. Ziggy takes the BEN gift.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "impact"
+    },
+    {
+      "start": 120,
+      "end_exclusive": 300,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi"
+      ],
+      "cue": "Blink through the hole. Mimi recoils and pulls Ziggy away to an empty feed.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "pause"
+    },
+    {
+      "start": 300,
+      "end_exclusive": 600,
+      "actor": [
+        "jax",
+        "ziggy",
+        "mimi",
+        "ben"
+      ],
+      "cue": "Ben cues his nose. Jax laughs, opens the side and exposes the cable.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "mechanism"
+    },
+    {
+      "start": 600,
+      "end_exclusive": 810,
+      "actor": [
+        "jax",
+        "ben",
+        "viewer"
+      ],
+      "cue": "Ben tries the game. Jax shares the build. Viewer raises glasses then follows.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "confirmation"
+    },
+    {
+      "start": 810,
+      "end_exclusive": 960,
+      "actor": [
+        "ben"
+      ],
+      "cue": "Ben sets the box down at home. The paw covers and withdraws.",
+      "pose": "scene.build(frame).people",
+      "sound_note": "physical payoff"
+    }
+  ],
+  "expressions": [
+    {
+      "frame": 0,
+      "actor": "jax",
+      "model": "j",
+      "face": "wow",
+      "look_at": [
+        -0.348,
+        3.95,
+        0.0
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "pusher",
+      "model": "a",
+      "face": "smile",
+      "look_at": [
+        2.23,
+        4.5,
+        -1.93
+      ]
+    },
+    {
+      "frame": 0,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "cool",
+      "look_at": [
+        -0.348,
+        3.95,
+        -0.294
+      ]
+    },
+    {
+      "frame": 134,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 134,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "wow",
+      "look_at": [
+        -1.448,
+        3.95,
+        -0.294
+      ]
+    },
+    {
+      "frame": 134,
+      "actor": "mimi",
+      "model": "a",
+      "face": "wow",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 225,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 225,
+      "actor": "ziggy",
+      "model": "b",
+      "face": "wow",
+      "look_at": [
+        1.9,
+        4.6,
+        2.7
+      ]
+    },
+    {
+      "frame": 225,
+      "actor": "mimi",
+      "model": "a",
+      "face": "panic",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 422,
+      "actor": "jax",
+      "model": "j",
+      "face": "sad",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 422,
+      "actor": "ben",
+      "model": "k",
+      "face": "smile",
+      "look_at": [
+        -1.448,
+        3.95,
+        0.0
+      ]
+    },
+    {
+      "frame": 529,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        1.9802,
+        3.7,
+        3.597
+      ]
+    },
+    {
+      "frame": 529,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        -1.448,
+        3.95,
+        0.0
+      ]
+    },
+    {
+      "frame": 780,
+      "actor": "jax",
+      "model": "j",
+      "face": "smile",
+      "look_at": [
+        -0.1441,
+        5.4878,
+        0.242
+      ]
+    },
+    {
+      "frame": 780,
+      "actor": "ben",
+      "model": "k",
+      "face": "happy",
+      "look_at": [
+        -1.448,
+        3.95,
+        0.0
+      ]
+    },
+    {
+      "frame": 780,
+      "actor": "viewer",
+      "model": "fan2",
+      "face": "wow",
+      "look_at": [
+        0.0,
+        3.48,
+        8.0
+      ]
+    },
+    {
+      "frame": 869,
+      "actor": "ben",
+      "model": "k",
+      "face": "wow",
+      "look_at": [
+        -1.448,
+        1.3,
+        0.0
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ambient",
+      "control": "Shared blink gates at 128,146,164,182. Pendulum light driven by sin(frame/22).",
+      "seed": 27
+    }
+  ],
+  "contacts": [
+    {
+      "frame": 0,
+      "actors": [
+        "a",
+        "j"
+      ],
+      "anchors": "left hand to rear of Jax shoulder",
+      "check": "compare distal point and shoulder in world units"
+    },
+    {
+      "frame": 46,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "take box",
+      "check": "inspect build(46).state and people at this cue"
+    },
+    {
+      "frame": 103,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "red lens meets port",
+      "check": "inspect build(103).state and people at this cue"
+    },
+    {
+      "frame": 128,
+      "actors": [
+        "ziggy"
+      ],
+      "anchors": "shared blink",
+      "check": "inspect build(128).state and people at this cue"
+    },
+    {
+      "frame": 205,
+      "actors": [
+        "mimi"
+      ],
+      "anchors": "tug shoulder",
+      "check": "inspect build(205).state and people at this cue"
+    },
+    {
+      "frame": 225,
+      "actors": [
+        "port"
+      ],
+      "anchors": "empty hall",
+      "check": "inspect build(225).state and people at this cue"
+    },
+    {
+      "frame": 359,
+      "actors": [
+        "ben"
+      ],
+      "anchors": "nose cue",
+      "check": "inspect build(359).state and people at this cue"
+    },
+    {
+      "frame": 422,
+      "actors": [
+        "ben"
+      ],
+      "anchors": "nose in port",
+      "check": "inspect build(422).state and people at this cue"
+    },
+    {
+      "frame": 529,
+      "actors": [
+        "jax"
+      ],
+      "anchors": "expose cable",
+      "check": "inspect build(529).state and people at this cue"
+    },
+    {
+      "frame": 743,
+      "actors": [
+        "viewer"
+      ],
+      "anchors": "glasses to camera",
+      "check": "inspect build(743).state and people at this cue"
+    },
+    {
+      "frame": 780,
+      "actors": [
+        "viewer"
+      ],
+      "anchors": "follow",
+      "check": "inspect build(780).state and people at this cue"
+    },
+    {
+      "frame": 869,
+      "actors": [
+        "paw"
+      ],
+      "anchors": "cover",
+      "check": "inspect build(869).state and people at this cue"
+    },
+    {
+      "frame": 956,
+      "actors": [
+        "paw"
+      ],
+      "anchors": "retreat",
+      "check": "inspect build(956).state and people at this cue"
+    }
+  ],
+  "risks": [
+    {
+      "incident": "BUG_040",
+      "test": "Match the pusher palm to the shoulder at 0. Check displacement at 23, recovery and the other rival.",
+      "fallback": "Keep shove in profile before any insert."
+    },
+    {
+      "incident": "BUG_048",
+      "test": "A magic eye could replace the electronics in the reading. Compare the empty hall to the nose and expose the cable.",
+      "fallback": "Use the side port view and cut to the opened door. Keep the same feed state."
+    },
+    {
+      "incident": "BUG_046",
+      "test": "Project the finger surface into the live button. Check retreat and FOLLOWING after two frames.",
+      "fallback": "Use the fixed viewer insert without relayout."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.exploratorium.edu/tinkering",
+      "author": "Exploratorium",
+      "observed": "Several learners reach over a shared work surface. Loose strips and tools are clustered at the centre.",
+      "application": "Reserve the short end for the side port. Leave a clear approach at right for Ben.",
+      "rights": "Viewed as reference only. No image redistributed."
+    },
+    {
+      "url": "https://www.exploratorium.edu/tinkering/about",
+      "author": "Exploratorium",
+      "observed": "Learning Studio photo shows pale grouped tables, coloured chairs, storage along a wall and overhead tubes. Home activity photo shows a toy and small boxes on a wood table.",
+      "application": "Use the workbench, rear storage and a much lower home surface for the paw.",
+      "rights": "Viewed as reference only. No image redistributed."
+    }
+  ],
+  "viewer": {
+    "role": "viewer",
+    "press": 780,
+    "layout": "phone",
+    "model": "current local transform"
+  },
+  "coordinates": "Y up, X right, Z toward camera at yaw 0. Root and hand endpoints in world units. Badge and kit origins local.",
+  "stage": "study",
+  "review": "Still inspected. Recheck motion and contacts before production."
+}

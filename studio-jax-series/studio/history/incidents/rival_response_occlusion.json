@@ -1,0 +1,25 @@
+{
+  "episode": "EP03",
+  "source": "studio/episodes/ep03v2.py",
+  "cause": "The foreground bouquet and raised inner arms crossed the lens during two reaction shots.",
+  "check": "Both rivals must be visible on the bookcase side of the room. Keep Ace's glasses and mouth clear during the refusal.",
+  "frames": [
+    413,
+    516,
+    527
+  ],
+  "assets": [
+    "jax_house",
+    "decline_and_push"
+  ],
+  "evidence": [
+    "ep03_v2/first_pass.jpg",
+    "ep03_v2/review.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_024",
+  "status": "resolved",
+  "fix": "Cull the foreground bouquet on the reverse angle, raise the outer phone arms and lower the inner sleeves.",
+  "opened": "2026-12-23T14:19:22+00:00",
+  "closed": "2026-12-23T14:26:49+00:00"
+}

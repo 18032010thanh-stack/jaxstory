@@ -1,0 +1,17 @@
+const workflow=require('./n8n-readonly.json');
+const assert=require('node:assert/strict');
+const [trigger,request,report]=workflow.nodes;
+assert.equal(workflow.active,false);
+assert.equal(workflow.nodes.length,3);
+assert.equal(trigger.type,'n8n-nodes-base.manualTrigger');
+assert.equal(request.parameters.method,'GET');
+assert.equal(request.parameters.url,'https://api.github.com/repos/18032010thanh-stack/jaxstory/actions/runs?branch=render%2Fstudio&per_page=10');
+assert.ok(!workflow.nodes.some(n=>n.credentials));
+const check=new Function('$input',report.parameters.jsCode);
+const run=rows=>check({first:()=>({json:{workflow_runs:rows}})})[0].json;
+const base={head_branch:'render/studio',path:'.github/workflows/scenes.yml',repository:{full_name:'18032010thanh-stack/jaxstory'},status:'completed',conclusion:'success',created_at:'2026-12-23T17:48:20Z',updated_at:'2026-12-23T17:51:57Z'};
+assert.equal(run([base]).elapsed_seconds,217);
+assert.equal(run([{...base,status:'in_progress'}]).elapsed_seconds,null);
+assert.ok(run([{...base,head_branch:'main'}]).state);
+assert.match(run([{...base,conclusion:'failure'}]).next,/Inspect/);
+if(process.argv[2])console.log(run(JSON.parse(require('node:fs').readFileSync(process.argv[2])).workflow_runs));
