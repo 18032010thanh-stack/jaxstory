@@ -1325,6 +1325,27 @@
           "step": "prepare",
           "previous": "d67ec3cab4bd0793ee062b0f9e2bbfeb8bb8b4a360324e240912bf1553b14128",
           "seal": "313262e642fc1ede142bea91eff18511a97fa5eb0fa3ad82f2845878c5a4da2a"
+        },
+        {
+          "picture": "b0e5beb802976dc4878f01b44a1f2cdaf5cf5bbb19f8a8735d0fb899fe1242ad",
+          "runs": [
+            51833547293
+          ],
+          "shots": [
+            "audience",
+            "bib",
+            "help",
+            "invite",
+            "pace",
+            "return_posts",
+            "ribbon",
+            "shove",
+            "sunday"
+          ],
+          "notes": "BUG_040 Ziggy's hand meets the shoulder above the finish ribbon at zero. Jax falls onto the grass. BUG_048 After lowering the paired camera the child is no longer hidden by the arch and crosses before Jax, then holds the Sunday ribbon. BUG_046 Animated bib replay precedes a visible tap and Following.",
+          "step": "preview",
+          "previous": "373ab7200e1eea615721fbd98b82fc36dddebc805f49decbaec70bd917e8840e",
+          "seal": "cd1f54ce536df621aa9b37409b6e59c5c16c654f4ba6d920db23d7f95de94832"
         }
       ]
     }
