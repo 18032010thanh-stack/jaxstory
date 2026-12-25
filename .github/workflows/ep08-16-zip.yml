@@ -1,0 +1,40 @@
+name: Deliver EP08–16 ZIP
+on:
+  push:
+    branches: [delivery/ep08-16-zip]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Assemble the original ZIP from the nine verified delivery commits
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile,subprocess
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          items=json.load(open('delivery/zip.json'))
+          def materialize(x):
+              if 'commit' not in x:return
+              subprocess.run(['git','fetch','--quiet','--no-tags','--depth=1','https://github.com/18032010thanh-stack/jaxstory.git',x['commit']],check=True)
+              b=subprocess.check_output(['git','show',x['commit']+':'+x['name']])
+              assert hashlib.sha256(b).hexdigest()==x['sha']
+              Path('delivery',x['name']).write_bytes(b)
+          with ThreadPoolExecutor(3) as pool:list(pool.map(materialize,items))
+          with zipfile.ZipFile('JAX-EP08-16.zip','w') as z:
+              for x in items:
+                  info=zipfile.ZipInfo(x['name'],tuple(x['date']))
+                  info.external_attr=x['attr']
+                  z.writestr(info,Path('delivery',x['name']).read_bytes())
+          PY
+          echo "8dac7f72929708cfdff44dbcac0b53d04abd1a743953606873814b9c9ceabafb  JAX-EP08-16.zip" | sha256sum -c -
+      - name: Publish only the matching archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create jax-ep08-16 JAX-EP08-16.zip --target a99ca8e67cd5830f33d944f6d0af2cd8a11d5df3 --title 'JAX STUDIO · EP08–EP16' --notes 'Nine vertical MP4 episodes, 1080 × 1920 at 30 fps. Download JAX-EP08-16.zip for the videos, HTML index and SHA-256 checksums.' --latest=false
