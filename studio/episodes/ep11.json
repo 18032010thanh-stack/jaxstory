@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "Roar in the Bag",
   "story": "Mimi pushes Jax from the desk and Ziggy seizes the microphone. The zipper closes with the jaw. Jax records it and two shoes, then lowers the sound.",
   "frame_count": 1050,
   "fps": 30,
-  "study": "S04"
+  "study": "S04",
+  "version": 1,
+  "production_file": "JAX-EP11-Roar-in-the-Bag-1080p.mp4",
+  "review": "studio/history/ep11",
+  "source_commit": "9da100d8e773ff59d32b006860c9bd3062e62417",
+  "delivery_commit": "ec715e5af7b56fb750369dc423ab82f2c5819665",
+  "delivery_run": 51834784594,
+  "sha256": "d35519af251b2f6854257ce2a34be8047bddcea605fa3d457ef140a012042c8d",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ec715e5af7b56fb750369dc423ab82f2c5819665/JAX-EP11-Roar-in-the-Bag-1080p.mp4",
+  "review_notes": "Contact sheet and sampled frames reviewed with a full listen. Replaced the first clattering zip with a distinct sliding rasp, two shoe impacts, low playback and a final dry zip. The same picture stream is verified against 51834435005."
 }

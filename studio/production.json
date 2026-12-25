@@ -1536,6 +1536,28 @@
           "step": "preview",
           "previous": "2c4fc213f8c72777bb8a22923baa2b39a46869fb263d476450494702d08448f9",
           "seal": "9d7f4cd5c9b2e33a9ed900fdd79ceeab2a0a883ea56ecd016e37908a55ebbd3d"
+        },
+        {
+          "run": 51834784594,
+          "notes": "Contact sheet and sampled frames reviewed with a full listen. Replaced the first clattering zip with a distinct sliding rasp, two shoe impacts, low playback and a final dry zip. The same picture stream is verified against 51834435005.",
+          "watched": true,
+          "listened": true,
+          "cues": "c32a3e0378a045de163a4f3eda474714289ca2b211ff701bb176645d2c77257e",
+          "source": "ac9f91edbbadfda3ebe8077f160372ab93da5da84ef4b19946ab760af03a4e26",
+          "master": "d35519af251b2f6854257ce2a34be8047bddcea605fa3d457ef140a012042c8d",
+          "audio": "aa65c61ac1cacf5e0b18c97c916d58c64df3a7e6e5e4e2f49e4d7a9a4110cd41",
+          "step": "finish",
+          "previous": "457356c4e5860500a458c9d98c86a8e7efe5a658495bf2a9f0f0e71527369fa6",
+          "seal": "2410d4cb2a46a780ebdea37915ba219215c459420d417579306eb554a9f0a098"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ec715e5af7b56fb750369dc423ab82f2c5819665/JAX-EP11-Roar-in-the-Bag-1080p.mp4",
+          "notes": "S04 V2 story. SHA-256 pinned MP4. Archive the new take and its contact and sound checks for owner review.",
+          "usage": "220528a9448cdac561014caf8dc0f74a17f71d6ad82932a2f8dbb45836ab3660",
+          "assets": 5,
+          "step": "archive",
+          "previous": "a57ada6c1b15020079aefa9d8fa74c9c136bfef42e582852ffca0e657340ae20",
+          "seal": "410f54427cb9af004c104ab8c56359f6eb0813ff07ce23c81031d9bc30727e76"
         }
       ],
       "from_pair": "ep10"
