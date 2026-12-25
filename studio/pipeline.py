@@ -13,6 +13,7 @@ import os
 import zipfile
 
 from automation import owner
+import performance
 from templates.original import compile_plan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,7 +163,21 @@ def remaining_choice(runs, source, proposal):
     return free
 
 
-def begin(state, ep, proposal, from_pair=None):
+def revision_choice(runs, source, episode, proposal):
+    family, _, version = episode.partition('v')
+    origin, _, old = source.partition('v')
+    check(family == origin and int(version or 1) > int(old or 1),
+          'A revision needs a higher version of the same episode')
+    original = next((r for r in runs if r['episode'] == source), None)
+    check(original and len(original['events']) == 5 and original['proposal'] == proposal,
+          'Use the unedited proposal from the completed source')
+    choice = original['events'][0]
+    check(choice.get('owner_approved') is True and 'waiver' not in choice,
+          'Original decision must have owner approval')
+    return choice['choice']
+
+
+def begin(state, ep, proposal, from_pair=None, revision_of=None):
     validate(state)
     runs = state['runs']
     check(not runs or len(runs[-1]['events']) == 5, 'Close the current episode first')
@@ -176,6 +191,11 @@ def begin(state, ep, proposal, from_pair=None):
         # The other card stays visible for provenance and cannot be selected.
         archived = proposal['ideas'][2-choice]['premise']
         past = [p for p in past if p != archived]
+    if revision_of is not None:
+        check(from_pair is None, 'Cannot combine revision and second assignment')
+        revision_choice(runs, revision_of, ep, proposal)
+        # Only the original selected script can be commissioned again.
+        past = []
     ideas(proposal, past)
     check_logic(proposal)
     if from_pair is None:
@@ -185,13 +205,15 @@ def begin(state, ep, proposal, from_pair=None):
              .get('bullying', {}).get('tactic', '') for r in runs}
     offered = proposal['ideas'] if from_pair is None else [proposal['ideas'][choice-1]]
     normalize = lambda s: ' '.join(s.casefold().split())
-    check(not {normalize(i['logic']['bullying']['tactic']) for i in offered}.intersection(map(normalize, prior)),
+    check(revision_of is not None or not {normalize(i['logic']['bullying']['tactic']) for i in offered}.intersection(map(normalize, prior)),
           'A previous episode used this tactic. Change the conflict.')
     runs.append(dict(episode=ep, id=secrets.token_hex(16), proposal=proposal,
                      library=digest(library()), base=subprocess.check_output(
                          ['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(), events=[]))
     if from_pair is not None:
         runs[-1]['from_pair'] = from_pair
+    if revision_of is not None:
+        runs[-1]['revision_of'] = revision_of
 
 
 def challenge(run, choice=0):
@@ -221,6 +243,10 @@ def validate(state):
         seen.add(ep)
         ideas(run['proposal'])
         events = run['events']
+        if 'revision_of' in run:
+            fixed = revision_choice(state['runs'][:position], run['revision_of'], ep, run['proposal'])
+            check('from_pair' not in run and (not events or events[0]['choice'] == fixed),
+                  'A revision must keep the selected screenplay')
         if 'from_pair' in run:
             free = remaining_choice(state['runs'][:position], run['from_pair'], run['proposal'])
             check(not events or events[0]['choice'] == free, 'Cannot repeat the archived choice')
@@ -297,6 +323,8 @@ def plan(run):
     if len(run['events']) >= 2:
         from prevention import critical
         critical(brief, run['events'][1]['critical'])
+        if run.get('performance'):
+            performance.plan(brief, run['events'][1]['critical'])
     else:
         from prevention import interaction
         interaction(brief)
@@ -396,6 +424,8 @@ def preview(run, ids, notes, waived=False):
     check(prep['plan'] == digest(draft), 'Return to preparation')
     picture = visual(spec)
     checked = set()
+    samples = {}
+    required = set()
     for number in ids:
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -411,9 +441,17 @@ def preview(run, ids, notes, waived=False):
                 check(frames <= set(summary['review_frames']), 'Missing contact frames for '+name)
                 verify_taps(draft, name, summary.get('phone_taps', {}))
                 checked.add(name)
+                if run.get('performance'):
+                    for f in frames:
+                        samples[str(f)] = summary.get('performance',{}).get(str(f))
+                    required.update(frames)
     missing = set(prep['critical'])-checked
     check(waived or not missing, 'Preview missing or stale for '+', '.join(sorted(missing)))
-    return dict(picture=digest(picture), runs=ids, shots=sorted(checked), notes=notes)
+    result = dict(picture=digest(picture), runs=ids, shots=sorted(checked), notes=notes)
+    if run.get('performance') and not waived:
+        performance.findings(notes)
+        result['acting'] = performance.verify(draft['story']['performance'],spec,samples,required)
+    return result
 
 
 def sound(report, ep):
@@ -441,6 +479,13 @@ def finish(state, number, notes, watched, listened):
               and report['mode'] != 'preview', 'Different master or stale inputs')
         results = postflight.validate(folder, run['episode'])
         cues = sound(read(folder/'audio.json'), run['episode'])
+        audit = {}
+        if run.get('performance'):
+            draft,spec = plan(run)
+            if watched and listened:
+                performance.findings(notes)
+            audit['acting'] = performance.verify(draft['story']['performance'],spec,
+                 read(folder/'frames.json')['performance'],range(draft['clock']['END']))
         check(sha(report['audio_sha256']), 'Missing final mix digest')
         for old in state['runs'][:-1]:
             previous = old['events'][3]
@@ -449,7 +494,7 @@ def finish(state, number, notes, watched, listened):
         for p in (STUDIO/'history').glob('ep*/timing.json'):
             check(read(p).get('audio_sha256') != report['audio_sha256'], 'Archived mix reused')
         return dict(run=number, notes=notes, watched=watched, listened=listened, cues=cues,
-                    source=report['source'], master=results['sha256'], audio=report['audio_sha256'])
+                    source=report['source'], master=results['sha256'], audio=report['audio_sha256'], **audit)
 
 
 def archive(run, url, notes):
@@ -484,6 +529,12 @@ def archive(run, url, notes):
                       for _,r in catalog.entries()), 'Unused preview '+name)
             continue
         check(catalog.lookup(asset)[1]['id'] in used_ids, 'Unused registration '+asset)
+    if run.get('performance'):
+        performance.findings(notes)
+        require_review = run['events'][3]
+        if 'waiver' not in require_review:
+            check(require_review.get('acting',{}).get('samples')==draft['clock']['END'],
+                  'Missing full performance report')
     hasher = hashlib.sha256()
     with urllib.request.urlopen(url, timeout=45) as remote:
         for block in iter(lambda: remote.read(1024*1024), b''):
@@ -534,6 +585,7 @@ def cli():
     new.add_argument('episode')
     new.add_argument('proposal', type=Path)
     new.add_argument('--from-pair',help='Archived pair explicitly commissioned for its other idea')
+    new.add_argument('--revision-of',help='Explicit commission to redirect the exact selected script')
     new.add_argument('--replace',action='store_true',help='Replace an unapproved pair on request')
     request = cmds.add_parser('challenge')
     request.add_argument('--choice', type=int, default=0)
@@ -573,7 +625,8 @@ def cli():
             pending = active(state)
             check(not pending['events'] and pending['episode'] == args.episode,'Only replace the pending pair')
             state['runs'].pop()
-        begin(state, args.episode, read(args.proposal), args.from_pair)
+        begin(state, args.episode, read(args.proposal), args.from_pair, args.revision_of)
+        state['runs'][-1]['performance'] = 1
     else:
         run = active(state)
         events = run['events']
@@ -598,6 +651,8 @@ def cli():
                       next(iter(spec['scenes'])) in args.critical, 'Include the opening shot')
                 from prevention import critical
                 critical(draft['story'], args.critical)
+                if run.get('performance'):
+                    performance.plan(draft['story'], args.critical)
                 visual(spec)
                 data = dict(plan=digest(draft), critical=args.critical,
                             staging=args.staging, reuse=args.reuse)

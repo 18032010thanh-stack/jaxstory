@@ -1,0 +1,22 @@
+{
+  "episode": "EP09",
+  "source": "studio/episodes/ep09v2.py",
+  "cause": "The greeting separately interpolated shoulder, elbow and fist. The forearm length varied from 0.697 to 1.935. Other reaches also scaled the arm and sitting scaled the legs.",
+  "check": "Verify rigid arms and legs for every pose including the bent elbow, contact and release. Check prop reach at normal speed.",
+  "frames": [
+    735,
+    784,
+    795,
+    805,
+    838
+  ],
+  "assets": [],
+  "evidence": [
+    "ep09_v2/review.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_053",
+  "status": "open",
+  "fix": "",
+  "opened": "2026-12-25T21:56:49+00:00"
+}

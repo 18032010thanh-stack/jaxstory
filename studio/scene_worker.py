@@ -42,6 +42,16 @@ def encode(module, job):
                 assert not np.array_equal(prev,small), ('frozen', f)
             prev = small.copy()
             metrics.append([f,round(float(small.std()),4)])
+            if hasattr(module,'performance'):
+                evidence=plate/'performance'/str(f)
+                if job['recompose']:
+                    sample=json.loads(evidence.read_text())
+                else:
+                    sample=module.performance()
+                    if layered:
+                        evidence.parent.mkdir(exist_ok=True)
+                        evidence.write_text(json.dumps(sample))
+                metrics[-1].append(sample)
             source = image.copy() if overlay.get('subscribe') else None
             image = module.finish(image,f)
             if source is not None:

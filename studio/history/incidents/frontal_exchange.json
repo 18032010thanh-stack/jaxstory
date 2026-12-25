@@ -1,0 +1,23 @@
+{
+  "episode": "EP09",
+  "source": "studio/episodes/ep09v2.py",
+  "cause": "Head turns substituted for whole body turns. Feet slid while the pair stayed aligned to the viewer.",
+  "check": "Trace a turn, loaded steps, both partner sightlines and a reciprocal change of pose through contact.",
+  "frames": [
+    600,
+    618,
+    657,
+    735,
+    795,
+    938
+  ],
+  "assets": [],
+  "evidence": [
+    "ep09_v2/review.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_054",
+  "status": "open",
+  "fix": "",
+  "opened": "2026-12-25T21:56:49+00:00"
+}
