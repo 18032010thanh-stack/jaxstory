@@ -19,7 +19,9 @@ S01–S15 are development IDs. No mapping to episode numbers or production appro
 
 ## Current selection
 
-[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). All five gates complete. Awaiting owner review of the finished film.
+[EP09 V3 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ed5bbe89537c1a08c8cdec16be6817e6813f8ccd/JAX-EP09-V3-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v3/) · [Brief](studio/templates/ep09v3.brief.json). All five gates complete. Awaiting owner review of the redirected film.
+
+[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). Superseded by V3 for review. Retained for diagnosis.
 
 [EP08 V2 · He's My Dad](studio/history/ep08_v2/) · [Brief](studio/templates/ep08v2.brief.json) · [Production gates](studio/production.json). Owner approved this delivery.
 
@@ -31,7 +33,7 @@ S01–S15 are development IDs. No mapping to episode numbers or production appro
 
 Keep the four [approved masters](HANDOFF.md#current-state) and the owner's [EP05 V1 selection](OWNER_DECISIONS.md). The [V1 receipt](studio/history/ep05_v1/SHA256SUMS) identifies the original MP4. The exact [V1 source](https://github.com/18032010thanh-stack/jaxstory/tree/6777ea27a8e30ed229b4ea6a0915b2edea7a84a3) is separate from the historical V3 renderer in this working tree. [EP04 upload copy](publishing/EP04-YouTube-Shorts.txt) is available separately.
 
-The owner selected idea 2 for EP09 V2. Wait for feedback on the finished film and a new commission before further production. The old build settings cannot authorize a run. Do not import an earlier ledger or use the render branch as a starting point. Keep the [five gates](studio/automation/PIPELINE.md) and verify the owner’s latest instructions before any production. The permanent private key stays with its owner.
+The owner commissioned EP09 V3 with the unchanged EP09 V2 selection. Await feedback on V3. Follow the new [acting and camera checks](studio/automation/PIPELINE.md#acting-and-camera-evidence-for-new-runs) in the next commission. The old build settings cannot authorize a run. Do not import an earlier ledger or use the render branch as a starting point. Keep the [five gates](studio/automation/PIPELINE.md) and verify the owner’s latest instructions before any production. The permanent private key stays with its owner.
 
 ## Working files
 

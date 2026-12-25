@@ -3363,6 +3363,35 @@
           "step": "preview",
           "previous": "04e35d50854c9e573baa02d3acd872c413dd62855a17b9bea5b80ac9cc5b3507",
           "seal": "322e835bac7914ea36009b5cdb8c7f834e8b45bbe50d9a3e65192281b05fad1d"
+        },
+        {
+          "run": 51855107579,
+          "notes": "Watched timed samples of the full encoded picture and listened to the Actions mono monitor over four successive intervals of 10, 10, 10 and 9 seconds. Replayed the opening and elbow contact at 30 fps and the snatch, pivot, sit and hug at normal speed with denser samples. BUG_049 The shoulder hit dislodges the head. Jax catches himself before the seated thump. Mimi offers the head, waits for his hand and takes his spot. Ziggy mimics his fall. Jax closes the sign. BUG_050 The second selfie fails, Jax answers in two knocks, Ben returns after checking the rival and waits. Jax wipes his face, answers the rhythm and starts the hug after seeing ten. Ben closes the other arm. BUG_053 The bracing arm stays planted through rebound. Both elbows meet at frame 795 and release, with wrists visibly apart. BUG_054 Ben turns his back and crosses the aisle. The 145 degree torso check and the pause before the returned gesture read at normal speed. BUG_055 Camera descends with the fall, reveals Jax behind Ben and reverses toward Mimi. Carton clears the elbows but briefly hides parts of the faces while being fitted. Sleeves overlap during the squeeze. Two chest taps are audible over the bed, followed by the single joint bump, laugh, ear flick and lighter giggle. The isolated click leads into the rising count and the crowd responds after Ben. Await owner review.",
+          "watched": true,
+          "listened": true,
+          "cues": "73081939c71ec6e06609fc4416f25cc2006361eb20058a66ca39b24f2392e9e9",
+          "source": "e52632f2704c187e09d39ca617f68e4c3c7b9cbce5b50ec2a9364dbd3cd82355",
+          "master": "df505bc3e77fc45b184b635497ce663caf590f8a8bedb9cfac075e6717e636ea",
+          "audio": "46420a07087bd8a56ffd9b698c778416895f4dcab96b0ff7de8469ffbff731b1",
+          "acting": {
+            "samples": 1170,
+            "turn": 145.0,
+            "camera_arc": 74.0,
+            "mutual": 67,
+            "max_error": 2e-07
+          },
+          "step": "finish",
+          "previous": "ccca453922ad5d9d29795ed377c9bd8e81d6eff9e483cbe7326847b4c5c897b0",
+          "seal": "d5c00688a6c08eee8c206c4315611d1eade22bbb96b4eb275540bf7d346bb37b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ed5bbe89537c1a08c8cdec16be6817e6813f8ccd/JAX-EP09-V3-I-Came-to-See-You-1080p.mp4",
+          "notes": "Public GitHub delivery requested. Reuse the two original hoods and Fan Fest layout with the new rigid_greeting asset. BUG_053 Preserve link lengths before contact and separate fists above the elbows. BUG_054 Turn with the cue, walk in and pause for the partner. BUG_055 Follow the shoulder and keep the prop clear through the reverse. Preserve V2 for comparison. Await owner review.",
+          "usage": "7acc0952977ded81272b29709b25b1b889003f94e843bf059b6bd20c4f11009b",
+          "assets": 13,
+          "step": "archive",
+          "previous": "b6b4823fc90e820c0f8e8ac17ff0ea1776725e2ddfd015f50a6c744bec684b8d",
+          "seal": "0caa4faea5e14bcaa810804bc172dc2b65f9611bd40f8584d8052c31bcdac9fc"
         }
       ],
       "revision_of": "ep09v2",

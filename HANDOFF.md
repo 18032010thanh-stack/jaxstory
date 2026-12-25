@@ -8,7 +8,9 @@
 
 The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [acting retests](studio/history/incidents/README.md).
 
-[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). All five gates complete. Awaiting owner review of the finished film.
+[EP09 V3 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ed5bbe89537c1a08c8cdec16be6817e6813f8ccd/JAX-EP09-V3-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v3/) · [Brief](studio/templates/ep09v3.brief.json). All five gates complete. Awaiting owner review of the redirected film.
+
+[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). Superseded by V3 for review. Retained for diagnosis.
 
 [EP08 V2 · He's My Dad](studio/history/ep08_v2/) · [Brief](studio/templates/ep08v2.brief.json) · [Production gates](studio/production.json). Owner approved this delivery.
 
@@ -18,7 +20,7 @@ The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The 
 
 [EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Owner approved EP06 V2. EP05 V1 remains unchanged.
 
-Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the selection and completed production of EP09 V2. No subsequent production has been commissioned. Begin with the [handoff guide](00-START.md).
+Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the selection and completed production of EP09 V2 and its same-script revision EP09 V3. No subsequent production has been commissioned. Begin with the [handoff guide](00-START.md).
 
 - [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
@@ -29,7 +31,7 @@ Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use 
 | EP03 V2.1 | [100 subscribers](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/5501f36462cd87b94f73d7baf9f39b1e08e935b0/Jax-EP03-V2.1-1080p.mp4) | Fixed house, continuous paths, lower Subscribe prompt |
 | EP04 V3.1 | [No Reaction](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/a3e898950e40ccf823f6507e00d933f5155a570d/JAX-EP04-V3.1-No-Reaction-1080p.mp4) | Direct lockout, earned confidence, audience growth and an original sound pass |
 
-The [inactive build settings](studio/build.json) point at the completed EP07 V2. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
+The [inactive build settings](studio/build.json) point at the completed EP09 V3. The closed ledger prevents another render. Never push it as a placeholder. EP03 V2.1 uses the ep03v2 adapter. EP02's top prompt and earlier music offsets are historical.
 
 ## Historical EP05 V3 brief (superseded)
 

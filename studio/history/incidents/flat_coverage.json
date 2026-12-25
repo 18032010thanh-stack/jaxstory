@@ -12,11 +12,14 @@
   ],
   "assets": [],
   "evidence": [
-    "ep09_v2/review.jpg"
+    "ep09_v2/review.jpg",
+    "ep09_v3/review.jpg",
+    "ep09_v3/README.md"
   ],
   "version": 2,
   "id": "BUG_055",
-  "status": "open",
-  "fix": "",
-  "opened": "2026-12-25T21:56:49+00:00"
+  "status": "resolved",
+  "fix": "V3 follows the approach over the shoulder, reverses to the false mascot and returns to the elbow. Move the removed carton outside the contact silhouette.",
+  "opened": "2026-12-25T21:56:49+00:00",
+  "closed": "2026-12-25T22:15:55+00:00"
 }

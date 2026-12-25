@@ -12,11 +12,15 @@
   ],
   "assets": [],
   "evidence": [
-    "ep09_v2/review.jpg"
+    "ep09_v2/review.jpg",
+    "ep09_v3/frames.json",
+    "ep09_v3/routes.json",
+    "ep09_v3/review.jpg"
   ],
   "version": 2,
   "id": "BUG_053",
-  "status": "open",
-  "fix": "",
-  "opened": "2026-12-25T21:56:49+00:00"
+  "status": "resolved",
+  "fix": "V3 rotates full-size legs and arms. Two fixed 0.79 links form the greeting. Check pose measurements and wrist separation visually on every new cut.",
+  "opened": "2026-12-25T21:56:49+00:00",
+  "closed": "2026-12-25T22:15:55+00:00"
 }
