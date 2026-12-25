@@ -21,8 +21,8 @@ jobs:
           items=json.load(open('delivery/zip.json'))
           def materialize(x):
               if 'commit' not in x:return
-              subprocess.run(['git','fetch','--quiet','--no-tags','--depth=1','https://github.com/18032010thanh-stack/jaxstory.git',x['commit']],check=True)
-              b=subprocess.check_output(['git','show',x['commit']+':'+x['name']])
+              url='https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/'+x['commit']+'/'+x['name']
+              b=subprocess.check_output(['curl','-fsSL','--retry','3',url])
               assert hashlib.sha256(b).hexdigest()==x['sha']
               Path('delivery',x['name']).write_bytes(b)
           with ThreadPoolExecutor(3) as pool:list(pool.map(materialize,items))
