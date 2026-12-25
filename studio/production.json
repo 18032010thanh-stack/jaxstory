@@ -2293,6 +2293,29 @@
           "step": "prepare",
           "previous": "83b05f116a2560ad7d69caa37120b72614457887448afd6186daf18149a9c943",
           "seal": "660df4fe2fd968cf9b836db87cc159a9469abe09fc0f9c5deb90a3fa91ce6950"
+        },
+        {
+          "picture": "96c4f53771d3d83bb559c74d3044a2cea2c9bc909e25db36ef09b346acc9766c",
+          "runs": [
+            51837015853
+          ],
+          "shots": [
+            "act",
+            "audience",
+            "bow",
+            "expose",
+            "follow",
+            "invite",
+            "mimic",
+            "practice",
+            "return_posts",
+            "shove",
+            "wings"
+          ],
+          "notes": "BUG_040 Mimi pushes from the left before the magic cart is exposed. BUG_046 The viewer control confirms after touch. BUG_048 Reverse now shows the front row flower, and both performers meet on the wand and bow in front of the audience.",
+          "step": "preview",
+          "previous": "695832a56c85626c729d78e8dcbdbc9c9006f0eb7414469fc1ea69818e294e49",
+          "seal": "349306523bf16bcfe123b66e35e7655a2f2788625ea854975f67e35207daf8cf"
         }
       ],
       "from_pair": "ep14"
