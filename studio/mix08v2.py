@@ -24,7 +24,11 @@ def make_foley(folder):
     write('floor',hit(0,75,.13,.8,.48,23,-47)+hit(.043,132,.057,.53,.6,36))
     write('sole',hit(.01,791,.055,.18,.54,5,843)+hit(.048,124,.062,.53,.27,27))
     write('paper',sum(hit(i*.022,610,.023,.02,.15+i*.09,2+i%5) for i in range(8)))
-    write('cotton',sum(hit(i*.032,344,.06,.025,.19*np.sin((i+1)*.34),18+i) for i in range(9)))
+    # A light, aperiodic brush across cloth. Keep it behind the actor's breath.
+    cloth=rng.standard_normal(len(t))
+    soft=np.convolve(cloth,np.hanning(12)/5.5,'same')
+    grain=soft-np.convolve(soft,np.hanning(54)/26.5,'same')
+    write('cotton',grain*(np.exp(-((t-.09)/.056)**2)+.41*np.exp(-((t-.165)/.042)**2)))
     write('caster',sum(hit(.123*i,146,.045,.45,.27,14)+hit(.125*i+.04,958,.031,.16,.07,7,-1612) for i in range(9)))
     write('broom',hit(0,435,.041,.74,.19,6)+hit(.024,746,.048,.47,.32,8)+hit(.093,189,.12,.35,.26,15))
     write('shutter',sum(hit(a,b,c,.31,.74,g) for a,b,c,g in [(0,806,.021,2),(.018,187,.031,7),(.094,554,.018,2),(.116,210,.05,9)]))
@@ -37,7 +41,9 @@ def make_foley(folder):
 def score():
     cues=[]
     def cue(f,clip,db=-20,pan=0,length=13,speed=1):
-        cues.append((f,clip,db,pan,length,0,speed))
+        trim={'cotton':-13,'paper':-7,'print':-11,'shutter':-5,'glass':-7,
+              'caster':-6,'sole':-5,'rush':-6,'wheelstop':-4,'timer':-3,'broom':-4}
+        cues.append((f,clip,db+trim.get(clip,0),pan,length,0,speed))
     cue(0,'shoulder',-12,.22)
     cue(3,'startle',-17,-.18,16)
     cue(8,'sole',-17,-.22)
@@ -102,14 +108,14 @@ def score():
     cue(939,'gasp',-17,.21)
     for f in (956,974):cue(f,'print',-21,.14 if f==956 else -.14,10,1.43)
     cue(995,'rush',-23,0,15,.82)
-    for i,f in enumerate((1043,1054,1063,1070,1076)):cue(f,'shutter',-16-i,.21*(-1)**i,7,1+.07*i)
+    for i,f in enumerate((1043,1057,1070)):cue(f,'shutter',-22-i,.21*(-1)**i,7,1+.07*i)
     cue(1082,'panic',-17,.17,15)
     cue(1103,'disappointed',-22,-.21)
     cue(1119,'chuckle',-18,.13)
     cue(1135,'cotton',-20)
     cue(1146,'relieved',-19,-.11,15)
     for f in (1155,1163,1171):cue(f,'timer',-21,0,5)
-    cue(1179,'shutter',-12,0,10,.88)
+    cue(1179,'shutter',-10,0,10,.88)
     cue(1183,'laugh_group',-18,0,17)
     return cues
 
