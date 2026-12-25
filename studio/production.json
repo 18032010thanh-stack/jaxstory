@@ -1733,6 +1733,28 @@
           "step": "preview",
           "previous": "5d083a785a5e533c38755d0009bba88709db6716727db28291fe874e9b2ec93c",
           "seal": "92d557b76b83060e0307b0b4b4c4ea6447f65d89542cc6a2b85f587602bf30c6"
+        },
+        {
+          "run": 51835262321,
+          "notes": "Reviewed full sound alongside sampled frames and the contact sheet. Counter impact, tray rattle, posting cue and board flip are distinct. The patched ear stays visible during the public cut, then the two matching prints are compared. HOME ends the scene.",
+          "watched": true,
+          "listened": true,
+          "cues": "55ea4dc07da785eb8587dce4f86c6a948cd5513ae4b7c4dcf041d787222c8e16",
+          "source": "7d72e0eec182f811fd0ed104686a46d3327a129226d6b90365e336c4f4043c11",
+          "master": "5f619d89704d79c2a66727b230690fe446aacfb2262101ee3a4fd36c0201ee3e",
+          "audio": "5dd88e59c74c4e24d8559571560194e64ba2c5792e782513a1eb347d68b6be21",
+          "step": "finish",
+          "previous": "44c270bc5838d4e94702346894983af8ce53a9fc9329e5cc27f50e0c7e5d9c5a",
+          "seal": "10c6fd60c6b5208d640b6b9394025fdde090a548c262d0116664910ff7dd6745"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/38dd70903932d86120eb6ed0f2aff2e796c91953/JAX-EP12-Home-Again-1080p.mp4",
+          "notes": "S05 V2 story. SHA-256 pinned MP4. Archive the new take and its contact and sound checks for owner review.",
+          "usage": "40dfe23723bb801e00df1c2cc71e8e8c96587daf83370afaf07134965dfdae60",
+          "assets": 5,
+          "step": "archive",
+          "previous": "3c3c557fcc34e199bc35cebb35f9aff49b4184c3d9c86c9b08c8ec8b3d535396",
+          "seal": "8f7d4fc44ea7547cb2e53fbe46e165ae9f6c1a3e6a27ec8106bc76b1e3cf19b3"
         }
       ]
     }

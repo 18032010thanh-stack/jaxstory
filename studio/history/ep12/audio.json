@@ -1,0 +1,530 @@
+{
+  "music_start_frame": 0,
+  "music_in": 0,
+  "music_speed": 0.82,
+  "original_pitch": false,
+  "first_frame_dbfs": -54.45,
+  "peak": 0.5240591199345062,
+  "cues": [
+    {
+      "frame": 0,
+      "clip": "counter",
+      "pan": -0.2,
+      "track": "effects",
+      "target_db": -13,
+      "speed": 1,
+      "offset": 0,
+      "samples": 14700,
+      "source_episode": "ep12",
+      "source_sha256": "7429d1e1662132ee82a872b74e7d40e72553a0a8ed7382cfdaf49f90a6b910e7"
+    },
+    {
+      "frame": 8,
+      "clip": "oh",
+      "pan": -0.2,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11686
+    },
+    {
+      "frame": 42,
+      "clip": "fur",
+      "pan": 0.24,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 1,
+      "offset": 0,
+      "samples": 30870,
+      "source_episode": "ep12",
+      "source_sha256": "ccadbe3b7d226fdfa4e6b98d641834ff27c3000c8161d3eb8bdbf30a6bf4a0b3"
+    },
+    {
+      "frame": 57,
+      "clip": "laugh_teasing",
+      "pan": 0.32,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 38852
+    },
+    {
+      "frame": 119,
+      "clip": "fur",
+      "pan": 0.23,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 1.09,
+      "offset": 0,
+      "samples": 27930,
+      "source_episode": "ep12",
+      "source_sha256": "ccadbe3b7d226fdfa4e6b98d641834ff27c3000c8161d3eb8bdbf30a6bf4a0b3"
+    },
+    {
+      "frame": 145,
+      "clip": "tray",
+      "pan": 0.33,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20580,
+      "source_episode": "ep12",
+      "source_sha256": "032183d5c1f2b7bd34ad3854a58d626b6833538a4cc9684a99cf20f1527b16ca"
+    },
+    {
+      "frame": 167,
+      "clip": "sigh",
+      "pan": -0.32,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 31972
+    },
+    {
+      "frame": 211,
+      "clip": "print",
+      "pan": 0.19,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 16170,
+      "source_episode": "ep12",
+      "source_sha256": "cb8f5a63ceab142949ffbe18d28c717ce35efff27c4027362e61f0ae6f5956e5"
+    },
+    {
+      "frame": 243,
+      "clip": "inhale",
+      "pan": -0.14,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20065
+    },
+    {
+      "frame": 261,
+      "clip": "cover",
+      "pan": 0.18,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep12",
+      "source_sha256": "920d50d5deaa92a3cc05c543378d54d10513fcc77f424b44d86b4fbab0fc5989"
+    },
+    {
+      "frame": 303,
+      "clip": "fur",
+      "pan": -0.16,
+      "track": "effects",
+      "target_db": -26,
+      "speed": 0.91,
+      "offset": 0,
+      "samples": 23520,
+      "source_episode": "ep12",
+      "source_sha256": "ccadbe3b7d226fdfa4e6b98d641834ff27c3000c8161d3eb8bdbf30a6bf4a0b3"
+    },
+    {
+      "frame": 367,
+      "clip": "lens",
+      "pan": -0.12,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1,
+      "offset": 0,
+      "samples": 19110,
+      "source_episode": "ep12",
+      "source_sha256": "32b05d8e20efe610eb9a5f66f42dca53ebc876b8731d73c6411e3699c65a5e02"
+    },
+    {
+      "frame": 406,
+      "clip": "relieved",
+      "pan": 0.0,
+      "track": "reactions",
+      "target_db": -19,
+      "speed": 1,
+      "offset": 0,
+      "samples": 14729
+    },
+    {
+      "frame": 510,
+      "clip": "glass",
+      "pan": 0.0,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep12",
+      "source_sha256": "dd99a04a339fe02d353d7a6348c298a41c142dbc2c99148518100b5a58e8fdfe"
+    },
+    {
+      "frame": 531,
+      "clip": "alert",
+      "pan": 0.26,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 23520,
+      "source_episode": "ep12",
+      "source_sha256": "4d45514777b79380c9c75d2b5f5cc0a653b2be1c39a66fe6cdf40da1adc5d858"
+    },
+    {
+      "frame": 553,
+      "clip": "gasp",
+      "pan": 0.18,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 12083
+    },
+    {
+      "frame": 595,
+      "clip": "run",
+      "pan": -0.17,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 1,
+      "offset": 0,
+      "samples": 27930,
+      "source_episode": "ep12",
+      "source_sha256": "2f38981580cb9a126092d4878a496619562c431b83c45ca476c08aacf374ac22"
+    },
+    {
+      "frame": 615,
+      "clip": "run",
+      "pan": -0.3,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.19,
+      "offset": 0,
+      "samples": 22050,
+      "source_episode": "ep12",
+      "source_sha256": "2f38981580cb9a126092d4878a496619562c431b83c45ca476c08aacf374ac22"
+    },
+    {
+      "frame": 648,
+      "clip": "print",
+      "pan": 0.21,
+      "track": "effects",
+      "target_db": -16,
+      "speed": 0.89,
+      "offset": 0,
+      "samples": 16170,
+      "source_episode": "ep12",
+      "source_sha256": "cb8f5a63ceab142949ffbe18d28c717ce35efff27c4027362e61f0ae6f5956e5"
+    },
+    {
+      "frame": 682,
+      "clip": "fur",
+      "pan": 0.16,
+      "track": "effects",
+      "target_db": -26,
+      "speed": 1,
+      "offset": 0,
+      "samples": 20580,
+      "source_episode": "ep12",
+      "source_sha256": "ccadbe3b7d226fdfa4e6b98d641834ff27c3000c8161d3eb8bdbf30a6bf4a0b3"
+    },
+    {
+      "frame": 710,
+      "clip": "paper",
+      "pan": -0.23,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 1,
+      "offset": 0,
+      "samples": 22050,
+      "source_episode": "ep12",
+      "source_sha256": "f49aad6e04d45e70cec49d872746e1ba1c5bf7d684e948f6d022d6bc1cdcf040"
+    },
+    {
+      "frame": 729,
+      "clip": "oh",
+      "pan": 0.19,
+      "track": "reactions",
+      "target_db": -17,
+      "speed": 1,
+      "offset": 0,
+      "samples": 11686
+    },
+    {
+      "frame": 763,
+      "clip": "fur",
+      "pan": -0.22,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 0.82,
+      "offset": 0,
+      "samples": 35280,
+      "source_episode": "ep12",
+      "source_sha256": "ccadbe3b7d226fdfa4e6b98d641834ff27c3000c8161d3eb8bdbf30a6bf4a0b3"
+    },
+    {
+      "frame": 791,
+      "clip": "giggle",
+      "pan": 0.23,
+      "track": "reactions",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 27872
+    },
+    {
+      "frame": 846,
+      "clip": "glass",
+      "pan": 0.0,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 0.87,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep12",
+      "source_sha256": "dd99a04a339fe02d353d7a6348c298a41c142dbc2c99148518100b5a58e8fdfe"
+    },
+    {
+      "frame": 866,
+      "clip": "alert",
+      "pan": 0.0,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.22,
+      "offset": 0,
+      "samples": 19279,
+      "source_episode": "ep12",
+      "source_sha256": "4d45514777b79380c9c75d2b5f5cc0a653b2be1c39a66fe6cdf40da1adc5d858"
+    },
+    {
+      "frame": 919,
+      "clip": "click_run",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1.5,
+      "offset": 0,
+      "samples": 41837
+    },
+    {
+      "frame": 948,
+      "clip": "laugh_joy",
+      "pan": 0.0,
+      "track": "reactions",
+      "target_db": -16,
+      "speed": 1,
+      "offset": 0,
+      "samples": 22579
+    },
+    {
+      "frame": 1016,
+      "clip": "print",
+      "pan": 0.18,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.79,
+      "offset": 0,
+      "samples": 19110,
+      "source_episode": "ep12",
+      "source_sha256": "cb8f5a63ceab142949ffbe18d28c717ce35efff27c4027362e61f0ae6f5956e5"
+    },
+    {
+      "frame": 1079,
+      "clip": "paper",
+      "pan": 0.0,
+      "track": "effects",
+      "target_db": -26,
+      "speed": 1,
+      "offset": 0,
+      "samples": 22050,
+      "source_episode": "ep12",
+      "source_sha256": "f49aad6e04d45e70cec49d872746e1ba1c5bf7d684e948f6d022d6bc1cdcf040"
+    },
+    {
+      "frame": 1127,
+      "clip": "board",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -15,
+      "speed": 1,
+      "offset": 0,
+      "samples": 24990,
+      "source_episode": "ep12",
+      "source_sha256": "d5f3a3f6de09de519bdc42e4bc8ddaca9c7a05a971ffa370ed476945af641d45"
+    },
+    {
+      "frame": 1138,
+      "clip": "laugh_light",
+      "pan": 0.22,
+      "track": "reactions",
+      "target_db": -18,
+      "speed": 1,
+      "offset": 0,
+      "samples": 15612
+    }
+  ],
+  "sections": [
+    [
+      0,
+      -24.28
+    ],
+    [
+      30,
+      -26.06
+    ],
+    [
+      60,
+      -21.63
+    ],
+    [
+      90,
+      -32.33
+    ],
+    [
+      120,
+      -26.18
+    ],
+    [
+      150,
+      -24.77
+    ],
+    [
+      180,
+      -32.74
+    ],
+    [
+      210,
+      -30.04
+    ],
+    [
+      240,
+      -26.26
+    ],
+    [
+      270,
+      -33.7
+    ],
+    [
+      300,
+      -29.16
+    ],
+    [
+      330,
+      -30.72
+    ],
+    [
+      360,
+      -28.02
+    ],
+    [
+      390,
+      -27.34
+    ],
+    [
+      420,
+      -30.88
+    ],
+    [
+      450,
+      -31.73
+    ],
+    [
+      480,
+      -32.12
+    ],
+    [
+      510,
+      -25.54
+    ],
+    [
+      540,
+      -25.59
+    ],
+    [
+      570,
+      -28.57
+    ],
+    [
+      600,
+      -27.94
+    ],
+    [
+      630,
+      -28.77
+    ],
+    [
+      660,
+      -31.07
+    ],
+    [
+      690,
+      -29.16
+    ],
+    [
+      720,
+      -27.08
+    ],
+    [
+      750,
+      -27.3
+    ],
+    [
+      780,
+      -24.78
+    ],
+    [
+      810,
+      -29.86
+    ],
+    [
+      840,
+      -26.21
+    ],
+    [
+      870,
+      -28.96
+    ],
+    [
+      900,
+      -30.99
+    ],
+    [
+      930,
+      -21.88
+    ],
+    [
+      960,
+      -27.64
+    ],
+    [
+      990,
+      -27.58
+    ],
+    [
+      1020,
+      -27.57
+    ],
+    [
+      1050,
+      -27.02
+    ],
+    [
+      1080,
+      -25.23
+    ],
+    [
+      1110,
+      -23.79
+    ],
+    [
+      1140,
+      -26.88
+    ]
+  ]
+}

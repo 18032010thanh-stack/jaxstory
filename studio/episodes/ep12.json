@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "Home Again",
   "story": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray. The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
   "frame_count": 1170,
   "fps": 30,
-  "study": "S05"
+  "study": "S05",
+  "version": 1,
+  "production_file": "JAX-EP12-Home-Again-1080p.mp4",
+  "review": "studio/history/ep12",
+  "source_commit": "0c39b40ca9aa15ff766b824253ab189b7d6c0aa9",
+  "delivery_commit": "38dd70903932d86120eb6ed0f2aff2e796c91953",
+  "delivery_run": 51835262321,
+  "sha256": "5f619d89704d79c2a66727b230690fe446aacfb2262101ee3a4fd36c0201ee3e",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/38dd70903932d86120eb6ed0f2aff2e796c91953/JAX-EP12-Home-Again-1080p.mp4",
+  "review_notes": "Reviewed full sound alongside sampled frames and the contact sheet. Counter impact, tray rattle, posting cue and board flip are distinct. The patched ear stays visible during the public cut, then the two matching prints are compared. HOME ends the scene."
 }
