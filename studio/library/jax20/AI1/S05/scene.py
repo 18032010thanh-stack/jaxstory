@@ -139,6 +139,8 @@ def desk(f):
 def compose(frame,camera_id='auto'):
     f=frame
     view(__file__,f,camera_id)
+    if 238<=f<331:camera((-1.72,3.67,1.85),4.55,-38,32,0,.65)
+    if 331<=f<476:camera((-2.51,3.63,1.72),4.75,-45,19,0,.68)
     if 476<=f<630:
         hall(f)
         if f<530:viewer(f,510,'fan6','DESK 07','SHARE TO FAIR',listing(),button='SHARE')
