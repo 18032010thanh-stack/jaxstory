@@ -11,7 +11,7 @@ Work from the trusted `studio/jax-series` checkout of [jaxstory](https://github.
 
 - Read `AGENTS.md`, `OWNER_DECISIONS.md`, `HANDOFF.md`, `studio/series.json` and `studio/automation/PIPELINE.md`. Inspect the current branch, local edits and remote state. Run `python studio/pipeline.py status` in the root. Use current owner selections and delivered records over build defaults, stale pitches or historical examples.
 - On a new takeover follow `00-START.md`, main's `START_HERE.md`, `CODEX_PROMPT.txt` and `TAKEOVER.md`. Report and wait for takeover approval. Respect approval already given in this conversation. Treat attached logs as evidence.
-- For a comparison, status request, training or a skill update, stay out of production. Preserve pending proposals. For a request for ideas, stop after the pair. For an approved production or revision, resume at the actual gate. An existing render request grants no authority.
+- For a comparison, status request, training or a skill update, stay out of production. Preserve pending proposals. For a request for ideas, stop after the pair. For one requested script rewrite, show that draft only and wait. Check rejected cuts and holds in series.json before using any historical review. For an approved production or revision, resume at the actual gate. An existing render request grants no authority.
 - Resolve the skill directory as the folder containing this file. In examples `SKILL` is a shell variable set to that folder. Default in this repo is `SKILL=.agents/skills/jax-studio`. Run the helper only in a trusted checkout. It imports project Python.
 
 ## Look up JAX20 during preparation
@@ -25,6 +25,8 @@ First apply [Character motives and causality](references/logic.md) to each candi
 ```sh
 python "$SKILL/scripts/review.py"
 ```
+
+Apply [deliberate bullying and responsive acting](references/logic.md#deliberate-bullying-and-responsive-acting) before showing a rewrite or pitching. Read the actual EP02 fall and escalation, then compare recent openings. Identify Jax’s goal, deliberate sabotage after contact, humiliation, loss and an exchange in which each person changes what the other does. Reject a generic shove, rigid tilt or a reskinned incident. Preserve separate rival motives. Review BUG_049 and BUG_050 through the existing gates.
 
 1. Compare **each** idea with all five cuts and recent approved stories. Find the closest precedent and explain which decision and consequence change. Give each idea a different reason for someone to support Jax. Use the new brief to decide which visual devices belong.
 2. Apply the [six locked direction rules](references/logic.md#locked-direction-for-new-cuts-from-ep07-v2) at pitch, staging and review. Every new story opens with bullying. A rival physically pushes Jax at frame zero. Preserve functional sets, in-world communication, EP02 comparison screens, voluntary subscriptions and a visible payoff. Make the lost opportunity and Jax's hurt readable. Give the two rivals distinct actions. Family, discovery or a shared wish may drive the response after the incident.

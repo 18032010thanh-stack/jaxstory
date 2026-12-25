@@ -1,0 +1,24 @@
+{
+  "episode": "EP08",
+  "source": "studio/library/jax20/AI1/S01/scene.py",
+  "cause": "Owner rejected stiff interactions. The timing of the tie and a sequence of posed faces do not establish that each character perceived and answered the other.",
+  "check": "Watch at speed with sound off. Identify the first cue, the listener\u2019s response and what the first person changes because of it. Check gaze, hesitation and release.",
+  "frames": [
+    378,
+    415,
+    458,
+    494,
+    574
+  ],
+  "assets": [
+    "jax20_striped_tie"
+  ],
+  "evidence": [
+    "ep08/README.md",
+    "ep08/review.jpg"
+  ],
+  "id": "BUG_050",
+  "status": "open",
+  "fix": "",
+  "opened": "2026-12-25T20:06:48+00:00"
+}

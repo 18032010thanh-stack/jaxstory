@@ -46,6 +46,8 @@ def ideas(pair):
         if card.get("logic"):
             logic = card["logic"]
             print("Relationship —", logic["relationship"])
+            for key, value in logic.get("bullying", {}).items():
+                print("  Bullying", key, "—", value)
             for person, row in logic["actors"].items():
                 print(f"  {person} — {row['presence']} / {row['goal']}")
                 print(f"    Beat {row['seen']} {row['cue']} -> beat {row['acts']} {row['response']}")
@@ -129,10 +131,11 @@ def brief(data, pipeline, series, active, focus):
             windows.append(f"{max(0, frame-1)}..{min(clock['END']-1, frame+1)}")
         if windows:
             print("           Contact review", ", ".join(windows))
-    from prevention import review
+    from prevention import review, interaction
+    print("Required interaction shots", sorted(interaction(data)))
     for code, (shot, test) in review(data).items():
         print(code, shot, "—", test)
-    print("Check the frame-zero push, bodily contact, loss of balance and recovery.")
+    print("Check the fall, support, deliberate sabotage, mockery and loss. Who changes their action in response?")
     print("Review usable sets, messages inside devices, EP02 stats, voluntary taps and a physical payoff.")
     print("Check actual Actions frames, contact timing, sound and counter progression in the film.")
 

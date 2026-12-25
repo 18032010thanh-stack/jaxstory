@@ -7,7 +7,7 @@
       "hook": "Who physically pushes Jax at frame zero and what he risks losing",
       "beats": [
         "0\u20133 inciting action",
-        "3\u201324 emotion and response",
+        "3\u201324 escalation, loss and exchange",
         "24\u201332 reversal and ending"
       ],
       "ending": "How the choice pays off",
@@ -39,7 +39,16 @@
         "cause": "What changes because of the decision",
         "subscription": "Discovery and return reason",
         "without_ending": "Why the choice holds without success",
-        "push_by": "Rival name from actors"
+        "push_by": "Rival name from actors",
+        "bullying": {
+          "target": "What Jax is visibly trying to do",
+          "intent": "Why this rival targets him now",
+          "escalator": "Rival name from actors",
+          "tactic": "A deliberate second act beyond the push",
+          "beat": 2,
+          "loss": "The concrete harm visible before the reversal",
+          "exchange": "Who notices what, responds and changes the other person\u2019s action"
+        }
       }
     },
     {
@@ -49,7 +58,7 @@
       "hook": "A distinct frame-zero shove and consequence",
       "beats": [
         "0\u20134 inciting action",
-        "4\u201329 a different decision",
+        "4\u201329 different sabotage, loss and exchange",
         "29\u201335 ending"
       ],
       "ending": "A distinct ending",
@@ -81,7 +90,16 @@
         "cause": "What changes because of the decision",
         "subscription": "Discovery and return reason",
         "without_ending": "Why the choice holds without success",
-        "push_by": "Rival name from actors"
+        "push_by": "Rival name from actors",
+        "bullying": {
+          "target": "What Jax is visibly trying to do",
+          "intent": "Why this rival targets him now",
+          "escalator": "Rival name from actors",
+          "tactic": "A deliberate second act beyond the push",
+          "beat": 2,
+          "loss": "The concrete harm visible before the reversal",
+          "exchange": "Who notices what, responds and changes the other person\u2019s action"
+        }
       }
     }
   ],

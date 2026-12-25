@@ -18,7 +18,7 @@ def rejects(fn,*args):
 brief=build.read(Path('studio/templates/original.example.json'))
 plan=compile_plan(brief)
 assert plan['clock']==dict(CUTS=[0,97,473,553,695],END=695,LOAD=473,CLICK=524,REVEAL=553)
-assert plan['spec']['contacts']==[0,8,26]
+assert plan['spec']['contacts']==[0,8,26,33,45,57,74,90]
 assert plan['spec']['scenes']['wait']['overlay']=={'subscribe':True}
 assert plan['cues'][1]['frames']==[97,473]
 for assets in plan['usage'].values():

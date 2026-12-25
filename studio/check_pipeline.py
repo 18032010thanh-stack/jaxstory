@@ -29,6 +29,11 @@ def proposal():
                                 seen=1, response='Pulls it out', acts=2)},
             relationship='Classmates at lunch', cause='There is space at the table',
             subscription='A classmate wants more lunch tips', without_ending='Jax still needs a seat')
+        tactic = ['locks the seat shut', 'rips up the place card'][i]
+        idea['logic']['bullying'] = dict(target='Sit down for lunch', intent='Exclude Jax from the group',
+            escalator='Rex', tactic=tactic, beat=2, loss='Jax loses his place',
+            exchange='Jax offers a tray. A friend nods. Jax makes space for two.')
+        idea['beats'][1] = 'Rex '+tactic+' and laughs.'
         idea['hook'] = 'Rex shoves Jax near table '+str(i)
         idea['beats'][0] = '0–3 Rex shoves Jax at the seat'
         idea.update(risk=f'Hidden cue {i}', test=f'Check hand {i}', fallback=f'Hold wide {i}')
@@ -66,6 +71,49 @@ class Gates(unittest.TestCase):
         pair['ideas'][0]['logic']['actors']['Rex']['acts'] = 2
         with self.assertRaisesRegex(ValueError, 'push_by'):
             g.begin(self.state, 'ep99', pair)
+
+    def test_shove_alone_and_repeated_tactics(self):
+        for patch_data in ({'target':''}, {'beat':1}, {'beat':True}, {'beat':4},
+                           {'escalator':'Jax'}, {'exchange':''}, {'loss':''}, {'tactic':'shoves Jax'}):
+            pair = proposal()
+            pair['ideas'][0]['logic']['bullying'].update(patch_data)
+            with self.assertRaises(ValueError):
+                g.begin(self.state, 'ep99', pair)
+        pair = proposal()
+        pair['ideas'][0]['logic']['bullying']['tactic'] = 'pushes Jax again'
+        pair['ideas'][0]['beats'][1] = 'Rex pushes Jax again'
+        with self.assertRaisesRegex(ValueError, 'repeats'):
+            g.begin(self.state, 'ep99', pair)
+        del pair['ideas'][0]['logic']['bullying']
+        with self.assertRaisesRegex(ValueError, 'beyond the push'):
+            g.begin(self.state, 'ep99', pair)
+        pair = proposal()
+        pair['ideas'][1]['beats'][1] = 'Rex LOCKS the seat shut.'
+        pair['ideas'][1]['logic']['bullying']['tactic'] = 'LOCKS the seat shut'
+        with self.assertRaisesRegex(ValueError, 'repeats'):
+            g.begin(self.state, 'ep99', pair)
+        self.assertEqual(self.state, {'runs':[]})
+
+    def test_fall_and_turn_taking_samples(self):
+        from prevention import interaction, critical, performance_notes
+        brief = g.read(g.STUDIO/'templates/original.example.json')
+        self.assertEqual(interaction(brief), {'unplug'})
+        for key, f in [('landing',8), ('imbalance',0), ('settle',27), ('sabotage',0),
+                       ('reply',57), ('adjustment',True), ('cue',90)]:
+            bad = deepcopy(brief)
+            bad['interaction'][key][1] = f
+            with self.assertRaises(ValueError):
+                interaction(bad)
+        with self.assertRaisesRegex(ValueError, 'interaction'):
+            interaction(g.read(g.STUDIO/'templates/ep08.brief.json'))
+        brief['shots'][1]['contacts'] = [5]
+        brief['interaction']['adjustment'] = ['footbeat',5]
+        with self.assertRaisesRegex(ValueError, 'footbeat'):
+            critical(brief, ['unplug','encore'])
+        for note in ('', 'BUG_049 BUG_050', 'BUG_049 okay BUG_050 okay'):
+            with self.assertRaises(ValueError):
+                performance_notes(note)
+        performance_notes('BUG_049 knee lands before unplugging. BUG_050 Jax matches the stomp.')
 
     def test_prevention_before_build(self):
         from prevention import critical
@@ -277,7 +325,7 @@ class Gates(unittest.TestCase):
                     return dict(evidence,review_frames=list(range(plan['clock']['END'])),
                                 shots=['unplug'] if number==1 else list(visual))
                 with patch.object(g,'artifact',artifact):
-                    notes = 'BUG_040 shoulder visible. BUG_048 crowd follows the beat.'
+                    notes = 'BUG_040 shoulder visible. BUG_048 crowd follows the beat. BUG_049 knee lands. BUG_050 Jax answers.'
                     with self.assertRaisesRegex(ValueError, 'BUG_048'):
                         g.preview(self.run_data,[2],'BUG_040 visible')
                     with self.assertRaisesRegex(ValueError, 'missing or stale'):
@@ -299,7 +347,10 @@ class Gates(unittest.TestCase):
                     return dict(report,audio_sha256='a'*64)
                 with patch.object(g,'artifact',movie),patch('postflight.validate',
                         return_value=dict(sha256=hashlib.sha256(data).hexdigest())):
-                    g.record(self.state,'finish',g.finish(self.state,3,'Test',True,True))
+                    result = g.finish(self.state,3,'Test',True,True)
+                    with self.assertRaisesRegex(ValueError, 'BUG_049'):
+                        g.record(self.state,'finish',result)
+                    g.record(self.state,'finish',dict(result, notes=notes))
                 put(f/'episodes/ep99.usage.json',plan['usage'])
                 with patch('catalog.validate'),patch('catalog.lookup',side_effect=lambda k:(None,{'id':k})):
                     url=g.RAW+'a'*40+'/fixture.mp4'
@@ -311,6 +362,11 @@ class Gates(unittest.TestCase):
                 with self.assertRaises(ValueError):g.authorize(master,self.state)
                 with self.assertRaises(ValueError):g.begin(self.state,'ep98',proposal())
                 with self.assertRaises(ValueError):g.begin(self.state,'ep98',dict(proposal(),why='edited'),'ep99')
+                fresh = proposal()
+                for card in fresh['ideas']:
+                    card['premise'] += ' another premise'
+                with self.assertRaisesRegex(ValueError, 'previous episode'):
+                    g.begin(self.state,'ep98',fresh)
                 g.begin(self.state,'ep98',proposal(),'ep99')
                 with self.assertRaises(ValueError):
                     g.record(self.state,'ideas',dict(choice=1,owner_approved=True,reference='Test'))
