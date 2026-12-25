@@ -2485,6 +2485,28 @@
           "step": "prepare",
           "previous": "1df697e3fd4eca8c032786849f9e6fa4f168785f652ea3f0ed5c0b8b8a627f72",
           "seal": "08372ed1c0c615b35234a673a67f21e397c84fef2fe34089cf985d94bacebda0"
+        },
+        {
+          "picture": "c32a4e5d9165b6b51af57a6eea27979704521317e46bc36850f9d4a953ddfee8",
+          "runs": [
+            51837627461
+          ],
+          "shots": [
+            "audience",
+            "copy",
+            "edge",
+            "follow",
+            "lift",
+            "replay",
+            "request",
+            "return_posts",
+            "shove",
+            "slow"
+          ],
+          "notes": "BUG_040 In the tighter opening Ziggy's outstretched hand pushes Jax off the marked position. BUG_046 The slow replay has a fingertip and green confirmation. BUG_048 The rim reaches the stop, the top cups separate and Ziggy tries the same angle at the end.",
+          "step": "preview",
+          "previous": "0c99881c3b1e9f6dba165e3cff13ad107bbd86a5c950da3bf7ccb0c93fdb16e7",
+          "seal": "634b0ef9b3b6213fbe32b5075eabf991f90f9ff4df0e144bee6863309d76fe7d"
         }
       ]
     }
