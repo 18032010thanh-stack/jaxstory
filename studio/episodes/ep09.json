@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "One Missing Domino",
   "story": "Mimi shoves Jax into the first tile and Ziggy steals the last domino. Jax replaces the stolen red tile with a matching yellow sample before the wave arrives.",
   "frame_count": 1074,
   "fps": 30,
-  "study": "S02"
+  "study": "S02",
+  "version": 1,
+  "production_file": "JAX-EP09-One-Missing-Domino-1080p.mp4",
+  "review": "studio/history/ep09",
+  "source_commit": "38abcb95b7581d44a8c0f6228800b9a9434a2a54",
+  "delivery_commit": "f889c0ce1b0bfeb895e05c574f6030c01aaccdd1",
+  "delivery_run": 51833094953,
+  "sha256": "ce4437eb5d9ff5618d6c457799fcf1b6d626133b6a68822020e0b406780db212",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f889c0ce1b0bfeb895e05c574f6030c01aaccdd1/JAX-EP09-One-Missing-Domino-1080p.mp4",
+  "review_notes": "Reviewed shot and contact samples and the 2 fps board with a complete listen. Falling tiles lead into the first bell, a moving quarter-speed diagram and the two-bell chime when the child finishes. The diagram simplifies the table path."
 }

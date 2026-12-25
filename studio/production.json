@@ -1150,6 +1150,28 @@
           "step": "preview",
           "previous": "162933dae5fb696ba412c7c76c80eb2bf7fecfb28b2d3ffbdb8437bd2b7f19fe",
           "seal": "fd4a36b0a12a48022079668ffc8f204a07e363c39b2b6dc1ca0c0ed8c9054fdd"
+        },
+        {
+          "run": 51833094953,
+          "notes": "Reviewed shot and contact samples and the 2 fps board with a complete listen. Falling tiles lead into the first bell, a moving quarter-speed diagram and the two-bell chime when the child finishes. The diagram simplifies the table path.",
+          "watched": true,
+          "listened": true,
+          "cues": "e968bc7f543089e1dcf549d69f2dc89181d463606b8990c93e07de83a9a57337",
+          "source": "1699786a77536a95340ced103d0e651ae27be538ac0703a277bccd25c8505c79",
+          "master": "ce4437eb5d9ff5618d6c457799fcf1b6d626133b6a68822020e0b406780db212",
+          "audio": "7aab11c80d5bc299c7eefff1ed3ddf33f82d9986cf05614c9a1096386e9803f4",
+          "step": "finish",
+          "previous": "99e19744ae078853b301ca383fca3a454cf0c653a52c7c7d086a7e0f5f9a7498",
+          "seal": "55b6c7ed006fdd57e3e811521bed2b0831fe51755751ef6c455d92b1151b7794"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f889c0ce1b0bfeb895e05c574f6030c01aaccdd1/JAX-EP09-One-Missing-Domino-1080p.mp4",
+          "notes": "S02 V2 story. SHA-256 pinned MP4. Archive the new take and its contact and sound checks for owner review.",
+          "usage": "09ebda8d036cf4fce3857b79a438d5999e4ba3439f426d894da2b98c53745254",
+          "assets": 5,
+          "step": "archive",
+          "previous": "79d4ba613f01ce490e64d963b44e7cd6dfbcd2964d1c7c9d89d89ec3a2cab136",
+          "seal": "73e4a06ce69051b2a015fe599e006a79f6ff52c80f9c929a6d2f250651f081e0"
         }
       ],
       "from_pair": "ep08",
