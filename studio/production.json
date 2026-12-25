@@ -3312,6 +3312,57 @@
           "step": "prepare",
           "previous": "8fdfc9dcb66b17870fbac3dde9980d046794f1693c95f44346184c57bdc78157",
           "seal": "2fe21e6644ca21af83cae02a644818bc4006af875d3079b8cbbbf812ed7b4b8b"
+        },
+        {
+          "picture": "5bd5506a7e741d52efaf71968e19c9a5b52681a7f69f7c14a5defa1b2d57190d",
+          "runs": [
+            51854835013
+          ],
+          "shots": [
+            "again",
+            "answer",
+            "arrival",
+            "bounce",
+            "bypass",
+            "close",
+            "crown",
+            "drive",
+            "eager",
+            "ear",
+            "hello",
+            "hug",
+            "invite",
+            "lead",
+            "lesson",
+            "loading",
+            "mimi",
+            "mock",
+            "nine",
+            "offer",
+            "pickup",
+            "refuse",
+            "remix",
+            "rise",
+            "share",
+            "snatch",
+            "ten",
+            "turn",
+            "unmask",
+            "wait",
+            "wrong",
+            "ziggy"
+          ],
+          "notes": "BUG_040 The shove connects at zero and the shoulder sinks to load the bracing hand before the hips. BUG_052 The sign is clear at landing and folds later. BUG_049 Mimi waits through the reach and whips the head away, Ziggy copies the fall and Jax closes the booth. BUG_050 Ben pivots away, checks the false greeter and returns to sit. The waiting arm invites the answer. BUG_053 Solid sleeves through the tap, bent elbow contact and release. BUG_054 The fan turns his back to us and steps toward the seated performer. The pair turn in before contact. BUG_055 The moving shoulder view reveals Jax. The carton now clears the greeting and the reverse holds the masked rival in depth. BUG_002 Faces and offered arm visible at the pause. BUG_046 Two taps release to Subscribed and Sent. BUG_042 Studio counts 100000, 10000 and 9. BUG_048 The fans echo Ben in a semicircle. BUG_051 Ear snaps upright. Verify flick and laughter on the sound pass.",
+          "acting": {
+            "samples": 216,
+            "turn": 143.15,
+            "camera_arc": 74.0,
+            "mutual": 13,
+            "max_error": 2e-07
+          },
+          "step": "preview",
+          "previous": "04e35d50854c9e573baa02d3acd872c413dd62855a17b9bea5b80ac9cc5b3507",
+          "seal": "322e835bac7914ea36009b5cdb8c7f834e8b45bbe50d9a3e65192281b05fad1d"
         }
       ],
       "revision_of": "ep09v2",
