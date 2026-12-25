@@ -115,7 +115,7 @@ def hall(g,f,s):
     g.planks(34,20,-10)
     g.box(T(0,6.2,-16.5),33,12.4,.39,'e7d7bc')
     g.box(T(0,-.18,5),150,.26,155,'98a6b1')
-    for z in range(-16,1,4):
+    for z in (range(-16,1,4) if not 462<=f<500 else []):
         for sign in (-1,1):
             x=sign*13.2
             g.box(T(x,5.2,z),.42,10.4,.42,'41546a')
@@ -153,6 +153,7 @@ def hall(g,f,s):
     if 462<=f<900:
         g.ball(tv@T(2.6*sin((f-462)*.054),-.93,.39),.45,.45,.45,cream)
     q=T(*STOP)
+    if 462<=f<500:return
     g.cyl(T(STOP[0],3.61,STOP[2]),.148,7.22,.148,steel)
     g.box(q,3.51,1.94,.17,ink)
     for angle in (0,180):
@@ -187,11 +188,12 @@ def compose(frame,camera_id):
     from library import creator
     s=state(frame)
     g=Stage(CAM[camera_id],s['people'])
-    if frame<36:g.e.camera((-1.39,3.49,6.27),11.82,165,14,0,1.13)
-    elif frame<120:g.e.camera((1.28,3.82,8.19),17.39,176,7,0,1.07)
+    if frame<36:g.e.camera((-1.39,3.49,6.27),11.82,193,16,0,1.13)
+    elif frame<120:g.e.camera((1.28,3.82,8.19),18.03,147,16,0,1.25)
     elif frame<300:g.e.camera((0,3.91,3.04),20.23,-19,10,0,.82)
     elif frame<385:g.e.camera((4,3.92,-6),10.1,8,9,0,.97)
-    elif 462<=frame<500:g.e.camera((-11.7,5.5,-6.05),9.2,53,6,0,.93)
+    elif 462<=frame<500:g.e.camera((-11.7,5.5,-6.05),9.2,69,6,0,1.15)
+    if 500<=frame<600:g.e.camera((0,3.91,-5.84),19.89,-9,8,0,.87)
     if s['act']=='live':
         broadcast(g,frame,s)
         return
