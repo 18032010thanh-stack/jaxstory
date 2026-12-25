@@ -1,7 +1,7 @@
 {
-  "approved_through": "EP06 V2",
-  "next_episode": "EP08",
-  "review_cut": "EP08 V2",
+  "approved_through": "EP08 V2 (EP07 V2 studio review only)",
+  "next_episode": "EP09",
+  "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
   "profile": {
@@ -98,6 +98,11 @@
       "version": 2,
       "history": "studio/history/ep06_v2",
       "preserve_unchanged": true
+    },
+    "EP08": {
+      "version": 2,
+      "history": "studio/history/ep08_v2",
+      "preserve_unchanged": true
     }
   },
   "editorial_hold": [
@@ -134,6 +139,6 @@
     "EP15 V1",
     "EP16 V1"
   ],
-  "next_action": "Await owner review of EP08 V2. Preserve rejected V1 records and the EP17–22 hold. No automatic continuation.",
+  "next_action": "Produce EP09 V2, choice 2, I Came to See You. Preserve earlier cuts and the EP17–22 hold.",
   "interaction": "Show the cue, eye line, reaction, reply and a changed action. Check normal-speed motion and contact. A whole-body tilt or a synchronized pose loop fails."
 }

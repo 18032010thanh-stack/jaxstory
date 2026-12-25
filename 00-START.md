@@ -6,7 +6,7 @@ Copy [CODEX_PROMPT.txt](CODEX_PROMPT.txt) into the next Codex session. The promp
 
 Start in read-only mode. The [owner decisions](OWNER_DECISIONS.md), [series record](studio/series.json) and [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) govern new work. Verify newer decisions before using this snapshot.
 
-- EP08–16 V1 were rejected. Keep the records for diagnosis. EP17–22 are on hold. The owner approved the EP08 V2 screenplay and commissioned production. The finished cut awaits owner review.
+- EP08–16 V1 were rejected. Keep the records for diagnosis. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut.
 - Check the five gates and the actual ledger. The archive is complete. Never push a stale build to render/studio.
 - Use the approved AI1 wardrobe and character designs across AI1–AI3. Keep Jax, use father_new for the father and d for a friend. Study footage and acting have separate review status.
 - Open new stories on a deliberate physical push at frame zero. Show the loss of balance and the purposeful follow-up that hurts Jax’s goal. Vary the situation. Check the actual two-way exchange and impact in motion. See BUG_049 and BUG_050 in the [register](studio/history/incidents/README.md).
