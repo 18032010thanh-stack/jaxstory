@@ -380,5 +380,41 @@ class Gates(unittest.TestCase):
                 with self.assertRaises(ValueError):g.validate(self.state)
 
 
+class Redirection(unittest.TestCase):
+    def test_revision_requires_same_version_family_and_approved_script(self):
+        pair=proposal()
+        prior=dict(episode='ep98v2',proposal=pair,events=[dict(owner_approved=True,choice=2)]+[{}]*4)
+        self.assertEqual(g.revision_choice([prior],'ep98v2','ep98v3',pair),2)
+        for dest in ['ep98','ep98v2','ep99v3']:
+            with self.assertRaises(ValueError):g.revision_choice([prior],'ep98v2',dest,pair)
+        with self.assertRaises(ValueError):
+            g.revision_choice([prior],'ep98v2','ep98v3',dict(pair,why='edited'))
+        prior['events'][0]['owner_approved']=False
+        with self.assertRaises(ValueError):g.revision_choice([prior],'ep98v2','ep98v3',pair)
+
+    def test_pose_evidence(self):
+        p=dict(traveler='k',partner='j',turn=['go'],walk=['go'],camera=['go'],pair=['go'])
+        spec=dict(scenes={'go':dict(frames=[0,3])})
+        rows={str(i):[12*i,4,0,8,{'k':[-25-30*i,-78,6-i,0,20*i],
+                                  'j':[60,80,0,0,0]}] for i in range(3)}
+        def check(r):return g.performance.verify(p,spec,r,range(3))
+        self.assertEqual(check(rows)['samples'],3)
+        for field in ['camera','scale','count','head_only','no_gaze','slide','missing']:
+            data=deepcopy(rows)
+            for row in data.values():
+                if field=='camera':row[0]=0
+                if field=='scale':row[2]=.19
+                if field=='count':row[3]=0
+                if field=='head_only':row[4]['k'][0]=0
+                if field=='no_gaze':row[4]['j'][1]=-80
+                if field=='slide':row[4]['k'][4]=0
+            if field=='missing':data.pop('1')
+            with self.assertRaises(ValueError,msg=field):check(data)
+
+    def test_independent_performance_notes(self):
+        with self.assertRaises(ValueError):
+            g.performance.findings('BUG_053 OK BUG_054 OK BUG_055 OK')
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
