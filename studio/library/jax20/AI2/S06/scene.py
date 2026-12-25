@@ -135,7 +135,10 @@ def gallery(g,f,s):
 
 def compose(frame,camera_id):
     s=state(frame)
-    g=Stage(CAM[camera_id],s['people'])
+    lens=CAM[camera_id]
+    if frame<36:lens=cam((-1.2,3.42,.4),10.6,7,14,'Shoulder detail')
+    if 690<=frame<788:lens=cam((0,5,-1),10.7,0,5,'Keep the heart clear of the top edge')
+    g=Stage(lens,s['people'])
     if s['mode'] in ('post','follow'):
         g.home()
         branches=[trace(p,i) for p,i in state(470)['edges']]

@@ -172,7 +172,8 @@ def broadcast(g,f,s):
     phone(g,'Jax','Fan room',f,s['ui'],'host' if s['host'] else 'viewer',
           f>=706,alert='Liv   Do it again!' if f>=733 else 'Jax   Scarves up!')
     if s['send'] and s['send']['tip'][2]<.85:
-        actor(**s['send']['actor'])
+        from ..common.social import touch
+        touch(g,s['send'])
     # Feed proxies use real bridge actors, independent of hall / TV geometry.
     for i,w in enumerate(GROUP):
         a=151 if (681<=f<720 or s['reply']) else 38

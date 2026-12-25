@@ -16,6 +16,13 @@ def layout(f,hit,who,shift=0):
     return dict(actor=body,button=(u,v,102,46),tip=tip,
                 pixels=[180+100*tip[0],320-100*(tip[1]-3.9)],following=f>hit+1)
 
+def touch(g,ui):
+    # Tight phone POV. Only the finger and its trailing forearm enter the shot.
+    tip=ui['tip']
+    if tip[2]<.855:
+        g.ball(T(*tip)@T(0,0,.11),.22,.24,.22,'ffd1ac')
+        g.bar(tip+[0,0,.11],tip+[1.67,-1.16,.8],.206,'ffd1ac')
+
 def phone(g,title,caption,f,ui=None,live='',reaction=False,group=(),alert='',icon='J',heart=None):
     # No nested media. Layer programmatic screen graphics on a single plane.
     g.box(T(0,3.9,-.16),3.85,6.68,.27,'101521')
@@ -33,7 +40,7 @@ def phone(g,title,caption,f,ui=None,live='',reaction=False,group=(),alert='',ico
         u,v,w,h=ui['button']
         g.plaque(T((u-180)/100,3.9+(320-v)/100,0),w/100,h/100,
                  'Following' if ui['following'] else '+ Follow',mint if ui['following'] else red)
-        if ui['tip'][2]<.855: actor(**ui['actor'])
+        touch(g,ui)
     panel(0,5.48,3.54,.52,caption,'16655f')
     # Poster strip based on the participating roles, never the match screen.
     for i,(name,c) in enumerate(group):
