@@ -2678,6 +2678,31 @@
           "step": "prepare",
           "previous": "e9cef1c456e0102fcf88a233c4fdaab8db566d4b8fc995c0cee31cadbe42c2a5",
           "seal": "c01cb562a17c04f53ed4524d18d429c46584465de8a75ceb3bd1726aef7c7387"
+        },
+        {
+          "picture": "b39e9ebd09a3ca396ceff72eecfaf6527eea4e47549af7ef4a8696ca126c03bc",
+          "runs": [
+            51838418600
+          ],
+          "shots": [
+            "audience",
+            "chairs",
+            "follow",
+            "host",
+            "join",
+            "request",
+            "return_bus",
+            "return_posts",
+            "scarves",
+            "screen",
+            "send",
+            "shove",
+            "stranded"
+          ],
+          "notes": "BUG_040 The street-side view shows Mimi against Jax at frame zero. BUG_048 Scarf at the bus window and the full sign establish the loss before the hall answers with a wave. BUG_044 Host tools appear on Jax's view only. BUG_046 The viewer sends a heart via the bottom rail and taps Follow on the upper chip later.",
+          "step": "preview",
+          "previous": "4e75d8e2273fa008ce84025570ec61cf5d000af6d349f3653f8f1d6a3228c869",
+          "seal": "7377452233a00b5da65d00d7bbea42c93265f7e80369abf03e01ef1acbbeaad9"
         }
       ],
       "from_pair": "ep16"
