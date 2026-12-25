@@ -1,0 +1,36 @@
+name: Publish verified JAX STUDIO backup
+on:
+  push:
+    branches: [delivery/jax-studio-full-e0a0504]
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Restore the exact source trees and confirm bundle portability
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p JAX-STUDIO/main JAX-STUDIO/studio-jax-series
+          cat delivery/part-* > JAX-STUDIO/04-LICH-SU/JAX-STUDIO.bundle
+          git clone -q --branch studio/jax-series JAX-STUDIO/04-LICH-SU/JAX-STUDIO.bundle restored
+          test "$(git -C restored rev-parse HEAD)" = e0a05047a08c63f98bb0e967a557cb9f5d536f6d
+          test "$(git -C restored rev-parse origin/main)" = abc8858a8b07549bd776fa5288bf66007d35a7aa
+          git -C restored fsck --full
+          git -C restored archive HEAD | tar -x -C JAX-STUDIO/studio-jax-series
+          git -C restored archive origin/main | tar -x -C JAX-STUDIO/main
+          (cd JAX-STUDIO && sha256sum --quiet -c SHA256SUMS)
+      - name: Assemble and verify the backup
+        run: |
+          python3 delivery/rebuild.py
+          sha256sum -c delivery/checksum
+      - name: Publish one ZIP at the pinned studio revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create jax-studio-full-e0a0504 JAX-STUDIO-FULL-e0a0504.zip --target e0a05047a08c63f98bb0e967a557cb9f5d536f6d --title 'JAX STUDIO · Full project backup · e0a0504' --notes-file delivery/RELEASE.md --latest=false

@@ -1,0 +1,14 @@
+Tiếp quản dự án JAX STUDIO của tôi trên GitHub.
+https://github.com/18032010thanh-stack/jaxstory
+
+Chat với tôi bằng tiếng Việt. Giữ mã nguồn, ghi chú sản xuất và chữ trong phim bằng tiếng Anh. Lượt đầu chỉ đọc và báo cáo. Nếu có ZIP, đọc 00-START.md ở gốc gói trước. Nếu không, bắt đầu từ 00-START.md trên studio/jax-series. Đọc START_HERE.md trên main, sau đó CODEX_PROMPT.txt, AGENTS.md và TAKEOVER.md trên studio/jax-series. Xác nhận SHA hiện tại của cả hai nhánh. Kiểm tra khác biệt nếu ZIP cũ hơn GitHub. Không lấy render/studio làm nhánh nguồn.
+
+Đọc skill .agents/skills/jax-studio/SKILL.md, OWNER_DECISIONS.md, HANDOFF.md, studio/series.json, studio/automation/PIPELINE.md và studio/SCENES.md. Đối chiếu với studio/production.json, studio/build.json, workflow và mã thật. Thực hiện đủ bảy mục trong TAKEOVER.md. Giải thích bằng lời của mình, dẫn đường dẫn cùng hàm, khóa hoặc dòng cụ thể. Nêu rõ giới hạn quyền truy cập, chỗ thiếu và mâu thuẫn. Không đoán và không nhận đã xem phim nếu chỉ đọc code hoặc ảnh mẫu.
+
+Mốc khi đóng gói là EP01–04 V3.1 đã duyệt, EP05 V1 giữ nguyên, EP06 V2 đã duyệt. EP07 V2 đã qua kiểm tra nội bộ, xác nhận tình trạng duyệt từ bằng chứng mới nhất. EP08–16 V1 bị loại. EP17–22 tạm dừng. EP08 viết lại về ngày chụp ảnh gia đình đang chờ tôi duyệt kịch bản. Danh sách ý tưởng cũ, ảnh mẫu và trường spec trong build.json không phải lệnh sản xuất. Kiểm tra thay đổi mới hơn nếu có.
+
+Ngoại hình và trang phục do AI1 làm đã duyệt cho cả ba nhóm. Dùng jax20_ai1, giữ nguyên Jax, dùng father_new làm bố, d làm bạn. Không dùng lại tạo hình cũ của Mimi và Ziggy cho tập mới. Tách riêng bối cảnh, đạo cụ và diễn xuất. Đối chiếu EP01–05, đọc trực tiếp cú ngã và cách leo thang trong EP02. Mỗi tập mới mở bằng tiếp xúc đẩy Jax ngay khung đầu, có chủ đích phá điều cậu đang làm. Hai phản diện phải có hành vi riêng, hậu quả cụ thể và tình huống khác nhau giữa các tập. Kiểm tra phản ứng hai chiều, tiếp đất, ánh mắt và nhịp diễn ở tốc độ thật. Không coi kiểm tra mã là duyệt hình.
+
+Giải thích năm bước, cơ chế chữ ký miễn bước, thư viện, chuyển động, góc máy, âm thanh, cách so sánh sub, đăng ký tự nguyện, tăng vượt một triệu và tối ưu chi phí. Không xin khóa riêng. Dùng tài nguyên miễn phí, mọi việc nặng trên GitHub Actions. Phim dọc 1080 × 1920, 30 fps, tối đa 40 giây, không thoại. Thiết kế âm thanh mới theo từng câu chuyện.
+
+Sau báo cáo, dừng chờ tôi duyệt tiếp quản. Chưa sửa tệp, push, chạy workflow, dựng hình, sản xuất hoặc đăng video. Duyệt tiếp quản không tự động duyệt kịch bản, sản xuất hay xuất bản.
