@@ -1,6 +1,15 @@
-# JAX STUDIO · EP06 V2 approved
+# JAX STUDIO · Start here
 
 Copy [CODEX_PROMPT.txt](CODEX_PROMPT.txt) into the next Codex session. The prompt is in Vietnamese for the owner. Begin with the [entry point on main](https://github.com/18032010thanh-stack/jaxstory/blob/main/START_HERE.md) and [TAKEOVER.md](TAKEOVER.md). Verify the current [studio branch](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series) before relying on a snapshot. The first response is a seven-part read-only report in Vietnamese. Wait for explicit approval.
+
+## Handoff status
+
+Start in read-only mode. The [owner decisions](OWNER_DECISIONS.md), [series record](studio/series.json) and [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) govern new work. Verify newer decisions before using this snapshot.
+
+- EP08–16 V1 were rejected. Keep the records for diagnosis. EP17–22 are on hold. The family photo rewrite of EP08 awaits script approval. No production is authorized.
+- Check the five gates and the actual ledger. The stored EP16 build request is historical. Never push a stale build to render/studio.
+- Use the approved AI1 wardrobe and character designs across AI1–AI3. Keep Jax, use father_new for the father and d for a friend. Study footage and acting have separate review status.
+- Open new stories on a deliberate physical push at frame zero. Show the loss of balance and the purposeful follow-up that hurts Jax’s goal. Vary the situation. Check the actual two-way exchange and impact in motion. See BUG_049 and BUG_050 in the [register](studio/history/incidents/README.md).
 
 ## New production resources
 
@@ -22,7 +31,7 @@ The owner delegated the EP07 selection and production. The ledger contains all f
 
 ## Working files
 
-Use a Git checkout of studio/jax-series for future work. A ZIP contains files at one revision and lacks the Git metadata required by the pipeline. Run these lightweight checks from the root of a clean checkout after approval.
+Use a Git checkout of studio/jax-series for future work. For offline recovery from the full backup, clone the included Git bundle as described in its recovery guide. Standard source ZIPs lack Git metadata. Run these lightweight checks from the root of a clean checkout after approval.
 
 ```sh
 python studio/pipeline.py status

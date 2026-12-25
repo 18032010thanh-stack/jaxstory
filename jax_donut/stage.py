@@ -9,7 +9,16 @@ def family_arm(m,shirt):
  box(m@T(0,-.781,0),.98,.438,.98,'ffd1ac')
  box(m@T(0,-.53,0),1.005,.107,1.005,'faf0e1')
 guest_cast={}
+# Set once by each isolated production worker. Historical specs leave this off.
+cast_profile=None
+def select_cast(profile):
+ global cast_profile
+ if profile not in (None,'jax20_ai1'):raise ValueError('Unknown cast profile')
+ cast_profile=profile
 def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0,arm_pose=None,kneel=None):
+ if cast_profile=='jax20_ai1' and who in ('a','b','father_new','lead_m','lead_f'):
+  from library.jax20 import actor as current_actor
+  return current_actor(who,m,e,turn,nod,roll,arms,out,sit,tear,leg,fold,reach,arm_pose,kneel)
  skin='ffd1ac'
  shirt,pants,hair=guest_cast[who][:3] if who in guest_cast else {'j':('167dff','2c3447','jax'),'a':('0abc73','212036','mom'),'b':('ffbc1d','ea3b4d','remy'),'m':('c38bec','5e448e','rosa'),'d':('9c3144','263b5d','dad')}[who]
  def part(k,m):draw(k,m,'ffffff','hoodie')

@@ -68,7 +68,7 @@ def plan_for(spec, force=()):
             value=checksum(p)
             for group in owners[name]:local[group][name]=value
         else:shared[name]=checksum(p)
-    common=digest([shared,spec['renderer'],spec['episode']])
+    common=digest([shared,spec['renderer'],spec['episode'],spec.get('cast_profile')])
     result=[]
     for name,s in scenes.items():
         args={k:v for k,v in s.items() if k not in ('set','frames','overlay')}
@@ -146,7 +146,7 @@ def main():
         for shot in changes:min(lanes,key=frames).append(shot)
         def worker(index):
             plan=OUT/f'work-{index}.json'
-            write(plan,dict(episode=spec['episode'],renderer=spec['renderer'],jobs=lanes[index]))
+            write(plan,dict(episode=spec['episode'],renderer=spec['renderer'],cast_profile=spec.get('cast_profile'),jobs=lanes[index]))
             run(sys.executable,'-u','../studio/scene_worker.py',str(plan),cwd='jax_donut')
         with ThreadPoolExecutor(max_workers=len(lanes)) as pool:
             list(pool.map(worker,range(len(lanes))))

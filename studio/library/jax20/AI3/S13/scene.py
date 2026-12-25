@@ -41,8 +41,7 @@ def yard_signal(g,m,move,drop):
         g.orb(m@T(.14+i*.53-1.6*move,-.14,.09),.31,.3,.04,[RED,TEAL,GOLD][i])
     if drop:g.orb(m@T(.91,.89-.39*drop,.108),.19,.29,.068,BLUE)
 
-def studio(g,d):
-    f=g.f
+def studio_layout(g):
     g.box((-6,4,-6),12,8,.2,'433675','map.wall')
     for i in range(9):g.box((-11.6+1.35*i,7.39,-5.87),1.28,.11,.07,'ee83bc')
     g.box((-7.9,4.1,-5.83),4.9,3.9,.12,SKY)
@@ -54,6 +53,10 @@ def studio(g,d):
     g.drum(T(-7.72,3.89,5.13)@X(90),.74,.7,.74,'36465d')
     g.orb((-7.72,4.5,5.69),.24,.22,.22,RED)
     for i in range(3):g.rod((-7.72,3.4,5.75),pos(T(-7.72,0,5.75)@Y(i*120),0,0,1.2),.064,INK)
+
+def studio(g,d):
+    f=g.f
+    studio_layout(g)
     q=panel(g,T(-2,3.3,2.7)@Y(-128)@S(.77),3.6,2,TEAL)
     yard_signal(g,q,d['move'],d['drop'])
     g.rod((-2,0,2.7),(-2,3.24,2.7),.084,INK)
@@ -104,14 +107,17 @@ def studio(g,d):
     g.mark('jax',pos(g.people['jax']['h'],0,0,.73))
     g.state.update(studio_grip=grip,board=board)
 
-def yard(g,d):
-    f=g.f
+def yard_layout(g):
     g.box((6,4,-6),12,8,.16,'a4c9dc')
     g.box((8.4,7,-2),7.1,.34,7.5,TEAL)
     for x in (5.04,11.6):g.box((x,3.45,-4),.25,6.9,.27,INK,'awning'+str(x))
     for z in (-4,-2,0):g.box((8.46,6.73,z),6.7,.1,.15,MILK)
     bench(g,2.69,2.32,2.41,4.31,1.47,'8a5438')
     bench(g,8.52,2.32,-.19,4.31,1.47,'8a5438')
+
+def yard(g,d):
+    f=g.f
+    yard_layout(g)
     q=panel(g,T(7.15,4.68,-2.91)@Y(-19)@S(1.32),3.6,2,GOLD)
     g.box((7.15,5.91,-3.05),.16,2,.19,INK)
     studio_signal(g,q,d['aperture'],d['fan'])

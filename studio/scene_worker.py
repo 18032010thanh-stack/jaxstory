@@ -60,6 +60,8 @@ def encode(module, job):
 
 if __name__=='__main__':
     plan=json.loads(Path(sys.argv[1]).read_text())
+    from stage import select_cast
+    select_cast(plan.get('cast_profile'))
     module=importlib.import_module(plan['renderer'])
     module.setup(1080)
     module.portrait_icons()

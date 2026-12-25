@@ -18,6 +18,7 @@ def compile_plan(brief, *, archived=False):
     goal=brief.get('goal')
     if goal is not None and (type(goal) is not int or goal<=0):
         raise ValueError('Invalid subscriber goal')
+    # Old briefs are read as history. A newly compiled production gets the approved AI1 cast.
     beats=brief['shots']
     if not beats or beats[0].get('beat') not in ('hook','bullying'):
         raise ValueError('Missing opening beat')
@@ -65,6 +66,8 @@ def compile_plan(brief, *, archived=False):
     suffix=episode[2:]
     spec=dict(episode=episode,renderer='render'+suffix,mix='mix'+suffix,checker='check_'+episode,
               routes='check_routes'+suffix,contacts=sorted(set(contacts)),sets=brief['sets'],scenes=scenes)
+    if not archived:
+        spec['cast_profile']='jax20_ai1'
     return dict(status='draft',story=brief,spec=spec,cues=cues,usage=uses,
                 clock=dict(CUTS=cuts,END=cuts[-1],LOAD=load,CLICK=reveal-window,REVEAL=reveal))
 

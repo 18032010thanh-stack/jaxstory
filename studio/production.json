@@ -2533,179 +2533,223 @@
       ]
     },
     {
-      "episode": "ep17",
-      "id": "f498d1dedbe040f780639d3829167548",
+      "episode": "ep08v2",
+      "id": "a485b96765cc7473053424fef42d437c",
       "proposal": {
         "ideas": [
           {
-            "title": "Off Hand",
-            "premise": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol. Jax uses the rubber bench lip as leverage while keeping the right palm down.",
-            "seconds": 31,
-            "hook": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+            "title": "He's My Dad",
+            "premise": "Ziggy knocks Jax off the photo mark and Mimi substitutes a mop for his father. Jax uncovers Dad's work badge and reverses their childhood tie portrait.",
+            "seconds": 40,
+            "hook": "Ziggy shoves Jax off the Family Photo Day mark at frame zero. His childhood print spins away.",
             "beats": [
-              "0s Show one-hand rule first. Ziggy shoves Jax. Mimi arrests spin at left. Ziggy imitates him.",
-              "4s Record shows right hand. Right palm lands on sensor. Left hand lifts nested cups together.",
-              "10s Tilt onto rubber lip, lift along cup axis, transfer nested pair. Separate again then settle top just before zero.",
-              "20s Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
-              "26s Ziggy pulls, checks both sides, replays, then seats the rim on the lip."
+              "0-4 Ziggy shoves Jax. The print skids past his protective hand. Dad leaves his trolley to help and Ziggy signals Mimi.",
+              "4-8 Mimi pins the print under her shoe, reads DAD + ME and substitutes a mop for Dad. Ziggy photographs the insult. They laugh. Jax rejects the mop and recovers the print.",
+              "8-12 Ziggy shows 100K and Mimi 50K against 99. Dad hides his badge and wheels away. Jax hears the caster and turns.",
+              "12-16 Guest photographer Ace and Theo see the chase through the doorway. The two fans run up. Ace declines their selfies.",
+              "16-22 Jax asks for their portrait. Dad indicates his uniform, shakes his head and lets go. Jax blocks the cart and uncovers the badge. Dad studies his face, pats his hair and nods.",
+              "22-27 Ace sees the childhood print. Jax shows the same tie. Dad leans down and lets him reverse their roles. Flash to both portraits.",
+              "27-32 Jax posts the pair. Theo subscribes at 99. Jax shows Dad 100. Ace follows and shares at 101.",
+              "32-36 More working families respond with their portraits. One rapid Subscribe sequence and a running count past one million.",
+              "36-40 The rivals try to pose again. Ace declines. Jax brings Dad to the center. Dad leaves his badge exposed and embraces Jax. Timed group portrait."
             ],
-            "ending": "Ziggy sneaks a look at the replay and copies Jax.",
-            "difference": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
-            "cost": "Existing stage. Prioritize Test the lower rim against the lip and the top cup clearing it in profile.",
+            "ending": "The badge stays in view as Dad draws Jax in for the group photograph.",
+            "difference": "Ace has a line of sight as in EP03, but the boy chooses Dad before Ace photographs them. The return of Dad's hand to his badge tests that decision twice.",
+            "cost": "One hall, one doorway and three device inserts. Focus on the ground, fingers and passing the striped tie.",
+            "risk": "The kneel to recover the photo could be mistaken for the impact, or Dad's change of heart for a timed smile.",
+            "test": "Keep the first landing uncut and hold the badge release until Dad looks back at Jax.",
+            "fallback": "Hold both faces on the badge axis and move the cart to the edge of the frame.",
             "logic": {
+              "push_by": "Ziggy",
               "actors": {
                 "Jax": {
-                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
-                  "goal": "Separate the jammed cups and beat the timer.",
-                  "cue": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
-                  "response": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+                  "presence": "He carries an old print onto the marked carpet.",
+                  "goal": "Remake a photo in Dad's work clothes.",
+                  "cue": "Ziggy knocks him down in front of Dad.",
                   "seen": 1,
+                  "response": "Recovers their photo and stops Dad from leaving.",
+                  "acts": 5
+                },
+                "Mimi": {
+                  "presence": "Waiting to pose with the guest.",
+                  "goal": "Make Ziggy laugh at Jax's father.",
+                  "cue": "Jax reaches for the fallen photo.",
+                  "seen": 1,
+                  "response": "Steps on it and stages a mock father with a mop.",
                   "acts": 2
                 },
                 "Ziggy": {
-                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
-                  "goal": "Take the spotlight at Jax\u2019s expense",
-                  "cue": "Separate the jammed cups and beat the timer.",
-                  "response": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+                  "presence": "He wants the photo mark for a celebrity selfie.",
+                  "goal": "Displace the boy with the small channel.",
+                  "cue": "Jax steps onto the mark holding a photo.",
                   "seen": 1,
+                  "response": "Drives a hand through Jax's shoulder and signals Mimi.",
                   "acts": 1
                 },
-                "Mimi": {
-                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
-                  "goal": "Turn the interruption into a public joke",
-                  "cue": "Separate the jammed cups and beat the timer.",
-                  "response": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
-                  "seen": 1,
-                  "acts": 1
+                "Dad": {
+                  "presence": "Cleaning at the school.",
+                  "goal": "Spare his son further humiliation.",
+                  "cue": "The pair ridicules his job.",
+                  "seen": 2,
+                  "response": "Starts to leave and relents after Jax restores his badge.",
+                  "acts": 5
+                },
+                "Ace": {
+                  "presence": "Invited photographer with an open sightline.",
+                  "goal": "Photograph a real family connection.",
+                  "cue": "Jax brings his father back.",
+                  "seen": 5,
+                  "response": "Photographs their reversed pose and shares the series.",
+                  "acts": 7
+                },
+                "Theo": {
+                  "presence": "Accompanying Ace at the doorway.",
+                  "goal": "Find more true family recreations.",
+                  "cue": "Jax shows the posted pair.",
+                  "seen": 7,
+                  "response": "Chooses the hundredth subscription.",
+                  "acts": 7
                 }
               },
-              "relationship": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
-              "cause": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
-              "subscription": "A waiting student follows the slow replay to try the trick himself.",
-              "without_ending": "Separate the jammed cups and beat the timer.",
-              "push_by": "Ziggy"
-            },
-            "risk": "The separation may look like a jump cut.",
-            "test": "Test the lower rim against the lip and the top cup clearing it in profile.",
-            "fallback": "Show the same movement in slow close-up."
+              "relationship": "School rivals seek Ace's attention. Dad works here. Ace and Theo arrive together as invited guests.",
+              "cause": "Jax changes Dad's choice by deliberately revealing what Dad tried to hide.",
+              "subscription": "Theo sees the published pair on Jax's phone. Ace shares it so more families can join the portrait series.",
+              "without_ending": "Jax would still ask for this picture if no one followed him.",
+              "bullying": {
+                "target": "A father and son portrait",
+                "intent": "Shame Dad into vacating the photo spot",
+                "escalator": "Mimi",
+                "tactic": "pins the print under her shoe",
+                "beat": 2,
+                "loss": "Dad refuses to pose and starts to leave",
+                "exchange": "Dad draws back. Jax exposes the badge. Dad returns the touch."
+              }
+            }
           },
           {
-            "title": "Away Fans",
-            "premise": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf. The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+            "title": "Last Light",
             "seconds": 35,
-            "hook": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+            "premise": "After losing the last school lantern slot, Jax guides a late classmate home with a pocket shadow show.",
+            "hook": "Mimi pushes Jax away from the school lantern switch at frame zero.",
             "beats": [
-              "0s Mimi shoves Jax out of line. Ziggy takes last seat, shows scarf against glass. Attendant flips board.",
-              "4s Cut directly to empty curb. Four friends see kickoff notice, clock at two and available hall TV.",
-              "10s Show schedule, manager agrees. Align seats. Cut to three, school match and lid plus spoons. Phone aimed at friends.",
-              "20s Team lists fan room. Viewers join, send scarves and hearts. Host sees alert, looks down and responds. Viewer follows.",
-              "30s Return to identical stop. Ziggy sees all four stand and echo his scarf gesture."
+              "0-4 Mimi pushes Jax off the switch as he signals his waiting classmate.",
+              "4-10 Ziggy unplugs the guide lantern and mocks Jax's frantic signalling.",
+              "10-24 Jax casts a bird shadow with his torch. His classmate answers with her own shadow and follows him.",
+              "24-35 She subscribes for more shadow lessons. The two birds meet on the exit wall."
             ],
-            "ending": "Ziggy returns to find a whole hall waving scarves through the glass.",
-            "difference": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
-            "cost": "Existing stage. Prioritize Check host controls, the viewer\u2019s heart tap and the final window angle.",
+            "ending": "Both shadows finally cross the wall together.",
+            "difference": "A child answers a signal without needing a celebrity.",
+            "cost": "Corridor and two light rigs.",
+            "risk": "The answering shadow might look like Jax's own.",
+            "test": "Show the second wrist at the far wall.",
+            "fallback": "Hold a profile with both lights visible.",
             "logic": {
+              "push_by": "Mimi",
               "actors": {
                 "Jax": {
-                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
-                  "goal": "Watch the school match with the fans left behind.",
-                  "cue": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
-                  "response": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+                  "presence": "On lantern duty",
+                  "goal": "Guide a late pupil",
+                  "cue": "Mimi cuts him off",
                   "seen": 1,
-                  "acts": 2
+                  "response": "Improvises a light",
+                  "acts": 3
                 },
                 "Mimi": {
-                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
-                  "goal": "Take the spotlight at Jax\u2019s expense",
-                  "cue": "Watch the school match with the fans left behind.",
-                  "response": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+                  "presence": "Leaving class",
+                  "goal": "Keep the switch",
+                  "cue": "Jax reaches it",
                   "seen": 1,
+                  "response": "Blocks Jax with a shove",
                   "acts": 1
                 },
                 "Ziggy": {
-                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
-                  "goal": "Turn the interruption into a public joke",
-                  "cue": "Watch the school match with the fans left behind.",
-                  "response": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+                  "presence": "Next to the cord",
+                  "goal": "Amuse Mimi",
+                  "cue": "Jax falls",
                   "seen": 1,
-                  "acts": 1
+                  "response": "Cuts the light",
+                  "acts": 2
+                },
+                "Pupil": {
+                  "presence": "Late at school",
+                  "goal": "Find the exit",
+                  "cue": "The bird moves",
+                  "seen": 3,
+                  "response": "Signals back",
+                  "acts": 3
                 }
               },
-              "relationship": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
-              "cause": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
-              "subscription": "Fans who join the scarf wave follow for the next away game.",
-              "without_ending": "Watch the school match with the fans left behind.",
-              "push_by": "Mimi"
-            },
-            "risk": "A screen must show the supporters rather than a match rebroadcast.",
-            "test": "Check host controls, the viewer\u2019s heart tap and the final window angle.",
-            "fallback": "Stay on the waving crowd through the bus window."
+              "relationship": "The pupils share the same exit.",
+              "cause": "A moving silhouette gives a stranded pupil a route.",
+              "subscription": "She wants to learn the next sign.",
+              "without_ending": "Jax must lead her out safely.",
+              "bullying": {
+                "target": "The last guided walk",
+                "intent": "Leave the helper looking useless",
+                "escalator": "Ziggy",
+                "tactic": "unplugs the guide lantern",
+                "beat": 2,
+                "loss": "The exit goes dark",
+                "exchange": "A second bird answers and Jax changes direction."
+              }
+            }
           }
         ],
         "recommend": 1,
-        "why": "Owner selected the V2 stories in sequence. First payoff: Ziggy sneaks a look at the replay and copies Jax."
+        "why": "The owner commissioned the specific photo rewrite. The second card is an internal comparison only, not presented for approval or commissioned."
       },
-      "library": "d4e5cb76297d2b0b4d5467a3540370ee1c561a577f3efaf6fd0ef9bb7b8d4f83",
-      "base": "a99ca8e67cd5830f33d944f6d0af2cd8a11d5df3",
+      "library": "eb6437d2b796994595f7050376b09e65669246f5e1f2f25f91dfcc61ce3de0b9",
+      "base": "e0a05047a08c63f98bb0e967a557cb9f5d536f6d",
       "events": [
         {
-          "choice": 2,
+          "choice": 1,
           "owner_approved": true,
-          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S10 is assigned to EP17.",
+          "reference": "Owner explicitly approved He's My Dad, the nine-scene EP08 V2 script, and commissioned production. The alternative is an uncommissioned internal comparison.",
           "step": "ideas",
-          "previous": "ef7d384786dc282a6d87729cc50c00880b5e4ba53904fd20d639c6a66cec76cb",
-          "seal": "02101d229d7c575e470187d95a0e8c08e4e5bc8e2a49d83dcffc71f9d8b78510"
+          "previous": "bd1bd735ec53c800c5ba533952af2c81d90e5a5bf0b8f0f8adf3e761c7c3bc1c",
+          "seal": "2bcdd455581cc516047bc10da22f5ca3e574513aa957f0aa15ef39b2c6aad7a8"
         },
         {
-          "plan": "c013a4fe9fbb0711e2ad4b5721b79e2438cc1b9dd82af5776833113ed0ba64cb",
+          "plan": "f2f301fa9076d423bd2ad6628372232c4a930dd3f8815e416b54289e13aed834",
           "critical": [
-            "shove",
-            "stranded",
-            "request",
-            "chairs",
-            "screen",
-            "scarves",
-            "join",
-            "send",
-            "host",
-            "follow",
-            "return_posts",
-            "audience",
-            "return_bus"
+            "impact",
+            "help",
+            "pin",
+            "insult",
+            "substitute",
+            "resist",
+            "boast",
+            "taunt",
+            "ninety_nine",
+            "withdraw",
+            "door",
+            "refusal",
+            "catch",
+            "hesitate",
+            "block",
+            "badge",
+            "memory",
+            "reverse",
+            "then_now",
+            "post",
+            "theo",
+            "joy",
+            "share",
+            "disbelief",
+            "families",
+            "loading",
+            "growth",
+            "decline",
+            "center",
+            "portrait"
           ],
-          "staging": "Students line up for the free supporter bus, with a waiting hall beside the stop. A screen must show the supporters rather than a match rebroadcast. Check host controls, the viewer\u2019s heart tap and the final window angle. Stay on the waving crowd through the bus window.",
-          "reuse": "jax20_s10_fan_hall with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "staging": "One hall, shoulder to seated landing in world space. Slide the print to the shoe. Keep the badge and both faces together through the refusal and recovery. Check presses at 820, 851, 905, 920 and the final exposed ID.",
+          "reuse": "Checked the gesture library, EP02 frame 94 and EP03 guest geography. Use static AI1 equipment, freshly staged actors, EP02 Studio, new printed images and 3D shutter. Keep S01 animation excluded.",
           "step": "prepare",
-          "previous": "e9cef1c456e0102fcf88a233c4fdaab8db566d4b8fc995c0cee31cadbe42c2a5",
-          "seal": "c01cb562a17c04f53ed4524d18d429c46584465de8a75ceb3bd1726aef7c7387"
-        },
-        {
-          "picture": "b39e9ebd09a3ca396ceff72eecfaf6527eea4e47549af7ef4a8696ca126c03bc",
-          "runs": [
-            51838418600
-          ],
-          "shots": [
-            "audience",
-            "chairs",
-            "follow",
-            "host",
-            "join",
-            "request",
-            "return_bus",
-            "return_posts",
-            "scarves",
-            "screen",
-            "send",
-            "shove",
-            "stranded"
-          ],
-          "notes": "BUG_040 The street-side view shows Mimi against Jax at frame zero. BUG_048 Scarf at the bus window and the full sign establish the loss before the hall answers with a wave. BUG_044 Host tools appear on Jax's view only. BUG_046 The viewer sends a heart via the bottom rail and taps Follow on the upper chip later.",
-          "step": "preview",
-          "previous": "4e75d8e2273fa008ce84025570ec61cf5d000af6d349f3653f8f1d6a3228c869",
-          "seal": "7377452233a00b5da65d00d7bbea42c93265f7e80369abf03e01ef1acbbeaad9"
+          "previous": "7e2446b5d222d316796b74c98922644bb74f1dab0fd00b353f53acabae9846aa",
+          "seal": "9426abfdc1ae5919b72605600f336a237c4b5cdda7b7c8d0f2da7606ad0b9c6d"
         }
-      ],
-      "from_pair": "ep16"
+      ]
     }
   ]
 }

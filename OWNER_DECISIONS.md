@@ -2,6 +2,10 @@
 
 These decisions supersede earlier batch notes. They do not start production.
 
+## Current review
+
+The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude those cuts from delivery, templates and automatic continuation. Keep EP17–22 on hold. Only a written EP08 rewrite is requested for review. Do not start a build, carry over the batch approval or infer acceptance from a technical check.
+
 ## Cut selection
 
 Use the **original [EP05 V1 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/4402c8c00c46c3d9acc505ac217f8386910d1c32/JAX-EP05-V1-Zero-Budget-1080p.mp4)** unchanged. [Archived checks](studio/history/ep05_v1/) · [Exact V1 source](https://github.com/18032010thanh-stack/jaxstory/tree/6777ea27a8e30ed229b4ea6a0915b2edea7a84a3). The active EP05 renderer describes V3. Do not rebuild V1 from it or backport the newer click, transitions or buildings. Leave EP01–04 intact.
@@ -10,7 +14,7 @@ EP05 V2 and V3 are historical alternatives. The owner approved [EP06 V2](studio/
 
 ## New stories and asset reuse
 
-For new work use [the JAX20 cast](studio/library/jax20/README.md). Keep original Jax. Mimi and Ziggy wear textured clothing. Use `father_new` for Jax’s father. The old `d` model is a friend in new work. Do not change existing cuts. The two new lead IDs are provisional. Study stills establish neither final visual approval nor film usage.
+For new work use [the JAX20 cast](studio/library/jax20/README.md). Keep original Jax. Mimi and Ziggy wear textured clothing. Use `father_new` for Jax’s father. The old `d` model is a friend in new work. Do not change existing cuts. The owner approved all five AI1 character designs and their original clothing textures. Use them across AI1, AI2 and AI3 sets, including phone poses and channel portraits. The lead names are still working IDs. The approval covers appearances only. The old Mimi and Ziggy are historical. Keep rejected cuts and performances out of new stories. Use the independent set and prop entries and stage the actors from scratch.
 
 ## Process
 
@@ -20,7 +24,7 @@ Use compact sets and prioritize the opening incident, Jax's reaction and the pay
 
 ## Story and sound
 
-- Every new episode starts with bullying. Show a rival physically pushing Jax at frame zero. Give the other rival a distinct action. Family help and discoveries can motivate the response. Keep past cuts unchanged.
+- Every new episode starts with bullying. Show a rival physically pushing Jax at frame zero. Give the other rival a distinct action. Show whom they target, what they deliberately spoil after contact, and how they use the harm to humiliate Jax. Vary the situation and consequence across episodes. Apply the [EP02 acting and conflict review](.agents/skills/jax-studio/references/logic.md#deliberate-bullying-and-responsive-acting). Reject rigid tilts, independent pose loops and exchanges that ignore the listener. Family help and discoveries can motivate the response. Keep past cuts unchanged.
 - Show the harm, give Jax time to react, then let his choices earn the reversal. Avoid inviting the viewer to laugh at the victim. Humor is optional and secondary. A compliment belongs to its context unless the owner explicitly makes it a rule.
 - Do not repeat a previous visual gag under a different prop. Avoid defaulting to the same phone pullback, Ace sharing and a timed payoff. Use a transition only when it reveals something useful. Keep the set economical and leave the buildings alone.
 - For each episode start a new sound timeline. Design the action effects from scratch. Place each voice reaction, silence, level change and accent against this episode's performance. Reuse the permitted music and isolated library vocal reactions. Keep the mouse action. Do not import a prior mix, effects sequence or fixed reveal and bell combination. Listen through the final cut with picture before signing off on sound.

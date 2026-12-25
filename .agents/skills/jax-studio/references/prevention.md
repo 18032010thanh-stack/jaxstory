@@ -6,18 +6,20 @@ Use the [existing incident register](../../../../studio/history/incidents/README
 
 Both pitches must show a physical shove at frame zero. Check who pushes Jax and why, how he recovers and why the other rival acts. Declare `logic.push_by` using a named actor who acts in beat one. Jax sees the cue in beat one. A valid actor index cannot prove that the written action makes sense.
 
-In the existing preparation step, put `prevention` at the root of the [brief](../../../../studio/templates/original.example.json). Always cover BUG_040 on the opening and BUG_048 on a later visible payoff. Add relevant records for the actual risks. Select the named shots in `--critical`. The first preview may still be smaller. Keep the same five steps.
+In the existing preparation step, put `prevention` at the root of the [brief](../../../../studio/templates/original.example.json). Always cover BUG_040 on the opening and BUG_048 on a later visible payoff. Include BUG_049 for sabotage and BUG_050 for the reply. Map the [interaction samples](../../../../studio/automation/PIPELINE.md#2--prepare) to local contacts. Add relevant records for the actual risks. Select the named shots in `--critical`. The first preview may still be smaller. Keep the same five steps.
 
 ```json
 "prevention": {
   "BUG_040": {"shot": "push", "test": "See shoulder contact before the tray tilts."},
   "BUG_044": {"shot": "reply", "test": "Jax reads the sender and comment on his own display."},
   "BUG_046": {"shot": "tap", "test": "Check the palm clears Follow after the tap."},
-  "BUG_048": {"shot": "wide", "test": "Hide the digits and see the empty seat become a shared table."}
+  "BUG_048": {"shot": "wide", "test": "Hide the digits and see the empty seat become a shared table."},
+  "BUG_049": {"shot": "chair", "test": "See the rival pull the chair while Jax tries to sit."},
+  "BUG_050": {"shot": "toast", "test": "Ben sees Jax raise the can, answers and Jax changes his grip."}
 }
 ```
 
-The names above illustrate one story. Use only incidents that apply beyond the two required entries. Check BUG_028–032 for acting, camera and sound. Use BUG_033–035 for scale, props, replay and screen lighting. Review BUG_036–039 for projection, audience understanding, camera paths and a short music source. Check BUG_040–048 for blocking, story logic and phone use. Search earlier records for the same action too.
+The names above illustrate one story. Use only incidents that apply beyond the four required entries. Check BUG_028–032 for acting, camera and sound. Use BUG_033–035 for scale, props, replay and screen lighting. Review BUG_036–039 for projection, audience understanding, camera paths and a short music source. Check BUG_040–048 for blocking, story logic and phone use. Search earlier records for the same action too.
 
 ## Phone shots
 

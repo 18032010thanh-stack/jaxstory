@@ -14,6 +14,8 @@ if not (os.getenv('GITHUB_JOB')=='library' and os.getenv('GITHUB_WORKFLOW')=='Ja
     finally:os.chdir('jax_donut')
 from PIL import Image,ImageDraw
 spec=json.loads((root/'episodes'/(r['spec']+'.scenes.json')).read_text())
+from stage import select_cast
+select_cast(spec.get('cast_profile'))
 m=importlib.import_module(spec['renderer'])
 m.setup(1080)
 m.portrait_icons()

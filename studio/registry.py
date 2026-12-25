@@ -46,6 +46,8 @@ def discovered(lib=LIB):
         data=json.loads(p.read_text())
         if not data.get('license') or not data.get('notes'):
             raise ValueError('Provide license and notes in '+str(p))
+        if p.name.startswith('jax20_'):
+            data.setdefault('collection', p.relative_to(lib/'jax20').parts[0])
         yield data.pop('category'),p.name[:-11],data
     for item in json.loads((lib/'catalog/kit.json').read_text()):
         yield item.pop('category'),item.pop('name'),item

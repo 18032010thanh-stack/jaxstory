@@ -72,11 +72,11 @@ def main():
   export(Path(a.name or 'out/assets.html'))
  elif a.action=='find':
   for p,r in entries():
-   if a.name.lower().replace(' ','_') in (p.stem+' '+p.parent.name+' '+r['notes']+' '+r.get('performer','')+' '+' '.join(r.get('aliases',[]))).lower().replace(' ','_'):
+   if a.name.lower().replace(' ','_') in (p.stem+' '+p.parent.name+' '+r.get('collection','')+' '+r.get('appearance','')+' '+r['notes']+' '+r.get('performer','')+' '+' '.join(r.get('aliases',[]))).lower().replace(' ','_'):
     print(p.stem,'-',r['notes'])
  elif a.action=='resolve':
   p,r=lookup(a.name);print(p.stem,r['source'],r['entry'],r['frames'])
-  if r.get('discovered'):print(r['notes'],r.get('file',''))
+  if r.get('discovered') or r.get('replacement'):print(r['notes'],r.get('file',''))
   if 'clip' in r:print('play('+repr(r['clip'])+', seconds)',r['performer'],r['frame_count'],'frames',r['preview'])
  else:
   p,r=lookup(a.name)

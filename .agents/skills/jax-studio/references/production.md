@@ -47,7 +47,7 @@ For an authorized preview set `studio/build.json` to the correct spec, named sho
 Review the actual frames before, at and after each new physical contact plus both sides of each affected cut. Compare poses and scale at playback speed. Check whether the harm, pause, reversal and ending read with sound off. Verify that a hand lands before the object moves. Route tests cannot judge a silhouette. Accept harmless overlap. Group corrections and request only affected shots. Record evidence from successful matching runs. In preview notes describe the observed result for each prevention ID, including the mobile role, touch and release where applicable.
 
 ```sh
-python studio/pipeline.py preview --runs RUN_ID --notes "BUG_040 FINDING. BUG_048 FINDING. OTHER_IDS_AND_FIXES"
+python studio/pipeline.py preview --runs RUN_ID --notes "BUG_040 FINDING. BUG_048 PAYOFF. BUG_049 FALL_AND_SABOTAGE. BUG_050 EXCHANGE. OTHER_IDS_AND_FIXES"
 ```
 
 ## 4 · Finish
@@ -59,7 +59,7 @@ Use `auto` or the applicable selective build mode, with release disabled. Review
 Watch the finished picture and listen to the full mix with it. Inspect the Actions verification report for frame continuity, full decode, audio, duration, contacts and digest. Only after both real reviews run the following command.
 
 ```sh
-python studio/pipeline.py finish --run RUN_ID --watched --listened --notes "OBSERVED_RESULTS"
+python studio/pipeline.py finish --run RUN_ID --watched --listened --notes "Picture and sound findings. BUG_049 observed impact and harm. BUG_050 observed response and adjustment."
 ```
 
 ## 5 · Archive and deliver

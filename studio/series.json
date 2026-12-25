@@ -1,7 +1,7 @@
 {
   "approved_through": "EP06 V2",
-  "next_episode": "EP17",
-  "review_cut": "EP16 V1",
+  "next_episode": "EP08",
+  "review_cut": null,
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
   "profile": {
@@ -24,8 +24,10 @@
     "b": "Ziggy with image-based yellow hoodie",
     "d": "Friend of Jax in new stories. Keep historical roles in archived cuts.",
     "father_new": "Jax's father with swept hair, gray temples, work shirt and badge",
-    "lead_m": "New male lead, working ID only",
-    "lead_f": "New female lead, working ID only"
+    "lead_m": "AI1 orange hoodie and dark curls. Working ID only.",
+    "lead_f": "AI1 violet hoodie and plum bob. Working ID only.",
+    "profile": "jax20_ai1",
+    "appearance": "Owner approved the AI1 models and clothing for a, b, father_new, lead_m and lead_f. All new cuts use this cast across AI1–AI3 sets. Jax stays original. Approval does not extend to motion or past cuts."
   },
   "recurring_guests": {
     "Theo": "n / silver hair, headset, dark jacket",
@@ -50,7 +52,7 @@
     "max_total_seconds": 40,
     "max_frames_at_30fps": 1200
   },
-  "hook": "Every new episode opens with bullying. A rival physically pushes Jax at frame zero. Family help or a discovery may drive the response. Show the cause, the response and the payoff without dialogue.",
+  "hook": "A deliberate frame-zero push targets what Jax is doing. Stage impact, lost support, landing and recovery. Show purposeful escalation, distinct rival roles, mockery and a loss specific to this episode. Vary the tactic and consequence.",
   "phone": "Compare counts using EP02 Studio. Use TikTok-style mobile LIVE with separate host and viewer controls. Show voluntary support and keep the series prompt separate from Follow.",
   "incident_register": "studio/history/incidents/README.md",
   "subscribe_prompt": "Keep the rapid mouse action, cursor and rings below center. Preserve EP05 V1 unchanged.",
@@ -97,7 +99,14 @@
       "preserve_unchanged": true
     }
   },
-  "editorial_hold": [],
+  "editorial_hold": [
+    "EP17",
+    "EP18",
+    "EP19",
+    "EP20",
+    "EP21",
+    "EP22"
+  ],
   "owner_decisions": "OWNER_DECISIONS.md",
   "studio_review_scope": "Historical technical reviews only. Exclude rejected cuts and editorial holds from selection, publishing, and story templates. Owner acceptance is separate.",
   "workflow": {
@@ -113,5 +122,17 @@
     ],
     "preview_target": "Usually one or two rounds. Batch fixes and recheck affected shots only."
   },
-  "rejected_cuts": []
+  "rejected_cuts": [
+    "EP08 V1",
+    "EP09 V1",
+    "EP10 V1",
+    "EP11 V1",
+    "EP12 V1",
+    "EP13 V1",
+    "EP14 V1",
+    "EP15 V1",
+    "EP16 V1"
+  ],
+  "next_action": "EP08 rewrite for owner review only. No production authorized. Keep rejected V1 deliveries as technical history only.",
+  "interaction": "Show the cue, eye line, reaction, reply and a changed action. Check normal-speed motion and contact. A whole-body tilt or a synchronized pose loop fails."
 }

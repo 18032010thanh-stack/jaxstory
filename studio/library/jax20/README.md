@@ -1,8 +1,10 @@
-# JAX20 · Development library
+# JAX20 · Approved cast and reusable library
 
 [Library guide](../../LIBRARY.md) · [PNG evidence and run IDs](proof/index.json) · [Inspect stills](../../inspect_jax20.py) · [Cast mapping](../../series.json)
 
-This library adds 5 cast entries, 15 set and action studies, 25 props and 4 effects. S01–S15 belong to AI1–AI3. AI4 has not delivered S16–S20. S numbers are study IDs. The original story hashes identify the owner's V2 briefs. The plans keep action cues, sources, contacts and sampling instructions. Pose snapshots superseded by scene code have been removed. No completed film or production approval is recorded by these files.
+The owner approved the **AI1 character designs and wardrobe** for Mimi, Ziggy, father_new, lead_m and lead_f. The five original AI1 PNGs are protected by [the cast digest list](../cast_assets.json). AI2 and AI3 share this cast. Keep original Jax. Use d only as a friend. Keep lead IDs until names are chosen. Historical Mimi and Ziggy belong to archived work.
+
+The 74 entries cover 5 characters, 5 outfits, 15 static layouts, 29 props, 5 effects and 15 study scenes. S01–S15 belong to AI1–AI3. AI4 has not delivered S16–S20. S numbers are study IDs. The original story hashes identify the owner's V2 briefs. The plans keep action cues, sources, contacts and sampling instructions. Pose snapshots superseded by scene code have been removed. The old performances and shots remain study material only. Preserve historical usage. EP08–16 V1 were rejected.
 
 ## Search and load
 
@@ -10,29 +12,33 @@ From the repository root, run the following lightweight commands.
 
 ```sh
 python studio/catalog.py find jax20
+python studio/catalog.py find jax20_outfit
+python studio/catalog.py find jax20_set
+python studio/catalog.py find AI2
 python studio/catalog.py resolve jax20_magic_cart
 python studio/catalog.py find father_new
 python studio/catalog.py browse out/JAX-Studio-Assets.html
 python studio/check_jax20.py
 ```
 
-Within the normal studio drawing context, use the opt-in actor below. The runtime starts in jax_donut with the studio and engine directories on the Python path. The host owns camera setup and image export. Set and prop helpers can require the local stage object. Follow the calls in the associated scene. For new productions declare actual dependencies for the relevant set and use the five gates. Proof images and old episodes are excluded from unrelated study cache changes.
+Within the normal studio drawing context, use the AI1 actor below. The compiler selects jax20_ai1 for new preview and master workers. The same outfit is used by shared stage helpers. Older specs remain unchanged. The runtime starts in jax_donut with the studio and engine directories on the Python path. The host owns camera setup and image export. Set and prop helpers can require the local stage object. Follow the calls in the associated scene. For new productions declare actual dependencies for the relevant set and use the five gates. Proof images and old episodes are excluded from unrelated study cache changes.
 
 ```python
 from library.jax20 import actor
-actor('father_new', m, 'smile', sit=False)
+from library.jax20.sets import backdrop
 
-# Separate scene example, in an empty queue
-from library.jax20.AI2.S08 import scene
-scene.compose(96, 'house')
+backdrop('S08')  # Empty school stage. Set your own camera and blocking.
+actor('a', m, 'smile', sit=False)  # Mimi with her AI1 hoodie
 ```
+
+Use the `sets` category for new scenes. Each layout keeps a fixed state. The embedded equipment varies per layout. Read the catalog notes before adding duplicate props. The S01 cart and sign can also be placed separately using `cleaning_cart(m)` and `floor_sign(m)` from AI1/S01/scene.py. The set thumbnails are context stills from earlier studies. They may show actors and objects outside the standalone layout. Choose a new camera and check new contacts on Actions.
 
 | Role | Design and source | Still |
 |---|---|---|
 | j | Original stage actor and clothing | [Father and son](proof/S01.png) |
 | a, b | [Mimi](AI1/cast/mimi.png) and [Ziggy](AI1/cast/ziggy.png) use image textures on the torso and limb meshes | [Pair](proof/CAST1.png) |
 | father_new | [Swept hair, silver temples, work uniform and badge](AI1/cast/actors.py). The tie belongs to S01. Use d as a friend in new work. | [S01](proof/S01.png) |
-| lead_m, lead_f | [Orange and violet lead designs](AI1/cast/wardrobe.py). Both IDs are provisional. | [Pair](proof/CAST2.png) |
+| lead_m, lead_f | [Orange and violet lead designs](AI1/cast/wardrobe.py). The designs are approved. Their names are provisional. | [Pair](proof/CAST2.png) |
 
 ## Visual review
 

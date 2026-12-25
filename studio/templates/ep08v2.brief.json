@@ -1,0 +1,651 @@
+{
+  "episode": "ep08v2",
+  "premise": "Ziggy knocks Jax off the photo mark and Mimi substitutes a mop for his father. Jax uncovers Dad's work badge and reverses their childhood tie portrait.",
+  "goal": 100,
+  "sets": {
+    "foyer": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "impact",
+      "beat": "bullying",
+      "set": "foyer",
+      "action": "Ziggy strikes the outside shoulder. Jax reaches back with his heel and palm, lands seated and loses his print.",
+      "camera": "Follow shoulder to floor in one three-quarter view",
+      "sound": "Sleeve slap, skid, seat, lighter paper contact",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "family_print"
+      ],
+      "contacts": [
+        0,
+        5,
+        11,
+        18,
+        22,
+        27,
+        36
+      ],
+      "duration_frames": 52
+    },
+    {
+      "name": "help",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Dad releases his cart and approaches. Ziggy turns to his accomplice.",
+      "camera": "Open to the cart and protect the landing",
+      "sound": "Caster, concerned gasp and snicker",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_father_new",
+        "jax20_cleaning_cart",
+        "family_print"
+      ],
+      "contacts": [
+        17,
+        33
+      ],
+      "duration_frames": 44
+    },
+    {
+      "name": "pin",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Mimi pins the print before Jax can pick it up. Jax reaches again.",
+      "camera": "Shoe and fingers in the same low insert",
+      "sound": "Rubber scuff stops on paper",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "family_print"
+      ],
+      "contacts": [
+        9,
+        15,
+        25
+      ],
+      "duration_frames": 36
+    },
+    {
+      "name": "insult",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Mimi reads DAD + ME and looks at the uniform and mop.",
+      "camera": "Follow her eyes over the top of the print",
+      "sound": "Paper flick and a sly giggle",
+      "assets": [
+        "jax20_mimi",
+        "jax20_father_new",
+        "family_print",
+        "jax20_cleaning_cart",
+        "photo_day_mop"
+      ],
+      "contacts": [
+        13,
+        26
+      ],
+      "duration_frames": 34
+    },
+    {
+      "name": "substitute",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Mimi substitutes the mop for Dad and indicates the label. Ziggy photographs the insult.",
+      "camera": "Front two-shot, then his camera",
+      "sound": "Wood scrape and cheap phone shutter",
+      "assets": [
+        "jax20_mimi",
+        "jax",
+        "jax20_ziggy",
+        "family_print",
+        "photo_day_mop",
+        "studio_phone"
+      ],
+      "contacts": [
+        13,
+        31,
+        36
+      ],
+      "duration_frames": 40
+    },
+    {
+      "name": "resist",
+      "beat": "action",
+      "set": "foyer",
+      "action": "The two laugh at the photo. Jax bats the mop away and pulls his print to his heart.",
+      "camera": "Show their display then return to the mark",
+      "sound": "Laughs break on the swat",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "family_print",
+        "photo_day_mop",
+        "studio_phone"
+      ],
+      "contacts": [
+        9,
+        22,
+        29
+      ],
+      "duration_frames": 34
+    },
+    {
+      "name": "boast",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Display 100,000 subscribers on the Studio dashboard.",
+      "camera": "Phone below eyes",
+      "sound": "Different sleeve and breath",
+      "assets": [
+        "jax20_ziggy",
+        "studio_phone"
+      ],
+      "contacts": [],
+      "duration_frames": 21
+    },
+    {
+      "name": "taunt",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Display 50,000 subscribers on the Studio dashboard.",
+      "camera": "Phone below eyes",
+      "sound": "Different sleeve and breath",
+      "assets": [
+        "jax20_mimi",
+        "studio_phone"
+      ],
+      "contacts": [],
+      "duration_frames": 21
+    },
+    {
+      "name": "ninety_nine",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Display 99 subscribers on the Studio dashboard.",
+      "camera": "Phone below eyes",
+      "sound": "Different sleeve and breath",
+      "assets": [
+        "jax",
+        "studio_phone"
+      ],
+      "contacts": [],
+      "duration_frames": 23
+    },
+    {
+      "name": "withdraw",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Dad hides his ID and pushes away. Jax hears the wheels and runs after him.",
+      "camera": "Badge to receding cart",
+      "sound": "Breathy sigh and squeaking wheel",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_cleaning_cart"
+      ],
+      "contacts": [
+        16,
+        38,
+        49
+      ],
+      "duration_frames": 55
+    },
+    {
+      "name": "door",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Ace and Theo see Jax chasing Dad through the doorway.",
+      "camera": "Follow the same doorway axis",
+      "sound": "Camera shutter then running",
+      "assets": [
+        "ace",
+        "theo",
+        "press_camera",
+        "jax",
+        "jax20_cleaning_cart",
+        "jax20_father_new"
+      ],
+      "contacts": [
+        22,
+        41
+      ],
+      "duration_frames": 48
+    },
+    {
+      "name": "refusal",
+      "beat": "action",
+      "set": "foyer",
+      "action": "The rivals ask for selfies. Ace lowers his camera, shakes his head and passes. They turn.",
+      "camera": "Head-on walk through the gap",
+      "sound": "Rushing feet and disappointed gasp",
+      "assets": [
+        "ace",
+        "theo",
+        "press_camera",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "studio_phone"
+      ],
+      "contacts": [
+        16,
+        36,
+        53
+      ],
+      "duration_frames": 64
+    },
+    {
+      "name": "catch",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Jax catches his father by the hand and offers the print.",
+      "camera": "Track from wheels to eyes",
+      "sound": "Cart brakes and paper",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_cleaning_cart",
+        "family_print"
+      ],
+      "contacts": [
+        16,
+        41
+      ],
+      "duration_frames": 50
+    },
+    {
+      "name": "hesitate",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Dad glances back, indicates his uniform, shakes his head and pulls away.",
+      "camera": "Hold both faces through the release",
+      "sound": "Breath, wheel starts again",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_cleaning_cart",
+        "family_print"
+      ],
+      "contacts": [
+        12,
+        26,
+        39
+      ],
+      "duration_frames": 46
+    },
+    {
+      "name": "block",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Jax rounds the cart with arms spread. Dad stops.",
+      "camera": "Wide enough for wheels and hands",
+      "sound": "Two steps and stop",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_cleaning_cart"
+      ],
+      "contacts": [
+        16,
+        31
+      ],
+      "duration_frames": 38
+    },
+    {
+      "name": "badge",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Jax guides the hand off the pocket. Dad looks down, meets his eyes, pats his hair and nods.",
+      "camera": "Push in on the hand then include both faces",
+      "sound": "Cloth brush, quiet, relieved exhale",
+      "assets": [
+        "jax",
+        "jax20_father_new"
+      ],
+      "contacts": [
+        4,
+        15,
+        27,
+        37,
+        47,
+        57
+      ],
+      "duration_frames": 62
+    },
+    {
+      "name": "memory",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Ace asks to see their original. Dad used to straighten the little boy\u2019s tie.",
+      "camera": "Over the print to Ace",
+      "sound": "Photo rustle",
+      "assets": [
+        "ace",
+        "jax",
+        "family_print",
+        "press_camera"
+      ],
+      "contacts": [
+        11,
+        30
+      ],
+      "duration_frames": 35
+    },
+    {
+      "name": "reverse",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Dad recognizes the stripes. Jax asks him to bend. He bends, Jax straightens the tie and Dad draws him in.",
+      "camera": "Match their positions on the print",
+      "sound": "Silk and a mechanical shutter",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        5,
+        17,
+        31,
+        45,
+        55
+      ],
+      "duration_frames": 59
+    },
+    {
+      "name": "then_now",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Two portraits reverse the tie gesture.",
+      "camera": "Photographic prints together",
+      "sound": "Double shutter and print slide",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_striped_tie",
+        "family_print"
+      ],
+      "contacts": [
+        15
+      ],
+      "duration_frames": 45
+    },
+    {
+      "name": "post",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Publish the pair on Jax\u2019s own phone.",
+      "camera": "Phone macro",
+      "sound": "Screen contact",
+      "assets": [
+        "jax",
+        "studio_phone",
+        "family_print"
+      ],
+      "contacts": [
+        11,
+        13,
+        18
+      ],
+      "phone_taps": [
+        13
+      ],
+      "duration_frames": 28
+    },
+    {
+      "name": "theo",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Theo sees the pair and becomes number 100.",
+      "camera": "Show Theo then his channel view",
+      "sound": "Thumb and delighted breath",
+      "assets": [
+        "theo",
+        "studio_phone",
+        "family_print"
+      ],
+      "contacts": [
+        13,
+        16,
+        23
+      ],
+      "phone_taps": [
+        16
+      ],
+      "duration_frames": 29
+    },
+    {
+      "name": "joy",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Jax shows his father the hundredth subscriber.",
+      "camera": "Hold both smiles above the result",
+      "sound": "Joyful reaction",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "studio_phone",
+        "jax20_striped_tie"
+      ],
+      "contacts": [],
+      "duration_frames": 23
+    },
+    {
+      "name": "share",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Ace sees the portraits, subscribes at 101 and shares.",
+      "camera": "Reveal gold glasses then both buttons",
+      "sound": "Two different taps",
+      "assets": [
+        "ace",
+        "studio_phone",
+        "family_print"
+      ],
+      "contacts": [
+        13,
+        18,
+        23,
+        33,
+        39
+      ],
+      "phone_taps": [
+        18,
+        33
+      ],
+      "duration_frames": 43
+    },
+    {
+      "name": "disbelief",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Mimi and Ziggy look at each other when Ace shares.",
+      "camera": "Frontal eyeline exchange",
+      "sound": "Sharp inhale",
+      "assets": [
+        "jax20_mimi",
+        "jax20_ziggy"
+      ],
+      "contacts": [],
+      "duration_frames": 24
+    },
+    {
+      "name": "families",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Two other working families reply with their own portraits.",
+      "camera": "In-app comments and replies",
+      "sound": "Two short incoming sounds",
+      "assets": [
+        "studio_phone",
+        "family_print"
+      ],
+      "contacts": [
+        14,
+        30
+      ],
+      "duration_frames": 38
+    },
+    {
+      "name": "loading",
+      "beat": "loading",
+      "set": "foyer",
+      "action": "Jax channel progresses to 99 percent. Hold until reveal.",
+      "camera": "Lock screen position over click prompt",
+      "sound": "One intact rapid recording",
+      "assets": [
+        "studio_phone",
+        "subscribe_prompt"
+      ],
+      "contacts": [
+        21,
+        22,
+        50
+      ],
+      "duration_frames": 51
+    },
+    {
+      "name": "growth",
+      "beat": "reveal",
+      "set": "foyer",
+      "action": "The running count passes one million.",
+      "camera": "Same display and continuous focus",
+      "sound": "Shutter train broadens",
+      "assets": [
+        "studio_phone"
+      ],
+      "contacts": [
+        26,
+        35
+      ],
+      "duration_frames": 37
+    },
+    {
+      "name": "decline",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Rivals check their phones, rush to pose again. Ace declines.",
+      "camera": "Hold the refusal between the pair",
+      "sound": "Rapid steps, gasp",
+      "assets": [
+        "jax20_mimi",
+        "jax20_ziggy",
+        "ace",
+        "studio_phone",
+        "press_camera"
+      ],
+      "contacts": [],
+      "duration_frames": 34
+    },
+    {
+      "name": "center",
+      "beat": "action",
+      "set": "foyer",
+      "action": "A smirk, then Jax brings Dad to center. Dad starts covering his ID. Jax lowers his hand.",
+      "camera": "Hold on their shared gesture",
+      "sound": "Cloth and a breath",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_striped_tie"
+      ],
+      "contacts": [
+        9,
+        17,
+        30
+      ],
+      "duration_frames": 41
+    },
+    {
+      "name": "portrait",
+      "beat": "action",
+      "set": "foyer",
+      "action": "Dad straightens proudly, embraces Jax beside Ace and Theo. Timer exposes a commemorative print.",
+      "camera": "Ease out to all four, hold the finished photograph",
+      "sound": "Timer ticks and final shutter",
+      "assets": [
+        "jax",
+        "jax20_father_new",
+        "jax20_striped_tie",
+        "ace",
+        "theo"
+      ],
+      "contacts": [
+        5,
+        17,
+        25,
+        42
+      ],
+      "duration_frames": 45
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "impact",
+      "test": "See the palm on the outside shoulder at frame zero before displacement."
+    },
+    "BUG_049": {
+      "shot": "pin",
+      "test": "Check seated weight, sliding print, deliberate shoe block and the later mop substitution."
+    },
+    "BUG_050": {
+      "shot": "hesitate",
+      "test": "Follow Dad\u2019s glance and refusal into the boy stopping the cart, uncovering the badge and waiting for Dad to nod."
+    },
+    "BUG_048": {
+      "shot": "portrait",
+      "test": "Both faces, exposed badge, striped tie and arm around Jax must remain visible after the flash."
+    },
+    "BUG_042": {
+      "shot": "ninety_nine",
+      "test": "Check the same Studio dashboard for all three channels."
+    },
+    "BUG_046": {
+      "shot": "theo",
+      "test": "Measure every leading fingertip on the live layout, including both taps on Ace\u2019s screen."
+    },
+    "BUG_047": {
+      "shot": "share",
+      "test": "Ace chooses to share only after the two family portraits are posted."
+    },
+    "BUG_002": {
+      "shot": "impact",
+      "test": "Keep Jax\u2019s face above the protective arm through the landing."
+    }
+  },
+  "interaction": {
+    "imbalance": [
+      "impact",
+      11
+    ],
+    "landing": [
+      "impact",
+      22
+    ],
+    "settle": [
+      "impact",
+      36
+    ],
+    "sabotage": [
+      "pin",
+      15
+    ],
+    "cue": [
+      "catch",
+      41
+    ],
+    "reply": [
+      "hesitate",
+      26
+    ],
+    "adjustment": [
+      "block",
+      16
+    ]
+  }
+}

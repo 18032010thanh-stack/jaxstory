@@ -69,6 +69,8 @@ def check_logic(proposal):
         return ' '.join(s.casefold().split())
     placeholders = {norm(v) for block in (example, example['actors']['Jax'])
                     for v in block.values() if text(v)}
+    placeholders.update(norm(v) for v in example['bullying'].values() if text(v))
+    tactics = set()
     for i, item in enumerate(proposal['ideas'], 1):
         label = f'Idea {i}'
         logic = item.get('logic')
@@ -95,6 +97,25 @@ def check_logic(proposal):
         check(text(rival) and norm(rival) not in placeholders | {'jax'} and rival in actors
               and actors[rival]['acts'] == 1 and actors['Jax']['seen'] == 1,
               label+' needs push_by naming a rival acting in beat one with Jax present')
+
+        conflict = logic.get('bullying')
+        check(isinstance(conflict, dict), label+' needs deliberate bullying beyond the push')
+        fields = ('target', 'intent', 'tactic', 'loss', 'exchange')
+        evidence(conflict, fields, label+' / bullying')
+        check(len({norm(conflict[k]) for k in fields}) == len(fields),
+              label+' needs distinct bullying evidence')
+        who, beat = conflict.get('escalator'), conflict.get('beat')
+        check(text(who) and norm(who) != 'jax' and who in actors
+              and type(beat) is int and 1 < beat <= len(item['beats'])
+              and actors[who]['seen'] <= beat, label+' needs a named rival and a later escalation beat')
+        action = item['beats'][beat-1]
+        check(re.search(r'(?<!\w)'+re.escape(who)+r'(?!\w)', action, re.I)
+              and norm(conflict['tactic']) in norm(action), label+' must show the rival and tactic in that beat')
+        tactic = norm(conflict['tactic'])
+        shove = re.fullmatch(r'(?:(?:\w+) )?(?:push|shove)(?:es|s|ed)?(?: (?:jax|him))?(?: again)?[.!]?', tactic)
+        check(not shove and tactic not in tactics and tactic not in {norm(actors[rival]['response']), norm(item['beats'][0])},
+              label+' repeats the shove or another tactic')
+        tactics.add(tactic)
 
 
 def check_risks(proposal):
@@ -156,9 +177,16 @@ def begin(state, ep, proposal, from_pair=None):
         archived = proposal['ideas'][2-choice]['premise']
         past = [p for p in past if p != archived]
     ideas(proposal, past)
+    check_logic(proposal)
     if from_pair is None:
-        check_logic(proposal)
         check_risks(proposal)
+    # Compare only the newly selectable card(s) with past chosen tactics.
+    prior = {r['proposal']['ideas'][r['events'][0]['choice']-1].get('logic', {})
+             .get('bullying', {}).get('tactic', '') for r in runs}
+    offered = proposal['ideas'] if from_pair is None else [proposal['ideas'][choice-1]]
+    normalize = lambda s: ' '.join(s.casefold().split())
+    check(not {normalize(i['logic']['bullying']['tactic']) for i in offered}.intersection(map(normalize, prior)),
+          'A previous episode used this tactic. Change the conflict.')
     runs.append(dict(episode=ep, id=secrets.token_hex(16), proposal=proposal,
                      library=digest(library()), base=subprocess.check_output(
                          ['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(), events=[]))
@@ -246,6 +274,9 @@ def record(state, step, data, waiver=None):
     if waiver:
         owner.verify(challenge(run, data.get('choice', 0)), waiver)
         data['waiver'] = waiver
+    if step == 'finish' and not waiver and data.get('watched') and data.get('listened'):
+        from prevention import performance_notes
+        performance_notes(data.get('notes'))
     if step != 'archive':
         check(run['library'] == digest(library()), 'Only register assets after final review')
     event = dict(data, step=step, previous=digest(run))
@@ -266,6 +297,9 @@ def plan(run):
     if len(run['events']) >= 2:
         from prevention import critical
         critical(brief, run['events'][1]['critical'])
+    else:
+        from prevention import interaction
+        interaction(brief)
     check(brief['premise'] == chosen['premise'] and brief['episode'] == ep == spec['episode'],
           'Brief must match the approved premise and episode')
     check(brief.get('click_frames', 29) == 29, 'Keep the rapid mouse action')
@@ -278,8 +312,8 @@ def plan(run):
           'Brief and scene plan differ')
     for key, shot in draft['spec']['scenes'].items():
         check(all(spec['scenes'][key].get(k) == v for k,v in shot.items()), 'Mismatch in '+key)
-    for k in ('renderer','mix','checker','routes'):
-        check(spec[k] == draft['spec'][k], 'Use episode-specific '+k)
+    for k in ('renderer','mix','checker','routes','cast_profile'):
+        check(spec.get(k) == draft['spec'][k], 'Recompile current brief for '+k)
     return draft, spec
 
 
@@ -477,7 +511,8 @@ def status(state):
     validate(state)
     runs = state['runs']
     if not runs or len(runs[-1]['events']) == 5:
-        print('IDLE | Render locked | Awaiting a commission and two original ideas')
+        print('IDLE | Render locked | No active production')
+        print(read(STUDIO/'series.json').get('next_action', 'Awaiting a commission'))
         return
     run = runs[-1]
     print(run['episode'], '|', run['id'])

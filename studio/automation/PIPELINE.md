@@ -19,7 +19,13 @@ Replace uppercase placeholders throughout this guide. Use `propose EPISODE ideas
 
 If the owner assigns **both** ideas in order, finish and archive the first episode before proposing the identical pair for the second ID with `--from-pair FIRST_ID`. This links both commissions and locks the first choice. Record the owner’s explicit second assignment with the normal ideas command. An unused idea alone never authorizes a production.
 
+Every new submission needs `logic.bullying` for both ideas. Identify the target activity, intent, escalator, tactic, later beat, visible loss and responsive exchange. Use a registered rival as escalator. Quote the tactic verbatim from that beat and name the rival in it. The CLI catches missing evidence, chronology and normalized exact repeats within the pair or against previously chosen tactics on file. Compare older episodes and paraphrases manually. An old pair lacking this review stays archived. Write a fresh pair for a new commission. A written rewrite alone never opens a run.
+
 ## 2 · Prepare
+
+Use the [brief example](../templates/original.example.json). Map each `interaction` point to a pair of shot name and local integer offset in that shot’s `contacts`. Stage zero contact, imbalance and landing in the first shot, followed by settle. Mark the deliberate sabotage after contact and the ordered cue, reply and adjustment. These can overlap the physical action. Cover the sabotage shot with BUG_049 and the reply shot with BUG_050. Include every mapped shot in `--critical`. The existing preview checks the samples against current evidence. The standalone compiler still reads historical briefs. The skill and production preflight enforce the new map.
+
+Keep the compiler’s `cast_profile` value `jax20_ai1`. Use `jax20_mimi` and `jax20_ziggy` for the current cast. The old appearance IDs are historical. The new preview and master workers route shared helpers through the same AI1 cast. Search for `jax20_set` to load layouts without study movement. See the [library](../library/jax20/README.md).
 
 Mark the first shot `bullying`. Include 0 in its local contacts. Apply [incident prevention and LIVE rules](../../.agents/skills/jax-studio/references/prevention.md). Bind `prevention` to existing incident IDs, named shots and concrete tests as in the [sample brief](../templates/original.example.json). Include all referenced shots, phone taps and each displayed LIVE role in `--critical`. Search catalog, usage, sets and known issues. Stage the set before movement and framing. Keep the approved premise verbatim in `studio/templates/EPISODE.brief.json`. Compile with [original.py](../templates/original.py) into an unused temporary directory. Put the metadata, named scenes, clock and adapter under episodes/ and the renderer under studio/. Keep draft usage and new asset declarations out of the catalog. Use the episode's actual shot names in place of OPENING and PAYOFF. Stage new renderer inputs in Git so the existing cache planner can see them.
 
@@ -34,7 +40,7 @@ Include the first shot and the essential beats. For older proposals add the risk
 For an authorized build only, set the matching episode in build.json, release false, mode preview, and a list of critical shots. Run `python studio/produce.py --check` before synchronizing the gated source to render/studio. A push there starts Actions. Inspect the review sheets at the actual critical moments. Check each prevention test and record observations by ID in the existing notes. Declared screen taps require projected fingertip measurements from the preview renderer. Aim for one or two rounds when useful. Group corrections and preview only affected shots. Natural overlap is fine if the action reads. Do not rerender geometry for a caption touching hair.
 
 ```sh
-python studio/pipeline.py preview --runs RUN_ID --notes "BUG_040 OBSERVATION. BUG_048 OBSERVATION. OTHER_IDS_AND_FINDINGS"
+python studio/pipeline.py preview --runs RUN_ID --notes "BUG_040 OBSERVATION. BUG_048 PAYOFF. BUG_049 FALL_AND_SABOTAGE. BUG_050 EXCHANGE. OTHER_IDS_AND_FINDINGS"
 ```
 
 Supply multiple run IDs separated by spaces to combine coverage. The CLI downloads verified-build from successful scene runs and checks frame coverage, source dependencies and shot identity. Old frames cannot cover a changed shot. No arbitrary preview quota.
@@ -46,10 +52,10 @@ Add captions and comments as overlays in post where possible. Keep text that bel
 Provide the adapter's mixer, checker and route tests. Set the matching master mode, keep release false and run preflight before the authorized build. Watch the cut and listen to the whole mix. Inspect contact and cut exceptions. Record both attestations only after doing the work. If either is missing, stay here.
 
 ```sh
-python studio/pipeline.py finish --run RUN_ID --watched --listened --notes "Picture and sound findings"
+python studio/pipeline.py finish --run RUN_ID --watched --listened --notes "Picture and sound findings. BUG_049 observed impact and harm. BUG_050 observed response and adjustment."
 ```
 
-The CLI reruns [postflight](../postflight.py) on the matching artifact. For a changed plan, picture or mix use `python studio/pipeline.py reopen STEP --reason "What changed"` to return to completed step 2, 3 or 4 before closing the run. This discards downstream passes. For a mix fix before finishing, simply rerun the authorized audio build. A changed camera requires fresh coverage. Keep critical shot declarations up to date.
+Replace all example findings with observed details. Watch the fall and exchange at normal speed. Record separate BUG_049 and BUG_050 findings. Keep the issues open until visually retested. The CLI reruns [postflight](../postflight.py) on the matching artifact. For a changed plan, picture or mix use `python studio/pipeline.py reopen STEP --reason "What changed"` to return to completed step 2, 3 or 4 before closing the run. This discards downstream passes. For a mix fix before finishing, simply rerun the authorized audio build. A changed camera requires fresh coverage. Keep critical shot declarations up to date.
 
 ## 5 · Archive only what was used
 

@@ -2,7 +2,7 @@
   "episode": "ep99",
   "premise": "Pipeline example only. One rival shoves Jax while another unplugs the amp. The crowd joins his rhythm with their feet.",
   "sets": {
-    "platform": [],
+    "platform": ["studio/library/jax20/AI1/cast/"],
     "crowd": []
   },
   "shots": [
@@ -11,18 +11,23 @@
       "beat": "bullying",
       "set": "platform",
       "duration_frames": 97,
-      "action": "Mimi pushes Jax off balance. Ziggy pulls the plug while Jax catches himself.",
+      "action": "Mimi shoves Jax. His knee lands, his palm braces on the case. Ziggy unplugs the amp and laughs. Jax knocks the case. A listener answers with a stomp. Jax changes tempo to match.",
       "camera": "Hold shoulder contact, faces and plug in frame.",
       "sound": "Abrupt cut in the amp effect. Keep the music bed.",
       "contacts": [
         0,
         8,
-        26
+        26,
+        33,
+        45,
+        57,
+        74,
+        90
       ],
       "assets": [
         "jax",
-        "mimi",
-        "ziggy"
+        "jax20_mimi",
+        "jax20_ziggy"
       ]
     },
     {
@@ -72,6 +77,44 @@
     "BUG_048": {
       "shot": "encore",
       "test": "Cover the count and verify the crowd calls for more without the amp."
+    },
+    "BUG_049": {
+      "shot": "unplug",
+      "test": "Check the knee and palm take weight and the cable stops the performance."
+    },
+    "BUG_050": {
+      "shot": "unplug",
+      "test": "See the listener wait for the knock and Jax match the answering stomp."
     }
+  },
+  "interaction": {
+    "imbalance": [
+      "unplug",
+      8
+    ],
+    "landing": [
+      "unplug",
+      26
+    ],
+    "settle": [
+      "unplug",
+      33
+    ],
+    "sabotage": [
+      "unplug",
+      45
+    ],
+    "cue": [
+      "unplug",
+      57
+    ],
+    "reply": [
+      "unplug",
+      74
+    ],
+    "adjustment": [
+      "unplug",
+      90
+    ]
   }
 }

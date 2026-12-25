@@ -143,7 +143,7 @@ class Set:
             else:getattr(st,kind)(m,*size,key)
         for p in self.people.values():
             actor(p['model'],p['m'],p['face'],**p['kw'])
-        st.camera(**{k:cam[k] for k in ('at','width','yaw','elev','lens')})
+        if cam is not None: st.camera(**{k:cam[k] for k in ('at','width','yaw','elev','lens')})
 
 def bench(g,x,y,z,w,d,c=WOOD):
     g.mesh((x,y-.11,z),(w,.22,d),'ffedcf','wood')
