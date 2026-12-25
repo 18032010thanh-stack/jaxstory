@@ -1,0 +1,251 @@
+{
+  "episode": "ep07v2",
+  "renderer": "render07v2",
+  "mix": "mix07v2",
+  "checker": "check_ep07v2",
+  "routes": "check_routes07v2",
+  "contacts": [
+    0,
+    3,
+    7,
+    12,
+    24,
+    29,
+    37,
+    45,
+    51,
+    62,
+    75,
+    289,
+    293,
+    296,
+    334,
+    340,
+    448,
+    451,
+    461,
+    469,
+    485,
+    490,
+    502,
+    526,
+    543,
+    568,
+    572,
+    576,
+    585,
+    616,
+    621,
+    627,
+    916,
+    922,
+    928,
+    947,
+    967,
+    984,
+    990,
+    1010,
+    1034,
+    1044,
+    1060,
+    1074,
+    1110
+  ],
+  "sets": {
+    "school": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ],
+    "home": [
+      "studio/library/ep04/food/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        23
+      ],
+      "set": "school"
+    },
+    "save": {
+      "frames": [
+        23,
+        44
+      ],
+      "set": "school"
+    },
+    "steal": {
+      "frames": [
+        44,
+        80
+      ],
+      "set": "school"
+    },
+    "boast": {
+      "frames": [
+        80,
+        110
+      ],
+      "set": "school"
+    },
+    "flaunt": {
+      "frames": [
+        110,
+        140
+      ],
+      "set": "school"
+    },
+    "zero": {
+      "frames": [
+        140,
+        171
+      ],
+      "set": "school"
+    },
+    "hurt": {
+      "frames": [
+        171,
+        202
+      ],
+      "set": "school"
+    },
+    "alone": {
+      "frames": [
+        202,
+        234
+      ],
+      "set": "school"
+    },
+    "discover": {
+      "frames": [
+        234,
+        266
+      ],
+      "set": "home"
+    },
+    "send": {
+      "frames": [
+        266,
+        300
+      ],
+      "set": "home"
+    },
+    "alert": {
+      "frames": [
+        300,
+        325
+      ],
+      "set": "school"
+    },
+    "read": {
+      "frames": [
+        325,
+        384
+      ],
+      "set": "school"
+    },
+    "idea": {
+      "frames": [
+        384,
+        418
+      ],
+      "set": "school"
+    },
+    "offer": {
+      "frames": [
+        418,
+        483
+      ],
+      "set": "school"
+    },
+    "raise_can": {
+      "frames": [
+        483,
+        524
+      ],
+      "set": "school"
+    },
+    "excited": {
+      "frames": [
+        524,
+        556
+      ],
+      "set": "home"
+    },
+    "clink": {
+      "frames": [
+        556,
+        600
+      ],
+      "set": "home"
+    },
+    "follow": {
+      "frames": [
+        600,
+        644
+      ],
+      "set": "home"
+    },
+    "returning": {
+      "frames": [
+        644,
+        697
+      ],
+      "set": "school"
+    },
+    "friends": {
+      "frames": [
+        697,
+        750
+      ],
+      "set": "school"
+    },
+    "loading": {
+      "frames": [
+        750,
+        820
+      ],
+      "set": "school",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "growth": {
+      "frames": [
+        820,
+        885
+      ],
+      "set": "school"
+    },
+    "welcome": {
+      "frames": [
+        885,
+        945
+      ],
+      "set": "school"
+    },
+    "bring_desks": {
+      "frames": [
+        945,
+        996
+      ],
+      "set": "school"
+    },
+    "join_rows": {
+      "frames": [
+        996,
+        1050
+      ],
+      "set": "school"
+    },
+    "banquet": {
+      "frames": [
+        1050,
+        1140
+      ],
+      "set": "school"
+    }
+  }
+}

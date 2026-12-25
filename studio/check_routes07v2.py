@@ -1,0 +1,18 @@
+from episodes.ep07v2 import *
+
+def verify():
+    x0=push(0)[0]
+    hand=limb(T(2.45,3,.23),0,88,85)
+    tip=(hand@T(0,-1,0))[0,3]
+    assert abs(tip-(x0+2))<.12
+    assert push(8)[0]<x0-.99
+    assert chair_center(75)[0]-chair_center(49)[0]>2
+    for f in range(996,1140):
+        row=[table_z(f,i) for i in range(-2,3)]
+        assert min(np.diff(row))>=2.7899
+    assert max(np.diff(row))<2.791
+    report=dict(shove_tip=float(tip),seat_end=chair_center(75),desks=len(row)*2,
+        spacing={str(f):[table_z(f,i) for i in range(-2,3)] for f in [996,1010,1044]},
+        million_frame=next(f for f in range(REVEAL,885) if screens(f)[0]>1000000))
+    Path('../out/routes.json').write_text(json.dumps(report,indent=2))
+if __name__=='__main__':verify()

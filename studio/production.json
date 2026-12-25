@@ -536,6 +536,200 @@
           "seal": "b0a7ed351f98c51a014bcebbe35b72f12ab5f4652ac8e8cfff027912aceb0f99"
         }
       ]
+    },
+    {
+      "episode": "ep07v2",
+      "id": "69c8f8dde93b6d735a77e164a31b204a",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "I Saved You a Seat V2",
+            "seconds": 38,
+            "hook": "Ziggy shoves Jax. He catches the tipping tray but Mimi pulls his chair from the table.",
+            "premise": "After a shove and a stolen lunch seat, Jax welcomes a lonely live viewer. Other students bring their own tables to share his lunch.",
+            "beats": [
+              "0-6 Ziggy shoves Jax at lunch. Jax steadies his food. Mimi drags the chair aside. Both show their Studio stats and laugh at his zero.",
+              "6-10 At another table Jax streams his solo lunch. At home Ben sees him in his live feed and sends a message.",
+              "10-14 Jax hears the notification and reads Ben\u2019s comment on his phone. He looks at the empty chair.",
+              "14-20 He offers a sandwich and raises a drink. Excited, Ben taps his can against Jax\u2019s can on the phone.",
+              "20-25 Ben subscribes. New viewers follow. At later lunches Ben returns and classmates ask to join.",
+              "25-30 A ring lights up on the livestream. Viewers click and the number climbs past a million while Jax continues his lunch.",
+              "30-38 Theo arrives with his tray and Jax welcomes him. More pupils push their desks together and the camera reveals a shared banquet."
+            ],
+            "ending": "The chair taken away in the opening becomes ten desks full of company.",
+            "difference": "A real contact between places via the toast and a physical gathering replace the V1 title cards and two-shot.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Lunch break with his food and channel phone",
+                  "goal": "Eat with someone and host his regular lunch stream",
+                  "cue": "Ben says he eats alone too",
+                  "seen": 3,
+                  "response": "Turns the empty place into an invitation to eat together",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Already eating beside Ziggy",
+                  "goal": "Get a laugh from Ziggy at the expense of a smaller channel",
+                  "cue": "Jax tries to steady his tray after the shove.",
+                  "seen": 1,
+                  "response": "Takes the chair and shows her own channel.",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Eating with Mimi at their usual table",
+                  "goal": "Keep Jax away and amuse Mimi",
+                  "cue": "Jax approaches the spare chair",
+                  "seen": 1,
+                  "response": "Shoves Jax away from the chair and shows his larger channel.",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Eating at home while scrolling public streams",
+                  "goal": "Find company during his meal",
+                  "cue": "Sees another person eating alone, then gets a personal invitation",
+                  "seen": 4,
+                  "response": "Subscribes to come back tomorrow",
+                  "acts": 5
+                },
+                "Theo": {
+                  "presence": "Another pupil looking for a lunch seat",
+                  "goal": "Sit down to eat",
+                  "cue": "Jax points to an available seat",
+                  "seen": 7,
+                  "response": "Joins Jax for lunch",
+                  "acts": 7
+                },
+                "Students": {
+                  "presence": "Pupils on the same lunch break",
+                  "goal": "Join the shared meal",
+                  "cue": "The live host invites people to his table and seats Theo",
+                  "seen": 7,
+                  "response": "Push additional tables together to make room",
+                  "acts": 7
+                }
+              },
+              "relationship": "The schoolmates share a lunch area. The rivals exclude Jax. He runs his own channel at a different table. Ben discovers it independently.",
+              "cause": "A stranger recognizes his own loneliness. Jax responds by framing the viewer as a tablemate, then makes room in person.",
+              "subscription": "Ben finds the public lunch stream and sees his comment answered. A recurring lunch invitation gives him and later viewers a reason to return.",
+              "without_ending": "Jax remembers the blocked chair and would offer a seat to someone left standing even without channel growth."
+            },
+            "cost": "Reuse the studio dashboard, school, kitchen and food. Spend new work on the phone feed and shared furniture motion.",
+            "risk": "Viewers must read the chat on the correct phone and see hands move the desks before the final reveal.",
+            "test": "Review the first shove, chair path, both phone faces, can contact and intermediate desk spacing before export.",
+            "fallback": "Keep a fixed side view on contact and a high view over the joined tables."
+          },
+          {
+            "title": "They Stole Page One",
+            "seconds": 34,
+            "hook": "At the class comic exhibition Ziggy rips the JAX name strip off his comic. Mimi covers it with their names and shoves Jax out of the way as readers approach.",
+            "premise": "When two classmates claim his cliffhanger comic at the school exhibition, Jax wins back the readers by showing how he drew the next page.",
+            "beats": [
+              "0-5 The rivals take over the display and hide the JAX name. They point at the zero on his channel sticker and laugh.",
+              "5-10 Jax retreats with his sketchbook. At the class exhibit Ben sees a drawn astronaut falling toward a planet. He flips to the back. TO BE CONTINUED.",
+              "10-15 Ben asks for page two with two raised fingers. Mimi flips the same page again. Ziggy shrugs. Jax hears the pages and opens his sketchbook at the next panel.",
+              "15-23 Jax shows the draft under the exhibit document camera. His pencil finishes the curve of a giant baseball glove catching the astronaut. The earlier rough panels and matching blue helmet show how the strip was made.",
+              "23-28 Ben follows Jax\u2019s channel tag for the next installment. He peels off the false label, revealing the original JAX signature on the artwork.",
+              "28-34 More episodes appear over subsequent weeks. Rapid lower click, count climbing through a million. The next reader hands Jax a blank page and a pencil."
+            ],
+            "ending": "The credit is back on the picture and readers wait for Jax to draw another page.",
+            "difference": "A reader follows the author for an unfinished adventure. The artistic evidence settles a false claim rather than salvaging a wrecked set.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Showing his school assignment",
+                  "goal": "Have people read his serial",
+                  "cue": "A reader wants the continuation",
+                  "seen": 3,
+                  "response": "Shows his own working pages and finishes the catch",
+                  "acts": 4
+                },
+                "Mimi": {
+                  "presence": "Exhibiting in the same class",
+                  "goal": "Claim a better exhibit",
+                  "cue": "Readers are approaching Jax\u2019s work",
+                  "seen": 1,
+                  "response": "Covers the original signature with a new label",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Mimi\u2019s classmate at the exhibit",
+                  "goal": "Get attention for their booth without drawing",
+                  "cue": "Jax is setting up a finished comic",
+                  "seen": 1,
+                  "response": "Removes the name strip",
+                  "acts": 1
+                },
+                "Ben": {
+                  "presence": "Visiting class displays",
+                  "goal": "Discover what happens to the astronaut",
+                  "cue": "Sees an unfinished story",
+                  "seen": 2,
+                  "response": "Looks for the real artist and subscribes for more",
+                  "acts": 5
+                }
+              },
+              "relationship": "Classmates share exhibit space. The rivals take over a visible display while Jax keeps his private sketchbook.",
+              "cause": "The thieves have only one page. The drafts, next drawing and signature identify the creator to the reader.",
+              "subscription": "The next chapter is on the channel marked on the art. Readers come back for new installments.",
+              "without_ending": "Jax wants to finish a story for his interested reader even if the exhibit brings no followers."
+            },
+            "cost": "Moderate to high. New comic panels, paper contacts and document-camera continuity.",
+            "risk": "Viewers could mistake the second drawing for an unrelated comic.",
+            "test": "Compare the blue helmet across the last printed panel and the first new panel before adding a background.",
+            "fallback": "Use a direct overhead insert with the pages side by side and one strong glove silhouette."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner commissioned the V2 lunch revision of option one. The unselected comic story stays a record of the original pair."
+      },
+      "library": "c78660c0245f55c7d5c3f2fe5e3a07210e7d8ef45854122756dc506e0a7cd465",
+      "base": "02d2f0615ccc27e695beacae50710dac65c85159",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner confirmed the revised lunch direction and explicitly commissioned EP07 V2 of option one. Preserve V1.",
+          "step": "ideas",
+          "previous": "56d23b7b236c3b666ac6413704b19d183a505e223b91e9514748d9d01542cf99",
+          "seal": "34e30663b2ba7950b55a94c5a40a2b73a163ada3d788172566d89acc3526962f"
+        },
+        {
+          "plan": "8648c277dd21851b8aabd3bf47214031c4a94284aaa7eed499c249e2a8c455a4",
+          "critical": [
+            "shove",
+            "save",
+            "steal",
+            "boast",
+            "flaunt",
+            "zero",
+            "hurt",
+            "alone",
+            "send",
+            "alert",
+            "read",
+            "idea",
+            "offer",
+            "raise_can",
+            "excited",
+            "clink",
+            "follow",
+            "returning",
+            "friends",
+            "loading",
+            "growth",
+            "welcome",
+            "bring_desks",
+            "join_rows",
+            "banquet"
+          ],
+          "staging": "Hold the school table in front of the chair. At frame zero Ziggy hits the outside shoulder. Keep food in tray coordinates. Mimi pulls the backrest. Face the studio dashboard out. Show both locations then the same message on the live screen. Reveal ten desks in two columns. Check before contact, load, release and width on Actions.",
+          "reuse": "Checked EP02 raise_phone stats, catalog lunch_tray, school seating, kitchen, Kenney food and guest rigs. Reuse EP07 tray and seated pose. New live feed and two-by-five lunch layout. No imported location needed.",
+          "step": "prepare",
+          "previous": "5de6e25a8c5ea319da3bfb5a0405d8623c5b6c75342533c997353db7cdaa09fb",
+          "seal": "051b034053fa17de055935f203e63bf845eea99a73aab79a278ceca8df4beea3"
+        }
+      ]
     }
   ]
 }
