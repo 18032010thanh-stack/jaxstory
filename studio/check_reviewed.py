@@ -36,7 +36,7 @@ def verify():
         assert set(timing['segments'])==set(spec['scenes'])
         brief=ROOT/'studio/templates'/(key+'.brief.json')
         if brief.exists():
-            draft=compile_plan(read(brief))
+            draft=compile_plan(read(brief), archived=key in {'ep06','ep06v2','ep07','ep07v2'})
             assert draft['usage']==read(folder/(key+'.usage.json'))
             assert draft['clock']['END']==meta['frame_count']
             for shot,values in draft['spec']['scenes'].items():

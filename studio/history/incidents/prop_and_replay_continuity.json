@@ -1,0 +1,15 @@
+{
+  "id": "BUG_034",
+  "episode": "EP05",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/history/ep05_v1/README.md",
+  "cause": "Separate placements can shift the cannon or carry damage into a replay.",
+  "fix": "Anchor the mount and rider together. Define the intact and damaged states for each take.",
+  "check": "Compare hand contact, turret position and roof before and after the cut. Check both palms.",
+  "assets": [],
+  "evidence": [
+    "ep05_v1/review.jpg",
+    "ep05_v1/routes.json"
+  ]
+}

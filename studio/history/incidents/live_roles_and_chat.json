@@ -1,0 +1,21 @@
+{
+  "id": "BUG_044",
+  "episode": "EP07",
+  "status": "monitor",
+  "frames": [
+    330
+  ],
+  "source": "studio/history/ep07_v2/README.md",
+  "cause": "An explanatory message outside the device obscured who sent it and who saw it.",
+  "fix": "Use TikTok-style portrait LIVE. Separate host status from viewer Follow. Show avatar, name and chat in the feed.",
+  "check": "Trace send, alert, gaze, readable text and response. Inspect both roles and the bottom controls.",
+  "assets": [
+    "live_lunch"
+  ],
+  "evidence": [
+    "ep07_v2/README.md",
+    "ep07_v2/review.jpg",
+    "ep07_v1/README.md"
+  ],
+  "version": 2
+}

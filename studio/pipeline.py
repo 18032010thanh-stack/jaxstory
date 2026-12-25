@@ -91,6 +91,11 @@ def check_logic(proposal):
             check(type(seen) is int and type(acts) is int and
                   1 <= seen <= acts <= len(item['beats']), who+' needs a cue before the response within the timeline')
 
+        rival = logic.get('push_by')
+        check(text(rival) and norm(rival) not in placeholders | {'jax'} and rival in actors
+              and actors[rival]['acts'] == 1 and actors['Jax']['seen'] == 1,
+              label+' needs push_by naming a rival acting in beat one with Jax present')
+
 
 def check_risks(proposal):
     """Check fresh pitch notes only. Preserve sealed and already submitted pairs."""
@@ -258,6 +263,9 @@ def plan(run):
     draft = compile_plan(brief)
     spec = read(STUDIO/'episodes'/f'{ep}.scenes.json')
     chosen = run['proposal']['ideas'][run['events'][0]['choice']-1]
+    if len(run['events']) >= 2:
+        from prevention import critical
+        critical(brief, run['events'][1]['critical'])
     check(brief['premise'] == chosen['premise'] and brief['episode'] == ep == spec['episode'],
           'Brief must match the approved premise and episode')
     check(brief.get('click_frames', 29) == 29, 'Keep the rapid mouse action')
@@ -345,8 +353,12 @@ def artifact(run_id, folder):
 
 
 def preview(run, ids, notes, waived=False):
+    from prevention import verify_taps
     draft, spec = plan(run)
     prep = run['events'][1]
+    if not waived:
+        missing = set(draft['story']['prevention']) - set(re.findall(r'\bBUG_\d+\b', notes or ''))
+        check(not missing, 'Record preview observations for '+', '.join(sorted(missing)))
     check(prep['plan'] == digest(draft), 'Return to preparation')
     picture = visual(spec)
     checked = set()
@@ -363,6 +375,7 @@ def preview(run, ids, notes, waived=False):
                 a,b = spec['scenes'][name]['frames']
                 frames = {a,(a+b)//2,b-1} | {f for f in spec['contacts'] if a <= f < b}
                 check(frames <= set(summary['review_frames']), 'Missing contact frames for '+name)
+                verify_taps(draft, name, summary.get('phone_taps', {}))
                 checked.add(name)
     missing = set(prep['critical'])-checked
     check(waived or not missing, 'Preview missing or stale for '+', '.join(sorted(missing)))
@@ -548,6 +561,8 @@ def cli():
                 draft,spec = plan(run)
                 check(set(args.critical) <= set(spec['scenes']) and
                       next(iter(spec['scenes'])) in args.critical, 'Include the opening shot')
+                from prevention import critical
+                critical(draft['story'], args.critical)
                 visual(spec)
                 data = dict(plan=digest(draft), critical=args.critical,
                             staging=args.staging, reuse=args.reuse)

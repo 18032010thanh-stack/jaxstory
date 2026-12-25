@@ -1,0 +1,18 @@
+{
+  "id": "BUG_038",
+  "episode": "EP06",
+  "status": "monitor",
+  "frames": [
+    425
+  ],
+  "source": "studio/history/ep06_v2/README.md",
+  "cause": "Three optical samples missed the awning and tree along the moving camera.",
+  "fix": "Test the hardest inference and path first. Batch visible fixes and reuse unchanged shots.",
+  "check": "Check entry, obstruction and exit. If a fix fails twice, use the planned fallback.",
+  "assets": [],
+  "evidence": [
+    "ep06_v2/README.md",
+    "ep06_v2/timing.json"
+  ],
+  "version": 2
+}

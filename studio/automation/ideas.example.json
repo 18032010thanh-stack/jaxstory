@@ -4,7 +4,7 @@
       "title": "First title",
       "premise": "First original premise",
       "seconds": 32,
-      "hook": "What happens to Jax in the opening seconds",
+      "hook": "Who physically pushes Jax at frame zero and what he risks losing",
       "beats": [
         "0\u20133 inciting action",
         "3\u201324 emotion and response",
@@ -25,19 +25,28 @@
             "seen": 1,
             "response": "Visible response",
             "acts": 2
+          },
+          "Rival name from actors": {
+            "presence": "Reason to be here",
+            "goal": "Independent goal",
+            "cue": "Visible trigger",
+            "seen": 1,
+            "response": "Visible response",
+            "acts": 1
           }
         },
         "relationship": "Why they interact",
         "cause": "What changes because of the decision",
         "subscription": "Discovery and return reason",
-        "without_ending": "Why the choice holds without success"
+        "without_ending": "Why the choice holds without success",
+        "push_by": "Rival name from actors"
       }
     },
     {
       "title": "Second title",
       "premise": "Second original premise",
       "seconds": 35,
-      "hook": "A different opening incident",
+      "hook": "A distinct frame-zero shove and consequence",
       "beats": [
         "0\u20134 inciting action",
         "4\u201329 a different decision",
@@ -58,12 +67,21 @@
             "seen": 1,
             "response": "Visible response",
             "acts": 2
+          },
+          "Rival name from actors": {
+            "presence": "Reason to be here",
+            "goal": "Independent goal",
+            "cue": "Visible trigger",
+            "seen": 1,
+            "response": "Visible response",
+            "acts": 1
           }
         },
         "relationship": "Why they interact",
         "cause": "What changes because of the decision",
         "subscription": "Discovery and return reason",
-        "without_ending": "Why the choice holds without success"
+        "without_ending": "Why the choice holds without success",
+        "push_by": "Rival name from actors"
       }
     }
   ],

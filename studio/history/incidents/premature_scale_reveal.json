@@ -1,0 +1,15 @@
+{
+  "id": "BUG_033",
+  "episode": "EP05",
+  "status": "monitor",
+  "frames": [],
+  "source": "studio/history/ep05_v1/README.md",
+  "cause": "A visible scale reference can expose a miniature too soon.",
+  "fix": "Establish street scale first and reserve the foot or edge for the reveal. Preserve the selected V1.",
+  "check": "Compare the opening to the first scale cue. Check framing before refining buildings.",
+  "assets": [],
+  "evidence": [
+    "ep05_v1/review.jpg",
+    "ep05_v1/README.md"
+  ]
+}

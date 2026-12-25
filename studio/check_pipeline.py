@@ -22,10 +22,15 @@ def proposal():
     for i, idea in enumerate(pair['ideas']):
         idea['premise'] = 'Gate test only '+str(i)
         idea['logic'] = dict(
-            actors={'Jax': dict(presence='School lunch', goal='Find a seat', cue='A free chair',
+            push_by='Rex',
+            actors={'Rex': dict(presence='Lunch line', goal='Take the seat', cue='Jax approaches',
+                                seen=1, response='Shoves Jax', acts=1),
+                    'Jax': dict(presence='School lunch', goal='Find a seat', cue='A shove',
                                 seen=1, response='Pulls it out', acts=2)},
             relationship='Classmates at lunch', cause='There is space at the table',
             subscription='A classmate wants more lunch tips', without_ending='Jax still needs a seat')
+        idea['hook'] = 'Rex shoves Jax near table '+str(i)
+        idea['beats'][0] = '0–3 Rex shoves Jax at the seat'
         idea.update(risk=f'Hidden cue {i}', test=f'Check hand {i}', fallback=f'Hold wide {i}')
     return pair
 
@@ -50,6 +55,67 @@ class Gates(unittest.TestCase):
     def approve(self):
         self.start()
         g.record(self.state, 'ideas', dict(choice=1, owner_approved=True, reference='Test only'))
+
+    def test_first_beat_requires_another_actor(self):
+        for who in ('', 'Jax', 'Missing'):
+            pair = proposal()
+            pair['ideas'][1]['logic']['push_by'] = who
+            with self.assertRaisesRegex(ValueError, 'push_by'):
+                g.begin(self.state, 'ep99', pair)
+        pair = proposal()
+        pair['ideas'][0]['logic']['actors']['Rex']['acts'] = 2
+        with self.assertRaisesRegex(ValueError, 'push_by'):
+            g.begin(self.state, 'ep99', pair)
+
+    def test_prevention_before_build(self):
+        from prevention import critical
+        brief = g.read(g.STUDIO/'templates/original.example.json')
+        for change in ({'contacts':[1]}, {'beat':'hook'}, {'contacts':[False]}):
+            bad = deepcopy(brief)
+            bad['shots'][0].update(change)
+            with self.assertRaises(ValueError):
+                compile_plan(bad)
+        for patch_note in ({'shot':'unplug'}, {'shot':'unknown'}, {'test':' '}):
+            bad = deepcopy(brief)
+            bad['prevention']['BUG_048'].update(patch_note)
+            with self.assertRaisesRegex(ValueError, 'BUG_048'):
+                compile_plan(bad)
+        with self.assertRaisesRegex(ValueError, 'prevention'):
+            compile_plan(dict(brief, prevention={}))
+        with self.assertRaisesRegex(ValueError, 'Unknown incident'):
+            compile_plan(dict(brief, prevention=dict(brief['prevention'], BAD={})))
+        with self.assertRaisesRegex(ValueError, 'encore'):
+            critical(brief, ['unplug'])
+
+    def test_live_roles_and_taps(self):
+        import prevention as p
+        brief = g.read(g.STUDIO/'templates/original.example.json')
+        host, viewer = brief['shots'][1:3]
+        viewer['assets'].append('live_lunch')
+        with self.assertRaisesRegex(ValueError, 'live_view'):
+            compile_plan(brief)
+        host['live_view'] = 'host'
+        viewer.update(live_view='viewer', phone_taps=[9])
+        with self.assertRaisesRegex(ValueError, 'local contact'):
+            compile_plan(brief)
+        viewer['contacts'] = [9]
+        with self.assertRaisesRegex(ValueError, 'BUG_044'):
+            compile_plan(brief)
+        brief['prevention']['BUG_044'] = dict(shot='wait', test='Viewer sees Ben and Follow')
+        with self.assertRaisesRegex(ValueError, 'BUG_046'):
+            compile_plan(brief)
+        brief['prevention']['BUG_046'] = dict(shot='wait', test='Finger meets Follow')
+        plan = compile_plan(brief)
+        with self.assertRaisesRegex(ValueError, 'host'):
+            p.critical(brief, ['unplug','wait','encore'])
+        p.critical(brief, list(plan['spec']['scenes']))
+        self.assertEqual(p.tap_frames(brief), {482:'wait'})
+        sample = dict(bounds=[.2,.1,.4,.2], tip=[.3,.15,0])
+        p.verify_taps(plan, 'wait', {'482':p.measure_tap(sample)})
+        for bad in (None, dict(sample,bounds=[.5,.1,.7,.2]), dict(sample,tip=[.3,.15,-.02]),
+                    dict(sample,tip=[.3,.15,.1]), dict(sample,tip=[float('nan'),.15,0])):
+            with self.assertRaises(ValueError):
+                p.verify_taps(plan, 'wait', {'482':bad})
 
     def test_two_original_ideas(self):
         for count in (0,1,3,5):
@@ -211,8 +277,12 @@ class Gates(unittest.TestCase):
                     return dict(evidence,review_frames=list(range(plan['clock']['END'])),
                                 shots=['unplug'] if number==1 else list(visual))
                 with patch.object(g,'artifact',artifact):
-                    with self.assertRaises(ValueError):g.preview(self.run_data,[1],'Test')
-                    g.record(self.state,'preview',g.preview(self.run_data,[2],'Test'))
+                    notes = 'BUG_040 shoulder visible. BUG_048 crowd follows the beat.'
+                    with self.assertRaisesRegex(ValueError, 'BUG_048'):
+                        g.preview(self.run_data,[2],'BUG_040 visible')
+                    with self.assertRaisesRegex(ValueError, 'missing or stale'):
+                        g.preview(self.run_data,[1],notes)
+                    g.record(self.state,'preview',g.preview(self.run_data,[2],notes))
                 self.assertEqual(g.authorize(master,self.state)['mode'],'auto')
                 with self.assertRaises(ValueError):g.authorize(self.request,self.state)
                 visual['unplug']='changed'

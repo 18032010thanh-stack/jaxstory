@@ -129,8 +129,10 @@ def brief(data, pipeline, series, active, focus):
             windows.append(f"{max(0, frame-1)}..{min(clock['END']-1, frame+1)}")
         if windows:
             print("           Contact review", ", ".join(windows))
-    if any(shot["beat"] == "bullying" for shot in plan["story"]["shots"]):
-        print("Check the frame-zero push, bodily contact, loss of balance and recovery.")
+    from prevention import review
+    for code, (shot, test) in review(data).items():
+        print(code, shot, "—", test)
+    print("Check the frame-zero push, bodily contact, loss of balance and recovery.")
     print("Review usable sets, messages inside devices, EP02 stats, voluntary taps and a physical payoff.")
     print("Check actual Actions frames, contact timing, sound and counter progression in the film.")
 
@@ -158,6 +160,7 @@ def main():
         runs = state["runs"]
         active = runs[-1] if runs and len(runs[-1]["events"]) < len(pipeline.STEPS) else None
         comparisons(studio)
+        print("New briefs need prevention entries. Search python studio/issues.py find TERM before staging.")
         if args.brief:
             brief(read(args.brief), pipeline, read(studio / "series.json"), active, args.focus)
         elif args.ideas:

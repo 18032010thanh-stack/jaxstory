@@ -39,7 +39,7 @@ def validate():
 
 
 def report():
-    rows = ['# Incident register','','Frame numbers start at zero. Monitor means an ongoing risk. Review evidence before reusing any affected clip.',
+    rows = ['# Incident register','','Frame numbers start at zero. Monitor means an ongoing risk. Review evidence before reusing any affected clip. For preventive entries the episode and frames locate a reference or retest, including later corrected shots. Open the linked record for the cause and source. Keep approved films unchanged. Current production rules take precedence over historical settings.',
             '', '| ID and symptom | Status | Episode and frames | Fix or mitigation | Retest | Evidence |',
             '|---|---|---|---|---|---|']
     for p,r in sorted(entries(),key=lambda e:e[1]['id']):

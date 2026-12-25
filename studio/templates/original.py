@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-def compile_plan(brief):
+def compile_plan(brief, *, archived=False):
     episode=brief['episode']
     match=re.fullmatch(r'ep([0-9]{2,})(?:v[1-9][0-9]*)?',episode)
     if not match or int(match[1])<5:
@@ -20,7 +20,9 @@ def compile_plan(brief):
         raise ValueError('Invalid subscriber goal')
     beats=brief['shots']
     if not beats or beats[0].get('beat') not in ('hook','bullying'):
-        raise ValueError('Open on a story hook. Use bullying only for an actual bullying incident.')
+        raise ValueError('Missing opening beat')
+    if not archived and (beats[0]['beat'] != 'bullying' or 0 not in beats[0].get('contacts', [])):
+        raise ValueError('Open with physical bullying and declare shoulder or body contact at frame zero')
     cuts=[0]
     scenes={}
     cues=[]
@@ -47,6 +49,9 @@ def compile_plan(brief):
         if not isinstance(assets,list) or not all(isinstance(a,str) and a.strip() for a in assets) or len(set(assets))!=len(assets):
             raise ValueError('Provide unique asset names or IDs for '+name)
         uses[name]=assets
+    if not archived:
+        from prevention import review
+        review(brief)
     beats_by_name=[s['beat'] for s in beats]
     if beats_by_name.count('loading')!=1 or beats_by_name.count('reveal')!=1:
         raise ValueError('Include one loading and one reveal')
@@ -68,6 +73,8 @@ if __name__=='__main__':
     cli.add_argument('brief',type=Path)
     cli.add_argument('--out',type=Path,required=True)
     args=cli.parse_args()
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
     result=compile_plan(json.loads(args.brief.read_text()))
     args.out.mkdir(exist_ok=False,parents=True)
     episode=result['spec']['episode']

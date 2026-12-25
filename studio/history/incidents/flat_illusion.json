@@ -1,0 +1,19 @@
+{
+  "id": "BUG_036",
+  "episode": "EP06",
+  "status": "monitor",
+  "frames": [
+    682,
+    704
+  ],
+  "source": "studio/history/ep06_v2/README.md",
+  "cause": "A change of eye point makes projected depth collapse.",
+  "fix": "Anchor projection and foot against one rim. Change field of view first.",
+  "check": "Compare depth, scale and toe overhang at the entry, eye view and exit.",
+  "assets": [],
+  "evidence": [
+    "ep06_v2/README.md",
+    "ep06_v2/routes.json"
+  ],
+  "version": 2
+}

@@ -18,7 +18,7 @@ def rejects(fn,*args):
 brief=build.read(Path('studio/templates/original.example.json'))
 plan=compile_plan(brief)
 assert plan['clock']==dict(CUTS=[0,97,473,553,695],END=695,LOAD=473,CLICK=524,REVEAL=553)
-assert plan['spec']['contacts']==[26]
+assert plan['spec']['contacts']==[0,8,26]
 assert plan['spec']['scenes']['wait']['overlay']=={'subscribe':True}
 assert plan['cues'][1]['frames']==[97,473]
 for assets in plan['usage'].values():
@@ -31,15 +31,16 @@ for index,key,bad in [(0,'duration_frames',603),(0,'contacts',[97]),(1,'set','pl
     invalid=copy.deepcopy(brief)
     invalid['shots'][index][key]=bad
     rejects(compile_plan,invalid)
-# A quiet family discovery is a valid hook with exactly the same technical checks.
+# Old records remain readable. A quiet family opening cannot start a new cut.
 family=copy.deepcopy(brief)
 family['premise']='Jax learns to ride a bike with his family.'
 family['shots'][0].update(name='discovery',beat='hook',action='Dad steadies the bike while Jax reaches for a pedal.',
                           camera='Frame the wheel and both hands.',sound='A freewheel ticks.',assets=['jax'])
-assert compile_plan(family)['clock']==plan['clock']
+rejects(compile_plan,family)
+assert compile_plan(family,archived=True)['clock']==plan['clock']
 rejects(compile_plan,dict(family,shots=[]))
 for field,bad in [('beat',''),('action',''),('camera',''),('sound','')]:
-    invalid=copy.deepcopy(family)
+    invalid=copy.deepcopy(brief)
     invalid['shots'][0][field]=bad
     rejects(compile_plan,invalid)
 limit=copy.deepcopy(brief)
