@@ -1708,6 +1708,31 @@
           "step": "prepare",
           "previous": "bda4bb13a6b75b417af12a79d7074653fa6d6b0ea7eb96f82e7225cde6bb9a2c",
           "seal": "9569d94d2eb40fc6f2aa6e8229a5cfc1d0e5887a6aaa339ad8eed5d4e2fba0f7"
+        },
+        {
+          "picture": "61df11c02e15d30ceccb61df5adf72917cc2edd05475b163feff769cd6d6da6d",
+          "runs": [
+            51835142524
+          ],
+          "shots": [
+            "audience",
+            "board",
+            "desk",
+            "follow",
+            "hug",
+            "match",
+            "pocket",
+            "post",
+            "privacy",
+            "proof",
+            "return_posts",
+            "share",
+            "shove"
+          ],
+          "notes": "BUG_040 Ziggy pushes Jax directly against the counter before Mimi takes the toy. BUG_046 Both Share and Follow change only after contact. BUG_048 Patched ear and 07 are clear. No private photo on the public listing. Two matching prints appear at the desk, and LOST turns to HOME.",
+          "step": "preview",
+          "previous": "5d083a785a5e533c38755d0009bba88709db6716727db28291fe874e9b2ec93c",
+          "seal": "92d557b76b83060e0307b0b4b4c4ea6447f65d89542cc6a2b85f587602bf30c6"
         }
       ]
     }
