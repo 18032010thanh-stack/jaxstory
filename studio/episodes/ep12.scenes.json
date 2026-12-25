@@ -1,0 +1,138 @@
+{
+  "episode": "ep12",
+  "renderer": "render12",
+  "mix": "mix12",
+  "checker": "check_ep12",
+  "routes": "check_routes12",
+  "contacts": [
+    0,
+    6,
+    42,
+    81,
+    145,
+    211,
+    215,
+    246,
+    261,
+    340,
+    367,
+    510,
+    518,
+    570,
+    648,
+    679,
+    710,
+    721,
+    782,
+    791,
+    846,
+    852,
+    919,
+    948,
+    989,
+    1108,
+    1127
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        152
+      ],
+      "set": "location"
+    },
+    "pocket": {
+      "frames": [
+        152,
+        239
+      ],
+      "set": "location"
+    },
+    "privacy": {
+      "frames": [
+        239,
+        331
+      ],
+      "set": "location"
+    },
+    "post": {
+      "frames": [
+        331,
+        476
+      ],
+      "set": "location"
+    },
+    "share": {
+      "frames": [
+        476,
+        591
+      ],
+      "set": "location"
+    },
+    "proof": {
+      "frames": [
+        591,
+        630
+      ],
+      "set": "location"
+    },
+    "desk": {
+      "frames": [
+        630,
+        684
+      ],
+      "set": "location"
+    },
+    "match": {
+      "frames": [
+        684,
+        747
+      ],
+      "set": "location"
+    },
+    "hug": {
+      "frames": [
+        747,
+        817
+      ],
+      "set": "location"
+    },
+    "follow": {
+      "frames": [
+        817,
+        870
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        870,
+        948
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        948,
+        990
+      ],
+      "set": "location"
+    },
+    "board": {
+      "frames": [
+        990,
+        1170
+      ],
+      "set": "location"
+    }
+  }
+}

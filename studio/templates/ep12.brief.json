@@ -1,0 +1,248 @@
+{
+  "episode": "ep12",
+  "premise": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray. The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 152,
+      "action": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray.",
+      "camera": "Keep Ziggy, Jax and the service edge inside the opening.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        42,
+        81,
+        145
+      ]
+    },
+    {
+      "name": "pocket",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 87,
+      "action": "Staff finds private print and covers it.",
+      "camera": "Clear counter lip.",
+      "sound": "Sync pocket to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear",
+        "jax20_matching_photos"
+      ],
+      "contacts": [
+        59,
+        63
+      ]
+    },
+    {
+      "name": "privacy",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 92,
+      "action": "Staff finds private print and covers it.",
+      "camera": "Keep shielding hand and lens.",
+      "sound": "Sync privacy to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_matching_photos"
+      ],
+      "contacts": [
+        7,
+        22
+      ]
+    },
+    {
+      "name": "post",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 145,
+      "action": "Shoot ear beside number. Staff shares. Family fetches copy.",
+      "camera": "Public photo contains ear and desk number.",
+      "sound": "Sync post to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear"
+      ],
+      "contacts": [
+        9,
+        36
+      ]
+    },
+    {
+      "name": "share",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 115,
+      "action": "Shoot ear beside number. Staff shares. Family fetches copy.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Sync share to the action track",
+      "assets": [
+        "jax20_s05_lost_found"
+      ],
+      "contacts": [
+        34,
+        42,
+        94
+      ],
+      "phone_taps": [
+        34
+      ]
+    },
+    {
+      "name": "proof",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 39,
+      "action": "Shoot ear beside number. Staff shares. Family fetches copy.",
+      "camera": "Retrieve duplicate from shelf.",
+      "sound": "Sync proof to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_matching_photos"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "desk",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 54,
+      "action": "Compare both kite prints then give bear back. Mother follows.",
+      "camera": "Visitor side handover.",
+      "sound": "Sync desk to the action track",
+      "assets": [
+        "jax20_s05_lost_found"
+      ],
+      "contacts": [
+        18,
+        49
+      ]
+    },
+    {
+      "name": "match",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 63,
+      "action": "Compare both kite prints then give bear back. Mother follows.",
+      "camera": "Front-facing pair of matching kite prints at phone scale.",
+      "sound": "Sync match to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear",
+        "jax20_matching_photos"
+      ],
+      "contacts": [
+        26,
+        37
+      ]
+    },
+    {
+      "name": "hug",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 70,
+      "action": "Compare both kite prints then give bear back. Mother follows.",
+      "camera": "Visitor side handover.",
+      "sound": "Sync hug to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear"
+      ],
+      "contacts": [
+        35,
+        44
+      ]
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 53,
+      "action": "Compare both kite prints then give bear back. Mother follows.",
+      "camera": "Over the free shoulder. Read the control before its colour changes.",
+      "sound": "Sync follow to the action track",
+      "assets": [
+        "jax20_s05_lost_found"
+      ],
+      "contacts": [
+        29,
+        35
+      ],
+      "phone_taps": [
+        29
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 78,
+      "action": "The family follows after proving ownership to help other children.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        49
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "The family follows after proving ownership to help other children.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "board",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 180,
+      "action": "The lost card becomes a new family picture marked HOME.",
+      "camera": "One pivot for LOST and HOME.",
+      "sound": "Sync board to the action track",
+      "assets": [
+        "jax20_s05_lost_found",
+        "jax20_patched_bear"
+      ],
+      "contacts": [
+        118,
+        137
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray."
+    },
+    "BUG_048": {
+      "shot": "board",
+      "test": "Show both private prints only at verification and keep them out of the public listing. Check the final state and its relation to Reunite a child with a lost bear without revealing the family photo."
+    },
+    "BUG_046": {
+      "shot": "share",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

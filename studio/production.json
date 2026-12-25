@@ -1561,6 +1561,155 @@
         }
       ],
       "from_pair": "ep10"
+    },
+    {
+      "episode": "ep12",
+      "id": "f3efe44b8949f468113e11487e3dc605",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Home Again",
+            "premise": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray. The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
+            "seconds": 35,
+            "hook": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray.",
+            "beats": [
+              "0s Push volunteer into service edge. Mimi throws bear.",
+              "5s Staff finds private print and covers it.",
+              "11s Shoot ear beside number. Staff shares. Family fetches copy.",
+              "21s Compare both kite prints then give bear back. Mother follows.",
+              "29s See second patch and turn sign."
+            ],
+            "ending": "The lost card becomes a new family picture marked HOME.",
+            "difference": "The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
+            "cost": "Existing stage. Prioritize Show both private prints only at verification and keep them out of the public listing.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "At the fair lost property desk Jax is a volunteer and the rivals are visitors.",
+                  "goal": "Reunite a child with a lost bear without revealing the family photo.",
+                  "cue": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray.",
+                  "response": "The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "At the fair lost property desk Jax is a volunteer and the rivals are visitors.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Reunite a child with a lost bear without revealing the family photo.",
+                  "response": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "At the fair lost property desk Jax is a volunteer and the rivals are visitors.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Reunite a child with a lost bear without revealing the family photo.",
+                  "response": "Ziggy shoves Jax towards the counter and Mimi dumps a worn bear in the tray.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "At the fair lost property desk Jax is a volunteer and the rivals are visitors.",
+              "cause": "The attendant blocks the private photo so Jax posts just the repaired ear and desk number.",
+              "subscription": "The family follows after proving ownership to help other children.",
+              "without_ending": "Reunite a child with a lost bear without revealing the family photo.",
+              "push_by": "Ziggy"
+            },
+            "risk": "A public photo would invalidate the identification.",
+            "test": "Show both private prints only at verification and keep them out of the public listing.",
+            "fallback": "Use the matching pocket detail in close-up."
+          },
+          {
+            "title": "The Missing Face",
+            "premise": "Mimi shoves Jax out of the line and Ziggy points him to the shutter. Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
+            "seconds": 33,
+            "hook": "Mimi shoves Jax out of the line and Ziggy points him to the shutter.",
+            "beats": [
+              "0s Mimi shoves Jax out. Ziggy takes the center mark and directs him to the camera.",
+              "4s Press, see the stray shadow near Ben, trace the low fixture, wave and receive a wave.",
+              "10s Set the delayed trigger. Move to the tape, mirror Ben, then invite classmates to see the exposure.",
+              "20s Ben shares still and setup. Another pupil tests it at a desk before following Jax.",
+              "28s Center Jax in the print and the room. Ben and the photographer friend complete both edges above him."
+            ],
+            "ending": "Jax stands in the middle under a heart cast by his neighbors.",
+            "difference": "Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
+            "cost": "Existing stage. Prioritize Keep both hands, the lamp and the closing outline visible.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Photo club members line up in front of a lit exhibition wall.",
+                  "goal": "Be included in the club picture he takes.",
+                  "cue": "Mimi shoves Jax out of the line and Ziggy points him to the shutter.",
+                  "response": "Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Mimi": {
+                  "presence": "Photo club members line up in front of a lit exhibition wall.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Be included in the club picture he takes.",
+                  "response": "Mimi shoves Jax out of the line and Ziggy points him to the shutter.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Photo club members line up in front of a lit exhibition wall.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Be included in the club picture he takes.",
+                  "response": "Mimi shoves Jax out of the line and Ziggy points him to the shutter.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "Photo club members line up in front of a lit exhibition wall.",
+              "cause": "Jax uses the timer and asks Ben to complete the other half of a shadow heart.",
+              "subscription": "The class shares the light marks tutorial and a student recreates the heart at home before following.",
+              "without_ending": "Be included in the club picture he takes.",
+              "push_by": "Mimi"
+            },
+            "risk": "The shadow could look painted on.",
+            "test": "Keep both hands, the lamp and the closing outline visible.",
+            "fallback": "Cut straight from the lamp to the joined outline."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner selected the V2 stories in sequence. First payoff: The lost card becomes a new family picture marked HOME."
+      },
+      "library": "f7514b220454631458970212350425158878ee35f57c91b410cb0edd31b6e5d7",
+      "base": "8422f8bc96e42100cac2a1b1628c6cc5f7d864f5",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S05 is assigned to EP12.",
+          "step": "ideas",
+          "previous": "8a7d00bd4e60bd50ce6c591ac635c9102c12b0dc1dfd0037a715f3be440e4749",
+          "seal": "9d3b96d17f811af936480ab2c6984265cd6e7db973c1c36aee328a438197060a"
+        },
+        {
+          "plan": "5576db90db5feec9a328ec48cb7ff6a3a826a4324f49de06676a4ca7824a7990",
+          "critical": [
+            "shove",
+            "pocket",
+            "privacy",
+            "post",
+            "share",
+            "proof",
+            "desk",
+            "match",
+            "hug",
+            "follow",
+            "return_posts",
+            "audience",
+            "board"
+          ],
+          "staging": "At the fair lost property desk Jax is a volunteer and the rivals are visitors. A public photo would invalidate the identification. Show both private prints only at verification and keep them out of the public listing. Use the matching pocket detail in close-up.",
+          "reuse": "jax20_s05_lost_found with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "step": "prepare",
+          "previous": "bda4bb13a6b75b417af12a79d7074653fa6d6b0ea7eb96f82e7225cde6bb9a2c",
+          "seal": "9569d94d2eb40fc6f2aa6e8229a5cfc1d0e5887a6aaa339ad8eed5d4e2fba0f7"
+        }
+      ]
     }
   ]
 }
