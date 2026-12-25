@@ -2101,6 +2101,29 @@
           "step": "prepare",
           "previous": "b59aefce80a8a69e4c38fc6a5c130810fd29d68794213c526646a3ca8fb013d1",
           "seal": "fe9cd8c4ffb3f463b704a798f6fac97a816cd02e1e2b38ce96d8ca998ff4622e"
+        },
+        {
+          "picture": "0cf38138f6bde486d08980fb387a53d53875e73fe7189a1ec0db87abc1a2ce44",
+          "runs": [
+            51836437144
+          ],
+          "shots": [
+            "assist",
+            "audience",
+            "drop",
+            "follow",
+            "lesson",
+            "miss",
+            "return_posts",
+            "shove",
+            "signal",
+            "stop",
+            "swap"
+          ],
+          "notes": "BUG_040 Reverse infield view shows Ziggy against Jax before separation. BUG_046 Follow contact occurs on the drill post. BUG_048 Ben stays at the line, points to his eye, then reacts to the visible flag. Starter and runner swap on the last attempt.",
+          "step": "preview",
+          "previous": "b30cf9efba0b10dd525f17f688a2dca0e710e4264154c51b4c06b7e8106dbeef",
+          "seal": "fdbcb3f8b802ac0b530d70e2a769ce317ec4c3e40ee965dfe955465ebe20dec2"
         }
       ]
     }
