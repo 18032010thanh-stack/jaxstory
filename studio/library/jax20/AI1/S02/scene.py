@@ -49,7 +49,7 @@ def workshop(f):
     if f>=810:box(T(1.13,TOP-.068,.82),1.35,.136,.78,TEAL)
     for i in range(7):
         cyl(T(-7+i*.3,2.75,2),.23,.5,.23,[GOLD,TEAL,RED][i%3])
-    box(T(0,5,-6),24,10,.16,'f6dfbb')
+    if f<810:box(T(0,5,-6),24,10,.16,'f6dfbb')
     for x in (-8,-4,0,4,8):
         box(T(x,6.72,-5.84),3.66,2.42,.21,'a4ddeb','',1,False)
         box(T(x,6.72,-5.67),.085,2.47,.14,INK)
@@ -148,9 +148,9 @@ def replay():
 
 def compose(frame,camera_id='auto'):
     view(__file__,frame,camera_id)
-    if frame<20:camera((1.5,3.25,-.54),8.6,48,31,0,.62)
+    if frame<20:camera((1.5,3.25,-.54),8.65,-33,35,0,.65)
     elif frame<86:camera((1,3.02,.2),10.85,-19,19,0,.6)
-    elif frame>=810:camera((1.97,2.94,1.92),6.3,176,24,0,.54)
+    elif frame>=810:camera((1.97,2.94,1.92),6.1,168,38,0,.86)
     if 600<=frame<810:
         workshop(frame)
         viewer(frame,777,'n','B2','DOUBLE BELL NEXT',replay())
