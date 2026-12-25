@@ -3029,6 +3029,50 @@
           "step": "prepare",
           "previous": "4c3d3febfb0b9b9b009fb9bf6706494ba2a988ddcd40cc83fa3f08192716f9cb",
           "seal": "dfa739003688ff143a618f1f1de3464a6125c06b7f51f4ca4317fee3f8e5bc83"
+        },
+        {
+          "picture": "4c6a2edf5f68516118aa5bff6bc624c5e105ca98acfa755ed37b55a86b90ab6d",
+          "runs": [
+            51851723735
+          ],
+          "shots": [
+            "again",
+            "answer",
+            "arrival",
+            "bounce",
+            "bypass",
+            "close",
+            "crown",
+            "drive",
+            "eager",
+            "ear",
+            "hello",
+            "hug",
+            "invite",
+            "lead",
+            "lesson",
+            "loading",
+            "mimi",
+            "mock",
+            "nine",
+            "offer",
+            "pickup",
+            "refuse",
+            "remix",
+            "rise",
+            "share",
+            "snatch",
+            "ten",
+            "turn",
+            "unmask",
+            "wait",
+            "wrong",
+            "ziggy"
+          ],
+          "notes": "BUG_040 Ziggy drives into the blue shoulder from frame zero. The hand brace on the left now clears the sign at 21 before the seat lands at 23. BUG_049 The head bounces to Mimi. Jax reaches it and briefly smiles before she takes it back, wears it and Ziggy mimes the fall. He lowers his arm, folds his sign and cries. BUG_050 Ben turns from the false greeter at the two taps, looks back when directed, refuses, sits and holds out his elbow until Jax responds at 795. BUG_048 Crowd goes by Mimi and echoes the pair while she holds the removed head. BUG_046 Phone shows the Subscribe press and release to 10 and Share changes to Sent on the later tap. BUG_042 Studio panels match at 100000, 10000 and 9. BUG_002 Both faces clear the held elbow in the pause. BUG_051 Bent ear springs upright with room for a reaction. Silent preview, verify sound against laugh on master.",
+          "step": "preview",
+          "previous": "dae3e65af824519928d3154b62f3699b048715da7a03efd05461c274119a8c18",
+          "seal": "dc84841bf390fb31b640cb871452e6cdee65199649615b3a5cecd2c927b621dc"
         }
       ],
       "revisions": [
