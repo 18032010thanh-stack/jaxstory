@@ -1129,6 +1129,27 @@
           "step": "prepare",
           "previous": "ac642c13a6ae53d7f2f1d75bcc77a4f766d93b9ae3da21995eaa89d1098e9234",
           "seal": "95e49565ceda656f2a032975edf042bf1883887bc2ff5749c1193bfcc0b62ded"
+        },
+        {
+          "picture": "fb54b3efdd60277fd9e0eadd9144d4a4fadd9c5905ef589a9a15f85dbc0943a4",
+          "runs": [
+            51832968134
+          ],
+          "shots": [
+            "audience",
+            "chime",
+            "pair",
+            "refusal",
+            "replay",
+            "rescue",
+            "return_posts",
+            "shove",
+            "wave"
+          ],
+          "notes": "BUG_040 The rear push tips Jax toward the first domino. BUG_048 Unobstructed U path, late insertion of the yellow spare in both the rescue and the revised quarter-speed diagram, two bells visible in the child shot. BUG_046 Viewer taps the double bell post and gets Following.",
+          "step": "preview",
+          "previous": "162933dae5fb696ba412c7c76c80eb2bf7fecfb28b2d3ffbdb8437bd2b7f19fe",
+          "seal": "fd4a36b0a12a48022079668ffc8f204a07e363c39b2b6dc1ca0c0ed8c9054fdd"
         }
       ],
       "from_pair": "ep08",
