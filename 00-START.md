@@ -19,6 +19,10 @@ S01–S15 are development IDs. No mapping to episode numbers or production appro
 
 ## Current selection
 
+[EP09 V2 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v2/) · [Brief](studio/templates/ep09v2.brief.json). All five gates complete. Awaiting owner review of the finished film.
+
+[EP08 V2 · He's My Dad](studio/history/ep08_v2/) · [Brief](studio/templates/ep08v2.brief.json) · [Production gates](studio/production.json). Owner approved this delivery.
+
 [EP07 V2 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/93bbf10fbf06b55612abaf2fb1f508345bc129fe/JAX-EP07-V2-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v2/) · [Brief](studio/templates/ep07v2.brief.json). Studio review complete. Awaiting owner feedback.
 
 [EP07 V1 · I Saved You a Seat](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1b784e1b0040f87a6a8239b9103f883ffe626d76/JAX-EP07-I-Saved-You-a-Seat-1080p.mp4) · [Review](studio/history/ep07_v1/) · [Brief](studio/templates/ep07.brief.json). Superseded for review by V2.
@@ -27,7 +31,7 @@ S01–S15 are development IDs. No mapping to episode numbers or production appro
 
 Keep the four [approved masters](HANDOFF.md#current-state) and the owner's [EP05 V1 selection](OWNER_DECISIONS.md). The [V1 receipt](studio/history/ep05_v1/SHA256SUMS) identifies the original MP4. The exact [V1 source](https://github.com/18032010thanh-stack/jaxstory/tree/6777ea27a8e30ed229b4ea6a0915b2edea7a84a3) is separate from the historical V3 renderer in this working tree. [EP04 upload copy](publishing/EP04-YouTube-Shorts.txt) is available separately.
 
-The owner delegated the EP07 selection and production. The ledger contains all five completed stages. Wait for feedback before any new production. The old build settings cannot authorize a run. Do not import an earlier ledger or use the render branch as a starting point. Keep the [five gates](studio/automation/PIPELINE.md) and verify the owner’s latest instructions before any production. The permanent private key stays with its owner.
+The owner selected idea 2 for EP09 V2. Wait for feedback on the finished film and a new commission before further production. The old build settings cannot authorize a run. Do not import an earlier ledger or use the render branch as a starting point. Keep the [five gates](studio/automation/PIPELINE.md) and verify the owner’s latest instructions before any production. The permanent private key stays with its owner.
 
 ## Working files
 

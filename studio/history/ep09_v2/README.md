@@ -1,0 +1,17 @@
+# EP09 V2 · I Came to See You
+
+The owner chose screenplay 2 and authorized public GitHub delivery. The finished cut awaits owner review. Keep One Missing Domino V1 rejected and the EP17–22 hold in place.
+
+[MP4](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/7cb806b4201d5b6c5121d11db3436b2e19c456d1/JAX-EP09-V2-I-Came-to-See-You-1080p.mp4) · [Source](https://github.com/18032010thanh-stack/jaxstory/tree/c61f2bb520c1d2a174bc1f36187ff07ad56114a0) · [Master run](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51852088968) · [Digest](SHA256SUMS) · [Review](review.jpg) · [Contacts](routes.json) · [Timing](timing.json) · [Audio](audio.json) · [Usage](../../episodes/ep09v2.usage.json)
+
+## Preview and retest
+
+The [first preview](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51851435254) showed the name board blocking the bracing hand. The [second preview](https://github.com/18032010thanh-stack/jaxstory/actions/runs/51851723735) separated the name board from the impact and held both faces in view as Ben waited. Theo appears in the phone demonstration so Ben can learn the greeting from a previous visitor. Ben is looking down at his phone in the entrance during the mockery.
+
+BUG_040 Ziggy drives into the blue shoulder from frame zero. The hand brace on the left now clears the sign at 21 before the seat lands at 23. BUG_049 The head bounces to Mimi. Jax reaches it and briefly smiles before she takes it back, wears it and Ziggy mimes the fall. He lowers his arm, folds his sign and cries. BUG_050 Ben turns from the false greeter at the two taps, looks back when directed, refuses, sits and holds out his elbow until Jax responds at 795. BUG_048 Crowd goes by Mimi and echoes the pair while she holds the removed head. BUG_046 Phone shows the Subscribe press and release to 10 and Share changes to Sent on the later tap. BUG_042 Studio panels match at 100000, 10000 and 9. BUG_002 Both faces clear the held elbow in the pause. BUG_051 Bent ear springs upright with room for a reaction. Silent preview, verify sound against laugh on master.
+
+## Final review
+
+Reviewed the full 39 seconds in four consecutive 10/10/10/9 second intervals using the Actions mono monitor and timed samples from the encoded picture. Replayed the opening frame by frame at 30 fps and the exchanges at normal speed with sampled frames. Inspected the 201 review samples. BUG_049 The shove takes Jax off his mark. Feet slip, arms fly up, hand braces at 21, seat lands at 23 and rebounds. The head clears his face and bounces to Mimi. She waits for his reach before stealing his place. Ziggy imitates the fall and Jax closes his sign in tears. BUG_050 Two knocks cut through the shutter routine. Ben turns, checks Mimi, takes his hood off and waits beside Jax. Jax wipes a tear and taps back. The elbows meet at 795 and separate by 805. The knock pair, stronger elbow hit and laugh are distinct. BUG_051 The lighter ear flick leaves the giggle clear. The fast click and rising count lead into the crowd copying Ben. Brief sleeve overlap in the short side hug. The hood briefly obscures part of Ben as he fits it on Jax. Both smiles read. Owner review pending.
+
+Original geometry, acting and action effects for this episode. The runner used the existing project library for isolated reactions, the rapid 1.5× mouse take and the lowered-pitch 0.82× music bed. The same pair of chest knocks connects the phone clip, Ben's unsuccessful greeting and Jax's answer.
