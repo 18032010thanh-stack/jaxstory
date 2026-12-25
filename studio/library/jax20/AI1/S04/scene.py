@@ -157,12 +157,12 @@ def compose(frame,camera_id='auto', *, clean=True):
     view(__file__,f,camera_id)
     if f<32:camera((.03,3.4,0),9.5,-51,38,0,.72)
     elif f<122:camera((.15,3.5,.3),14,-17,16,0,.62)
-    elif 600<=f<669:camera((-1.76,4.3,-2.4),8.9,0,6,0,.69)
+    elif 600<=f<669:camera((-1.26,4.3,.32),10.45,0,6,0,.69)
     if 600<=f<780:
         booth(f)
         film(T(-1.94,5.62,-4.17),loop(f),False)
         if f<669:
-            label(T(-1.8,3.42,-2.5),'WHAT MADE THAT ROAR?',6.4,.96)
+            label(T(-.72,4.32,.36),'WHAT MADE THAT ROAR?',6.6,.85)
             person('j',T(-5.13,3,-2.18)@Y(26),'happy',arms=(22,101))
             person('k',T(1.39,3,4.1)@Y(191),'wow')
         else:
