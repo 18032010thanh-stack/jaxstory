@@ -2124,6 +2124,28 @@
           "step": "preview",
           "previous": "b30cf9efba0b10dd525f17f688a2dca0e710e4264154c51b4c06b7e8106dbeef",
           "seal": "fdbcb3f8b802ac0b530d70e2a769ce317ec4c3e40ee965dfe955465ebe20dec2"
+        },
+        {
+          "run": 51836536666,
+          "notes": "Checked contact frames and the sequence board with a complete audio pass. Shoulder push, skipped signal, visible eye request and two flag releases are separated. The starting signal is a stylized high chime.",
+          "watched": true,
+          "listened": true,
+          "cues": "5e630f612f129edbcea9257eb78506a0990e3b8279cf2a45da3392d684e33c31",
+          "source": "b4a206b5e1a378bfb9df0dfe1a79e91aacd4afd10fc95161cfef048d4784ae78",
+          "master": "e38571b0e1559cd9c810dc1f8dde9054d1cd28466f5d4a8ab977c399a08b9a00",
+          "audio": "a2bcc28659c32b9ce506d7c59720fffd5a7db9bbb173fbcbeb924dcfed5e3ab8",
+          "step": "finish",
+          "previous": "395595b464a73aa024a208fe88dd41143b97ea6655d6ecf1da6868d6c54e41ff",
+          "seal": "72699730c9c684d6e8a404fd4d95bd82ab72fc24a14a4ca847be62a765773e59"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/6f6cf4880fdacf6e623d63c0e7647bc420e34e2c/JAX-EP14-Start-Together-1080p.mp4",
+          "notes": "S07 V2 story. SHA-256 pinned MP4. Archive the new take and its contact and sound checks for owner review.",
+          "usage": "7970d478aabb7f440e7fe6b418b5b1e393469b651b6bf41c364854abc1a56f5b",
+          "assets": 4,
+          "step": "archive",
+          "previous": "83ef348d05394b3d82888c238578c6ad704764cfdf3d0353cb91f2e66fbf3755",
+          "seal": "035c4b59fd5f8ed51417599bbc857d6afbe2ed7626dbec8c7212db00c4cb435a"
         }
       ]
     }

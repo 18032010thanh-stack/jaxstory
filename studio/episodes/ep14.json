@@ -1,8 +1,17 @@
 {
-  "status": "draft",
+  "status": "studio-reviewed",
   "name": "Start Together",
   "story": "Ziggy bumps Jax out of his flag post and Mimi plays with the signal flag. Jax follows a runner’s eye signal and synchronizes the flag with the coach.",
   "frame_count": 1110,
   "fps": 30,
-  "study": "S07"
+  "study": "S07",
+  "version": 1,
+  "production_file": "JAX-EP14-Start-Together-1080p.mp4",
+  "review": "studio/history/ep14",
+  "source_commit": "5732d954707147dbe5532a4369ab83182e43de14",
+  "delivery_commit": "6f6cf4880fdacf6e623d63c0e7647bc420e34e2c",
+  "delivery_run": 51836536666,
+  "sha256": "e38571b0e1559cd9c810dc1f8dde9054d1cd28466f5d4a8ab977c399a08b9a00",
+  "download": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/6f6cf4880fdacf6e623d63c0e7647bc420e34e2c/JAX-EP14-Start-Together-1080p.mp4",
+  "review_notes": "Checked contact frames and the sequence board with a complete audio pass. Shoulder push, skipped signal, visible eye request and two flag releases are separated. The starting signal is a stylized high chime."
 }
