@@ -14,3 +14,5 @@ These instructions apply to this repository. Read [the current owner decisions](
 
 - Run `python studio/pipeline.py status` from the repository root. Follow [the five gates](studio/automation/PIPELINE.md) in order. For a commissioned episode, present exactly two original ideas in Vietnamese, recommend one and stop for the owner's choice. Only record actual approval. Self-review the remaining stages.
 - Never skip a step without the owner's signature for this exact request. Never request the private file. Leave harmless overlaps alone. Register only used assets after final review. Never push a stale render request.
+
+- Apply the [body, limb and camera checks](studio/automation/PIPELINE.md#acting-and-camera-evidence-for-new-runs) to every newly commissioned cut. Bind unchanged screenplay revisions to the owner's original selection and a fresh production decision. Check BUG_053–055 in motion at each review.

@@ -4,7 +4,7 @@ from math import exp
 import engine
 from engine import camera,render
 from art import phone as handset,headshots
-from library.actions import raise_phone
+from library.actions import CAST
 from library.jax20 import actor
 from library.jax20.AI1.common.stagecraft import (
     T,X,Y,Z,S,pt,t,u,mix,track,arm,link,box,cyl,ball,texs,
@@ -287,7 +287,7 @@ def theft(f):
     offer=t(f,121,148)
     on=t(f,178,194)
     point=track(f,(96,[2.4,1.229,1.81]),(117,[1.25,3.04,1.77]),(130,[.64,3.11,1.8]),
-                (151,[-.51,2.86,1.81]),(161,[-.51,2.86,1.81]),(172,[1.71,4.43,1.86]),(180,[2.04,6.63,.54]),(194,[2.04,4.837,.39]))
+                (151,[-.51,2.86,1.26]),(161,[-.51,2.86,1.26]),(172,[1.71,4.43,1.86]),(180,[2.04,6.63,.54]),(194,[2.04,4.837,.39]))
     hat=flying(f) if f<=96 else T(*point)@Y(-15+10*retreat)@Z(8*sin(.2*f)*(1-on))
     if f>=194:hat=hood(a,-5,0,6*sin(.36*f))
     b=pose(3.82+.13*sin(.09*f)-2.69*t(f,51,75),-1.64,-29)
@@ -307,7 +307,7 @@ def theft(f):
     level=t(f,84,116)-t(f,211,237)
     tryit=pulse(f,128,150,161,173)
     aim=mix(pt(arm(j,1,24+49*level),0,-1,0),pt(hat,-1.16,-.28,.08),tryit)
-    person('j',j,'sad' if f<121 or f>=190 else 'wow' if f<142 or f>=162 else 'smile',turn=23-46*t(f,176,227),
+    person('j',j,'sad' if f<121 or f>=190 else 'wow' if f<142 or f>=162 else 'smile',turn=19-33*t(f,176,227),
            nod=9-17*level-14*pulse(f,164,177,182,205)+8*t(f,214,239),sit=True,
            tear=.88*t(f,198,235),arm_pose={1:reach(j,1,aim)},arms=(18+57*level,12))
     bunny(hat,f in (98,99),sin(.27*f)*4)
@@ -322,7 +322,10 @@ def boast(f):
     who,n,start=('b',100000,240) if f<260 else ('a',10000,260) if f<280 else ('j',9,280)
     lift=t(f,start,start+10)
     m=pose(0,1)
-    raise_phone(who,m,f/30,n,.57+.43*lift,'sad' if who=='j' else 'laugh',mode='stats')
+    alpha=42+26*(.57+.43*lift)
+    grips={i:m@T(s*1.5,.58,.055)@Y(-s*44)@X(-alpha)@T(0,-.58,0) for i,s in enumerate((-1,1))}
+    person(who,m,'sad' if who=='j' else 'laugh',nod=2+4*sin(f*11/30),roll=3*sin(f*7/30),arm_pose=grips)
+    handset(m@T(0,.56-1.58*cos(radians(alpha)),.28+1.35*sin(radians(alpha)))@X(-7),n,CAST[who],'stats',w=1.044)
     if who=='a':
         # Lift the mask while exposing the cap and face in Mimi's boast.
         bunny(T(.94,6.29,1.16)@Z(-24)@Y(-11))
@@ -359,9 +362,9 @@ def elbow_points(m,s,amount):
     # Two rigid links total 1.58 from shoulder to distal palm.
     p=pt(m,1.5*s,.58,0)
     a=radians(68*amount)
-    b=radians(18+125*amount)
+    b=radians(18+109*amount)
     u=np.array([s*sin(a)*.91,-cos(a),sin(a)*sqrt(1-.91**2)])
-    v=np.array([-s*sin(b)*.72,-cos(b),sin(b)*sqrt(1-.72**2)])
+    v=np.array([-s*sin(b)*.987,-cos(b),sin(b)*sqrt(1-.987**2)])
     joint=p+.79*(m[:3,:3]@u)
     return p,joint,joint+.79*(m[:3,:3]@v)
 
@@ -414,10 +417,16 @@ def approach(f):
     # A glance leads a full turn. The crossed floor is covered by three strides.
     walk=u(f,596,623)
     r=walk*walk*(3-2*walk)
-    phase=pi*(.5+3.1*r)
-    step=sin(phase)*pulse(f,594,599,620,625)
-    yaw=-17-96*t(f,589,603)+48*t(f,612,628)
-    return pose(3.13-4.26*r,3.87-1.99*r,yaw,step),step
+    # Alternate support. The planted foot travels backwards relative to the hip
+    # by exactly the distance covered along the aisle during each half stride.
+    cycle=3*r
+    stance=1 if int(cycle)%2==0 else -1
+    swing=(.5-cycle%1)*sqrt(4.26**2+1.99**2)/3
+    angle=degrees(asin(swing/2))*stance*pulse(f,593,599,620,625)
+    yaw=-17-98*t(f,589,598)+50*t(f,619,627)
+    rad=abs(radians(angle))
+    height=1.112+2*cos(rad)+.5*sin(rad)
+    return T(3.13-4.26*r,height,3.87-1.99*r)@Y(yaw),angle/32
 
 def wrong(f):
     lean=pulse(f,504,527,542,552)
@@ -491,7 +500,7 @@ def exchange(f):
     k=t(f,609,634)
     if 649<=f<681:
         masked('a',pose(3.53,-.75,-38),-17,9,-9,arms=(33,87))
-    jturn=14+16*k-12*point-13*tilt-8*t(f,782,801)
+    jturn=14+16*k-12*point-13*tilt-13*pulse(f,699,720,749,764)-8*t(f,782,801)
     jnod=6-23*k+15*sit+18*tilt+7*wipe+7*knock(f,772,782)
     cue=mix(pt(j,1.48,-.82,.56),pt(j,1.89,1.45,1.29),point)
     if f>758:cue=chest(j,1,f,772,782)
@@ -500,7 +509,7 @@ def exchange(f):
     kw=dict(turn=jturn,nod=jnod,roll=-4+5*sin(.096*f),sit=True,tear=.67*(1-t(f,753,763)))
     if f<784:person('j',j,mood,hands={0:drying,1:cue},**kw)
     else:hello('j',j,mood,1,t(f,784,795),hands={0:drying},**kw)
-    turn=-21+56*turnaway+25*sin(.59*(f-665))*no
+    turn=-21+15*wait+56*turnaway+25*sin(.59*(f-665))*no
     nod=17*(1-sit)-4*remove+8*lift+4*sin(.11*f)
     hat=hood(b,turn,nod,0)
     if f>=681:
@@ -510,7 +519,7 @@ def exchange(f):
         hands={i:mix(pt(b,1.47*s,-.77,.39),pt(hat,1.08*s,-.62,0),lift) for i,s in enumerate((-1,1))}
         ben(b,'smile',turn,nod,cap=False,hands=hands,sit=sit)
     else:
-        stride=34*approach(f)[1] if f<626 else 18*sin(.43*f)*pulse(f,650,656,674,681)
+        stride=32*approach(f)[1] if f<626 else 18*sin(.43*f)*pulse(f,650,656,674,681)
         ben(b,'wow' if 647<=f<676 else 'happy' if f>=795 else 'smile',turn,nod,
             bend=first+wait,cap=f<681,sit=sit,leg=stride,arms=(0,13+26*wait))
     if f<649:
@@ -652,20 +661,20 @@ def hug(f):
     # The phone drops first, Jax leans in and Ben closes the far arm in reply.
     k=t(f,913,931)
     reply=t(f,920,940)
-    breathe=sin(pi*reply)
+    breathe=sin(pi*reply)+.37*sin(.45*(f-940))*t(f,939,944)
     b=pose(-2.41-.4*reply,2.08,-60-21*reply,sit=1)@Z(7*reply)
     j=pose(-5.25+.68*k,1.84,26+52*k,sit=1)@Z(-8*k)
-    jturn=14-35*k
+    jturn=14-50*k
     person('j',j,'wow' if f<912 else 'happy',turn=jturn,nod=11-12*k,roll=10*k,sit=True,
            hands={1:mix(pt(j,1.5,-.7,.33),pt(b,-1.3,.47,-.42),k),0:mix(pt(j,-1.5,-.62,.64),pt(b,1.36,.29,-.17),k)})
     carton(hood(j,jturn,11-12*k,10*k))
     drop=t(f,911,925)
     p=T(-3.99+2.52*drop,2.28-1.35*drop,3.47-.79*drop)@Z(-6+28*drop)
-    ben(b,'happy',13+27*reply,6-9*k,-7*reply,cap=False,sit=True,
+    ben(b,'happy',13+33*reply,6-9*k+5*breathe,-7*reply+5*breathe,cap=False,sit=True,
         hands={1:mix(pt(p,.34,-.18,-.27),pt(j,-1.31,.43,-.36),reply),0:mix(pt(b,-1.48,-.64,.64),pt(j,1.29,.43,-.41),reply)})
     if f<926:handset(p,10,'Jax','live_result',1.03)
     v=t(f,902,950)
-    lens(f,(-3.85,2.84+.14*breathe,2.39),6.53-1.37*v,5-22*v,12-8*v,3-5*v)
+    lens(f,(-3.85,2.84+.14*breathe,2.39),6.53-1.37*v,18-23*v,12-8*v,3-5*v)
 
 def wave(f):
     # Two ears up. Ben invents it and the answering rows lag behind him.
@@ -682,9 +691,9 @@ def wave(f):
         bunny(h)
         for i,code in enumerate(['lead_m','lead_f','n']):
             k=t(f,1060+8*i,1099+6*i)
-            m=pose(7.41-15.44*k,3.88+i*.49,-62,sin(.48*f+i))
-            person(code,m,'happy',step=sin(.48*f+i),turn=17)
-            carton(hood(m,17),0,[GOLD,'55bcaf','dc3894'][i])
+            m=pose(7.41-15.44*k,3.88+i*.49,-79,sin(.48*f+i))
+            person(code,m,'happy',step=sin(.48*f+i),turn=23)
+            carton(hood(m,23),0,[GOLD,'55bcaf','dc3894'][i])
         lens(f,(1.98-1.87*q,3.87-.56*q,2.19),11.69-2.32*q,24-45*q,16-12*q)
         return
     zoom=t(f,1126,1163)
