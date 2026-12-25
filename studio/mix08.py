@@ -36,7 +36,8 @@ edits=[
     (1020, 'fold', -18, -0.1, 23, 0, 1),
     (1089, 'shutter', -17, 0.12, 19, 0, 0.81),
     (1110, 'laugh_joy', -18, 0.0, 36, 0, 1),
-    (1161, 'relieved', -21, 0.0, 26, 0, 1),
+    (1158, 'relieved', -21, 0.0, 26, 0, 1),
+    (1173, 'print_slide', -21, 0.1, 26, 0, 1),
 ]
 if __name__=='__main__':
     for name in ('Jax-Audio-Royalty-Funk.zip','Royalty-3-Mixes.zip'):

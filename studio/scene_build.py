@@ -137,6 +137,9 @@ def main():
     for key in ('mix.flac','audio.json'):
         a,b=OUT/key,audio/key
         shutil.copyfile(b,a) if stats['reuse_audio'] else shutil.copyfile(a,b)
+    if spec['episode'].startswith('ep') and spec['episode'][2:].isdigit() and int(spec['episode'][2:])>=8:
+        quiet=[(f,v) for f,v in read(OUT/'audio.json')['sections'] if v<=-48]
+        if quiet: raise ValueError(f'Check the effects and room tone at frames {quiet} before rendering')
     split=time.monotonic()
     if changes:
         lanes=[[] for _ in range(stats['workers'])]
