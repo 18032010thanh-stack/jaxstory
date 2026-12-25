@@ -4,7 +4,7 @@ These decisions supersede earlier batch notes. They do not start production.
 
 ## Current review
 
-The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude those cuts from delivery, templates and automatic continuation. Keep EP17–22 on hold. Only a written EP08 rewrite is requested for review. Do not start a build, carry over the batch approval or infer acceptance from a technical check.
+The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude those cuts from delivery, templates and automatic continuation. Keep EP17–22 on hold. The owner approved the EP08 V2 screenplay and commissioned production. The finished cut awaits owner review. The archive is complete. See the [review record](studio/history/ep08_v2/). No other episode was commissioned.
 
 ## Cut selection
 

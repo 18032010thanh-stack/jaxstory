@@ -1,0 +1,16 @@
+{
+  "category": "props",
+  "source": "studio/episodes/ep08v2.py",
+  "entry": "print_card",
+  "episode": "EP08",
+  "version": 2,
+  "frames": [
+    36,
+    158,
+    698,
+    784,
+    1199
+  ],
+  "license": "Original JAX STUDIO design and in-project cast portraits",
+  "notes": "Print geometry with episode-rendered photographs. Call pictures() once before placing the set, then print_card(m, w, kind)."
+}

@@ -15,10 +15,12 @@
   ],
   "evidence": [
     "ep08/README.md",
-    "ep08/review.jpg"
+    "ep08/review.jpg",
+    "ep08_v2/README.md",
+    "ep08_v2/review.jpg"
   ],
   "id": "BUG_050",
-  "status": "open",
-  "fix": "",
+  "status": "monitor",
+  "fix": "V2 retest at frames 513, 548, 584, 633, 653 and 734. Dad refuses. Jax interrupts the exit and uncovers the ID. Dad pats his head and leans into the tie gesture.",
   "opened": "2026-12-25T20:06:48+00:00"
 }
