@@ -2341,6 +2341,152 @@
         }
       ],
       "from_pair": "ep14"
+    },
+    {
+      "episode": "ep16",
+      "id": "34be419cbef0a10de32759d1863165c9",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "Off Hand",
+            "premise": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol. Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+            "seconds": 31,
+            "hook": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+            "beats": [
+              "0s Show one-hand rule first. Ziggy shoves Jax. Mimi arrests spin at left. Ziggy imitates him.",
+              "4s Record shows right hand. Right palm lands on sensor. Left hand lifts nested cups together.",
+              "10s Tilt onto rubber lip, lift along cup axis, transfer nested pair. Separate again then settle top just before zero.",
+              "20s Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
+              "26s Ziggy pulls, checks both sides, replays, then seats the rim on the lip."
+            ],
+            "ending": "Ziggy sneaks a look at the replay and copies Jax.",
+            "difference": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+            "cost": "Existing stage. Prioritize Test the lower rim against the lip and the top cup clearing it in profile.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
+                  "goal": "Separate the jammed cups and beat the timer.",
+                  "cue": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+                  "response": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Ziggy": {
+                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Separate the jammed cups and beat the timer.",
+                  "response": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Separate the jammed cups and beat the timer.",
+                  "response": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad.",
+              "cause": "Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+              "subscription": "A waiting student follows the slow replay to try the trick himself.",
+              "without_ending": "Separate the jammed cups and beat the timer.",
+              "push_by": "Ziggy"
+            },
+            "risk": "The separation may look like a jump cut.",
+            "test": "Test the lower rim against the lip and the top cup clearing it in profile.",
+            "fallback": "Show the same movement in slow close-up."
+          },
+          {
+            "title": "Away Fans",
+            "premise": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf. The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+            "seconds": 35,
+            "hook": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+            "beats": [
+              "0s Mimi shoves Jax out of line. Ziggy takes last seat, shows scarf against glass. Attendant flips board.",
+              "4s Cut directly to empty curb. Four friends see kickoff notice, clock at two and available hall TV.",
+              "10s Show schedule, manager agrees. Align seats. Cut to three, school match and lid plus spoons. Phone aimed at friends.",
+              "20s Team lists fan room. Viewers join, send scarves and hearts. Host sees alert, looks down and responds. Viewer follows.",
+              "30s Return to identical stop. Ziggy sees all four stand and echo his scarf gesture."
+            ],
+            "ending": "Ziggy returns to find a whole hall waving scarves through the glass.",
+            "difference": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+            "cost": "Existing stage. Prioritize Check host controls, the viewer\u2019s heart tap and the final window angle.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
+                  "goal": "Watch the school match with the fans left behind.",
+                  "cue": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+                  "response": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+                  "seen": 1,
+                  "acts": 2
+                },
+                "Mimi": {
+                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
+                  "goal": "Take the spotlight at Jax\u2019s expense",
+                  "cue": "Watch the school match with the fans left behind.",
+                  "response": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+                  "seen": 1,
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
+                  "goal": "Turn the interruption into a public joke",
+                  "cue": "Watch the school match with the fans left behind.",
+                  "response": "Mimi shoves Jax out of line as Ziggy takes the last seat and waves his scarf.",
+                  "seen": 1,
+                  "acts": 1
+                }
+              },
+              "relationship": "Students line up for the free supporter bus, with a waiting hall beside the stop.",
+              "cause": "The manager agrees to screen it and Jax opens a fan room pointing away from the TV.",
+              "subscription": "Fans who join the scarf wave follow for the next away game.",
+              "without_ending": "Watch the school match with the fans left behind.",
+              "push_by": "Mimi"
+            },
+            "risk": "A screen must show the supporters rather than a match rebroadcast.",
+            "test": "Check host controls, the viewer\u2019s heart tap and the final window angle.",
+            "fallback": "Stay on the waving crowd through the bus window."
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner selected the V2 stories in sequence. First payoff: Ziggy sneaks a look at the replay and copies Jax."
+      },
+      "library": "c8d29a3a98574c203eeca6505212418122552be9e52a10ad1239652d0894d81f",
+      "base": "19de44c9760a23c227caf11a12db433ff96cebb5",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner approved the 20 V2 scripts and commissioned S01 through S15 in order. S09 is assigned to EP16.",
+          "step": "ideas",
+          "previous": "69b12b13db2f5faf9a1980c6e06a9d0777b7c7989120b5fe732750789f0fdf2f",
+          "seal": "4a947195bc9f95148f3f2d6efd223beee5969f9bfc8d39b5e0e9a6fd0cdebd26"
+        },
+        {
+          "plan": "67ba5fadf64c5aec0ceff831c06f1ea03ce8ed9d10848a3836d3fa4f2cb2ef08",
+          "critical": [
+            "shove",
+            "lift",
+            "request",
+            "slow",
+            "follow",
+            "edge",
+            "return_posts",
+            "audience",
+            "replay",
+            "copy"
+          ],
+          "staging": "At the cup stacking booth Jax must stack with one hand while holding the other on a pad. The separation may look like a jump cut. Test the lower rim against the lip and the top cup clearing it in profile. Show the same movement in slow close-up.",
+          "reuse": "jax20_s09_stack_booth with its source study, new textured cast, current catalog, original viewer interface and archived incident controls.",
+          "step": "prepare",
+          "previous": "1df697e3fd4eca8c032786849f9e6fa4f168785f652ea3f0ed5c0b8b8a627f72",
+          "seal": "08372ed1c0c615b35234a673a67f21e397c84fef2fe34089cf985d94bacebda0"
+        }
+      ]
     }
   ]
 }

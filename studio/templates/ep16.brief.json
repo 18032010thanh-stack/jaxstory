@@ -1,0 +1,195 @@
+{
+  "episode": "ep16",
+  "premise": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol. Jax uses the rubber bench lip as leverage while keeping the right palm down.",
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "shove",
+      "beat": "bullying",
+      "set": "location",
+      "duration_frames": 206,
+      "action": "Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol.",
+      "camera": "Read the rule, stop pin and right-hand record before play.",
+      "sound": "Sync shove to the action track",
+      "assets": [
+        "jax20_s09_stack_booth",
+        "jax20_ziggy",
+        "jax20_mimi"
+      ],
+      "contacts": [
+        0,
+        6,
+        32,
+        65,
+        127,
+        184,
+        190
+      ]
+    },
+    {
+      "name": "lift",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 368,
+      "action": "Record shows right hand. Right palm lands on sensor. Left hand lifts nested cups together.",
+      "camera": "Low three-quarter view across rim gap and lit palm.",
+      "sound": "Sync lift to the action track",
+      "assets": [
+        "jax20_s09_stack_booth",
+        "jax20_stacking_cup",
+        "jax20_cup_stack"
+      ],
+      "contacts": [
+        41,
+        59,
+        129,
+        147,
+        249,
+        272,
+        365
+      ]
+    },
+    {
+      "name": "request",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 31,
+      "action": "Tilt onto rubber lip, lift along cup axis, transfer nested pair. Separate again then settle top just before zero.",
+      "camera": "Read the rule, stop pin and right-hand record before play.",
+      "sound": "Sync request to the action track",
+      "assets": [
+        "jax20_s09_stack_booth"
+      ],
+      "contacts": [
+        3
+      ]
+    },
+    {
+      "name": "slow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 85,
+      "action": "Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
+      "camera": "Low three-quarter view across rim gap and lit palm.",
+      "sound": "Sync slow to the action track",
+      "assets": [
+        "jax20_s09_stack_booth",
+        "jax20_cup_stack"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "follow",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 49,
+      "action": "Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
+      "camera": "Portrait insert. Keep the bezel, identity and footer.",
+      "sound": "Sync follow to the action track",
+      "assets": [
+        "jax20_s09_stack_booth"
+      ],
+      "contacts": [
+        29,
+        35
+      ],
+      "phone_taps": [
+        29
+      ]
+    },
+    {
+      "name": "edge",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 79,
+      "action": "Waiting player requests a slow close view. Share tip in open list. Viewer follows and then separates a pair.",
+      "camera": "Low three-quarter view across rim gap and lit palm.",
+      "sound": "Sync edge to the action track",
+      "assets": [
+        "jax20_s09_stack_booth",
+        "jax20_stacking_cup"
+      ],
+      "contacts": [
+        16,
+        62
+      ]
+    },
+    {
+      "name": "return_posts",
+      "beat": "loading",
+      "set": "location",
+      "duration_frames": 75,
+      "action": "A waiting student follows the slow replay to try the trick himself.",
+      "camera": "calendar viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        46
+      ]
+    },
+    {
+      "name": "audience",
+      "beat": "reveal",
+      "set": "location",
+      "duration_frames": 42,
+      "action": "A waiting student follows the slow replay to try the trick himself.",
+      "camera": "growth viewer insert",
+      "sound": "Viewer reaction and new channel activity",
+      "assets": [],
+      "contacts": [
+        0,
+        41
+      ]
+    },
+    {
+      "name": "replay",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 73,
+      "action": "Ziggy pulls, checks both sides, replays, then seats the rim on the lip.",
+      "camera": "Read the rule, stop pin and right-hand record before play.",
+      "sound": "Sync replay to the action track",
+      "assets": [
+        "jax20_s09_stack_booth"
+      ],
+      "contacts": [
+        54
+      ]
+    },
+    {
+      "name": "copy",
+      "beat": "action",
+      "set": "location",
+      "duration_frames": 39,
+      "action": "Ziggy sneaks a look at the replay and copies Jax.",
+      "camera": "Low three-quarter view across rim gap and lit palm.",
+      "sound": "Sync copy to the action track",
+      "assets": [
+        "jax20_s09_stack_booth",
+        "jax20_cup_stack"
+      ],
+      "contacts": [
+        32
+      ]
+    }
+  ],
+  "prevention": {
+    "BUG_040": {
+      "shot": "shove",
+      "test": "See both faces and the pushing sleeve on Jax before he recoils. Ziggy shoves Jax aside while Mimi blocks the wheel at the left-hand symbol."
+    },
+    "BUG_048": {
+      "shot": "copy",
+      "test": "Test the lower rim against the lip and the top cup clearing it in profile. Check the final state and its relation to Separate the jammed cups and beat the timer."
+    },
+    "BUG_046": {
+      "shot": "follow",
+      "test": "Follow the viewer hand to the phone control and verify the confirmed state after touch."
+    }
+  }
+}

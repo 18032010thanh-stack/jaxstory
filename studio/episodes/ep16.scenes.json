@@ -1,0 +1,114 @@
+{
+  "episode": "ep16",
+  "renderer": "render16",
+  "mix": "mix16",
+  "checker": "check_ep16",
+  "routes": "check_routes16",
+  "contacts": [
+    0,
+    6,
+    32,
+    65,
+    127,
+    184,
+    190,
+    247,
+    265,
+    335,
+    353,
+    455,
+    478,
+    571,
+    577,
+    719,
+    725,
+    755,
+    801,
+    864,
+    893,
+    934,
+    989,
+    1040
+  ],
+  "sets": {
+    "location": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "shove": {
+      "frames": [
+        0,
+        206
+      ],
+      "set": "location"
+    },
+    "lift": {
+      "frames": [
+        206,
+        574
+      ],
+      "set": "location"
+    },
+    "request": {
+      "frames": [
+        574,
+        605
+      ],
+      "set": "location"
+    },
+    "slow": {
+      "frames": [
+        605,
+        690
+      ],
+      "set": "location"
+    },
+    "follow": {
+      "frames": [
+        690,
+        739
+      ],
+      "set": "location"
+    },
+    "edge": {
+      "frames": [
+        739,
+        818
+      ],
+      "set": "location"
+    },
+    "return_posts": {
+      "frames": [
+        818,
+        893
+      ],
+      "set": "location",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "audience": {
+      "frames": [
+        893,
+        935
+      ],
+      "set": "location"
+    },
+    "replay": {
+      "frames": [
+        935,
+        1008
+      ],
+      "set": "location"
+    },
+    "copy": {
+      "frames": [
+        1008,
+        1047
+      ],
+      "set": "location"
+    }
+  }
+}
