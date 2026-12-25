@@ -95,6 +95,7 @@ def flowers(g,p,scale,c):
 
 def hall(g,f):
     g.planks(34,19,-1)
+    g.box(T(0,6,23.2),42,19,.4,'42253b')
     g.box(T(0,14.3,-7.46),36,5,.38,ink)
     g.box(T(0,-1.22,16),36,.34,36,ink)
     g.box(T(0,6,-7.45),34,14,.36,'542737')
@@ -139,6 +140,7 @@ def compose(frame,camera_id):
     s=state(frame)
     post=600<=frame<840
     g=Stage(CAM[camera_id],{} if post else s['people'])
+    if camera_id=="child":g.e.camera((0,2.72,10.8),9.85,180,7,0,1.57)
     if post:
         if 677<=frame<760:
             hall(g,frame)
