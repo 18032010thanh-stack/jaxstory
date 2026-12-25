@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - run: bash studio/setup_runner.sh
-      - run: .venv/bin/python studio/inspect_jax20.py CAST1 CAST2 S{01..15} S05-open S08-open S{11..15}-open
+      - run: .venv/bin/python studio/inspect_jax20.py CAST1 CAST2 S01 S02 S{04..15} S05-open S08-open S{11..15}-open
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: jax20-reviews
