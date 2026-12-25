@@ -1,0 +1,27 @@
+name: Jax asset still review
+on:
+  push:
+    branches: [review/jax20-assets-01]
+permissions:
+  contents: read
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GLCONTEXT_LINUX_LIBEGL: libEGL.so.1
+      LP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: bash studio/setup_runner.sh
+      - run: .venv/bin/python studio/inspect_jax20.py CAST1 CAST2 S{01..15} S05-open S08-open S{11..15}-open
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: jax20-reviews
+          path: out/kit/jax20/
+          if-no-files-found: error
+          retention-days: 7
