@@ -1,0 +1,39 @@
+name: Blender Render
+
+on:
+  push:
+    branches: [place1-blender-render]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    timeout-minutes: 20
+    steps:
+      - name: Install Blender
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends -y blender ca-certificates git
+          blender --version
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Render both galleries
+        run: |
+          mkdir -p renders
+          rm -f renders/bang-nhan-vat.png renders/bang-toc.png
+          blender -b Place1.blend -S 'Nhân vật' --python-exit-code 1 --python-expr 'import bpy; bpy.ops.render.render(write_still=True)'
+          blender -b Place1.blend -S 'Tóc' --python-exit-code 1 --python-expr 'import bpy; bpy.ops.render.render(write_still=True)'
+      - name: Upload PNGs
+        uses: actions/upload-artifact@v4
+        with:
+          name: place1-blender-render
+          path: |
+            renders/bang-nhan-vat.png
+            renders/bang-toc.png
+          if-no-files-found: error
