@@ -1,40 +1,40 @@
-﻿Mã tóc,Tên trong Roblox,Nhân vật,Roblox Mesh ID,Roblox Texture ID,Trạng thái
-TOC01,Hair,NV02,5644849074,5634134761,Đã render
-TOC02,MessyHairBlue,NV04,76056263,16627494,Đã render
-TOC03,CoolHairstyleAccessory,NV05,7208831085,7104179851,Đã render
-TOC04,Black,NV05,9780804536,9780804670,Đã render
-TOC05,Black,NV05,10395611761,10395611821,Đã render
-TOC06,black,NV05,11987018556,11987018662,Đã render
-TOC07,Meshes/No_textured_male_hair_ESFM (2)Accessory,NV05,13947623093,13947691674,Đã render
-TOC08,Hair4Accessory,NV05,14282092789,14282028098,Đã render
-TOC09,Accessory (Strand3.110_NurbsPath.061Accessory),NV05,15373490502,15373490684,Đã render
-TOC10,Accessory (Anime Wavy Hair),NV06,15760975565,12824499088,Đã render
-TOC11,MessyHairstyleAccessory,NV07,7259065617,7104179851,Đã render
-TOC12,MessyHairstyleAccessory,NV10,7259065617,7104179851,Đã render
-TOC13,Accessory (Black Near Hair),NV11,75476953532150,123613114700605,Thiếu mesh
-TOC14,ugc_meshAccessory,NV12,7144423703,7144423755,Thiếu mesh
-TOC15,BrownCharmerHair,NV13,74878559,75976712,Đã render
-TOC16,Accessory (Black Near Hair),NV14,75476953532150,123613114700605,Thiếu mesh
-TOC17,Ultra-Fabulous Hair,NV15,16627529,16627494,Đã render
-TOC18,Pink Hair,NV16,47963332,47942226,Đã render
-TOC19,PopularGirlBlondeHair,NV17,6475278366,6438909619,Đã render
-TOC20,Hair,NV18,5888084745,5871342242,Đã render
-TOC21,Long Hair w/ thin bangs,NV18,6778846999,6599800799,Thiếu mesh
-TOC22,Curtain,NV18,6036074593,5895020708,Đã render
-TOC23,MeshPartAccessory,NV18,12992774161,12992718732,Thiếu mesh
-TOC24,Meshes/猫耳发型黑Accessory,NV18,9180807271,9180807355,Đã render
-TOC25,Cute Curly BangsAccessory,NV18,12959736347,12575371214,Đã render
-TOC26,Pink Hair,NV19,47963332,47942226,Đã render
-TOC27,MESS,NV20,10471777531,6599800799,Thiếu mesh
-TOC28,Rach Hair,NV22,2606312137,2606312162,Đã render
-TOC29,Blue_GirlHair,NV23,365591808,726597776,Đã render
-TOC30,Messy Fluffy Anime Boy Hair (Black),Tóc rời,14958446278,14958343105,Đã render
-TOC31,Black Sk8ter Boy Hair,Tóc rời,6742000035,6741981628,Đã render
-TOC32,AnimeHair,Tóc rời,375815502,377072199,Thiếu texture
-TOC33,Cool Boy Hair,Tóc rời,5644849074,5634134761,Đã render
-TOC34,anime hair boy,Tóc rời,81383043418854,116314889774302,Thiếu mesh
-TOC35,Hair White Boy,Tóc rời,91778806767290,,Thiếu mesh
-TOC36,Messy Fluffy Anime Boy Hair (Black To White),Tóc rời,14958446278,14956318333,Đã render
-TOC37,AnimeHair,Tóc rời,375815502,377072700,Thiếu texture
-TOC38,Anime Cat Girl Hair,Tóc rời,6504250256,,Thiếu mesh
-TOC39,Girl Hair black,Tóc rời,,,Thiếu mesh
+﻿Mã tóc,Tên trong Roblox,Nhân vật,Roblox Mesh ID,Roblox Texture ID,Trạng thái,Mẫu dùng thay thế,File Blender
+TOC01,Hair,NV02,5644849074,5634134761,Gốc,,toc-nam.blend
+TOC02,MessyHairBlue,NV04,76056263,16627494,Gốc,,toc-nam.blend
+TOC03,CoolHairstyleAccessory,NV05,7208831085,7104179851,Gốc,,toc-nam.blend
+TOC04,Black,NV05,9780804536,9780804670,Gốc,,toc-nam.blend
+TOC05,Black,NV05,10395611761,10395611821,Gốc,,toc-nam.blend
+TOC06,black,NV05,11987018556,11987018662,Gốc,,toc-nam.blend
+TOC07,Meshes/No_textured_male_hair_ESFM (2)Accessory,NV05,13947623093,13947691674,Gốc,,toc-nam.blend
+TOC08,Hair4Accessory,NV05,14282092789,14282028098,Gốc,,toc-nam.blend
+TOC09,Accessory (Strand3.110_NurbsPath.061Accessory),NV05,15373490502,15373490684,Gốc,,toc-nam.blend
+TOC10,Accessory (Anime Wavy Hair),NV06,15760975565,12824499088,Gốc,,toc-nu.blend
+TOC11,MessyHairstyleAccessory,NV07,7259065617,7104179851,Gốc,,toc-nam.blend
+TOC12,MessyHairstyleAccessory,NV10,7259065617,7104179851,Gốc,,toc-nam.blend
+TOC13,Accessory (Black Near Hair),NV11,75476953532150,123613114700605,Thay thế,TOC04,toc-nam.blend
+TOC14,ugc_meshAccessory,NV12,7144423703,7144423755,Thay thế,TOC02,toc-nam.blend
+TOC15,BrownCharmerHair,NV13,74878559,75976712,Gốc,,toc-nam.blend
+TOC16,Accessory (Black Near Hair),NV14,75476953532150,123613114700605,Thay thế,TOC04,toc-nam.blend
+TOC17,Ultra-Fabulous Hair,NV15,16627529,16627494,Gốc,,toc-nam.blend
+TOC18,Pink Hair,NV16,47963332,47942226,Gốc,,toc-nu.blend
+TOC19,PopularGirlBlondeHair,NV17,6475278366,6438909619,Gốc,,toc-nu.blend
+TOC20,Hair,NV18,5888084745,5871342242,Gốc,,toc-nu.blend
+TOC21,Long Hair w/ thin bangs,NV18,6778846999,6599800799,Thay thế,TOC19,toc-nu.blend
+TOC22,Curtain,NV18,6036074593,5895020708,Gốc,,toc-nu.blend
+TOC23,MeshPartAccessory,NV18,12992774161,12992718732,Thay thế,TOC22,toc-nu.blend
+TOC24,Meshes/猫耳发型黑Accessory,NV18,9180807271,9180807355,Gốc,,toc-nu.blend
+TOC25,Cute Curly BangsAccessory,NV18,12959736347,12575371214,Gốc,,toc-nu.blend
+TOC26,Pink Hair,NV19,47963332,47942226,Gốc,,toc-nu.blend
+TOC27,MESS,NV20,10471777531,6599800799,Thay thế,TOC19,toc-nu.blend
+TOC28,Rach Hair,NV22,2606312137,2606312162,Gốc,,toc-nu.blend
+TOC29,Blue_GirlHair,NV23,365591808,726597776,Gốc,,toc-nu.blend
+TOC30,Messy Fluffy Anime Boy Hair (Black),Tóc rời,14958446278,14958343105,Gốc,,toc-nam.blend
+TOC31,Black Sk8ter Boy Hair,Tóc rời,6742000035,6741981628,Gốc,,toc-nam.blend
+TOC32,AnimeHair,Tóc rời,375815502,377072199,Ảnh xem trước,,toc-nam.blend
+TOC33,Cool Boy Hair,Tóc rời,5644849074,5634134761,Gốc,,toc-nam.blend
+TOC34,anime hair boy,Tóc rời,81383043418854,116314889774302,Thay thế,TOC11,toc-nam.blend
+TOC35,Hair White Boy,Tóc rời,91778806767290,,Thay thế,TOC03,toc-nam.blend
+TOC36,Messy Fluffy Anime Boy Hair (Black To White),Tóc rời,14958446278,14956318333,Gốc,,toc-nam.blend
+TOC37,AnimeHair,Tóc rời,375815502,377072700,Ảnh xem trước,,toc-nam.blend
+TOC38,Anime Cat Girl Hair,Tóc rời,6504250256,,Thay thế,TOC24,toc-nu.blend
+TOC39,Girl Hair black,Tóc rời,,,Thay thế,TOC20,toc-nu.blend

@@ -1,11 +1,16 @@
 # Place1 · Blender Render
 
-Bảng nhân vật và tóc được dựng từ tệp Roblox `Place1.rbxl`. Dự án Blender có hai scene, **Nhân vật** và **Tóc**. Mesh và texture sử dụng được đã được nhúng vào tệp Blender. Các model trong bảng dùng tư thế tĩnh từ bản lưu.
+## Tải file Blender
 
-- [Tệp Blender](Place1.blend)
-- [Ảnh bảng nhân vật](renders/bang-nhan-vat.png)
-- [Ảnh bảng tóc](renders/bang-toc.png)
-- [Danh mục nhân vật CSV](nhan-vat.csv) · [Danh mục tóc CSV](toc.csv)
+- [Tóc nam · 24 mục](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/place1-blender-render/toc-nam.blend)
+- [Tóc nữ · 15 mục](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/place1-blender-render/toc-nu.blend)
+- [Nhân vật trai · 14 mục](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/place1-blender-render/nhan-vat-trai.blend)
+- [Nhân vật gái · 10 mục](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/place1-blender-render/nhan-vat-gai.blend)
+- [Bộ tổng hợp · 63 mục](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/place1-blender-render/Place1.blend)
+
+Các nhóm dựa trên tên và tạo hình. Mỗi mẫu có một đối tượng Empty mang mã NV hoặc TOC. Chọn đối tượng này trong Outliner để di chuyển cả mẫu. Các nhân vật ở tư thế tĩnh.
+
+Ánh sáng đã được cân lại cho toàn bảng. Một số khuôn mặt, tóc và trang phục dùng ảnh xem trước công khai của Roblox làm texture với độ phân giải thấp hơn. Các chi tiết dựng bổ sung và mã tài nguyên gốc được ghi trong [danh mục nhân vật](nhan-vat.csv) và [danh mục tóc](toc.csv).
 
 ## Bảng nhân vật
 
@@ -42,49 +47,49 @@ Mã NV phân biệt các model trùng tên. Các model để trống tên dùng 
 
 ## Mẫu tóc
 
-Bảng tóc có 29 mục render được hình học, trong đó 2 mục dùng màu thay thế. Trong 10 mục thiếu mesh, một phụ kiện trống ngay trong tệp Roblox. Các ô thiếu mesh giữ mã và tên để có thể bổ sung sau. Một số nhân vật thiếu quần áo, decal mặt hoặc phụ kiện vì tệp Roblox chỉ lưu tham chiếu và máy chủ Roblox không cung cấp các tệp đó khi tải.
+29 mục có mesh gốc, trong đó TOC32 và TOC37 dùng texture từ ảnh xem trước. 10 mục dùng mesh thay thế từ cùng dự án. TOC39 là phụ kiện trống trong bản lưu.
 
-| Mã tóc | Tên trong Roblox | Nhân vật | Roblox Mesh ID | Trạng thái |
-| --- | --- | --- | --- | --- |
-| TOC01 | Hair | NV02 | 5644849074 | Đã render |
-| TOC02 | MessyHairBlue | NV04 | 76056263 | Đã render |
-| TOC03 | CoolHairstyleAccessory | NV05 | 7208831085 | Đã render |
-| TOC04 | Black | NV05 | 9780804536 | Đã render |
-| TOC05 | Black | NV05 | 10395611761 | Đã render |
-| TOC06 | black | NV05 | 11987018556 | Đã render |
-| TOC07 | Meshes/No_textured_male_hair_ESFM (2)Accessory | NV05 | 13947623093 | Đã render |
-| TOC08 | Hair4Accessory | NV05 | 14282092789 | Đã render |
-| TOC09 | Accessory (Strand3.110_NurbsPath.061Accessory) | NV05 | 15373490502 | Đã render |
-| TOC10 | Accessory (Anime Wavy Hair) | NV06 | 15760975565 | Đã render |
-| TOC11 | MessyHairstyleAccessory | NV07 | 7259065617 | Đã render |
-| TOC12 | MessyHairstyleAccessory | NV10 | 7259065617 | Đã render |
-| TOC13 | Accessory (Black Near Hair) | NV11 | 75476953532150 | Thiếu mesh |
-| TOC14 | ugc_meshAccessory | NV12 | 7144423703 | Thiếu mesh |
-| TOC15 | BrownCharmerHair | NV13 | 74878559 | Đã render |
-| TOC16 | Accessory (Black Near Hair) | NV14 | 75476953532150 | Thiếu mesh |
-| TOC17 | Ultra-Fabulous Hair | NV15 | 16627529 | Đã render |
-| TOC18 | Pink Hair | NV16 | 47963332 | Đã render |
-| TOC19 | PopularGirlBlondeHair | NV17 | 6475278366 | Đã render |
-| TOC20 | Hair | NV18 | 5888084745 | Đã render |
-| TOC21 | Long Hair w/ thin bangs | NV18 | 6778846999 | Thiếu mesh |
-| TOC22 | Curtain | NV18 | 6036074593 | Đã render |
-| TOC23 | MeshPartAccessory | NV18 | 12992774161 | Thiếu mesh |
-| TOC24 | Meshes/猫耳发型黑Accessory | NV18 | 9180807271 | Đã render |
-| TOC25 | Cute Curly BangsAccessory | NV18 | 12959736347 | Đã render |
-| TOC26 | Pink Hair | NV19 | 47963332 | Đã render |
-| TOC27 | MESS | NV20 | 10471777531 | Thiếu mesh |
-| TOC28 | Rach Hair | NV22 | 2606312137 | Đã render |
-| TOC29 | Blue_GirlHair | NV23 | 365591808 | Đã render |
-| TOC30 | Messy Fluffy Anime Boy Hair (Black) | Tóc rời | 14958446278 | Đã render |
-| TOC31 | Black Sk8ter Boy Hair | Tóc rời | 6742000035 | Đã render |
-| TOC32 | AnimeHair | Tóc rời | 375815502 | Thiếu texture |
-| TOC33 | Cool Boy Hair | Tóc rời | 5644849074 | Đã render |
-| TOC34 | anime hair boy | Tóc rời | 81383043418854 | Thiếu mesh |
-| TOC35 | Hair White Boy | Tóc rời | 91778806767290 | Thiếu mesh |
-| TOC36 | Messy Fluffy Anime Boy Hair (Black To White) | Tóc rời | 14958446278 | Đã render |
-| TOC37 | AnimeHair | Tóc rời | 375815502 | Thiếu texture |
-| TOC38 | Anime Cat Girl Hair | Tóc rời | 6504250256 | Thiếu mesh |
-| TOC39 | Girl Hair black | Tóc rời | — | Thiếu mesh |
+| Mã | Tên trong Roblox | Nhân vật | Mesh gốc | Trạng thái | Mẫu thay thế |
+| --- | --- | --- | --- | --- | --- |
+| TOC01 | Hair | NV02 | 5644849074 | Gốc | — |
+| TOC02 | MessyHairBlue | NV04 | 76056263 | Gốc | — |
+| TOC03 | CoolHairstyleAccessory | NV05 | 7208831085 | Gốc | — |
+| TOC04 | Black | NV05 | 9780804536 | Gốc | — |
+| TOC05 | Black | NV05 | 10395611761 | Gốc | — |
+| TOC06 | black | NV05 | 11987018556 | Gốc | — |
+| TOC07 | Meshes/No_textured_male_hair_ESFM (2)Accessory | NV05 | 13947623093 | Gốc | — |
+| TOC08 | Hair4Accessory | NV05 | 14282092789 | Gốc | — |
+| TOC09 | Accessory (Strand3.110_NurbsPath.061Accessory) | NV05 | 15373490502 | Gốc | — |
+| TOC10 | Accessory (Anime Wavy Hair) | NV06 | 15760975565 | Gốc | — |
+| TOC11 | MessyHairstyleAccessory | NV07 | 7259065617 | Gốc | — |
+| TOC12 | MessyHairstyleAccessory | NV10 | 7259065617 | Gốc | — |
+| TOC13 | Accessory (Black Near Hair) | NV11 | 75476953532150 | Thay thế | TOC04 |
+| TOC14 | ugc_meshAccessory | NV12 | 7144423703 | Thay thế | TOC02 |
+| TOC15 | BrownCharmerHair | NV13 | 74878559 | Gốc | — |
+| TOC16 | Accessory (Black Near Hair) | NV14 | 75476953532150 | Thay thế | TOC04 |
+| TOC17 | Ultra-Fabulous Hair | NV15 | 16627529 | Gốc | — |
+| TOC18 | Pink Hair | NV16 | 47963332 | Gốc | — |
+| TOC19 | PopularGirlBlondeHair | NV17 | 6475278366 | Gốc | — |
+| TOC20 | Hair | NV18 | 5888084745 | Gốc | — |
+| TOC21 | Long Hair w/ thin bangs | NV18 | 6778846999 | Thay thế | TOC19 |
+| TOC22 | Curtain | NV18 | 6036074593 | Gốc | — |
+| TOC23 | MeshPartAccessory | NV18 | 12992774161 | Thay thế | TOC22 |
+| TOC24 | Meshes/猫耳发型黑Accessory | NV18 | 9180807271 | Gốc | — |
+| TOC25 | Cute Curly BangsAccessory | NV18 | 12959736347 | Gốc | — |
+| TOC26 | Pink Hair | NV19 | 47963332 | Gốc | — |
+| TOC27 | MESS | NV20 | 10471777531 | Thay thế | TOC19 |
+| TOC28 | Rach Hair | NV22 | 2606312137 | Gốc | — |
+| TOC29 | Blue_GirlHair | NV23 | 365591808 | Gốc | — |
+| TOC30 | Messy Fluffy Anime Boy Hair (Black) | Tóc rời | 14958446278 | Gốc | — |
+| TOC31 | Black Sk8ter Boy Hair | Tóc rời | 6742000035 | Gốc | — |
+| TOC32 | AnimeHair | Tóc rời | 375815502 | Ảnh xem trước | — |
+| TOC33 | Cool Boy Hair | Tóc rời | 5644849074 | Gốc | — |
+| TOC34 | anime hair boy | Tóc rời | 81383043418854 | Thay thế | TOC11 |
+| TOC35 | Hair White Boy | Tóc rời | 91778806767290 | Thay thế | TOC03 |
+| TOC36 | Messy Fluffy Anime Boy Hair (Black To White) | Tóc rời | 14958446278 | Gốc | — |
+| TOC37 | AnimeHair | Tóc rời | 375815502 | Ảnh xem trước | — |
+| TOC38 | Anime Cat Girl Hair | Tóc rời | 6504250256 | Thay thế | TOC24 |
+| TOC39 | Girl Hair black | Tóc rời | — | Thay thế | TOC20 |
 
 ![Bảng mẫu tóc](renders/bang-toc.png)
 
