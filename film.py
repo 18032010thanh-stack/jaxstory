@@ -29,10 +29,10 @@ for i,(line,n) in enumerate(zip(lines,beats),1):
   caption=' '.join(g)
   size=53
   while font(size).getlength(caption)>633:size-=2
-  d.text((W/2,986),caption,font(size),fill='#ffde46' if any(v in caption.lower() for v in ('ngoại','màu vàng','ký ức','nam','mười hai')) else 'white',stroke_width=6,stroke_fill='#110e20',anchor='mm')
+  d.text((W/2,986),caption,font=font(size),fill='#ffde46' if any(v in caption.lower() for v in ('ngoại','màu vàng','ký ức','nam','mười hai')) else 'white',stroke_width=6,stroke_fill='#110e20',anchor='mm')
   if i==1:
    d.rounded_rectangle((215,109,505,181),18,'#bf3039')
-   d.text((360,145),'HẺM 17',font(46),anchor='mm')
+   d.text((360,145),'HẺM 17',font=font(46),anchor='mm')
   if i==34 and j>n-24:im=Image.blend(im,Image.new('RGB',im.size,'#161127'),smooth((j-n+24)/23))
   proc.stdin.write(im.tobytes())
 proc.stdin.close();assert proc.wait()==0

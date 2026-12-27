@@ -22,6 +22,7 @@ void main(){
 }""",fragment_shader="""#version 330
 uniform sampler2D art;
 uniform float day;
+uniform vec4 feet;
 in vec3 N,P,C;
 in vec2 uv;
 flat in float tag;
@@ -36,6 +37,12 @@ void main(){
  float key=max(0.,dot(N,normalize(vec3(-.55,.85,.65))));
  vec3 lighting=mix(vec3(.49,.55,.79),vec3(.78,.75,.74),day)+key*vec3(.39,.34,.24);
  lighting+=vec3(.58,.32,.09)*max(0.,1.-distance(P,vec3(1.,3.2,1.))/4.);
+ lighting*=mix(vec3(.72,.79,1.),vec3(.935,.95,.99),day);
+ if(P.y<.01 && N.y>.9){
+ vec2 a=(P.xz-feet.xy)*vec2(.97,1.7);
+ vec2 b=(P.xz-feet.zw)*vec2(.97,1.7);
+ lighting*=.52+.48*smoothstep(0.,1.25,min(length(a),length(b)));
+ }
  vec3 rgb=C.r<0.?base:base*lighting;
  rgb=mix(rgb,mix(vec3(.12,.16,.38),vec3(.99,.82,.66),day),smoothstep(6.,32.,-P.z)*.88);
  vec2 q=gl_FragCoord.xy/vec2(720,1280)-.5;
@@ -100,7 +107,7 @@ def face(e,gaze,talk):
 def T(x=0,y=0,z=0,Y=0,X=0,Z=0):
  a,b=cos(Y),sin(Y);c,d=cos(X),sin(X);e,f=cos(Z),sin(Z)
  return np.array([[a*e+b*d*f,-a*f+b*d*e,b*c,x],[c*f,c*e,-d,y],[-b*e+a*d*f,b*f+a*d*e,a*c,z],[0,0,0,1.]])
-I=T();boxes=[]
+I=T();boxes=[];shadows=[]
 @lru_cache(None)
 def rgb(c):return [int(c[i:i+2],16)/255 for i in (0,2,4)]
 def B(m,x,y,z,w,h,l,col,tag=0,Y=0,X=0,Z=0):
@@ -112,6 +119,7 @@ def draw(eye,to,day,zoom=1):
  view=I.copy();view[:3,:3]=[x,y,z];view[:3,3]=-view[:3,:3]@eye
  proj=np.array([[3.1*zoom,0,0,0],[0,3.1*zoom*W/H,0,0],[0,0,-1.002,-.1],[0,0,-1,0]])
  p['camera'].write(np.float32((proj@view).T).tobytes());p['day'].value=float(day)
+ p["feet"].value=tuple(v for pair in (shadows+[(90,90)]*2)[:2] for v in pair);shadows.clear()
  buf.clear(.075+.48*day,.11+.68*day,.28+.66*day)
  inst.write(np.float32(boxes));vao.render(instances=len(boxes))
  boxes.clear()

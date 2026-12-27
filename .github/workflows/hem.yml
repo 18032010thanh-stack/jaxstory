@@ -33,8 +33,20 @@ jobs:
       - run: |
           source env/bin/activate
           python -u film.py
+          split -b 21M out/Hem-17.mp4 part
       - uses: actions/upload-artifact@v4
         with:
           name: hem
-          path: out/
+          path: partaa
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('partab') != ''
+        with:
+          name: hem2
+          path: partab
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master
+          path: out/Hem-17.mp4
           retention-days: 2

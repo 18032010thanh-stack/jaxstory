@@ -3,6 +3,7 @@ def smooth(u):
  u=max(0,min(1,u));return u*u*(3-2*u)
 def person(who,x,z,yaw,look,e,t,arms=(0,0),walk=0,y=0,pitch=0,talk=False,lean=0,chalk=False):
  old=who=='o';helper=who=='h';s=1.14 if old else 1.24 if helper else 1
+ shadows.append((x,z))
  m=T(x,y+abs(walk)*.065,z,yaw);m[:3,:3]*=s
  shirt='14a398' if old else 'ff691b' if helper else 'eb473a'
  skin='ffc08a' if not old else 'ebb17f'
@@ -31,6 +32,7 @@ def person(who,x,z,yaw,look,e,t,arms=(0,0),walk=0,y=0,pitch=0,talk=False,lean=0,
  for k in (-1,1):
   B(h,k*.595,.29,-.13,.2,.54,.96,hair)
   B(h,k*.64,-.086,0,.16,.275,.23,skin)
+ B(h,0,.13,-.489,1.31,.86,.2,hair)
  if helper:
   B(h,0,.61,0,1.48,.49,1.28,'ff9a16')
   B(h,0,.413,.095,1.57,.113,1.49,'ffb722')
@@ -63,8 +65,8 @@ def house(m,color='11aabc',wall='ffc572',number='17',sign='BÁNH BÒ',detail=Tru
   B(m,k*2.4,3.29,.57,.36,.55,.35,'ff4626')
   B(m,k*2.4,3.3,.57,.38,.09,.36,'ffd962')
   B(m,k*2.4,2.91,.57,.052,.25,.06,'ffa039')
-  B(m,k*2.2,.33,.73,.72,.61,.7,'b14937')
-  for j in range(5):B(m,k*2.2+.14*(j-2),.88,.71,.22,.84+.34*cos(j),.25,['469852','779c37'][j%2],Z=(2-j)*.44)
+  B(m,k*2.53,.33,.73,.72,.61,.7,'b14937')
+  for j in range(5):B(m,k*2.53+.11*(j-2),.88,.71,.22,.84+.34*cos(j),.25,['469852','779c37'][j%2],Z=(2-j)*.44)
 def street(t,day,up,color):
  B(I,0,-.19,2,45,.35,22,'756a80')
  for j in range(-6,7):
@@ -97,15 +99,15 @@ def shot(i,u,t):
  elif i in (5,6,7,26,27,28,29,30,31,32):
   hug=i in (26,30,31)
   f=q if i==30 else 1 if hug else 0
-  x=1.04-.405*f
+  x=1.04-.225*f
   a=1.3+.16*f
   e={5:'smile',6:'doubt',7:'grin',26:'sleep',27:'smile' if u<.38 else 'worry',28:'sad',29:'sad' if u<.25 else 'smile',30:'cry',31:'joy',32:'happy'}[i]
   oe={5:'smile',6:'doubt',7:'joy',26:'sleep',27:'think',28:'worry',29:'shock',30:'smile' if q<.61 else 'joy',31:'joy',32:'smile'}[i]
   arm=1.15+.27*b if i==29 else 1.44*f if hug else b if i in (6,32) else 0
   measure=2.18*smooth(u*3) if i==5 else 1.36*f if hug else 1.05*b if i==7 else 0
-  person('n',-x,1.62,a-.44*(1-f),.06*(1-f)-.34*f,e,t,(arm*.95,arm),w*.32*b if i==30 else 0,pitch=-.22+.07*sin(t*5),talk=i in (6,29,32),chalk=i==29)
-  person('o',x,1.62,-a+.4*(1-f),-.06*(1-f)+.34*f,oe,t,(measure,measure*.94),pitch=.17+.09*sin(t*4),talk=i in (7,28,31),lean=.06*f,chalk=i==5)
-  if i in (6,29):eye=(.42,2.06,4.79-.48*q);target=(-.82,1.86,1.62)
+  person('n',-x,1.62+.16*f,a-.44*(1-f),.06*(1-f)-.58*f,e,t,(arm*.95,arm),w*.32*b if i==30 else 0,pitch=-.22+.07*sin(t*5),talk=i in (6,29,32),chalk=i==29)
+  person('o',x,1.62-.16*f,-a+.4*(1-f),-.06*(1-f)+.58*f,oe,t,(measure,measure*.94),pitch=.17+.09*sin(t*4),talk=i in (7,28,31),lean=-.034*f,chalk=i==5)
+  if i in (6,29):eye=(.42,2.06,5.29-.46*q);target=(-.82,1.86,1.62)
   if i in (7,28):eye=(-.42,2.02,5.2-.78*q);target=(.92,2.12,1.62)
   if i==27:eye=(-1.4+q,2.65,7.7-q)
   if hug:eye=((-2.3 if i==26 else 2.3)*(1-1.6*q),2.7-.98*q,6.6-.48*q);target=(0,1.69,1.62)
@@ -148,10 +150,10 @@ def shot(i,u,t):
    eye=(1,3.3,9-3*q);target=(-1.2,1.8,2)
   elif i==25:
    person('n',0,1.61,-.49,-.27,'sad' if u<.45 else 'cry',t,pitch=.32*q)
-   eye=(-1.75+q,2.07,4.26-.65*q);target=(0,2.01,1.61)
+   eye=(-1.75+q,2.07,4.86-.55*q);target=(0,2.01,1.61)
   else:
    y=2.06-.43*q if i==23 else 1.47-.64*q
-   eye=(-1.29-.21*q,y,3.16-.22*q);target=(-1.46,y,.6)
+   eye=(-1.29-.21*q,y,3.26-.22*q);target=(-1.46,y,.6)
  else:
   person('o',.93,1.47,-.92,-.27,'joy',t,(b,1.2*b))
   person('n',-.89,1.47,.8,.38,'grin',t,(1.04*b,1.3*b),pitch=-.21)
