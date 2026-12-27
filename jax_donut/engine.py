@@ -47,7 +47,7 @@ void main(){
  vec4 t=texture(tex,uv);
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
- if(kind==1.){f=vec4(c,1);return;}
+ if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
  if(kind>=4.){
   vec3 ray=reflect(-v,n);
   float k=ray.y+.45*ray.x;
@@ -101,7 +101,7 @@ void main(){
  float contact=.84+.16*smoothstep(0.,.68,P.y);
  vec3 rgb=c*(amb+vec3(.412,.367,.29)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
  rgb+=vec3(1.,.95,.87)*h*shade*(kind==2.?.038:.15)+rim*vec3(.087,.106,.136);
- f=vec4(rgb,1);
+ f=vec4(rgb*vec3(.89,.87,.88),1);
 }'''
 prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
 dp=ctx.program(vertex_shader='''#version 330
