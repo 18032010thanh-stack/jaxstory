@@ -1,0 +1,27 @@
+name: JAX flooded town test
+on:
+  push:
+    branches: [studio/viet-story]
+    paths:
+      - jax_donut/town/**
+      - .github/workflows/town.yml
+permissions:
+  contents: read
+jobs:
+  wide-shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: jax_donut/town
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town
+          path: jax_donut/town/out/
+          if-no-files-found: error
