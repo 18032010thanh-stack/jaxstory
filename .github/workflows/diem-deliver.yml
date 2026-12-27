@@ -1,0 +1,31 @@
+name: Deliver checked Diem V1
+on:
+  push:
+    branches: [viet/diem-doi-tien]
+    paths: ['.github/workflows/diem-deliver.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52090083046
+          name: JAX-Diem
+          path: release
+      - name: Verify exact reviewed MP4
+        run: echo 'ed1dd19770dad63ef32957bb74fdf1663e56733c934902502530450f193188c3  release/JAX-Diem-doi-tien.mp4' | sha256sum -c
+      - uses: ./.github/actions/deliver-diem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          source: 7c3df9110f75bdfb58df72c2c6b73606069db1fd
+          tag: jax-diem-doi-tien-v1
+          full: 'true'

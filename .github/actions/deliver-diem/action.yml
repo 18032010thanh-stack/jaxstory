@@ -1,0 +1,36 @@
+name: Deliver Vietnamese master
+description: Attach the verified MP4 and GIFs to a versioned GitHub Release
+inputs:
+  tag:
+    description: Unique release name
+    required: true
+  source:
+    description: Git commit used to build the video
+    required: true
+  full:
+    description: Generate a full silent GIF for this delivery
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: release
+      env:
+        TAG: ${{ inputs.tag }}
+        SOURCE: ${{ inputs.source }}
+        FULL: ${{ inputs.full }}
+      run: |
+        set -euo pipefail
+        python -m venv ../gif-env
+        ../gif-env/bin/pip install -q imageio-ffmpeg
+        ff=$(../gif-env/bin/python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')
+        movie=JAX-Diem-doi-tien.mp4
+        "$ff" -v error -ss 3.55 -t 7.5 -i "$movie" -filter_complex "fps=12,scale=270:480:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=4" -an -loop 0 Xem-nhanh.gif
+        files=("$movie" Xem-nhanh.gif)
+        if [[ "$FULL" == true ]]; then
+          "$ff" -v error -i "$movie" -filter_complex "fps=8,scale=180:320:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=4" -an -loop 0 Diem-doi-tien.gif
+          files+=(Diem-doi-tien.gif)
+        fi
+        gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --title "JAX Shorts · Điểm đổi tiền · ${TAG##*-}" --notes "Bản dọc 720 × 1280, 30 fps. MP4 có tiếng Việt và phụ đề. GIF không có âm thanh." --latest=false "${files[@]}"
+        gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name,.size,.digest,.url]'
+        sha256sum "${files[@]}"

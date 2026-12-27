@@ -2,6 +2,9 @@ name: Diem doi tien
 on:
   push:
     branches: [viet/diem-doi-tien]
+    paths:
+      - 'jax_donut/**'
+      - 'studio/library/characters/**'
 permissions:
   contents: read
   actions: read
@@ -101,3 +104,24 @@ jobs:
           name: JAX-Diem
           path: jax_donut/release/
           retention-days: 14
+  publish:
+    needs: master
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: JAX-Diem
+          path: release
+      - uses: ./.github/actions/deliver-diem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          source: ${{ github.sha }}
+          tag: jax-diem-doi-tien-${{ github.run_id }}
