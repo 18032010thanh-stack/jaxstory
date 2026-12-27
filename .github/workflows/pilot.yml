@@ -78,7 +78,7 @@ jobs:
         run: |
           set -eu
           mkdir -p pilot/takes
-          for pair in 52040067868:table-read 52040449544:offer 52040508360:snap 52040508360:pull; do
+          for pair in 52040685250:grief; do
             gh run download "${pair%:*}" -n "${pair#*:}" -D pilot/takes
           done
           rm -rf pilot/takes/pilot
