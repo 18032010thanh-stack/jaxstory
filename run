@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+blender -b -t 4 --python-exit-code 1 -P scripts/stage.py -- "$@"

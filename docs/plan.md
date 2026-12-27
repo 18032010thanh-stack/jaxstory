@@ -1,5 +1,5 @@
 # JAX STORYTIME • Bố bị giật dây
-Bản đề xuất để duyệt câu chuyện và cách sản xuất. Dùng Bố V4 tóc đen, Jax kể ngôi thứ nhất, tiếng Anh, khung ngang 16:9. Các mốc dưới là thời gian nguồn 14 phút 47 giây, chưa phải độ dài bản dựng. Mục tiêu bản Jax khoảng 11–12 phút, chốt theo bản đọc thử. Giữ kết mở. Tách khỏi loạt Shorts và lịch EP17.
+Khung chuyển thể đã duyệt để thử bằng ảnh tĩnh. Dùng Bố V4 tóc đen, Jax kể ngôi thứ nhất, tiếng Anh, khung ngang 16:9. Các mốc dưới là thời gian nguồn 14 phút 47 giây, chưa phải độ dài bản dựng. Mục tiêu bản Jax khoảng 11–12 phút, chốt theo bản đọc thử. Giữ kết mở. Tách khỏi loạt Shorts và lịch EP17.
 
 ## Kịch bản phân cảnh
 Mỗi đoạn ghi hành động, điểm cắt và câu thoại mẫu mới. Các câu của Jax được ghi bằng tiếng Anh để đọc thử. Bố giao tiếp bằng bảng, nét mặt và tiếng gầm.
@@ -56,7 +56,13 @@ Thứ tự ưu tiên dựa trên thứ dễ làm hỏng cảnh nhất. Kiểm k�
 - Hồ và căn cứ. [Animated Fish](https://quaternius.com/packs/animatedfish.html), [Modular Sci-Fi Megakit](https://quaternius.com/packs/modularscifimegakit.html), “vault hatch”, “crab”, “control room”, “glass dome”. Dùng ba cao độ mặt hồ và gợn nước thay mô phỏng chất lỏng. Băng chuyền lặp đoạn giữa, cuộn vạch theo bước chân. Dùng màn hình phát lại cảnh đã xuất ở phòng thật.
 - Chỉ tạo riêng sau khi thiếu asset phù hợp. Dây điều khiển bám vào khớp, hiệu ứng đứt, điểm nắm, tường thủng, phồng cơ và các biểu cảm. Đám đông dùng nhóm gần có hành động rõ, nhân bản lệch thời điểm cho hậu cảnh.
 
-## Tình trạng
+## Tình trạng lúc lập kế hoạch
 Đã đọc toàn bộ SRT, xem mẫu hình theo thời gian và nghe các đoạn chọn lọc. Mốc 03:00–03:10 có tiếng vút, lời nhấn một cú đấm và hàng xóm vẫy tay. 07:08–07:27 có giọng em bé cực trầm. 11:21–11:35 nối dây từ bố tới bàn tay kẻ điều khiển. 13:22–13:32 chuyển nhịp đòn sang nước mắt. Lời thoại và các chi tiết gài thêm trong bản này là đề xuất chuyển thể, chưa thu âm. Chưa sản xuất video.
 
 28 GLB Kenney và 6 bản màu trong kit đã đối chiếu mã Git theo manifest.json. Chưa thử nhập hoặc kiểm tra ngoại hình từng mẫu. Giữ nguyên cấu trúc thư mục. Kho nguồn xác nhận CC0 trong Kenney-source.md. Các bộ Quaternius chỉ mới kiểm tra trang và giấy phép CC0, chưa tải hoặc kiểm chứng rig. Không kèm nhạc hay âm thanh video nguồn.
+
+## Bản thử 01 trên studio/jax-storytime
+
+- Xem 16 ảnh trong [README](../README.md). Thư mục scenes có 9 cảnh Blender. Dùng assets/cast/Dad-V4.blend để chỉnh rig bố gốc. Trong cảnh có bố, thuộc tính Face của DAD | R6 có thêm các giá trị 6 (bị điều khiển), 7 (gầm) và 8 (khóc).
+- Thư viện Kenney hiện có 39 mô hình GLB và 10 tệp PNG. Khi nguồn Quaternius giới hạn tải, nhóm chuyển sang ghép robot từ linh kiện Kenney và hình khối dựng riêng. Echo đang hiện nguyên hình để kiểm tra thiết kế.
+- Ảnh thử cho biết vị trí và hướng nhìn. Cần kiểm tra lại tiếp xúc khi chuyển động, nhất là khi bố rút tay và cúi nghe tim. Ảnh hai tầng đặt cạnh nhau chỉ để kiểm tra mạch truyện. Chưa dựng phim hoặc thu thoại.
