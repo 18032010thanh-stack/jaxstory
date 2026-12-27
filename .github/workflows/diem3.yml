@@ -30,3 +30,62 @@ jobs:
           name: frames
           path: jax_donut/views/*.jpg
           retention-days: 3
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - working-directory: jax_donut
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q moderngl numpy pillow opencv-python-headless imageio-ffmpeg
+          python render3.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.part }}
+          path: jax_donut/views/p*.mp4
+          retention-days: 2
+  master:
+    env:
+      GH_TOKEN: ${{ github.token }}
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          merge-multiple: true
+          path: jax_donut/views
+      - working-directory: jax_donut
+        run: |
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q pillow opencv-python-headless imageio-ffmpeg
+          gh release download jax-diem-doi-tien-v2 -p JAX-Diem-doi-tien-V2.mp4
+          echo "c0e78072d91d96060c3485383f36b3950c5a8c78bacfdb7bc93c4c3fcd88fac3  JAX-Diem-doi-tien-V2.mp4" | sha256sum -c
+          python join3.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JAX-Diem
+          path: jax_donut/release/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-v3
+          path: |
+            jax_donut/release/Review.jpg
+            jax_donut/release/Xem-nhanh.gif
+          retention-days: 3

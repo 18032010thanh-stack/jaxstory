@@ -71,11 +71,17 @@ def intro(f):
         star(n,x,d+z,-x*4,'smile happy',t+.33*j,f/111,walk=.97,held='10 VĂN' if j in (0,3) else '',side=-1,raiseby=1.34,look=-x*3)
     if f<73:
         a=step(f,19,36)
-        star('jax',.97,z,-8-3*a,'smile wow cool wink',t,f/73,walk=.94*(1-a),held='10 VĂN',side=-1,raiseby=.23+1.06*a,look=-14+33*step(f,54,69),gesture=.44*a)
+        if f<27:
+            star('jax',.97,z,-8,'smile wow',t,f/73,walk=.95,held='10 VĂN',side=-1,raiseby=.23+1.06*a)
+        else:
+            m=T(1.18,3.04,z)@Y(-15)
+            a=arm(m,-1,109+9*sin(t*5),-16)
+            perform('jax',m,f,'wow' if f<50 else 'smile',-19+24*step(f,52,66),-3,(a,arm(m,1,18+18*sin(t*3))),-4)
+            sheet(T(*(palm(a)+V(.12,.43,.41)))@Y(-15)@Z(6*sin(t*6))@S(.94),'10 VĂN')
         if f<27:
             e=step(f,0,7)
             camera((-.49,3.36,z-.24),10.56-1.03*e-1.91*f/27,-8+10*e,2,-27*(1-e),lens=.87)
-        else:shot(f,27,72,(.27,3.99,z+.83,5.51,-33,-12),(.34,4.32,z+.87,4.17,-16,-11),2,.8)
+        else:shot(f,27,72,(.03,3.98,z+.83,5.52,-24,-12),(.15,4.35,z+.87,4.39,-14,-11),2,.8)
     else:
         # The exchange rate belongs to a real roadside fruit stall.
         counter('8e432b',2.01,2.1,9.7)
@@ -94,7 +100,7 @@ def escort(f):
         return
     street();z=-6+2.85*t
     fan=step(f,381,407)
-    h,p=star('rosa',0,z,8-15*fan,'smile cool wink',t,t/5,gesture=1.07,walk=.85,look=-13+18*fan)
+    h,p=star('rosa',0,z,8-15*fan,'smile cool wink',t,t/5,gesture=1.26,walk=.85,look=-13+18*fan)
     for j in range(5):
         sheet(p[-1]@T(1.1,-.31,.72+j*.024)@Z((2-j)*20*fan)@T(0,.81,0)@S(.79),'10 VĂN')
     for s,n in [(-1,'theo'),(1,'ben')]:
@@ -193,14 +199,14 @@ def salon(f,t,u):
         block(4.23*s,2.58,-3.85,4.57,.31,1.1,'9b453b')
         for j in range(4):cyl(T(4.2*s+j*.42,3.1,-3.69),.33,.77,.32,['219dab','f383a4','ffdb85','ffffff'][j])
     q=step(u,.28,.71)
-    star('dad',-2.24,0,6+37*q,'smile wow panic',t,u,seat=True,look=39*step(u,.13,.39),down=13*q,gesture=.41*q)
+    star('dad',-2.24,0,6+22*q,'smile wow panic',t,u,seat=True,look=39*step(u,.13,.39),down=13*q,gesture=.41*q)
     box(T(-2.23,2.56,.73)@Y(11+24*q)@X(14),2.13,1.97,.082,'e4f2f5')
     star('tu',2.1,0,-15-19*q,'smile laugh',t,u,held='10 VĂN dad',side=-1,look=-13,seat=True,tilt=6*sin(t*12)*q)
     _,hand=star('boss',-1.1,-2.17,-20,'cool happy',t,u,gesture=1.1,look=29*q)
     for side in [-1,1]:box(hand[-1]@T(.05,.31,.36)@Z(side*(13+10*sin(t*19))),.1,.89,.13,'a3c0c7')
     if u<.33:shot(f,1666,1710,(.91,3.81,1,4.29,-8,8),(.9,3.74,1,3.51,6,3))
     elif u<.72:shot(f,1710,1763,(.15,3.41,0,10.22,-18,4),(0,3.64,.41,9.5,6,9))
-    else:shot(f,1763,1800,(-2.29,4.14,0,3.82,26,1),(-2.29,4.14,0,2.52,38,0),-3)
+    else:shot(f,1763,1800,(-2.29,4.14,0,3.82,26,1),(-2.29,4.14,0,3.19,44,0),-3)
 
 def loaf(f):
     # Punchline: a jacket button escapes after the second sandwich.
@@ -214,9 +220,9 @@ def loaf(f):
     for hand in [a,b]:prop(T(*(palm(hand)+V(0,.23,.42)))@S(.82),'bread')
     p=step(f,1999,2023)
     y=2.72+p*6.34-1.8*step(f,2033,2046)
-    n=T(.17+.35*p,y,.56+p*1.6)@X(90+p*320)@Z(30*p)
-    cyl(n,.29+.27*p,.096,.29+.27*p,'fff1ab')
-    for j in [-1,1]:cyl(n@T(j*.068,.055,0),.056,.03,.056,'843a28')
+    n=T(.17+.35*p,y,.56+p*1.6)@X(90+p*337)@Z(30*p)
+    cyl(n,.29+.59*p,.14,.29+.59*p,'ff4c64')
+    for j in [-1,1]:cyl(n@T(j*(.068+.082*p),.081,0),.056+.1*p,.03,.056+.1*p,'843a28')
     for j in range(9):
         h=j*2*pi/9
         if 0<p<1:ball(T(.17+1.52*cos(h)*p,y+1.32*sin(h)*p,1+1.66*p),.15,.12,.12,'ffda47' if j%2 else 'fffbdb')
@@ -280,7 +286,11 @@ def rest(f):
     elif i==14:salon(f,t,u)
     elif i==15:old(.5)
     elif i==16:
-        if f<1973:old(.25)
+        if f<1973:
+            outlet('bread')
+            z=-2.43+4.76*step(f,1914,1972)
+            star('tu',0,z,14-29*step(f,1914,1972),'cool shut',t,u,walk=1.18,gesture=.28)
+            shot(f,1914,1972,(.11,3.21,z,7.72,19,-4),(0,3.75,z,5.99,-6,-7))
         else:loaf(f)
     elif i==17:old(.46)
     elif i==18:
@@ -298,8 +308,7 @@ def rest(f):
         camera((0,3.26,1.32),11.49,8,19,lens=.71)
     elif i in [22,23]:
         old(.52)
-        if i==22:
-            duck(T(-1.61,3.16,-.48)@Y(19)@S(.84))
+
     elif i in [24,25]:
         if f<2947:takes.boba(round((f-2857)*111/90))
         elif f<2985:takes.boba(round(201+(f-2947)*53/38))
@@ -316,7 +325,9 @@ def rest(f):
                 star(n,-5.8+3.84*k,-1.27+sin(k),35-22*k,'happy laugh',t,u,gesture=.84,tilt=8*sin(t*10+k))
             shot(f,3242,3275,(-5.68,4.13,-1,4.52,-11,-5),(5.73,4.12,-1,4.57,12,1))
     elif i==28:old(.72)
-    elif i==29:old(.44)
+    elif i==29:
+        old(.44)
+        camera((-.57,4.01,.48),5.28,8+11*u,8,lens=.66)
     elif i==30:old()
     else:finish(f,i,t,u,old)
 
@@ -371,8 +382,10 @@ v2.hallway=class3
 def finish(f,i,t,u,old):
     if i==31:
         if f<3592:
-            street()
-            star('jax',0,-2.51+6*u,17,'sad panic',t,u,walk=1.29,held='essay',side=-1,gesture=.87)
+            sky(True);ground('60658a')
+            for s in (-1,1):
+                for k in range(4):facade(T(s*10.5,0,-k*12)@Y(-s*90),2*k+s)
+            star('jax',0,-2.51+6*u,17,'sad panic',t,u,walk=1.29,held='essay',side=-1,gesture=.87,raiseby=.62)
             camera((0,3.21,-1.69+6*u),6.63,13,-4,lens=.82)
         else:
             v2.story(i,t,(f-3592)/47,.54)
@@ -386,7 +399,7 @@ def finish(f,i,t,u,old):
         p=step(f,3721,3749)
         star('dad',2.2,-2.37,155-81*p,'sad panic',t,u,look=-43*p,fold=True)
         star('rosa',-2.48,-1.34,48,'cool',t,u,gesture=.91,look=22)
-        shot(f,3711,3750,(1.83,3.49,-1.6,6.84,-17,13),(2.19,4.25,-2.11,4.73,-27,3))
+        shot(f,3711,3750,(1.83,3.49,-1.6,6.84,-17,13),(2.19,4.25,-2.11,4.73,-4,3))
     elif i==34:
         if f<3830:
             box(T(0,3.77,2.2),9,9,.22,'cd9b65','wood',2)
@@ -403,8 +416,8 @@ def finish(f,i,t,u,old):
         else:
             home('class')
             n='mom' if f<3927 else 'dad'
-            star(n,0,0,8,'happy' if n=='mom' else 'sad',t,u,held='10 VĂN' if n=='mom' else '2 TOÁN',side=-1,raiseby=1.17)
-            camera((-.61,4.1,.65),4.74,-11,3,lens=.61)
+            star(n,0,0,8,'happy' if n=='mom' else 'sad',t,u,held='10 VĂN' if n=='mom' else '2 TOÁN',side=-1,raiseby=1.02)
+            camera((-.61,4.1,.65),4.95,12,3,lens=.61)
     elif i==35:old(.5)
     elif i==36:
         campus(False)
@@ -443,7 +456,7 @@ def finish(f,i,t,u,old):
                 b=T(-1.68,2.77+k*.389,2.58)@Y(k*5)
                 box(b,2.46,.38,1.56,['125475','e45c28','299b67'][k])
                 label(b@T(0,0,.79),2.28,.28,title,'fff6dd','14304c')
-            shot(f,4748,4803,(-.23,3.84,1.31,5.74,-9,6),(-.54,3.55,1.41,4.56,14,4))
+            shot(f,4748,4803,(-.23,3.84,1.31,5.74,-9,6),(-.94,3.55,1.41,5.86,5,4))
     elif i==45:old(.36)
     elif i==46:
         if f<4947:runway(f)
