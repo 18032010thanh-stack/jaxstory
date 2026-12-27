@@ -76,3 +76,71 @@ jobs:
           name: frames
           path: jax_donut/views/*.jpg
           retention-days: 3
+  render:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: edit
+          path: jax_donut/sound
+      - working-directory: jax_donut
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q moderngl numpy pillow opencv-python-headless imageio-ffmpeg
+          python feature_render.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.part }}
+          path: jax_donut/views/part*.mp4
+          retention-days: 2
+  master:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: edit
+          path: jax_donut/sound
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved
+          path: jax_donut/approved
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          merge-multiple: true
+          path: jax_donut/views
+      - working-directory: jax_donut
+        run: |
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q pillow opencv-python-headless imageio-ffmpeg
+          python feature_join.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JAX-Diem
+          path: jax_donut/release/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-v2
+          path: |
+            jax_donut/release/Review.jpg
+            jax_donut/release/Xem-nhanh.gif
+          retention-days: 3

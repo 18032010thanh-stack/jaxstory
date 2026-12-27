@@ -34,7 +34,7 @@ def subtitle(im,f,c,i):
             size=round(TYPE_SCALE*W*(.084+.005*sin(pi*clamp(n/k))))
             while p.textlength(s,font(size))>W*.89:size-=1
             color='#ffe255' if any(x in s.lower() for x in ('điểm','thương','vịt','mười','tả anh','chục')) else 'white'
-            y=round(H*(.85 if i in [1,7,11,13,19,21,30,32,35,39,40,44,45,51] else .756))
+            y=round(H*(.85 if i in [1,7,11,13,17,19,21,30,32,35,39,40,44,45,51,52] else .756))
             p.text((W//2,y+round(W*.005)),s,anchor='mm',font=font(size),fill='#1c1626',stroke_width=round(W*.013),stroke_fill='#1c1626')
             p.text((W//2,y),s,anchor='mm',font=font(size),fill=color,stroke_width=round(W*.009),stroke_fill='#181425')
 def frame(i,f):

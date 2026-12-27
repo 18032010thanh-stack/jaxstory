@@ -122,8 +122,8 @@ def story(i,t,u,v):
             if not b:shot(f,0,49,(0,4.41,-2,10.2,5,14),(-.31,3.91,1.68,6.02,-9,-5))
             else:
                 shot0(-.51,3.95,z+.42,4.51,5,5,-10,.048)
-                if u<.81:label(T(-.36,2.06,z+1.74),2.92,.57,'1 ĐIỂM = 10.000 Đ','184c51','fff6ce')
-                else:label(T(-.36,2.06,z+1.74),2.92,.57,'0 ĐIỂM = NHỊN','a0332f','fff6ce')
+                if u<.81:label(T(-.36,2.46,z+1.74),2.92,.57,'1 ĐIỂM = 10.000 Đ','184c51','fff6ce')
+                else:label(T(-.36,2.46,z+1.74),2.92,.57,'0 ĐIỂM = NHỊN','a0332f','fff6ce')
         elif i in (12,15):
             z=-2.7+4.8*u
             actor('jax',.3,z,-21+39*q,'smile cool wink',held='pen',side=1 if i==12 else -1,raiseby=.35+.73*step(u,.15,.52),walk=.89,look=15-30*r)
@@ -259,7 +259,7 @@ def story(i,t,u,v):
         actor('sau',0,0,-22+38*q,'sad cool wink',held='phone',side=-1,look=-14,raiseby=.54+.55*r,gesture=r,chat=not b)
         if b:
             close(-.42,4.24,.29,-18,4.61)
-            if w>.51:label(T(-.48,3.17,1.09)@Y(-17),2.41,.51,'VIDEO THỨ 8','af1b3d','fff2d3')
+            if w>.51:label(T(-.48,2.59,1.29)@Y(-17),2.41,.51,'VIDEO THỨ 8','af1b3d','fff2d3')
         else:pair(.14,3.84,0,6.76)
     elif i==19:
         outlet('tea')
@@ -333,7 +333,7 @@ def story(i,t,u,v):
         writer('mom',-2.5,0,t,q)
         # Pitch the torso about the seat, then let the cheek sink to the desktop.
         doze=step(u,.42,.83)
-        m=T(2.53,1.52,0)@X(29+36*doze)@T(0,1,0)
+        m=T(2.53,1.52,0)@X(23+18*doze)@T(0,1,0)
         perform('boss',m,f,'shut',24,13+5*doze,(arm(m,-1,98,-1),arm(m,1,104,-9)),15+25*doze,True)
         if not b:shot0(-2.09,3.58,.83,5.28,13,17,-9)
         else:shot0(2.53,3.71-.58*doze,1.94,4.59,-26,16,8)
@@ -422,7 +422,7 @@ def story(i,t,u,v):
         actor('ben',-2.26,0,21+8*r,'smile laugh',held='10 VĂN bro',look=23,down=17*(1-r),chat=b,tilt=4*sin(13*t)*r)
         if u>.78:
             shot0(2.03,4.36,.31,3.14,-5,1,3,.073)
-            duck(T(2.91,2.98+pop((u-.79)/.11)*.94,1.01)@Z(-13)@S(.65))
+            duck(T(2.91,3.34+pop((u-.79)/.11)*.94,1.01)@Z(-13)@S(.65))
         elif b:pair(0,3.88,.22,9.05)
         else:close(-1.71,4.18,.51,18,4.65)
     else:raise ValueError(i)
