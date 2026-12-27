@@ -38,18 +38,19 @@ def shot(t):
  k=r(1.4,3.05);lift=r(2.86,4.36);yes=r(7.55,8.6)
  theta=pi*k/2
  height=2+cos(theta)+.06*sin(theta)
- yaw=-38-29*r(.25,1.4)
+ yaw=-38-44*r(.25,1.4)
  m=T(2.31,height,0)@Y(yaw)
  def posing(g,mat,*args):
   if g.endswith(' Leg'):
    s=-1 if g.startswith('Left') else 1
    hip=m@T(s*.5,-1,0)
-   ang=-90*k if s>0 else 0
+   ang=-90*k if s<0 else 0
    thigh=hip@X(ang)
    knee=thigh@T(0,-1,0)
    shin=knee@X(90*k)
+   if s>0:shin=T(0,.5*k,0)@shin
    box(thigh@T(0,-.47,0),.99,1.06,1,'23253a')
-   box(knee,.99,.98,.98,'23253a')
+   box(shin if s>0 else knee,.99,.98,.98,'23253a')
    box(shin@T(0,-.42,0),.99,.86,.99,'23253a')
    box(shin@T(0,-.84,.05),1,.32,1.1,'f8efeb')
    return
@@ -65,7 +66,7 @@ def shot(t):
  e=1 if t<1.7 else 25 if t<3.25 else 21 if t<5.94 else 2 if t<7.7 else 11 if t<8.65 else 4
  actors.actor('lead_f',female,(e,1,.74<t<.85 or 3.14<t<3.24 or 5.87<t<5.97),turn=16+6*sin(2*t)-13*r(3,4.7),nod=23*k-9*r(5.8,7)+13*sin(pi*yes)+3*sin(t*3),roll=-7*turn+6*yes,arms=(6+29*r(3.4,4.3)+35*yes,10+29*r(3.7,4.6)+18*yes),sit=False)
  if t<3.6:
-  camera((0,3.64-1.04*k,0),10.6-2.4*r(0,3.6),-13+24*r(0,3.6),5,0,.54)
+  camera((0,3.64-1.04*k,0),10.6-2.4*r(0,3.6),12-19*r(0,3.6),1,0,.54)
  elif t<5.25:
   camera(tuple(prop[:3,3]+[0,.28,0]),2.05-.72*r(3.6,5.25),-21+35*r(3.6,5.25),15,0,.31)
  elif t<6.95:
@@ -73,7 +74,7 @@ def shot(t):
  elif t<7.95:
   camera((2.31,3.53,0),2.93,-6+7*r(6.95,7.95),6,0,.33)
  else:
-  camera((0,2.89,.48),7.85+1.95*r(7.95,11),-17+42*r(7.95,11),6,0,.51)
+  camera((0,2.89,.48),8.95+.85*r(7.95,11),-11+30*r(7.95,11),1,0,.51)
  return render()
 proc=subprocess.Popen([ff.get_ffmpeg_exe(),'-loglevel','error','-f','rawvideo','-s','720x1280','-pix_fmt','rgb24','-r','30','-i','-','-c:v','libx264','-crf','15','-preset','veryfast','-pix_fmt','yuv420p','-movflags','faststart','views/Proposal.mp4'],stdin=subprocess.PIPE)
 grid=Image.new('RGB',(6*198,352*3))
