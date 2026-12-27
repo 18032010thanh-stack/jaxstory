@@ -78,12 +78,12 @@ def story(i,t,u,v):
         kit('bowl',T(1.13,2.54,2.75)@S(3.25))
         cyl(T(1.13,3.14,2.75),1.51,.055,1.51,'eda94e')
         for j in range(6):ball(T(1.1+.54*sin(j*2),3.21,2.73+.45*cos(j*2)),.18,.09,.19,'4d9932')
-        who('ben',1.74,0,-26,'happy cool wow' if i==2 else 'wow sad panic',held='3 TOÁN',side=-1,raiseby=r if i==2 else .93-.65*q,look=-13,down=10)
+        who('ben',1.74,0,-26,'happy cool wow' if i==2 else 'wow sad panic',held='3 TOÁN',side=-1,raiseby=.12+.83*ease((u-.49)/.18) if i==2 else .96-.53*q,look=-13,down=10)
         who('shop',-2.33,0,40,'smile wow' if i==2 else 'cool happy',gesture=.72*r,chat=i==3 and b,look=19)
         if b and i==2:faceat(1.02,1,3.96,-12,4.72)
         elif i==3 and u>.77:faceat(1.74,0,4.39,-9,3.18)
         elif i==3:cam(-1.23,3.73,6.7,19,12)
-        else:pair(0,3.95,8.85)
+        else:cam(0,4.21,9.17,1,3)
     elif i==4:
         campus(True)
         who('rosa',0,1,8,'cool wink',held='10 VĂN',side=-1,walk=.4)
@@ -168,7 +168,7 @@ def story(i,t,u,v):
                 who('jax',-2.24,0,29,'smile wow' if i==24 else 'sad panic',held='10 VĂN' if i==24 else 'tea',raiseby=1-.74*r,look=21)
                 if b and i==24:cam(.76,3.88,5.34,-19,5,1)
                 elif i==27:faceat(1.87,0,4.37,-26,4.06)
-                else:pair(0,4,9.81)
+                else:cam(0,4.32,9.65,3,2)
         elif i==50:
             who('remy',0,1+q,121-115*ease(u*2.35),'happy wink',held='10 VĂN bro',side=-1,raiseby=.45+.36*r,chat=b,gesture=r)
             cam(-.19,3.14,4.18 if b else 6.52,-12,3,1+q)

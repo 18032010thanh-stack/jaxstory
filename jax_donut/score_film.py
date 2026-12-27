@@ -9,9 +9,12 @@ W=360 if review else 720
 H=W*16//9
 setup(W)
 Path('views').mkdir(exist_ok=True)
+@lru_cache(None)
 def cuts(text):
     groups=[];chunk=[]
     for a in text.split():
+        if chunk and font(round(W*.089*TYPE_SCALE)).getlength(' '.join(chunk+[a]))>W*.89:
+            groups.append(' '.join(chunk));chunk=[]
         chunk.append(a)
         if a[-1] in ',.!?' or len(chunk)>=3 or len(' '.join(chunk))>=12:
             groups.append(' '.join(chunk));chunk=[]
@@ -28,12 +31,12 @@ def subtitle(im,f,c,i):
             for s,k in zip(words,weights):
                 if n<k:break
                 n-=k
-            size=round(W*(.084+.005*sin(pi*clamp(n/k))))
+            size=round(TYPE_SCALE*W*(.084+.005*sin(pi*clamp(n/k))))
             while p.textlength(s,font(size))>W*.89:size-=1
             color='#ffe255' if any(x in s.lower() for x in ('điểm','thương','vịt','mười','tả anh','chục')) else 'white'
-            y=round(H*(.826 if i in [1,7,13,25,30,39,40,45] else .756))
-            p.text((W//2,y+round(W*.005)),s,anchor='mm',font=font(size),fill='#1c1626',stroke_width=round(W*.01),stroke_fill='#1c1626')
-            p.text((W//2,y),s,anchor='mm',font=font(size),fill=color,stroke_width=round(W*.007),stroke_fill='#181425')
+            y=round(H*(.85 if i in [1,7,13,25,30,39,40,45] else .756))
+            p.text((W//2,y+round(W*.005)),s,anchor='mm',font=font(size),fill='#1c1626',stroke_width=round(W*.013),stroke_fill='#1c1626')
+            p.text((W//2,y),s,anchor='mm',font=font(size),fill=color,stroke_width=round(W*.009),stroke_fill='#181425')
 def frame(i,f):
     c=cues[i-1]
     n=c['end']-c['start']

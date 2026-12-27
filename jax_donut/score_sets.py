@@ -7,20 +7,37 @@ def font(n,b=True):
 
 def block(x,y,z,w,h,d,c,cast=True):
     box(T(x,y,z),w,h,d,c,'',0,cast)
-def label(m,w,h,text,bg='fff3cd',fg='94342d'):
-    key=text+'_'+bg+fg
+TYPE_SCALE=1.5
+def original_size(w,h,text):
+    n=min(158,round(round(900*h/w)*.69))
+    while font(n).getlength(text)>835:n-=2
+    return n
+def label(m,w,h,text,bg='fff3cd',fg='94342d',size=None):
+    key=f'{text}_{bg}{fg}_{w}_{h}_{size}'
     if key not in texs:
         a=Image.new('RGB',(900,round(900*h/w)),'#'+bg)
         p=ImageDraw.Draw(a)
-        n=min(158,round(a.height*.69))
-        while p.textlength(text,font(n))>835:n-=2
-        p.text((450,a.height*.47),text,font=font(n),anchor='mm',fill='#'+fg)
+        n=size or original_size(w,h,text)
+        lines=text.split('|')
+        for j,line in enumerate(lines):
+            left,top,right,bottom=p.textbbox((0,0),line,font=font(n))
+            assert right-left<=899,(line,n)
+            y=a.height*(j+.5)/len(lines)
+            p.text((450-(left+right)/2,y-(top+bottom)/2),line,font=font(n),fill='#'+fg)
         texture(key,a)
     flat(m,w,h,key)
 
 def sign(m,w,h,text,bg='ae2639',fg='fff7ce'):
+    lines={'TẠP HÓA CÔ SÁU':'TẠP HÓA|CÔ SÁU','NHÀ HÀNG CƠM NGON':'NHÀ HÀNG|CƠM NGON',
+           'HỚT TÓC BÌNH DÂN':'HỚT TÓC|BÌNH DÂN','TRUNG TÂM BỔ TÚC':'TRUNG TÂM|BỔ TÚC',
+           'TRƯỜNG TRUNG HỌC':'TRƯỜNG|TRUNG HỌC'}
+    caption=lines.get(text,text.replace('  •  ','|'))
+    n=original_size(w,h,text)
+    if text not in ('15','BẰNG KHEN'):
+        n=round(n*TYPE_SCALE)
+        h=max(h,len(caption.split('|'))*n*w/900*1.14)
     box(m,w+.15,h+.15,.14,'ffc66d')
-    label(m@T(0,0,.08),w,h,text,bg,fg)
+    label(m@T(0,0,.08),w,h,caption,bg,fg,n)
 
 def sky(night=False):
     name='night' if night else 'day'
@@ -95,14 +112,14 @@ def outlet(style):
         block(5.89*s,3.5,-5.2,.5,7,.5,'fff8e1')
         tree(s*9,-2)
     title,color={'tea':('TRÀ SỮA  •  FULL TOPPING','ac1950'),'pho':('PHỞ BÒ  •  CÔ BA','c72a21'),'veg':('TẠP HÓA CÔ SÁU','1367b1'),'bread':('BÁNH MÌ  •  CHÚ TƯ','cf4d27')}[style]
-    sign(T(0,6.83,-4.77),11.5,1.34,title,color)
+    sign(T(0,7.48,-4.77),11.5,1.34,title,color)
     for i in range(-6,7):
-        box(T(i*.94,7.88,-4.2)@X(12),.94,.27,2.79,color if i%2 else 'fff4d5')
+        box(T(i*.94,9.46,-4.2)@X(12),.94,.27,2.79,color if i%2 else 'fff4d5')
     if style=='tea':
         for i,s in enumerate(['TRÀ SỮA     3 ĐIỂM','FULL TOPPING     4 ĐIỂM','TRÀ ĐÀO     2 ĐIỂM']):
-            label(T(2,5.45-i*.85,-5.36),5.8,.87,s,'174c3e','ffefc8')
-        for j in range(5):tea(T(-4+j*.81,3.76,-4.72))
-        block(-2.5,3.12,-4.68,4.7,.17,.95,'613631')
+            label(T(1.32,5.46-i*1.04,-5.36),8.7,1.3,s,'174c3e','ffefc8')
+        for j in range(5):tea(T(-4+j*.81,2.96,-4.72))
+        block(-2.5,2.32,-4.68,4.7,.17,.95,'613631')
     else:
         for s in (-1,1):
             for j in range(3):
@@ -122,8 +139,8 @@ def home(style):
         block(0,2,-5.19,21,4,.28,'71caaa',False)
         block(0,4.48,-5,12.9,4.65,.26,'9f623e')
         block(0,4.5,-4.83,12.52,4.3,.17,'1a6654')
-        label(T(0,5.66,-4.73),9,1.01,'LỚP BỔ TÚC BAN ĐÊM','1a6654','faf5cc')
-        sign(T(0,7.58,-5.07),13.5,1,'TIÊN HỌC LỄ  •  HẬU HỌC VĂN')
+        label(T(0,5.77,-4.73),12,1.5,'LỚP BỔ TÚC BAN ĐÊM','1a6654','faf5cc')
+        sign(T(0,7.9,-5.07),13.5,1,'TIÊN HỌC LỄ  •  HẬU HỌC VĂN')
         for s in (-1,1):
             desk(s*6,1.57);chair(s*6,-.52)
             desk(s*6,-2.51)
@@ -185,7 +202,7 @@ def campus(day):
         if i:
             box(q@T(0,1.9,3.62),38,.14,.14,'225579')
             for k in range(-18,19):box(q@T(k,.99,3.62),.14,1.98,.14,'205a7f')
-    sign(T(0,6.49,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
+    sign(T(0,7.59,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
     for s in [-1,1]:
         tree(s*9,-3,1.25 if day else .79)
         block(s*7.2,2.52,-3.4,1.46,5,1.42,'edc26b')
