@@ -1,10 +1,10 @@
 from stage import *
-import stage, friends, faces_v2, locations, engine
+import stage, friends, art, locations, engine
 import imageio_ffmpeg as ff
 import subprocess
 from speech import lines
 
-stage.face=faces_v2.face
+assert stage.face is art.face
 setup(720)
 caption_font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',48)
 for key,title in [('fund','QUỸ LỚP')]:
@@ -41,8 +41,8 @@ def ben(t,second):
     stage.box=stride
     try:
         speaking=second and 13.73<t<15.32
-        face=21 if speaking and sin(23*t)>.1 else 18 if lower<.6 else 19
-        actor('k',body,(face,-1 if lower<.6 else 1,13.72<t<13.82),sit=1-rise,
+        face="wow" if speaking and sin(23*t)>.1 else "sad" if lower<.6 else "panic"
+        actor('k',body,"shut" if 13.72<t<13.82 else face,sit=1-rise,
               turn=-27+37*lower+6*sin(t*5),nod=-5+39*lower+3*sin(t*7),
               arms=(13+15*sin(t*4)+57*(1-rise),14+9*cos(t*3)+59*(1-rise)),out=(3,7))
     finally:
@@ -57,7 +57,7 @@ def scene(t):
             desk(-.58,2.98)
         ben(t,False)
         if t<1.18:
-            actor('j',T(-4.19,3,0)@Y(45),(25,1,False),sit=False,turn=15)
+            actor('j',T(-4.19,3,0)@Y(45),"cool",sit=False,turn=15)
             camera((-1.8,3.64,0),8.51-1.2*t,10-9*t,6)
         elif t<3.06:
             camera((0,4.13,0),4.94-.64*(t-1.18),-26+6*t,2)
@@ -65,7 +65,7 @@ def scene(t):
             camera((.91+max(0,t-3.46),1.31-1.02*ease((t-3.06)/.56),1),3.11,8,10)
     elif t<8:
         q=ease((t-4.6)/1.1)
-        head=actor('j',T(-2,3,0)@Y(36),(17,1,5.34<t<5.46),sit=False,
+        head=actor('j',T(-2,3,0)@Y(36),"shut" if 5.34<t<5.46 else "smile",sit=False,
                    turn=-12+15*sin(10*t),nod=7*q,arms=(5,22+13*q))
         for x,y in [(.19,-.233),(.24,-.20),(.29,-.242)]:
             ball(head@Y(-22)@T(x-.23,y,.62),.135,.125,.125,'fff4db')
@@ -76,7 +76,7 @@ def scene(t):
         ball(cake@T(.22,.49,0),.26,.28,.27,'d52344')
         lift=ease((t-6.1)/1.02)
         hand=T(2,3,0)@Y(-58)@T(-1.5,.58,0)@X(-87*lift)@T(0,-.58,0)
-        actor('k',T(2,3,0)@Y(-58),(25,-1,False),sit=False,turn=9,nod=12*lift,arm_pose={0:hand})
+        actor('k',T(2,3,0)@Y(-58),"cool",sit=False,turn=9,nod=12*lift,arm_pose={0:hand})
         palm=hand@T(0,-1.02,.661)
         if t>=7.08:
             drop=clamp((t-7.08)/.36)
@@ -86,19 +86,19 @@ def scene(t):
     elif t<10.8:
         turn=ease((t-8.1)/1.48)
         arm=T(0,3,0)@Y(-18)@T(1.5,.58,0)@X(-56-33*turn)@T(0,-.58,0)
-        actor('k',T(0,3,0)@Y(-18),(0,1,9.5<t<9.61),turn=31,nod=13,arm_pose={1:arm},sit=False)
+        actor('k',T(0,3,0)@Y(-18),"shut" if 9.5<t<9.61 else "smile",turn=31,nod=13,arm_pose={1:arm},sit=False)
         letter=arm@T(0,-1.65,.11)@X(56+33*turn)@Y(18)
         box(letter,1.87,1.19,.101,'ffca49')
         flat(letter@T(0,.02,.058),1.51,.38,'fund')
         camera((.34,4.21,1.05),6.7-2.92*turn,13-15*turn,4)
     elif t<12:
         point=ease((t-10.8)/.65)
-        actor('j',T(2,3,0)@Y(-29),(23,-1,False),turn=-21,nod=-9,sit=False,arms=(7,87*point),out=(2,34*point))
-        actor('m',T(-2,3,0)@Y(43),(25,1,False),turn=16*point,nod=6*point,sit=False)
+        actor('j',T(2,3,0)@Y(-29),"cool",turn=-21,nod=-9,sit=False,arms=(7,87*point),out=(2,34*point))
+        actor('m',T(-2,3,0)@Y(43),"cool",turn=16*point,nod=6*point,sit=False)
         camera((0,4,0),7.2-.68*point,1,3)
     elif t<13.62:
         ask=ease((t-12)/.78)
-        actor('m',T(0,3,0)@Y(23),(21 if sin(20*t)>.18 else 25,1,12.83<t<12.93),
+        actor('m',T(0,3,0)@Y(23),"shut" if 12.83<t<12.93 else "wow" if sin(20*t)>.18 else "cool",
               turn=8,nod=9+6*ask,roll=-6*ask,sit=False,arms=(12,39*ask),out=(2,12))
         camera((0,4.2,0),5.8-2.4*ask,10,3)
     else:

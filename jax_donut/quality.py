@@ -68,8 +68,10 @@ baseline = Path('../baseline/Vien-bi-01-04.mp4')
 new,new_images,new_metrics = check(current)
 old,old_images,old_metrics = check(baseline)
 wrong,wrong_images,_ = check('repeated.mp4')
-reference = np.asarray(json.loads(Path('reference_stats.json').read_text())['samples'])[:,2:]
-report = dict(previous=old,current=new,repeated_wall_control=wrong,
+samples = json.loads(Path('reference_stats.json').read_text())['samples']
+reference = np.asarray([metrics for source_id, second, metrics in samples], dtype=float)
+assert reference.shape == (16, 2)
+report = dict(faces='JAX classic V1 / art.face',previous=old,current=new,repeated_wall_control=wrong,
               metrics=['horizontal_luma_edges_gt25','luma_gt246'],
               reference_median=np.median(reference,axis=0).tolist(),
               previous_median=old_metrics,current_median=new_metrics,
