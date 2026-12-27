@@ -111,7 +111,7 @@ def draw(eye,to,day,zoom=1):
  z=unit(np.subtract(eye,to));x=unit(np.cross([0,1,0],z));y=np.cross(z,x)
  view=I.copy();view[:3,:3]=[x,y,z];view[:3,3]=-view[:3,:3]@eye
  proj=np.array([[3.1*zoom,0,0,0],[0,3.1*zoom*W/H,0,0],[0,0,-1.002,-.1],[0,0,-1,0]])
- p['camera'].write(np.float32((proj@view).T));p['day'].value=float(day)
+ p['camera'].write(np.float32((proj@view).T).tobytes());p['day'].value=float(day)
  buf.clear(.075+.48*day,.11+.68*day,.28+.66*day)
  inst.write(np.float32(boxes));vao.render(instances=len(boxes))
  boxes.clear()
