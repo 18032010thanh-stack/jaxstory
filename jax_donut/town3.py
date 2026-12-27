@@ -319,3 +319,165 @@ def rest(f):
     elif i==29:old(.44)
     elif i==30:old()
     else:finish(f,i,t,u,old)
+
+def doorway():
+    room(True)
+    ground('f7d49d')
+    for s in [-1,1]:
+        block(6.68*s,4.73,-2.43,7.51,9.49,.52,'e1ae71')
+        block(3*s,3.85,-2.06,.38,7.71,.54,'69321a')
+        block(6.7*s,1.65,-2.05,7.14,3.25,.21,'994932')
+    block(0,8.48,-2.49,6.25,1.91,.63,'dcc9a1')
+    block(0,7.62,-2.04,6.4,.4,.47,'653626')
+    block(0,.11,-2.11,6.3,.19,.76,'673825')
+    door=T(-2.86,3.86,-1.91)@Y(-82)@T(2.68,0,0)
+    box(door,5.42,7.32,.21,'a65735','wood',2)
+    ball(door@T(2.06,0,.24),.33,.33,.33,'f7b635')
+    kit('pottedPlant',T(4.22,.03,-.7)@S(10))
+    block(0,4.51,-5.31,5.52,3.82,.14,'6ea9cc')
+    for x in (-2.55,0,2.55):block(x,4.57,-5.14,.18,4,.21,'ffffe2')
+
+def runway(f):
+    doorway()
+    if f<5052:
+        u=step(f,4884,4947)
+        _,p=star('remy',-.49+1.22*u,-3.67+6.71*u,-2-16*u,'happy laugh wow',(f-4884)/30,u,walk=1.3*(1-step(f,4931,4948)),held='10 VĂN bro',side=-1,raiseby=1.1+.55*u,gesture=1.24*u)
+        duck(p[1]@T(0,.23,.46)@Y(-23))
+        shot(f,4884,4948,(0,2.68,-.83,6.97,7,0),(.15,3.58,2.52,4.52,-5,-13))
+    else:
+        u=clamp((f-5052)/28)
+        x=1.13*u
+        z=-3.28+11.53*u
+        if f<5079:
+            _,hands=star('remy',x,z,20,'happy laugh',(f-5052)/30,u,walk=1.39,held='10 VĂN bro',raiseby=1.46,gesture=.49)
+        # Dropped toy settles on the threshold, rocks back upright and watches him go.
+        if f<=5063:m=hands[-1]@T(0,.16,.44)
+        else:
+            v=clamp((f-5063)/13)
+            h=.42+1.98*(1-v*v)+.47*abs(sin((f-5076)*.31))*max(0,1-(f-5076)/18)*(f>5076)
+            m=T(-.86+.97*v,h,1.59+1.15*v)
+        duck(m@Y(47*step(f,5078,5091))@Z(-76*(step(f,5064,5076)-pop((f-5077)/19)))@S(1.04))
+        if f<5078:camera((0,2.63,.72),7.23,-9,-3,lens=.84)
+        else:shot(f,5078,5105,(.12,1.91,2.66,5.3,-3,4),(.13,1.04,2.66,2.88,9,3))
+
+def class3():
+    home('class')
+    for x in (-3.43,3.43):
+        desk(x,-1.25)
+        star('tu' if x<0 else 'sau',x,-3.31,11,'smile',.75,.23,seat=True,down=14,held='pen')
+    desk(0,2.48)
+v2.hallway=class3
+
+def finish(f,i,t,u,old):
+    if i==31:
+        if f<3592:
+            street()
+            star('jax',0,-2.51+6*u,17,'sad panic',t,u,walk=1.29,held='essay',side=-1,gesture=.87)
+            camera((0,3.21,-1.69+6*u),6.63,13,-4,lens=.82)
+        else:
+            v2.story(i,t,(f-3592)/47,.54)
+            # Follow his gaze from the gate up to the one lit classroom.
+            shot(f,3592,3638,(-1.1,4.9,0,8.62,1,2),(-.79,8.63,-3,13.5,-4,-9))
+    elif i==32:old(.45)
+    elif i==33:
+        home('class')
+        block(4.72,4.64,-1.12,.4,9.25,8.3,'ebdfae')
+        label(T(2.77,4.53,-4.45),4.47,2.18,'NỘI QUY|GIỮ TRẬT TỰ','fff4c9','204c73',103)
+        p=step(f,3721,3749)
+        star('dad',2.2,-2.37,155-81*p,'sad panic',t,u,look=-43*p,fold=True)
+        star('rosa',-2.48,-1.34,48,'cool',t,u,gesture=.91,look=22)
+        shot(f,3711,3750,(1.83,3.49,-1.6,6.84,-17,13),(2.19,4.25,-2.11,4.73,-27,3))
+    elif i==34:
+        if f<3830:
+            box(T(0,3.77,2.2),9,9,.22,'cd9b65','wood',2)
+            for s in [-1,1]:
+                page=T(.98*s,3.94,2.5)@Y(-s*7)
+                box(page,1.95,2.71,.06,'ffedbe')
+                label(page@T(0,1.04,.04),1.77,.33,'HỌC BẠ','ffedbe','214760')
+                for k in range(4):
+                    label(page@T(-.51,.54-k*.48,.04),.64,.32,['TOÁN','VĂN','HÓA','SINH'][k],'ffedbe','173389')
+                    if s<0 or k<3 or f>=3803:
+                        label(page@T(.32,.54-k*.48,.06)@Z(8-k*5),.98,.31,'ĐÃ XÀI','b92735','fff3d8')
+            shot(f,3751,3829,(0,4.11,2.52,4.82,-5,7),(.88,3.52,2.61,2.49,1,1))
+        elif f<3893:old(.28)
+        else:
+            home('class')
+            n='mom' if f<3927 else 'dad'
+            star(n,0,0,8,'happy' if n=='mom' else 'sad',t,u,held='10 VĂN' if n=='mom' else '2 TOÁN',side=-1,raiseby=1.17)
+            camera((-.61,4.1,.65),4.74,-11,3,lens=.61)
+    elif i==35:old(.5)
+    elif i==36:
+        campus(False)
+        star('jax',0,0,-11,'wow sad shut',t,u,held='tea',side=-1,raiseby=1.17-.83*step(u,.49,.82),down=9+16*step(u,.27,.68),look=-18)
+        shot(f,4003,4071,(-.39,3.84,.6,6.01,-11,-2),(-.47,4.19,.5,3.75,14,0))
+    elif i in [37,38,39]:old(.51)
+    elif i==40:
+        if f<4403:old(.49)
+        else:
+            home('class')
+            star('rosa',0,0,-12,'cool wow',t,u,held='6 VĂN essay',side=-1,gesture=.68)
+            shot(f,4403,4450,(-.59,3.89,.44,5.91,8,7),(-.47,4.33,.51,4.31,-7,4))
+    elif i==41:old(.29)
+    elif i==42:
+        if f<4574:old(.35)
+        else:
+            class3()
+            h,_=star('jax',-.61,0,22,'cry smile',t,(f-4574)/25,look=12,down=6,tilt=2)
+            for s in (-1,1):
+                for k in range(3):ball(h@Y(s*22)@T(0,-.08-k*.097-.09*sin(t*7)**2,.593),.108,.162,.085,'6cc5fe')
+            shot(f,4574,4598,(-.61,4.46,.28,3.48,21,3),(-.61,4.45,.27,2.45,28,1))
+    elif i==43:old(.52)
+    elif i==44:
+        if f<4748:
+            home('study')
+            writer('jax',0,0,t,u)
+            sheet(T(.23,2.62,1.7)@X(-90)@Z(7),'6 HÓA')
+            tea(T(-2.12-.95*step(f,4669,4701),3.17,1.18))
+            shot(f,4666,4747,(0,3.69,.61,6.61,12,16),(.12,2.79,1.7,2.73,-8,57))
+        else:
+            home('study')
+            head,_=star('jax',0,0,9,'cool shut happy',t,u,seat=True,held='pen',look=-13,down=14,gesture=.46)
+            box(head@T(0,.39,.65),1.64,.39,.16,'bc1e32')
+            label(head@T(0,.39,.74),1.58,.32,'QUYẾT TÂM','bc1e32','fffeec')
+            for k,title in enumerate(['BÀI TẬP HÓA','HÓA CƠ BẢN','HÓA LỚP 9']):
+                b=T(-1.68,2.77+k*.389,2.58)@Y(k*5)
+                box(b,2.46,.38,1.56,['125475','e45c28','299b67'][k])
+                label(b@T(0,0,.79),2.28,.28,title,'fff6dd','14304c')
+            shot(f,4748,4803,(-.23,3.84,1.31,5.74,-9,6),(-.54,3.55,1.41,4.56,14,4))
+    elif i==45:old(.36)
+    elif i==46:
+        if f<4947:runway(f)
+        else:old(.49)
+    elif i==47:
+        old(.52)
+        if u<.57:camera((1.83,3.84,.83),4.67,-4,5,lens=.67)
+    elif i==48:runway(f)
+    elif i==49:
+        if f<5124:
+            home('dine');meal(45,False)
+            star('jax',0,0,0,'happy wow panic',t,u,seat=True,gesture=.76,look=24)
+            shot(f,5106,5123,(0,3.98,.69,4.49,-6,4),(0,4.01,.38,2.87,4,0))
+        else:
+            doorway()
+            star('jax',0,-2+5*u,9,'wow panic',t,u,walk=1.06,gesture=1.39)
+            camera((0,3.58,1.61),6.71,-11,-7,lens=.72)
+    elif i==50:
+        if f<5169:v2.story(i,t,(f-5145)/24,.53)
+        elif f<5199:
+            doorway()
+            star('jax',0,.22,1,'wow panic',t,u,look=16,gesture=1.33)
+            shot(f,5169,5198,(0,4.57,.13,2.61,8,-4),(0,3.84,.24,5.77,-5,-10),-6)
+        else:
+            street()
+            star('jax',0,3*u,-9,'sad panic',t,u,walk=1.39,gesture=.71,tilt=7*sin(t*13))
+            camera((0,3.26,3*u),5.87,-7,-9,lens=.87)
+    elif i==51:old(.54)
+    else:
+        outlet('tea');counter()
+        for x,n in [(-4.66,'sau'),(-.04,'tu'),(4.37,'theo')]:
+            star(n,x,0,-x*9,'happy laugh',t+x,u,gesture=.88,tilt=8*sin(t*11+x))
+        star('ben',-2.51,3.82,17,'smile laugh',t,u,held='10 VĂN bro',look=27,down=18*(1-step(u,.13,.37)),tilt=5*sin(11*t))
+        star('jax',1.17,5.1,-53+57*step(u,.27,.79),'wow panic cry',t,u,look=-18+34*step(u,.18,.6),gesture=1.18*step(u,.55,.88))
+        duck(T(1.05,3.82,1.56)@Z(15*sin(9*t)))
+        if f<5316:camera((-2.17,4.15,4.33),4.97,19,7,lens=.65)
+        else:shot(f,5316,5369,(-.65,3.93,4.55,7.12,-13,1),(.21,3.43,3.56,11.16,8,11))
