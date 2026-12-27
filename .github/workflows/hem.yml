@@ -1,0 +1,30 @@
+name: Hem 17
+on:
+  push:
+    branches: [viet/hem17]
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m venv env
+          source env/bin/activate
+          pip -q install piper-tts==1.3.0 numpy pillow moderngl imageio-ffmpeg
+          ln -s "$(python -c 'import imageio_ffmpeg as m; print(m.get_ffmpeg_exe())')" env/bin/ffmpeg
+          python -m piper.download_voices vi_VN-vais1000-medium
+          python -u voice.py
+          if test -f film.py; then python -u film.py; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hem
+          path: out/
+          retention-days: 2
