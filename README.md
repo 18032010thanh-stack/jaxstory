@@ -1,8 +1,10 @@
 # JAX Storytime
 
+**Đợt 1 · [Video thử 30 giây](review/JAX-Puppet-Pilot-30s.mp4) · [Lời thoại, bản đọc thử và kiểm tra chuyển động](pilot/README.md)**
+
 **Bố bị giật dây** · [Kịch bản tiếng Việt và tình trạng dự án](docs/plan.md) · [9 cảnh Blender](scenes) · [16 ảnh thử](previews)
 
-Nhánh riêng cho phim dài. Xem nhóm ảnh bên dưới để duyệt bố cục và cảm xúc. Cảnh thử chưa có chuyển động và âm thanh.
+Nhánh riêng cho phim dài. Xem nhóm ảnh bên dưới để duyệt bố cục và cảm xúc. Các ảnh bên dưới là bản kiểm tra tĩnh trước video thử.
 
 Standalone long-form Blender project. The approved story plan is in [docs/plan.md](docs/plan.md). Original shorts and their production queue are managed separately on studio/jax-series.
 
