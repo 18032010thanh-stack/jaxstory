@@ -87,6 +87,24 @@ void main(){
   }
   return;
  }
+ if(kind==-3.){
+  float u=fract((P.x-.42*P.y)*.18+.76*v.x);
+  float sheen=.08+.1*(1.-smoothstep(.03,.056,abs(u-.35)))+.07*(1.-smoothstep(.005,.013,abs(u-.45)));
+  f=vec4(.75,.9,1.,sheen);return;
+ }
+ if(kind<0.){
+  float grain=fract(sin(dot(floor(P.xz*58.),vec2(27.19,31.11)))*1234.91);
+  c+=.036*(grain-.5);
+  if(kind==-1.){
+   vec2 a=P.xz/vec2(2.25,1.45);
+   a.x+=.5*mod(floor(a.y),2.);
+   vec2 edge=abs(fract(a+.5)-.5);
+   vec2 line=1.-smoothstep(vec2(.001),fwidth(a)+.003,edge);
+   c*=1.-.27*max(line.x,line.y);
+   c*=1.-.032*fract(sin(dot(floor(a),vec2(11.,7.)))*347.);
+   c*=.84+.16*smoothstep(-3.,-1.9,P.z);
+  }
+ }
  vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
  float d=dot(n,l);float shade=1.;
  if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
@@ -164,8 +182,12 @@ def render():
  fbo.use();fbo.clear(.77,.85,.97)
  shadow.use(1);prog['vp'].write(VP.T.tobytes());prog['eye'].value=tuple(eye)
  mod=prog['model'];col=prog['col'];kind=prog['kind'];prev=None
- for va,m,c,t,k,cast in queue:
+ for va,m,c,t,k,cast in sorted(queue,key=lambda a:a[4]==-3):
+  if k==-3:
+   ctx.enable(gl.BLEND)
+   ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
   if t!=prev:texs[t].use(0);prev=t
   mod.write(m);col.value=c;kind.value=k;va[0].render()
+ ctx.disable(gl.BLEND)
  queue.clear()
  return np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)[::-1].copy()
