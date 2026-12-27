@@ -1,10 +1,8 @@
 name: Diem V3
 on:
+  workflow_dispatch:
   push:
-    branches: [viet/diem-v3]
-    paths:
-      - 'jax_donut/**'
-      - '.github/workflows/diem3.yml'
+    branches: [viet/diem-v3-rebuild]
 permissions:
   actions: read
   contents: read

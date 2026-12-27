@@ -77,7 +77,7 @@ def intro(f):
             m=T(1.18,3.04,z)@Y(-15)
             a=arm(m,-1,109+9*sin(t*5),-16)
             perform('jax',m,f,'wow' if f<50 else 'smile',-19+24*step(f,52,66),-3,(a,arm(m,1,18+18*sin(t*3))),-4)
-            sheet(T(*(palm(a)+V(.12,.43,.41)))@Y(-15)@Z(6*sin(t*6))@S(.94),'10 VĂN')
+            sheet(T(*(palm(a)+V(.12,.43,.687)))@Y(-15)@Z(6*sin(t*6))@S(.94),'10 VĂN')
         if f<27:
             e=step(f,0,7)
             camera((-.49,3.36,z-.24),10.56-1.03*e-1.91*f/27,-8+10*e,2,-27*(1-e),lens=.87)
@@ -100,9 +100,9 @@ def escort(f):
         return
     street();z=-6+2.85*t
     fan=step(f,381,407)
-    h,p=star('rosa',0,z,8-15*fan,'smile cool wink',t,t/5,gesture=1.26,walk=.85,look=-13+18*fan)
+    h,p=star('rosa',0,z,8-15*fan,'smile cool wink',t,t/5,gesture=1.14,walk=.85,look=-13+18*fan)
     for j in range(5):
-        sheet(p[-1]@T(1.1,-.31,.72+j*.024)@Z((2-j)*20*fan)@T(0,.81,0)@S(.79),'10 VĂN')
+        sheet(p[-1]@T(.91,-.56,.72+j*.024)@Z((2-j)*20*fan)@T(0,.81,0)@S(.79),'10 VĂN')
     for s,n in [(-1,'theo'),(1,'ben')]:
         _,ps=star(n,s*(3.55+.47*step(f,433,458)),z-.5+.79*step(f,421,457),16*s,'cool',t+.18*s,.37,walk=1,gesture=.28,look=s*24*step(f,451,477))
         backpack(ps[-s]@T(0,-.62,.23)@S(.87))
@@ -183,7 +183,7 @@ def scene(f):
         if 621<=f<653:
             star('jax',-3.55,-.51,21,'wow panic',(f-621)/30,(f-621)/32,seat=True,look=26)
             camera((-3.52,3.94,-.34),4.25,26,6,lens=.66)
-        elif f>=653:camera((0,4.17,.2),3.7,-13,-10,lens=.72)
+        elif f>=653:camera((-.15,4.24,.24),4.24,24-8*step(f,653,677),-3,lens=.69)
     elif f<1090:dinner(f)
     elif f<1281:wash3(f)
     else:rest(f)
