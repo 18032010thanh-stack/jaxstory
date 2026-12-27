@@ -1,0 +1,65 @@
+name: Diem full V2
+on:
+  push:
+    branches: [viet/diem-v2]
+    paths:
+      - 'jax_donut/**'
+      - '.github/workflows/feature.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52090083046
+          name: synced
+          path: jax_donut/sound
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52092149822
+          name: voices
+          path: jax_donut/sound
+      - working-directory: jax_donut
+        run: |
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q numpy imageio-ffmpeg
+          if [ ! -f sound/mix.wav ] || [ ! -f sound/times.json ]; then
+            pip install -q piper-tts==1.3.0
+            python -m piper.download_voices vi_VN-vais1000-medium
+            if [ ! -f sound/mix.wav ]; then python score_voice.py; fi
+            if [ ! -f sound/times.json ]; then python takes_sound.py; fi
+          fi
+          python feature_audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edit
+          path: |
+            jax_donut/sound/edit.json
+            jax_donut/sound/master.wav
+          retention-days: 3
+      - working-directory: jax_donut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download jax-diem-v2-tests -p Pho.mp4 -p Rua-chen.mp4 -p Tra-sua.mp4 -D approved
+          cd approved
+          echo 'a89717da5d98c1722eee55b2927f76a688217baed3e6758edaad27af13f5009d  Pho.mp4
+          a1a7a167d3b7f03db9c38d50b350bbc3a9824dd774fa5b0befcfc99a6317be0f  Rua-chen.mp4
+          00790fd57c89bb325c6285ab75fe76149d17f4874b831735e1c3ec399aae40b4  Tra-sua.mp4' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved
+          path: jax_donut/approved/
+          retention-days: 2
