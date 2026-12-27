@@ -83,3 +83,21 @@ jobs:
           git add review
           git commit -m "Publish checked Storytime 30s pilot and optional captions"
           git push origin HEAD:studio/jax-storytime
+  release:
+    if: contains(github.event.head_commit.message, '[review-release]')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Post verified review, timed script and captions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          echo "3332545e22b07050ba6336df27a619a7c246a6bf3e83d8804ba1153c116190e6  review/JAX-Puppet-Pilot-30s.mp4" | sha256sum -c -
+          zip -j JAX-Storytime-English-18.zip pilot/English-script.md pilot/takes/English.srt pilot/takes/Timing.csv pilot/takes/English.mp3 pilot/scenes.csv review/Pilot-EN.srt
+          gh release create storytime-puppet-pilot-01 --target "$GITHUB_SHA" --title 'JAX Storytime · Bố bị giật dây · Bản thử 30 giây' --notes 'Bốn đoạn thử chuyển động và âm thanh. Bản đọc máy tiếng Anh của 18 cảnh nằm trong ZIP riêng. Chưa sản xuất toàn phim.' --latest=false review/JAX-Puppet-Pilot-30s.mp4 review/Pilot-EN.srt JAX-Storytime-English-18.zip
