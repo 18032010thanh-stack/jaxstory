@@ -42,7 +42,8 @@ def fall(t,second):
 def ben(t,second):
     lower=ease((t-15.48)/.32) if second else ease((t-2.91)/.48)
     step=ease((t-15.54)/.31) if second else 0
-    body=T(0,3,0)
+    rise=1 if second else ease((t-.18)/.84)
+    body=T(0,2.38+.62*rise,0)
     # Shift the shoe and trouser leg as one rigid link.
     old=stage.box
     def stride(m,w,h,d,c,*args):
@@ -52,11 +53,11 @@ def ben(t,second):
         old(m,w,h,d,c,*args)
     stage.box=stride
     try:
-        speaking=second and 13.73<t<15.4
+        speaking=second and 13.73<t<15.32
         face=21 if speaking and sin(23*t)>.1 else 18 if lower<.6 else 19
-        actor('k',body,(face,-1 if lower<.6 else 1,13.72<t<13.82),sit=False,
+        actor('k',body,(face,-1 if lower<.6 else 1,13.72<t<13.82),sit=1-rise,
               turn=-27+37*lower+6*sin(t*5),nod=-5+39*lower+3*sin(t*7),
-              arms=(13+15*sin(t*4),14+9*cos(t*3)),out=(3,7))
+              arms=(13+15*sin(t*4)+57*(1-rise),14+9*cos(t*3)+59*(1-rise)),out=(3,7))
     finally:
         stage.box=old
     if t>(15.16 if second else 3.11):fall(t,second)
@@ -64,6 +65,9 @@ def ben(t,second):
 def scene(t):
     classroom()
     if t<4:
+        chair(0,-.24)
+        if t<3.06:
+            desk(-.58,2.98)
         ben(t,False)
         if t<1.18:
             actor('j',T(-4.19,3,0)@Y(45),(25,1,False),sit=False,turn=15)
@@ -76,12 +80,17 @@ def scene(t):
         q=ease((t-4.6)/1.1)
         head=actor('j',T(-2,3,0)@Y(36),(17,1,5.34<t<5.46),sit=False,
                    turn=-12+15*sin(10*t),nod=7*q,arms=(5,22+13*q))
-        for x,y in [(.19,-.251),(.24,-.22),(.29,-.27)]:
-            ball(head@Y(22)@T(x-.23,y,.602),.09,.073,.074,'fff4db')
+        for x,y in [(.19,-.233),(.24,-.20),(.29,-.242)]:
+            ball(head@Y(-22)@T(x-.23,y,.62),.135,.125,.125,'fff4db')
+        cake=T(-3.28,3.32,1.07)@Y(15)
+        box(cake,1.13,.5,.75,'b56031')
+        box(cake@T(0,.29,0),1.16,.18,.76,'fffbea')
+        box(cake@T(0,0,.38),1.14,.09,.025,'ffb29e')
+        ball(cake@T(.22,.49,0),.26,.28,.27,'d52344')
         lift=ease((t-6.1)/1.02)
         hand=T(2,3,0)@Y(-58)@T(-1.5,.58,0)@X(-87*lift)@T(0,-.58,0)
         actor('k',T(2,3,0)@Y(-58),(25,-1,False),sit=False,turn=9,nod=12*lift,arm_pose={0:hand})
-        palm=hand@T(0,-1.21,.65)
+        palm=hand@T(0,-1.02,.661)
         if t>=7.08:
             drop=clamp((t-7.08)/.36)
             ball(T(-1.04*(1-drop),1.37*(1-drop*drop),0)@palm,.35,.35,.35,'178aff')
@@ -90,14 +99,14 @@ def scene(t):
     elif t<10.8:
         turn=ease((t-8.1)/1.48)
         arm=T(0,3,0)@Y(-18)@T(1.5,.58,0)@X(-56-33*turn)@T(0,-.58,0)
-        actor('k',T(0,3,0)@Y(-18),(0,1,9.5<t<9.61),turn=31,nod=24,arm_pose={1:arm},sit=False)
-        letter=arm@T(0,-1.65,.48)@X(56+33*turn)@Y(18)
+        actor('k',T(0,3,0)@Y(-18),(0,1,9.5<t<9.61),turn=31,nod=13,arm_pose={1:arm},sit=False)
+        letter=arm@T(0,-1.65,.11)@X(56+33*turn)@Y(18)
         box(letter,1.87,1.19,.101,'ffca49')
         flat(letter@T(0,.02,.058),1.51,.38,'fund')
-        camera((.34,3.89,1.05),5.05-2.04*turn,16-15*turn,9)
+        camera((.34,3.89,1.05),5.05-1.08*turn,16-15*turn,9)
     elif t<12:
         point=ease((t-10.8)/.65)
-        actor('j',T(2,3,0)@Y(-29),(23,-1,False),turn=-21,nod=-9,sit=False,arms=(7,88*point),out=(2,45*point))
+        actor('j',T(2,3,0)@Y(-29),(23,-1,False),turn=-21,nod=-9,sit=False,arms=(7,87*point),out=(2,34*point))
         actor('m',T(-2,3,0)@Y(43),(25,1,False),turn=16*point,nod=6*point,sit=False)
         camera((0,4,0),7.2-.68*point,1,3)
     elif t<13.62:

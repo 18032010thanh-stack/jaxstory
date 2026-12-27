@@ -9,12 +9,12 @@ from pathlib import Path
 lines = [
  (0, 2.94, 1, 'Hôm quỹ lớp|mất hai trăm ngàn,|Ben đứng lên|nhận là nó lấy.'),
  (2.98, 3.97, 1, 'Xong túi nó|kêu cạch.'),
- (4, 5.95, 1, 'Ở xóm tôi,|cứ nói dối|là trong túi|mọc ra một viên bi.'),
- (5.95, 7.99, 1, 'Tôi biết rõ lắm,|tại hôm qua|tôi mới chối|vụ ăn bánh của nó.'),
+ (4, 6.21, 1, 'Ở xóm tôi,|nói dối là|túi mọc thêm|một viên bi.'),
+ (6.21, 7.99, 1, 'Hôm qua tôi|vừa chối vụ|ăn bánh của nó.'),
  (8, 10.78, 1, 'Mà sáng nay,|chính mắt tôi|thấy Ben cầm|phong bì quỹ.'),
  (10.8, 11.99, 1, 'Tôi còn là đứa|mách cô.'),
  (12, 13.59, .94, 'Nếu em lấy,|sao lại có bi?'),
- (13.69, 15.48, 1.085, 'Dạ…|cái đó em|mang từ nhà.'),
+ (13.69, 15.34, 1.045, 'Dạ…|cái đó em|mang từ nhà.'),
 ]
 if __name__ == '__main__':
     Path('views').mkdir(exist_ok=True)
