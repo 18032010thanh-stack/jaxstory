@@ -1,0 +1,33 @@
+name: Publish reviewed Diem V2 tests
+on:
+  push:
+    branches: [viet/diem-v2-tests]
+    paths: ['.github/workflows/publish-takes.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52093029158
+          name: checks
+          path: jax_donut/views
+      - name: Verify all seven files and publish this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: jax_donut/views
+        run: |
+          set -euo pipefail
+          tag=jax-diem-v2-tests
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" -q '.object.sha')" = "905f7d0320e6322e988c7fee120f6d6e2c5f88a7"
+          files=(JAX-Diem-V2-Test.mp4 Pho.mp4 Rua-chen.mp4 Tra-sua.mp4 Pho.gif Rua-chen.gif Tra-sua.gif)
+          sha256sum "${files[@]}" > manifest.txt
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title 'JAX Shorts · Điểm đổi tiền V2 · Ba cảnh thử' --notes 'Bản thử gồm quán phở, ba rửa chén và quầy trà sữa. MP4 có tiếng Việt, GIF xem nhanh không tiếng.' --latest=false "${files[@]}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | (.digest | sub("sha256:";""))+"  "+.name' > github.txt
+          diff -u <(sort manifest.txt) <(sort github.txt)
+          cat github.txt
