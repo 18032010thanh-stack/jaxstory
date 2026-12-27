@@ -79,6 +79,12 @@ report = dict(faces='JAX classic V1 / art.face',previous=old,current=new,repeate
 Path('views/check.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 cv2.imwrite('views/Before-after.jpg',np.vstack([old_images,new_images]))
 cv2.imwrite('views/Repeated.jpg',wrong_images)
+summary = [
+    f"V1 | {len(projections)} frames | visual style review required",
+    "Walls: " + ", ".join(f"{row['wall']} {row['matched_frames']}/{row['frames']}" for row in new),
+    f"Previous rejected: {not passed(old)} | repeated rejected: {all(not row['passed'] for row in wrong[1:])}",
+]
+Path('views/summary.txt').write_text('\n'.join(summary) + '\n')
 assert len(projections)==480
 assert not passed(old), 'Old render unexpectedly cleared wall checks'
 assert all(not row['passed'] for row in wrong[1:]), 'Repeated wall escaped detection'
