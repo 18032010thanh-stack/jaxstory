@@ -10,7 +10,7 @@ names=dict(zip(cast,'Jax Brother Bruno Baby News Grandpa Grandma Uncle Mom Nobod
 sr=24000
 parts=Path('pilot/dialogue.txt').read_text().split('# ')[1:]
 timeline=list(csv.reader(open('pilot/scenes.csv',encoding='utf-8-sig')))[1:]
-chosen={(1,1):'banana',(1,2):'no',(1,3):'ripe',(1,4):'check',(1,5):'eyes',(4,8):'robots',(4,11):'morning',(4,12):'dave',(5,6):'flex',(5,7):'car',(14,6):'strings',(14,7):'opened',(14,9):'chest',(14,10):'wait'}
+chosen={(1,1):'banana',(1,2):'no',(1,3):'ripe',(1,4):'check',(1,5):'eyes',(4,7):'robots',(4,10):'morning',(4,11):'dave',(5,6):'flex',(5,7):'car',(14,6):'strings',(14,7):'opened',(14,9):'chest',(14,10):'wait'}
 def stamp(x):
  m=round(x*1000);return '%02d:%02d:%02d,%03d'%(m//3600000,m//60000%60,m//1000%60,m%1000)
 subs=[];start=0;mix=[];lines=[]
