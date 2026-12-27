@@ -1,5 +1,5 @@
 from stage import *
-import stage, friends, faces_v2
+import stage, friends, faces_v2, locations, engine
 import imageio_ffmpeg as ff
 import subprocess
 from speech import lines
@@ -11,19 +11,6 @@ for key,title in [('board','QUỸ LỚP    •    200.000 đ'),('fund','QUỸ L�
     tile=Image.new('RGB',(768,144),'#195956' if key=='board' else '#ffca49')
     ImageDraw.Draw(tile).text((384,72),title,anchor='mm',font=caption_font,fill='white' if key=='board' else '#773627')
     texture(key,tile)
-
-def classroom():
-    room(False)
-    box(T(0,4.54,-5.07),15,5,.18,'ae7347')
-    box(T(0,4.54,-4.95),14.77,4.81,.09,'195956')
-    flat(T(0,6.24,-4.88),7,1.31,'board')
-    for s in [-1,1]:
-        desk(s*6.5,-2.1)
-        chair(s*6.5,-3.96)
-        for i,c in enumerate(('ffb327','e0554d','4072cf')):
-            box(T(s*6.6,2.59+.14*i,-2.16)@Y(i*11),1.23,.13,.86,c)
-    for j in range(3):
-        box(T(4+j*.7,2.24,-4.81),.45,.08,.07,'fffcdf')
 
 def marble(x,y,z,color='fff6dc'):
     ball(T(x,y,z),.35,.35,.35,color)
@@ -63,9 +50,9 @@ def ben(t,second):
     if t>(15.16 if second else 3.11):fall(t,second)
 
 def scene(t):
-    classroom()
+    locations.location(t)
     if t<4:
-        chair(0,-.24)
+        chair(0,-.72)
         if t<3.06:
             desk(-.58,2.98)
         ben(t,False)
@@ -94,7 +81,7 @@ def scene(t):
         if t>=7.08:
             drop=clamp((t-7.08)/.36)
             ball(T(-1.04*(1-drop),1.37*(1-drop*drop),0)@palm,.35,.35,.35,'178aff')
-        if t<6.18:camera((-2,4.43,0),3.56-.63*q,10+12*q,1)
+        if t<6.18:camera((-1.42,4.66,0),7.3-3.65*q,-18+28*q,1)
         else:camera((-.24,3.91,1),6.7-1.2*lift,1,10)
     elif t<10.8:
         turn=ease((t-8.1)/1.48)
@@ -103,7 +90,7 @@ def scene(t):
         letter=arm@T(0,-1.65,.11)@X(56+33*turn)@Y(18)
         box(letter,1.87,1.19,.101,'ffca49')
         flat(letter@T(0,.02,.058),1.51,.38,'fund')
-        camera((.34,3.89,1.05),5.05-1.08*turn,16-15*turn,9)
+        camera((.34,4.21,1.05),6.7-2.92*turn,13-15*turn,4)
     elif t<12:
         point=ease((t-10.8)/.65)
         actor('j',T(2,3,0)@Y(-29),(23,-1,False),turn=-21,nod=-9,sit=False,arms=(7,87*point),out=(2,34*point))
@@ -113,13 +100,14 @@ def scene(t):
         ask=ease((t-12)/.78)
         actor('m',T(0,3,0)@Y(23),(21 if sin(20*t)>.18 else 25,1,12.83<t<12.93),
               turn=8,nod=9+6*ask,roll=-6*ask,sit=False,arms=(12,39*ask),out=(2,12))
-        camera((0,4.2,0),4.17-.77*ask,10,3)
+        camera((0,4.2,0),5.8-2.4*ask,10,3)
     else:
         ben(t,True)
         if t<15.2:
             camera((0,4.17,0),3.81-.53*ease(t-13.62),-12+5*sin(3*t),2)
         else:
             camera((.73,1.14-.68*ease((t-15.2)/.39),1.12),2.46,-12,11)
+    cameras.append(engine.VP.copy())
     return Image.fromarray(render())
 
 def subtitle(frame,t):
@@ -135,6 +123,7 @@ def subtitle(frame,t):
                           fill='#ffdb52' if 'bi' in chunk or 'cạch' in chunk else 'white',
                           stroke_width=6,stroke_fill='#161526')
 
+cameras=[]
 output='views/Vien-bi-01-04.mp4'
 proc=subprocess.Popen([ff.get_ffmpeg_exe(),'-loglevel','error','-f','rawvideo','-s','720x1280','-pix_fmt','rgb24','-r','30','-i','-','-i','mix.wav','-c:v','libx264','-crf','16','-preset','veryfast','-force_key_frames','12','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','faststart',output],stdin=subprocess.PIPE)
 review=Image.new('RGB',(1080,1280))
@@ -150,3 +139,5 @@ proc.stdin.close()
 assert proc.wait()==0
 review.save('views/Review.jpg',quality=95)
 subprocess.run([ff.get_ffmpeg_exe(),'-loglevel','error','-ss','12','-i',output,'-ss','12','-i','mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','faststart','views/Canh-04.mp4'],check=True)
+
+np.save('cameras.npy',cameras)
