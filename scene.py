@@ -97,14 +97,14 @@ def shot(i,u,t):
  elif i in (5,6,7,26,27,28,29,30,31,32):
   hug=i in (26,30,31)
   f=q if i==30 else 1 if hug else 0
-  x=1.04-.48*f
-  a=1.3+.27*f
+  x=1.04-.405*f
+  a=1.3+.16*f
   e={5:'smile',6:'doubt',7:'grin',26:'sleep',27:'smile' if u<.38 else 'worry',28:'sad',29:'sad' if u<.25 else 'smile',30:'cry',31:'joy',32:'happy'}[i]
   oe={5:'smile',6:'doubt',7:'joy',26:'sleep',27:'think',28:'worry',29:'shock',30:'smile' if q<.61 else 'joy',31:'joy',32:'smile'}[i]
   arm=1.15+.27*b if i==29 else 1.44*f if hug else b if i in (6,32) else 0
   measure=2.18*smooth(u*3) if i==5 else 1.36*f if hug else 1.05*b if i==7 else 0
-  person('n',-x,1.62,a-.44*(1-f),.31*(1-f),e,t,(arm*.95,arm),w*.32*b if i==30 else 0,pitch=-.22+.07*sin(t*5),talk=i in (6,29,32),chalk=i==29)
-  person('o',x,1.62,-a+.4*(1-f),-.26*(1-f),oe,t,(measure,measure*.94),pitch=.17+.09*sin(t*4),talk=i in (7,28,31),lean=.06*f,chalk=i==5)
+  person('n',-x,1.62,a-.44*(1-f),.06*(1-f)-.34*f,e,t,(arm*.95,arm),w*.32*b if i==30 else 0,pitch=-.22+.07*sin(t*5),talk=i in (6,29,32),chalk=i==29)
+  person('o',x,1.62,-a+.4*(1-f),-.06*(1-f)+.34*f,oe,t,(measure,measure*.94),pitch=.17+.09*sin(t*4),talk=i in (7,28,31),lean=.06*f,chalk=i==5)
   if i in (6,29):eye=(.42,2.06,4.79-.48*q);target=(-.82,1.86,1.62)
   if i in (7,28):eye=(-.42,2.02,5.2-.78*q);target=(.92,2.12,1.62)
   if i==27:eye=(-1.4+q,2.65,7.7-q)

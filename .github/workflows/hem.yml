@@ -24,7 +24,15 @@ jobs:
           ln -s "$(python -c 'import imageio_ffmpeg as m; print(m.get_ffmpeg_exe())')" env/bin/ffmpeg
           python -m piper.download_voices vi_VN-vais1000-medium
           python -u voice.py
-          if test -f film.py; then python -u film.py; fi
+          python -u film.py proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof
+          path: out/scenes.jpg
+          retention-days: 1
+      - run: |
+          source env/bin/activate
+          python -u film.py
       - uses: actions/upload-artifact@v4
         with:
           name: hem

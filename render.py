@@ -64,7 +64,7 @@ def add(img):
 def label(txt,col='white'):
  img=Image.new('RGBA',(256,256));d=ImageDraw.Draw(img)
  lines=txt.split('|');n=min(160//len(lines),int(340/max(map(len,lines))))
- for i,l in enumerate(lines):d.text((128,128+(i-(len(lines)-1)/2)*n*1.35),l,font(n),col,anchor='mm')
+ for i,l in enumerate(lines):d.text((128,128+(i-(len(lines)-1)/2)*n*1.35),l,fill=col,font=font(n),anchor='mm')
  return add(img)
 @lru_cache(None)
 def face(e,gaze,talk):
