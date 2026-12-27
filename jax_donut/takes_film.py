@@ -23,7 +23,7 @@ def cuts(text):
     return groups
 def subtitle(im,f,c,i):
     p=ImageDraw.Draw(im)
-    for start,end,line in c['lines']:
+    for start,end,pitch,line in c['lines']:
         if start<=f<end:
             frac=(f-start)/(end-start)
             words=cuts(line)

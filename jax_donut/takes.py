@@ -213,15 +213,16 @@ def wash(f):
         halt=attention*(1-resume)
         m=T(2.92*s,3.02,0)@Y(-s*(4+23*torso-13*resume))@X(8-8*halt+1.6*scr*(1-halt))
         left=arm(m,-1,75+2.9*scr+8*halt,34)
-        center=palm(left)+m[:3,:3]@V(.83,.09,.27)
-        normal=m[:3,:3]@unit(V(.09,.77,.62))
+        center=palm(left)+m[:3,:3]@V(.94,-.21,-.015)
+        normal=m[:3,:3]@unit(V(.06,.95,.38))
         # Sponge meets the plate face at the projected scrubbing point.
         across=m[:3,:3]@V(1,0,0)
         across=unit(across-normal*np.dot(across,normal))
         along=np.cross(normal,across)
         phase=rhythm*.41+s
-        rub=center+(.31+.26*cos(phase))*across+.25*sin(phase)*along
+        rub=center+(.33+.17*cos(phase))*across+.16*sin(phase)*along
         right=aim(m,1,rub+normal*.2)
+        assert np.linalg.norm(palm(right)-(rub+normal*.2))<.43
         plate=T(*center)@basis(normal)
         cyl(plate,1.91,.11,1.91,'fffdf2')
         cyl(plate@T(0,.069,0),1.74,.028,1.74,'1c86b7')
