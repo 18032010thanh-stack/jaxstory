@@ -22,7 +22,7 @@ def look(pos,at):
 def camera(at,width,yaw=0,elev=0,roll=0,lens=.5):
  global eye,VP
  eye=(T(*at)@Y(yaw)@X(-elev)@T(0,0,width/lens))[:3,3]
- p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.002,-.1001],[0,0,-1,0]],dtype='f')
+ p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.00067,-.100033],[0,0,-1,0]],dtype='f')
  VP=p@Z(roll)@look(eye,at)
 L=unit(np.array([-0.52,0.90,0.53]))
 light=S(.096,.096,-.036)@look(L*12+[0,2,0],[0,2,0])

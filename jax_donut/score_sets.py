@@ -158,7 +158,7 @@ def home(style):
         kit('desk',T(-2.66,0,2.87)@S(7.36,6.65,6))
         kit('books',T(-2.55,2.55,2.41)@S(6))
         kit('lampRoundTable',T(1.63,2.55,2.23)@S(5))
-        kit('chairDesk',T(1.11,0,-.84)@Y(180)@S(7))
+        kit('chairDesk',T(-1.11,0,.84)@S(7))
         return
     for s in (-1,1):
         kit('pottedPlant',T(s*6.2,0,-3.08)@S(10))
