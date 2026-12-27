@@ -31,6 +31,11 @@ runs:
           "$ff" -v error -i "$movie" -filter_complex "fps=8,scale=180:320:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=4" -an -loop 0 Diem-doi-tien.gif
           files+=(Diem-doi-tien.gif)
         fi
-        gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --title "JAX Shorts · Điểm đổi tiền · ${TAG##*-}" --notes "Bản dọc 720 × 1280, 30 fps. MP4 có tiếng Việt và phụ đề. GIF không có âm thanh." --latest=false "${files[@]}"
+        target=(--target "$SOURCE")
+        if [[ "$FULL" == true ]]; then
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" -q '.object.sha')" = "$SOURCE"
+          target=(--verify-tag)
+        fi
+        gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${target[@]}" --title "JAX Shorts · Điểm đổi tiền · ${TAG##*-}" --notes "Bản dọc 720 × 1280, 30 fps. MP4 có tiếng Việt và phụ đề. GIF không có âm thanh." --latest=false "${files[@]}"
         gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name,.size,.digest,.url]'
         sha256sum "${files[@]}"
