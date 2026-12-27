@@ -119,7 +119,7 @@ def star(name,x,z,angle,moods,t,u,*,held='',side=1,raiseby=1,walk=0,spin=0,look=
             close=held in ('ink','pen','soap','tea','duck','bread','phone')
             offset=.05 if close else -.39
             if held=='ink':offset=.04
-            prop(hand@T(0 if close else .18*s,offset,.47 if close else .49)@Z(s*6+2*osc)@S(1 if close else .83),held)
+            prop(hand@T(0 if close else .18*s,offset,(.115 if held=='ink' else .47) if close else .49)@Z(s*6+2*osc)@S(1 if close else .83),held)
     mood=moods.split()[min(int(u*len(moods.split())),len(moods.split())-1)]
     if chat and sin(t*19)>.36:mood='wow' if mood in ('sad','panic','shut') else 'laugh'
     if .065>(t+.33*x+1)%2.17:mood='shut'

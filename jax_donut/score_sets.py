@@ -112,9 +112,9 @@ def outlet(style):
         block(5.89*s,3.5,-5.2,.5,7,.5,'fff8e1')
         tree(s*9,-2)
     title,color={'tea':('TRÀ SỮA  •  FULL TOPPING','ac1950'),'pho':('PHỞ BÒ  •  CÔ BA','c72a21'),'veg':('TẠP HÓA CÔ SÁU','1367b1'),'bread':('BÁNH MÌ  •  CHÚ TƯ','cf4d27')}[style]
-    sign(T(0,7.48,-4.77),11.5,1.34,title,color)
+    sign(T(0,7.59,-3.72),11.5,1.34,title,color)
     for i in range(-6,7):
-        box(T(i*.94,9.46,-4.2)@X(12),.94,.27,2.79,color if i%2 else 'fff4d5')
+        box(T(i*.94,9.68,-3.29)@X(12),.94,.27,2.79,color if i%2 else 'fff4d5')
     if style=='tea':
         for i,s in enumerate(['TRÀ SỮA     3 ĐIỂM','FULL TOPPING     4 ĐIỂM','TRÀ ĐÀO     2 ĐIỂM']):
             label(T(1.32,5.46-i*1.04,-5.36),8.7,1.3,s,'174c3e','ffefc8')
@@ -158,7 +158,7 @@ def home(style):
             block(s*3.8,4.19,-4.66,6.8,5,.28,'352443')
             block(s*3.8,4.19,-4.48,6.5,4.7,.16,'76c8ed')
             for j in range(8):cyl(T(8*s,2+j*.47,-4.48),.8,.47,.8,['f34947','fef8ee','397ce2','fef8ee'][j%4])
-        sign(T(0,7.63,-4.78),8.4,1,'HỚT TÓC BÌNH DÂN','214183')
+        sign(T(0,7.97,-4.23),8.4,1,'HỚT TÓC BÌNH DÂN','214183')
         return
     if style=='dine':
         ground('f3dcb7')
@@ -202,7 +202,7 @@ def campus(day):
         if i:
             box(q@T(0,1.9,3.62),38,.14,.14,'225579')
             for k in range(-18,19):box(q@T(k,.99,3.62),.14,1.98,.14,'205a7f')
-    sign(T(0,7.59,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
+    sign(T(0,8.56,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
     for s in [-1,1]:
         tree(s*9,-3,1.25 if day else .79)
         block(s*7.2,2.52,-3.4,1.46,5,1.42,'edc26b')

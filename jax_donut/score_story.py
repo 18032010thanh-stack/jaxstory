@@ -78,7 +78,7 @@ def story(i,t,u,v):
         kit('bowl',T(1.13,2.54,2.75)@S(3.25))
         cyl(T(1.13,3.14,2.75),1.51,.055,1.51,'eda94e')
         for j in range(6):ball(T(1.1+.54*sin(j*2),3.21,2.73+.45*cos(j*2)),.18,.09,.19,'4d9932')
-        who('ben',1.74,0,-26,'happy cool wow' if i==2 else 'wow sad panic',held='3 TOÁN',side=-1,raiseby=.12+.83*ease((u-.49)/.18) if i==2 else .96-.53*q,look=-13,down=10)
+        who('ben',1.74,0,-26,'happy cool wow' if i==2 else 'wow sad panic',held='3 TOÁN',side=-1,raiseby=.12+.92*ease((u-.49)/.18) if i==2 else .96-.53*q,look=-13,down=10)
         who('shop',-2.33,0,40,'smile wow' if i==2 else 'cool happy',gesture=.72*r,chat=i==3 and b,look=19)
         if b and i==2:faceat(1.02,1,3.96,-12,4.72)
         elif i==3 and u>.77:faceat(1.74,0,4.39,-9,3.18)
@@ -96,7 +96,7 @@ def story(i,t,u,v):
             cam(-.43,3.87,5.07 if b else 7.36,15,1)
         elif i==20:
             for s,n in [(-1,'dad'),(1,'mom')]:
-                who(n,s*2.13,1+q,s*-27,'smile sad',held='ink',side=-s,look=-14*s,raiseby=ease(2*u))
+                who(n,s*2.13,1+q,s*-27,'smile sad',held='ink',side=-s,look=-14*s,raiseby=.75+.25*ease(2*u))
             if b:cam(0,3.63,4.75,1,12,3.24)
             else:pair(0,3.58,9.6)
         else:
@@ -107,7 +107,7 @@ def story(i,t,u,v):
             else:cam(.1+2.05*a,3,8.36,14,9,-.2)
     elif i in (6,7,8):
         home('rest');meal(i,False)
-        who('dad',0,0,0,'laugh cool' if i==6 else 'wow panic sad',seat=True,held='book' if i==6 else 'bill',raiseby=.74+.12*ease(3*u) if i==6 else .93-.26*r,look=(21 if i==8 else -11),chat=i!=7 and b)
+        who('dad',0,0,0,'laugh cool' if i==6 else 'wow panic sad',seat=True,held='book' if i==6 else 'bill',raiseby=.97 if i==6 else .98-.04*r,look=(21 if i==8 else -11),chat=i!=7 and b)
         who('jax',-3.63,0,39,'happy wow',seat=True,look=12)
         who('shop' if i==8 else 'mom',3.71,0,-39,'smile wow',seat=i!=8,look=-10)
         if i==7 and not b:card('bill')
@@ -170,7 +170,7 @@ def story(i,t,u,v):
                 elif i==27:faceat(1.87,0,4.37,-26,4.06)
                 else:cam(0,4.32,9.65,3,2)
         elif i==50:
-            who('remy',0,1+q,121-115*ease(u*2.35),'happy wink',held='10 VĂN bro',side=-1,raiseby=.45+.36*r,chat=b,gesture=r)
+            who('remy',0,1+q,121-115*ease(u*2.35),'happy wink',held='10 VĂN bro',side=-1,raiseby=.45+.56*r,chat=b,gesture=r)
             cam(-.19,3.14,4.18 if b else 6.52,-12,3,1+q)
         elif i==52:
             who('jax',1.99,0,-29,'wow sad panic',look=-22+44*ease((u-.68)*5))
@@ -205,7 +205,7 @@ def story(i,t,u,v):
                 if b:cam(0,2.98,5.25,6,28,2.61)
                 else:cam(0,3.56,11.31,5,11,1)
             else:
-                who('remy',3.21 if i==46 else 2.51,(-2+2*q) if i==46 else .53,-21,'wink laugh',held='10 VĂN bro',side=-1,base=.33 if i==46 else 0,raiseby=.96,walk=1-q if i==46 else 0,chat=b and i==46,look=-21)
+                who('remy',3.21 if i==46 else 2.51,(-2+2*q) if i==46 else .53,-21,'wink laugh',held='10 VĂN bro',side=-1,base=.33 if i==46 else 0,raiseby=1.14,walk=1-q if i==46 else 0,chat=b and i==46,look=-21)
                 if i==46 and b:cam(2.87,3.81,4.91,4,4)
                 else:cam(1.35,3.74,7.04,14,9)
     elif i in (31,34,36,37,38,39,40,41,42,43):
