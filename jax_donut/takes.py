@@ -122,7 +122,8 @@ def pho(f):
     slump=step(f,202,224)
     turn=step(f,66,88)-step(f,137,154)
     ben=T(2.22,2.49-.075*slump,0)@Y(-15-12*turn)@X(2+5*slump)
-    cook=T(-2.37,3.018,.22)@Y(23+7*turn-12*pause)
+    enter=1-step(f,0,42)
+    cook=T(-2.37-3.8*enter,3.018+.11*abs(sin(f*.35))*enter,.22-1.7*enter)@Y(23+7*turn-12*pause+34*enter)
     pay=arm(ben,-1,28+69*offer-74*step(f,107,125),16+13*turn)
     accept=arm(cook,1,18+63*step(f,77,96)+29*take, -17)
     face='smile' if f<19 else 'happy' if f<74 else 'cool' if f<115 else 'wow' if f<184 else 'panic' if f<216 else 'sad'
@@ -151,9 +152,11 @@ def pho(f):
     if f>=134:
         tip+=V(-.3,.83,0)*step(f,210,216)
         accept=chop(f,cook,tip,pinch)
-    perform('pho',cook,f,'smile' if f<101 else 'wow' if f<117 else 'cool' if f<146 else 'laugh' if f%9<4 else 'smile',
+    if f<42:
+        stage.actor('pho',cook,'smile',sit=False,leg=31*sin(f*.34),arm_pose={0:free,1:accept})
+    else:perform('pho',cook,f,'smile' if f<101 else 'wow' if f<117 else 'cool' if f<146 else 'laugh' if f%9<4 else 'smile',
             19-13*pause,6+17*take-8*step(f,201,224),(free,accept),-6*pause,blinks=(120,211))
-    if f<44:shot(f,0,44,(.22,3.91,1,9.3,-10,3),(.44,3.66,1,7.1,6,8))
+    if f<44:shot(f,0,44,(-1.28,3.91,1,11.2,19,1),(.44,3.66,1,7.1,6,8))
     elif f<78:shot(f,44,77,(.74,3.16,2.54,3.53,16,51),(.73,3.18,2.57,2.72,-9,66),-3)
     elif f<106:shot(f,78,105,(.51,3.54,.51,5.82,14,6),(.06,3.55,.99,3.13,-3,8))
     elif f<134:shot(f,106,133,(-1.21,4.19,.96,4.39,12,2),(-1.19,4.24,.98,4.17,7,1))
@@ -162,7 +165,7 @@ def pho(f):
     elif f<219:shot(f,197,219,(.76,3.18,2.54,3.26,0,58),(.73,3.18,2.54,2.64,12,49))
     else:shot(f,219,257,(1.52,3.72,1.01,4.16,-21,10),(1.97,3.93,.53,2.94,-18,2))
 
-def dish_set():
+def dish_set(f=222):
     room(False)
     block(0,5,-5.24,22,10,.18,'adc7e6',False)
     for j in range(10):
@@ -171,8 +174,8 @@ def dish_set():
     block(0,6.31,-4.98,10.7,5.13,.3,'f1f3f7')
     for s in (-1,1):
         for j in range(2):
-            block(s*2.55,5.13+j*2.37,-4.81,4.87,2.2,.11,'15275a' if j==1 else '23396a')
-        for j in range(20):
+            block(s*2.55,5.13+j*2.37,-4.81,4.87,2.2,.11,('15275a' if j==1 else '23396a') if f>39 else ('75cafe' if f<24 else 'ef9474'))
+        for j in range(20 if f>39 else 0):
             ball(T(s*(.33+(j*2.28)%4.52),5.35+(j*1.12)%3,-4.68),.053,.057,.046,'faffff')
         for j in range(6):
             w=.58+1.24*(j*.77%1.)
@@ -197,13 +200,13 @@ def dish_set():
         cyl(T(s*5.97,2.91,2.24),.68,1.17,.68,'48bc82')
         cyl(T(s*5.97,3.61,2.24),.25,.37,.25,'ebf3fc')
         block(s*5.97-.16,3.82,2.24,.63,.13,.15,'fbffff')
-    for j in range(22):
+    for j in range(3+round(27*step(f,0,61))):
         q=T(.035*sin(j),2.35+j*.193,2.76+.04*cos(j))
         cyl(q,1.49,.134,1.49,'bbc9df')
         cyl(q@T(0,.057,0),1.7,.069,1.7,'fffdf8')
 
 def wash(f):
-    dish_set()
+    dish_set(f)
     for s in (-1,1):
         boss=s==1
         # Eyes lead the turn, then the torso follows. Tools stay joined to the hands.
@@ -261,7 +264,7 @@ def milk(center,lip,drink,f):
     m=T(*center)
     cyl(m,.82,1.09,.82,'ffd8a1')
     cyl(m@T(0,.28,0),.854,.59,.854,'f7c28a')
-    for j in range(22):
+    for j in range(3+round(27*step(f,0,61))):
         ball(m@Y(j*137)@T(0,-.465+.112*(j%3),.383),.128,.134,.125,'522839')
     cyl(m@T(0,.593,0),.933,.092,.933,'fff2dc')
     cyl(m@T(0,.652,0),.878,.061,.878,'f55e72')

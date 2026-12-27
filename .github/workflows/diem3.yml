@@ -1,0 +1,32 @@
+name: Diem V3
+on:
+  push:
+    branches: [viet/diem-v3]
+    paths:
+      - 'jax_donut/**'
+      - '.github/workflows/diem3.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - working-directory: jax_donut
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q moderngl numpy imageio-ffmpeg pillow opencv-python-headless
+          python render3.py review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frames
+          path: jax_donut/views/*.jpg
+          retention-days: 3
