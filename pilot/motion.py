@@ -93,3 +93,90 @@ def offer():
   else:view((.25,0,5.4),(-2,-22,4.0),13.6+.52*a(t,8.82,10))
  return draw
 tug=dave=wave=breakout=grief=None
+def linkbar(pa,w,c,shape='box'):
+ o=rod(pa,(0,0,0),(0,0,1),w,c,shape)
+ def place(p,q):
+  d=V(q)-V(p);o.location=(V(q)+V(p))*.5;o.rotation_euler=d.to_track_quat('Z','Y').to_euler();o.scale.z=max(.001,d.length)
+ return place
+def mecharm(u,s,col):
+ shoulder=V((s*1.69,0,4.64))
+ elbow=oval(u,shoulder,(.87,)*3,ink);oval(u,shoulder,(.8,)*3,ink)
+ hand=oval(u,shoulder,(.64,)*3,ink)
+ links=[(linkbar(u,.52,steel),linkbar(u,.81,col),linkbar(u,.85,ink)) for j in range(2)]
+ def move(target):
+  end=u.matrix_world.inverted()@target
+  mid=shoulder.lerp(end,.48)+V((s*.47,-.63,-.2))
+  elbow.location=mid;hand.location=end
+  for p,q,(inner,outer,cap) in zip([shoulder,mid],[mid,end],links):
+   inner(p,q);outer(p.lerp(q,.13),p.lerp(q,.69));cap(p.lerp(q,.69),p.lerp(q,.79))
+ return move
+def tug():
+ init()
+ rigs=[]
+ for s,side in [(-1,'Left'),(1,'Right')]:
+  for j,(x,y) in enumerate([(8.86,1),(4.77,3.45)]):
+   k=j*2+int(s>0);co=['c86332',wine,Y,'7ae3ff'][k]
+   u=bot(k,(s*x,y,0),-s*48,custom_arms=True)
+   if k==3:
+    for o in u.children_recursive:o.hide_render=True
+    part(u,(.32,0,5.33),(.62,.48,1.25),'f25b99',.2)
+    part(u,(.1,0,4.94),(1.03,.48,.55),'f25b99',.2)
+    part(u,(.32,0,5.88),(.68,.55,.29),'fff3d9')
+   ring=empty('Lock')
+   for z in range(12):
+    r=.66 if j else .62
+    rod(ring,(r*cos(z*pi/6),r*sin(z*pi/6),0),(r*cos((z+1)*pi/6),r*sin((z+1)*pi/6),0),.224,co if z%3 else ink,'box')
+   arms=[mecharm(u,d,co) for d in [-1,1]]
+   dirt=[oval(None,(0,0,0),(.32,.34,.35),'ad6b45') for q in range(9)]
+   rigs.append((s,side,j,x,y,u,ring,arms,dirt,shadow(s*x,y,4,1.94)))
+ shade=shadow(0,0,3.8,1.9)
+ def draw(t):
+  step=a(t,.52,1.37);second=a(t,1.45,2.35)
+  strain=bump(t,2.1,2.94,3.5);wind=bump(t,2.97,3.42,3.74);punch=a(t,3.42,3.73)
+  A.location=(.17*sin(t*4.3)-.81*punch,-1.03*(step+second),.085-.16*sin(step*pi)**2-.16*sin(second*pi)**2-.44*strain)
+  shade.location.y=A.location.y
+  rot('Torso',strain*18,wind*9-punch*18,-14*wind+13*punch)
+  rot('Head',4-strain*11,0,-18*punch)
+  for s,side in [(-1,'Left'),(1,'Right')]:
+   rot(side+' Arm',-4-22*punch if s<0 else -3,-s*(52+5*strain+(34*punch-43*wind if s<0 else -13*punch)),0)
+   walk=(step-second)*s
+   rot(side+' Leg',19*walk-18*strain,-s*(6+19*strain),0)
+  update()
+  for s,side,j,x,y,u,ring,arms,dirt,shad in rigs:
+   sidehit=punch if s<0 and not j else 0
+   u.location=(s*x+sidehit*.9,y-1.46*step-1.23*second,.45*sidehit)
+   u.rotation_euler.y=rad(s*(4*step+8*strain+21*sidehit))
+   shad.location.y=u.location.y
+   update()
+   bn=side+(' Leg' if j else ' Arm')
+   p=at(bn,(s*(.544 if j else 1.49),0,.86 if j else 2.31))
+   axis=(p-at(bn,(s*(.544 if j else 1.49),0,1.3 if j else 2.83))).normalized()
+   engage=a(t,.05+j*.09,.43+j*.09)
+   p+=V((s*(1-engage)*1.65,.2+sidehit*1.57,0))
+   ring.location=p;ring.rotation_euler=axis.to_track_quat('Z','Y').to_euler();ring.scale=(.01+.99*engage,)*3
+   for z,fn in zip([-1,1],arms):fn(p+V((0,.34,z*.31)))
+   for z,o in enumerate(dirt):
+    life=((t-.5)*1.4+z*.137)%1
+    o.scale=(sin(life*pi)*a(t,.5,.8),)*3;o.location=(s*x+sin(z*4)*1.18,u.location.y+life*3,.16+sin(life*pi)*(.65+.3*cos(z)))
+  view((-.55*wind-2.3*punch,-1,3.89-.44*strain),(-1,-29,14),24.3-2.6*a(t,.6,2.4)-7.8*punch)
+ return draw
+def dave():
+ init();hidden();bot(0,(0,0,0),hole=True)
+ u=actor('Dave',(0,5.26,2.73),.78,'normal','ben','lead_m.png',ch='b7bacc')
+ arm=b.data.objects['Dave Right Arm'];head=b.data.objects['Dave Head']
+ bits=[part(None,(0,0,0),(.535,.53,.33),'d76d2d') for i in range(12)]
+ def draw(t):
+  age=t-4.25
+  for k,o in enumerate(bits):
+   o.location=((k%3-1)*.67+age*(k%3-1)*4,-.6-age*6,3.21+(k//3)*.43+age*(4+sin(k)*3)-13*age*age);o.rotation_euler.y=age*(k-5)*2
+  arm.rotation_euler.y=rad(-15-a(age,.29,.67)*(131+22*sin(age*14)))
+  head.rotation_euler.x=rad(13*bump(t,6.48,6.65,6.97))
+  view((0,0,3.91),(0,-19,3.91),6.64-2.54*a(age,0,.49))
+ return draw
+def wave():
+ init();hidden();j,h,l,r,play=hero(0,0,3,1)
+ def draw(t):
+  r.rotation_euler.y=rad(-16-a(t,5.52,5.85)*(122+16*sin(16*t)));h.rotation_euler.y=rad(-9)
+  play(.71,.23,.33+.58*abs(sin(13*t)),bump(t,5.61,5.68,5.75),.55)
+  view((.63,0,4.16),(0,-14,4.4),6.02)
+ return draw

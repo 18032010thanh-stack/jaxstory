@@ -146,7 +146,7 @@ def yard():
  for x in [-13,13]:asset(None,'city-suburban/building-type-a',(x,16,4),(12,10,8))
  for j in range(14):
   x=-14+j*2.2;oval(None,(x,6,.38),(2.7,1.9,1.73),'359362')
-def bot(k,pos,rot=0,targets=None,hole=False):
+def bot(k,pos,rot=0,targets=None,hole=False,custom_arms=False):
  label=['MASON','REDLINE','MOLE','ECHO'][k];c=['b55131',wine,Y,'82d9ec'][k];u=empty(label,pos);u.rotation_euler.z=rad(rot)
  def a(p,d,m,r=.06,par=u):return part(par,p,d,m,r)
  def item(n,p,d,m=None,node=None):return asset(u,n,p,d,m,node)
@@ -201,6 +201,7 @@ def bot(k,pos,rot=0,targets=None,hole=False):
    for s in (-1,1):rod(h,(s*.57,0,.54),(s*.94,0,1.27),.075,W);oval(h,(s*.94,0,1.27),(.22,)*3,glow)
  b.context.view_layer.update()
  for j,s in enumerate([-1,1]):
+  if custom_arms:break
   sh=V((s*1.69,0,4.64));end=V((s*2.01,-.72,2.26)) if not targets else u.matrix_world.inverted()@V(targets[j])
   elbow=sh.lerp(end,.48)+V((s*.44,-.38,-.23))
   for v in (sh,elbow,end):oval(u,v,(.81,)*3,ink)
