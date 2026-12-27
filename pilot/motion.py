@@ -223,3 +223,60 @@ def breakout():
   elif t<1.55:view((.05+shake*.04,0,5.36),(2,-24,6),9.84-1.21*flex)
   else:view((.15*shake,0,6.6),(1,-25,8),16.4-1.5*a(t,2.71,4))
  return draw
+def grief():
+ init(False);base_room()
+ for x in [-4,4]:
+  for y in [1,4]:part(None,(x,y,.013),(.08,2.5,.034),glow)
+ j=actor('Jax',(-.23,-3.5,5),.86,'down','jax','jax/body.png',ch=None)
+ j.rotation_euler=M(((0,0,-1),(1,0,0),(0,-1,0))).to_euler()
+ for side in ('Right','Left'):b.data.objects['Jax '+side+' Arm'].rotation_euler.x=rad(9)
+ cords=[linkbar(None,.033,'fff59b','cyl') for i in range(24)]
+ shade=oval(None,(0,-5,.047),(4.85,2.08,.03),'6b3233')
+ u=fruit();u.location=(3.68,-4.12,.36);u.rotation_euler.z=-.45
+ hands=[]
+ for s,l in [(-1,'Left'),(1,'Right')]:
+  o=b.data.objects[l+' Hand | sculpt'];o.shape_key_add(name='rest');key=o.shape_key_add(name='curl')
+  for v in key.data:
+   f=smooth((1.86-v.co.z)/.53);v.co.x-=s*.175*f;v.co.z+=.095*f
+  hands.append(key)
+ def draw(t):
+  roar=bump(t,.1,.58,1.45);kneel=a(t,1.95,4.86);drop=a(t,1.61,4.79)
+  ease=a(t,4.84,5.82);listen=a(t,5.68,7.25)
+  face(6 if t<.42 else 7 if t<1.19 else 8)
+  angle=43*kneel+57*listen
+  A.location=(.13*listen,-.98*kneel-1.42*listen,-2.22*kneel-.17*listen+.026*sin(t*4))
+  rot('Torso',angle)
+  rot('Head',7-38*roar-17*drop,4*drop,0)
+  if listen:
+   p=A.pose.bones['Head'];r=p.bone.matrix_local.to_quaternion()
+   p.rotation_quaternion=r.inverted()@Q((1,0,0),rad(-angle))@Q((0,1,0),rad(-77*listen))@Q((1,0,0),rad(33*(1-listen)))@r
+  for s,l in [(-1,'Left'),(1,'Right')]:
+   rot(l+' Leg',87*kneel-angle)
+   p=A.pose.bones[l+' Arm'];r=p.bone.matrix_local.to_quaternion()
+   p.rotation_quaternion=r.inverted()@Q((1,0,0),rad(-angle))@Q((0,1,0),rad(-s*(2+48*ease+21*listen)))@Q((1,0,0),rad(-84+45*drop+27*ease))@r
+   p=A.pose.bones[l+' Hand'];p.rotation_mode='QUATERNION'
+   p.rotation_quaternion=Q((1,0,0),rad(-32*drop+21*ease))@Q((0,1,0),rad(-90*s))
+  for k in hands:k.value=1-a(t,1,2.3)
+  update()
+  if listen:
+   A.location+=(V((-.25,-4.91,1.91))-at('Head',(0,0,5.43)))*listen
+   update()
+  palm=at('Right Hand',(1.49,0,1.815))
+  j.location=(-.23,palm.y-.11,palm.z+.891)
+  settle=a(t,4.15,4.98)
+  j.location=j.location.lerp(V((-.23,-4.98,.56)),settle)
+  shade.scale.y=.43+drop*.56
+  for k in range(12):
+   s=(-1,1)[k//6];side='Left' if s==-1 else 'Right'
+   p=at(side+' Arm',(1.49*s,0,2.4+(k%6)*.38)) if k%6<5 else at('Head',(.42*s,0,5.7))
+   d=a(t,.29+.054*(k%6),.96+.063*(k%6))
+   end=p+V((s*(1.5+k%6*.29),.3,8.6))
+   if d>=1:p.z=end.z=30
+   cords[k*2](p,p.lerp(end,.38*(1-d))+V((d*s*.56,0,d*6)))
+   cords[k*2+1](p.lerp(end,.38+.55*d),end)
+  if t<1.25:view((0,0,7.22),(-4,-18,12),12.9-2.76*roar)
+  elif t<2.33:view((0,-1.2,7.44-.94*drop),(-4,-19,12),5.41+.86*drop)
+  elif t<5.68:view((0,-2.55,5.21-3.29*drop),(-6,-20,10.4),13.86-.75*kneel)
+  else:view((-.29,-4.72,2.74-1.11*listen),(-1,-18,4.56),9.1-3.2*a(t,6.6,9))
+  if t in (4.5,5,7.5):print('TEST',t,palm,j.location,at('Head',(0,0,5.43)))
+ return draw
