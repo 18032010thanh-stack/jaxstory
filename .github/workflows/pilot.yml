@@ -1,0 +1,63 @@
+name: Storytime pilot
+on:
+  push:
+    branches: [studio/jax-storytime]
+    paths: ['pilot/request.json']
+permissions:
+  contents: read
+jobs:
+  picture:
+    if: contains(github.event.head_commit.message, '[picture]')
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [offer, pull, snap, grief]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 1
+      LP_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install Blender 4.3.2
+        run: |
+          set -eu
+          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          tar xf /tmp/bl.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          bash pilot/ffmpeg.sh
+      - name: Render selected shots
+        run: bash pilot/picture.sh ${{ matrix.shot }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ${{ matrix.shot }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 3
+  voice:
+    if: contains(github.event.head_commit.message, '[voice]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install free speech engine
+        run: |
+          bash pilot/ffmpeg.sh
+          python3 -m venv .tts
+          .tts/bin/pip -q install kokoro-onnx==0.4.9 'numpy<2.3' scipy soundfile
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -fsSL --retry 3 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f" -o "$f"
+          done
+          .tts/bin/python -u pilot/read.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: table-read
+          path: out/
+          if-no-files-found: error
+          retention-days: 5
