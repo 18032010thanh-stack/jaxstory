@@ -133,18 +133,20 @@ def tug():
  def draw(t):
   step=a(t,.52,1.37);second=a(t,1.45,2.35)
   strain=bump(t,2.1,2.94,3.5);wind=bump(t,2.97,3.42,3.74);punch=a(t,3.42,3.73)
-  A.location=(.17*sin(t*4.3)-.81*punch,-1.03*(step+second),.085-.16*sin(step*pi)**2-.16*sin(second*pi)**2-.44*strain)
+  A.location=(.17*sin(t*4.3)-1.13*punch,-1.03*(step+second),.085+.145*sin(step*pi)**2+.145*sin(second*pi)**2+.06*strain)
   shade.location.y=A.location.y
   rot('Torso',strain*18,wind*9-punch*18,-14*wind+13*punch)
   rot('Head',4-strain*11,0,-18*punch)
   for s,side in [(-1,'Left'),(1,'Right')]:
    rot(side+' Arm',-4-22*punch if s<0 else -3,-s*(52+5*strain+(34*punch-43*wind if s<0 else -13*punch)),0)
    walk=(step-second)*s
+   lift=sin((step if s<0 else second)*pi)**2
+   leg=A.pose.bones[side+" Leg"];leg.location=leg.bone.matrix_local.to_quaternion().inverted()@V((0,0,.27*lift))
    rot(side+' Leg',19*walk-18*strain,-s*(6+19*strain),0)
   update()
   for s,side,j,x,y,u,ring,arms,dirt,shad in rigs:
    sidehit=punch if s<0 and not j else 0
-   u.location=(s*x+sidehit*.9,y-1.46*step-1.23*second,.45*sidehit)
+   u.location=(s*x+sidehit*1.68,y-1.46*step-1.23*second,.45*sidehit)
    u.rotation_euler.y=rad(s*(4*step+8*strain+21*sidehit))
    shad.location.y=u.location.y
    update()
@@ -158,7 +160,7 @@ def tug():
    for z,o in enumerate(dirt):
     life=((t-.5)*1.4+z*.137)%1
     o.scale=(sin(life*pi)*a(t,.5,.8),)*3;o.location=(s*x+sin(z*4)*1.18,u.location.y+life*3,.16+sin(life*pi)*(.65+.3*cos(z)))
-  view((-.55*wind-2.3*punch,-1,3.89-.44*strain),(-1,-29,14),24.3-2.6*a(t,.6,2.4)-7.8*punch)
+  view((-.55*wind-4.7*punch,-1,3.89-.44*strain),(-1,-29,14),24.3-2.6*a(t,.6,2.4)-12.8*punch)
  return draw
 def dave():
  init();hidden();bot(0,(0,0,0),hole=True)
@@ -179,4 +181,45 @@ def wave():
   r.rotation_euler.y=rad(-16-a(t,5.52,5.85)*(122+16*sin(16*t)));h.rotation_euler.y=rad(-9)
   play(.71,.23,.33+.58*abs(sin(13*t)),bump(t,5.61,5.68,5.75),.55)
   view((.63,0,4.16),(0,-14,4.4),6.02)
+ return draw
+def breakout():
+ init(False)
+ S.world.color=(.245,.574,.99)
+ for j in range(12):asset(None,'city-commercial/building-i',((j-5.5)*4.34,9,-1.5-j%3),(4,4,11))
+ for j in range(5):oval(None,((j-2)*6,23,9+sin(j)),(5.2,4,1.4),'e5f9ff')
+ bot1=bot(1,(0,2.25,3.81),custom_arms=True)
+ data=[]
+ for s,l in [(-1,'Left'),(1,'Right')]:
+  o=b.data.objects[l+' Arm | sculpt']
+  o.shape_key_add(name='Base');key=o.shape_key_add(name='Flex')
+  for v in key.data:
+   f=1+.33*math.exp(-((v.co.z-3.85)/.68)**2)
+   v.co.x=(v.co.x-s*1.49)*f+s*1.49;v.co.y*=f
+  data.append((s,l,key,mecharm(bot1,s,wine),linkbar(None,.625,wine),linkbar(None,.622,wine),part(None,(0,0,0),(.49,.75,.9),steel),part(None,(0,0,0),(.19,.08,.48),Y)))
+ sparks=[linkbar(None,.056,Y) for i in range(19)]
+ def draw(t):
+  flex=a(t,.5,1.45);burst=a(t,1.47,1.78);fly=a(t,1.72,2.53);shake=sin(t*59)*bump(t,.7,1.38,1.7)
+  bot1.location=(fly*16,2.28+5*fly,3.81+8*fly);bot1.rotation_euler.y=fly*5
+  A.location.z=-.34*flex+.32*burst-.63*fly
+  rot('Head',-9+24*flex-20*burst,0,26*a(t,2.3,2.83))
+  for s,l,*_ in data:rot(l+' Arm',-4,-s*(20+7*flex+24*burst-34*fly))
+  update()
+  for s,l,key,arm,link1,link2,lock,light in data:
+   key.value=flex-.83*fly
+   x=3.65+.52*flex+1.33*burst+.073*shake
+   a0=V((s*x,0,5.31-.15*flex))
+   m=V((s*(x-.38),-1.68,5.31+.83*burst*s))
+   p=V((s*(.12+5.25*burst),-1.91,m.z+.07*shake*s))
+   drift=V((16*fly,5*fly,8*fly))
+   a0+=drift;m+=drift;p+=drift
+   link1(a0,m);link2(m,p);lock.location=p;light.location=p+V((0,-.404,0))
+   arm(a0)
+  for j,fn in enumerate(sparks):
+   u=V((cos(2.4*j),0,sin(2.4*j)))
+   v=V((0,-2.39,5.3))+u*(.2+(3+j%4)*burst)
+   if burst==0 or burst>=1:v.z=-23
+   fn(v,v+u*(.42+.3*(j%2)))
+  if t<.99:view((0,0,6.31),(2,-23,9),14.74-2.45*flex)
+  elif t<1.55:view((.05+shake*.04,0,5.36),(2,-24,6),9.84-1.21*flex)
+  else:view((.15*shake,0,6.6),(1,-25,8),16.4-1.5*a(t,2.71,4))
  return draw
