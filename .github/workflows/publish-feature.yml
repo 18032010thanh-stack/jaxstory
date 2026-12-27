@@ -1,0 +1,38 @@
+name: Publish full Diem V2
+on:
+  push:
+    branches: [viet/diem-v2]
+    paths: ['.github/workflows/publish-feature.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52095108040
+          name: JAX-Diem
+          path: release
+      - name: Verify all five files and publish this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: release
+        run: |
+          set -euo pipefail
+          python -m venv ../gif-env
+          ../gif-env/bin/pip install -q imageio-ffmpeg
+          ff=$(../gif-env/bin/python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')
+          movie=JAX-Diem-doi-tien-V2.mp4
+          "$ff" -v error -i "$movie" -filter_complex "fps=8,scale=180:320:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=4" -an -loop 0 Diem-doi-tien-V2.gif
+          tag=jax-diem-doi-tien-v2
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" -q '.object.sha')" = "b3465cbe482722b9bcce37df7447a792b5cfc666"
+          files=(JAX-Diem-doi-tien-V2.mp4 Diem-doi-tien-V2.srt Xem-nhanh.gif Review.jpg Diem-doi-tien-V2.gif)
+          sha256sum "${files[@]}" > manifest.txt
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title 'JAX Shorts · Điểm đổi tiền V2 · Trọn tập' --notes 'Một điểm đổi được mười ngàn đồng. Vậy bài văn kể xấu anh hai mua được gì? Bản đầy đủ gồm 52 cảnh, khung dọc 720 × 1280, 30 hình/giây. Có phụ đề tiếng Việt riêng và GIF xem nhanh.' --latest=false "${files[@]}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | (.digest | sub("sha256:";""))+"  "+.name' > github.txt
+          diff -u <(sort manifest.txt) <(sort github.txt)
+          cat github.txt
