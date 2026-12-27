@@ -70,7 +70,7 @@ for i,(length,lines) in enumerate(audio):
     if preview:Path(output).unlink()
     print(name,length,flush=True)
 if not preview:
-    Path('cuts.list').write_text(''.join("file '"+f+"'\n" for f in videos))
+    Path('cuts.list').write_text(''.join("file '"+f+"'\nduration %.8f\n"%(audio[i][0]/30) for i,f in enumerate(videos)))
     mix=Path('mix.wav')
     with wave.open(str(mix),'wb') as out:
         out.setparams((1,2,24000,0,'NONE',''))

@@ -35,10 +35,17 @@ jobs:
             python -m piper.download_voices vi_VN-vais1000-medium
             python takes_sound.py
           fi
-          python takes_film.py preview
+          python takes_film.py full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: checks
           path: jax_donut/views/
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gif-review
+          path: |
+            jax_donut/views/*.gif
+            jax_donut/views/*.jpg
+          retention-days: 2

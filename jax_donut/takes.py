@@ -35,10 +35,13 @@ def perform(name,m,f,face,turn,nod,arms,roll=0,sit=False,blinks=()):
 
 def transfer(left,right,progress,first='right',score='3 TOÁN',stain=0):
     # Both corners are constrained to the two hands during the handover.
-    l=palm(left)+V(.47,.03,.29)
-    r=palm(right)+V(-.47,.03,.29)
+    l=palm(left)+V(.39,.03,.35)
+    r=palm(right)+V(-.39,.03,.35)
     u=progress if first=='right' else 1-progress
-    c=mix(r+V(-.51,.34,0),l+V(.51,.34,0),u)
+    if .16<progress<.84:
+        # The two palms must fit against the sides of one sheet during transfer.
+        assert np.linalg.norm(palm(left)-palm(right))<2
+    c=mix(r+V(-.48,.36,0),l+V(.48,.36,0),u)
     m=T(*c)@Y(-13+26*u)@Z(-6+12*u)
     sheet(m@S(.77),score,stain)
     return c
@@ -153,7 +156,7 @@ def pho(f):
     if f<44:shot(f,0,44,(.22,3.91,1,9.3,-10,3),(.44,3.66,1,7.1,6,8))
     elif f<78:shot(f,44,77,(.74,3.16,2.54,3.53,16,51),(.73,3.18,2.57,2.72,-9,66),-3)
     elif f<106:shot(f,78,105,(.51,3.54,.51,5.82,14,6),(.06,3.55,.99,3.13,-3,8))
-    elif f<134:shot(f,106,133,(-1.31,4.19,.96,4.1,13,2),(-1.39,4.24,.98,4.09,9,1))
+    elif f<134:shot(f,106,133,(-1.21,4.19,.96,4.39,12,2),(-1.19,4.24,.98,4.17,7,1))
     elif f<176:shot(f,134,175,(-.28,3.29,2.44,4.98,-5,62),(-.39,3.1,2.5,4.66,7,71))
     elif f<197:shot(f,176,196,(1.96,3.98,.45,3.27,-24,10),(2.05,4.05,.43,2.47,-12,2))
     elif f<219:shot(f,197,219,(.76,3.18,2.54,3.26,0,58),(.73,3.18,2.54,2.64,12,49))
@@ -175,7 +178,7 @@ def dish_set():
             w=.58+1.24*(j*.77%1.)
             block((.57+.794*j)*s,4+w/2,-4.62,.73,w,.19,'101e45')
             for u in range(3):block((.62+.794*j)*s,4.23+u*.43,-4.48,.22,.18,.04,'f3c365')
-        sign(T(s*7.74,6.03,-4.82),4.35,.81,'KHU BẾP','116784')
+        sign(T(s*7.74,6.03,-4.15),4.35,.81,'KHU BẾP','116784')
     block(0,1.08,2.33,16,2.16,2.96,'87a8bb')
     block(0,2.22,2.34,16,.17,3.05,'ccdeec')
     for s in (-1,1):
@@ -251,8 +254,8 @@ def wash(f):
     elif f<110:shot(f,83,109,(-2.67,4.35,.3,3.85,13,7),(2.96,4.38,.2,3.93,-7,7),-2)
     elif f<140:shot(f,110,139,(2.92,4.37,.45,3.34,-7,6),(2.79,4.16,.5,3.92,-16,8))
     elif f<171:shot(f,140,170,(0,4.09,1.52,10.9,-3,9),(0,4.06,1.38,9.61,3,10))
-    elif f<200:shot(f,171,199,(-2.91,4.3,.44,3.76,29,6),(-2.93,4.37,.43,3.03,43,3))
-    else:shot(f,200,221,(2.89,4.04,.65,4.07,-31,9),(2.8,4.14,.51,3.66,-26,4))
+    elif f<200:shot(f,171,199,(-2.98,4.31,.44,3.76,10,6),(-3.06,4.45,.43,3.04,18,4))
+    else:shot(f,200,221,(2.96,4.04,.65,4.07,-16,9),(3.0,4.14,.51,3.66,-8,4))
 
 def milk(center,lip,drink,f):
     m=T(*center)
@@ -292,7 +295,7 @@ def boba(f):
     face='smile' if f<62 else 'happy' if f<80 else 'smile' if f<128 else 'yum' if f<149 else 'wow' if f<165 else 'panic' if f<178 else 'shut' if f<192 else 'wow' if f<238 else 'sad'
     jax=T(2.29,3.02,.02)@Y(-20+22*pivoting)@X(1+6*sip-9*shocked+12*spit-5*recover)
     lady=T(-2.42,3.02,0)@Y(17+13*step(f,4,21)-16*step(f,32,62))
-    right=arm(lady,1,27+55*step(f,7,21)-41*step(f,33,51)+47*step(f,65,86)-67*step(f,105,124),-12)
+    right=arm(lady,1,27+55*step(f,7,21)-41*step(f,33,51)+47*step(f,65,86)-67*step(f,105,124),-19+7*step(f,45,76))
     left=arm(jax,-1,60+31*step(f,1,20)-48*step(f,32,54)+49*step(f,68,84)+7*six-21*spit+18*recover,11+15*pivoting)
     free=arm(lady,-1,18+34*step(f,52,76),9)
     perform('shop',lady,f,'happy' if 35<f<80 else 'smile' if f<175 else 'laugh',18-9*ten+10*six,
@@ -304,11 +307,11 @@ def boba(f):
     pickup=step(f,41,65)
     holding=arm(jax,1,67+7*pickup+6*sip-5*spit+4*recover,-5-21*pickup-4*sip)
     head=perform('jax',jax,f,face,turn,nod,(left,holding),-3*sip+7*spit-10*recover,blinks=(46,108,188,254))
-    if f<54:
+    if f<46:
         transfer(right,left,ten,score='10 VĂN')
     else:
         sheet(T(-3.05,2.522,2.38)@X(-90)@Z(16)@S(.72),'10 VĂN')
-    if f>=67:
+    if f>=79:
         transfer(right,left,six,first='left',score='6 VĂN essay',stain=1)
     lip=at(head@T(0,-.231,.573))
     grip=palm(holding)
