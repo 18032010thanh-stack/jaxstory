@@ -33,7 +33,7 @@ def hair(who,h):
         ball(h@T(.475,.58,.365)@Z(-34),.52,.32,.46,'563024')
     elif who=='lead_m':
         # Close fade, high forward rolled curls and a shaved notch.
-        cyl(h@T(0,.48,-.03),1.398,.38,1.39,'1c2237')
+        cyl(h@T(0,.48,-.03),1.44,.396,1.44,'1c2237')
         ball(h@T(0,.22,-.45),1.37,1.17,.72,'222137')
         for j in range(3):
             for i in range(4):

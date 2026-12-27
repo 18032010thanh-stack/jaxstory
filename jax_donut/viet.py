@@ -37,24 +37,33 @@ def shot(t):
   if j>=0:box(T(0,.001,2*j-1.5),55,.001,.012,'9ea3ba')
  k=r(1.4,3.05);lift=r(2.86,4.36);yes=r(7.55,8.6)
  theta=pi*k/2
- height=1+2*cos(theta)+.5*sin(theta)
+ height=2+cos(theta)+.06*sin(theta)
  yaw=-38-29*r(.25,1.4)
  m=T(2.31,height,0)@Y(yaw)
  def posing(g,mat,*args):
   if g.endswith(' Leg'):
    s=-1 if g.startswith('Left') else 1
-   mat=m@T(s*.5,-1,0)@X(90*k*s)@T(0,-1,0)
+   hip=m@T(s*.5,-1,0)
+   ang=-90*k if s>0 else 0
+   thigh=hip@X(ang)
+   knee=thigh@T(0,-1,0)
+   shin=knee@X(90*k)
+   box(thigh@T(0,-.47,0),.99,1.06,1,'23253a')
+   box(knee,.99,.98,.98,'23253a')
+   box(shin@T(0,-.42,0),.99,.86,.99,'23253a')
+   box(shin@T(0,-.84,.05),1,.32,1.1,'f8efeb')
+   return
   draw(g,mat,*args)
  actors.draw=posing
- arm=m@T(1.5,.58,0)@X(-12-80*lift)@T(0,-.58,0)
+ arm=m@T(1.5,.58,0)@X(-21-46*lift)@T(0,-.58,0)
  actors.actor('lead_m',m,(17 if t<3 else 1 if t<8.2 else 11,-1,1.16<t<1.26 or 5.35<t<5.45),turn=26-9*k,nod=8*sin(t*3)*(1-k)-18*k+5*sin(t*6)*yes,arms=(9-15*k,0),sit=False,arm_pose={1:arm})
  actors.draw=draw
- prop=arm@T(0,-1.18,.55)@X(90)@Y(-yaw)
+ prop=arm@T(0,-1.12,.52)@X(21+46*lift)@Y(-yaw)
  ring(prop)
  turn=r(.6,1.8)
- female=T(-2.35+.28*yes,3,0)@Y(19+41*turn)
+ female=T(-2.35+.60*yes,3,0)@Y(19+41*turn)
  e=1 if t<1.7 else 25 if t<3.25 else 21 if t<5.94 else 2 if t<7.7 else 11 if t<8.65 else 4
- actors.actor('lead_f',female,(e,1,.74<t<.85 or 3.14<t<3.24 or 5.87<t<5.97),turn=16+6*sin(2*t)-13*r(3,4.7),nod=23*k-9*r(5.8,7)+13*sin(pi*yes)+3*sin(t*3),roll=-7*turn+6*yes,arms=(6+29*r(3.4,4.3)+24*yes,10+48*r(3.7,4.6)),sit=False)
+ actors.actor('lead_f',female,(e,1,.74<t<.85 or 3.14<t<3.24 or 5.87<t<5.97),turn=16+6*sin(2*t)-13*r(3,4.7),nod=23*k-9*r(5.8,7)+13*sin(pi*yes)+3*sin(t*3),roll=-7*turn+6*yes,arms=(6+29*r(3.4,4.3)+35*yes,10+29*r(3.7,4.6)+18*yes),sit=False)
  if t<3.6:
   camera((0,3.64-1.04*k,0),10.6-2.4*r(0,3.6),-13+24*r(0,3.6),5,0,.54)
  elif t<5.25:
@@ -62,7 +71,7 @@ def shot(t):
  elif t<6.95:
   camera((-2.35,4.53,0),3.28-.69*r(5.25,6.95),23+12*r(5.25,6.95),-4,0,.36)
  elif t<7.95:
-  camera((2.31,3.07,0),2.93,-26+7*r(6.95,7.95),6,0,.33)
+  camera((2.31,3.53,0),2.93,-6+7*r(6.95,7.95),6,0,.33)
  else:
   camera((0,2.89,.48),7.85+1.95*r(7.95,11),-17+42*r(7.95,11),6,0,.51)
  return render()
