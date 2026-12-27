@@ -1,6 +1,10 @@
 """Geometry-only neighborhood, shops, home and evening school."""
 from diem_assets import *
 
+@lru_cache(None)
+def font(n,b=True):
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+
 def block(x,y,z,w,h,d,c,cast=True):
     box(T(x,y,z),w,h,d,c,'',0,cast)
 def label(m,w,h,text,bg='fff3cd',fg='94342d'):
@@ -27,8 +31,8 @@ def sky(night=False):
         if night:
             for i in range(105):p.point(((i*137)%512,(i*i*13)%512),'white')
         texture(name,a)
-    flat(T(0,14,-62),200,50,name)
-    for s in (-1,1):flat(T(59*s,14,0)@Y(-90*s),130,50,name)
+    flat(T(0,31,-62),200,113,name)
+    for s in (-1,1):flat(T(59*s,31,0)@Y(-90*s),130,113,name)
 
 def tree(x,z,s=1):
     q=T(x,0,z)@S(s)
@@ -54,10 +58,10 @@ def house(m,j):
         box(m@T(i*1.12,6.38,.93)@X(14),1.12,.38,2.35,'fff3cf' if i%2 else ['b73136','097974','3455ad'][j%3])
 
 def ground(c):
-    block(0,-.18,-2,110,.3,120,c,False)
+    block(0,-.143,-2,110,.3,120,c,False)
     for i in range(-7,8):
-        block(i*3,-.03,0,.035,.015,40,'ae9c94',False)
-        block(0,-.03,i*3,44,.015,.035,'ae9c94',False)
+        block(i*3,.007,0,.035,.015,40,'ae9c94',False)
+        block(0,.007,i*3,44,.015,.035,'ae9c94',False)
 
 def lane():
     sky()
@@ -70,7 +74,7 @@ def lane():
         for j in range(3):tree(s*10.6,-4-j*12+.7*s,1.12)
         for j in range(2):block(s*10.5,11+.39*j,-7,.065,.07,70,'132135',False)
     for z in (-6,-20):box(T(0,12,z)@Z(5),28,.068,.08,'17212d','',0,False)
-    for x in range(-15,16,5):tree(x,-46,1.47)
+    for x in (-15,-9,-4,5,11,16):tree(x,-40-sin(x)*4,1.1+.48*cos(x))
     for x in (-12,0,12):house(T(x,0,-52),2+x)
 
 def tea(m):
@@ -144,7 +148,7 @@ def home(style):
         for j in range(2):
             kit('bookcaseOpen',T(2.19+j*3.28,.05,-3.36)@S(8))
             for k in range(3):
-                kit('bowl',T(2.75+j*3.28+k,4.56,-3.7)@S(1.62))
+                kit('bowl',T(2.75+j*3.28+k,4.56,-3.53)@S(1.62))
         cyl(T(-4.6,6.4,-5.11)@X(90),2,.18,2,'563126')
         cyl(T(-4.6,6.4,-4.98)@X(90),1.82,.12,1.82,'fffbea')
         for a in [10,110]:box(T(-4.6,6.4,-4.89)@Z(a)@T(0,.38,0),.09,.75,.07,'282334')
@@ -154,7 +158,7 @@ def home(style):
     if style=='study':
         for i in (-1,0,1):
             kit('bookcaseOpen',T(i*4-1.58,0,-3.1)@S(7.8))
-            for j in range(3):kit('books',T(i*4-1.3,2.15+j*1.64,-3.91)@S(7))
+            for j in range(3):kit('books',T(i*4-1.3,2.15+j*1.64,-3.43)@S(7))
         kit('desk',T(-2.66,0,2.87)@S(7.36,6.65,6))
         kit('books',T(-2.55,2.55,2.41)@S(6))
         kit('lampRoundTable',T(1.63,2.55,2.23)@S(5))
@@ -181,7 +185,7 @@ def campus(day):
         if i:
             box(q@T(0,1.9,3.62),38,.14,.14,'225579')
             for k in range(-18,19):box(q@T(k,.99,3.62),.14,1.98,.14,'205a7f')
-    sign(T(0,6.49,-6.12),12.8,1.52,'TRƯỜNG TIỂU HỌC' if day else 'TRUNG TÂM BỔ TÚC')
+    sign(T(0,6.49,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
     for s in [-1,1]:
         tree(s*9,-3,1.25 if day else .79)
         block(s*7.2,2.52,-3.4,1.46,5,1.42,'edc26b')

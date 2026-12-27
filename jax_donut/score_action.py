@@ -86,15 +86,18 @@ def prop(m,k):
     elif k=='soap':soap(m)
     elif k=='ink':
         for j in range(5):ball(m@T(.23*sin(8*j),.26*cos(9*j),0),.105,.125,.06,'223acd')
+    elif k=='notebook':
+        box(m,1.49,1.79,.15,'19739a')
+        label(m@T(0,.21,.086),1.28,.55,'TẬP VĂN')
     elif k=='book':
         box(m,1.53,1.92,.18,'8a2324')
         label(m@T(0,.23,.097),1.42,.51,'HỌC BẠ','8a2324','ffe477')
     elif k=='essay':sheet(m,'6 VĂN essay',1)
     else:sheet(m,k)
 
-def star(name,x,z,angle,moods,t,u,*,held='',side=1,raiseby=1,walk=0,spin=0,look=0,scale=1,seat=False,base=0,chat=False,gesture=0,down=0,tilt=0):
+def star(name,x,z,angle,moods,t,u,*,held='',side=1,raiseby=1,walk=0,spin=0,look=0,scale=1,seat=False,base=0,chat=False,gesture=0,down=0,tilt=0,fold=False,pat=False):
     # m is torso center. Keep rigid limbs rotating at shoulders, attach items at palms.
-    if name=='remy':scale*=.79
+    if name=='remy':scale*=.82
     osc=sin(t*5+x)
     stride=walk*sin(10*t)
     a=angle+spin
@@ -103,15 +106,20 @@ def star(name,x,z,angle,moods,t,u,*,held='',side=1,raiseby=1,walk=0,spin=0,look=
     for i,s in enumerate((-1,1)):
         active=held and s==side
         ang=(19+74*raiseby+4*osc if active else 9+gesture*(52+14*osc)+s*29*stride+6*sin(t*4+s))
-        inward=22 if active else 7
+        inward=(18 if name!='remy' else 10) if active else 7
         q=m@T(s*1.5,.58,0)@Y(-s*inward)@X(-ang)@T(0,-.58,0)
+        if pat and i==1:
+            q=m@T(1.5,.58,0)@Y(14)@X(-128+5*sin(t*9))@T(0,-.58,0)
+        if fold:q=m@T(s*.49,-.12+s*.18,1.03)@Z(s*86)
         arms[i]=q
         p=q@T(0,-1.42,0)
         hand=T(*p[:3,3])@Y(a*.52)@S(scale)
         palms[s]=hand
         if active:
             close=held in ('ink','pen','soap','tea','duck','bread','phone')
-            prop(hand@T(0,.12 if close else .37,.49 if close else .55)@Z(s*6+2*osc),held)
+            offset=.05 if close else -.39
+            if held=='ink':offset=.04
+            prop(hand@T(0 if close else .18*s,offset,.47 if close else .49)@Z(s*6+2*osc)@S(1 if close else .83),held)
     mood=moods.split()[min(int(u*len(moods.split())),len(moods.split())-1)]
     if chat and sin(t*19)>.36:mood='wow' if mood in ('sad','panic','shut') else 'laugh'
     if .065>(t+.33*x+1)%2.17:mood='shut'
