@@ -264,7 +264,7 @@ def milk(center,lip,drink,f):
     m=T(*center)
     cyl(m,.82,1.09,.82,'ffd8a1')
     cyl(m@T(0,.28,0),.854,.59,.854,'f7c28a')
-    for j in range(3+round(27*step(f,0,61))):
+    for j in range(22):
         ball(m@Y(j*137)@T(0,-.465+.112*(j%3),.383),.128,.134,.125,'522839')
     cyl(m@T(0,.593,0),.933,.092,.933,'fff2dc')
     cyl(m@T(0,.652,0),.878,.061,.878,'f55e72')

@@ -67,10 +67,11 @@ def intro(f):
     street()
     t=f/30; z=-1.8+t*2.7
     for j,(n,x,d) in enumerate([('tu',-3.58,-1.1),('sau',4.9,-4),('theo',-6.24,-4),('ben',1.24,-6.4),('mom',-2.3,-8.6)]):
+        if f>=73:continue
         star(n,x,d+z,-x*4,'smile happy',t+.33*j,f/111,walk=.97,held='10 VĂN' if j in (0,3) else '',side=-1,raiseby=1.34,look=-x*3)
     if f<73:
         a=step(f,19,36)
-        star('jax',.97,z,-8-13*a,'smile wow cool wink',t,f/73,walk=.94*(1-a),held='10 VĂN',side=-1,raiseby=.23+1.06*a,look=-14+33*step(f,54,69),gesture=.44*a)
+        star('jax',.97,z,-8-3*a,'smile wow cool wink',t,f/73,walk=.94*(1-a),held='10 VĂN',side=-1,raiseby=.23+1.06*a,look=-14+33*step(f,54,69),gesture=.44*a)
         if f<27:
             e=step(f,0,7)
             camera((-.49,3.36,z-.24),10.56-1.03*e-1.91*f/27,-8+10*e,2,-27*(1-e),lens=.87)
@@ -79,7 +80,7 @@ def intro(f):
         # The exchange rate belongs to a real roadside fruit stall.
         counter('8e432b',2.01,2.1,9.7)
         for j in range(9):kit('orange',T(-3.5+.85*j,2.11,2.25)@S(3.7))
-        star('sau',.04,.16,-10,'smile happy',t,.4,gesture=1.22)
+        star('sau',.04,.16,-10,'smile happy',t,.4,gesture=1.46)
         for s in [-1,1]:block(1.81*s,1.39,3.1,.19,2.85,.18,'673626')
         box(T(0,2.31,3.14),4.92,1.97,.13,'ffb935')
         label(T(0,2.31,3.22),4.76,1.83,'1 ĐIỂM =|10.000 đ','ffd267','b12532',161)
@@ -100,7 +101,7 @@ def escort(f):
         _,ps=star(n,s*(3.55+.47*step(f,433,458)),z-.5+.79*step(f,421,457),16*s,'cool',t+.18*s,.37,walk=1,gesture=.28,look=s*24*step(f,451,477))
         backpack(ps[-s]@T(0,-.62,.23)@S(.87))
     if f<381:shot(f,348,380,(0,3.72,z,5.21,-22,-12),(0,4.12,z,4.06,2,-9))
-    elif f<433:shot(f,381,432,(0,4.18,z+.88,5.07,8,1),(-.36,4.26,z+.8,4.36,-7,1))
+    elif f<433:shot(f,381,432,(0,3.49,z+.88,5.07,8,1),(-.36,3.54,z+.8,4.36,-7,1))
     else:shot(f,433,490,(0,3.15,z,12.83,-4,-5),(0,3.13,z,11.74,5,-4),lens=.81)
 
 def dinner(f):
@@ -147,25 +148,25 @@ def dinner(f):
     star('shop',3.66,-.75,-39,'smile cool shut',t,(f-792)/207,look=-22,gesture=.52)
     # Payment terminal and paper pass in the same plane, with the father's reaction behind.
     led=f>=855
-    term=T(.18,3.38,2.43)@X(-9)@Y(-13+15*step(f,843,854))
+    term=T(.26+.88*step(f,900,925),3.12,2.43)@X(-9)@Y(-13+15*step(f,843,854))@S(.81)
     box(term,1.52,2.11,.41,'333c50')
     box(term@T(0,0,.208),1.42,2.01,.061,'c8cfdc')
     label(term@T(0,.39,.251),1.27,1.03,'1.800.000 đ|CÒN 4,5 ĐIỂM' if led else 'QUẸT|HỌC BẠ','e42328' if led else 'c6f7ce','fff5dc' if led else '183535',106 if led else 155)
     for k in range(12):box(term@T((k%3-1)*.39,-.28-k//3*.18,.26),.31,.126,.061,('3e576f' if k<9 else ['dd453b','fac61f','00a57b'][k-9]))
     if f<817:shot(f,792,816,(.63,3.5,2.26,3.18,18,13),(.21,3.36,2.47,2.14,-4,7))
-    elif f<855:shot(f,817,854,(-.22,3.82,1.37,4.77,-24,13),(-.25,3.68,1.55,3.93,-4,11))
+    elif f<855:shot(f,817,854,(-.22,3.82,1.37,4.77,18,13),(-.25,3.68,1.55,3.93,11,11))
     elif f<948:
         if f<870:camera((.02,3.6,1.39),6.6-.14*(f-855),6,3,4*sin((f-855)*.78),lens=.67)
-        else:shot(f,870,947,(.09,3.72,1.57,3.82,-3,2),(.08,3.84,1.47,3.05,9,3))
+        else:shot(f,870,947,(.09,3.72,1.57,3.82,-3,2),(.0,3.94,1.47,3.35,12,13))
     else:shot(f,948,998,(.81,4.11,.28,4.84,-23,5),(1.76,4.22,.1,6.86,-7,4))
 
 def wash3(f):
     j=round((f-1090)*221/190)
     takes.wash(j)
-    if f<1143:shot(f,1090,1142,(-1.94,3.8,1.24,7.61,-9,6),(-1.85,4.14,1.19,6.09,2,7))
+    if f<1143:shot(f,1090,1142,(-2.28,3.8,1.24,6.36,-9,6),(-1.85,4.14,1.19,6.09,2,7))
     elif f<1188:shot(f,1143,1187,(3.04,4.03,.6,4.69,8,7),(2.87,4.29,.47,3.63,-5,4))
     elif f<1222:shot(f,1188,1221,(0,4.32,1.67,11.8,2,4),(0,4.11,1.44,10.5,-2,1))
-    else:shot(f,1222,1280,(.51,4.13,.76,9.34,32,9),(1.69,4.23,.75,7.4,37,5))
+    else:shot(f,1222,1280,(.11,4.13,.76,9.34,17,12),(.1,4.23,.75,8.72,21,9))
 
 def scene(f):
     if f<111:intro(f)
@@ -174,9 +175,147 @@ def scene(f):
     elif f<678:
         v2.story(5,(f-516)/30,(f-516)/162,.6)
         if 621<=f<653:
-            star('jax',-3.75,-1.96,21,'wow panic',(f-621)/30,(f-621)/32,seat=True,look=26)
-            camera((-3.58,3.94,-1.73),4.25,26,6,lens=.66)
+            star('jax',-3.55,-.51,21,'wow panic',(f-621)/30,(f-621)/32,seat=True,look=26)
+            camera((-3.52,3.94,-.34),4.25,26,6,lens=.66)
         elif f>=653:camera((0,4.17,.2),3.7,-13,-10,lens=.72)
     elif f<1090:dinner(f)
     elif f<1281:wash3(f)
     else:rest(f)
+
+import locks3 as timeline
+
+def salon(f,t,u):
+    home('hair')
+    for s in [-1,1]:
+        chair(2.29*s,-.77)
+        block(2.29*s,1.7,-1.26,2.95,2.71,.39,'9b2548')
+        block(2.29*s,1.29,.03,2.98,.28,2.32,'a42b4d')
+        block(4.23*s,2.58,-3.85,4.57,.31,1.1,'9b453b')
+        for j in range(4):cyl(T(4.2*s+j*.42,3.1,-3.69),.33,.77,.32,['219dab','f383a4','ffdb85','ffffff'][j])
+    q=step(u,.28,.71)
+    star('dad',-2.24,0,6+37*q,'smile wow panic',t,u,seat=True,look=39*step(u,.13,.39),down=13*q,gesture=.41*q)
+    box(T(-2.23,2.56,.73)@Y(11+24*q)@X(14),2.13,1.97,.082,'e4f2f5')
+    star('tu',2.1,0,-15-19*q,'smile laugh',t,u,held='10 VĂN dad',side=-1,look=-13,seat=True,tilt=6*sin(t*12)*q)
+    _,hand=star('boss',-1.1,-2.17,-20,'cool happy',t,u,gesture=1.1,look=29*q)
+    for side in [-1,1]:box(hand[-1]@T(.05,.31,.36)@Z(side*(13+10*sin(t*19))),.1,.89,.13,'a3c0c7')
+    if u<.33:shot(f,1666,1710,(.91,3.81,1,4.29,-8,8),(.9,3.74,1,3.51,6,3))
+    elif u<.72:shot(f,1710,1763,(.15,3.41,0,10.22,-18,4),(0,3.64,.41,9.5,6,9))
+    else:shot(f,1763,1800,(-2.29,4.14,0,3.82,26,1),(-2.29,4.14,0,2.52,38,0),-3)
+
+def loaf(f):
+    # Punchline: a jacket button escapes after the second sandwich.
+    outlet('bread')
+    t=(f-1914)/30; u=(f-1914)/132
+    m=T(0,3.02,0)@X(-6*step(f,1994,2008))
+    rise=step(f,1983,1998)
+    a=arm(m,-1,78+37*rise,39*rise)
+    b=arm(m,1,35+76*step(f,1973,1992),-24)
+    perform('tu',m,f,'yum' if f<2001 else 'wow' if f<2010 else 'panic',16-27*rise,9-39*step(f,2001,2014),(a,b),-4)
+    for hand in [a,b]:prop(T(*(palm(hand)+V(0,.23,.42)))@S(.82),'bread')
+    p=step(f,1999,2023)
+    y=2.72+p*6.34-1.8*step(f,2033,2046)
+    n=T(.17+.35*p,y,.56+p*1.6)@X(90+p*320)@Z(30*p)
+    cyl(n,.29+.27*p,.096,.29+.27*p,'fff1ab')
+    for j in [-1,1]:cyl(n@T(j*.068,.055,0),.056,.03,.056,'843a28')
+    for j in range(9):
+        h=j*2*pi/9
+        if 0<p<1:ball(T(.17+1.52*cos(h)*p,y+1.32*sin(h)*p,1+1.66*p),.15,.12,.12,'ffda47' if j%2 else 'fffbdb')
+    if f<1998:shot(f,1973,1998,(.44,3.94,.52,4.72,22,1),(0,3.11,.6,3.4,-4,-8))
+    else:camera((0,3.12+3.52*p,1),4.37+1.85*p,-7,-7-19*p,5*p,lens=.85)
+
+def hide(f,t,u):
+    street()
+    q=step(u,.08,.37)
+    star('jax',-1.87,-1.28+3.12*u,17,'smile cool wink',t,u,walk=.81,held='pen',raiseby=.31+.79*q,look=13+17*q)
+    for j,(n,x,z) in enumerate([('sau',1.86,-1.85),('tu',-4.85,-3.88)]):
+        s=1-2*j
+        dart=step(u,.21+.13*j,.63+.12*j)
+        # Two people duck behind opposite kiosks, with a delayed second reaction.
+        star(n,x+s*(4.96-abs(x)+.39)*dart,z-1.93*dart,s*(143*step(dart,0,.42)-26),'smile wow panic',t,u,walk=sin(pi*dart)*1.13,look=-s*18,gesture=.63)
+        block(s*5.81,2.79,z-.21,3.99,5.6,.53,'945332')
+        for k in range(6):block(s*(4.11+k*.67),2.83,z+.12,.61,5.32,.15,'c37642' if k%2 else 'd49647')
+        label(T(5.84*s,4.72,z+.24),3.71,.95,'ĐÓNG CỬA' if dart>.77 else 'MỞ CỬA','b21d33' if dart>.77 else '12765a','fff5d5')
+    if f<2273:shot(f,2179,2272,(-.15,3.29,0,12,-16,5),(.31,3.45,0,10.57,7,-2))
+    else:camera((-1.84,4.19,1.48),4.67,17,-3,lens=.73)
+
+def cups(f,t,u):
+    outlet('tea')
+    toss=step(f,2414,2433)
+    take=step(f,2432,2452)
+    m=T(-2.28,3.02,0)@Y(8+16*toss)
+    n=T(2.25,3.02,-3.31*(1-step(f,2376,2421)))@Y(-31)
+    a=arm(m,-1,86+14*sin(t*4),5)
+    b=arm(m,1,93-13*toss,-8)
+    c=arm(n,-1,18+63*step(f,2398,2436)+22*take,9)
+    perform('jax',m,f,'smile' if f<2416 else 'wink',32*toss,3,(a,b))
+    if f>=2376:
+        play('ben',n,'wow' if f<2411 else 'happy',leg=27*sin(t*11)*(1-step(f,2405,2421)),turn=-21,arm_pose={0:c,1:arm(n,1,13)},sit=False)
+    tea(T(*(palm(a)+V(.02,.19,.48))))
+    tea(T(*mix(palm(b)+V(.31,.19,.38),palm(c)+V(-.31,.18,.4),toss)))
+    if f<2413:shot(f,2350,2412,(-2.1,3.6,.1,6.39,19,9),(-2.26,3.91,.27,5.71,-5,2))
+    elif f<2448:shot(f,2413,2447,(.1,3.7,1,4.27,-15,19),(0,3.74,1,3.63,8,14))
+    else:shot(f,2448,2502,(0,3.59,0,9.76,-3,5),(0,3.39,.5,9.59,11,-1))
+
+def bedroom(f):
+    home('living')
+    m=T(-.1,2.59,-1.87)@Z(83)@X(6)
+    play('jax',m,'shut',sit=False,arm_pose={0:arm(m,-1,52,52),1:arm(m,1,49,-42)})
+    duck(T(-.96,2.88,-.81)@Z(-15)@S(1.25))
+    for j in [-1,1]:ball(T(1.77,2.29,-1.61+j*.29),1.66,.76,1.51,'9ce0df')
+    shot(f,3051,3111,(-.08,2.86,-1.17,6.21,13,26),(-1.32,2.81,-1.05,3.25,-14,14),-5)
+
+def rest(f):
+    j,u=timeline.segment(f); i=j+1
+    t=(f-timeline.START[j])/30
+    def old(v=.51):v2.story(i,t,u,v)
+    if i==11:old(.56)
+    elif i==12:old()
+    elif i==13:
+        old(.21)
+        if 1511<=f<1555:
+            camera((.28,2.65,1.71),1.82,-9,72,-4,lens=.65)
+        if f>=1585:
+            star('mom',-5.88,-1,36,'wow sad panic',t,u,gesture=.9,look=26)
+            shot(f,1585,1665,(-.72,3.56,0,11.1,5,5),(-5.64,4.12,-1,4.59,11,1))
+    elif i==14:salon(f,t,u)
+    elif i==15:old(.5)
+    elif i==16:
+        if f<1973:old(.25)
+        else:loaf(f)
+    elif i==17:old(.46)
+    elif i==18:
+        if f<2304:hide(f,t,u)
+        else:v2.story(13,t,.39+.14*(f-2304)/46,.23)
+    elif i==19:
+        if f<2480:cups(f,t,u)
+        else:
+            street()
+            for n,x in [('tu',-2.42),('sau',2.42)]:star(n,x,0,-9*x,'smile laugh',t,u,gesture=.87,tilt=6*sin(t*12+x))
+            shot(f,2480,2555,(.16,3.39,0,9.62,12,4),(0,4.03,0,8.66,-8,-6))
+    elif i==20:old(.59)
+    elif i==21:
+        old(.55)
+        camera((0,3.26,1.32),11.49,8,19,lens=.71)
+    elif i in [22,23]:
+        old(.52)
+        if i==22:
+            duck(T(-1.61,3.16,-.48)@Y(19)@S(.84))
+    elif i in [24,25]:
+        if f<2947:takes.boba(round((f-2857)*111/90))
+        elif f<2985:takes.boba(round(201+(f-2947)*53/38))
+        elif f<3051:
+            takes.boba(round(122+(f-2985)*78/66))
+            if 3000<=f<3027:shot(f,3000,3026,(2.35,4.12,.79,2.69,13,1),(2.44,4.21,.82,1.78,5,1))
+        else:bedroom(f)
+    elif i==26:old(.61)
+    elif i==27:
+        if f<3242:old(.33)
+        else:
+            street()
+            for k,n in enumerate(['tu','sau','theo','ben']):
+                star(n,-5.8+3.84*k,-1.27+sin(k),35-22*k,'happy laugh',t,u,gesture=.84,tilt=8*sin(t*10+k))
+            shot(f,3242,3275,(-5.68,4.13,-1,4.52,-11,-5),(5.73,4.12,-1,4.57,12,1))
+    elif i==28:old(.72)
+    elif i==29:old(.44)
+    elif i==30:old()
+    else:finish(f,i,t,u,old)
