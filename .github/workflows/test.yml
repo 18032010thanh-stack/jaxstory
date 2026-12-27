@@ -1,0 +1,26 @@
+name: JAX camera study
+on:
+  push:
+    branches: [test/jax-pink-camera]
+permissions:
+  contents: read
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: jax_donut
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          python -m venv ../env
+          source ../env/bin/activate
+          pip install -q moderngl numpy pillow opencv-python-headless
+          python camera_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: views
+          path: jax_donut/views/
