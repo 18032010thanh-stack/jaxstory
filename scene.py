@@ -58,7 +58,7 @@ def house(m,color='11aabc',wall='ffc572',number='17',sign='BÁNH BÒ',detail=Tru
  B(m,1.6,2.74,.16,.65,.44,.24,'14477b',label(number))
  if not detail:return
  for j in range(15):B(m,(j-7)*.4,3.94,-1.37,.11,.4,4.29,'ed7950')
- for j in range(7):B(m,-1.21,1.32+.14*j,.115,.026,.02,'fffbe1')
+ for j in range(7):B(m,-1.21,1.32+.14*j,.206,.115,.026,.02,'fffbe1')
  for k in [-1,1]:
   B(m,k*2.4,3.29,.57,.36,.55,.35,'ff4626')
   B(m,k*2.4,3.3,.57,.38,.09,.36,'ffd962')
