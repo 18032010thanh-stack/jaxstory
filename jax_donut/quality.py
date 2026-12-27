@@ -18,10 +18,20 @@ width,height = 180,320
 def insert(frame):
     return 92 <= frame < 120 or frame >= 456
 
-def check(path, candidates):
+def evidence(observed, plate, transform):
+    ref = cv2.warpPerspective(plate,transform,(width,height))
+    ref = ref * [.85,.82,.84]
+    edges = cv2.Canny(ref.astype('uint8'),25,64)
+    detailed = cv2.dilate(edges,np.ones((7,7),np.uint8))>0
+    valid = np.max(ref,axis=2)>40
+    matching = np.mean(abs(observed-ref),axis=2)<14
+    return float(np.mean(matching & valid & detailed))
+
+def check(path):
     video = cv2.VideoCapture(str(path))
     scores = []
     selected = []
+    metrics = []
     for n,matrix in enumerate(projections):
         ok,frame = video.read()
         if not ok or frame.shape[:2] != (1280,720):
@@ -34,14 +44,11 @@ def check(path, candidates):
         screen = (points[:,:2]/points[:,3:4]*[1,-1]+1)*[width/2,height/2]
         transform = cv2.getPerspectiveTransform(uv,screen.astype('f'))
         observed = cv2.resize(frame,(width,height),interpolation=cv2.INTER_AREA)
-        ref = cv2.warpPerspective(candidates[n//120],transform,(width,height))
-        ref = ref * [.85,.82,.84]
-        # Compare local texture as well as color. Exclude empty and featureless regions.
-        edges = cv2.Canny(ref.astype('uint8'),25,64)
-        detailed = cv2.dilate(edges,np.ones((7,7),np.uint8))>0
-        valid = np.max(ref,axis=2)>40
-        matching = np.mean(abs(observed-ref),axis=2)<14
-        scores.append((n, float(np.mean(matching & valid & detailed))))
+        gray = cv2.cvtColor(observed,cv2.COLOR_BGR2GRAY).astype(np.int16)
+        metrics.append([np.mean(abs(np.diff(gray,axis=1))>25),np.mean(gray>246)])
+        matches = [evidence(observed, plate, transform) for plate in plates]
+        best = int(np.argmax(matches))
+        scores.append((n, matches[best] if best == n//120 else 0.))
     assert not video.read()[0]
     video.release()
     results = []
@@ -51,21 +58,26 @@ def check(path, candidates):
         results.append(dict(scene=i+1,wall=name,frames=len(group),
             matched_frames=sum(s>.025 for _,s in group),
             fraction=round(coverage,3),passed=coverage>=.75))
-    return results,np.hstack(selected)
+    return results,np.hstack(selected),np.median(metrics,axis=0).tolist()
 
 def passed(rows):
     return all(row['passed'] for row in rows)
 
 current = Path('views/Vien-bi-01-04.mp4')
 baseline = Path('../baseline/Vien-bi-01-04.mp4')
-new,new_images = check(current,plates)
-old,old_images = check(baseline,plates)
-wrong,_ = check(current,[plates[0]]*4)
+new,new_images,new_metrics = check(current)
+old,old_images,old_metrics = check(baseline)
+wrong,wrong_images,_ = check('repeated.mp4')
+reference = np.asarray(json.loads(Path('reference_stats.json').read_text())['samples'])[:,2:]
 report = dict(previous=old,current=new,repeated_wall_control=wrong,
+              metrics=['horizontal_luma_edges_gt25','luma_gt246'],
+              reference_median=np.median(reference,axis=0).tolist(),
+              previous_median=old_metrics,current_median=new_metrics,
               style_review='manual', excluded='floor inserts at frames 92–119 and 456–479')
-print(json.dumps(report,ensure_ascii=False),flush=True)
 Path('views/check.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 cv2.imwrite('views/Before-after.jpg',np.vstack([old_images,new_images]))
+cv2.imwrite('views/Repeated.jpg',wrong_images)
+assert len(projections)==480
 assert not passed(old), 'Old render unexpectedly cleared wall checks'
-assert not passed(wrong), 'Repeated control unexpectedly passed'
+assert all(not row['passed'] for row in wrong[1:]), 'Repeated wall escaped detection'
 assert passed(new), 'Check wall coverage in check.json'

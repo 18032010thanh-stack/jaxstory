@@ -11,14 +11,14 @@ for i, key in enumerate(plates):
     texture(key, atlas.crop((x+4,y+4,x+edge-4,y+edge-4)))
 
 
-def location(t):
+def location(t, repeat_wall=False):
     key = plates[min(3, int(t // 4))]
     floor = ('f8dbaf','d9dce3','f6daab','f8dbaf')[plates.index(key)]
     for j in range(6):
         box(T(0,-.09,j*3.6-2.1),32,.18,3.6,floor,'wood',2,False)
     # A small gap behind the actors lets camera moves reveal physical depth.
     box(T(0,6,-3.65),40,12,.16,'f3dbab',cast=False)
-    flat(T(0,5.65,-3.48),16,11.3,key)
+    flat(T(0,5.65,-3.48),16,11.3,plates[0] if repeat_wall else key)
     box(T(0,11.42,4),36,.18,19,'fff4dc',cast=False)
     for side in [-1,1]:
         box(T(side*8.13,5.6,-3.22),.42,11.4,.77,'f0d79e')

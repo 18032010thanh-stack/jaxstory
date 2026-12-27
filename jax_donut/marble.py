@@ -7,9 +7,9 @@ from speech import lines
 stage.face=faces_v2.face
 setup(720)
 caption_font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',48)
-for key,title in [('board','QUỸ LỚP    •    200.000 đ'),('fund','QUỸ LỚP')]:
-    tile=Image.new('RGB',(768,144),'#195956' if key=='board' else '#ffca49')
-    ImageDraw.Draw(tile).text((384,72),title,anchor='mm',font=caption_font,fill='white' if key=='board' else '#773627')
+for key,title in [('fund','QUỸ LỚP')]:
+    tile=Image.new('RGB',(768,144),'#ffca49')
+    ImageDraw.Draw(tile).text((384,72),title,anchor='mm',font=caption_font,fill='#773627')
     texture(key,tile)
 
 def marble(x,y,z,color='fff6dc'):
@@ -50,7 +50,7 @@ def ben(t,second):
     if t>(15.16 if second else 3.11):fall(t,second)
 
 def scene(t):
-    locations.location(t)
+    locations.location(t,repeat_wall)
     if t<4:
         chair(0,-.72)
         if t<3.06:
@@ -123,6 +123,7 @@ def subtitle(frame,t):
                           fill='#ffdb52' if 'bi' in chunk or 'cạch' in chunk else 'white',
                           stroke_width=6,stroke_fill='#161526')
 
+repeat_wall=False
 cameras=[]
 output='views/Vien-bi-01-04.mp4'
 proc=subprocess.Popen([ff.get_ffmpeg_exe(),'-loglevel','error','-f','rawvideo','-s','720x1280','-pix_fmt','rgb24','-r','30','-i','-','-i','mix.wav','-c:v','libx264','-crf','16','-preset','veryfast','-force_key_frames','12','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','faststart',output],stdin=subprocess.PIPE)
@@ -141,3 +142,13 @@ review.save('views/Review.jpg',quality=95)
 subprocess.run([ff.get_ffmpeg_exe(),'-loglevel','error','-ss','12','-i',output,'-ss','12','-i','mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','faststart','views/Canh-04.mp4'],check=True)
 
 np.save('cameras.npy',cameras)
+
+# Negative control with the same blocking, camera and captions, one wall throughout.
+repeat_wall=True
+control=cv2.VideoWriter('repeated.mp4',cv2.VideoWriter_fourcc(*'mp4v'),30,(720,1280))
+for frame in range(480):
+    timestamp=frame/30
+    picture=scene(timestamp)
+    subtitle(picture,timestamp)
+    control.write(cv2.cvtColor(np.asarray(picture),cv2.COLOR_RGB2BGR))
+control.release()
