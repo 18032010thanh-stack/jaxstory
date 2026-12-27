@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shot: [grief]
+        shot: [offer, pull, snap, grief]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -86,4 +86,24 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add pilot/takes
           git commit -m "Archive pilot picture takes and timed English dialogue from Actions"
+          git push origin HEAD:studio/jax-storytime
+  finish:
+    if: contains(github.event.head_commit.message, '[finish]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Mix 14 spoken cues, edit reaction timing and verify 720 frames
+        run: |
+          bash pilot/ffmpeg.sh
+          python3 -m venv .mix
+          source .mix/bin/activate
+          pip install -q numpy scipy
+          bash pilot/finish.sh
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review
+          git commit -m "Publish checked Storytime 30s pilot and optional captions"
           git push origin HEAD:studio/jax-storytime
