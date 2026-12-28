@@ -74,6 +74,8 @@ void main(){
   uv=abs(n.y)>.6?P.xz:vec2(abs(n.x)>.6?P.z:P.x,P.y);
   uv/=kind==-6.?10.:(kind==-7.?4.4:2.6);
  }
+ if(kind==-2.)uv=P.xz/12.;
+ if(kind==-5.)uv=vec2(abs(n.x)>.5?P.z:P.x,P.y)/6.;
  if(kind==2.)uv=fract(uv);
  if(kind==3.)uv=clamp(uv,0.001,.999);
  vec4 t=texture(tex,uv);
@@ -149,7 +151,12 @@ void main(){
   }
  }
  vec3 arm=vec3(1.,.79,0.);
- if(mapped){arm=texture(armMap,uv).rgb;n=normalAt(n,uv);}
+ if(mapped){
+  arm=texture(armMap,uv).rgb;
+  vec3 bump=normalAt(n,uv);
+  n=normalize(mix(n,bump,kind==-2.?.55:1.));
+  if(kind==-2.)c*=1.17;
+ }
  vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
  float d=dot(n,l);float shade=1.;
  if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
@@ -300,6 +307,8 @@ def paint(view,position,reflection):
    ctx.enable(gl.BLEND)
    ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
   prog['emission'].value=glow.get(c,0)
+  if not t and k==-5 and 'wall' in pbr_maps:t='wall'
+  if not t and k==-2 and 'asphalt' in pbr_maps:t='asphalt'
   if t!=prev:
    texs[t].use(0);prev=t
    prog['mapped'].value=t in pbr_maps

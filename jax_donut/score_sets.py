@@ -1,6 +1,7 @@
 """Geometry-only neighborhood, shops, home and evening school."""
 from diem_assets import *
 from props_cc import place
+from landmarks import home as interior
 
 def flowers(x,y,z,h):
     place('ceramic_vase_01',T(x,y,z),h)
@@ -217,14 +218,14 @@ def home(style):
             for j in range(3):kit('books',T(i*4-1.3,2.15+j*1.64,-3.43)@S(7))
         kit('desk',T(-2.66,0,2.87)@S(7.36,6.65,6))
         kit('books',T(-2.55,2.55,2.41)@S(6))
-        place('desk_lamp_arm_01',T(1.4,2.55,2.5)@Y(-90),2.61)
+        interior.prop('study_lamp','desk_lamp_arm_01',height=2.61)
         kit('chairDesk',T(-1.11,0,.84)@S(7))
         return
     for s in (-1,1):
         kit('pottedPlant',T(s*6.2,0,-3.08)@S(10))
         sign(T(s*2.74,5.84,-5.16),3.08,2.05,'BẰNG KHEN','fff6de','c22a22')
     place('wall_clock',T(0,5.21,-5.31),1.91)
-    place('sofa_02',T(0,0,-2.59),width=9)
+    interior.prop('sofa','sofa_02',width=9)
     for side in (-1,1):
         box(T(side*2.94,2.34,-2.42)@Z(side*-12)@X(-13),1.35,1.42,.53,'ffad51' if side==1 else 'fbecd2','linen',-8)
     rug(T(0,.02,2)@S(.76,1,.64))

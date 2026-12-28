@@ -182,7 +182,8 @@ def district():
     for a in range(0,360,30):box(q@T(0,19,2.4)@Z(a)@T(0,1.82,0),.12,.3,.06,dark)
     for a in (-62,15):box(q@T(0,19,2.44)@Z(a)@T(0,.76,0),.16,1.52,.08,dark)
     for k in range(6):b(q,0,24+.48*k,0,10-1.44*k,.53,6.5-k,'b6342b')
-stall=T(7.2,.225,-8.8)@Y(-72)
+from landmarks import town as town_marks
+stall=town_marks.at('kiosk')
 def fruit():
     q=stall
     for x in (-3.52,3.52):

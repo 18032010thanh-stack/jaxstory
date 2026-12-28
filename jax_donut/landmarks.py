@@ -1,7 +1,6 @@
 """Named JAX placements. World coordinates in studs, +Z faces the camera."""
 from engine import T,Y,lighting
-from score_action import star
-import benmay as bm
+
 
 class Anchors:
     def __init__(self, **points):
@@ -15,19 +14,23 @@ class Anchors:
         return T(x,y,z)@Y(a)
     def actor(self,mark,name,mood,**kw):
         x,y,z,a=self.points[mark]
+        from score_action import star
         return star(name,x,z,a,mood,.71,0,base=y,**kw)
+    def prop(self,mark,asset,**options):
+        from props_cc import place
+        place(asset,self.at(mark),**options)
     def lamp(self,name,radius,energy):
         return self.points[name][:3],radius,energy
 
 town=Anchors(kiosk=(7.2,.225,-8.8,-72),vendor=(8.81,.225,-9.33,-62),
     shopper=(3.99,0,-7.74,103),buyer=(4.74,0,-4.61,132),
-    neighbour=(-4.43,0,-13.4,49),crossing=(-.74,0,-13.08,-74),
+    neighbour=(-6.0,0,-16.2,49),crossing=(-.74,0,-13.08,-74),
     shopfront=(8.74,.225,2.1,-60),walker=(-8.57,.225,-1.72,123),
-    taxi=(-3.46,0,-4.28,7),van=(3.11,0,-26,175),
-    pier=(.89,.30,16,25),pier_friend=(-1.32,.44,16.77,61),
+    taxi=(-4.23,0,-6.84,12),van=(3.11,0,-26,175),
+    pier=(1.4,.30,16,-25),pier_friend=(-1.52,.44,16.77,61),
     gate_left=(-4.7,7.1,15.8),gate_right=(4.7,7.1,15.8),fruit_light=(6,5,-8.8))
-home=Anchors(sofa=(0,0,-2.59),bed=(0,1.75,-1.95),desk=(0,2.55,2.48),
-    left=(-2.03,0,-1.86,23),right=(1.89,0,-1.91,-32),
+home=Anchors(reading_lamp=(5.25,2.19,1.16,-90),study_lamp=(1.4,2.55,2.5,-90),sofa=(0,0,-2.59),bed=(0,1.75,-1.95),desk=(0,2.55,2.48),
+    left=(-2.42,.055,1.37,38),right=(2.21,.055,.93,-41),
     dining_left=(-3.4,0,-.24,35),dining_right=(3.4,0,-.24,-31),
     dining_middle=(0,0,-.24,0),table=(0,2.55,2.32),door=(-2.86,3.86,-1.91,-82),
     pendant_l=(-5.5,7.58,-2.7),pendant_r=(5.5,7.58,-2.7),
@@ -39,6 +42,7 @@ for side in [-1,1]:
 
 def light_set(place,mode):
     night=mode=='night'
+    if place not in ('town','living','dining','study'):raise ValueError(place)
     if place=='town':
         lamps=[]
         if night:
@@ -48,9 +52,9 @@ def light_set(place,mode):
                 elif name.startswith('bridge'):lamps.append(town.lamp(name,7,(32,14,4)))
             lamps.extend(town.lamp(k,13,(205,87,28)) for k in ('gate_left','gate_right','fruit_light'))
     else:
-        lamps=[home.lamp(k,14,(129,72,29) if night else (25,16,9)) for k in ('pendant_l','pendant_r')]
+        lamps=[home.lamp(k,14,(76,42,18) if night else (25,16,9)) for k in ('pendant_l','pendant_r')]
         if night:
-            lamps.append(home.lamp('bounce',13,(43,27,18) if place=='living' else (74,48,26)))
+            lamps.append(home.lamp('bounce',13,(40,27,20) if place=='living' else (54,37,26)))
             if place=='living':lamps.append(home.lamp('reading',9,(37,20,9)))
         else:lamps.append(home.lamp('window',22,(100,117,136)))
     if place=='town' and night:assert len(lamps)==23
@@ -58,7 +62,7 @@ def light_set(place,mode):
     return len(lamps)
 
 def vehicle(q,paint):
-    from engine import box,cyl,X,Z
+    from engine import box,cyl,Z
     def part(x,y,z,w,h,d,c):
         box(q@T(x,y,z),w,h,d,c)
     part(0,1.17,0,3.9,1.14,7.14,paint)

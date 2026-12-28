@@ -38,6 +38,11 @@ def place(name,m,height=None,width=None,top=False,tint='ffffff'):
     world=m@S(scale)@T(0,-size[1] if top else 0,0)
     for key in parts:draw(key,world,tint,key)
 def materials():
+    from PIL import ImageOps
+    road=Image.open('asphalt_Diffuse.jpg').convert('L')
+    texture('asphalt',ImageOps.colorize(ImageOps.autocontrast(road,cutoff=1),'#989ba3','#f3f6ff'))
+    texs['asphalt'].repeat_x=texs['asphalt'].repeat_y=True
+    surface('asphalt','asphalt_nor_gl.jpg','asphalt_arm.jpg')
     for key in ('linen','wall','parquet','oak'):
         surface(key,key+'_nor_gl.jpg',key+'_arm.jpg')
     for name in ('linen','wall','parquet'):

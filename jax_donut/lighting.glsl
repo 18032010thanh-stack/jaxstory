@@ -48,10 +48,11 @@ vec3 illuminate(vec3 color,vec3 n,vec3 v,vec3 l,float shade,vec3 arm){
    float falloff=max(0.,1.-d2/(lamps[i].w*lamps[i].w));
    if(falloff>0.)radiance+=brdf(base,n,v,normalize(delta),arm)*lampColors[i]*falloff*falloff/(1.+d2);
  }
- if(night)radiance+=base*max(dot(n,v),0.)*(kind==3.?.36:.14)*exp(-.041*length(eye-P));
+ if(night)radiance+=base*max(dot(n,v),0.)*(kind==3.?.46:.18)*exp(-.041*length(eye-P));
  radiance*=.72+.28*smoothstep(0.,.62,P.y);
  vec3 rgb=pow(max(radiance,vec3(0.)),vec3(1./2.2));
  rgb=min(rgb,vec3(.83))+.17*(1.-exp(-max(rgb-.83,vec3(0.))*5.88));
+ if(night && domestic && length(vec3(abs(P.x)-5.5,P.y-7.83,P.z+2.7))<.49)rgb=vec3(1.,.88,.56);
  if(night && emission==1)rgb=vec3(1.,.72,.35)*(.17+.83*step(.39,hash2(floor(P.xz*.32)+floor(P.y/5.))));
  if(night && emission==2)rgb=vec3(1.,.72,.31);
  if(night && emission==3)rgb=mix(color,vec3(1.,.52,.11),.43);

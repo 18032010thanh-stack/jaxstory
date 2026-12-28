@@ -19,3 +19,5 @@ Riêng bộ ảnh tĩnh dùng biểu cảm V1 của art.face theo yêu cầu ch�
 - [wood_table_001](https://polyhaven.com/a/wood_table_001)
 
 [Kenney Food Kit](https://kenney.nl/assets/food-kit) và [Furniture Kit](https://kenney.nl/assets/furniture-kit) của Kenney, CC0. Dùng các mẫu đồ ăn, đồ dùng và nội thất theo tỉ lệ của JAX.
+
+[Clean Asphalt](https://polyhaven.com/a/clean_asphalt) của Poly Haven, CC0. Điều chỉnh màu đường, sử dụng bản đồ pháp tuyến và AO, độ nhám, kim loại.
