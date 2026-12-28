@@ -1,10 +1,16 @@
-"""Bến Mây V1 acting and camera revisions. Only applied in the review renderer."""
+"""Bến Mây V1 acting and camera revisions. Shared by the V2 review and final render."""
 import engine as e, cv2, numpy as np
 import town3 as t, takes as a, feature_stage as v, landmarks as lights, episode52
 from takes import T,Y,X,Z,S,V,step,arm,palm,aim,perform,star,sin,pi,block,label,box,ball
 from cuts_v2 import CAM,spans,base
 from timing import TIMES
 from contextlib import contextmanager
+from pathlib import Path
+import sys
+
+# Render jobs launch this script from jax_donut.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from studio.library.characters.jax import motion as jax
 
 @contextmanager
 def stage_cue(module, name, replacement):
@@ -18,14 +24,9 @@ def stage_cue(module, name, replacement):
 def table_reaction(i,n):
     def seated(name,x,z,angle,moods,time,u,**kw):
         if name=='jax':
-            if i==21:
-                kw['down']=9-14*step(n,71,89)
-                kw['look']=20*step(n,78,98)
-                moods='happy' if n<51 else 'wow' if n<85 else 'sad'
-            else:
-                kw['down']=11-19*step(n,79,96)
-                kw['look']=17*step(n,77,100)
-                moods='smile' if n<88 else 'happy'
+            cues=jax.sample('noodles' if i==21 else 'fish',n)
+            moods=cues.pop('moods')
+            kw.update(cues)
         return star(name,x,z,angle,moods,time,u,**kw)
     with stage_cue(v,'star',seated):
         v.story(i,n/30,n/(124 if i==21 else 108),51/124 if i==21 else 40/108)
@@ -35,8 +36,9 @@ def drink(n):
     beat=np.interp(n,[0,19,36,42,59],[122,143,163,174,199])
     def withdraw(m,s,ang,swivel=0):
         if s==1 and m[0,3]>0:
-            swivel+=28*step(beat,166,180)
-            ang-=12*step(beat,167,185)
+            delta,turn=jax.cup_offsets(beat)
+            swivel+=turn
+            ang+=delta
         return arm(m,s,ang,swivel)
     def straw(center,lip,drink_level,f):
         if f<=169:
@@ -86,8 +88,7 @@ def time_passes(n):
 def pen(n):
     t.street()
     u=step(n,14,34)
-    star('jax',-1.87,-1.28+1.84*step(n,0,100),16,'smile cool wink',n/30,n/109,
-         held='pen',raiseby=.22+.93*u,look=13+16*u,walk=.25*(1-u))
+    star('jax',x=-1.87,angle=16,t=n/30,u=n/109,held='pen',**jax.sample('pen',n))
     for j,(name,x,z) in enumerate([('sau',1.86,-1.85),('tu',-4.85,-3.88)]):
         sign=1-2*j
         dodge=step(n,49+9*j,78+8*j)
@@ -109,8 +110,7 @@ def suspect(n):
         v.report('6 VĂN essay',.37+.24*step(n,36,69),True)
         return 'study','day'
     t.street()
-    star('jax',0,0,-14,'cool' if n<16 else 'wow' if n<84 else 'panic',n/30,n/99,
-         held='essay',side=-1,raiseby=.84,look=-21+31*step(n,72,90),down=18-21*step(n,74,91))
+    star('jax',0,0,-14,t=n/30,u=n/99,held='essay',side=-1,raiseby=.84,**jax.sample('essay',n))
     return 'town','day'
 
 def corner(n):
@@ -137,10 +137,7 @@ def last(n):
         star(name,x,0,-x*9,'smile happy laugh',n/30+x,u,gesture=.87,tilt=7*sin(n*.41+x)*step(n,55,79))
     star('ben',-2.51,3.82,17,'smile laugh',n/30,u,held='10 VĂN bro',look=24,
          down=21*(1-step(n,18,36)),tilt=4*sin(n*.38),chat=33<n<72)
-    turn=step(n,68,95)
-    star('jax',1.17,5.1,-48+52*turn,'wow' if n<75 else 'panic' if n<110 else 'sad',
-         n/30,u,look=-19+21*step(n,59,86),down=9*(1-turn)+5*step(n,105,119),
-         gesture=1.44*step(n,74,101),tilt=3*sin(.5*n)*(1-step(n,88,98)))
+    star('jax',1.17,5.1,t=n/30,u=u,**jax.sample('turn',n))
     a.duck(T(1.05,3.82,1.56)@Z(15*sin(.3*n)))
 
 def draw(i,n,f):

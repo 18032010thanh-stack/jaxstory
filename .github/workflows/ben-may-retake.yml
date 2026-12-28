@@ -2,7 +2,7 @@ name: Bến Mây · Thử góc máy cho 14 cảnh
 on:
   push:
     branches: [viet/ben-may-assets]
-    paths: ['.github/workflows/ben-may-retake.yml', 'studio/ben-may-film/retake.py']
+    paths: ['.github/workflows/ben-may-retake.yml', 'studio/ben-may-film/retake.py', 'studio/library/characters/jax/*.py']
 permissions:
   contents: read
 jobs:
@@ -29,6 +29,7 @@ jobs:
           python-version: '3.11'
       - name: Validate cast, props and all scene locks
         run: |
+          (cd .. && python -B -m unittest studio.library.characters.jax.test_motion)
           python -B cast_profile.py
           python -B -m unittest shorts.test_plan
           python -B environment_plan.py
