@@ -2,7 +2,7 @@
 
 **[Tiếp tục từ đây](CONTINUE.md)** · [Chỉ mục tài liệu](docs/README.md) · [Lời giao việc](CODEX_PROMPT.txt)
 
-Chủ dự án đã duyệt tiếp quản. Ưu tiên yêu cầu mới nhất. Không lặp lại báo cáo tiếp quản hoặc kiểm tra năng lực. Bến Mây giữ mặt V1, chỉ ảnh tĩnh. Các mục HD bên dưới dành cho dự án khác.
+Chủ dự án đã duyệt tiếp quản. Ưu tiên yêu cầu mới nhất. Không lặp lại báo cáo tiếp quản hoặc kiểm tra năng lực. Bến Mây giữ mặt V1 cho bộ ảnh tĩnh và bản phim không tiếng. Các mục HD bên dưới dành cho dự án khác.
 
 Trước khi tự dựng đồ vật mới, phải tìm và so sánh asset miễn phí, ghi nguồn và lý do trong assets.json. Xem phần bắt buộc trong ENVIRONMENT.md. Không bỏ qua check_builders.py.
 Khi cần, tra mục tương ứng trong [quy trình môi trường](ENVIRONMENT.md). Lưu bằng chứng và báo rõ các mục chưa kiểm tra.

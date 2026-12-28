@@ -1,0 +1,42 @@
+name: Bến Mây · Giao bản hình V1 không tiếng
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/ben-may-silent-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/ben-may-film
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52335760649
+          name: ben-may-final
+          path: delivery
+      - name: Verify stream, timestamps and SHA-256 against the reviewed render
+        run: |
+          if ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -B studio/ben-may-film/verify.py delivery/Ben-May-52-Silent.mp4 studio/ben-may-film/qa/report.json
+      - name: Publish picture only and check the downloaded file
+        working-directory: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create ben-may-52-silent-v1 Ben-May-52-Silent.mp4 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'Điểm đổi tiền · Bến Mây · Bản hình V1 không tiếng' \
+            --notes "52 cảnh chuyển động, 128 cú máy, 720 × 1280, 30 khung hình/giây, 2 phút 59 giây. MP4 chỉ có hình, chưa ghép âm thanh hoặc phụ đề. [Nguồn tài nguyên và giấy phép](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CREDITS.md)."
+          gh release download ben-may-52-silent-v1 --repo "$GITHUB_REPOSITORY" -p Ben-May-52-Silent.mp4 -D verify
+          cmp Ben-May-52-Silent.mp4 verify/Ben-May-52-Silent.mp4
