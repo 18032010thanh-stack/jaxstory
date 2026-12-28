@@ -28,3 +28,11 @@ To avoid accidental rerenders, the full matrix starts only on changes to jax_don
     python jax_donut/lab/transfer.py send RUNID-PART HEX /private/input-directory
 
 Use fresh keys for every attempt. The release workflow is separate and tied to the specific approved experiment. The branch supports full rendering without relying on past artifacts. The initial comparison reused unchanged segments from run 52243970631 in run 52244482522. Segments 2, 3 and 7 were recomputed for both renderers after adjustments to the landing reaction and camera.
+
+## Three-way CPU test on viet/jax-hybrid-lab
+
+Changing lab/TRIAL under jax_donut starts hybrid.yml. The same private delivery applies to each of parts 1 through 5. Check the SHA before supplying inputs. Each stock runner processes 60 frames using all three backends in fresh processes, with order varied by part. For the report, point hybrid-report.yml to the successful input run. The release job is separate and pins the verified commit and proof.
+
+All backends read the same motion.py, beat.py and town.py. The combined path uses the same two Blender armatures as Cycles. For each frame it updates the pose, reads evaluated meshes, refreshes dynamic vertex buffers and submits JAX draw commands. The static set, indices and UVs stay cached. HD images use the same unmodified face coordinates. No frames from older releases are used.
+
+Times are sums across five workers. Each total includes five fresh setups, not pip installation, movie encoding, pose hashing or orchestration. The split between pose evaluation, transfer and draw in the combined path is measured at the Python call boundaries. GPU driver work in Mesa may finish at readback. Comparing these figures with a different run, renderer preset, resolution or physical GPU requires a new measurement.

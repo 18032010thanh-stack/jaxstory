@@ -1,0 +1,31 @@
+name: Deliver JAX hybrid lab
+on:
+  push:
+    branches: [viet/jax-hybrid-lab]
+    paths: ['.github/workflows/hybrid-publish.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52246055241
+          name: trio
+          path: release
+      - working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=jax-hybrid-lab-01
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" -q '.object.sha')" = "463fde84a0177dec01d6eb6d3987349186bdfde5"
+          files=(Hybrid.mp4 Three.mp4 V1.mp4 Next.mp4 Three.gif Contact.jpg benchmark.json)
+          sha256sum "${files[@]}" > sums
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title 'JAX · So sánh ba hệ thống · 10 giây' --notes 'V1 • JAX Classic. Next • Blocky, mặt HD và Cycles CPU. Hybrid • Blender điều khiển Blocky và nội suy, JAX vẽ hình. Ba bản 540 × 960, 30 fps, 300 khung, không âm thanh. Three.mp4 ghép theo đúng thứ tự trên. Số liệu thời gian và token mã nguồn trong benchmark.json. Rig của Softy và Paribes, mặt HD của SoftGB.' --latest=false --prerelease "${files[@]}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | (.digest | sub("sha256:";""))+"  "+.name' > published
+          diff -u <(sort sums) <(sort published)
