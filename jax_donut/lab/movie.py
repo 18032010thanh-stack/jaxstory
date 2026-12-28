@@ -4,7 +4,17 @@ def chunk(tag,part):
  start=time.perf_counter()
  render=modern() if new else legacy()
  ready=time.perf_counter()
- if part==0 and new:faces()
+ if part==0:
+  if new:faces()
+  else:
+   import engine as e,town,legacy
+   rows=[]
+   for i,name in enumerate(FACES):
+    town.town()
+    legacy.player((0,3,0,0,0,0,0,0,3,3,4,4,0,0,0,0),i,False)
+    e.camera((0,4.44,0),2.25,0,1,0,.42)
+    rows.append((f'{i+1:02}  '+V1[i],Image.fromarray(e.render()).crop((0,210,540,750))))
+   sheet(rows,'Faces-V1.jpg',5,246,246)
  full=part!=0
  first,last=(100*(part-1),100*part) if full else (0,225)
  name=f'{tag}-{part}'

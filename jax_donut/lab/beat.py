@@ -1,4 +1,4 @@
-from math import *
+from math import sin,cos,pi,radians,degrees,acos,atan2
 FACES=open('lab/faces.txt').read().splitlines()
 V1='smile happy smile laugh wink yum cool cool cool smile shut cool happy sad panic sad wow wow wow panic panic cool cool sad cry panic shut shut happy happy'.split()
 def ease(t):return t*t*(3-2*t)

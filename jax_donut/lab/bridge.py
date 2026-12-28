@@ -17,7 +17,7 @@ from math import sin,cos,pi
 e.lathe('ball',[(cos(a)*.5,sin(a)*.5,cos(a),sin(a)) for a in np.linspace(-pi/2,pi/2,15)],24)
 import town,stage
 town.signs()
-from beat import *
+from math import radians
 import bpy as b
 from mathutils import Matrix,Vector
 import bmesh
