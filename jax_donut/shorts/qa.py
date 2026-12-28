@@ -41,7 +41,7 @@ for i,name in enumerate(CAST):
     pose = performance(name,actor,0,30)
     template = r6.template(name)
     assert len({row[0] for row in template}) == 6
-    assert [row[0] for row in template if row[4]==3] == ['head']
+    assert [row[0] for row in template if row[5]==3] == ['head']
     cast.append((name,draw('board_wall',(0,2.7,1,4.8,0,4,0,.55),{name:pose})))
 sheet('cast.jpg',cast,4)
 for action in ('run','walk'):
