@@ -27,6 +27,7 @@ jobs:
           python -B -m unittest -v shorts.test_plan
           python -B environment_plan.py
           python -B asset_gate.py taxi scooter truck boat chair table stand
+          python -B check_builders.py
       - name: Install CPU renderer
         run: |
           sudo apt-get update -qq

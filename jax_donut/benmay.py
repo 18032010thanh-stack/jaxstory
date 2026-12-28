@@ -241,7 +241,7 @@ def quay():
     for x,z in [(10,21),(22,19),(-12,20),(-22,23)]:
         q=T(x,-.91,z)@Y(x*1.45)
         from fleet_assets import fleet
-        fleet('boat',T(x,-1.68,z)@Y(x*1.45),8.4)
+        fleet('boat',T(x,-1.30,z)@Y(x*1.45),8.4)
 def lane():
     from fleet_assets import fleet
     for i in range(3):

@@ -11,7 +11,7 @@ def counter(color='7c4736',h=2.4,z=2.33,w=10):
         ball(T(x,1.56+.024*x*x,z+.74),.16,.16,.16,'ffdb9b')
 def meal(i,b):
     for x in [-3.4,0,3.4]:
-        place('painted_wooden_chair_01',T(x,0,-.54)@Y(180)@S(1.25,1,1),height=3.43)
+        place('painted_wooden_chair_01',T(x,0,-.64)@S(1.39,1,1.16),height=3.1)
     place('painted_wooden_table',T(0,0,2.32)@S(1.84,1,1.07),height=2.52)
     box(T(0,2.534,2.41),11.57,.022,1.48,'ca4a36' if i in (6,7,8) else '238489','linen',-8)
     for z in (1.81,3.01):block(0,2.551,z,11.56,.01,.043,'ffe6a0')

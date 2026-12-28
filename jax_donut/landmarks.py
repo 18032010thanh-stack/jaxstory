@@ -26,7 +26,7 @@ town=Anchors(kiosk=(7.2,.225,-8.8,-72),vendor=(8.81,.225,-9.33,-62),
     shopper=(3.99,0,-7.74,103),buyer=(4.74,0,-4.61,132),
     neighbour=(-6.0,0,-16.2,49),crossing=(-.74,0,-13.08,-74),
     shopfront=(8.74,.225,2.1,-60),walker=(-8.57,.225,-1.72,123),
-    taxi=(-3.59,0,-7.07,8),van=(3.17,0,-26,172),
+    taxi=(-3.07,0,-7.55,19),van=(3.17,0,-26,-13),
     pier=(1.4,.30,16,-25),pier_friend=(-1.52,.44,16.77,61),
     gate_left=(-4.7,7.1,15.8),gate_right=(4.7,7.1,15.8),fruit_light=(6,5,-8.8))
 home=Anchors(reading_lamp=(5.25,2.19,1.16,-90),study_lamp=(1.4,2.55,2.5,-90),sofa=(0,0,-2.59),bed=(0,1.75,-1.95),desk=(0,2.55,2.48),
@@ -63,6 +63,7 @@ def light_set(place,mode):
 
 def populate():
     from fleet_assets import fleet
+    fleet('scooter',T(2.69,0,-2.95)@Y(122),3.83)
     fleet('taxi',town.at('taxi'),7.34)
     fleet('truck',town.at('van'),10.9)
     for mark,name,mood,opts in [
