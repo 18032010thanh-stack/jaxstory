@@ -1,0 +1,30 @@
+name: Deliver stills • Điểm đổi tiền
+on:
+  push:
+    branches: [viet/ben-may-scenes]
+    paths: ['.github/workflows/stills-pack.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8843eaf4a9d3aece02b3ccbfa3ea8a53b44085d5
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import zipfile,pathlib
+          files=sorted(pathlib.Path("studio/diem-ben-may").iterdir())
+          assert len([p for p in files if p.stem[0].isdigit()])==161
+          assert len([p for p in files if p.stem.startswith("P")])==19
+          with zipfile.ZipFile("Diem-Ben-May.zip","w",8) as z:
+              for p in files:z.write(p,"Diem-Ben-May/"+p.name)
+          PY
+          sha256sum Diem-Ben-May.zip
+          gh release create diem-ben-may-photos-v1 Diem-Ben-May.zip --target "$(git rev-parse HEAD)" --prerelease --title 'Điểm đổi tiền · Bến Mây · 52 cảnh tĩnh' --notes '161 ảnh kể chuyện và 19 ảnh bối cảnh. Giải nén và mở index.html để xem theo từng cảnh, mốc dựng và lời thoại.'
+          gh release download diem-ben-may-photos-v1 -p Diem-Ben-May.zip -D verify
+          cmp Diem-Ben-May.zip verify/Diem-Ben-May.zip
