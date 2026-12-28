@@ -1,0 +1,46 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jax · Thư viện chuyển động</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:940px;background:#0d1923;color:#f7f5ee;font:16px/1.45 system-ui}header,nav,.bar,.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.stats{justify-content:space-between}header,small{color:#81e4ce;font:600 12px monospace;letter-spacing:1px}header{border-bottom:1px solid #344a5b;padding-bottom:16px}h1{font:normal clamp(28px,5vw,44px) Georgia;margin:20px 0}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #3a5465;background:#182c39;border-radius:9px;padding:9px 12px}button:hover,button[aria-pressed=true],#play{background:#8ee6ce;color:#0c2128}main{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:28px;margin:24px 0}img{width:100%;height:auto;border-radius:12px;background:#152832}section{min-width:0}h2{margin:8px 0;font-size:26px}p,footer{color:#bdd0db}#note{min-height:3em;margin:6px 0 16px}.stats{font:14px monospace;color:#efce88}input{width:100%;accent-color:#8ee6ce;margin:20px 0}#play{min-width:102px}dl{display:grid;grid-template-columns:1fr auto;gap:7px;border-top:1px solid #344a5b;padding-top:14px}dt{color:#bdd0db}dd{font:600 16px monospace;text-align:right;margin:0;color:#8ee6ce}footer{max-width:800px;font-size:14px} @media(max-width:640px){body{padding:14px}nav{gap:4px}button{font-size:14px;padding:8px}main{grid-template-columns:1fr;gap:12px;margin:12px 0}img{width:min(50vw,170px);margin:auto}h2{margin:2px 0;font-size:22px}#note{min-height:0;margin:6px 0}input{margin:12px 0}header{font-size:10px}}
+</style>
+<header><span>JAX STUDIO　/　BẾN MÂY</span><span>V1　·　30 FPS</span></header>
+<h1>Jax chuyển động thế nào?</h1>
+<nav aria-label="Động tác"></nav>
+<main><img alt="Khung phim Bến Mây" id="film" width="198" height="352">
+<section><small id="scene"></small><h2 id="name"></h2><p id="note"></p>
+<div class="stats"><span id="time"></span><span id="frame"></span></div>
+<input id="seek" type="range" min="0" aria-label="Khung chuyển động">
+<div class="bar"><button id="prev" aria-label="Lùi một khung">←</button><button id="play">Phát</button><button id="next" aria-label="Tiến một khung">→</button><button id="mark">Mốc chính</button></div>
+<dl id="values"></dl></section></main>
+<footer>Ảnh thu nhỏ lấy từ phim V2 Full HD không tiếng. Bảng hiển thị thông số điều khiển trước khi cộng nhịp thở và chớp mắt. Mặt V1 đổi theo mốc. Kéo thanh trượt hoặc dùng phím ← và → để xem từng khung.</footer>
+<script>
+const data=/*DATA*/null, el=id=>document.getElementById(id);
+const labels={angle:'Xoay thân',look:'Quay đầu',down:'Cúi đầu',tilt:'Nghiêng thân',raiseby:'Mức nâng tay',gesture:'Cường độ cử chỉ',walk:'Biên độ bước',z:'Vị trí Z',pitch:'Góc nâng vai',yaw:'Góc xoay vai',moods:'Mặt V1'};
+let clip,n=0,anim=0;
+function show(f){
+ n=Math.min(clip.frames.length-1,Math.max(0,f));el('seek').value=n;
+ const [row,jpg]=clip.frames[n],abs=clip.start+n;
+ el('film').src='data:image/jpeg;base64,'+jpg;
+ el('time').textContent='Phim '+String(Math.floor(abs/1800)).padStart(2,'0')+':'+(abs%1800/30).toFixed(2).padStart(5,'0').replace('.',',');
+ el('frame').textContent='Khung '+n+' / '+(clip.frames.length-1);
+ el('values').replaceChildren();
+ if(!row){el('values').textContent='Cảnh chèn · Tạm dừng động tác của Jax.';return}
+ for(let [key,val] of Object.entries(row)){
+ const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=labels[key];
+ b.textContent=typeof val==='string'?val:val.toFixed(2).replace('.',',')+(['angle','down','tilt','look','pitch','yaw'].includes(key)?'°':'');
+ el('values').append(a,b)}
+}
+function pause(){el('play').dataset.resume='';cancelAnimationFrame(anim);anim=0;el('play').textContent='Phát'}
+function choose(i){pause();clip=data[i];el('seek').max=clip.frames.length-1;
+ el('scene').textContent='CẢNH '+clip.scene+'　/　'+clip.frames.length+' KHUNG';
+ el('name').textContent=clip.title;el('note').textContent=clip.description;
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));show(clip.focus)}
+data.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.onclick=()=>choose(i);document.querySelector('nav').append(b)});
+el('play').onclick=()=>{if(anim){pause();el('play').dataset.resume='yes';return}const base=performance.now(),start=el('play').dataset.resume==='yes'&&n<clip.frames.length-1?n:0;el('play').dataset.resume='';
+ el('play').textContent='Dừng';function tick(t){const f=start+Math.floor((t-base)*.03);if(f!==n)show(f);if(f>=clip.frames.length-1)return pause();anim=requestAnimationFrame(tick)}anim=requestAnimationFrame(tick)};
+el('seek').oninput=e=>{pause();show(+e.target.value)};
+el('mark').onclick=()=>{pause();show(clip.focus)};
+el('prev').onclick=()=>{pause();show(n-1)};el('next').onclick=()=>{pause();show(n+1)};
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();el(e.key==='ArrowLeft'?'prev':'next').click()}};
+choose(5)
+</script></html>
