@@ -35,10 +35,17 @@ def drink(n):
     beat=np.interp(n,[0,19,36,42,59],[122,143,163,174,199])
     def withdraw(m,s,ang,swivel=0):
         if s==1 and m[0,3]>0:
-            swivel+=28*step(beat,169,182)
-            ang-=9*step(beat,170,187)
+            swivel+=28*step(beat,166,180)
+            ang-=12*step(beat,167,185)
         return arm(m,s,ang,swivel)
-    with stage_cue(a,'arm',withdraw):
+    def straw(center,lip,drink_level,f):
+        if f<=169:
+            return milk(center,lip,drink_level,f)
+        # The hand tips the straw away from the nose as the rim falls.
+        end=a.mix(lip,center+V(.22,1.28,.07),step(f,169,179))
+        return milk(center,end,1.,f)
+    milk=a.milk
+    with stage_cue(a,'arm',withdraw),stage_cue(a,'milk',straw):
         a.boba(beat)
 
 
