@@ -1,0 +1,499 @@
+{
+ "bread-dad": {
+  "distance": 5.53,
+  "screen_percent": 33.4,
+  "contact_pairs": 19,
+  "max_slide": 0.02781,
+  "max_gap": 0.00719
+ },
+ "gate-mom": {
+  "distance": 0.05,
+  "screen_percent": 0.4,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "gate-jax": {
+  "distance": 4.06,
+  "screen_percent": 10.8,
+  "contact_pairs": 21,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "momwait-mom": {
+  "distance": 0.05,
+  "screen_percent": 0.9,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "momwait-jax": {
+  "distance": 2.88,
+  "screen_percent": 4.0,
+  "contact_pairs": 14,
+  "max_slide": 0.004,
+  "max_gap": 0.0
+ },
+ "why-mom": {
+  "distance": 0.01,
+  "screen_percent": 1.3,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "why-jax": {
+  "distance": 0.01,
+  "screen_percent": 2.6,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "walkwhy-mom": {
+  "distance": 0.06,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "walkwhy-jax": {
+  "distance": 0.06,
+  "screen_percent": 0.8,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "excuse-mom": {
+  "distance": 0.08,
+  "screen_percent": 1.0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "excuse-jax": {
+  "distance": 0.08,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "come-mom": {
+  "distance": 3.05,
+  "screen_percent": 13.1,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "come-jax": {
+  "distance": 0.02,
+  "screen_percent": 0.8,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "along-mom": {
+  "distance": 10.12,
+  "screen_percent": 4.2,
+  "contact_pairs": 27,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "along-jax": {
+  "distance": 9.58,
+  "screen_percent": 20.4,
+  "contact_pairs": 27,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "shop-mom": {
+  "distance": 9.9,
+  "screen_percent": 73.4,
+  "contact_pairs": 15,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "shop-jax": {
+  "distance": 9.45,
+  "screen_percent": 60.1,
+  "contact_pairs": 13,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "stall-mom": {
+  "distance": 10.69,
+  "screen_percent": 75.0,
+  "contact_pairs": 16,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "stall-jax": {
+  "distance": 10.25,
+  "screen_percent": 82.6,
+  "contact_pairs": 15,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "pass-mom": {
+  "distance": 2.4,
+  "screen_percent": 22.2,
+  "contact_pairs": 2,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "pass-jax": {
+  "distance": 6.57,
+  "screen_percent": 72.2,
+  "contact_pairs": 8,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "gossip-mom": {
+  "distance": 6.95,
+  "screen_percent": 0,
+  "contact_pairs": 35,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "gossip-jax": {
+  "distance": 6.95,
+  "screen_percent": 1.4,
+  "contact_pairs": 34,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "lie-mom": {
+  "distance": 5.91,
+  "screen_percent": 0,
+  "contact_pairs": 27,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "lie-jax": {
+  "distance": 5.91,
+  "screen_percent": 1.8,
+  "contact_pairs": 30,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "which-mom": {
+  "distance": 4.44,
+  "screen_percent": 0.8,
+  "contact_pairs": 21,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "which-jax": {
+  "distance": 4.44,
+  "screen_percent": 0,
+  "contact_pairs": 21,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "laugh-mom": {
+  "distance": 3.26,
+  "screen_percent": 4.7,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "laugh-jax": {
+  "distance": 3.26,
+  "screen_percent": 2.2,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "home-mom": {
+  "distance": 5.37,
+  "screen_percent": 17.0,
+  "contact_pairs": 14,
+  "max_slide": 0.03047,
+  "max_gap": 0.0
+ },
+ "home-jax": {
+  "distance": 5.37,
+  "screen_percent": 8.4,
+  "contact_pairs": 16,
+  "max_slide": 0.13634,
+  "max_gap": 0.0
+ },
+ "ask-mom": {
+  "distance": 0.01,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "ask-jax": {
+  "distance": 0.01,
+  "screen_percent": 0.3,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "done-mom": {
+  "distance": 0.02,
+  "screen_percent": 0.4,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "done-jax": {
+  "distance": 0.02,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "what-mom": {
+  "distance": 0.09,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "what-jax": {
+  "distance": 0.09,
+  "screen_percent": 0.2,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "listen-mom": {
+  "distance": 0.05,
+  "screen_percent": 0.3,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "listen-jax": {
+  "distance": 0.05,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "talk-mom": {
+  "distance": 0.02,
+  "screen_percent": 2.1,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "talk-jax": {
+  "distance": 0.02,
+  "screen_percent": 2.7,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "recess-mom": {
+  "distance": 0.06,
+  "screen_percent": 0.4,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "recess-jax": {
+  "distance": 0.06,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "soft-mom": {
+  "distance": 0.05,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "soft-jax": {
+  "distance": 0.05,
+  "screen_percent": 0.3,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "reveal-mom": {
+  "distance": 0.08,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "reveal-jax": {
+  "distance": 0.08,
+  "screen_percent": 0.2,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "tomorrow-jax": {
+  "distance": 0.0,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "close-jax": {
+  "distance": 5.1,
+  "screen_percent": 44.4,
+  "contact_pairs": 24,
+  "max_slide": 0.07752,
+  "max_gap": 0.0
+ },
+ "pickup-jax": {
+  "distance": 0.02,
+  "screen_percent": 0,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "fetch-jax": {
+  "distance": 0.06,
+  "screen_percent": 0.7,
+  "contact_pairs": 0,
+  "max_slide": 0,
+  "max_gap": 0
+ },
+ "reverse-mom": {
+  "distance": 9.7,
+  "screen_percent": 19.0,
+  "contact_pairs": 22,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "reverse-jax": {
+  "distance": 9.21,
+  "screen_percent": 1.5,
+  "contact_pairs": 21,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "same-mom": {
+  "distance": 3.95,
+  "screen_percent": 1.2,
+  "contact_pairs": 22,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "same-jax": {
+  "distance": 3.95,
+  "screen_percent": 0,
+  "contact_pairs": 22,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "steps-mom": {
+  "distance": 5.65,
+  "screen_percent": 40.7,
+  "contact_pairs": 19,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "steps-jax": {
+  "distance": 5.28,
+  "screen_percent": 47.8,
+  "contact_pairs": 16,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "psst-mom": {
+  "distance": 4.17,
+  "screen_percent": 2.0,
+  "contact_pairs": 19,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "psst-jax": {
+  "distance": 4.17,
+  "screen_percent": 0,
+  "contact_pairs": 21,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "debt-mom": {
+  "distance": 8.42,
+  "screen_percent": 4.9,
+  "contact_pairs": 43,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "debt-jax": {
+  "distance": 8.42,
+  "screen_percent": 2.0,
+  "contact_pairs": 41,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "paid-mom": {
+  "distance": 4.59,
+  "screen_percent": 0,
+  "contact_pairs": 21,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "paid-jax": {
+  "distance": 4.59,
+  "screen_percent": 1.9,
+  "contact_pairs": 23,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "credit-mom": {
+  "distance": 3.31,
+  "screen_percent": 1.5,
+  "contact_pairs": 31,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "credit-jax": {
+  "distance": 3.31,
+  "screen_percent": 0,
+  "contact_pairs": 34,
+  "max_slide": 0.00796,
+  "max_gap": 0.0
+ },
+ "cont-mom": {
+  "distance": 9.79,
+  "screen_percent": 3.9,
+  "contact_pairs": 25,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "cont-jax": {
+  "distance": 9.13,
+  "screen_percent": 18.7,
+  "contact_pairs": 23,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "tag-mom": {
+  "distance": 3.55,
+  "screen_percent": 1.2,
+  "contact_pairs": 20,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "tag-jax": {
+  "distance": 3.55,
+  "screen_percent": 0,
+  "contact_pairs": 20,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "half-mom": {
+  "distance": 6.3,
+  "screen_percent": 4.4,
+  "contact_pairs": 33,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ },
+ "half-jax": {
+  "distance": 6.3,
+  "screen_percent": 4.0,
+  "contact_pairs": 12,
+  "max_slide": 0.0,
+  "max_gap": 0.0
+ }
+}

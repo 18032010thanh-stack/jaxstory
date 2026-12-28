@@ -1,0 +1,45 @@
+name: Bến Mây · Giao phim Tới liền! V2
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/toi-lien-v2-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/toi-lien
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52372240696
+          name: toi-lien-final
+          path: delivery
+      - name: Verify stream, timestamps and SHA-256 against the reviewed render
+        run: |
+          if ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -B studio/toi-lien/check_travel.py
+          python3 -B studio/toi-lien/verify.py delivery/Toi-lien-JAX-V2-FullHD.mp4 studio/toi-lien/qa-v2/report.json
+      - name: Publish picture only and check the downloaded file
+        working-directory: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create toi-lien-jax-v2 Toi-lien-JAX-V2-FullHD.mp4 ../studio/toi-lien/Toi-lien.srt ../studio/toi-lien/Kich-ban.md \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title 'Tới liền! · Jax ở Bến Mây · V2 · Full HD' \
+            --notes "Ở Bến Mây, lỡ miệng nói “tới liền” qua điện thoại là đứng ngay cạnh người gọi. Vậy mà chiều nào má cũng đi bộ đón Jax. Bản V2 thay đổi đường đi, tư thế và góc máy. Phim dọc 1080 × 1920, 30 khung hình/giây, 35 cảnh, 1 phút 45 giây. Phim không tiếng, có lời kể và thoại trên hình. Tệp SRT đi kèm để biên tập. [Nguồn tài nguyên và giấy phép](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CREDITS.md)."
+          gh release download toi-lien-jax-v2 --repo "$GITHUB_REPOSITORY" -D verify
+          cmp Toi-lien-JAX-V2-FullHD.mp4 verify/Toi-lien-JAX-V2-FullHD.mp4
+          cmp ../studio/toi-lien/Toi-lien.srt verify/Toi-lien.srt
+          cmp ../studio/toi-lien/Kich-ban.md verify/Kich-ban.md
