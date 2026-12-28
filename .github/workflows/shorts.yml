@@ -1,8 +1,8 @@
-name: JAX Shorts • In This Town + Kreelux
+name: JAX opening stills
 on:
   push:
-    branches: [studio/viet-story, 'viet/shorts-*']
-    paths: ['jax_donut/shorts/**', 'jax_donut/cast_profile.py', '.github/workflows/shorts.yml']
+    branches: [viet/shorts-opening]
+    paths: ['jax_donut/opening.py', 'jax_donut/engine.py', 'jax_donut/shorts/**', 'jax_donut/cast_profile.py', '.github/workflows/shorts.yml']
 permissions:
   contents: read
 jobs:
