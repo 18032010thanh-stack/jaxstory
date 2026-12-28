@@ -2,7 +2,7 @@ name: JAX Next lab
 on:
   push:
     branches: [viet/jax-next-lab]
-    paths: ['.github/workflows/next.yml', 'jax_donut/lab/**']
+    paths: ['jax_donut/lab/REQUEST']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [2,3,7]
+        part: [0,1,2,3,4,5,6,7,8,9]
     env:
       PART: ${{ matrix.part }}
     defaults:
@@ -76,13 +76,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52243970631
-          pattern: lab-[0145689]
-          merge-multiple: true
-          path: jax_donut/results
       - uses: actions/download-artifact@v4
         with:
           pattern: lab-*

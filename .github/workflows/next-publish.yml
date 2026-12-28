@@ -1,0 +1,36 @@
+name: Publish JAX Next comparisons
+on:
+  push:
+    branches: [viet/jax-next-lab]
+    paths: ['.github/workflows/next-publish.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52244482522
+          name: JAX-Next
+          path: release
+      - working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=jax-next-lab-01
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" -q '.object.sha')" = "1ea38eed0700e31a59d241df3e7af60fd42e0270"
+          python3 -m venv ../env
+          ../env/bin/pip -q install imageio-ffmpeg
+          ff=$(../env/bin/python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')
+          "$ff" -v error -i Next.mp4 -an -vf "hqdn3d=6:5:4:3" -c:v libx264 -preset fast -crf 16 -movflags +faststart Next-Clean.mp4
+          ../env/bin/python -c 'import imageio_ffmpeg as f; n,t=f.count_frames_and_secs("Next-Clean.mp4");assert n==300 and abs(t-10)<.03'
+          files=(Next-Clean.mp4 JAX-30.jpg Faces-V1.jpg 02-Motion.mp4 03-Compare.mp4 Next.mp4 V1.mp4 Comparison.jpg Preview.gif benchmark.json)
+          sha256sum "${files[@]}" > sums
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title 'JAX NEXT · Blocky + HD · Ba bài thử' --notes 'Thử nghiệm riêng với Jax và bố. 01 • 30 biểu cảm HD. 02 • Chuyển động và tiếp xúc. 03 • Phim thử không lời 10 giây, 30 fps. V1 bên trái, Blender bên phải. Next-Clean là bản lọc nhiễu nhẹ sau khi đo. Next và 03-Compare dùng hình trước khi lọc. Chỉ công bố bản dựng và số liệu đo. Rig của Softy và Paribes, mặt HD của SoftGB.' --latest=false --prerelease "${files[@]}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | (.digest | sub("sha256:";""))+"  "+.name' > published
+          diff -u <(sort sums) <(sort published)

@@ -20,3 +20,11 @@ Classic uses the existing renderer and cast, with a leg adapter for the asymmetr
 ## Measurement
 
 benchmark.json contains frame wall times for CPU rendering, including pixel retrieval (PNG round trip on Blender). Setup and encoder time are outside the timer. The sum of five segment timers is computational time across parallel runners, not elapsed Actions time. Counts use o200k_base for UTF-8 Python source. Both versions consume the same direction and timing script. Serialized key data is a separate experiment and is not a measure of billed chat tokens.
+
+## Repeating the study
+
+To avoid accidental rerenders, the full matrix starts only on changes to jax_donut/lab/REQUEST on viet/jax-next-lab. Use a new commit when repeating the test. For each job on the verified run ignore old attempts, look for the public-PART-HEX artifact from that job, then from the repository root run the following with the matching values.
+
+    python jax_donut/lab/transfer.py send RUNID-PART HEX /private/input-directory
+
+Use fresh keys for every attempt. The release workflow is separate and tied to the specific approved experiment. The branch supports full rendering without relying on past artifacts. The initial comparison reused unchanged segments from run 52243970631 in run 52244482522. Segments 2, 3 and 7 were recomputed for both renderers after adjustments to the landing reaction and camera.
