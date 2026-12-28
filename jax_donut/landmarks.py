@@ -63,7 +63,7 @@ def light_set(place,mode):
 
 def populate():
     from fleet_assets import fleet
-    fleet('scooter',T(2.69,0,-2.95)@Y(122),3.83)
+    fleet('scooter',T(2.14,0,-1.97)@Y(122),3.83)
     fleet('taxi',town.at('taxi'),7.34)
     fleet('truck',town.at('van'),10.9)
     for mark,name,mood,opts in [

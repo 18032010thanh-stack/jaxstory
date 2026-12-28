@@ -301,6 +301,7 @@ def render(water_height=None):
   for dy,dx in [(r,0),(0,r),(r,r),(r,-r)]:
    occ+=np.maximum(0,diff(dy,dx)+diff(-dy,-dx))
  ao=cv2.resize(cv2.GaussianBlur(occ,(5,5),1.15),(W,H))
+ ao*=np.clip((40.-depth)/12.,0.,1.)  # exclude sky panels and distant scenery from screen-space AO
  return (image*(1-np.minimum(.32,ao*.056))[:,:,None]).astype('uint8')[::-1].copy()
 def material_key(t,k):
  if not t and k==-5 and 'wall' in pbr_maps:return 'wall'

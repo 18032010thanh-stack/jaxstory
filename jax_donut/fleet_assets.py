@@ -30,7 +30,7 @@ def load_fleet(role):
         if im is None:
             color=np.array(m.main_color[:3])/255.
             color=np.clip(color**(1/2.2)*255,0,255).astype('uint8')
-            if m.name=='Glass':color=(57,99,138)
+            if m.name=='Glass':color=(81,140,174)
             im=Image.new('RGB',(4,4),tuple(color))
         uv=mesh.visual.uv
         if uv is None:uv=np.zeros((len(mesh.vertices),2))
@@ -41,6 +41,7 @@ def load_fleet(role):
         rough=m.roughnessFactor if m.roughnessFactor is not None else .68
         metal=m.metallicFactor if m.metallicFactor is not None else 0
         if role=='boat':rough,metal=.85,0
+        if role=='taxi' and m.name=='Taxi_car':rough,metal=.32,.25
         if m.name=='Glass':rough,metal=.24,.34
         texture(k+'-arm',Image.new('RGB',(2,2),(255,int(255*max(.24,rough)),int(255*metal))))
         if 'neutral-normal' not in texs:texture('neutral-normal',Image.new('RGB',(2,2),(128,128,255)))

@@ -13,6 +13,7 @@ Lời kể đã duyệt quyết định đồng hồ. Đọc [mẫu](jax_donut/s
 - Khóa camera gồm khung cục bộ, x, y, z của điểm nhìn, độ rộng, yaw, elev, roll, lens. Đơn vị stud và độ. Y hướng lên, mặt nhân vật mặc định nhìn +Z. Xoay theo cung ngắn. Dùng toàn cảnh để định vị, cận để thấy phản ứng, hai người trong khung khi trao vật hoặc giúp nhau.
 
 ## 3. Đạo diễn và dựng hình
+Trước khi dựng đạo cụ, chạy bước [tìm và so sánh asset miễn phí](ENVIRONMENT.md) và kiểm tra bằng check_builders.py.
 
 Áp dụng [quy tắc môi trường](ENVIRONMENT.md) từ lúc chọn địa điểm đến kiểm tra góc máy.
 

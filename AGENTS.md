@@ -1,4 +1,5 @@
 # JAX STUDIO · Shorts Việt
+Trước khi tự dựng đồ vật mới, phải tìm và so sánh asset miễn phí, ghi nguồn và lý do trong assets.json. Xem phần bắt buộc trong ENVIRONMENT.md. Không bỏ qua check_builders.py.
 Khi làm bối cảnh, đọc [sáu mục kiểm tra môi trường](ENVIRONMENT.md) trước khi chọn asset. Lưu bằng chứng và báo rõ các mục chưa kiểm tra.
 Đối với bộ ảnh Điểm đổi tiền trên viet/ben-may-v1-decor và viet/ben-may-light dùng biểu cảm V1. Xem jax_donut/DECOR.md.
 

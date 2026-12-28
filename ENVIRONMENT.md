@@ -44,3 +44,11 @@ Dò xuống mặt sàn tại vị trí chân bằng tia, phân biệt đường,
 4. Ảnh tĩnh dừng tại đây. Khi làm phim, kiểm tra thêm chuyển động giữa các mốc, tay chân, đồng bộ và bản cuối ở bước 5.
 
 [Bản triển khai kiểm tra Điểm đổi tiền](https://github.com/18032010thanh-stack/jaxstory/tree/viet/ben-may-v1-decor/jax_donut) dùng locks3 và V1 riêng cho bộ ảnh đã duyệt. Các tập mới cần thay dữ liệu tập và hàm dựng tương ứng.
+
+## Bắt buộc so sánh asset trước khi dựng
+
+1. Tìm mẫu miễn phí theo loại và công dụng. Xem ít nhất hai ảnh ứng viên khác nhau. Kiểm tra giấy phép thương mại, chất liệu, hướng, tỉ lệ và khả năng che nhân vật. Ghi riêng từng loại vào `jax_donut/assets.json` trước khi dựng. [Ví dụ 33 mẫu](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/jax_donut/assets.json).
+2. Ghi từ khóa, tác giả, URL mẫu và ảnh xem trước, giấy phép, lý do chọn, đường dẫn model và mã kiểm tra. Mẫu CC BY 4.0 cần nguồn trong CREDITS.md. Tệp tải có manifest phải được kiểm tra lần nữa sau khi tải.
+3. Khi không tìm được mẫu phù hợp, ghi `choice` là `custom` và lý do loại từng mẫu vào `rejections`. Ghi đường dẫn `builder`, tên phạm vi `scope` và `fingerprint` theo thông báo kiểm tra. Giữ bằng chứng tìm kiếm trong lịch sử Git trước khi triển khai. Không thêm thủ công ngoại lệ vào legacy_builders.json.
+4. Chạy `python -B check_builders.py` trong jax_donut trước khi render. Kiểm tra so với mốc cũ cho các tệp GLB, GLTF, FBX, OBJ và lệnh tạo hình cơ bản được nhận diện trong Python. Mẫu mới hoặc lệnh tạo khối mới, sửa đổi, thiếu đối chiếu sẽ dừng workflow. Khi thêm lớp tạo hình mới, đăng ký hàm trong check_builders.py. Các lệnh sẵn có ở mốc cũ được giữ để không buộc dựng lại toàn bộ thư viện.
+5. Bộ kiểm tra xác minh dữ liệu, không thể xác nhận thay người dùng rằng ảnh đã được xem hay giấy phép trên trang nguồn còn hiệu lực. Trước khi giao, xem ảnh mẫu trong engine, các góc xuất hiện trên phim và ảnh trước–sau. Không tự động duyệt mỹ thuật.
