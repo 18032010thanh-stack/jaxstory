@@ -15,6 +15,7 @@ def select_cast(profile):
  global cast_profile
  if profile not in (None,'jax20_ai1'):raise ValueError('Unknown cast profile')
  cast_profile=profile
+foot_probe=None
 def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear=0,leg=0,fold=0,reach=0,arm_pose=None,kneel=None):
  if cast_profile=='jax20_ai1' and who in ('a','b','father_new','lead_m','lead_f'):
   from library.jax20 import actor as current_actor
@@ -40,6 +41,8 @@ def actor(who,m,e='smile',turn=0,nod=0,roll=0,arms=(0,0),out=(0,0),sit=True,tear
   if fold:a=m@T(s*(1.5-.15*fold),.58-.35*fold+s*.12*fold,1.04*fold)@Y(-s*fold*76)@X(-arms[i])@T(0,-.58,0)
   if arm_pose and i in arm_pose:a=arm_pose[i]
   if kneel is not None:l=kneel@T(s*.5,.51,-.92)@X(90)
+  if foot_probe is not None and not sit and kneel is None and m[1,1]>.82 and abs(leg)<3:
+   foot_probe((l@T(0,-1,0))[:3,3])
   side='Left' if i==0 else 'Right'
   if sit:l=l@S(1,1-.42*float(sit),1)@T(0,.63*float(sit),0)
   if who=='j':part(side+' Leg',l);part(side+' Arm',a)

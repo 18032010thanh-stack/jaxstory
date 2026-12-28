@@ -2,7 +2,9 @@
 from location_views import *
 from environment_plan import build,validate,EDITS
 from pathlib import Path
-import hashlib
+import stage
+feet=[]
+stage.foot_probe=feet.append
 root=Path('proof')
 root.mkdir(exist_ok=True)
 verify(CAST)
@@ -24,12 +26,21 @@ def inspect(key):
         if va is e.meshes['box']:boxes.append(m)
         if t.startswith('cc-'):assets.add(t[3:].rsplit('-',1)[0])
     alerts=[]
+    gaps=[]
     # Inverse box transforms test rotated or scaled solids at the eye.
     if boxes:
         b=np.array(boxes)
         b=b[abs(np.linalg.det(b[:,:3,:3]))>1.e-7]
         if (abs(np.linalg.inv(b)@np.r_[e.eye,1])[:,:3]<.499).all(axis=1).any():
             alerts.append('eye-in-box')
+        # Downward rays against wide horizontal floor, plank and pavement boxes.
+        floors=b[(abs(b[:,1,3])<.5)&(abs(b[:,1,1])<1)&(abs(b[:,0,0])>4)&(abs(b[:,2,2])>1)]
+        for x,y,z in feet:
+            hits=[float(a[1,3]+abs(a[1,1])/2) for a in floors
+                  if abs(x-a[0,3])<=abs(a[0,0])/2 and abs(z-a[2,3])<=abs(a[2,2])/2]
+            gaps.append(round(float(y)-max(hits),3) if hits else None)
+        if any(g is None or abs(g)>.13 for g in gaps):alerts.append('check-floor')
+    feet.clear()
     image=Image.fromarray(render(water_height=-1.225 if any(r[4]==-4 for r in queue) else None))
     assert image.size==(288,512) and np.std(image)>9,key
     depth=np.frombuffer(e.zbuf.read(),np.float32).reshape(e.H,e.W)
@@ -48,7 +59,7 @@ def inspect(key):
     name=str(key)+'.jpg'
     image.save(root/name,quality=92)
     records[str(key)]=dict(file=name,eye=e.eye.tolist(),faces=[t for _,t in faces],
-        clear_centres=visible,assets=sorted(assets),alerts=alerts)
+        foot_gaps=gaps,clear_centres=visible,assets=sorted(assets),alerts=alerts)
     return image
 
 def sheets(prefix,items,cols):
@@ -83,7 +94,7 @@ shots=[(f"{r['id']:02} · C{r['scene']:02} · {f}",sample(f)) for r in plan for 
 sheets('shots',shots,3)
 pairs=[(str(f),sample(f)) for edit in EDITS for f in (edit-1,edit)]
 sheets('cuts',pairs,2)
-assert all((root[r['file']]).is_file() for r in records.values())
+assert all((root/r['file']).is_file() for r in records.values())
 (root/'audit.json').write_text(json.dumps(dict(plan=plan,extra=EDITS,records=records),indent=1))
 warnings=[k+' '+','.join(v['alerts']) for k,v in records.items() if v['alerts']]
 summary=['V1 / 52 scenes / 60 locked ranges / 180 start-middle-end samples',

@@ -1,4 +1,5 @@
 # JAX STUDIO · Shorts Việt
+Khi làm bối cảnh, đọc [sáu mục kiểm tra môi trường](ENVIRONMENT.md) trước khi chọn asset. Lưu bằng chứng và báo rõ các mục chưa kiểm tra.
 Đối với bộ ảnh Điểm đổi tiền trên viet/ben-may-v1-decor dùng biểu cảm V1. Xem jax_donut/DECOR.md.
 
 Nhánh sản xuất `studio/viet-story` dùng In This Town cho kể chuyện và dựng cảnh, Kreelux cho bảng cú máy và kiểm tra. Dùng `python -B jax_donut/cast_profile.py jax ben` với đúng vai cần đọc. Xem [hệ thống 5 bước](PIPELINE.md) và [mẫu hai cú máy](jax_donut/shorts/example.json). Chỉ mở đoạn cần sửa và phản ứng liền sau.
