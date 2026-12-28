@@ -1,0 +1,93 @@
+"""Contact sheets, depth probes and actual placement data. Warnings require human review."""
+from location_views import *
+from environment_plan import build,validate,EDITS
+from pathlib import Path
+import hashlib
+root=Path('proof')
+root.mkdir(exist_ok=True)
+verify(CAST)
+setup(288)
+props.materials()
+plan=build()
+validate(plan)
+records={}
+def inspect(key):
+    assert e.VP is not None and np.isfinite(e.VP).all()
+    faces=[]
+    boxes=[]
+    assets=set()
+    for va,raw,c,t,k,_ in queue:
+        m=np.frombuffer(raw,np.float32).reshape(4,4).T
+        if k==3:
+            assert t.startswith('face')
+            faces.append((m[:3,3],t))
+        if va is e.meshes['box']:boxes.append(m)
+        if t.startswith('cc-'):assets.add(t[3:].rsplit('-',1)[0])
+    alerts=[]
+    # Inverse box transforms test rotated or scaled solids at the eye.
+    if boxes:
+        b=np.array(boxes)
+        b=b[abs(np.linalg.det(b[:,:3,:3]))>1.e-7]
+        if (abs(np.linalg.inv(b)@np.r_[e.eye,1])[:,:3]<.499).all(axis=1).any():
+            alerts.append('eye-in-box')
+    image=Image.fromarray(render(water_height=-1.225 if any(r[4]==-4 for r in queue) else None))
+    assert image.size==(288,512) and np.std(image)>9,key
+    depth=np.frombuffer(e.zbuf.read(),np.float32).reshape(e.H,e.W)
+    depths=.100033/(2.00067-2*depth)
+    visible=0
+    for center,t in faces:
+        p=e.VP@np.r_[center,1]
+        if p[3]<=0 or max(abs(p[:2]))>=p[3]:continue
+        x,y=((p[:2]/p[3]+1)*[e.W/2,e.H/2]).astype(int)
+        # Probe the rendered depth along nine rays to each head. Hair, hands
+        # and intentionally foreground props can also trigger this warning.
+        crop=depths[max(0,y-5):y+6:5,max(0,x-5):x+6:5]
+        if np.median(crop)>p[3]-1.07:visible+=1
+    if faces and not visible:alerts.append('check-face-or-insert')
+    if np.percentile(depths,5)<.22:alerts.append('near-lens')
+    name=str(key)+'.jpg'
+    image.save(root/name,quality=92)
+    records[str(key)]=dict(file=name,eye=e.eye.tolist(),faces=[t for _,t in faces],
+        clear_centres=visible,assets=sorted(assets),alerts=alerts)
+    return image
+
+def sheets(prefix,items,cols):
+    for j in range(0,len(items),8*cols):
+        page=items[j:j+8*cols]
+        sheet=Image.new('RGB',(cols*162,308*((len(page)+cols-1)//cols)),'#132639')
+        for i,(label,im) in enumerate(page):
+            x,y=i%cols*162,i//cols*308
+            sheet.paste(im.resize((162,288),Image.Resampling.LANCZOS),(x,y))
+            ImageDraw.Draw(sheet).text((x+4,y+289),label,font=font(12),fill='white')
+        sheet.save(root/f'{prefix}-{1+j//(8*cols)}.jpg',quality=92)
+
+plates=[]
+def plate(title,view):
+    original=queue.copy()
+    at,width,yaw,el,roll,lens=view
+    code=f'P{len(plates)//3+1:02}'
+    for i,offset in enumerate((0,-18,18)):
+        queue[:]=original
+        camera(at,width if not i else width*.92,yaw+offset,el,roll,lens)
+        plates.append((code+' '+title,inspect(code+'-'+str(i))))
+locations(plate)
+assert len(plates)==57
+sheets('places',plates,3)
+def sample(f):
+    if str(f) in records:return Image.open(root/records[str(f)]['file']).copy()
+    print(f,flush=True)
+    e.VP=None
+    film.scene(f)
+    return inspect(f)
+shots=[(f"{r['id']:02} · C{r['scene']:02} · {f}",sample(f)) for r in plan for f in r['frames']]
+sheets('shots',shots,3)
+pairs=[(str(f),sample(f)) for edit in EDITS for f in (edit-1,edit)]
+sheets('cuts',pairs,2)
+assert all((root[r['file']]).is_file() for r in records.values())
+(root/'audit.json').write_text(json.dumps(dict(plan=plan,extra=EDITS,records=records),indent=1))
+warnings=[k+' '+','.join(v['alerts']) for k,v in records.items() if v['alerts']]
+summary=['V1 / 52 scenes / 60 locked ranges / 180 start-middle-end samples',
+         f'{len(EDITS)} extra edit pairs / 19 sets x 3 views / {len(records)} unique images',
+         f'{len(warnings)} probes for human review. Coverage is not visual approval.',*warnings]
+(root/'summary.txt').write_text('\n'.join(summary))
+print(*summary,sep='\n')

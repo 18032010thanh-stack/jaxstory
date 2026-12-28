@@ -1,4 +1,4 @@
-name: Diem doi tien • Ben May stills
+name: Diem doi tien • Ben May environment QA
 on:
   push:
     branches: [viet/ben-may-v1-decor]
@@ -25,7 +25,7 @@ jobs:
         run: |
           python -B cast_profile.py
           python -B -m unittest -v shorts.test_plan
-          python -B -m shorts check shorts/example.json
+          python -B environment_plan.py
       - name: Install CPU renderer
         run: |
           sudo apt-get update -qq
@@ -36,10 +36,11 @@ jobs:
           pip -q install trimesh==4.6.13
           python -B fetch_decor.py
           python -B -c "from props_cc import *; from pathlib import Path; [load_prop(n.name) for n in Path('decor').iterdir()]; load_prop('duck')"
-          python -B stills.py
+          python -B environment_check.py
+          cat proof/summary.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: decor-proof
-          path: jax_donut/market-proof/
+          name: environment-proof
+          path: jax_donut/proof/
           if-no-files-found: error
           retention-days: 3
