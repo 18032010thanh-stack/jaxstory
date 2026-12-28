@@ -4,7 +4,9 @@ from shorts import r6,FACES
 from shorts.director import camera as sample
 import engine as e
 import random, csv
-rng=random.Random(24)
+@lru_cache(None)
+def font(n):
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
 out=Path('market-proof');out.mkdir(exist_ok=True)
 setup(900)
 white='fff1ce'; dark='1c3546'
@@ -73,7 +75,7 @@ def district():
     sky=Image.new('RGB',(4,512));p=ImageDraw.Draw(sky)
     for j,c in enumerate(np.linspace((16,96,242),(201,245,255),512)):p.line((0,j,4,j),tuple(map(int,c)))
     texture('sky',sky)
-    for a in range(0,360,90):flat(Y(a)@T(0,36,-79),160,102,'sky')
+    for a in range(0,360,90):flat(Y(a)@T(0,53,-65),136,150,'sky')
     box(T(0,-.18,-10),110,.36,128,'536279','',-2,False)
     for k in range(-10,5):b(I,0,.009,k*5,.16,.016,2.1,'f6efce')
     for k in range(-5,6):b(I,1.12*k,.014,-13,.68,.02,3.6,'fffcdb')
@@ -82,7 +84,7 @@ def district():
         b(I,6.49*s,.12,-11,.24,.27,78,'ffe9cb')
         b(I,6.04*s,.01,-11,.12,.018,78,'fff5b4')
         for i in range(6):house(T(12*s,0,8-i*12)@Y(-90*s),i+(1 if s==1 else 3))
-        for z in (-40,-24,-12,6):tree(7.75*s,z)
+        for z in (-40,-24,-15,6):tree(7.75*s,z)
         for z in (-35,-15,5):
             b(I,s*8.4,5.1,z,.25,10.2,.28,dark)
             b(I,s*8.4,9.7,z,2.7,.16,.19,dark)
@@ -104,7 +106,7 @@ def district():
     for a in range(0,360,30):box(q@T(0,19,2.4)@Z(a)@T(0,1.82,0),.12,.3,.06,dark)
     for a in (-62,15):box(q@T(0,19,2.44)@Z(a)@T(0,.76,0),.16,1.52,.08,dark)
     for k in range(6):b(q,0,24+.48*k,0,7-k,.53,6.5-k,'b6342b')
-stall=T(7.2,.225,-5)@Y(-72)
+stall=T(7.2,.225,-8.8)@Y(-72)
 def fruit():
     q=stall
     for x in (-3.52,3.52):
@@ -147,16 +149,16 @@ def grade(a):
     texture('exam',im)
     flat(m,1.86,2.43,'exam')
 def cast(i):
-    actor_at('mom',8.94,-5.47,-69,'Happy Wink',(21,122),(5,4,3))
+    actor_at('mom',8.94,-9.27,-69,'Happy Wink',(21,122),(5,4,3))
     if i==2:return
-    for args in [('ben',-1,-4,14),('theo',-4,-8,19),('rosa',4,-12,145),('dad',-3,-18,155),('remy',4,-22,-16)]:
+    for args in [('ben',-2.9,-3.6,14),('theo',-1.6,-10,19),('rosa',4,-19,145),('dad',-3,-18,155),('remy',4,-26,-16)]:
         actor_at(*args,'Friendly Smile',(20,-15),legs=(-16,16))
     j=actor_at('jax',2,0,-12 if not i else -31,'Joyful Smile', (69 if not i else 116,-14),(-9,1,-4),(-17,17) if not i else (0,0))
     grade(j['arm0'])
 # Static spatial checks. Absolute sample numbers mark the original edits only.
 shots=[(0,27,[.3,3.94,-2.2,13.1,-7,11,-9,.87]),
-       (27,73,[.88,4.21,.1,5.66,-39,-12,2,.82]),
-       (73,111,[6.99,2.91,-4.91,7.35,-69,4,-2,.79])]
+       (27,73,[.88,4.21,.1,6.15,-39,-12,2,.82]),
+       (73,111,[6.99,2.91,-8.71,7.55,-69,8,-2,.79])]
 district();fruit()
 background=queue.copy();queue.clear()
 def still(i,v,people):
