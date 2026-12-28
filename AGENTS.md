@@ -1,4 +1,9 @@
 # JAX STUDIO · Shorts Việt
+
+[Tiếp tục Bến Mây](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) · Nhánh `viet/ben-may-assets` · Trả lời tiếng Việt.
+
+Đã duyệt tiếp quản. Chỉ mở CONTINUE.md của nhánh trên và phần cần cho yêu cầu mới. Bỏ báo cáo bảy mục và bài kiểm tra năng lực. Đã giao 10 ảnh thử mặt V1, chờ phản hồi. Giữ ảnh tĩnh đến khi có lệnh khác. Chỉ dùng GitHub Actions miễn phí cho việc nặng.
+
 Trước khi tự dựng đồ vật mới, phải tìm và so sánh asset miễn phí, ghi nguồn và lý do trong assets.json. Xem phần bắt buộc trong ENVIRONMENT.md. Không bỏ qua check_builders.py.
 Khi làm bối cảnh, đọc [sáu mục kiểm tra môi trường](ENVIRONMENT.md) trước khi chọn asset. Lưu bằng chứng và báo rõ các mục chưa kiểm tra.
 

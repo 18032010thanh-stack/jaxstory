@@ -1,5 +1,7 @@
 # JAX Shorts Việt · Hệ thống 5 bước
 
+[Tiếp tục Bến Mây](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) · Dùng mặt V1 cho Điểm đổi tiền. Bỏ bước nạp HD và ghép video đối với ảnh tĩnh. Chỉ tra cứu bước liên quan khi cần.
+
 ## 1. Khóa câu chuyện
 
 Theo In This Town, mở bằng một chuyện đời thường có điều bất thường, cho khán giả thấy luật qua hành động. Gài chi tiết để cuối phim có thể hiểu lại cảnh đầu. Dùng câu nói tự nhiên, tối đa hai câu cho cả cảnh dù đổi góc nhiều lần. Giữ nhịp hài hoặc căng thẳng theo câu chuyện. Không ép theo số từ hay thời lượng cố định. Khi có bản tham chiếu đã khóa, đối chiếu từng cảnh, không tự co thời lượng.

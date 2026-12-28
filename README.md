@@ -1,5 +1,9 @@
 # JAX STUDIO · In This Town × Kreelux
 
+[Tiếp tục Bến Mây](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) · Nhánh `viet/ben-may-assets` · Trả lời tiếng Việt.
+
+Đã duyệt tiếp quản. Chỉ mở CONTINUE.md của nhánh trên và phần cần cho yêu cầu mới. Bỏ báo cáo bảy mục và bài kiểm tra năng lực. Đã giao 10 ảnh thử mặt V1, chờ phản hồi. Giữ ảnh tĩnh đến khi có lệnh khác. Chỉ dùng GitHub Actions miễn phí cho việc nặng.
+
 Dựng Shorts tiếng Việt bằng JAX R6 Motion và biểu cảm HD.
 
 [Quy trình 5 bước](PIPELINE.md) · [Bảng cảnh mẫu](jax_donut/shorts/example.json) · [30 biểu cảm](jax_donut/shorts/faces.txt) · [Kiểm tra trên Actions](.github/workflows/shorts.yml)
