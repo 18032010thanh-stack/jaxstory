@@ -1,5 +1,7 @@
 # Điểm đổi tiền · Bến Mây
 
+[Xem nhanh cả 52 cảnh](Ben-May-52.jpg)
+
 [Tải 52 ảnh và album ngoại tuyến](https://github.com/18032010thanh-stack/jaxstory/releases/download/ben-may-52-v1/Ben-May-52.zip) · [Nguồn tài nguyên](../../CREDITS.md) · [Kiểm tra hình ảnh](../qa/ben-may-52/README.md)
 
 Mỗi cảnh có một ảnh tĩnh 720 × 1280, mặt V1. Mở `index.html` sau khi giải nén để xem lần lượt cùng lời thoại. Mốc trong bảng tính theo phút, giây và khung ở 30 fps.

@@ -1,0 +1,33 @@
+name: Bến Mây · Phát hành album 52 ảnh V1
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/ben-may-52.yml']
+permissions:
+  contents: write
+jobs:
+  album:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/ben-may-52
+      - name: Verify all 52 images and build offline gallery
+        run: |
+          python3 -B studio/ben-may-52/package.py
+          cp studio/ben-may-52/Ben-May-52.jpg .
+          sha256sum Ben-May-52.zip Ben-May-52.jpg
+      - name: Publish a separate release and verify the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create ben-may-52-v1 Ben-May-52.zip Ben-May-52.jpg \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'Điểm đổi tiền · Bến Mây · 52 ảnh ngày và đêm · V1' \
+            --notes '52 ảnh tĩnh dọc 720 × 1280, mỗi cảnh một ảnh. Giải nén Ben-May-52.zip rồi mở index.html để xem theo lời thoại gốc. Ben-May-52.jpg là bảng xem nhanh đủ 52 cảnh.'
+          gh release download ben-may-52-v1 --repo "$GITHUB_REPOSITORY" -D verify
+          cmp Ben-May-52.zip verify/Ben-May-52.zip
+          cmp Ben-May-52.jpg verify/Ben-May-52.jpg
