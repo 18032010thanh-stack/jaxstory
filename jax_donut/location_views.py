@@ -25,6 +25,6 @@ def locations(plate):
     film.bed_set()
     film.duck(T(-.63,2.16,-1.57))
     plate('Phòng ngủ',((0,3,-1.5),11,-14,13,0,.89))
-    film.night_street()
+    queue.extend(scene)
     plate('Đường đêm',((0,4,-6),14,-4,6,0,.88))
     takes.dish_set();plate('Bếp nhà hàng',((0,3.61,1.5),12,0,10,0,.85))

@@ -1,4 +1,4 @@
-name: Diem doi tien • Ben May daylight and night
+name: Diem doi tien • Bến Mây • 52 ảnh V1
 on:
   push:
     branches: [viet/ben-may-assets]
@@ -8,7 +8,11 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [audit, album]
+    timeout-minutes: 35
     env:
       PART: '1'
     defaults:
@@ -39,11 +43,19 @@ jobs:
           python -B fetch_decor.py
           python -B -c "from props_cc import *; from pathlib import Path; [load_prop(n.name) for n in Path('decor').iterdir()]; load_prop('duck')"
           python -B fleet_check.py
-          python -B light_test.py
+      - name: Check sets and both sides of cuts
+        if: matrix.task == 'audit'
+        run: |
+          python -B environment_check.py
           cat proof/summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Render one image per locked scene
+        if: matrix.task == 'album'
+        run: python -B stills.py --album52
       - uses: actions/upload-artifact@v4
         with:
-          name: asset-proof
-          path: jax_donut/proof/
+          name: ben-may-${{ matrix.task }}
+          path: |
+            jax_donut/proof/
+            jax_donut/market-proof/
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 7

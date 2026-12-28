@@ -2,7 +2,7 @@
 from location_views import *
 from environment_plan import build,validate,EDITS
 from pathlib import Path
-import stage
+import stage, landmarks, episode52
 feet=[]
 stage.foot_probe=feet.append
 root=Path('proof')
@@ -82,6 +82,12 @@ def plate(title,view):
     original=queue.copy()
     at,width,yaw,el,roll,lens=view
     code=f'P{len(plates)//3+1:02}'
+    if code in ('P01','P02','P03','P18'):
+        landmarks.street_background(0,code=='P18')
+        original=queue.copy()
+    place={'P08':'living','P09':'dining','P12':'dining','P14':'campus'}.get(code,
+        'town' if code in ('P01','P02','P03','P18') else 'shop' if code in ('P04','P05','P06','P07') else 'study')
+    landmarks.light_set(place,'night' if code in ('P09','P13','P14','P17','P18','P19') else 'day')
     for i,offset in enumerate((0,-18,18)):
         queue[:]=original
         camera(at,width if not i else width*.92,yaw+offset,el,roll,lens)
@@ -101,6 +107,7 @@ tests=[(str(f),sample(f)) for f in (713,720,728,735,741,747,2179,2182,2193,2208,
 sheets('retake',tests,3)
 pairs=[(str(f),sample(f)) for edit in EDITS for f in (edit-1,edit)]
 sheets('cuts',pairs,2)
+sheets('selected',[(f'C{i:02} · {f}',sample(f)) for i,f in enumerate(episode52.FRAMES,1)],4)
 assert all((root/r['file']).is_file() for r in records.values())
 (root/'audit.json').write_text(json.dumps(dict(plan=plan,extra=EDITS,records=records),indent=1))
 warnings=[k+' '+','.join(v['alerts']) for k,v in records.items() if v['alerts']]

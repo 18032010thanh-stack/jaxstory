@@ -42,6 +42,13 @@ for side in [-1,1]:
 
 def light_set(place,mode):
     night=mode=='night'
+    if place in ('shop','campus'):
+        # Two existing shop lanterns or the lit school entrance, plus soft fill.
+        z=-3.09 if place=='shop' else -5.25
+        lamps=[((s*5.47,5.04,z),14,(131,72,31)) for s in (-1,1)] if night else []
+        if night:lamps.append(((0,7.5,5.6),18,(119,92,68)))
+        lighting(mode,lamps)
+        return len(lamps)
     if place not in ('town','living','dining','study'):raise ValueError(place)
     if place=='town':
         lamps=[]
@@ -73,3 +80,25 @@ def populate():
         ('shopfront','remy','happy',dict(held='bread')),('pier','jax','happy',dict(look=-27)),
         ('pier_friend','ben','smile',dict(gesture=.51))]:
         town.actor(mark,name,mood,scale=.78,**opts)
+
+
+def street_background(scene,night):
+    # Leave the foreground and crossing free for the entire walking path.
+    # The opening group already extends back to z=-10.4.
+    from fleet_assets import fleet
+    fleet('taxi',T(-3.1,0,-19.2)@Y(11),7.34)
+    fleet('truck',town.at('van'),10.9)
+    if night:return
+    if scene not in (1,13):
+        town.actor('vendor','mom','happy',scale=.78,gesture=.62)
+    if scene not in (1,4,27):
+        town.actor('crossing','theo','cool',scale=.78,walk=.6)
+    if scene not in (1,13):
+        town.actor('neighbour','dad','smile',scale=.78,walk=.75)
+    if scene not in (1,13,15,18,19,27,28):
+        town.actor('shopper','tu','smile',scale=.78,held='tea')
+
+def living_lamp():
+    from props_cc import place
+    place('side_table_01',T(5.25,0,1.16),height=2.18)
+    home.prop('reading_lamp','desk_lamp_arm_01',height=2.4)

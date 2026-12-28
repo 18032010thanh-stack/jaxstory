@@ -5,6 +5,7 @@ import takes,score_sets
 from bisect import bisect_right
 
 import benmay as bm
+import landmarks, episode52
 def facade(m,j):
     bm.house(m,j)
 def street():
@@ -136,6 +137,16 @@ def scene(f):
     elif f<1090:dinner(f)
     elif f<1281:wash3(f)
     else:rest(f)
+    place,mode=episode52.setting(f)
+    if place=='town':
+        assert queue[0] is bm.scene[0] and len(queue)>=len(bm.scene)
+        landmarks.street_background(timeline.segment(f)[0]+1,mode=='night')
+    landmarks.light_set(place,mode)
+    # Use identical framing in proof and final renders.
+    if f in (733,738):camera((0,3.73,.7),6.2,-13,16,lens=.71)
+    if f==983:camera((1.63,4.27,0),8.1,6,10,lens=.78)
+    if f==3739:camera((.14,3.95,-1.43),8.96,-4,6,lens=.84)
+    if f in (3564,3578):camera((0,3.51,-.2),7.4,-9,-1,lens=.7)
 
 import locks3 as timeline
 
@@ -342,7 +353,7 @@ v2.hallway=class3
 def finish(f,i,t,u,old):
     if i==31:
         if f<3592:
-            night_street()
+            street()
             star('jax',0,-2.51+6*u,17,'sad panic',t,u,walk=1.29,held='essay',side=-1,gesture=.87,raiseby=.62)
             camera((0,3.21,-1.69+6*u),6.63,13,-4,lens=.82)
         else:

@@ -225,6 +225,8 @@ def home(style):
         kit('pottedPlant',T(s*6.2,0,-3.08)@S(10))
         sign(T(s*2.74,5.84,-5.16),3.08,2.05,'BẰNG KHEN','fff6de','c22a22')
     place('wall_clock',T(0,5.21,-5.31),1.91)
+    from landmarks import living_lamp
+    living_lamp()
     interior.prop('sofa','sofa_02',width=9)
     for side in (-1,1):
         box(T(side*2.94,2.34,-2.42)@Z(side*-12)@X(-13),1.35,1.42,.53,'ffad51' if side==1 else 'fbecd2','linen',-8)

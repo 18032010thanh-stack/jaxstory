@@ -1,5 +1,7 @@
 """Vietnamese V3. Static story beats and clean location plates only."""
 from benmay import *
+from episode52 import FRAMES,setting
+import sys
 import props_cc as props
 from cast_profile import CAST,verify
 import town3 as film, locks3 as locks, score_sets as sets, feature_stage as stage3, takes, json
@@ -28,24 +30,24 @@ samples += [3564,3624,3653,3706,3739,3818,3867,3911,3947,3983,4054,4106,4162,423
 samples=sorted(set(samples+[1040,983,139,288,738,1112,1482,3086,3186,3578,129,187,276,621,733,777,1024,1031,1260,1349,1413,1540,1901,2201,2292,2601,2806,3031,3129,3449,3781,4088,4318,4581,5023,5154,5218,5347]))
 cuts=sorted(locks.START+locks.EXTRA)
 assert all(any(a<=f<b for f in samples) for a,b in zip(cuts,cuts[1:]))
+album='--album52' in sys.argv
+if album:samples=FRAMES
 shots=[]; index=[]
 for f in samples:
     j,u=locks.segment(f)
     film.scene(f)
-    if f in (733,738):
-        camera((0,3.73,.7),6.2,-13,16,lens=.71)
-    if f==983:
-        camera((1.63,4.27,0),8.1,6,10,lens=.78)
-    if f==3739:
-        camera((.14,3.95,-1.43),8.96,-4,6,lens=.84)
-    if f==3564 or f==3578:
-        camera((0,3.51,-.2),7.4,-9,-1,lens=.7)
     name=f'{j+1:02}-{f:04}'
-    print('shot',name,flush=True)
+    if album:name=f'{j+1:02}'
+    place,mode=setting(f)
+    print('shot' ,name,flush=True)
     shots.append((name,still(out/(name+'.jpg'))))
-    index.append(dict(scene=j+1,frame=f,file=name+'.jpg',eye=e.eye.tolist()))
+    index.append(dict(scene=j+1,frame=f,file=name+'.jpg',eye=e.eye.tolist(),place=place,mode=mode))
 grid(shots,'sheet')
 (out/'shots.json').write_text(json.dumps(index,indent=1))
+if album:
+    assert len(index)==52
+    sys.exit(0)
+e.lighting('day',[])
 plates=[]
 def plate(title,view):
     camera(*view)

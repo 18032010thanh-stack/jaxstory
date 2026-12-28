@@ -42,8 +42,6 @@ for code,view in zip(['01','02','03'],views):
 sets.home('living')
 home.actor('left','jax','happy',gesture=.45,look=12)
 home.actor('right','ben','smile',look=-12,held='notebook',side=-1,raiseby=.91)
-props.place('side_table_01',T(5.25,0,1.16),height=2.18)
-home.prop('reading_lamp','desk_lamp_arm_01',height=2.4)
 pair('04','living',((0,3.9,.55),11.73,-8,7,0,.82))
 sets.home('dine');meal(45,False)
 home.actor('dining_left','dad','smile',seat=True,look=13)
