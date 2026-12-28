@@ -1,5 +1,5 @@
 """Validate the integer frame sequence, concatenate losslessly, decode every frame."""
-import json, subprocess, hashlib
+import json, subprocess, hashlib, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 import numpy as np
@@ -7,8 +7,11 @@ from imageio_ffmpeg import get_ffmpeg_exe
 ff=get_ffmpeg_exe()
 out=Path('delivery')
 out.mkdir(exist_ok=True)
-filename=out/'Ben-May-52-Silent.mp4'
+hd='--fullhd' in sys.argv
+filename=out/('Ben-May-52-V2-FullHD-Silent.mp4' if hd else 'Ben-May-52-Silent.mp4')
 plan=json.loads(Path('studio/ben-may-film/picture-plan.json').read_text())
+if hd:
+    from fullhd import plan
 parts=sorted(Path('parts').glob('part-*.mp4'))
 assert len(parts)==20
 rows=[]
@@ -19,7 +22,7 @@ assert [r[0] for r in rows]==list(range(5370))
 assert all(p[1]<q[1] for p,q in zip(rows,rows[1:]))
 Path('list.txt').write_text(''.join(f"file '{p}'\n" for p in parts))
 subprocess.run([ff,'-v','error','-f','concat','-safe','0','-i','list.txt',
-                '-map','0:v:0','-c:v','copy','-an','-movflags','+faststart',
+                '-map','0:v:0','-c:v','copy','-an','-bsf:v','setts=pts=N*3000:dts=N*3000:duration=3000','-movflags','+faststart',
                 '-video_track_timescale','90000',str(filename)],check=True)
 # Check encoded frames including segment boundaries and produce review pages.
 cuts={s['start'] for s in plan['shots']}
@@ -48,5 +51,6 @@ for offset in range(0,len(plan['shots']),8):
     page.save(out/f"final-{offset//8:02}.jpg",quality=92)
 digest=hashlib.sha256(filename.read_bytes()).hexdigest()
 report=dict(frames=5370,shots=len(plan['shots']),scenes=52,review=len(review),jumps=jumps,near_static=still,sha256=digest)
+if hd:report.update(width=1080,height=1920,retakes=plan['retakes'])
 (out/'report.json').write_text(json.dumps(report))
 print('Frames 5370, shots',len(plan['shots']),'unexpected changes',jumps,'low change count',len(still),'sha256',digest)

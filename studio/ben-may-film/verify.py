@@ -11,7 +11,12 @@ def verify(path, report):
         '-show_entries', 'packet=pts,dts,duration', '-of', 'json', str(path)]))
     stream, = data['streams']
     assert stream['codec_type'] == 'video' and stream['codec_name'] == 'h264'
-    assert (stream['width'], stream['height']) == (720, 1280)
+    size = (1080,1920) if 'retakes' in report else (720,1280)
+    assert (stream['width'], stream['height']) == size
+    if 'retakes' in report:
+        from fullhd import plan
+        assert report['retakes']==plan['retakes'] and report['shots']==len(plan['shots'])
+        assert report['scenes']==52 and report['review']==447
     assert Fraction(stream['avg_frame_rate']) == Fraction(stream['r_frame_rate']) == 30
     packets = data['packets']
     assert len(packets) == int(stream['nb_frames']) == report['frames'] == 5370
@@ -20,7 +25,7 @@ def verify(path, report):
     for i, packet in enumerate(packets):
         assert packet['pts'] == packet['dts'] and packet['pts'] * unit == Fraction(i,30), i
         assert packet['duration'] * unit == Fraction(1,30), i
-    print('H.264 | 720 × 1280 | 30 fps | 5370 frames | 179 s | video only')
+    print(f'H.264 | {size[0]} × {size[1]} | 30 fps | 5370 frames | 179 s | video only')
     print('SHA-256', digest)
 
 if __name__ == '__main__':

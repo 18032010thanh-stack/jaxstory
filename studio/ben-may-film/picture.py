@@ -33,7 +33,7 @@ tracking=[(27,73,39),(111+78*236/257,212,191),
           (4748,4804,4779),(4804,4832.8,4809),(4977,5019.75,5009),
           (5052,5078,5062),(5145,5169,5164),(5235,5271.72,5252)]
 
-def frame(f):
+def frame(f, before_render=None):
     # Keep continuous action time through the three dedicated prop routines.
     if 111<=f<348:
         takes.pho((f-111)*257/236)
@@ -63,6 +63,8 @@ def frame(f):
         # Keep the lens on the road side of the gate.
         e.camera((0,3.42,-6+2.85*(f-348)/30),12.9-.9*t.step(f,433,490),-2,6,lens=1.18)
     assert np.isfinite(e.VP).all() and all(tex.startswith('face') for _,_,_,tex,k,_ in e.queue if k==3)
+    if before_render is not None:
+        before_render()
     im=e.render(water_height=-1.225 if any(r[4]==-4 for r in e.queue) else None)
     assert np.std(im[::8,::8])>8, f
     return im
@@ -79,7 +81,11 @@ def worker():
     mode=sys.argv[1]
     proof=mode=='proof'
     verify(CAST)
-    w=288 if proof else 720
+    hd=mode=='fullhd'
+    if hd:
+        from fullhd import CAM,scenes,plan,edges as hd_edges
+        import retake
+    w=1080 if hd else 288 if proof else 720
     e.setup(w)
     props_cc.materials()
     out=Path('picture')
@@ -91,6 +97,7 @@ def worker():
     else:
         i=int(sys.argv[2])
         edges=[0,362,485,793,1102,1310,1562,1762,1978,2228,2523,2914,3118,3321,3407,3699,4079,4455,4851,5080,5370]
+        if hd:edges=hd_edges
         frames=range(edges[i],edges[i+1])
         key=f'part-{i:02}'
     cmd=[get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24',
@@ -102,7 +109,14 @@ def worker():
     try:
         for n,f in enumerate(frames):
             if n%25==0:print(key,n,f,flush=True)
-            im=frame(TIMES[f])
+            if hd and scenes[f] in CAM:
+                im=retake.frame(scenes[f],f)
+            elif hd and scenes[f] in (46,47):
+                # Match the fried fish in the adjacent approved shot.
+                im=frame(TIMES[f],lambda:retake.materials(scenes[f]))
+            else:
+                im=frame(TIMES[f])
+            assert im.shape==(w*16//9,w,3) and im.dtype==np.uint8,f
             mini=im[::12,::12].astype('i2')
             diff=round(float(abs(mini-prev).mean()),2) if prev is not None else 0.
             prev=mini
@@ -123,7 +137,7 @@ def worker():
         for j in range(0,len(more),40):
             page=[(str(f),thumbs[f]) for f in more[j:j+40]]
             panel([page[k:k+5] for k in range(0,len(page),5)],out/f'marks-{j//40}.jpg')
-    cuts={s['start'] for s in PLAN['shots']}
+    cuts={s['start'] for s in (plan if hd else PLAN)['shots']}
     jumps=[r[:3] for p,r in zip(records,records[1:]) if r[0]==p[0]+1 and r[0] not in cuts and r[2]>28]
     summary=f'{key}: {len(records)} renders, {len(thumbs)} proof samples, high changes {jumps}'
     print(summary)
