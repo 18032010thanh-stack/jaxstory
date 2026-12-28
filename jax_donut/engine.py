@@ -22,10 +22,10 @@ def look(pos,at):
 def camera(at,width,yaw=0,elev=0,roll=0,lens=.5):
  global eye,VP
  eye=(T(*at)@Y(yaw)@X(-elev)@T(0,0,width/lens))[:3,3]
- p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.002,-.1001],[0,0,-1,0]],dtype='f')
+ p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.00067,-.100033],[0,0,-1,0]],dtype='f')
  VP=p@Z(roll)@look(eye,at)
 L=unit(np.array([-0.52,0.90,0.53]))
-light=S(.096,.096,-.036)@look(L*12+[0,2,0],[0,2,0])
+light=S(.042,.042,-.018)@look(L*12+[0,2,0],[0,2,0])
 vs='''#version 330
 in vec3 pos,norm;in vec2 uv;
 uniform mat4 vp,model;
@@ -47,7 +47,7 @@ void main(){
  vec4 t=texture(tex,uv);
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
- if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
+ if(kind==1. && max(abs(P.x),abs(P.z))>63.){f=vec4(mix(vec3(.63,.87,1.),vec3(.065,.35,.89),smoothstep(-.10,.80,-v.y)),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
  if(kind>=4.){
   vec3 ray=reflect(-v,n);
   float k=ray.y+.45*ray.x;
@@ -119,7 +119,7 @@ void main(){
  float contact=.84+.16*smoothstep(0.,.68,P.y);
  vec3 rgb=c*(amb+vec3(.412,.367,.29)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
  rgb+=vec3(1.,.95,.87)*h*shade*(kind==2.?.038:.15)+rim*vec3(.087,.106,.136);
- f=vec4(rgb*vec3(.89,.87,.88),1);
+ f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.42*smoothstep(18.,82.,length(eye-P))),1);
 }'''
 prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
 dp=ctx.program(vertex_shader='''#version 330

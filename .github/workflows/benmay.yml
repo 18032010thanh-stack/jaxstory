@@ -1,0 +1,30 @@
+name: Ben May • three original town stills
+on:
+  push:
+    branches: [viet/ben-may]
+    paths: ['jax_donut/benmay.py', 'jax_donut/engine.py', '.github/workflows/benmay.yml']
+permissions:
+  contents: read
+jobs:
+  town:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - working-directory: jax_donut
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          pip -q install moderngl numpy pillow opencv-python-headless
+          curl -fsSL --retry 2 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg -o oak.jpg
+          python -B benmay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-proof
+          path: jax_donut/market-proof/
+          retention-days: 3
