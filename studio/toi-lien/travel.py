@@ -7,6 +7,7 @@ from shorts import r6
 from takes import T,Y,Z,X,S,step,prop
 from story import SHOTS
 
+poses={}
 starts={s['name']:s['start'] for s in SHOTS}
 def actor(name,f,x,z,heading,distance,effort,mood,look=0,gesture=0,bag=False,nod=0,bounce=0,wave=0):
     from feature_stage import backpack
@@ -22,6 +23,7 @@ def actor(name,f,x,z,heading,distance,effort,mood,look=0,gesture=0,bag=False,nod
               (look+3*beat,nod+3*cos(.2*f)-4*effort,-4*sway-7*wave),arms,legs,
               4+7*effort+15*wave,x,lift,8*sway-11*gesture)
     m=r6.ground_limit(p.matrices(dad))
+    poses[name]=(m,plant if bounce==0 else None)
     if wave:
         m['arm1']=m['arm1']@T(0,.58,0)@Z(20*wave*sin(f*.43))@T(0,-.58,0)
     if bag:backpack(m['body']@T(0,.04,-.91)@Y(180)@S(.94))
@@ -96,7 +98,7 @@ def walk(q,f,u,cam,talk):
             left=name=='mom'
             x=-2 if left else 2
             if q=='steps':
-                src=(x-5 if not left else x-2,-6 if left else -1.8)
+                src=(-5.2 if left else -1.2,-4.5 if left else -3.2)
                 dst=(src[0]+6,src[1]+2.0)
             else:
                 offset=-2.1 if q in ('along','cont') else 2.1

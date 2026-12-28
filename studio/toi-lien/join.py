@@ -7,7 +7,7 @@ import numpy as np
 from story import SHOTS,TOTAL
 out=Path('delivery')
 out.mkdir(exist_ok=True)
-movie=out/'Toi-lien-JAX-FullHD.mp4'
+movie=out/'Toi-lien-JAX-V2-FullHD.mp4'
 ff=get_ffmpeg_exe()
 parts=sorted(Path('parts').glob('part-*.mp4'))
 assert len(parts)==20
@@ -57,3 +57,23 @@ report=dict(frames=TOTAL,shots=len(SHOTS),scenes=len({s['scene'] for s in SHOTS}
             jumps=motion,near_static=still,sha256=hashlib.sha256(movie.read_bytes()).hexdigest())
 print(report)
 (out/'report.json').write_text(json.dumps(report,indent=1)+'\n')
+
+tracks={}
+for p in parts:
+    for q,name,f,x,z,u,foot in json.loads(p.with_suffix('.json').read_text()):
+        tracks.setdefault(q+'-'+name,[]).append((f,x,z,u,foot))
+summary={}
+for key,rows in tracks.items():
+    delta=[]
+    height=[]
+    for left,right in zip(rows,rows[1:]):
+        a,b=left[-1],right[-1]
+        if a and b and a[0]==b[0] and right[0]==left[0]+1:
+            delta.append(float(np.hypot(a[1]-b[1],a[2]-b[2])))
+            height.append(abs(b[3]))
+    on=[u for _,x,z,u,foot in rows if 0<=u<=1]
+    dist=float(np.hypot(rows[0][1]-rows[-1][1],rows[0][2]-rows[-1][2]))
+    summary[key]=dict(distance=round(dist,2),screen_percent=round(100*(max(on)-min(on)),1) if on else 0,
+                      contact_pairs=len(delta),max_slide=round(max(delta,default=0),5),
+                      max_gap=round(max(height,default=0),5))
+(out/'motion.json').write_text(json.dumps(summary,indent=1)+'\n')

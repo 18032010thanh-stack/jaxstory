@@ -1,5 +1,6 @@
 """Sample poses or render native portrait footage with built-in captions."""
-import sys,subprocess
+import sys,subprocess,json
+import numpy as np
 from pathlib import Path
 from PIL import Image,ImageDraw
 from imageio_ffmpeg import get_ffmpeg_exe
@@ -8,6 +9,7 @@ import engine as e
 import props_cc
 from cast_profile import verify,CAST
 from action import frame
+import travel
 
 def main():
     verify(CAST)
@@ -36,13 +38,28 @@ def main():
         '-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-threads','3','-crf','16','-bf','0','-g','45',
         '-pix_fmt','yuv420p','-video_track_timescale','90000',str(path)]
     proc=subprocess.Popen(ff,stdin=subprocess.PIPE)
+    motion=[]
     with proc.stdin:
         for f in range(a,b):
             row=next(r for r in SHOTS if r['start']<=f<r['end'])
+            travel.poses.clear()
             im=frame(row,f)
+            for role,(m,plant) in travel.poses.items():
+                center=m['body'][:,3]
+                clip=e.VP@center
+                foot=None
+                if plant:
+                    side=plant[0]
+                    leg=m[f'leg{side}']
+                    anchor=leg[:,3]-leg[:,1]
+                    low=leg[1,3]-abs(leg[1,1])-.5*(abs(leg[1,0])+abs(leg[1,2]))
+                    foot=[side,float(anchor[0]),float(anchor[2]),float(low)]
+                motion.append([row['name'],role,f,float(center[0]),float(center[2]),
+                               float(.5+.5*clip[0]/clip[3]),foot])
             assert im.size==(1080,1920) and im.mode=='RGB'
             if f%30==0:print(f,row['name'],flush=True)
             proc.stdin.write(im.tobytes())
     assert proc.wait()==0
+    path.with_suffix('.json').write_text(json.dumps(motion))
     path.with_suffix('.txt').write_text(f'{a} {b}\n')
 if __name__=='__main__':main()
