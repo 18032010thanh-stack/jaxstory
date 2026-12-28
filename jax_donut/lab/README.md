@@ -1,0 +1,22 @@
+# JAX Next · CPU lab
+
+Branch based on viet/diem-v3 at 203def8. The original cast, engine and V3 release stay untouched.
+Run from jax_donut on standard public ubuntu-24.04 GitHub Actions workers only. No paid services.
+
+## Inputs and boundaries
+
+The Blocky skeleton and 30 face images are supplied privately by the owner. Source is Roblox Starter Rigs by Softy and Paribes, HD faces by SoftGB. Do not redistribute these assets, upload a .blend, store a decryption key in Git or include the worker temp folder in artifacts. The rig package is available at https://softgb.gumroad.com/l/robloxstarterrigs.
+
+Each job creates a fresh receiving key and publishes only its public part. After verifying the trusted branch, commit and run, use transfer.py send with the run-part ID, published public key hex and local directory containing both ZIPs. The sender stages only an authenticated encrypted envelope on a temporary lab-inbox branch. Delete the temporary reference after receipt. No addon or script from the ZIP runs. The receiver discards its private key, checks the expected rig digest, and loads the blend with scripts disabled. Re-runs require a new delivery.
+
+## Tests
+
+1. Compare 30 HD textures on the original Jax against mapped V1 expressions. Use fixed frontal camera. Keep the hair mesh, UVs, original body and proportions. Do not move hair to reveal the eyes.
+2. Track the turn, run, loss of balance, palm landing and two-handed lift in a side view. Compare the same motion projected onto rigid limbs and articulated FK. No physics simulation is implied.
+3. Cut the action into a 300-frame 9:16 sequence. Same set, lens, cuts and timing. No audio. Each worker renders both versions sequentially. The five film segments are concatenated without resampling.
+
+Classic uses the existing renderer and cast, with a leg adapter for the asymmetric gait. Next uses the supplied Blocky armature with JAX meshes and new weights. The harness mutes legacy constraints and drivers on the in-memory copies, sets FK poses on the armature and uses native Blender interpolation. The motion script solves the shared grip. It does not stretch the arm bones. Use the contact sheets to review hands, clothing and foot placement.
+
+## Measurement
+
+benchmark.json contains frame wall times for CPU rendering, including pixel retrieval (PNG round trip on Blender). Setup and encoder time are outside the timer. The sum of five segment timers is computational time across parallel runners, not elapsed Actions time. Counts use o200k_base for UTF-8 Python source. Both versions consume the same direction and timing script. Serialized key data is a separate experiment and is not a measure of billed chat tokens.

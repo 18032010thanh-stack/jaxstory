@@ -38,7 +38,7 @@ sc.render.engine='CYCLES'
 sc.cycles.device='CPU'
 sc.cycles.samples=4
 sc.cycles.max_bounces=0
-sc.cycles.use_denoising=True
+sc.cycles.use_denoising=False
 sc.cycles.denoiser='OPENIMAGEDENOISE'
 sc.render.use_persistent_data=True
 sc.render.resolution_percentage=100
@@ -48,12 +48,13 @@ sc.view_settings.look='None'
 sc.view_settings.exposure=0
 sc.render.image_settings.file_format='PNG'
 sc.render.image_settings.color_mode='RGB'
+sc.render.image_settings.compression=10
 sc.render.film_transparent=False
 sc.world=b.data.worlds.new('Sky')
 sc.world.color=(.49,.72,.98)
 def link(o):
  sc.collection.objects.link(o);return o
-sun=b.data.lights.new('Sun','SUN');sun.energy=2.26;sun.angle=.13;sun.color=(1,.937,.84)
+sun=b.data.lights.new('Sun','SUN');sun.energy=2.26;sun.angle=.064;sun.color=(1,.937,.84)
 light=link(b.data.objects.new('Daylight',sun))
 light.rotation_euler=Vector((-.52,.9,.53)).to_track_quat('Z','Y').to_euler()
 cam=link(b.data.objects.new('View',b.data.cameras.new('Lens')))
@@ -73,7 +74,7 @@ def material(c,tex,kind):
  diffuse=new('ShaderNodeBsdfDiffuse');ambient=new('ShaderNodeEmission')
  add=new('ShaderNodeAddShader')
  wire(diffuse.outputs[0],add.inputs[0]);wire(ambient.outputs[0],add.inputs[1]);wire(add.outputs[0],out.inputs[0])
- ambient.inputs['Strength'].default_value=.45
+ ambient.inputs['Strength'].default_value=.41
  tint=new('ShaderNodeRGB');tint.outputs[0].default_value=rgb(c)
  channel=tint.outputs[0]
  if tex:
@@ -185,7 +186,7 @@ def play(f,d,idx,hide=False):
   obj.hide_render=hide
   if group=='Head':obj.matrix_world=T(*(chest@Vector((0,1.5 if not d else 1.60,0))))@headrot.to_3x3().to_4x4()@T(0,-1.5 if not d else -1.60,0)@m
   elif group=='Torso':obj.matrix_world=chest@m
-  else:obj.matrix_world=chest
+  else:obj.matrix_world=base@T(0,1,0)
  rig.matrix_world=base@T(0,-1.993,0)@swap
  head.material_slots[0].material=material('ffd1ac',str(idx)+'.png',3)
 def frame(f,faces,view,w,portrait=False):

@@ -41,7 +41,7 @@ else:
         (tmp/'public.txt').write_text(pub(k).hex())
         print('peer='+pub(k).hex())
     else:
-        run=os.environ['GITHUB_RUN_ID']
+        run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['PART']
         key=Key.from_private_bytes(private.read_bytes())
         private.unlink()
         data=sp.check_output(['git','show','FETCH_HEAD:sealed'])

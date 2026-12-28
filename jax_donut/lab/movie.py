@@ -15,8 +15,8 @@ def chunk(tag,part):
     e.camera((0,4.44,0),2.25,0,1,0,.42)
     rows.append((f'{i+1:02}  '+V1[i],Image.fromarray(e.render()).crop((0,210,540,750))))
    sheet(rows,'Faces-V1.jpg',5,246,246)
- full=part!=0
- first,last=(100*(part-1),100*part) if full else (0,225)
+ full=1<=part<=5
+ first,last=(60*(part-1),60*part) if full else (0,45) if part==0 else (45*(part-5),45*(part-4))
  name=f'{tag}-{part}'
  times=[];proof=[]
  writer=imageio_ffmpeg.write_frames(str(out/(name+'.mp4')),(W,W*16//9),fps=30,codec='libx264',macro_block_size=1,output_params=['-crf','15','-preset','veryfast','-movflags','+faststart'])
