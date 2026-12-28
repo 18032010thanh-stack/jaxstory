@@ -36,6 +36,8 @@ in vec3 P,N,localPos;in vec2 tc;
 uniform vec3 eye,col;
 uniform mat4 light;
 uniform sampler2D tex;
+uniform sampler2D mirrorMap;
+uniform bool reflecting;
 uniform sampler2DShadow sh;
 uniform float kind;
 out vec4 f;
@@ -65,6 +67,7 @@ vec3 skyDay(vec3 r){
  return mix(blue,cloud,mass);
 }
 void main(){
+ if(reflecting && P.y < -1.225)discard;
  vec3 n=normalize(N),v=normalize(eye-P),l=normalize(vec3(-.38,1.,.48));
  vec2 uv=tc;
  if(kind==2.)uv=fract(uv);
@@ -117,7 +120,18 @@ void main(){
   float sheen=.08+.1*(1.-smoothstep(.03,.056,abs(u-.35)))+.07*(1.-smoothstep(.005,.013,abs(u-.45)));
   f=vec4(.75,.9,1.,sheen);return;
  }
- if(kind<0.){
+
+ if(kind==-5.){
+  vec2 surface=vec2(abs(n.x)>.5?P.z:P.x,P.y);
+  float tint=skyNoise(surface*1.4)*.045+hash2(floor(surface*29.))*.042;
+  float course=mod(P.y,.77);
+  float line=1.-smoothstep(.006,.018+fwidth(P.y),course);
+  float eave=mod(7.-P.y,5.);
+  float ao=mix(.71,1.,smoothstep(0.,1.12,eave));
+  c*=ao*(.967+tint-.075*line);
+ }else if(kind==-4.){
+  // Water shading below uses the same light and shadow map as the quay.
+ }else if(kind<0.){
   float grain=fract(sin(dot(floor(P.xz*58.),vec2(27.19,31.11)))*1234.91);
   c+=.036*(grain-.5);
   if(kind==-1.){
@@ -138,6 +152,27 @@ void main(){
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
  shade+=texture(sh,q+vec3(float(i),float(j),0.)*.00029)/9.;
  }
+ if(kind==-4.){
+  vec2 cell=P.xz*vec2(.71,2.65);
+  cell.y+=.24*sin(cell.x*1.7);
+  vec2 id=floor(cell);
+  float k=hash2(id+step(1.,fract(cell.x)+fract(cell.y))*11.);
+  float wave=skyNoise(cell*vec2(.69,1.25))-.5;
+  vec2 screen=gl_FragCoord.xy/vec2(textureSize(mirrorMap,0));
+  vec2 wobble=vec2(.012*wave,.018*wave+.011*(k-.5));
+  vec3 mirror=texture(mirrorMap,clamp(screen+wobble,.002,.998)).rgb;
+  float shore=1.-smoothstep(0.,5.,P.z-16.);
+  vec3 base=mix(vec3(.018,.46,.57),vec3(.09,.79,.73),shore);
+  base*=.92+.15*k+.23*wave;
+  float glancing=pow(1.-abs(v.y),2.);
+  vec3 water=mix(base,mirror,.23+.41*glancing);
+  water*=mix(vec3(.48,.62,.76),vec3(1.),shade);
+  float crest=fract(cell.y+.12*k);
+  float line=smoothstep(.65,.9,hash2(id))*smoothstep(.76,.94,crest);
+  float foam=1.-smoothstep(.02,.17,abs(P.z-16.-.13*wave));
+  water+=vec3(.51,.78,.79)*(.56*line+.38*foam)*(.3+.7*shade);
+  f=vec4(water,1.);return;
+ }
  float h=pow(max(dot(n,normalize(v+l)),0.),44.);
  float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
  vec3 amb=vec3(.45,.51,.64)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
@@ -150,7 +185,7 @@ prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
 dp=ctx.program(vertex_shader='''#version 330
 in vec3 pos;uniform mat4 model,vp;
 void main(){gl_Position=vp*model*vec4(pos,1);}''',fragment_shader='#version 330\nvoid main(){}')
-prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobytes());dp['vp'].write(light.T.tobytes())
+prog['mirrorMap']=2;prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobytes());dp['vp'].write(light.T.tobytes())
 shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
 sf=ctx.framebuffer(depth_attachment=shadow)
 texs={}; meshes={};queue=[]
@@ -199,20 +234,33 @@ def setup(w):
  global W,H,fbo
  W=w;H=w*16//9;fbo=ctx.simple_framebuffer((W,H))
  ctx.enable(gl.DEPTH_TEST)
-def render():
+def render(water_height=None):
  sf.use();sf.clear(depth=1.)
  mod=dp['model']
  for va,m,c,t,k,cast in queue:
   if cast:mod.write(m);va[1].render()
+ if water_height is not None:
+  reflection=ctx.texture((W,H),3)
+  reflection.repeat_x=reflection.repeat_y=False
+  flip=T(0,2*water_height,0)@S(1,-1,1)
+  prog['reflecting'].value=True
+  paint(VP@flip,(flip@np.append(eye,1))[:3],True)
+  reflection.write(fbo.read(components=3,alignment=1),alignment=1)
+  reflection.use(2)
+ prog['reflecting'].value=False
+ paint(VP,eye,False)
+ if water_height is not None:reflection.release()
+ queue.clear()
+ return np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)[::-1].copy()
+def paint(view,position,reflection):
  fbo.use();fbo.clear(.77,.85,.97)
- shadow.use(1);prog['vp'].write(VP.T.tobytes());prog['eye'].value=tuple(eye)
+ shadow.use(1);prog['vp'].write(view.T.tobytes());prog['eye'].value=tuple(position)
  mod=prog['model'];col=prog['col'];kind=prog['kind'];prev=None
  for va,m,c,t,k,cast in sorted(queue,key=lambda a:a[4]==-3):
+  if reflection and k==-4:continue
   if k==-3:
    ctx.enable(gl.BLEND)
    ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
   if t!=prev:texs[t].use(0);prev=t
   mod.write(m);col.value=c;kind.value=k;va[0].render()
  ctx.disable(gl.BLEND)
- queue.clear()
- return np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)[::-1].copy()

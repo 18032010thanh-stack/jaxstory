@@ -64,7 +64,23 @@ def house(m,i):
     palette=[('ffce63','bd4331'),('68c8c0','176783'),('fb9478','983454'),('ffedbe','168278'),('92b2e1','384c94'),('ffc88e','bf3724')]
     wall,trim=palette[i%6];n=[2,3,2,1,2][i%5];top=7+5*n
     def cube(*args):b(m,*args)
-    cube(0,top/2,-3.6,11.95,top,7,wall)
+    box(m@T(0,top/2,-3.6),11.95,top,7,wall,'',-5)
+    # Rounded light is avoided: real stepped trim casts a crisp shadow.
+    for side in (-1,1):
+        cube(side*5.64,top/2,.04,.44,top,.38,white)
+        for level in range(n+1):
+            cube(side*5.65,6.72+level*5,.22,.75,.24,.55,trim)
+        for k in range(4):
+            cube(side*5.59,.49+k*.67,.59,.82,.6,.22,'c68d6a')
+        cube(side*5.95,5.77,-3.51,.28,.33,6.96,trim)
+        for j in range(n):
+            y=7+j*5
+            cube(side*5.98,y,-3.55,.38,.23,7,white)
+            cube(side*6.01,y+2.59,-3.65,.21,3.11,1.95,white)
+            cube(side*6.14,y+2.59,-3.65,.12,2.8,1.72,'2c4559')
+            for k in range(6):
+                cube(side*6.23,y+1.56+k*.42,-3.65,.18,.25,1.73,trim)
+            cube(side*6.19,y+4.23,-3.65,.72,.18,2.34,white)
     cube(0,3,-.01,10.7,5.7,.25,'244150')
     for x in (-3.64,0,3.64):
         cube(x,2.8,.15,3.39,5.1,.17,'36566e')
@@ -81,6 +97,11 @@ def house(m,i):
         cube(0,y,.52,12,.38,2.22,white)
         for x in (-3.45,0,3.45):
             cube(x,y+2.36,.01,2.97,3.96,.32,white)
+            for edge in (-1,1):
+                cube(x+edge*1.4,y+2.36,.28,.18,3.89,.42,white)
+            cube(x,y+4.39,.26,3.21,.18,.86,white)
+            cube(x,y+4.55,.18,3.08,.115,.62,trim)
+            cube(x,y+.47,.35,3.12,.19,.96,white)
             cube(x,y+2.36,.2,2.63,3.63,.09,'214564')
             cube(x,y+3.12,.26,2.44,1.9,.08,'5799bf')
             cube(x,y+2.36,.31,.125,3.72,.11,trim)
@@ -130,7 +151,7 @@ def district():
         box(T(x,y-.38,-16)@Z(4*sin(i)),.61,.74,.04,['f94e43','ffbe26','009982','2285d9'][i%4])
     # Clock at the far end of the market street
     q=T(0,0,-49)
-    b(q,0,16,0,9,16,4,'f4b15c')
+    box(q@T(0,16,0),9,16,4,'f4b15c','',-5)
     for s in (-1,1):
         b(q,s*4,4,0,1.42,8,4,'fde2a1')
         for h in (.55,6.7,7.7):b(q,s*4,h,0,1.87,.49,4.45,'bf4932')
@@ -174,10 +195,12 @@ def fruit():
     plant(q@T(-2.83,0,1.72),1.36)
     plant(q@T(2.93,0,1.6),1.15)
 def quay():
-    b(I,0,-1.4,34,134,.35,45,'169fb0')
+    box(T(0,-1.4,34),134,.35,45,'169fb0','',-4,False)
     b(I,0,-1.03,15,130,2,2,'8a6961')
-    for i in range(490):
-        b(I,rng.uniform(-60,60),-1.21,rng.uniform(16,52),rng.uniform(.4,3),.018,.085,rng.choice(['67c7c9','289eaa','3ab9cd']))
+    for k in range(-22,23):
+        b(I,k*2.8,-.23,15.96,2.77,.43,.36,'caa679')
+        b(I,k*2.8,-.77,15.99,2.77,.6,.23,'70564b')
+        b(I,k*2.8,-1.12,15.99,2.77,.21,.24,'37565a')
     for s in (-1,1):
         for i in range(4):
             house(T(s*(18+i*12),0,14.1),i+(0 if s>0 else 3))
@@ -240,7 +263,7 @@ sheet=Image.new('RGB',(1080,640))
 for i,v in enumerate(views):
     queue.extend(scene);camera(*v)
     print('camera',i,e.eye)
-    im=Image.fromarray(render())
+    im=Image.fromarray(render(water_height=-1.225))
     im.save(out/f'benmay{i+1}.png')
     sheet.paste(im.resize((360,640),Image.Resampling.LANCZOS),(i*360,0))
 sheet.save(out/'cast.jpg',quality=96)
