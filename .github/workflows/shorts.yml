@@ -8,7 +8,7 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 25
     env:
       PART: '1'
     defaults:
@@ -52,6 +52,8 @@ jobs:
       - name: Install CPU renderer
         if: steps.request.outputs.mode != 'check'
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
           pip -q install numpy==1.26.4 scipy==1.14.1 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg
       - name: Receive only private face textures
         if: steps.request.outputs.mode != 'check'
