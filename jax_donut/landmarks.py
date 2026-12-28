@@ -44,7 +44,7 @@ def light_set(place,mode):
         if night:
             for name in town.points:
                 if name.startswith('post'):lamps.append(town.lamp(name,16,(274,158,64)))
-                elif name.startswith('shop'):lamps.append(town.lamp(name,11,(99,53,22)))
+                elif name.startswith('shop') and "/" in name:lamps.append(town.lamp(name,11,(99,53,22)))
                 elif name.startswith('bridge'):lamps.append(town.lamp(name,7,(32,14,4)))
             lamps.extend(town.lamp(k,13,(205,87,28)) for k in ('gate_left','gate_right','fruit_light'))
     else:
@@ -53,6 +53,7 @@ def light_set(place,mode):
             lamps.append(home.lamp('bounce',13,(43,27,18) if place=='living' else (74,48,26)))
             if place=='living':lamps.append(home.lamp('reading',9,(37,20,9)))
         else:lamps.append(home.lamp('window',22,(100,117,136)))
+    if place=='town' and night:assert len(lamps)==23
     lighting(mode,lamps)
     return len(lamps)
 
