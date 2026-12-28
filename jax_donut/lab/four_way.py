@@ -30,6 +30,9 @@ for tag in tags:
         for key in ['ankle_z_error','sole_error','brace_error','grip_error','leg_min_y','rigid_error']:
             values=[x[key] for x in rows if key in x]
             summary[tag][key]=dict(n=len(values),min=min(values),max=max(values))
+        for metric in ('ankle_z_error','sole_error','brace_error','grip_error','rigid_error'):
+            assert summary[tag][metric]['max']<1e-4,(metric,summary[tag][metric])
+        assert summary[tag]['leg_min_y']['min'] > -1e-4
     if tag=='Hybrid':
         splits=[v for p in parts for v in p['components']]
         assert len(splits)==300
@@ -50,7 +53,7 @@ summary['notes']=[
  'CPU frame timer includes pose, mesh transfer and image readback. Cycles uses PNG output, JAX uses RAM. Encoding, QA hashing, tools installation and scheduling excluded.',
  'Five consecutive 60-frame sections. Same machine per section for all three. R6 and Hybrid reuse static town commands. V1 uses the previous renderer as written.',
  'Next and Hybrid poses compare world transforms plus deformed limb vertices rounded to 4 decimals. Timeline compares the ordered camera parameters and expression cues.',
- 'R6 uses six unscaled rigid groups. Ground checks use the supporting edge of nominal limb boxes. Ankle Z measures fore-aft drift during the planted phase, not the whole swing. Grip compares two pairs of palm centres.',
+ 'R6 uses six unscaled rigid groups. Ground checks use the supporting edge of nominal limb boxes. Ankle Z measures fore-aft drift during the planted phase, not the whole swing. Grip compares two pairs of leading palm edges.',
  'R6 consumes the original trajectory and adds an action track specific to the take. V1, Next and Hybrid use the previous action track.',
  'Source counts include comments and whitespace. Shared direction and set are counted separately. Adapters are incremental code, excluding the pre-existing engine, harness, workflows and dependencies. These are not chat billing figures.'
 ]
