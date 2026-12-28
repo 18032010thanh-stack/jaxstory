@@ -60,5 +60,5 @@ def study(new):
 if __name__=='__main__':
  if mode=='preview':
   # Separate processes so the GL capture tables always start clean.
-  for step in ('old','new'):subprocess.run([sys.executable,__file__,step],check=True)
+  for step in ('new','old'):subprocess.run([sys.executable,__file__,step],check=True)
  else:study(mode=='new')
