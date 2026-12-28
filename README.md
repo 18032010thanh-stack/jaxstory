@@ -1,6 +1,10 @@
 # JAX STUDIO · In This Town × Kreelux
 
-Dựng Shorts tiếng Việt bằng JAX R6 Motion và biểu cảm HD.
+**[Tiếp tục từ đây](CONTINUE.md)** · [Chỉ mục tài liệu](docs/README.md) · [Lời giao việc](CODEX_PROMPT.txt)
+
+Chủ dự án đã duyệt tiếp quản. Ưu tiên yêu cầu mới nhất. Không lặp lại báo cáo tiếp quản hoặc kiểm tra năng lực. Bến Mây giữ mặt V1, chỉ ảnh tĩnh. Các mục HD bên dưới dành cho dự án khác.
+
+## Hệ thống HD dùng chung và thử nghiệm trước đây
 
 [Quy trình 5 bước](PIPELINE.md) · [Bảng cảnh mẫu](jax_donut/shorts/example.json) · [30 biểu cảm](jax_donut/shorts/faces.txt) · [Kiểm tra trên Actions](.github/workflows/shorts.yml)
 
