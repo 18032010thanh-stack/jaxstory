@@ -35,3 +35,12 @@ class TestPlan(unittest.TestCase):
             self.a['cast']['jax']['cues'][1] = cue
             with self.subTest(cue=cue), self.assertRaises(ValueError):
                 validate(self.plan)
+
+    def test_rescue(self):
+        del self.a['cast']
+        self.a['rescue_at'] = 162
+        self.assertEqual(validate(self.plan),['ben','dad','jax'])
+        self.assertIn(33,sample_frames(self.plan))
+        self.a['rescue_at'] = 256
+        with self.assertRaises(ValueError):
+            validate(self.plan)

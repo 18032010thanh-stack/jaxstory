@@ -45,6 +45,12 @@ def validate(plan):
         for row in camera:
             require(all(map(math.isfinite, row)) and row[4] > 0 and row[8] > 0
                     and abs(row[6]) < 90, 'camera projection')
+        if 'rescue_at' in shot:
+            offset = shot['rescue_at']
+            require(type(offset) is int and 0 <= offset <= 300-(end-start), 'rescue outside take')
+            require('cast' not in shot, 'rescue owns both actors')
+            cast.update(('jax', 'dad'))
+            continue
         require(shot['cast'], 'empty shot')
         for name, actor in shot['cast'].items():
             require(name in CAST, 'unknown actor')
@@ -68,7 +74,12 @@ def sample_frames(plan):
         a, b = shot['start'], shot['end']
         frames.update((a, (a+b)//2, b-1))
         frames.update(a + key[0] for key in shot['camera'])
-        for actor in shot['cast'].values():
+        if 'rescue_at' in shot:
+            for event in (81, 98, 101, 116, 129, 162, 195, 205, 222):
+                sample = a + event - shot['rescue_at']
+                if a <= sample < b:
+                    frames.add(sample)
+        for actor in shot.get('cast', {}).values():
             frames.update(a + cue[0] for cue in actor['cues'])
     return sorted(frames)
 

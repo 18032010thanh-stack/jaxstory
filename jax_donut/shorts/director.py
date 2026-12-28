@@ -77,11 +77,20 @@ def draw(place, view, players):
     for name, (matrices, face, holding) in players.items():
         r6.draw(name, matrices, face)
         if holding:
-            card = matrices['arm1'] @ e.T(0,-1.04,.13)
-            e.box(card,1.10,.08,.82,'fff4ca')
-            e.box(card @ e.T(0,.048,0),.82,.02,.08,'e04a33')
+            card = matrices['arm1'] @ e.T(0,-1.10,.22) @ e.X(12)
+            e.box(card,1.28,.08,.94,'fff4ca')
+            for side in (-1,1):
+                e.box(card @ e.T(0,side*.048,0),.82,.02,.09,'e04a33')
     e.camera(view[:3], *view[3:])
     return Image.fromarray(e.render())
+
+
+def rescue(frame):
+    from . import r6_take, beat
+    poses, plant = r6_take.choreography(frame)
+    players = {name: (poses[i], beat.expression(frame, i), False)
+               for i, name in enumerate(('jax', 'dad'))}
+    return players, plant
 
 
 class Director:
@@ -92,6 +101,9 @@ class Director:
 
     def frame(self, f):
         shot, local = locate(self.plan, f)
-        players = {name: performance(name, actor, local, shot['end']-shot['start'])
-                   for name, actor in shot['cast'].items()}
+        if 'rescue_at' in shot:
+            players, _ = rescue(shot['rescue_at'] + local)
+        else:
+            players = {name: performance(name, actor, local, shot['end']-shot['start'])
+                       for name, actor in shot['cast'].items()}
         return draw(shot['set'], camera(shot['camera'], local), players)

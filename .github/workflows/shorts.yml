@@ -34,7 +34,7 @@ jobs:
             check|qa|proof|render) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
             *) exit 1 ;;
           esac
-          if [[ "$mode" == proof || "$mode" == render ]]; then
+          if [[ -f shorts/plan.json || "$mode" == proof || "$mode" == render ]]; then
             python -B -m shorts check shorts/plan.json
           fi
       - name: Open single-run HD receiver
