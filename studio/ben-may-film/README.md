@@ -1,6 +1,6 @@
 # Bến Mây · Điểm đổi tiền · Bản hình V1
 
-[Tải MP4 không tiếng](https://github.com/18032010thanh-stack/jaxstory/releases/download/ben-may-52-silent-v1/Ben-May-52-Silent.mp4) · [52 ảnh đã duyệt](../ben-may-52/README.md) · [Nguồn và giấy phép](../../CREDITS.md)
+[Duyệt riêng 14 cảnh V2](qa-v2/README.md) · [Tải MP4 không tiếng](https://github.com/18032010thanh-stack/jaxstory/releases/download/ben-may-52-silent-v1/Ben-May-52-Silent.mp4) · [52 ảnh đã duyệt](../ben-may-52/README.md) · [Nguồn và giấy phép](../../CREDITS.md)
 
 Phim dọc 720 × 1280, H.264, 30 khung hình/giây, dài 2 phút 59 giây. Các chữ trên bài kiểm tra, bảng giá và biển hiệu là chi tiết trong cảnh. Bản này không có lời thu, nhạc, hiệu ứng âm thanh hay phụ đề.
 

@@ -1,0 +1,42 @@
+name: Bến Mây · Bản duyệt chuyển động 14 cảnh V2
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/ben-may-v2-review-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/ben-may-film
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52341576420
+          name: ben-may-motion
+          path: delivery
+      - name: Verify stream, timestamps and SHA-256 against the reviewed render
+        run: |
+          if ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -B studio/ben-may-film/verify_trial.py delivery/Ben-May-14-V2-Silent.mp4 studio/ben-may-film/qa-v2/report.json
+      - name: Publish picture only and check the downloaded file
+        working-directory: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create ben-may-14-v2-review Ben-May-14-V2-Silent.mp4 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'Điểm đổi tiền · Bến Mây · Duyệt 14 cảnh V2 · Không tiếng' \
+            --notes "14 cảnh đã chỉnh, 61 cú máy, 540 × 960, 30 khung hình/giây, 52,97 giây. Bản thử dùng tạo hình V1. Các cảnh giữ nguyên độ dài và được ghép theo thứ tự trong phim. MP4 chỉ có hình, chưa ghép âm thanh hoặc phụ đề. [Nguồn tài nguyên và giấy phép](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CREDITS.md)."
+          gh release download ben-may-14-v2-review --repo "$GITHUB_REPOSITORY" -p Ben-May-14-V2-Silent.mp4 -D verify
+          cmp Ben-May-14-V2-Silent.mp4 verify/Ben-May-14-V2-Silent.mp4
