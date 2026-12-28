@@ -1,0 +1,57 @@
+name: JAX Next lab
+on:
+  push:
+    branches: [viet/jax-next-lab]
+    paths: ['.github/workflows/next.yml', 'jax_donut/lab/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: jax_donut
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare one-time receiver
+        id: init
+        run: |
+          python3 -m venv ../env
+          ../env/bin/pip -q install cryptography
+          ../env/bin/python lab/transfer.py init >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-${{ steps.init.outputs.peer }}
+          path: ${{ runner.temp }}/public.txt
+          retention-days: 1
+      - name: CPU tools
+        run: |
+          source ../env/bin/activate
+          pip -q install numpy==1.26.4 bpy==4.3.0 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg tiktoken
+          python -c "import bpy; print(bpy.app.version)"
+      - name: Receive test assets
+        run: |
+          for i in {1..60}; do
+            if git fetch -q origin "refs/heads/lab-inbox-$GITHUB_RUN_ID"; then
+              ../env/bin/python lab/transfer.py open
+              exit
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Compare
+        run: |
+          source ../env/bin/activate
+          export PYTHONPATH="$PWD"
+          mkdir -p results
+          python lab/bench.py preview > ../lab.log 2>&1 || { tail -45 ../lab.log; exit 1; }
+          grep "^LAB" ../lab.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab
+          path: jax_donut/results/
+          retention-days: 3
