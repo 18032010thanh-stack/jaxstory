@@ -8,3 +8,6 @@ Nhánh sản xuất `studio/viet-story` dùng In This Town cho kể chuyện và
 - Chỉ chạy việc nặng trên GitHub Actions miễn phí của kho công khai. Đọc `proof/summary.txt` trước, xem ảnh điểm cắt, hành động và phản ứng. Không commit tài nguyên HD gốc, khóa, ZIP hoặc ảnh mặt rời. Hệ Việt độc lập với JAX tiếng Anh.
 ## Giao video JAX Shorts Việt
 Mỗi bản MP4 giao cho chủ dự án phải có link tải trực tiếp từ GitHub Release riêng, giữ các phiên bản cũ. Kiểm tra tệp đã tải lên khớp bản gốc trước khi giao. Chỉ gửi link GitHub cho file tải, có thể nhúng GIF xem nhanh ngay trong chat. Không gửi link artifact tạm. Khi đối chiếu, ghép theo hành động và câu thoại để học nhịp kể, góc máy, hướng nhìn và tiếp xúc với đạo cụ.
+
+## Bến Mây
+Không dùng cây tán tròn, kể cả ở hậu cảnh. Dựng cành, lá hoặc mảng tán góc cạnh. Giữ mây trên trời ban ngày và bóng nắng đọc được ở cả phố, tháp và bến. Khi kiểm tra ánh sáng, dùng lại ba máy tĩnh của benmay.py.

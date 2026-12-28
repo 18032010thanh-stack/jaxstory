@@ -44,24 +44,24 @@ float hash2(vec2 p){
  a+=dot(a,a.yzx+33.33);
  return fract((a.x+a.y)*a.z);
 }
-float noise2(vec2 p){
+float skyNoise(vec2 p){
  vec2 u=fract(p),i=floor(p);
  u=u*u*(3.-2.*u);
  return mix(mix(hash2(i),hash2(i+vec2(1,0)),u.x),
             mix(hash2(i+vec2(0,1)),hash2(i+1.),u.x),u.y);
 }
 float weather(vec2 p){
- return .58*noise2(p)+.26*noise2(2.13*p+8.)+.11*noise2(4.4*p)+.05*noise2(9.*p);
+ return .58*skyNoise(p)+.26*skyNoise(2.13*p+8.)+.11*skyNoise(4.4*p)+.05*skyNoise(9.*p);
 }
 vec3 skyDay(vec3 r){
  float y=r.y;
- vec3 blue=mix(vec3(.53,.82,1.),vec3(.02,.35,.86),smoothstep(-.04,.56,y));
- vec2 p=vec2(atan(r.x,-r.z)*5.2,y*10.)+vec2(8.2,13.);
+ vec3 blue=mix(vec3(.53,.82,1.),vec3(.045,.41,.89),smoothstep(-.04,.56,y));
+ vec2 p=vec2(atan(r.x,-r.z)*4.6,y*13.)+vec2(8.2,13.);
  float a=weather(p);
  float base=weather(p+vec2(.06,.32));
- float mass=smoothstep(.475,.535,a)*smoothstep(-.045,.14,y);
+ float mass=smoothstep(.545,.57,a)*smoothstep(-.025,.10,y);
  float sun=smoothstep(.0,.16,a-base);
- vec3 cloud=mix(vec3(.78,.87,.99),vec3(1.,.992,.955),sun);
+ vec3 cloud=mix(vec3(.82,.90,.99),vec3(1.,.992,.955),sun);
  return mix(blue,cloud,mass);
 }
 void main(){
