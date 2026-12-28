@@ -15,7 +15,7 @@ def expression(f,d):
 def camera_at(f,p,q,wide):
  z,y=p[2],p[1]
  if wide:
-  return (0,2.27,1.12,11.9,87,10,0,.57) if f>62 else (0,2.18,z+.88,8.5,65,10,0,.55)
+  return (0,2.27,z+1.18,7.7,79,9,0,.68) if f<92 else (0,2.27,2.0,8.35,82,11,0,.68)
  # cut on head turn, trip, impact, reaching hand and shared laugh
  cuts=[
  [(0,0,3.45,-10.4,4.2,155,7,-3,.52),(24,0,3.56,-10.25,3.43,92,4,0,.49)],

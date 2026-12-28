@@ -5,7 +5,7 @@ from beat import *
 from motion import actors
 import imageio_ffmpeg
 out=Path('results')
-mode=sys.argv[1]
+mode=sys.argv[1] if len(sys.argv)>1 else ''
 W=540
 def log(*args): print('LAB',*args,flush=True)
 def sheet(frames,path,n,w,h):
@@ -26,9 +26,11 @@ def legacy():
   e.camera(view[:3],*view[3:])
   return Image.fromarray(e.render())
  return render
+def key_times():
+ return sorted(set(range(0,300,4))|{10,25,63,75,82,88,93,96,99,101,106,116,128,142,153,165,178,200,218,235,251,268,281,290,299})
 def modern():
  import bridge as b
- for f in sorted(set(range(0,300,4))|{10,25,63,75,82,88,93,96,99,101,106,116,128,142,153,165,178,200,218,235,251,268,281,290,299}):
+ for f in key_times():
   for (r,_,_),a in zip(b.players,actors(f)):b.key(r,a,f)
  for r in list(b.roots)+list(b.roots.values()):
   for c in r.animation_data.action.fcurves:
