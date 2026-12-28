@@ -27,6 +27,9 @@ def load_prop(name):
         texture(key,im.convert('RGB'))
         texs[key].repeat_x=texs[key].repeat_y=True
         geo(key,mesh.vertices-origin,mesh.vertex_normals,uv,mesh.faces)
+        if name!='duck':
+            path=f'decor/{name}/textures/{name}'
+            surface(key,path+'_nor_gl_1k.jpg',path+'_arm_1k.jpg')
         names.append(key)
     return names,high-low
 def place(name,m,height=None,width=None,top=False,tint='ffffff'):
@@ -35,6 +38,8 @@ def place(name,m,height=None,width=None,top=False,tint='ffffff'):
     world=m@S(scale)@T(0,-size[1] if top else 0,0)
     for key in parts:draw(key,world,tint,key)
 def materials():
+    for key in ('linen','wall','parquet','oak'):
+        surface(key,key+'_nor_gl.jpg',key+'_arm.jpg')
     for name in ('linen','wall','parquet'):
         im=Image.open(name+'.jpg').convert('RGB')
         if name!='parquet':

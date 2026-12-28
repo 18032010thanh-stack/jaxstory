@@ -79,7 +79,7 @@ void main(){
  vec4 t=texture(tex,uv);
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
- if(kind==1. && max(abs(P.x),abs(P.z))>64.9){f=vec4(skyDay(-v),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
+ if(kind==1. && max(abs(P.x),abs(P.z))>64.9){f=vec4(night?nightSky(-v):skyDay(-v),1);return;} if(kind==1. && night && emission==4){f=vec4(.085,.15,.32,1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
  if(kind>=4.){
   vec3 ray=reflect(-v,n);
   float k=ray.y+.45*ray.x;
@@ -148,6 +148,8 @@ void main(){
    c*=.84+.16*smoothstep(-3.,-1.9,P.z);
   }
  }
+ vec3 arm=vec3(1.,.79,0.);
+ if(mapped){arm=texture(armMap,uv).rgb;n=normalAt(n,uv);}
  vec3 q=(light*vec4(P+n*.009,1)).xyz*.5+.5;
  float d=dot(n,l);float shade=1.;
  if(all(lessThan(abs(q.xy-.5),vec2(.497)))){
@@ -175,22 +177,13 @@ void main(){
   float line=smoothstep(.65,.9,hash2(id))*smoothstep(.76,.94,crest);
   float foam=1.-smoothstep(.02,.17,abs(P.z-16.-.13*wave));
   water+=vec3(.51,.78,.79)*(.56*line+.38*foam)*(.3+.7*shade);
+  if(night)water=mix(water*vec3(.13,.21,.35),mirror,.56);
   f=vec4(water,1.);return;
  }
- float h=pow(max(dot(n,normalize(v+l)),0.),44.);
- float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
- vec3 amb=vec3(.50,.51,.56)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
- float contact=.84+.16*smoothstep(0.,.68,P.y);
- if(domestic){
-  vec3 toLamp=vec3(5.5-abs(P.x),7.54-P.y,-2.7-P.z);
-  float pool=(.4+.6*max(dot(n,normalize(toLamp)),0.))/(1.+.19*dot(toLamp,toLamp));
-  amb+=vec3(.59,.36,.14)*pool+vec3(.062,.037,.012);
-  if(length(toLamp)<.48)amb+=vec3(.98,.75,.48);
- }
- vec3 rgb=c*(amb+vec3(.72,.624,.46)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
- rgb+=vec3(1.,.95,.87)*h*shade*(kind==0.?.052:.021)+rim*vec3(.044,.055,.067);
- f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.27*smoothstep(25.,98.,length(eye-P))),1);
+ f=vec4(illuminate(c,n,v,l,shade,arm),1.);
 }'''
+from pathlib import Path
+fs=fs.replace('void main(){',Path(__file__).with_name('lighting.glsl').read_text()+'\nvoid main(){')
 prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
 dp=ctx.program(vertex_shader='''#version 330
 in vec3 pos;uniform mat4 model,vp;
@@ -198,6 +191,25 @@ void main(){gl_Position=vp*model*vec4(pos,1);}''',fragment_shader='#version 330\
 prog['mirrorMap']=2;prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobytes());dp['vp'].write(light.T.tobytes())
 shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
 sf=ctx.framebuffer(depth_attachment=shadow)
+prog['normalMap']=3;prog['armMap']=4
+pbr_maps={}
+def surface(key,normal,arm):
+ for suffix,src in [('n',normal),('a',arm)]:
+  name=str(src)
+  if name not in texs:
+   texture(name,Image.open(src).convert('RGB'))
+   texs[name].repeat_x=texs[name].repeat_y=True
+ pbr_maps[key]=(str(normal),str(arm))
+
+def lighting(mode,lights):
+ if mode not in ('day','night') or len(lights)>24:raise ValueError(mode)
+ prog['night'].value=mode=='night'
+ positions=np.zeros((24,4),'f');colors=np.zeros((24,3),'f')
+ for i,(xyz,radius,energy) in enumerate(lights):
+  positions[i]=[*xyz,radius];colors[i]=energy
+ prog['lamps'].write(positions.tobytes());prog['lampColors'].write(colors.tobytes())
+ prog['lampCount'].value=len(lights)
+emissions={rgbcode:i for i,colors in enumerate([[],['69979e','5799bf','214564'],['fff4b0','ffbe41'],['ff482a','f74726','ffb71e'],['97ddff']]) for rgbcode in colors}
 texs={}; meshes={};queue=[]
 def texture(name,img,mips=True):
  img=img.convert('RGBA');t=ctx.texture(img.size,4,img.tobytes())
@@ -277,6 +289,8 @@ def render(water_height=None):
  ao=cv2.resize(cv2.GaussianBlur(occ,(5,5),1.15),(W,H))
  return (image*(1-np.minimum(.32,ao*.056))[:,:,None]).astype('uint8')[::-1].copy()
 def paint(view,position,reflection):
+ glow={rgb(k):val for k,val in emissions.items()}
+ texs[''].use(3);texs[''].use(4)
  fbo.use();fbo.clear(.77,.85,.97)
  shadow.use(1);prog['vp'].write(view.T.tobytes());prog['eye'].value=tuple(position)
  mod=prog['model'];col=prog['col'];kind=prog['kind'];prev=None
@@ -285,6 +299,12 @@ def paint(view,position,reflection):
   if k==-3:
    ctx.enable(gl.BLEND)
    ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
-  if t!=prev:texs[t].use(0);prev=t
+  prog['emission'].value=glow.get(c,0)
+  if t!=prev:
+   texs[t].use(0);prev=t
+   prog['mapped'].value=t in pbr_maps
+   if t in pbr_maps:
+    normal,arm=pbr_maps[t]
+    texs[normal].use(3);texs[arm].use(4)
   mod.write(m);col.value=c;kind.value=k;va[0].render()
  ctx.disable(gl.BLEND)
