@@ -21,3 +21,14 @@ Riêng bộ ảnh tĩnh dùng biểu cảm V1 của art.face theo yêu cầu ch�
 [Kenney Food Kit](https://kenney.nl/assets/food-kit) và [Furniture Kit](https://kenney.nl/assets/furniture-kit) của Kenney, CC0. Dùng các mẫu đồ ăn, đồ dùng và nội thất theo tỉ lệ của JAX.
 
 [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) của Poly Haven, CC0. Điều chỉnh màu đường, sử dụng bản đồ pháp tuyến và AO, độ nhám, kim loại.
+
+## Bến Mây · Thử phương tiện
+Mẫu Sketchfab được giữ nguyên tệp GLB, điều chỉnh tỉ lệ, hướng, vật liệu hiển thị và ánh sáng trong JAX.
+
+- [Taxi](https://sketchfab.com/3d-models/taxi-a15e4d49d68d4b1caa2a357685785ad1) — AnnPiskacov (https://sketchfab.com/AndreaPiskacova) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Low-Poly scooter](https://sketchfab.com/3d-models/low-poly-scooter-a7854d4c90f743baa75e3f4a7a333357) — supakorn.pim (https://sketchfab.com/supakorn.pim) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Low Poly Truck](https://sketchfab.com/3d-models/low-poly-truck-98826ebd44e2492298ac925461509216) — Arifido._ (https://sketchfab.com/Arifido._) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Wooden boat](https://sketchfab.com/3d-models/wooden-boat-3cc6a4a790214c2883860a68a4523752) — Andrii Kryshtop (https://sketchfab.com/Senetin) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Poly Haven, CC0 · [Ghế](https://polyhaven.com/a/painted_wooden_chair_01), [bàn](https://polyhaven.com/a/painted_wooden_table), [kệ đèn](https://polyhaven.com/a/side_table_01).
+Các ảnh xem trước chỉ liên kết đến trang nguồn. [Kenney Car Kit](https://kenney.nl/assets/car-kit) CC0 dùng để đối chiếu.
