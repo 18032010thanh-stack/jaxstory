@@ -1,0 +1,56 @@
+name: Bến Mây · Tới liền · Duyệt cảnh
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/toi-lien-proof.yml', 'studio/toi-lien/action.py', 'studio/toi-lien/story.py', 'studio/toi-lien/render.py']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PART: '1'
+      PYTHONPATH: .
+    defaults:
+      run:
+        working-directory: jax_donut
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jax_donut
+            studio/library/characters
+            studio/ben-may-film
+            studio/toi-lien
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate cast, props and all scene locks
+        run: |
+          (cd .. && python -B -m unittest studio.library.characters.jax.test_motion)
+          python -B cast_profile.py
+          python -B -m unittest shorts.test_plan
+          python -B environment_plan.py
+          python -B asset_gate.py taxi scooter truck boat chair table stand
+          python -B check_builders.py
+          python -B ../studio/toi-lien/story.py
+          git diff --exit-code -- ../studio/toi-lien
+      - name: Install CPU renderer
+        run: |
+          if ! ldconfig -p | grep libEGL.so.1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          fi
+          pip -q install numpy==1.26.4 scipy==1.14.1 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg trimesh==4.6.13
+          python -B fetch_decor.py
+      - name: Check motion and cuts
+        run: |
+          python -B ../studio/toi-lien/render.py proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toi-lien-proof
+          path: jax_donut/picture/
+          retention-days: 3
+          if-no-files-found: error
