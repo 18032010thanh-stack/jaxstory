@@ -2,6 +2,7 @@
 from stage import *
 import engine as e
 import random, csv
+rng=random.Random(24)
 @lru_cache(None)
 def font(n):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
