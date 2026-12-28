@@ -17,6 +17,6 @@ def audit(f,state):
     if 98<=f<=129:
         result['brace_error']=max(abs(float(min((j['arm'+str(i)]@corners)[1]))) for i in range(2))
     if 162<=f<=205:
-        result['grip_error']=max(float(np.linalg.norm((j[f'arm{i}']-d[f'arm{1-i}'])@[0,-1,0,1])) for i in range(2))
+        result['grip_error']=max(float(np.linalg.norm(j[f'arm{i}']@[0,-1,.5,1]-d[f'arm{1-i}']@[0,-1,.49,1])) for i in range(2))
     result['leg_min_y']=float(min(min((c['leg'+str(i)]@corners)[1]) for c in (j,d) for i in (0,1)))
     return result

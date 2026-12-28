@@ -101,17 +101,21 @@ def brace(z,h,pitch,head,extra=0):
     return Pose(z,h,pitch,head=head,arms=(angle,angle),legs=(-foot,-foot-extra))
 
 def assist(j,d,w):
-    """Bring the two palm planes into contact without changing bone lengths."""
+    """Lower the hands between the two shoulders. Match the front palm edges."""
     if w<=0:return None
     def joint(p,side):
         return p.z+side*1.58*sin(radians(p.pitch)),p.height+1.58*cos(radians(p.pitch))
     z1,y1=joint(j,1);z2,y2=joint(d,-1)
-    length=2*1.58
-    dz=(length**2-(y2-y1)**2)**.5
-    d.z+=w*(z1+dz-z2)
-    angle=degrees(atan2(dz,y1-y2))
-    j.arms=tuple(mix(a,angle,w) for a in j.arms)
-    d.arms=tuple(mix(a,180-angle,w) for a in d.arms)
+    level=min(y1,y2)-.54
+    def edge(y,r):
+        dy=y-level
+        dz=(1.58**2+r**2-dy**2)**.5
+        return dz,degrees(atan2(dz,dy)-atan2(r,1.58))
+    jz,ja=edge(y1,.5)
+    dz,da=edge(y2,.49)
+    d.z+=w*(z1+jz+dz-z2)
+    j.arms=tuple(mix(a,ja,w) for a in j.arms)
+    d.arms=tuple(mix(a,da,w) for a in d.arms)
     return w
 
 @lru_cache(None)
@@ -158,6 +162,7 @@ def setup(width,choreography,expression):
 def run_turn(f,a,weight_run,origin,step):
     x,y,z,yaw,pitch,turn,nod,roll=a[:8]
     z-=sin(radians(pitch))*cos(radians(yaw))
+    yaw*=1-weight(f,25,34)
     legs,h,lift,s,plant=stride(z,origin,step,weight_run)
     swing=weight_run*sin((z-origin)/step*pi-.38)
     lead=sin(pi*min(1,max(0,(f-2)/23)))
@@ -187,3 +192,14 @@ def settle(f,p,begin):
     p.shift=.035*breath
     p.arms=(p.arms[0]+3*breath,p.arms[1]-3*breath)
     return p
+
+
+def ground_limit(m):
+    # During a rotation blend the bottom corners sweep an arc below the
+    # interpolated endpoints. Raise the full actor, preserving all joint offsets.
+    def lowest(t):
+        return t[1,3]-abs(t[1,1])-.5*(abs(t[1,0])+abs(t[1,2]))
+    correction=-min(0,lowest(m['leg0']),lowest(m['leg1']))
+    if correction:
+        for t in m.values():t[1,3]+=correction
+    return m
