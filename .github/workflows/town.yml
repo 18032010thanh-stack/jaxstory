@@ -4,7 +4,6 @@ on:
     branches: [studio/viet-story]
     paths:
       - jax_donut/town/**
-      - .github/workflows/town.yml
 permissions:
   contents: read
 jobs:
