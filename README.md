@@ -1,5 +1,7 @@
 # Jax Studio
 
+**Continue the active Vietnamese project at [CONTINUE.md](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) on `viet/ben-may-assets`.** The owner has approved takeover. Skip the seven-part report, capability tests and a full reread. Use only the context needed for the next request. This branch covers the English episode series.
+
 **[Five production gates](studio/automation/PIPELINE.md)** · [Owner decisions and EP05 V1](OWNER_DECISIONS.md) · [Project handoff](HANDOFF.md) · [Codex prompt](CODEX_PROMPT.txt) · [Project instructions](AGENTS.md)
 
 Short, dialogue-free 3D stories about subscribers. [Series decisions](studio/series.json) · [EP01](studio/episodes/ep01.json) · [EP02](studio/episodes/ep02.json) · [EP03](studio/episodes/ep03.json) · [Production history](studio/history) · [Visual fixes](studio/history/quality.md)

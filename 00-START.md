@@ -1,10 +1,10 @@
 # JAX STUDIO · Start here
 
-Copy [CODEX_PROMPT.txt](CODEX_PROMPT.txt) into the next Codex session. The prompt is in Vietnamese for the owner. Begin with the [entry point on main](https://github.com/18032010thanh-stack/jaxstory/blob/main/START_HERE.md) and [TAKEOVER.md](TAKEOVER.md). Verify the current [studio branch](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series) before relying on a snapshot. The first response is a seven-part read-only report in Vietnamese. Wait for explicit approval.
+**Continue the active Vietnamese project at [CONTINUE.md](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) on `viet/ben-may-assets`.** The owner has approved takeover. Skip the seven-part report, capability tests and a full reread. Use only the context needed for the next request. This branch covers the English episode series.
 
 ## Handoff status
 
-Start in read-only mode. The [owner decisions](OWNER_DECISIONS.md), [series record](studio/series.json) and [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) govern new work. Verify newer decisions before using this snapshot.
+For English episode work only, consult relevant records as needed. The [owner decisions](OWNER_DECISIONS.md), [series record](studio/series.json) and [JAX STUDIO skill](.agents/skills/jax-studio/SKILL.md) govern new work. Verify newer decisions before using this snapshot.
 
 - EP08–16 V1 were rejected. Keep the records for diagnosis. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut.
 - Check the five gates and the actual ledger. The archive is complete. Never push a stale build to render/studio.
