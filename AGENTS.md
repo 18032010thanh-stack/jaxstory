@@ -1,7 +1,10 @@
-# JAX Shorts / InThisTown • Vietnamese branch
+# JAX STUDIO · Shorts Việt
 
-Start with `python jax_donut/cast_profile.py jax ben rosa` using only the requested names. Read the relevant shot and asset entry only. For normal QA, read views/summary.txt first, then inspect the changed action and its reaction. Open full logs or extra frames for failures or unresolved visual issues.
+Nhánh sản xuất `studio/viet-story` dùng In This Town cho kể chuyện và dựng cảnh, Kreelux cho bảng cú máy và kiểm tra. Dùng `python -B jax_donut/cast_profile.py jax ben` với đúng vai cần đọc. Xem [hệ thống 5 bước](PIPELINE.md) và [mẫu hai cú máy](jax_donut/shorts/example.json). Chỉ mở đoạn cần sửa và phản ứng liền sau.
 
-Use cast_profile.actor with classic V1. Ben is k, the teacher in Viên bi is Rosa. Reuse locations.py before requesting another image. Keep original fast Vietnamese narration, two sentences maximum per scene. Stage interactions with another actor or a small prop. Use simple low-poly game walls, physical ground, contact shadows and safe camera framing. Check the composite visually against the owner's video references.
-
-Heavy jobs use free standard public GitHub Actions. The 16s Viên bi study covers scenes 1–4 only. Action workflows are separate from the main English JAX series.
+- Mặc định mới là JAX R6 Motion, 30 biểu cảm HD theo câu thoại, 30 fps, dọc 9:16. Giữ tóc, trang phục, tỉ lệ và UV gốc kể cả khi tóc che mắt. Ben là k, cô giáo Rosa là m. Không dùng nhân vật Hẻm. V1 qua `cast_profile.actor` chỉ để tái tạo bản cũ hoặc dựng hình học gốc. Thiếu HD phải báo lỗi.
+- Dùng lại hành động trong `shorts/director.py`, `shorts/r6.py` và địa điểm trong `locations.py`, `shorts/street.py`. Bài Jax ngã và bố đỡ nằm ở `shorts/r6_take.py`. Hybrid trên `viet/jax-hybrid-lab` dành cho thử riêng khi thực sự cần gập khuỷu hoặc gối. Không tự đổi rig giữa các cú máy.
+- Không sửa hoặc rút ngắn kịch bản, mốc dựng, tiếng đã khóa. Tối đa hai câu mỗi cảnh, kể tự nhiên, có hành động và phản ứng. Tương tác với nhân vật hoặc đạo cụ nhỏ. Dùng phông low-poly, sàn 3D riêng, bóng tiếp xúc, camera không vượt phông.
+- Chỉ chạy việc nặng trên GitHub Actions miễn phí của kho công khai. Đọc `proof/summary.txt` trước, xem ảnh điểm cắt, hành động và phản ứng. Không commit tài nguyên HD gốc, khóa, ZIP hoặc ảnh mặt rời. Hệ Việt độc lập với JAX tiếng Anh.
+## Giao video JAX Shorts Việt
+Mỗi bản MP4 giao cho chủ dự án phải có link tải trực tiếp từ GitHub Release riêng, giữ các phiên bản cũ. Kiểm tra tệp đã tải lên khớp bản gốc trước khi giao. Chỉ gửi link GitHub cho file tải, có thể nhúng GIF xem nhanh ngay trong chat. Không gửi link artifact tạm. Khi đối chiếu, ghép theo hành động và câu thoại để học nhịp kể, góc máy, hướng nhìn và tiếp xúc với đạo cụ.
