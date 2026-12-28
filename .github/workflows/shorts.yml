@@ -1,0 +1,82 @@
+name: JAX Shorts • In This Town + Kreelux
+on:
+  push:
+    branches: [studio/viet-story, 'viet/shorts-*']
+    paths: ['jax_donut/shorts/**', 'jax_donut/cast_profile.py', '.github/workflows/shorts.yml']
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      PART: '1'
+    defaults:
+      run:
+        working-directory: jax_donut
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify roster, timing and negative controls
+        run: |
+          python -B cast_profile.py
+          python -B -m unittest -v shorts.test_plan
+          python -B -m shorts check shorts/example.json
+      - name: Read render request
+        id: request
+        run: |
+          mode=$(cat shorts/REQUEST)
+          case "$mode" in
+            check|qa|proof|render) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$mode" == proof || "$mode" == render ]]; then
+            python -B -m shorts check shorts/plan.json
+          fi
+      - name: Open single-run HD receiver
+        if: steps.request.outputs.mode != 'check'
+        id: init
+        run: |
+          pip -q install cryptography
+          python shorts/transfer.py init >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode != 'check'
+        with:
+          name: public-1-${{ steps.init.outputs.peer }}
+          path: ${{ runner.temp }}/public.txt
+          retention-days: 1
+      - name: Install CPU renderer
+        if: steps.request.outputs.mode != 'check'
+        run: |
+          pip -q install numpy==1.26.4 scipy==1.14.1 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg
+      - name: Receive only private face textures
+        if: steps.request.outputs.mode != 'check'
+        run: |
+          for i in {1..60}; do
+            if git fetch -q origin "refs/heads/lab-inbox-$GITHUB_RUN_ID-$PART" 2>/dev/null; then
+              python shorts/transfer.py open
+              exit
+            fi
+            sleep 5
+          done
+          echo 'No HD input. Refusing to replace HD with V1.'
+          exit 1
+      - name: Check seven actors and 300 motion frames
+        if: steps.request.outputs.mode != 'check'
+        run: python -B -m shorts.qa
+      - name: Render requested plan
+        if: steps.request.outputs.mode == 'proof' || steps.request.outputs.mode == 'render'
+        env:
+          MODE: ${{ steps.request.outputs.mode }}
+        run: python -B -m shorts "$MODE" shorts/plan.json --out proof/frames
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode != 'check'
+        with:
+          name: shorts-proof
+          path: jax_donut/proof/
+          if-no-files-found: error
+          retention-days: 3

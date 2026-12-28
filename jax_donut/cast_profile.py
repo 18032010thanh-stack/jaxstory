@@ -50,6 +50,7 @@ if __name__ == '__main__':
         if name not in CAST:
             parser.error(f'Unknown cast member {name}. Available: {", ".join(CAST)}')
     verify(names)
-    print('JAX Shorts / InThisTown | V1 | ' + ', '.join(f'{name}={CAST[name][0]}' for name in names))
-    print('Faces:', *EXPRESSIONS)
+    from shorts import FACES
+    print('JAX Shorts / InThisTown | R6 HD | ' + ', '.join(f'{name}={CAST[name][0]}' for name in names))
+    print('HD:', len(FACES), '| shorts/faces.txt | legacy V1 via cast_profile.actor')
     print('school-ai.png: board_wall, canteen, corridor, windows | 2 sentences/scene | 3D actors, props, floor')
