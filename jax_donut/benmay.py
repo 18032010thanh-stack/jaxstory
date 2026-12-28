@@ -123,6 +123,15 @@ def house(m,i):
     if i%2:
         cyl(m@T(2,top+1.67,-2),1.98,3,1.98,'91a6bd')
         for h in (1,2,3):cyl(m@T(2,top+h,-2),2.08,.12,2.08,'536781')
+def bench(m):
+    for side in (-1,1):
+        box(m@T(side*1.82,.58,0),.23,1.16,1.37,dark)
+        box(m@T(side*1.82,1.68,-.59),.17,1.64,.15,dark)
+    for i in range(4):
+        box(m@T(0,1.19,.54-.36*i),4.65,.14,.33,'ebbb85','oak',2)
+    for i in range(3):
+        box(m@T(0,1.65+i*.35,-.51),4.65,.3,.12,'e9ac76','oak',2)
+    plant(m@T(3,0,0),1.38)
 def district():
     sky=Image.new('RGB',(4,512));p=ImageDraw.Draw(sky)
     for j,c in enumerate(np.linspace((16,96,242),(201,245,255),512)):p.line((0,j,4,j),tuple(map(int,c)))
@@ -137,6 +146,8 @@ def district():
         b(I,6.04*s,.01,-16,.12,.018,64,'fff5b4')
         for i in range(6):house(T(12*s,0,8-i*12)@Y(-90*s),i+(1 if s==1 else 3))
         for z in (-40,-24,-15,6):tree(7.75*s,z)
+        for z in (-30,-20):
+            bench(T(s*8,.23,z)@Y(-90*s))
         for z in (-35,-15,5):
             b(I,s*8.4,5.1,z,.25,10.2,.28,dark)
             b(I,s*8.4,9.7,z,2.7,.16,.19,dark)

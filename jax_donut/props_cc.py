@@ -21,6 +21,9 @@ def load_prop(name):
         if im is None:
             if name=="wall_clock" or material.alphaMode=="BLEND":continue
             im=Image.new("RGB",(8,8),tuple(material.main_color[:3]))
+        if name=='sofa_02':
+            from PIL import ImageOps
+            im=ImageOps.colorize(ImageOps.autocontrast(im.convert('L'),cutoff=2),'#133135','#77b6a9')
         texture(key,im.convert('RGB'))
         texs[key].repeat_x=texs[key].repeat_y=True
         geo(key,mesh.vertices-origin,mesh.vertex_normals,uv,mesh.faces)

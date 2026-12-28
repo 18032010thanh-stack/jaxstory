@@ -2,9 +2,9 @@
 from score_action import *
 
 def counter(color='7c4736',h=2.4,z=2.33,w=10):
-    box(T(0,h/2,z),w,h,1.4,'dfae82','oak',2)
+    box(T(0,h/2,z),w,h,1.4,'ffedd2','wood',2)
     for x in range(-4,5):
-        box(T(x,h*.48,z+.704),.93,h*.87,.026,'e8ba8d','oak',2)
+        box(T(x,h*.48,z+.704),.93,h*.87,.026,'ffe5c2','wood',2)
     place('wicker_basket_01',T(-w*.41,h+.1,z),width=1.48)
     block(0,h,z,w+.1,.18,1.59,'fff6d9')
     for x in range(-4,5):

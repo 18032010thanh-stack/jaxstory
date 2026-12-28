@@ -95,7 +95,7 @@ def school(clear=False,overhead=False):
    if x==0 and (clear or z==7.2):continue
    desk(x,z);chair(x,z-2)
  for x in [-5.8,5.8]:desk(x,-2.55)
-def room(home,overhead=False):
+def room(home,overhead=False,fan=True):
  for j in range(7):box(T(0,-.09,j*3.6-5.2),25,.18,3.6,'fff1dc','parquet',-6,False)
  box(T(0,5,-5.7),25,11,.37,'fff0db' if not home else 'fff2dd','wall',-7,False)
  box(T(0,1.77,-5.46),25,3.56,.18,'68b6b4' if not home else 'bb8561','oak',2,False)
@@ -113,7 +113,7 @@ def room(home,overhead=False):
   box(T(0,y,-5.28),22,h,w,'f4c993','oak',2,False)
  for x in range(-10,11):
   box(T(x,1.79,-5.31),.058,3.32,.09,'945634','oak',2,False)
- place('ceiling_fan',T(0,9.73,-1.8),width=5.25,top=True)
+ if fan:place('ceiling_fan',T(0,9.73,-1.8),width=5.25,top=True)
  for x in (-5.5,5.5):
   place('modern_ceiling_lamp_01',T(x,9.7,-2.7),height=2.25,top=True)
   cyl(T(x,7.43,-2.7),.64,.07,.64,'fff4b0')

@@ -458,6 +458,11 @@ def night_street():
     for x in (-12,0,12):facade(T(x,0,-45),x//12+3)
     for side in (-1,1):
         for k in range(4):facade(T(side*10.5,0,-k*12)@Y(-side*90),2*k+side)
+        for z in (-15,-31):
+            bm.bench(T(7.56*side,.04,z)@Y(-90*side))
+            cyl(T(6.81*side,3.52,z+3.85),.21,7,.21,'263541')
+            cyl(T(6.81*side,7.7,z+3.85),.83,1.42,.83,'ffda7d')
+            cyl(T(6.81*side,8.48,z+3.85),1.14,.2,1.14,'133648')
         for z in (-8,-25,-38):bm.tree(side*7.1,z)
     for z in (-9,-23):
         block(0,8.98,z,22,.08,.08,'1b3046')

@@ -90,6 +90,11 @@ def bathroom():
     block(0,5,-4.1,23,13,.2,'78c6d8')
     for j in range(-8,9):block(j*1.4,5,-3.98,.03,12,.04,'c8e5e9')
     for j in range(9):block(0,j*1.4,-3.98,23,.03,.04,'c8e5e9')
+    for s in (-1,1):block(s*1.01,3.47,-3.8,.15,.22,.47,'dedede')
+    cyl(T(0,3.47,-3.51)@Z(90),.11,2.5,.11,'dfeced')
+    box(T(-.16,2.55,-3.41),1.37,1.91,.14,'ffe6a0','linen',-8)
+    for y in (1.78,1.97):block(-.16,y,-3.33,1.36,.06,.025,'e08c4c')
+    place('wicker_basket_01',T(-3.37,0,-2.74),width=2.27)
     block(-2.3,5.11,-3.49,4,.21,.87,'f7feff')
     for j,c in enumerate(('db426c','ffb536','3079c0')):
         cyl(T(-3.37+.89*j,5.78,-3.48),.56,1.16,.56,c)

@@ -37,7 +37,7 @@ uniform vec3 eye,col;
 uniform mat4 light;
 uniform sampler2D tex;
 uniform sampler2D mirrorMap;
-uniform bool reflecting;
+uniform bool reflecting, domestic;
 uniform sampler2DShadow sh;
 uniform float kind;
 out vec4 f;
@@ -181,6 +181,12 @@ void main(){
  float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
  vec3 amb=vec3(.50,.51,.56)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
  float contact=.84+.16*smoothstep(0.,.68,P.y);
+ if(domestic){
+  vec3 toLamp=vec3(5.5-abs(P.x),7.54-P.y,-2.7-P.z);
+  float pool=(.4+.6*max(dot(n,normalize(toLamp)),0.))/(1.+.19*dot(toLamp,toLamp));
+  amb+=vec3(.59,.36,.14)*pool+vec3(.062,.037,.012);
+  if(length(toLamp)<.48)amb+=vec3(.98,.75,.48);
+ }
  vec3 rgb=c*(amb+vec3(.72,.624,.46)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
  rgb+=vec3(1.,.95,.87)*h*shade*(kind==0.?.052:.021)+rim*vec3(.044,.055,.067);
  f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.27*smoothstep(25.,98.,length(eye-P))),1);
@@ -239,6 +245,7 @@ def setup(w):
  W=w;H=w*16//9;zbuf=ctx.depth_texture((W,H));fbo=ctx.framebuffer([ctx.texture((W,H),3)],zbuf)
  ctx.enable(gl.DEPTH_TEST)
 def render(water_height=None):
+ prog['domestic'].value=any(t.startswith('cc-modern_ceiling_lamp') for _,_,_,t,_,_ in queue)
  sf.use();sf.clear(depth=1.)
  mod=dp['model']
  for va,m,c,t,k,cast in queue:

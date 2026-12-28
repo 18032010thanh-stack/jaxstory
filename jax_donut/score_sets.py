@@ -90,12 +90,15 @@ def outlet(style):
     for i in (-2,-1,0,1,2):house(T(12*i,0,-8.6),i+1)
     for x in (-7.6,7.6):
         bm.plant(T(x,0,-1.5),2.4)
-    for x in (-4,4):
-        cyl(T(x,6.3,-3.9),.76,1.22,.76,'ee4e22')
-        cyl(T(x,5.6,-3.9),.09,.42,.09,'ffb72a')
+    for x in (-5.47,5.47):
+        cyl(T(x,5.04,-3.09),.76,1.22,.76,'ee4e22')
+        cyl(T(x,4.34,-3.09),.09,.42,.09,'ffb72a')
     box(T(0,3.5,-5.72),12.42,7,.6,'ffe7bd','wall',-7)
     for x in (-4.96,4.96):
         box(T(x,6.57,-5.12),1.75,.19,.58,'e5b375','oak',2)
+    if style!='tea':
+        box(T(0,3.18,-4.87),2.4,.2,1.1,'f2b874','oak',2)
+        place('vintage_electric_kettle' if style=='pho' else 'wicker_basket_01',T(0,3.29,-4.78),width=1.67)
     if style=='tea':
         box(T(-4.27,4.27,-4.79),2.56,.18,1.24,'dea46a','oak',2)
         place('vintage_electric_kettle',T(-4.3,4.37,-4.79),1.35)
@@ -130,14 +133,14 @@ def outlet(style):
         if style=='pho':kit('pot',T(-1.3,0,-3.6)@S(4.5))
 
 def home(style):
-    room(True)
+    room(True,fan=style not in ('hair','class'))
     for side in (-1,1):
         block(9.6*side,4.82,-5.11,.34,9.64,.48,'8a5135')
         block(side*10.53,2.01,0,.38,.18,22,'f1ce93')
         bm.plant(T(side*8.8,0,-3.6),1.64)
     block(0,9.01,-5.18,22,.32,.52,'aa6438')
     if style=='dine':
-        bm.printboard(T(-6.93,5.97,-4.87),3.3,1.24,['BẾN MÂY'],'186863','ffefbb')
+        bm.printboard(T(-7.45,6.95,-4.87),3.3,1.24,['BẾN MÂY'],'186863','ffefbb')
     schoolday=style=='class'
     if schoolday:
         block(0,2,-5.19,21,4,.28,'71caaa',False)
@@ -182,6 +185,13 @@ def home(style):
                 x=s*(5.11+j*.54)
                 cyl(T(x,2.31,-4.03),.4,.83,.4,col)
                 cyl(T(x,2.83,-4.03),.19,.23,.19,'fff1da')
+            q=T(5.62*s,0,-1.64)@Y(165*s)
+            cyl(q@T(0,.16,0),2.02,.31,2.02,'454454')
+            cyl(q@T(0,.93,0),.48,1.35,.48,'9ca3b2')
+            box(q@T(0,1.68,0),2.39,.47,2.09,'862b38','linen',-8)
+            box(q@T(0,2.68,-.93)@X(-9),2.39,1.96,.43,'b24449','linen',-8)
+            for a in (-1,1):
+                box(q@T(1.16*a,2.16,0),.21,.83,1.91,'392c34')
             for y in (2.5,3.7,4.9,6.1):
                 ball(T(7*s,y,-4.28),.35,.35,.35,'fff6bd')
         sign(T(0,7.97,-4.23),8.4,1,'HỚT TÓC BÌNH DÂN','214183')
@@ -190,6 +200,7 @@ def home(style):
         ground('f3dcb7')
         for j in range(2):
             kit('bookcaseOpen',T(2.19+j*3.28,.05,-3.36)@S(8))
+            place('pot_enamel_01' if j else 'wicker_basket_01',T(3.78+j*3.28,2.21,-3.47),width=1.85)
             for k in range(3):
                 kit('bowl',T(2.75+j*3.28+k,4.56,-3.53)@S(1.62))
         box(T(-4.67,2.1,-4.23),7.5,4.2,1.88,'cf936b','oak',2)
@@ -214,6 +225,8 @@ def home(style):
         sign(T(s*2.74,5.84,-5.16),3.08,2.05,'BẰNG KHEN','fff6de','c22a22')
     place('wall_clock',T(0,5.21,-5.31),1.91)
     place('sofa_02',T(0,0,-2.59),width=9)
+    for side in (-1,1):
+        box(T(side*2.94,2.34,-2.42)@Z(side*-12)@X(-13),1.35,1.42,.53,'ffad51' if side==1 else 'fbecd2','linen',-8)
     rug(T(0,.02,2)@S(.76,1,.64))
 
 def campus(day):
@@ -233,6 +246,7 @@ def campus(day):
             for k in range(-18,19):box(q@T(k,.99,3.62),.14,1.98,.14,'205a7f')
     sign(T(0,8.56,-6.12),12.8,1.52,'TRƯỜNG TRUNG HỌC' if day else 'TRUNG TÂM BỔ TÚC')
     for s in [-1,1]:
+        bm.bench(T(s*5.08,0,-5.42))
         tree(s*9,-3,1.25 if day else .79)
         block(s*7.2,2.52,-3.4,1.46,5,1.42,'edc26b')
         for j in range(8):block(s*(7+j*.71),2.22,-3.4,.13,4.5,.16,'155869')
