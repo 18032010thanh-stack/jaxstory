@@ -1,0 +1,49 @@
+name: Three-way JAX comparison
+on:
+  push:
+    branches: [viet/jax-hybrid-lab]
+    paths: ['.github/workflows/hybrid-report.yml', 'jax_donut/lab/three_way.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RUN: 52245897895
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check input render commit and status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..48}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.status')
+            if [[ "$state" == completed ]]; then break; fi
+            sleep 8
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .conclusion)" = success
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha)
+          git fetch origin "$sha"
+          git diff --exit-code "$sha" HEAD -- jax_donut/lab/beat.py jax_donut/lab/motion.py jax_donut/lab/bridge.py jax_donut/lab/legacy.py jax_donut/lab/hybrid.py jax_donut/lab/town.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RUN }}
+          pattern: lab-*
+          merge-multiple: true
+          path: jax_donut/results
+      - working-directory: jax_donut
+        run: |
+          python3 -m venv ../env
+          source ../env/bin/activate
+          pip install -q tiktoken pillow imageio-ffmpeg
+          python lab/three_way.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trio
+          path: jax_donut/publish/
+          retention-days: 3
