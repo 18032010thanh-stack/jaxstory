@@ -4,6 +4,43 @@ import town3 as t, takes as a, feature_stage as v, landmarks as lights, episode5
 from takes import T,Y,X,Z,S,V,step,arm,palm,aim,perform,star,sin,pi,block,label,box,ball
 from cuts_v2 import CAM,spans,base
 from timing import TIMES
+from contextlib import contextmanager
+
+@contextmanager
+def stage_cue(module, name, replacement):
+    old=getattr(module,name)
+    setattr(module,name,replacement)
+    try:
+        yield
+    finally:
+        setattr(module,name,old)
+
+def table_reaction(i,n):
+    def seated(name,x,z,angle,moods,time,u,**kw):
+        if name=='jax':
+            if i==21:
+                kw['down']=9-14*step(n,71,89)
+                kw['look']=20*step(n,78,98)
+                moods='happy' if n<51 else 'wow' if n<85 else 'sad'
+            else:
+                kw['down']=11-19*step(n,79,96)
+                kw['look']=17*step(n,77,100)
+                moods='smile' if n<88 else 'happy'
+        return star(name,x,z,angle,moods,time,u,**kw)
+    with stage_cue(v,'star',seated):
+        v.story(i,n/30,n/(124 if i==21 else 108),51/124 if i==21 else 40/108)
+
+def drink(n):
+    # Withdraw the cup by moving the arm, keeping both grip and straw on it.
+    beat=np.interp(n,[0,19,36,42,59],[122,143,163,174,199])
+    def withdraw(m,s,ang,swivel=0):
+        if s==1 and m[0,3]>0:
+            swivel+=28*step(beat,169,182)
+            ang-=9*step(beat,170,187)
+        return arm(m,s,ang,swivel)
+    with stage_cue(a,'arm',withdraw):
+        a.boba(beat)
+
 
 def point_to_kitchen(n):
     t.home('rest');t.meal(6,False)
@@ -58,7 +95,10 @@ def suspect(n):
     if 16<=n<36:
         v.story(22,1.62+(n-16)/30,.73,.52)
         return 'living','night'
-    if 36<=n<70:
+    if 55<=n<70:
+        v.story(32,.28+(n-55)/30,.12+.012*(n-55),.45)
+        return 'study','night'
+    if 36<=n<55:
         v.report('6 VĂN essay',.37+.24*step(n,36,69),True)
         return 'study','day'
     t.street()
@@ -71,7 +111,7 @@ def corner(n):
     block(4.72,4.64,-1.12,.4,9.25,8.3,'ebdfae')
     label(T(2.77,4.53,-4.45),4.47,2.18,'NỘI QUY|GIỮ TRẬT TỰ','fff4c9','204c73',103)
     peek=step(n,35,60)-step(n,78,98)
-    star('dad',2.25,-2.47,150+70*peek,'sad panic',n/30,n/100,look=44*peek,down=12-9*peek,fold=True)
+    star('dad',2.25,-2.47,150+117*peek,'sad panic',n/30,n/100,look=52*peek,down=12-9*peek,fold=True)
     m=T(-2.23,3.02,-1.32)@Y(32)
     perform('rosa',m,n,'cool' if n<78 else 'wow',24,3,
             (arm(m,-1,13),arm(m,1,49+48*step(n,1,18)-32*step(n,68,80)+34*step(n,80,90),69)),2)
@@ -107,12 +147,11 @@ def draw(i,n,f):
     elif i==13 and n>=61:
         time_passes(n);place='town'
     elif i==18:pen(n);place='town'
-    elif i==21:v.story(21,n/30,n/124,51/124)
+    elif i in (21,45):table_reaction(i,n)
     elif i==24:a.boba(np.interp(n,[0,24,49,81,111,112,141],[0,22,46,79,110,201,252]))
-    elif i==25 and n<60:a.boba(np.interp(n,[0,19,36,42,59],[122,143,163,174,199]))
+    elif i==25 and n<60:drink(n)
     elif i==29:place,mode=suspect(n)
     elif i==33:corner(n)
-    elif i==45:v.story(45,n/30,n/108,40/108)
     elif i==50 and n<35:reveal(n)
     elif i==52:last(n)
     else:
@@ -124,8 +163,9 @@ def draw(i,n,f):
 def materials(i):
     # Only change the existing fish's material, never replace the geometry.
     if i in (45,46,47):
+        fish={id(pair) for name,pair in e.meshes.items() if name.startswith('kit05fish')}
         for k,(va,m,c,tex,kind,sh) in enumerate(e.queue):
-            if any(va is pair for name,pair in e.meshes.items() if name.startswith('kit05fish')):
+            if id(va) in fish:
                 e.queue[k]=(va,m,(1.28,.72,.22),tex,kind,sh)
 
 def focus(im,distance,active):

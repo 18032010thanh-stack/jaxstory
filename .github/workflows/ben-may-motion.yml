@@ -1,0 +1,116 @@
+name: Bến Mây · Duyệt chuyển động 14 cảnh V2
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/ben-may-motion.yml', 'studio/ben-may-film/REHEARSE']
+permissions:
+  contents: read
+env:
+  PART: '1'
+  PYTHONPATH: .
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jax_donut
+            studio/library/characters
+            studio/ben-may-film
+            studio/ben-may-52
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check sources, locked captions and picture plan
+        working-directory: jax_donut
+        run: |
+          python -B cast_profile.py
+          python -B -m unittest shorts.test_plan
+          python -B environment_plan.py
+          python -B asset_gate.py taxi scooter truck boat chair table stand
+          python -B check_builders.py
+          python -B ../studio/ben-may-film/timing.py
+          cmp picture-plan.json ../studio/ben-may-film/picture-plan.json
+          python -B fetch_decor.py
+          python -B - <<'PY'
+          import json,tarfile
+          with tarfile.open('decor.tar','w') as archive:
+              for path in json.load(open('sources.json')):archive.add(path)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: materials
+          path: jax_donut/decor.tar
+          retention-days: 2
+          compression-level: 0
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [13, 18, 29, 50, 52, 24, 25, 2, 7, 8, 10, 21, 33, 45]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jax_donut
+            studio/library/characters
+            studio/ben-may-film
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: materials
+      - name: Render native V1 geometry at 540 × 960
+        working-directory: jax_donut
+        run: |
+          tar xf ../decor.tar
+          if ! ldconfig -p | grep libEGL.so.1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
+          fi
+          pip -q install numpy==1.26.4 scipy==1.14.1 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg trimesh==4.6.13
+          python -B ../studio/ben-may-film/trial.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.part }}
+          path: jax_donut/trial/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+  check:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/ben-may-film
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          path: parts
+          merge-multiple: true
+      - name: Join in order and inspect every decoded frame
+        run: |
+          pip -q install imageio-ffmpeg pillow numpy==1.26.4
+          python -B studio/ben-may-film/join_trial.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ben-may-motion
+          path: review/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
