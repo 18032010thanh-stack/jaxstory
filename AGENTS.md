@@ -1,4 +1,5 @@
 # JAX STUDIO · Shorts Việt
+Trước khi tự dựng đồ vật mới, phải tìm và so sánh asset miễn phí, ghi nguồn và lý do trong assets.json. Xem phần bắt buộc trong ENVIRONMENT.md. Không bỏ qua check_builders.py.
 Khi làm bối cảnh, đọc [sáu mục kiểm tra môi trường](ENVIRONMENT.md) trước khi chọn asset. Lưu bằng chứng và báo rõ các mục chưa kiểm tra.
 
 Nhánh sản xuất `studio/viet-story` dùng In This Town cho kể chuyện và dựng cảnh, Kreelux cho bảng cú máy và kiểm tra. Dùng `python -B jax_donut/cast_profile.py jax ben` với đúng vai cần đọc. Xem [hệ thống 5 bước](PIPELINE.md) và [mẫu hai cú máy](jax_donut/shorts/example.json). Chỉ mở đoạn cần sửa và phản ứng liền sau.
