@@ -59,7 +59,7 @@ def street():
     for z in (-5,-19,-32):
         for k in (0,.51):box(T(0,11.78+k,z)@Z(5),24,.069,.093,'17212d','',0,False)
     for x in range(-12,13,4):tree(x,-48,1.18+sin(x)*.26)
-    for x in (-12,0,12):facade(T(x,0,-53),x//12+2)
+    for x in (-24,-12,0,12,24):facade(T(x,0,-47),x//12+2)
 def pho(f):
     outlet('pho')
     # Outdoor plastic tables, red stools and a porcelain bowl.
@@ -97,10 +97,10 @@ def person(name,x,z,yaw,face,arms=(0,0),head=(0,0,0),walk=False):
     return m
 
 def paper(m):
-    q=T(*(m['arm0']@np.array([0,-1,0,1]))[:3])@T(-.06,.35,.52)@Y(-13)@Z(6)
+    q=T(*(m['arm0']@np.array([0,-1,0,1]))[:3])@T(-.30,.35,.52)@Y(-13)@Z(6)
     box(q,1.63,2.05,.045,'fff6df')
     label(q@T(0,.68,.03),1.51,.42,'NGỮ VĂN','fff6df','193668')
-    label(q@T(0,.03,.035),1.5,1.04,'10','fff6df','dd202a')
+    label(q@T(0,.03,.035),1.5,1.04,'10','fff6df','dd202a',388)
     for i in range(3):box(q@T(0,-.59-i*.135,.035),1.22,.025,.01,'708ca3')
 
 def snap(k,view):
@@ -117,7 +117,7 @@ for k in range(4):
     else:pho(0)
     if k==0:
         view=((0,4.5,-5),20.2,-6,17,-3,.91)
-    elif k==1:view=((-0.02,3.77,1.3),5.55,-17,-9,2,.73)
+    elif k==1:view=((-0.15,3.95,1.3),5.65,-17,-9,2,.73)
     elif k==2:
         for s in (-1,1):
             block(s*3.87,3.62,.26,.14,7.24,.15,'6d3b25')
@@ -129,7 +129,7 @@ for k in range(4):
         for j in range(-5,6):
             for z in [1.88,2.54]:kit('orange',T(.68*j,2.1,z)@S(4.7))
         box(T(0,1.13,3.1),5.6,1.94,.14,'7f251c')
-        label(T(0,1.13,3.18),5.4,1.78,'1 ĐIỂM =|10.000 đ','ffd267','a12420',155)
+        label(T(0,1.13,3.18),5.4,1.78,'1 ĐIỂM =|10.000 đ','ffd267','a12420',136)
         view=((0,3.31,1.62),8.94,9,4,0,.69)
     else:view=((0,4,0),10.92,-8,6,0,.71)
     bg=queue.copy()
