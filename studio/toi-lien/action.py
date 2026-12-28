@@ -28,7 +28,7 @@ def phone(name,x,z,yaw,f,face='smile',item='',call=1,speak=True,tilt=0,look=0,ba
     r=arm(m,1,36+104*call+2*sin(f*.23),-12-7*call)
     perform(name,m,f,tongue(face,f,speak),look+3*sin(f*.17),nod+2*sin(f*.27),
             (l,r),-5*call,blinks=(27,83,164))
-    prop(T(*palm(r))@Y(yaw)@T(-.10,.13,.40)@Y(-42*call)@Z(8),'phone')
+    prop(T(*palm(r))@Y(yaw)@T(.03,.05,.46)@Y(-26*call)@Z(8)@S(.82),'phone')
     if item:
         held=T(*palm(l))@Y(yaw)@T(.17,.18,.43)@Z(-9+3*sin(f*.16))
         if item=='duck':duck(held@S(1.31))
@@ -54,7 +54,7 @@ def frame(row,f):
             phone('jax',-.84,-.74,6,f,'shut' if f<18 else 'wow' if f<30 else 'happy',
                   'duck',step(f,3,26),q=='answer',-7+7*step(f,0,30),-7,0,15-17*step(f,9,30))
             if q=='ring':cam(-.48,3.68,-.44,6.07,14,7,-6*(1-p),.28)
-            else:cam(-.45,4.32,-.43,3.43,9,1,0,.13)
+            else:cam(-.45,4.32,-.43,3.49,11,1,0,.13)
     elif q in ('pop','rule','duck','duckface','ben','schoolbag','record'):
         place='campus';t.campus(True)
         k=f-marks['pop']
@@ -63,14 +63,14 @@ def frame(row,f):
               call=1-step(k,24,59),speak=q in ('ben','schoolbag'),look=26*step(k,1,10))
         phone('jax',1.95,.2,-21,k,'panic' if k<36 else 'wow' if k<92 else 'sad',
               'duck',1-step(k,19,43),False,tilt=-6*sin(k*.28)*(1-step(k,10,30)),
-              look=-19+35*step(k,55,77)-33*step(k,170,191),base=popin() if q=='pop' else 0,
+              look=interpolate(k,[(0,-19),(55,-19),(77,16),(170,16),(191,-17)]),base=popin() if q=='pop' else 0,
               nod=21*step(k,60,88)-17*step(k,140,161))
         if q=='pop':cam(0,3.63,.3,10,-4,2,8*(1-p),.18)
         if q=='rule':cam(-.25,3.65,.3,8.94,10,4,0,.12)
         if q=='duck':cam(1.34,3.34,1.38,4.1,-21,12,0,.18)
-        if q=='duckface':cam(1.1,3.47,1.83,2.59,-8,7,-6,.08)
+        if q=='duckface':cam(.76,3.73,1.78,2.25,15,6,-6,.10)
         if q=='ben':cam(-2,4.13,.15,4.42,26,3)
-        if q=='schoolbag':cam(1.76,4.08,.28,3.53,-22,4,0,.17)
+        if q=='schoolbag':cam(1.83,4.27,.28,3.1,-24,4,0,.18)
         if q=='record':cam(.03,3.65,.3,7.86,6,5,0,-.17)
     elif q in ('bread','sauce','ok','wait','collect','back','ticket','return'):
         place='shop';t.outlet('bread');t.counter()
@@ -89,7 +89,7 @@ def frame(row,f):
                   'bread',high,q in ('sauce','ok'),look=-18+25*high,base=popin() if q=='back' else 0)
         if q=='bread':cam(0,4.01,.6,11.16,4,5,0,.22)
         if q=='sauce':cam(1.69,3.87,1.04,4.22,-15,7)
-        if q=='ok':cam(2.13,4.28,.31,3.88,3,2,0,.17)
+        if q=='ok':cam(2.13,4.28,.31,3.98,8,2,0,.17)
         if q=='wait':cam(-.87,3.86,.71,8.57,-7,4,0,.17)
         if q=='collect':cam(-1.92,4.32,.39,3.67,11,1,0,.15)
         if q=='back':cam(-.1,3.64,.58,9.78,0,3,-8*(1-p),.14)
@@ -103,9 +103,9 @@ def frame(row,f):
             cam(.1,3.76,.75,6.05,7,7,0,.23)
         elif q in ('flash','normal'):
             talk('mom',-3.47,0,32,'smile',seat=True,gesture=.46,look=24)
-            talk('jax',0,0,-8,'cool shut',seat=True,held='phone',down=24,look=-6)
+            talk('jax',0,0,-8,'cool shut',seat=True,held='phone',down=11,look=7)
             if q=='flash':cam(-1.59,3.45,.11,7.93,10,11,0,.18)
-            else:cam(.22,3.99,.19,3.69,18,12,0,.12)
+            else:cam(.12,3.74,.17,3.66,-4,1,0,.09)
         else:
             h=f-marks['dinner']
             phone('mom',-3.46,0,22,f,'happy' if q=='momcall' else 'wow' if q!='oops' else 'sad',
@@ -130,7 +130,7 @@ def frame(row,f):
         if q=='gate':cam(.1,4.55,-.21,12.94,-6,0,0,.23)
         if q=='momwait':cam(-2,4.12,.57,4.82,18,6,0,.17)
         if q=='why':cam(0,3.6,.62,8.37,11,5)
-        if q=='walkwhy':cam(1.8,4.16,.7,3.65,-24,4)
+        if q=='walkwhy':cam(1.8,4.25,.7,3.67,-24,5)
         if q=='excuse':cam(-1.81,4.38,.62,3.72,19,3)
         if q=='come':cam(-1.8,3.9,.51,5.1,9,2,0,-.18)
     else:
@@ -175,21 +175,21 @@ def pair(q,f,u,cam,talk):
         t.street()
         if evening:
             k=f-marks['reverse']
-            z=-14+.055*k
+            z=-14+.052*k
             # Keep the pair on the market side of the bridge.
-            if f>=marks['phone']:z=4.04+.006*(f-marks['phone'])
+            if f>=marks['phone']:z=3.37+.006*(f-marks['phone'])
             if q in ('phone','almost','stop','slow'):walk=.12
-            if q in ('cont','tag','half'):z=5.31+.033*(f-marks['cont'])
+            if q in ('cont','tag','half'):z=4.64+.023*(f-marks['cont'])
         elif q=='along':z=-7+4.5*u
         else:z=-8+.078*(f-marks['gossip'])
         landmarks.street_background(1,evening)
     still=place=='living'
-    facing=(26 if still else 7)
+    facing=(35 if still else 10)
     mx,jx=-gap,gap
     turn=step(u,.04,.37)
-    if q=='steps':turn=0
-    mlook=24 if still else 8+19*turn
-    jlook=-21 if still else -9-15*turn
+    if q in ('steps','shop','stall','pass'):turn=0
+    mlook=28 if still else 5+27*turn
+    jlook=-26 if still else -6-24*turn
     moods={'which':'wow smile','laugh':'happy laugh','ask':'cool smile','done':'happy','what':'cool',
         'listen':'smile happy','recess':'happy laugh','soft':'smile','same':'cool','steps':'cool',
         'psst':'wink happy','debt':'smile cool','paid':'sad','credit':'wow sad','almost':'panic',
@@ -202,7 +202,7 @@ def pair(q,f,u,cam,talk):
          gesture=.13+(.72 if who=='Má' else .11)*pulse,down=4*sin(f*.125)+3,tilt=-3*pulse)
     if q in ('phone','almost','stop','slow'):
         h=f-marks['phone']
-        ph=step(h,6,32)-.6*step(h,122,153)
+        ph=step(h,6,32)-step(h,158,206)
         face={'phone':'wow','almost':'smile','stop':'panic','slow':'happy'}[q]
         phone('jax',jx,z,-8,h,face,call=ph,speak=who=='Jax',tilt=6 if q=='stop' else 0,
               look=-32*step(h,105,125),nod=10*(1-ph))
@@ -213,16 +213,24 @@ def pair(q,f,u,cam,talk):
     # Distinct lenses and reverse angles for the punch lines.
     if q in ('along','home','stall','reverse','steps','talk','cont'):
         cam(0,3.63,z+.48,10.38 if q!='steps' else 8.8,-6+10*p,7,0,.14)
-    elif q in ('shop','pass','laugh','listen','recess','debt','half'):
+    elif q=='listen':
+        cam(mx+.28,4.33,z+.22,4.9,33,3,0,.26)
+    elif q=='soft':
+        cam(jx-.10,4.41,z+.30,3.3,-31,4,0,.18)
+    elif q=='pass':
+        cam(mx+.20,4.19,z+.24,4.77,11,3,0,.15)
+    elif q=='half':
+        cam(0,3.92,z+.18,6.89,1,0,2*sin(pi*u),-.16)
+    elif q in ('shop','laugh','recess','debt'):
         cam(.13,3.64,z+.24,8.6 if q not in ('shop','pass') else 10.68,8-16*p,4,0,-.13 if q=='half' else .11)
     elif q in ('which','done','same','psst','credit','tag'):
-        cam(mx+.12,4.36,z+.18,3.49 if q in ('done','same','tag') else 4.53,20,4,0,.15)
+        cam(mx+.12,4.36,z+.18,3.49 if q in ('done','same','tag') else 4.53,32 if still else 20,4,0,.15)
     elif q=='stop':
         cam(jx,4.5,z+.17,2.94,0,1,-6*(1-p),.15)
     elif q in ('lie','what','soft','almost','paid'):
-        cam(jx-.05,4.36,z+.3,3.51,-13,3,-3 if q=='lie' else 0,.10)
+        cam(jx-.05,4.36,z+.3,3.51,-30 if still else -13,3,-3 if q=='lie' else 0,.10)
     else:
-        cam(jx-.14,4.05,z+.31,4.76,-19,5,0,.21)
+        cam(jx-.14,4.05,z+.31,4.76,-31 if still else -19,5,0,.21)
     return place,day
 
 @lru_cache(256)

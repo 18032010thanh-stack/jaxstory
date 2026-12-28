@@ -14,7 +14,7 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax kể**　Đứng kế bên đứa gọi mình luôn.
 
-### Cảnh 03 · 00:05
+### Cảnh 03 · 00:06
 
 **Jax kể**　Tay cầm cái gì,
 
@@ -32,9 +32,9 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax kể**　Con vịt này đi học chuyên cần hơn tôi nữa.
 
-### Cảnh 06 · 00:15
+### Cảnh 06 · 00:14
 
-**Jax kể**　Ba tôi có bữa ghé mua ổ bánh mì.
+**Jax kể**　Có bữa ba tôi ghé mua ổ bánh mì.
 
 **Ba**　Chú Tư, xịt giùm tui miếng tương…
 
@@ -74,17 +74,17 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax kể**　má cũng đứng đợi tôi ngay cổng trường.
 
-### Cảnh 13 · 00:37
+### Cảnh 13 · 00:36
 
 **Jax**　Má ở nhà, a lô con một cái là xong.
 
 **Jax**　Lội bộ ra chi cho cực vậy má?
 
-### Cảnh 14 · 00:41
+### Cảnh 14 · 00:40
 
 **Má**　Tao có công chuyện.
 
-**Má**　Đi mậy!
+**Má**　Đi, con!
 
 ### Cảnh 15 · 00:43
 
@@ -92,19 +92,19 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax kể**　bả hổng vô.
 
-### Cảnh 16 · 00:47
+### Cảnh 16 · 00:46
 
 **Jax kể**　Ngang tiệm bánh mì,
 
 **Jax kể**　bả cũng hổng thèm ngó.
 
-### Cảnh 17 · 00:50
+### Cảnh 17 · 00:49
 
 **Jax**　À má, hổm thằng Ben đi trễ.
 
 **Jax**　Nó nói với cô xe nó bể bánh.
 
-### Cảnh 18 · 00:53
+### Cảnh 18 · 00:52
 
 **Má**　Ủa, nó đi bộ mà?
 
@@ -116,7 +116,7 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax**　Ủa, công chuyện của má đâu?
 
-### Cảnh 20 · 01:00
+### Cảnh 20 · 00:59
 
 **Má**　Xong rồi.
 
@@ -132,13 +132,13 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax**　Bình thường.
 
-### Cảnh 23 · 01:08
+### Cảnh 23 · 01:07
 
 **Má**　Còn từ trường về tới đây,
 
 **Má**　mày kể muốn hụt hơi mà chưa tới giờ ra chơi.
 
-### Cảnh 24 · 01:12
+### Cảnh 24 · 01:11
 
 **Jax kể**　Tôi nín thinh.
 
@@ -148,9 +148,9 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax kể**　Bữa sau, má phụ cô Sáu bán hàng.
 
-**Jax kể**　Dọn hàng xong, bả thấy tôi đứng chình ình ngoài cửa.
+**Jax kể**　Vừa dẹp hàng, bả thấy tôi đứng chình ình trước cửa.
 
-### Cảnh 26 · 01:18
+### Cảnh 26 · 01:19
 
 **Má**　Mày làm gì đây?
 
@@ -174,32 +174,32 @@ Bến Mây · Jax kể · Bản dựng hình không tiếng
 
 **Jax**　Nay bả trả rồi hả?
 
-### Cảnh 30 · 01:30
+### Cảnh 30 · 01:31
 
 **Má**　Hông. Bả đòi đổi qua nước tương.
 
-### Cảnh 31 · 01:32
+### Cảnh 31 · 01:33
 
 **Jax kể**　Đúng lúc đó ba gọi.
 
 **Ba**　Hai má con tới đâu rồi?
 
-### Cảnh 32 · 01:35
+### Cảnh 32 · 01:36
 
 **Jax**　Dạ, tới…
 
 **Jax kể**　Xém!
 
-### Cảnh 33 · 01:37
+### Cảnh 33 · 01:38
 
 **Jax**　Ba ăn trước đi, tụi con đi bộ về.
 
-### Cảnh 34 · 01:39
+### Cảnh 34 · 01:40
 
 **Jax**　Ủa, chai nước mắm còn nguyên hông má?
 
 **Má**　Nguyên cái chai.
 
-### Cảnh 35 · 01:42
+### Cảnh 35 · 01:43
 
 **Má**　Nước mắm còn phân nửa!
