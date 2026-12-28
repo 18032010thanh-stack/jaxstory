@@ -58,7 +58,7 @@ def escort(f):
         backpack(ps[-s]@T(0,-.62,.23)@S(.87))
     if f<381:shot(f,348,380,(0,3.72,z,5.21,-22,-12),(0,4.12,z,4.06,2,-9))
     elif f<433:shot(f,381,432,(0,3.49,z+.88,5.07,8,1),(-.36,3.54,z+.8,4.36,-7,1))
-    else:shot(f,433,490,(0,3.15,z,12.83,-4,-5),(0,3.13,z,11.74,5,-4),lens=.81)
+    else:shot(f,433,490,(0,3.15,z,12.83,-4,-5),(0,3.13,z,11.74,5,-4),lens=1.08)
 
 def dinner(f):
     t=(f-678)/30
@@ -144,8 +144,8 @@ def scene(f):
     landmarks.light_set(place,mode)
     # Use identical framing in proof and final renders.
     if f in (733,738):camera((0,3.73,.7),6.2,-13,16,lens=.71)
-    if f==983:camera((1.63,4.27,0),8.1,6,10,lens=.78)
-    if f==3739:camera((.14,3.95,-1.43),8.96,-4,6,lens=.84)
+    if f in episode52.VIEWS:camera(*episode52.VIEWS[f])
+    if 3830<=f<3893:camera((0,3.9,2.82),10.23,2,9,lens=1.02)
     if f in (3564,3578):camera((0,3.51,-.2),7.4,-9,-1,lens=.7)
 
 import locks3 as timeline

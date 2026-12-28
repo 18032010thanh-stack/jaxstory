@@ -39,7 +39,7 @@ for f in samples:
     name=f'{j+1:02}-{f:04}'
     if album:name=f'{j+1:02}'
     place,mode=setting(f)
-    print('shot' ,name,flush=True)
+    print('shot',name,flush=True)
     shots.append((name,still(out/(name+'.jpg'))))
     index.append(dict(scene=j+1,frame=f,file=name+'.jpg',eye=e.eye.tolist(),place=place,mode=mode))
 grid(shots,'sheet')
