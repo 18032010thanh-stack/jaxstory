@@ -1,0 +1,7327 @@
+{
+ "plan": [
+  {
+   "id": 1,
+   "scene": 1,
+   "start": 0,
+   "end": 27,
+   "frames": [
+    0,
+    13,
+    26
+   ]
+  },
+  {
+   "id": 2,
+   "scene": 1,
+   "start": 27,
+   "end": 73,
+   "frames": [
+    27,
+    50,
+    72
+   ]
+  },
+  {
+   "id": 3,
+   "scene": 1,
+   "start": 73,
+   "end": 111,
+   "frames": [
+    73,
+    92,
+    110
+   ]
+  },
+  {
+   "id": 4,
+   "scene": 2,
+   "start": 111,
+   "end": 212,
+   "frames": [
+    111,
+    161,
+    211
+   ]
+  },
+  {
+   "id": 5,
+   "scene": 3,
+   "start": 212,
+   "end": 348,
+   "frames": [
+    212,
+    280,
+    347
+   ]
+  },
+  {
+   "id": 6,
+   "scene": 4,
+   "start": 348,
+   "end": 516,
+   "frames": [
+    348,
+    432,
+    515
+   ]
+  },
+  {
+   "id": 7,
+   "scene": 5,
+   "start": 516,
+   "end": 678,
+   "frames": [
+    516,
+    597,
+    677
+   ]
+  },
+  {
+   "id": 8,
+   "scene": 6,
+   "start": 678,
+   "end": 792,
+   "frames": [
+    678,
+    735,
+    791
+   ]
+  },
+  {
+   "id": 9,
+   "scene": 7,
+   "start": 792,
+   "end": 817,
+   "frames": [
+    792,
+    804,
+    816
+   ]
+  },
+  {
+   "id": 10,
+   "scene": 7,
+   "start": 817,
+   "end": 855,
+   "frames": [
+    817,
+    836,
+    854
+   ]
+  },
+  {
+   "id": 11,
+   "scene": 7,
+   "start": 855,
+   "end": 948,
+   "frames": [
+    855,
+    901,
+    947
+   ]
+  },
+  {
+   "id": 12,
+   "scene": 8,
+   "start": 948,
+   "end": 999,
+   "frames": [
+    948,
+    973,
+    998
+   ]
+  },
+  {
+   "id": 13,
+   "scene": 8,
+   "start": 999,
+   "end": 1039,
+   "frames": [
+    999,
+    1019,
+    1038
+   ]
+  },
+  {
+   "id": 14,
+   "scene": 8,
+   "start": 1039,
+   "end": 1090,
+   "frames": [
+    1039,
+    1064,
+    1089
+   ]
+  },
+  {
+   "id": 15,
+   "scene": 9,
+   "start": 1090,
+   "end": 1143,
+   "frames": [
+    1090,
+    1116,
+    1142
+   ]
+  },
+  {
+   "id": 16,
+   "scene": 10,
+   "start": 1143,
+   "end": 1188,
+   "frames": [
+    1143,
+    1165,
+    1187
+   ]
+  },
+  {
+   "id": 17,
+   "scene": 10,
+   "start": 1188,
+   "end": 1222,
+   "frames": [
+    1188,
+    1205,
+    1221
+   ]
+  },
+  {
+   "id": 18,
+   "scene": 10,
+   "start": 1222,
+   "end": 1281,
+   "frames": [
+    1222,
+    1251,
+    1280
+   ]
+  },
+  {
+   "id": 19,
+   "scene": 11,
+   "start": 1281,
+   "end": 1416,
+   "frames": [
+    1281,
+    1348,
+    1415
+   ]
+  },
+  {
+   "id": 20,
+   "scene": 12,
+   "start": 1416,
+   "end": 1462,
+   "frames": [
+    1416,
+    1439,
+    1461
+   ]
+  },
+  {
+   "id": 21,
+   "scene": 13,
+   "start": 1462,
+   "end": 1666,
+   "frames": [
+    1462,
+    1564,
+    1665
+   ]
+  },
+  {
+   "id": 22,
+   "scene": 14,
+   "start": 1666,
+   "end": 1801,
+   "frames": [
+    1666,
+    1733,
+    1800
+   ]
+  },
+  {
+   "id": 23,
+   "scene": 15,
+   "start": 1801,
+   "end": 1914,
+   "frames": [
+    1801,
+    1857,
+    1913
+   ]
+  },
+  {
+   "id": 24,
+   "scene": 16,
+   "start": 1914,
+   "end": 2046,
+   "frames": [
+    1914,
+    1980,
+    2045
+   ]
+  },
+  {
+   "id": 25,
+   "scene": 17,
+   "start": 2046,
+   "end": 2179,
+   "frames": [
+    2046,
+    2112,
+    2178
+   ]
+  },
+  {
+   "id": 26,
+   "scene": 18,
+   "start": 2179,
+   "end": 2350,
+   "frames": [
+    2179,
+    2264,
+    2349
+   ]
+  },
+  {
+   "id": 27,
+   "scene": 19,
+   "start": 2350,
+   "end": 2556,
+   "frames": [
+    2350,
+    2453,
+    2555
+   ]
+  },
+  {
+   "id": 28,
+   "scene": 20,
+   "start": 2556,
+   "end": 2665,
+   "frames": [
+    2556,
+    2610,
+    2664
+   ]
+  },
+  {
+   "id": 29,
+   "scene": 21,
+   "start": 2665,
+   "end": 2746,
+   "frames": [
+    2665,
+    2705,
+    2745
+   ]
+  },
+  {
+   "id": 30,
+   "scene": 22,
+   "start": 2746,
+   "end": 2825,
+   "frames": [
+    2746,
+    2785,
+    2824
+   ]
+  },
+  {
+   "id": 31,
+   "scene": 23,
+   "start": 2825,
+   "end": 2857,
+   "frames": [
+    2825,
+    2841,
+    2856
+   ]
+  },
+  {
+   "id": 32,
+   "scene": 24,
+   "start": 2857,
+   "end": 2985,
+   "frames": [
+    2857,
+    2921,
+    2984
+   ]
+  },
+  {
+   "id": 33,
+   "scene": 25,
+   "start": 2985,
+   "end": 3112,
+   "frames": [
+    2985,
+    3048,
+    3111
+   ]
+  },
+  {
+   "id": 34,
+   "scene": 26,
+   "start": 3112,
+   "end": 3196,
+   "frames": [
+    3112,
+    3154,
+    3195
+   ]
+  },
+  {
+   "id": 35,
+   "scene": 27,
+   "start": 3196,
+   "end": 3276,
+   "frames": [
+    3196,
+    3236,
+    3275
+   ]
+  },
+  {
+   "id": 36,
+   "scene": 28,
+   "start": 3276,
+   "end": 3335,
+   "frames": [
+    3276,
+    3305,
+    3334
+   ]
+  },
+  {
+   "id": 37,
+   "scene": 29,
+   "start": 3335,
+   "end": 3384,
+   "frames": [
+    3335,
+    3359,
+    3383
+   ]
+  },
+  {
+   "id": 38,
+   "scene": 30,
+   "start": 3384,
+   "end": 3543,
+   "frames": [
+    3384,
+    3463,
+    3542
+   ]
+  },
+  {
+   "id": 39,
+   "scene": 31,
+   "start": 3543,
+   "end": 3639,
+   "frames": [
+    3543,
+    3591,
+    3638
+   ]
+  },
+  {
+   "id": 40,
+   "scene": 32,
+   "start": 3639,
+   "end": 3711,
+   "frames": [
+    3639,
+    3675,
+    3710
+   ]
+  },
+  {
+   "id": 41,
+   "scene": 33,
+   "start": 3711,
+   "end": 3751,
+   "frames": [
+    3711,
+    3731,
+    3750
+   ]
+  },
+  {
+   "id": 42,
+   "scene": 34,
+   "start": 3751,
+   "end": 3959,
+   "frames": [
+    3751,
+    3855,
+    3958
+   ]
+  },
+  {
+   "id": 43,
+   "scene": 35,
+   "start": 3959,
+   "end": 4003,
+   "frames": [
+    3959,
+    3981,
+    4002
+   ]
+  },
+  {
+   "id": 44,
+   "scene": 36,
+   "start": 4003,
+   "end": 4072,
+   "frames": [
+    4003,
+    4037,
+    4071
+   ]
+  },
+  {
+   "id": 45,
+   "scene": 37,
+   "start": 4072,
+   "end": 4179,
+   "frames": [
+    4072,
+    4125,
+    4178
+   ]
+  },
+  {
+   "id": 46,
+   "scene": 38,
+   "start": 4179,
+   "end": 4258,
+   "frames": [
+    4179,
+    4218,
+    4257
+   ]
+  },
+  {
+   "id": 47,
+   "scene": 39,
+   "start": 4258,
+   "end": 4345,
+   "frames": [
+    4258,
+    4301,
+    4344
+   ]
+  },
+  {
+   "id": 48,
+   "scene": 40,
+   "start": 4345,
+   "end": 4451,
+   "frames": [
+    4345,
+    4398,
+    4450
+   ]
+  },
+  {
+   "id": 49,
+   "scene": 41,
+   "start": 4451,
+   "end": 4519,
+   "frames": [
+    4451,
+    4485,
+    4518
+   ]
+  },
+  {
+   "id": 50,
+   "scene": 42,
+   "start": 4519,
+   "end": 4599,
+   "frames": [
+    4519,
+    4559,
+    4598
+   ]
+  },
+  {
+   "id": 51,
+   "scene": 43,
+   "start": 4599,
+   "end": 4666,
+   "frames": [
+    4599,
+    4632,
+    4665
+   ]
+  },
+  {
+   "id": 52,
+   "scene": 44,
+   "start": 4666,
+   "end": 4804,
+   "frames": [
+    4666,
+    4735,
+    4803
+   ]
+  },
+  {
+   "id": 53,
+   "scene": 45,
+   "start": 4804,
+   "end": 4884,
+   "frames": [
+    4804,
+    4844,
+    4883
+   ]
+  },
+  {
+   "id": 54,
+   "scene": 46,
+   "start": 4884,
+   "end": 4977,
+   "frames": [
+    4884,
+    4930,
+    4976
+   ]
+  },
+  {
+   "id": 55,
+   "scene": 47,
+   "start": 4977,
+   "end": 5052,
+   "frames": [
+    4977,
+    5014,
+    5051
+   ]
+  },
+  {
+   "id": 56,
+   "scene": 48,
+   "start": 5052,
+   "end": 5106,
+   "frames": [
+    5052,
+    5079,
+    5105
+   ]
+  },
+  {
+   "id": 57,
+   "scene": 49,
+   "start": 5106,
+   "end": 5145,
+   "frames": [
+    5106,
+    5125,
+    5144
+   ]
+  },
+  {
+   "id": 58,
+   "scene": 50,
+   "start": 5145,
+   "end": 5235,
+   "frames": [
+    5145,
+    5190,
+    5234
+   ]
+  },
+  {
+   "id": 59,
+   "scene": 51,
+   "start": 5235,
+   "end": 5303,
+   "frames": [
+    5235,
+    5269,
+    5302
+   ]
+  },
+  {
+   "id": 60,
+   "scene": 52,
+   "start": 5303,
+   "end": 5370,
+   "frames": [
+    5303,
+    5336,
+    5369
+   ]
+  }
+ ],
+ "extra": [
+  381,
+  433,
+  491,
+  653,
+  713,
+  748,
+  870,
+  1511,
+  1555,
+  1585,
+  1973,
+  1998,
+  2273,
+  2304,
+  2413,
+  2448,
+  2480,
+  2947,
+  3000,
+  3027,
+  3051,
+  3242,
+  3592,
+  3830,
+  3893,
+  3927,
+  4403,
+  4574,
+  4748,
+  4947,
+  5078,
+  5124,
+  5169,
+  5199,
+  5316
+ ],
+ "records": {
+  "P01-0": {
+   "file": "P01-0.jpg",
+   "eye": [
+    -10.39106559753418,
+    34.703407287597656,
+    36.88612365722656
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P01-1": {
+   "file": "P01-1.jpg",
+   "eye": [
+    -22.990005493164062,
+    32.48713684082031,
+    27.819854736328125
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P01-2": {
+   "file": "P01-2.jpg",
+   "eye": [
+    4.806219577789307,
+    32.48713684082031,
+    33.728126525878906
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P02-0": {
+   "file": "P02-0.jpg",
+   "eye": [
+    -1.4281117916107178,
+    6.743114948272705,
+    6.775384902954102
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P02-1": {
+   "file": "P02-1.jpg",
+   "eye": [
+    -6.746585369110107,
+    6.603665828704834,
+    3.6126060485839844
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P02-2": {
+   "file": "P02-2.jpg",
+   "eye": [
+    4.497525215148926,
+    6.603665828704834,
+    4.993207931518555
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P03-0": {
+   "file": "P03-0.jpg",
+   "eye": [
+    12.125993728637695,
+    12.303277015686035,
+    39.943504333496094
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P03-1": {
+   "file": "P03-1.jpg",
+   "eye": [
+    4.081202507019043,
+    11.783014297485352,
+    38.99290466308594
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P03-2": {
+   "file": "P03-2.jpg",
+   "eye": [
+    18.26386260986328,
+    11.783014297485352,
+    34.656829833984375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P04-0": {
+   "file": "P04-0.jpg",
+   "eye": [
+    2.137814998626709,
+    6.08607292175293,
+    15.211342811584473
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P04-1": {
+   "file": "P04-1.jpg",
+   "eye": [
+    -2.4539902210235596,
+    5.935187339782715,
+    13.917269706726074
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P04-2": {
+   "file": "P04-2.jpg",
+   "eye": [
+    6.195046424865723,
+    5.935187339782715,
+    12.701726913452148
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P05-0": {
+   "file": "P05-0.jpg",
+   "eye": [
+    2.137814998626709,
+    6.08607292175293,
+    15.211342811584473
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "P05-1": {
+   "file": "P05-1.jpg",
+   "eye": [
+    -2.4539902210235596,
+    5.935187339782715,
+    13.917269706726074
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "P05-2": {
+   "file": "P05-2.jpg",
+   "eye": [
+    6.195046424865723,
+    5.935187339782715,
+    12.701726913452148
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "P06-0": {
+   "file": "P06-0.jpg",
+   "eye": [
+    2.137814998626709,
+    6.08607292175293,
+    15.211342811584473
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P06-1": {
+   "file": "P06-1.jpg",
+   "eye": [
+    -2.4539902210235596,
+    5.935187339782715,
+    13.917269706726074
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P06-2": {
+   "file": "P06-2.jpg",
+   "eye": [
+    6.195046424865723,
+    5.935187339782715,
+    12.701726913452148
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P07-0": {
+   "file": "P07-0.jpg",
+   "eye": [
+    2.137814998626709,
+    6.08607292175293,
+    15.211342811584473
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P07-1": {
+   "file": "P07-1.jpg",
+   "eye": [
+    -2.4539902210235596,
+    5.935187339782715,
+    13.917269706726074
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P07-2": {
+   "file": "P07-2.jpg",
+   "eye": [
+    6.195046424865723,
+    5.935187339782715,
+    12.701726913452148
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P08-0": {
+   "file": "P08-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P08-1": {
+   "file": "P08-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P08-2": {
+   "file": "P08-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P09-0": {
+   "file": "P09-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "P09-1": {
+   "file": "P09-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "P09-2": {
+   "file": "P09-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "P10-0": {
+   "file": "P10-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P10-1": {
+   "file": "P10-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P10-2": {
+   "file": "P10-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P11-0": {
+   "file": "P11-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P11-1": {
+   "file": "P11-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P11-2": {
+   "file": "P11-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P12-0": {
+   "file": "P12-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P12-1": {
+   "file": "P12-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P12-2": {
+   "file": "P12-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P13-0": {
+   "file": "P13-0.jpg",
+   "eye": [
+    -2.6630194187164307,
+    6.210486888885498,
+    13.70004653930664
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P13-1": {
+   "file": "P13-1.jpg",
+   "eye": [
+    -6.224930286407471,
+    6.0336480140686035,
+    11.230072021484375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P13-2": {
+   "file": "P13-2.jpg",
+   "eye": [
+    1.5647960901260376,
+    6.0336480140686035,
+    12.744241714477539
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "P14-0": {
+   "file": "P14-0.jpg",
+   "eye": [
+    1.9261842966079712,
+    8.322854995727539,
+    18.016387939453125
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P14-1": {
+   "file": "P14-1.jpg",
+   "eye": [
+    -4.573805809020996,
+    8.137025833129883,
+    15.811328887939453
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P14-2": {
+   "file": "P14-2.jpg",
+   "eye": [
+    7.944520473480225,
+    8.137025833129883,
+    14.716117858886719
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P15-0": {
+   "file": "P15-0.jpg",
+   "eye": [
+    -2.449812650680542,
+    5.030874252319336,
+    11.525463104248047
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P15-1": {
+   "file": "P15-1.jpg",
+   "eye": [
+    -5.420156478881836,
+    4.948404312133789,
+    9.387986183166504
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P15-2": {
+   "file": "P15-2.jpg",
+   "eye": [
+    1.1331212520599365,
+    4.948404312133789,
+    10.780928611755371
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "P16-0": {
+   "file": "P16-0.jpg",
+   "eye": [
+    -1.7463734149932861,
+    5.057029724121094,
+    9.904175758361816
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P16-1": {
+   "file": "P16-1.jpg",
+   "eye": [
+    -4.343741416931152,
+    4.972466945648193,
+    8.169388771057129
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P16-2": {
+   "file": "P16-2.jpg",
+   "eye": [
+    1.2876859903335571,
+    4.972466945648193,
+    9.162362098693848
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "P17-0": {
+   "file": "P17-0.jpg",
+   "eye": [
+    -2.9134111404418945,
+    5.780293941497803,
+    10.185053825378418
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "desk_lamp_arm_01",
+    "duck"
+   ],
+   "alerts": []
+  },
+  "P17-1": {
+   "file": "P17-1.jpg",
+   "eye": [
+    -5.8711628913879395,
+    5.557870388031006,
+    7.895825386047363
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "desk_lamp_arm_01",
+    "duck"
+   ],
+   "alerts": []
+  },
+  "P17-2": {
+   "file": "P17-2.jpg",
+   "eye": [
+    0.772856593132019,
+    5.557870388031006,
+    9.55236530303955
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "desk_lamp_arm_01",
+    "duck"
+   ],
+   "alerts": []
+  },
+  "P18-0": {
+   "file": "P18-0.jpg",
+   "eye": [
+    -1.1036826372146606,
+    5.662952899932861,
+    9.783398628234863
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P18-1": {
+   "file": "P18-1.jpg",
+   "eye": [
+    -5.452842712402344,
+    5.529916763305664,
+    7.496259689331055
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P18-2": {
+   "file": "P18-2.jpg",
+   "eye": [
+    3.5214600563049316,
+    5.529916763305664,
+    8.123804092407227
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "P19-0": {
+   "file": "P19-0.jpg",
+   "eye": [
+    0.0,
+    6.0615034103393555,
+    15.403167724609375
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "P19-1": {
+   "file": "P19-1.jpg",
+   "eye": [
+    -3.9526100158691406,
+    5.865383148193359,
+    13.664883613586426
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "P19-2": {
+   "file": "P19-2.jpg",
+   "eye": [
+    3.9526100158691406,
+    5.865383148193359,
+    13.664883613586426
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "0": {
+   "file": "0.jpg",
+   "eye": [
+    -2.1782445907592773,
+    3.7836074829101562,
+    9.972482681274414
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.023,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 5,
+   "assets": [],
+   "alerts": []
+  },
+  "13": {
+   "file": "13.jpg",
+   "eye": [
+    -0.14481091499328613,
+    3.705399513244629,
+    9.014923095703125
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "faceshut",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 4,
+   "assets": [],
+   "alerts": []
+  },
+  "26": {
+   "file": "26.jpg",
+   "eye": [
+    -0.18167880177497864,
+    3.668509006500244,
+    9.129164695739746
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "27": {
+   "file": "27.jpg",
+   "eye": [
+    -2.7151546478271484,
+    2.5454092025756836,
+    7.625718116760254
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.033,
+    0.02,
+    0.04,
+    0.04
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "50": {
+   "file": "50.jpg",
+   "eye": [
+    -1.8599772453308105,
+    2.942781448364258,
+    9.273635864257812
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.04,
+    0.04
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "72": {
+   "file": "72.jpg",
+   "eye": [
+    -1.1531556844711304,
+    3.3029356002807617,
+    10.77667236328125
+   ],
+   "faces": [
+    "faceshut",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.04,
+    0.04
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "73": {
+   "file": "73.jpg",
+   "eye": [
+    1.4256553649902344,
+    3.3177199363708496,
+    12.86406421661377
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.016,
+    0.01
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "92": {
+   "file": "92.jpg",
+   "eye": [
+    0.2841993570327759,
+    2.795070171356201,
+    11.933781623840332
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.016
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "110": {
+   "file": "110.jpg",
+   "eye": [
+    -0.5828976035118103,
+    2.39207124710083,
+    10.95582389831543
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.01
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "111": {
+   "file": "111.jpg",
+   "eye": [
+    4.081482887268066,
+    4.197451591491699,
+    16.57087516784668
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "161": {
+   "file": "161.jpg",
+   "eye": [
+    1.2622387409210205,
+    7.167288780212402,
+    5.375027179718018
+   ],
+   "faces": [
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "211": {
+   "file": "211.jpg",
+   "eye": [
+    0.11098349094390869,
+    4.412779331207275,
+    7.264908790588379
+   ],
+   "faces": [
+    "facecool",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "212": {
+   "file": "212.jpg",
+   "eye": [
+    0.09607839584350586,
+    4.4109416007995605,
+    7.260444641113281
+   ],
+   "faces": [
+    "facecool",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "280": {
+   "file": "280.jpg",
+   "eye": [
+    0.516431450843811,
+    4.554224967956543,
+    4.546011924743652
+   ],
+   "faces": [
+    "facepanic",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "347": {
+   "file": "347.jpg",
+   "eye": [
+    0.6347697973251343,
+    4.0808892250061035,
+    4.639415740966797
+   ],
+   "faces": [
+    "facesad",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.011,
+    0.011
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "348": {
+   "file": "348.jpg",
+   "eye": [
+    -2.8074278831481934,
+    2.1270296573638916,
+    0.9486284255981445
+   ],
+   "faces": [
+    "facesmile",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "432": {
+   "file": "432.jpg",
+   "eye": [
+    -1.1412785053253174,
+    3.6519007682800293,
+    9.143003463745117
+   ],
+   "faces": [
+    "facecool",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "515": {
+   "file": "515.jpg",
+   "eye": [
+    0.6920390725135803,
+    4.389999866485596,
+    4.144748210906982
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.023
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "516": {
+   "file": "516.jpg",
+   "eye": [
+    1.4861879348754883,
+    5.046811580657959,
+    11.34068489074707
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "597": {
+   "file": "597.jpg",
+   "eye": [
+    2.0009894371032715,
+    5.008259296417236,
+    10.872350692749023
+   ],
+   "faces": [
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    0.014,
+    0.026
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "677": {
+   "file": "677.jpg",
+   "eye": [
+    1.5414503812789917,
+    3.9183990955352783,
+    6.138787746429443
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "678": {
+   "file": "678.jpg",
+   "eye": [
+    -5.307501792907715,
+    7.638596057891846,
+    18.94005584716797
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "735": {
+   "file": "735.jpg",
+   "eye": [
+    -1.5468651056289673,
+    5.912756443023682,
+    7.438983917236328
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "791": {
+   "file": "791.jpg",
+   "eye": [
+    -0.09633398056030273,
+    4.811516284942627,
+    8.967107772827148
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "792": {
+   "file": "792.jpg",
+   "eye": [
+    2.0380709171295166,
+    4.551977157592773,
+    6.593596458435059
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.025,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "804": {
+   "file": "804.jpg",
+   "eye": [
+    0.8894816637039185,
+    4.109271049499512,
+    6.188621520996094
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.024,
+    0.017
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "816": {
+   "file": "816.jpg",
+   "eye": [
+    -0.00789138674736023,
+    3.743529796600342,
+    5.585992336273193
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "817": {
+   "file": "817.jpg",
+   "eye": [
+    1.892106294631958,
+    5.397965431213379,
+    7.870394706726074
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "836": {
+   "file": "836.jpg",
+   "eye": [
+    1.3102428913116455,
+    5.067572116851807,
+    7.502652168273926
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "854": {
+   "file": "854.jpg",
+   "eye": [
+    0.8325028419494629,
+    4.782763957977295,
+    7.118993759155273
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "855": {
+   "file": "855.jpg",
+   "eye": [
+    1.0482722520828247,
+    4.115548133850098,
+    11.173357009887695
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "901": {
+   "file": "901.jpg",
+   "eye": [
+    0.27578428387641907,
+    4.351670742034912,
+    6.873167514801025
+   ],
+   "faces": [
+    "facewow",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "947": {
+   "file": "947.jpg",
+   "eye": [
+    0.9980188608169556,
+    5.048214912414551,
+    6.165309906005859
+   ],
+   "faces": [
+    "facesad",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "948": {
+   "file": "948.jpg",
+   "eye": [
+    -1.9605035781860352,
+    4.730343818664551,
+    6.8068976402282715
+   ],
+   "faces": [
+    "facepanic",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "973": {
+   "file": "973.jpg",
+   "eye": [
+    -0.9347411394119263,
+    4.83997917175293,
+    8.474185943603516
+   ],
+   "faces": [
+    "facepanic",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.016,
+    0.024
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "998": {
+   "file": "998.jpg",
+   "eye": [
+    0.5335482358932495,
+    4.92371940612793,
+    10.088647842407227
+   ],
+   "faces": [
+    "facepanic",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.023
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "999": {
+   "file": "999.jpg",
+   "eye": [
+    0.42575186491012573,
+    4.25,
+    6.9515838623046875
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "1019": {
+   "file": "1019.jpg",
+   "eye": [
+    0.32068932056427,
+    3.774864673614502,
+    8.735986709594727
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "1038": {
+   "file": "1038.jpg",
+   "eye": [
+    -0.31427812576293945,
+    3.2281417846679688,
+    10.250349998474121
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "1039": {
+   "file": "1039.jpg",
+   "eye": [
+    1.5750787258148193,
+    4.623756408691406,
+    13.557987213134766
+   ],
+   "faces": [
+    "facewow",
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "1064": {
+   "file": "1064.jpg",
+   "eye": [
+    -0.10461875796318054,
+    4.153432846069336,
+    12.903122901916504
+   ],
+   "faces": [
+    "facepanic",
+    "facepanic"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1089": {
+   "file": "1089.jpg",
+   "eye": [
+    -1.5368101596832275,
+    3.7327463626861572,
+    12.034972190856934
+   ],
+   "faces": [
+    "faceshut",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1090": {
+   "file": "1090.jpg",
+   "eye": [
+    -3.735107183456421,
+    4.777648448944092,
+    10.427186012268066
+   ],
+   "faces": [
+    "facesad",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.04,
+    0.04,
+    0.06,
+    0.06
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1116": {
+   "file": "1116.jpg",
+   "eye": [
+    -2.6202712059020996,
+    5.006308555603027,
+    10.293601036071777
+   ],
+   "faces": [
+    "facesad",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.058,
+    0.058,
+    0.053,
+    0.053
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1142": {
+   "file": "1142.jpg",
+   "eye": [
+    -1.539773941040039,
+    5.231447219848633,
+    10.073711395263672
+   ],
+   "faces": [
+    "facesad",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.055,
+    0.055,
+    0.039,
+    0.039
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1143": {
+   "file": "1143.jpg",
+   "eye": [
+    3.992730140686035,
+    4.870540142059326,
+    7.379027843475342
+   ],
+   "faces": [
+    "facesad",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.044,
+    0.044,
+    0.043,
+    0.043
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1165": {
+   "file": "1165.jpg",
+   "eye": [
+    3.1144039630889893,
+    4.746350288391113,
+    6.6223955154418945
+   ],
+   "faces": [
+    "facewow",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.039,
+    0.039
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1187": {
+   "file": "1187.jpg",
+   "eye": [
+    2.4058752059936523,
+    4.662376403808594,
+    5.774967670440674
+   ],
+   "faces": [
+    "facepanic",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.039,
+    0.039
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1188": {
+   "file": "1188.jpg",
+   "eye": [
+    0.6041337251663208,
+    5.53048038482666,
+    18.97012710571289
+   ],
+   "faces": [
+    "facepanic",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.041,
+    0.041
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1205": {
+   "file": "1205.jpg",
+   "eye": [
+    -0.02591637335717678,
+    4.90412712097168,
+    17.888648986816406
+   ],
+   "faces": [
+    "facepanic",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1221": {
+   "file": "1221.jpg",
+   "eye": [
+    -0.5388071537017822,
+    4.379485607147217,
+    16.869421005249023
+   ],
+   "faces": [
+    "facewow",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1222": {
+   "file": "1222.jpg",
+   "eye": [
+    4.038056373596191,
+    6.9857282638549805,
+    13.608094215393066
+   ],
+   "faces": [
+    "facewow",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1251": {
+   "file": "1251.jpg",
+   "eye": [
+    4.355958461761475,
+    6.599980354309082,
+    13.100679397583008
+   ],
+   "faces": [
+    "facesmile",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.051,
+    0.051
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1280": {
+   "file": "1280.jpg",
+   "eye": [
+    4.638963222503662,
+    6.236042022705078,
+    12.574402809143066
+   ],
+   "faces": [
+    "facepanic",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.039,
+    0.039,
+    0.054,
+    0.054
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "1281": {
+   "file": "1281.jpg",
+   "eye": [
+    -0.7230316400527954,
+    4.21261739730835,
+    8.342992782592773
+   ],
+   "faces": [
+    "facesad",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.007,
+    0.02,
+    0.02,
+    0.007
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1348": {
+   "file": "1348.jpg",
+   "eye": [
+    0.011933565139770508,
+    4.18275785446167,
+    7.929451942443848
+   ],
+   "faces": [
+    "facewow",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.008,
+    0.018,
+    0.01,
+    0.016
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1415": {
+   "file": "1415.jpg",
+   "eye": [
+    0.60340416431427,
+    6.011963367462158,
+    6.141756057739258
+   ],
+   "faces": [
+    "facesmile",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.018,
+    0.008,
+    0.006,
+    0.021
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1416": {
+   "file": "1416.jpg",
+   "eye": [
+    3.1644840240478516,
+    4.5883893966674805,
+    8.569473266601562
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.018,
+    0.022
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "1439": {
+   "file": "1439.jpg",
+   "eye": [
+    5.209423065185547,
+    4.510140895843506,
+    9.2329740524292
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "1461": {
+   "file": "1461.jpg",
+   "eye": [
+    2.7469322681427,
+    4.629340171813965,
+    7.944855690002441
+   ],
+   "faces": [
+    "facewink"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "1462": {
+   "file": "1462.jpg",
+   "eye": [
+    3.136417865753174,
+    6.077034950256348,
+    9.194157600402832
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "1564": {
+   "file": "1564.jpg",
+   "eye": [
+    0.06775650382041931,
+    6.278740882873535,
+    3.4636521339416504
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "1665": {
+   "file": "1665.jpg",
+   "eye": [
+    -4.352235317230225,
+    4.2378034591674805,
+    5.624974250793457
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.019,
+    0.021,
+    0.028,
+    0.013,
+    0.018,
+    0.022
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "1666": {
+   "file": "1666.jpg",
+   "eye": [
+    0.04052627086639404,
+    4.688018321990967,
+    7.18662691116333
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "1733": {
+   "file": "1733.jpg",
+   "eye": [
+    -2.0228030681610107,
+    5.030837535858154,
+    14.534229278564453
+   ],
+   "faces": [
+    "facewow",
+    "facesmile",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.025,
+    0.016
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "1800": {
+   "file": "1800.jpg",
+   "eye": [
+    0.9687650203704834,
+    4.139999866485596,
+    3.3745498657226562
+   ],
+   "faces": [
+    "facepanic",
+    "facelaugh",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.015,
+    0.025
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "1801": {
+   "file": "1801.jpg",
+   "eye": [
+    -4.204527378082275,
+    4.5883893966674805,
+    8.054181098937988
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.018,
+    0.022,
+    0.018,
+    0.022,
+    0.027,
+    0.013
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "1857": {
+   "file": "1857.jpg",
+   "eye": [
+    -1.5240060091018677,
+    4.510069847106934,
+    10.27635383605957
+   ],
+   "faces": [
+    "facecool",
+    "facesmile",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.036,
+    0.029,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "1913": {
+   "file": "1913.jpg",
+   "eye": [
+    -0.052335500717163086,
+    4.629212379455566,
+    8.49706745147705
+   ],
+   "faces": [
+    "facewink",
+    "facesmile",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "1914": {
+   "file": "1914.jpg",
+   "eye": [
+    3.797152519226074,
+    2.4180588722229004,
+    8.278268814086914
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1980": {
+   "file": "1980.jpg",
+   "eye": [
+    2.279395818710327,
+    3.698476552963257,
+    6.8166890144348145
+   ],
+   "faces": [
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2045": {
+   "file": "2045.jpg",
+   "eye": [
+    -0.8015416860580444,
+    3.432154417037964,
+    7.5280327796936035
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.029,
+    0.029
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2046": {
+   "file": "2046.jpg",
+   "eye": [
+    -0.39450603723526,
+    4.913427352905273,
+    10.198983192443848
+   ],
+   "faces": [
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2112": {
+   "file": "2112.jpg",
+   "eye": [
+    -2.875913143157959,
+    4.608632564544678,
+    6.881261348724365
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.021,
+    0.006
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2178": {
+   "file": "2178.jpg",
+   "eye": [
+    -2.1572651863098145,
+    4.580630779266357,
+    6.553152084350586
+   ],
+   "faces": [
+    "facewink"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2179": {
+   "file": "2179.jpg",
+   "eye": [
+    -1.108496904373169,
+    4.492148399353027,
+    13.707145690917969
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013,
+    0.013,
+    0.028,
+    0.013,
+    0.028
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "2264": {
+   "file": "2264.jpg",
+   "eye": [
+    1.7358611822128296,
+    3.0525741577148438,
+    12.092541694641113
+   ],
+   "faces": [
+    "facecool",
+    "facewow",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.029,
+    0.023,
+    0.027,
+    0.024,
+    0.026,
+    0.029
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "2349": {
+   "file": "2349.jpg",
+   "eye": [
+    0.08438779413700104,
+    6.265766620635986,
+    3.4595255851745605
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "2350": {
+   "file": "2350.jpg",
+   "eye": [
+    0.9217174053192139,
+    5.070023536682129,
+    8.875702857971191
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2453": {
+   "file": "2453.jpg",
+   "eye": [
+    -0.6639723181724548,
+    4.799466133117676,
+    14.29206657409668
+   ],
+   "faces": [
+    "facewink",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2555": {
+   "file": "2555.jpg",
+   "eye": [
+    -1.7627010345458984,
+    2.6987996101379395,
+    12.542268753051758
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    0.074,
+    -0.012,
+    0.007,
+    0.035
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "2556": {
+   "file": "2556.jpg",
+   "eye": [
+    -0.7487828731536865,
+    5.14375114440918,
+    14.687628746032715
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.014,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2610": {
+   "file": "2610.jpg",
+   "eye": [
+    -0.009983981028199196,
+    5.096373558044434,
+    14.256465911865234
+   ],
+   "faces": [
+    "facewow",
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2664": {
+   "file": "2664.jpg",
+   "eye": [
+    0.6580416560173035,
+    4.514985084533691,
+    8.735612869262695
+   ],
+   "faces": [
+    "facesad",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.021,
+    0.019,
+    0.013,
+    0.028
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2665": {
+   "file": "2665.jpg",
+   "eye": [
+    2.1295459270477295,
+    8.528701782226562,
+    16.472505569458008
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2705": {
+   "file": "2705.jpg",
+   "eye": [
+    2.1295459270477295,
+    8.528701782226562,
+    16.472505569458008
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2745": {
+   "file": "2745.jpg",
+   "eye": [
+    2.1295459270477295,
+    8.528701782226562,
+    16.472505569458008
+   ],
+   "faces": [
+    "facesad",
+    "faceshut",
+    "facesad"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2746": {
+   "file": "2746.jpg",
+   "eye": [
+    0.911867082118988,
+    4.872899532318115,
+    12.422999382019043
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2785": {
+   "file": "2785.jpg",
+   "eye": [
+    1.513015627861023,
+    4.830500602722168,
+    11.948957443237305
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2824": {
+   "file": "2824.jpg",
+   "eye": [
+    -1.6094281673431396,
+    3.850421667098999,
+    5.190496444702148
+   ],
+   "faces": [
+    "facewow",
+    "facewink"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2825": {
+   "file": "2825.jpg",
+   "eye": [
+    0.911867082118988,
+    4.872899532318115,
+    12.422999382019043
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2841": {
+   "file": "2841.jpg",
+   "eye": [
+    1.5242046117782593,
+    4.8296799659729,
+    11.939506530761719
+   ],
+   "faces": [
+    "facewow",
+    "facewink"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2856": {
+   "file": "2856.jpg",
+   "eye": [
+    9.224125862121582,
+    3.3445663452148438,
+    11.23673152923584
+   ],
+   "faces": [
+    "facewow",
+    "facewink"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "2857": {
+   "file": "2857.jpg",
+   "eye": [
+    -1.485902190208435,
+    5.184029579162598,
+    14.98741626739502
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2921": {
+   "file": "2921.jpg",
+   "eye": [
+    1.0780930519104004,
+    5.173851490020752,
+    8.582868576049805
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2984": {
+   "file": "2984.jpg",
+   "eye": [
+    -0.3726849853992462,
+    4.357669830322266,
+    8.390301704406738
+   ],
+   "faces": [
+    "facelaugh",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "2985": {
+   "file": "2985.jpg",
+   "eye": [
+    1.608093500137329,
+    4.830154895782471,
+    6.994758605957031
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.023,
+    0.023
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3048": {
+   "file": "3048.jpg",
+   "eye": [
+    1.6233463287353516,
+    4.886048316955566,
+    7.198730945587158
+   ],
+   "faces": [
+    "facelaugh",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.015,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3111": {
+   "file": "3111.jpg",
+   "eye": [
+    -2.441899061203003,
+    3.9662442207336426,
+    3.4496910572052
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "desk_lamp_arm_01",
+    "duck"
+   ],
+   "alerts": []
+  },
+  "3112": {
+   "file": "3112.jpg",
+   "eye": [
+    -1.843788504600525,
+    4.58306884765625,
+    8.116325378417969
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3154": {
+   "file": "3154.jpg",
+   "eye": [
+    0.21632294356822968,
+    4.573008060455322,
+    7.7469482421875
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.008,
+    0.018
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3195": {
+   "file": "3195.jpg",
+   "eye": [
+    0.3058164417743683,
+    4.543506145477295,
+    6.051970481872559
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.006,
+    0.021
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3196": {
+   "file": "3196.jpg",
+   "eye": [
+    -0.7076669931411743,
+    5.161179542541504,
+    13.693090438842773
+   ],
+   "faces": [
+    "facewow",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    0.008,
+    0.019,
+    0.019,
+    0.008
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3236": {
+   "file": "3236.jpg",
+   "eye": [
+    -0.23777556419372559,
+    4.625194072723389,
+    6.476459980010986
+   ],
+   "faces": [
+    "facesad",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.01,
+    0.016,
+    0.021,
+    0.006
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3275": {
+   "file": "3275.jpg",
+   "eye": [
+    7.127076148986816,
+    4.237290382385254,
+    5.572726249694824
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    -0.021,
+    0.123,
+    -0.014,
+    0.083,
+    0.019,
+    0.021,
+    0.102,
+    -0.018
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3276": {
+   "file": "3276.jpg",
+   "eye": [
+    -0.7076669931411743,
+    5.161179542541504,
+    13.693090438842773
+   ],
+   "faces": [
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "3305": {
+   "file": "3305.jpg",
+   "eye": [
+    -0.017437683418393135,
+    5.116933345794678,
+    13.290632247924805
+   ],
+   "faces": [
+    "facehappy",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.016,
+    0.024,
+    0.015,
+    0.025
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "3334": {
+   "file": "3334.jpg",
+   "eye": [
+    1.1278738975524902,
+    4.66439151763916,
+    4.855738162994385
+   ],
+   "faces": [
+    "faceshut",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.027,
+    0.026,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3335": {
+   "file": "3335.jpg",
+   "eye": [
+    0.5325494408607483,
+    5.123384952545166,
+    8.32504653930664
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3359": {
+   "file": "3359.jpg",
+   "eye": [
+    1.2642934322357178,
+    5.123384952545166,
+    8.18686294555664
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3383": {
+   "file": "3383.jpg",
+   "eye": [
+    1.9798295497894287,
+    5.123384952545166,
+    7.9805827140808105
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3384": {
+   "file": "3384.jpg",
+   "eye": [
+    -0.11391923576593399,
+    4.636976718902588,
+    8.092220306396484
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "3463": {
+   "file": "3463.jpg",
+   "eye": [
+    -0.0009430163190700114,
+    4.629985332489014,
+    7.693673133850098
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "3542": {
+   "file": "3542.jpg",
+   "eye": [
+    0.08567909896373749,
+    4.622862815856934,
+    7.284109115600586
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "3543": {
+   "file": "3543.jpg",
+   "eye": [
+    1.8143812417984009,
+    2.64599347114563,
+    6.168948173522949
+   ],
+   "faces": [
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3591": {
+   "file": "3591.jpg",
+   "eye": [
+    1.8143812417984009,
+    2.64599347114563,
+    9.16894817352295
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3638": {
+   "file": "3638.jpg",
+   "eye": [
+    -2.1578211784362793,
+    5.52431583404541,
+    16.560754776000977
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.006,
+    0.021
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3639": {
+   "file": "3639.jpg",
+   "eye": [
+    0.23218321800231934,
+    5.940987586975098,
+    8.195023536682129
+   ],
+   "faces": [
+    "facesmile",
+    "faceshut",
+    "facecool",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3675": {
+   "file": "3675.jpg",
+   "eye": [
+    -0.8189952373504639,
+    5.583878517150879,
+    7.784440517425537
+   ],
+   "faces": [
+    "facesmile",
+    "faceshut",
+    "facecool",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3710": {
+   "file": "3710.jpg",
+   "eye": [
+    0.1947021484375,
+    4.916410446166992,
+    7.7156982421875
+   ],
+   "faces": [
+    "facesmile",
+    "faceshut",
+    "facecool",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3711": {
+   "file": "3711.jpg",
+   "eye": [
+    -1.0355397462844849,
+    5.752742767333984,
+    7.772758960723877
+   ],
+   "faces": [
+    "facesad",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.014,
+    0.026,
+    0.025,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3731": {
+   "file": "3731.jpg",
+   "eye": [
+    0.5276366472244263,
+    5.032225608825684,
+    6.371002674102783
+   ],
+   "faces": [
+    "facepanic",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.025,
+    0.015,
+    0.014,
+    0.026
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3750": {
+   "file": "3750.jpg",
+   "eye": [
+    1.7054471969604492,
+    4.61404275894165,
+    4.819428443908691
+   ],
+   "faces": [
+    "facepanic",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.015,
+    0.025,
+    0.026,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3751": {
+   "file": "3751.jpg",
+   "eye": [
+    -0.6131755709648132,
+    4.973838806152344,
+    9.528629302978516
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "3855": {
+   "file": "3855.jpg",
+   "eye": [
+    -0.379232794046402,
+    9.885642051696777,
+    22.510656356811523
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.023,
+    0.017
+   ],
+   "clear_centres": 4,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3958": {
+   "file": "3958.jpg",
+   "eye": [
+    1.0748398303985596,
+    4.524693489074707,
+    8.57654857635498
+   ],
+   "faces": [
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3959": {
+   "file": "3959.jpg",
+   "eye": [
+    -1.0658557415008545,
+    5.611189842224121,
+    9.846137046813965
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3981": {
+   "file": "3981.jpg",
+   "eye": [
+    -0.38840150833129883,
+    5.611189842224121,
+    9.308786392211914
+   ],
+   "faces": [
+    "facesad",
+    "faceshut",
+    "facesad"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "4002": {
+   "file": "4002.jpg",
+   "eye": [
+    1.0362430810928345,
+    5.448237419128418,
+    9.110851287841797
+   ],
+   "faces": [
+    "facesad",
+    "faceshut",
+    "facesad"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "4003": {
+   "file": "4003.jpg",
+   "eye": [
+    -2.075387477874756,
+    3.5315499305725098,
+    9.270566940307617
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "4037": {
+   "file": "4037.jpg",
+   "eye": [
+    -0.242170512676239,
+    3.8897531032562256,
+    7.722919464111328
+   ],
+   "faces": [
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.018,
+    0.009
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "4071": {
+   "file": "4071.jpg",
+   "eye": [
+    0.8641279935836792,
+    4.190000057220459,
+    5.850895404815674
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.021,
+    0.006
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "4072": {
+   "file": "4072.jpg",
+   "eye": [
+    -0.6342252492904663,
+    5.264184951782227,
+    13.246607780456543
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4125": {
+   "file": "4125.jpg",
+   "eye": [
+    0.050570376217365265,
+    5.220271110534668,
+    12.846969604492188
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4178": {
+   "file": "4178.jpg",
+   "eye": [
+    0.6987841129302979,
+    4.694704055786133,
+    4.186258792877197
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4179": {
+   "file": "4179.jpg",
+   "eye": [
+    -1.9394214153289795,
+    5.036634922027588,
+    5.740904331207275
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.015,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4218": {
+   "file": "4218.jpg",
+   "eye": [
+    -1.5715093612670898,
+    5.012205600738525,
+    5.710422039031982
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.014,
+    0.015,
+    0.025
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4257": {
+   "file": "4257.jpg",
+   "eye": [
+    -1.2004010677337646,
+    4.986854076385498,
+    5.6566362380981445
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facewow",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013,
+    0.016,
+    0.024
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4258": {
+   "file": "4258.jpg",
+   "eye": [
+    -0.08473394811153412,
+    4.643037796020508,
+    8.085859298706055
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4301": {
+   "file": "4301.jpg",
+   "eye": [
+    -0.0013746661134064198,
+    4.636355400085449,
+    7.8956193923950195
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4344": {
+   "file": "4344.jpg",
+   "eye": [
+    0.07448577880859375,
+    4.629444599151611,
+    7.696737289428711
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4345": {
+   "file": "4345.jpg",
+   "eye": [
+    -0.05791182070970535,
+    4.6258769035339355,
+    8.187766075134277
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4398": {
+   "file": "4398.jpg",
+   "eye": [
+    0.0,
+    4.618804454803467,
+    7.985747814178467
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4450": {
+   "file": "4450.jpg",
+   "eye": [
+    -1.2405550479888916,
+    4.772132873535156,
+    6.785666465759277
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4451": {
+   "file": "4451.jpg",
+   "eye": [
+    0.8019864559173584,
+    4.717907428741455,
+    4.654407024383545
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.015,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4485": {
+   "file": "4485.jpg",
+   "eye": [
+    0.7539963722229004,
+    4.706302642822266,
+    4.4187140464782715
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facelaugh",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.022,
+    0.019,
+    0.013,
+    0.028
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4518": {
+   "file": "4518.jpg",
+   "eye": [
+    0.698828935623169,
+    4.694713115692139,
+    4.186435222625732
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facewow",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.016,
+    0.024,
+    0.015,
+    0.026
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4519": {
+   "file": "4519.jpg",
+   "eye": [
+    -1.5448760986328125,
+    4.766071796417236,
+    3.764876127243042
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesad",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.015,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4559": {
+   "file": "4559.jpg",
+   "eye": [
+    -1.225318431854248,
+    4.751679420471191,
+    3.6917569637298584
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.013,
+    0.016,
+    0.024
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4598": {
+   "file": "4598.jpg",
+   "eye": [
+    1.0812208652496338,
+    4.512879848480225,
+    3.450723648071289
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.004,
+    0.039
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4599": {
+   "file": "4599.jpg",
+   "eye": [
+    -0.7076669931411743,
+    5.161179542541504,
+    13.693090438842773
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.015,
+    0.014,
+    0.027
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4632": {
+   "file": "4632.jpg",
+   "eye": [
+    0.3965216875076294,
+    4.110159873962402,
+    5.813364505767822
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.057,
+    -0.005,
+    0.013,
+    0.028
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4665": {
+   "file": "4665.jpg",
+   "eye": [
+    0.7992475032806396,
+    4.686883926391602,
+    3.141031265258789
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facepanic",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.015,
+    0.025,
+    0.016,
+    0.025
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4666": {
+   "file": "4666.jpg",
+   "eye": [
+    1.9427329301834106,
+    6.369357109069824,
+    9.749839782714844
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4735": {
+   "file": "4735.jpg",
+   "eye": [
+    -0.18652847409248352,
+    6.390447616577148,
+    4.141319274902344
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4803": {
+   "file": "4803.jpg",
+   "eye": [
+    -0.1907520890235901,
+    4.15113639831543,
+    9.973942756652832
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4804": {
+   "file": "4804.jpg",
+   "eye": [
+    0.04475671052932739,
+    4.301806449890137,
+    7.981707572937012
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4844": {
+   "file": "4844.jpg",
+   "eye": [
+    1.4237160682678223,
+    6.835538864135742,
+    14.422417640686035
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "4883": {
+   "file": "4883.jpg",
+   "eye": [
+    0.6609207391738892,
+    6.602988243103027,
+    7.18095588684082
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "4884": {
+   "file": "4884.jpg",
+   "eye": [
+    1.2491607666015625,
+    2.680000066757202,
+    9.343598365783691
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4930": {
+   "file": "4930.jpg",
+   "eye": [
+    -0.21725410223007202,
+    2.0693676471710205,
+    9.08510971069336
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4976": {
+   "file": "4976.jpg",
+   "eye": [
+    1.5934488773345947,
+    4.439375877380371,
+    7.239209175109863
+   ],
+   "faces": [
+    "facehappy",
+    "facelaugh",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "4977": {
+   "file": "4977.jpg",
+   "eye": [
+    1.3456372022628784,
+    4.447488307952881,
+    7.756711483001709
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5014": {
+   "file": "5014.jpg",
+   "eye": [
+    1.3456372022628784,
+    4.447488307952881,
+    7.756711483001709
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5051": {
+   "file": "5051.jpg",
+   "eye": [
+    3.0035510063171387,
+    5.126224040985107,
+    8.721745491027832
+   ],
+   "faces": [
+    "facehappy",
+    "faceshut",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5052": {
+   "file": "5052.jpg",
+   "eye": [
+    -1.3446083068847656,
+    2.179537057876587,
+    9.209524154663086
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5079": {
+   "file": "5079.jpg",
+   "eye": [
+    -3.4700448513031006,
+    3.1203126907348633,
+    9.45439338684082
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5105": {
+   "file": "5105.jpg",
+   "eye": [
+    0.7916379570960999,
+    1.2616581916809082,
+    6.8374176025390625
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5106": {
+   "file": "5106.jpg",
+   "eye": [
+    -0.688513994216919,
+    4.440598011016846,
+    7.240773677825928
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5125": {
+   "file": "5125.jpg",
+   "eye": [
+    -1.7649792432785034,
+    2.4442453384399414,
+    10.690030097961426
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.019,
+    0.02
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5144": {
+   "file": "5144.jpg",
+   "eye": [
+    -1.7649792432785034,
+    2.4442453384399414,
+    10.690030097961426
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5145": {
+   "file": "5145.jpg",
+   "eye": [
+    1.514952301979065,
+    2.2198362350463867,
+    9.41411018371582
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "5190": {
+   "file": "5190.jpg",
+   "eye": [
+    -0.3386000990867615,
+    2.7995448112487793,
+    7.739998817443848
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.006,
+    0.021
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5234": {
+   "file": "5234.jpg",
+   "eye": [
+    -0.81214439868927,
+    2.204516887664795,
+    9.581052780151367
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "5235": {
+   "file": "5235.jpg",
+   "eye": [
+    2.9445419311523438,
+    9.860721588134766,
+    20.698429107666016
+   ],
+   "faces": [
+    "facecool",
+    "facecool",
+    "facecool",
+    "facecool",
+    "facehappy",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.007,
+    -0.004,
+    0.034,
+    -0.006,
+    0.038,
+    0.016,
+    0.01,
+    0.006,
+    0.021
+   ],
+   "clear_centres": 4,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5269": {
+   "file": "5269.jpg",
+   "eye": [
+    6.9771552085876465,
+    8.938924789428711,
+    15.876025199890137
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.01,
+    0.016,
+    0.016,
+    0.01,
+    0.03,
+    -0.001,
+    0.03,
+    -0.001,
+    0.007,
+    0.02
+   ],
+   "clear_centres": 3,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5302": {
+   "file": "5302.jpg",
+   "eye": [
+    0.4542824625968933,
+    7.272330284118652,
+    6.944881439208984
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.002,
+    0.006,
+    0.021,
+    0.003,
+    0.025,
+    0.004,
+    0.023,
+    0.011,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5303": {
+   "file": "5303.jpg",
+   "eye": [
+    0.30078911781311035,
+    5.081831932067871,
+    11.505691528320312
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facesmile",
+    "facewow"
+   ],
+   "foot_gaps": [
+    -0.027,
+    0.107,
+    0.018,
+    0.009,
+    0.093,
+    -0.025,
+    0.018,
+    0.009,
+    0.006,
+    0.02
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "duck",
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5336": {
+   "file": "5336.jpg",
+   "eye": [
+    -1.7257695198059082,
+    4.675515651702881,
+    16.49627113342285
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facesmile",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    -0.027,
+    0.107,
+    0.063,
+    -0.018,
+    0.071,
+    -0.02,
+    0.033,
+    -0.003,
+    0.01,
+    0.016
+   ],
+   "clear_centres": 5,
+   "assets": [
+    "duck",
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5369": {
+   "file": "5369.jpg",
+   "eye": [
+    2.45211124420166,
+    6.561511993408203,
+    19.513450622558594
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh",
+    "facelaugh",
+    "facecry"
+   ],
+   "foot_gaps": [
+    -0.023,
+    0.081,
+    0.103,
+    -0.027,
+    0.04,
+    -0.007,
+    0.047,
+    -0.011,
+    0.016,
+    0.01
+   ],
+   "clear_centres": 4,
+   "assets": [
+    "duck",
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "713": {
+   "file": "713.jpg",
+   "eye": [
+    -1.341299057006836,
+    5.91854190826416,
+    9.7438383102417
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "720": {
+   "file": "720.jpg",
+   "eye": [
+    -1.395796537399292,
+    5.93270206451416,
+    9.387078285217285
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "728": {
+   "file": "728.jpg",
+   "eye": [
+    -1.5027296543121338,
+    5.943402290344238,
+    8.407669067382812
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "741": {
+   "file": "741.jpg",
+   "eye": [
+    -1.541923999786377,
+    5.868988037109375,
+    6.79425048828125
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "747": {
+   "file": "747.jpg",
+   "eye": [
+    -1.5320959091186523,
+    5.845963954925537,
+    6.534900188446045
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "2182": {
+   "file": "2182.jpg",
+   "eye": [
+    -1.098738193511963,
+    4.4870734214782715,
+    13.70316219329834
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.015,
+    0.026,
+    0.013,
+    0.027
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "2193": {
+   "file": "2193.jpg",
+   "eye": [
+    -0.9140304923057556,
+    4.391213417053223,
+    13.625997543334961
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.014,
+    0.025,
+    0.016
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "2208": {
+   "file": "2208.jpg",
+   "eye": [
+    -0.38446375727653503,
+    4.118381500244141,
+    13.385597229003906
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.023,
+    0.02,
+    0.02
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "2226": {
+   "file": "2226.jpg",
+   "eye": [
+    0.442851185798645,
+    3.6977288722991943,
+    12.948917388916016
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.022,
+    0.025,
+    0.018,
+    0.019,
+    0.021
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "2249": {
+   "file": "2249.jpg",
+   "eye": [
+    1.387978434562683,
+    3.224773406982422,
+    12.3463716506958
+   ],
+   "faces": [
+    "facecool",
+    "facewow",
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "2272": {
+   "file": "2272.jpg",
+   "eye": [
+    1.7897405624389648,
+    3.025991201400757,
+    12.051519393920898
+   ],
+   "faces": [
+    "facecool",
+    "facewow",
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "5077": {
+   "file": "5077.jpg",
+   "eye": [
+    -1.3446083068847656,
+    2.179537057876587,
+    9.209524154663086
+   ],
+   "faces": [
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "5078": {
+   "file": "5078.jpg",
+   "eye": [
+    -3.4940671920776367,
+    3.1292686462402344,
+    9.457071304321289
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "5086": {
+   "file": "5086.jpg",
+   "eye": [
+    -2.285076141357422,
+    2.6735363006591797,
+    9.209585189819336
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "380": {
+   "file": "380.jpg",
+   "eye": [
+    0.20580512285232544,
+    3.1859941482543945,
+    2.933488368988037
+   ],
+   "faces": [
+    "facesmile",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.038,
+    0.03
+   ],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "381": {
+   "file": "381.jpg",
+   "eye": [
+    1.0375003814697266,
+    3.6201231479644775,
+    5.397197723388672
+   ],
+   "faces": [
+    "facesmile",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "433": {
+   "file": "433.jpg",
+   "eye": [
+    -1.1007035970687866,
+    1.769496202468872,
+    17.8157958984375
+   ],
+   "faces": [
+    "facecool",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.02,
+    0.034
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "490": {
+   "file": "490.jpg",
+   "eye": [
+    1.2601431608200073,
+    2.118961811065674,
+    21.89350128173828
+   ],
+   "faces": [
+    "facewink",
+    "facecool",
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "491": {
+   "file": "491.jpg",
+   "eye": [
+    -2.0869815349578857,
+    3.409135341644287,
+    6.423069000244141
+   ],
+   "faces": [
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "652": {
+   "file": "652.jpg",
+   "eye": [
+    -0.7126193046569824,
+    4.613100051879883,
+    5.4159836769104
+   ],
+   "faces": [
+    "faceshut",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.025,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "653": {
+   "file": "653.jpg",
+   "eye": [
+    2.3459417819976807,
+    3.9183990955352783,
+    5.845976829528809
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01",
+    "sofa_02",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "712": {
+   "file": "712.jpg",
+   "eye": [
+    -0.8924593925476074,
+    4.881901264190674,
+    18.029138565063477
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 3,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "748": {
+   "file": "748.jpg",
+   "eye": [
+    0.38944411277770996,
+    4.5913310050964355,
+    8.5297212600708
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "869": {
+   "file": "869.jpg",
+   "eye": [
+    0.7429065108299255,
+    3.9624459743499756,
+    8.267995834350586
+   ],
+   "faces": [
+    "facewow",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "870": {
+   "file": "870.jpg",
+   "eye": [
+    -0.20382583141326904,
+    3.916053056716919,
+    7.176530838012695
+   ],
+   "faces": [
+    "facewow",
+    "facecool"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01"
+   ],
+   "alerts": []
+  },
+  "1510": {
+   "file": "1510.jpg",
+   "eye": [
+    -0.08443289995193481,
+    6.394356727600098,
+    3.4931578636169434
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "1511": {
+   "file": "1511.jpg",
+   "eye": [
+    0.14464545249938965,
+    5.312958717346191,
+    2.5645949840545654
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1554": {
+   "file": "1554.jpg",
+   "eye": [
+    0.14464545249938965,
+    5.312958717346191,
+    2.5645949840545654
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "1555": {
+   "file": "1555.jpg",
+   "eye": [
+    0.04037898778915405,
+    6.299941062927246,
+    3.4700474739074707
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "1584": {
+   "file": "1584.jpg",
+   "eye": [
+    -1.8048453330993652,
+    4.948544502258301,
+    14.430702209472656
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.015,
+    0.024,
+    0.016
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "1585": {
+   "file": "1585.jpg",
+   "eye": [
+    0.6972756385803223,
+    4.982689380645752,
+    16.199535369873047
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.025,
+    0.015,
+    0.025,
+    0.015,
+    0.013,
+    0.027
+   ],
+   "clear_centres": 3,
+   "assets": [],
+   "alerts": []
+  },
+  "1972": {
+   "file": "1972.jpg",
+   "eye": [
+    -0.9139094948768616,
+    2.6764745712280273,
+    11.025267601013184
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1973": {
+   "file": "1973.jpg",
+   "eye": [
+    3.0398144721984863,
+    4.061140060424805,
+    6.954766750335693
+   ],
+   "faces": [
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1997": {
+   "file": "1997.jpg",
+   "eye": [
+    -0.3335019052028656,
+    2.4203906059265137,
+    5.549095630645752
+   ],
+   "faces": [
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "1998": {
+   "file": "1998.jpg",
+   "eye": [
+    -0.6218816041946411,
+    2.49344801902771,
+    6.064818859100342
+   ],
+   "faces": [
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.014,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "2273": {
+   "file": "2273.jpg",
+   "eye": [
+    0.027814388275146484,
+    3.8551933765411377,
+    7.589345932006836
+   ],
+   "faces": [
+    "facecool",
+    "facewow",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.023,
+    0.035,
+    0.017,
+    0.031,
+    0.041,
+    0.025
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "2303": {
+   "file": "2303.jpg",
+   "eye": [
+    0.027814388275146484,
+    3.8551933765411377,
+    7.589345932006836
+   ],
+   "faces": [
+    "facewink",
+    "facepanic",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.014,
+    0.026,
+    0.019,
+    0.025
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "2304": {
+   "file": "2304.jpg",
+   "eye": [
+    -1.6927719116210938e-05,
+    6.3308820724487305,
+    3.478598117828369
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "2412": {
+   "file": "2412.jpg",
+   "eye": [
+    -2.991405963897705,
+    4.203052997589111,
+    8.630010604858398
+   ],
+   "faces": [
+    "facesmile",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2413": {
+   "file": "2413.jpg",
+   "eye": [
+    -1.436686396598816,
+    5.7443766593933105,
+    6.734991550445557
+   ],
+   "faces": [
+    "facesmile",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2447": {
+   "file": "2447.jpg",
+   "eye": [
+    0.7208703756332397,
+    5.031435966491699,
+    6.129258632659912
+   ],
+   "faces": [
+    "facewink",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2448": {
+   "file": "2448.jpg",
+   "eye": [
+    -0.7483164668083191,
+    4.840941429138184,
+    14.278728485107422
+   ],
+   "faces": [
+    "facewink",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2479": {
+   "file": "2479.jpg",
+   "eye": [
+    1.3715683221817017,
+    3.7995765209198,
+    14.43523120880127
+   ],
+   "faces": [
+    "facewink",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2480": {
+   "file": "2480.jpg",
+   "eye": [
+    3.0941739082336426,
+    4.376849174499512,
+    13.804203987121582
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    0.056,
+    -0.005,
+    0.087,
+    -0.015
+   ],
+   "clear_centres": 2,
+   "assets": [],
+   "alerts": []
+  },
+  "2946": {
+   "file": "2946.jpg",
+   "eye": [
+    0.53960120677948,
+    4.81578254699707,
+    7.447714805603027
+   ],
+   "faces": [
+    "facesmile",
+    "faceshut"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "2947": {
+   "file": "2947.jpg",
+   "eye": [
+    0.5638893842697144,
+    4.833551406860352,
+    9.152510643005371
+   ],
+   "faces": [
+    "facelaugh",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 0,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "2999": {
+   "file": "2999.jpg",
+   "eye": [
+    3.5753085613250732,
+    4.250014781951904,
+    5.791988372802734
+   ],
+   "faces": [
+    "facesmile",
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.035,
+    0.035
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3000": {
+   "file": "3000.jpg",
+   "eye": [
+    3.239744186401367,
+    4.189039707183838,
+    4.643906116485596
+   ],
+   "faces": [
+    "facesmile",
+    "faceyum"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.035,
+    0.035
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3026": {
+   "file": "3026.jpg",
+   "eye": [
+    2.6681082248687744,
+    4.2556843757629395,
+    3.4272892475128174
+   ],
+   "faces": [
+    "facesmile",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.015,
+    0.015
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3027": {
+   "file": "3027.jpg",
+   "eye": [
+    2.5498921871185303,
+    4.172703742980957,
+    3.863170623779297
+   ],
+   "faces": [
+    "facesmile",
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.017,
+    0.017
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3050": {
+   "file": "3050.jpg",
+   "eye": [
+    1.6844589710235596,
+    4.916432857513428,
+    7.234605312347412
+   ],
+   "faces": [
+    "facelaugh",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.013,
+    0.014,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle"
+   ],
+   "alerts": []
+  },
+  "3051": {
+   "file": "3051.jpg",
+   "eye": [
+    1.7664217948913574,
+    6.863359451293945,
+    6.827731132507324
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "desk_lamp_arm_01",
+    "duck"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "3241": {
+   "file": "3241.jpg",
+   "eye": [
+    -0.19334864616394043,
+    4.622133731842041,
+    6.401117324829102
+   ],
+   "faces": [
+    "facesad",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.016,
+    0.01,
+    0.02,
+    0.006
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "3242": {
+   "file": "3242.jpg",
+   "eye": [
+    -6.9434919357299805,
+    3.550670623779297,
+    5.5001044273376465
+   ],
+   "faces": [
+    "facelaugh",
+    "facelaugh",
+    "facelaugh",
+    "facelaugh"
+   ],
+   "foot_gaps": [
+    -0.006,
+    0.059,
+    0.077,
+    -0.013,
+    0.12,
+    -0.021,
+    0.054,
+    -0.004
+   ],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3592": {
+   "file": "3592.jpg",
+   "eye": [
+    -0.878899872303009,
+    5.342402458190918,
+    12.66681957244873
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "3829": {
+   "file": "3829.jpg",
+   "eye": [
+    0.9438968896865845,
+    3.583906650543213,
+    6.270648956298828
+   ],
+   "faces": [],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [],
+   "alerts": []
+  },
+  "3830": {
+   "file": "3830.jpg",
+   "eye": [
+    -0.6240944862365723,
+    9.98141860961914,
+    22.86201286315918
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.013,
+    0.028
+   ],
+   "clear_centres": 5,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3892": {
+   "file": "3892.jpg",
+   "eye": [
+    0.10358989238739014,
+    9.686141014099121,
+    21.76949119567871
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [
+    0.024,
+    0.016
+   ],
+   "clear_centres": 4,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3893": {
+   "file": "3893.jpg",
+   "eye": [
+    1.0748398303985596,
+    4.524693489074707,
+    8.57654857635498
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.028,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3926": {
+   "file": "3926.jpg",
+   "eye": [
+    1.0748398303985596,
+    4.524693489074707,
+    8.57654857635498
+   ],
+   "faces": [
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.026,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "3927": {
+   "file": "3927.jpg",
+   "eye": [
+    1.0748398303985596,
+    4.524693489074707,
+    8.57654857635498
+   ],
+   "faces": [
+    "facesad"
+   ],
+   "foot_gaps": [
+    0.027,
+    0.014
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4402": {
+   "file": "4402.jpg",
+   "eye": [
+    0.00609941128641367,
+    4.618005275726318,
+    7.962858200073242
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 0,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": [
+    "check-face-or-insert"
+   ]
+  },
+  "4403": {
+   "file": "4403.jpg",
+   "eye": [
+    0.6105620265007019,
+    4.949188232421875,
+    8.982441902160645
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.022,
+    0.018
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4573": {
+   "file": "4573.jpg",
+   "eye": [
+    -1.0680851936340332,
+    4.744431972503662,
+    3.648266077041626
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facesmile",
+    "facehappy"
+   ],
+   "foot_gaps": [
+    0.017,
+    0.023,
+    0.028,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4574": {
+   "file": "4574.jpg",
+   "eye": [
+    1.2214871644973755,
+    4.727837085723877,
+    5.051187515258789
+   ],
+   "faces": [
+    "facesmile",
+    "facesmile",
+    "facecry"
+   ],
+   "foot_gaps": [
+    -0.0,
+    0.047
+   ],
+   "clear_centres": 2,
+   "assets": [
+    "modern_ceiling_lamp_01",
+    "wall_clock"
+   ],
+   "alerts": []
+  },
+  "4747": {
+   "file": "4747.jpg",
+   "eye": [
+    -0.18431109189987183,
+    6.157015323638916,
+    3.865285873413086
+   ],
+   "faces": [
+    "facecool"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4748": {
+   "file": "4748.jpg",
+   "eye": [
+    -1.5432571172714233,
+    4.7223429679870605,
+    9.601579666137695
+   ],
+   "faces": [
+    "faceshut"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "desk_lamp_arm_01",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4946": {
+   "file": "4946.jpg",
+   "eye": [
+    -0.4119908809661865,
+    2.0840530395507812,
+    8.973779678344727
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "duck",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "4947": {
+   "file": "4947.jpg",
+   "eye": [
+    2.7676074504852295,
+    4.487253189086914,
+    7.630449295043945
+   ],
+   "faces": [
+    "facehappy",
+    "facelaugh",
+    "facesmile"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 2,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5123": {
+   "file": "5123.jpg",
+   "eye": [
+    0.29441332817077637,
+    4.010000228881836,
+    4.590307235717773
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "ceramic_vase_01",
+    "modern_ceiling_lamp_01",
+    "pot_enamel_01",
+    "vintage_electric_kettle",
+    "wall_clock",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5124": {
+   "file": "5124.jpg",
+   "eye": [
+    -1.7649792432785034,
+    2.4442453384399414,
+    10.690030097961426
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5168": {
+   "file": "5168.jpg",
+   "eye": [
+    0.08124332129955292,
+    2.592893123626709,
+    3.7048749923706055
+   ],
+   "faces": [
+    "facelaugh"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "5169": {
+   "file": "5169.jpg",
+   "eye": [
+    0.5328779220581055,
+    4.302258491516113,
+    3.9216232299804688
+   ],
+   "faces": [
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.019,
+    0.007
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5198": {
+   "file": "5198.jpg",
+   "eye": [
+    -0.7283068299293518,
+    2.366544008255005,
+    8.564584732055664
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [
+    0.009,
+    0.017
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "ceiling_fan",
+    "modern_ceiling_lamp_01"
+   ],
+   "alerts": []
+  },
+  "5199": {
+   "file": "5199.jpg",
+   "eye": [
+    -0.81214439868927,
+    2.204516887664795,
+    8.414385795593262
+   ],
+   "faces": [
+    "facepanic"
+   ],
+   "foot_gaps": [],
+   "clear_centres": 1,
+   "assets": [],
+   "alerts": []
+  },
+  "5315": {
+   "file": "5315.jpg",
+   "eye": [
+    0.30078911781311035,
+    5.081831932067871,
+    11.505691528320312
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facesmile",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.04,
+    -0.007,
+    0.091,
+    -0.025,
+    -0.019,
+    0.067,
+    0.07,
+    -0.02,
+    0.013,
+    0.013
+   ],
+   "clear_centres": 1,
+   "assets": [
+    "duck",
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  },
+  "5316": {
+   "file": "5316.jpg",
+   "eye": [
+    -3.0050110816955566,
+    4.11273717880249,
+    14.7506742477417
+   ],
+   "faces": [
+    "facehappy",
+    "facehappy",
+    "facehappy",
+    "facesmile",
+    "facewow"
+   ],
+   "foot_gaps": [
+    0.01,
+    0.016,
+    0.099,
+    -0.026,
+    -0.004,
+    0.034,
+    0.072,
+    -0.02,
+    0.015,
+    0.012
+   ],
+   "clear_centres": 3,
+   "assets": [
+    "duck",
+    "vintage_electric_kettle",
+    "wicker_basket_01"
+   ],
+   "alerts": []
+  }
+ }
+}
