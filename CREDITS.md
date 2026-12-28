@@ -1,5 +1,5 @@
 # Bến Mây · Điểm đổi tiền
-Bộ 52 ảnh tĩnh và bản phim không tiếng dùng biểu cảm V1 của art.face theo yêu cầu chủ dự án. Không chuyển đổi HD. Giữ khung dựng, ngoại hình và động tác.
+Bộ 52 ảnh tĩnh và bản phim không tiếng dùng biểu cảm V1 của art.face theo yêu cầu chủ dự án. Bản V2 dựng trực tiếp ở 1080 × 1920, giữ ngoại hình V1 và dùng lại các tài nguyên dưới đây. Bản dựng điều chỉnh máy quay, diễn xuất và ánh sáng cho 14 cảnh, đồng thời giữ màu cá chiên liền mạch ở cảnh 45–47.
 
 [Duck Plush](https://sketchfab.com/3d-models/duck-plush-886b9a0dfbc34cf2bea40cfb724457a6) của [SunnyBuns](https://sketchfab.com/SunnyBuns), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giữ nguyên GLB, chỉnh tỉ lệ và góc đặt khi dựng, kết xuất thành ảnh tĩnh và khung phim.
 

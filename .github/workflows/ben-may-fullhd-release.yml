@@ -1,0 +1,51 @@
+name: Bến Mây · Giao bản hình Full HD V2 không tiếng
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/ben-may-fullhd-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio/ben-may-film
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52343363162
+          name: ben-may-final
+          path: delivery
+      - name: Verify stream, timestamps and SHA-256 against the reviewed render
+        run: |
+          if ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -B studio/ben-may-film/verify.py delivery/Ben-May-52-V2-FullHD-Silent.mp4 studio/ben-may-film/qa-fullhd/report.json
+      - name: Compare the complete edit to both approved releases
+        working-directory: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download ben-may-52-silent-v1 --repo "$GITHUB_REPOSITORY" -p Ben-May-52-Silent.mp4
+          gh release download ben-may-14-v2-review --repo "$GITHUB_REPOSITORY" -p Ben-May-14-V2-Silent.mp4
+          python3 -B ../studio/ben-may-film/check_edit.py Ben-May-52-V2-FullHD-Silent.mp4 Ben-May-52-Silent.mp4 Ben-May-14-V2-Silent.mp4 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish picture only and check the downloaded file
+        working-directory: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create ben-may-52-v2-fullhd-silent Ben-May-52-V2-FullHD-Silent.mp4 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title 'Điểm đổi tiền · Bến Mây · Bản hình V2 Full HD không tiếng' \
+            --notes "52 cảnh chuyển động, 149 cú máy, 1080 × 1920, 30 khung hình/giây, 2 phút 59 giây. MP4 chỉ có hình, chưa ghép âm thanh hoặc phụ đề. [Nguồn tài nguyên và giấy phép](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CREDITS.md)."
+          gh release download ben-may-52-v2-fullhd-silent --repo "$GITHUB_REPOSITORY" -p Ben-May-52-V2-FullHD-Silent.mp4 -D verify
+          cmp Ben-May-52-V2-FullHD-Silent.mp4 verify/Ben-May-52-V2-FullHD-Silent.mp4

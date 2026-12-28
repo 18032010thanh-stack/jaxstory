@@ -34,6 +34,6 @@ Mỗi dòng mở một bảng ảnh với ba khung đầu, giữa và cuối cho
 5. Dùng độ sâu để giảm sáng và làm mềm hậu cảnh, nâng sáng chủ thể. Cá chiên ở cảnh 45 có màu vàng ấm hơn.
 6. [Dựng 14 cảnh](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52341013070) rồi [thay riêng cảnh 25 và 29](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52341576420). [Kết quả](report.json) lưu vị trí đầu mỗi cảnh, thay đổi lớn ngoài điểm cắt, khung gần như đứng yên và SHA-256. [Kiểm tra video](../verify_trial.py) đối chiếu mã băm, số luồng và thời gian từng khung.
 
-## Bước 7 · Chờ duyệt hình
+## Bước 7 · Đã duyệt
 
-Sau khi chủ dự án duyệt, ghép 14 cảnh vào lịch hình 52 cảnh của [phim nền](../picture-plan.json). Khi dựng ở 1080 × 1920, đặt cả chiều rộng của bộ dựng và kích thước đầu vào bộ mã hóa theo độ phân giải mới. Dùng `retake.frame(i, absolute_frame)` khi `i in CAM`, các cảnh còn lại giữ đường dựng V1. Không phóng lớn bản thử. Kiểm tra hai phía mỗi điểm nối, nhất là màu cá qua cảnh 45–47 và độ sáng nền. Giữ 5.370 khung ở 30 khung hình/giây. Chỉ xuất hình.
+Đã ghép 14 cảnh vào đúng mốc của phim nền. Xem [bản hình V2 Full HD đủ 52 cảnh](../qa-fullhd/README.md).
