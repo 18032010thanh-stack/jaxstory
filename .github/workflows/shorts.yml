@@ -67,9 +67,9 @@ jobs:
           done
           echo 'No HD input. Refusing to replace HD with V1.'
           exit 1
-      - name: Check seven actors and 300 motion frames
+      - name: Opening stills
         if: steps.request.outputs.mode != 'check'
-        run: python -B -m shorts.qa
+        run: python -B opening.py
       - name: Render requested plan
         if: steps.request.outputs.mode == 'proof' || steps.request.outputs.mode == 'render'
         env:
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.request.outputs.mode != 'check'
         with:
-          name: shorts-proof
-          path: jax_donut/proof/
+          name: opening-proof
+          path: jax_donut/opening/
           if-no-files-found: error
           retention-days: 3
