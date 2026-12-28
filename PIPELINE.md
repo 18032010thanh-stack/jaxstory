@@ -14,6 +14,8 @@ Lời kể đã duyệt quyết định đồng hồ. Đọc [mẫu](jax_donut/s
 
 ## 3. Đạo diễn và dựng hình
 
+Áp dụng [quy tắc môi trường](ENVIRONMENT.md) từ lúc chọn địa điểm đến kiểm tra góc máy.
+
 - Đặt nhân vật bằng `at = [x,z,yaw]`. Cứ mỗi thay đổi mới thêm một dòng `cues = [[khung cục bộ,hành động,tên mặt HD,giá trị], ...]`. Khóa đầu ở 0. Mặt giữ tới mốc kế tiếp. Xem [tên gốc](jax_donut/shorts/faces.txt).
 - `idle` thở nhẹ, giá trị 0. `look` đặt hướng đầu tương đối. `turn` quay thêm theo góc đã cho, đầu đi trước. `walk` và `run` tiến số stud đã chọn. `react` ngả người rồi trở về. `reach` nâng tay phải theo góc. `hold` gắn tấm thẻ nhỏ vào tay trong khoảng lệnh đó. Đảm bảo vị trí đầu mỗi cú máy khớp cú trước nếu cùng hành động.
 - Dùng [R6](jax_donut/shorts/r6.py) để tùy chỉnh động tác nâng cao. [Bài ngã và đỡ](jax_donut/shorts/r6_take.py) là đoạn đã dàn riêng cho Jax và bố, dùng `"rescue_at": 162` thay cho toàn bộ trường `cast` để bắt đầu đúng khung 162, giữ nguyên dáng và mặt hai người. Ví dụ cú máy dài 44 khung sẽ lấy từ 162 đến hết 205. Dùng 98 cho lúc chống tay, 116 cho phản ứng sau ngã. Đặt camera riêng và dùng bối cảnh đủ chiều sâu như `street`. Toàn bài có 300 khung. Tiếp xúc phụ thuộc khoảng cách, tư thế và tầm với. Không kéo dài tay. Kiểm tra lại khi thay người, tư thế hoặc mốc. Không có giả lập vật lý tự động.
