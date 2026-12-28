@@ -27,13 +27,21 @@ def grid(rows,key):
 samples=[0,9,24,39,47,66,89,121,150,198,244,273,331,357,407,451,462,503,555,635,658,684,723,766,809,833,859,904,934,956,1017,1067,1095,1138,1163,1209,1252]
 samples += [1302,1397,1440,1501,1539,1569,1654,1681,1735,1786,1860,1957,1993,2013,2030,2107,2167,2208,2256,2313,2366,2427,2459,2526,2575,2633,2687,2734,2770,2839,2884,2936,2967,3019,3038,3094,3137,3226,3265,3311,3372,3485]
 samples += [3564,3624,3653,3706,3739,3818,3867,3911,3947,3983,4054,4106,4162,4236,4273,4301,4387,4434,4485,4541,4587,4612,4644,4719,4779,4821,4868,4902,4935,4959,5009,5060,5073,5097,5117,5138,5164,5179,5225,5252,5289,5310,5324,5365]
-samples=sorted(set(samples+[129,187,276,621,733,777,1024,1031,1260,1349,1413,1540,1901,2201,2292,2601,2806,3031,3129,3449,3781,4088,4318,4581,5023,5154,5218,5347]))
+samples=sorted(set(samples+[1040,983,139,288,738,1112,1482,3086,3186,3578,129,187,276,621,733,777,1024,1031,1260,1349,1413,1540,1901,2201,2292,2601,2806,3031,3129,3449,3781,4088,4318,4581,5023,5154,5218,5347]))
 cuts=sorted(locks.START+locks.EXTRA)
 assert all(any(a<=f<b for f in samples) for a,b in zip(cuts,cuts[1:]))
 shots=[]; index=[]
 for f in samples:
     j,u=locks.segment(f)
     film.scene(f)
+    if f in (733,738):
+        camera((0,3.73,.7),6.2,-13,16,lens=.71)
+    if f==983:
+        camera((1.63,4.27,0),8.1,6,10,lens=.78)
+    if f==3739:
+        camera((.14,3.95,-1.43),8.96,-4,6,lens=.84)
+    if f==3564 or f==3578:
+        camera((0,3.51,-.2),7.4,-9,-1,lens=.7)
     name=f'{j+1:02}-{f:04}'
     print('shot',name,flush=True)
     shots.append((name,still(out/(name+'.jpg'))))
@@ -48,11 +56,10 @@ def plate(title,view):
 for title,v in zip(['Toàn cảnh','Phố chợ','Bến thuyền'],views):
     queue.extend(scene);plate(title,v)
 for title,kind in [('Rau quả','veg'),('Phở bò','pho'),('Trà sữa','tea'),('Bánh mì','bread')]:
-    sets.outlet(kind)
+    if kind!="pho":sets.outlet(kind)
     if kind!='pho':film.counter()
     else:
-        table(T(0,0,2.5),6)
-        kit('bowl',T(.7,2.5,2.5)@S(4))
+        takes.pho(0,plate=True)
     plate(title,((0,4.2,0),13,8,7,0,.84))
 for title,kind in [('Phòng khách','living'),('Nhà hàng','rest'),('Tiệm tóc','hair'),('Bàn học','study'),('Phòng ăn','dine'),('Lớp bổ túc','class')]:
     sets.home(kind)
@@ -62,16 +69,11 @@ for title,kind in [('Phòng khách','living'),('Nhà hàng','rest'),('Tiệm tó
 sets.campus(False);plate('Trung tâm',((0,6,-4),20,5,6,0,.9))
 film.doorway();plate('Cửa nhà',((0,4,0),11,-12,5,0,.93))
 stage3.bathroom();plate('Phòng tắm',((0,4,0),9,-10,6,0,.89))
-newroom('98c5cd','28597a',True)
-window(T(-3.5,5.3,-4.48));shelves(6)
-kit('desk',T(-2,0,-2.9)@S(7.36,6.65,6))
-kit('lampRoundTable',T(.3,2.55,-2.6)@S(5))
-b(I,3,.72,3.8,5.6,1.44,8,'824734')
-b(I,3,1.65,3.8,5.64,.64,8,'fffceb')
-b(I,3,2,5,5.78,.34,5.6,'287fcf')
-b(I,3,2.25,1.19,4,.52,1.35,'fff2c6')
-film.duck(T(2,2.62,2.5))
-plate('Phòng ngủ',((0,3,.3),12,-22,14,0,.93))
+film.bed_set()
+film.duck(T(-.63,2.16,-1.57))
+plate('Phòng ngủ',((0,3,-1.5),11,-14,13,0,.89))
+film.night_street()
+plate('Đường đêm',((0,4,-6),14,-4,6,0,.88))
 takes.dish_set();plate('Bếp nhà hàng',((0,3.61,1.5),12,0,10,0,.85))
 grid(plates,'places')
 (out/'places.json').write_text(json.dumps([k for k,_ in plates],ensure_ascii=False))

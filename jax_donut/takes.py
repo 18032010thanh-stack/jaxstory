@@ -89,7 +89,7 @@ def chop(f,m,dest,pinch):
         rod(tail+.31*n,tail+.374*n,.087,'ffcc48')
     return hand
 
-def pho(f):
+def pho(f,plate=False):
     outlet('pho')
     # Outdoor plastic tables, red stools and a porcelain bowl.
     for x in (-.22,6.85,-7.04):
@@ -115,6 +115,9 @@ def pho(f):
     cyl(T(-1.67,2.38,2.52),1.97,.11,1.8,'fff8de')
     pile=[V(.43,3.24,2.38),V(1.19,3.26,2.4),V(.93,3.23,3.02)]
     plated=[V(-1.99,2.48,2.26),V(-1.29,2.52,2.43),V(-1.87,2.49,2.92)]
+    if plate:
+        for k,pt in enumerate(pile):topping(k,pt)
+        return
     # Ben hands over a paper and follows the food with his gaze.
     offer=step(f,72,96)
     take=step(f,95,105)

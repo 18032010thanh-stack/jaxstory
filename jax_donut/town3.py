@@ -211,12 +211,21 @@ def cups(f,t,u):
     elif f<2448:shot(f,2413,2447,(.1,3.7,1,4.27,-15,19),(0,3.74,1,3.63,8,14))
     else:shot(f,2448,2502,(0,3.59,0,9.76,-3,5),(0,3.39,.5,9.59,11,-1))
 
+def bed_set():
+    import atlas
+    atlas.room('98c5cd','28597a',True)
+    atlas.window(T(-3.5,5.3,-4.48));atlas.shelves(6)
+    block(0,.62,-1.95,7.6,1.24,3.4,'84422d')
+    block(0,1.48,-1.95,7.65,.53,3.41,'3088cc')
+    for j in range(3):block(-2.6+j*.35,1.75,-1.95,.14,.025,3.42,'a4dcff')
+    for j in [-1,1]:ball(T(1.77,2.08,-1.61+j*.29),1.96,.68,1.51,'9ce0df')
+
 def bedroom(f):
-    home('living')
+    bed_set()
     m=T(-.1,2.59,-1.87)@Z(83)@X(6)
     play('jax',m,'shut',sit=False,arm_pose={0:arm(m,-1,52,52),1:arm(m,1,49,-42)})
     duck(T(-.96,2.88,-.81)@Z(-15)@S(1.25))
-    for j in [-1,1]:ball(T(1.77,2.29,-1.61+j*.29),1.66,.76,1.51,'9ce0df')
+
     shot(f,3051,3111,(-.08,2.86,-1.17,6.21,13,26),(-1.32,2.81,-1.05,3.25,-14,14),-5)
 
 def rest(f):
@@ -331,9 +340,7 @@ v2.hallway=class3
 def finish(f,i,t,u,old):
     if i==31:
         if f<3592:
-            sky(True);ground('60658a')
-            for s in (-1,1):
-                for k in range(4):facade(T(s*10.5,0,-k*12)@Y(-s*90),2*k+s)
+            night_street()
             star('jax',0,-2.51+6*u,17,'sad panic',t,u,walk=1.29,held='essay',side=-1,gesture=.87,raiseby=.62)
             camera((0,3.21,-1.69+6*u),6.63,13,-4,lens=.82)
         else:
@@ -443,3 +450,16 @@ def finish(f,i,t,u,old):
         duck(T(1.05,3.82,1.56)@Z(15*sin(9*t)))
         if f<5316:camera((-2.17,4.15,4.33),4.97,19,7,lens=.65)
         else:shot(f,5316,5369,(-.65,3.93,4.55,7.12,-13,1),(.21,3.43,3.56,11.16,8,11))
+
+def night_street():
+    sky(True);ground('60658a')
+    for x in (-12,0,12):facade(T(x,0,-45),x//12+3)
+    for side in (-1,1):
+        for k in range(4):facade(T(side*10.5,0,-k*12)@Y(-side*90),2*k+side)
+        for z in (-8,-25,-38):bm.tree(side*7.1,z)
+    for z in (-9,-23):
+        block(0,8.98,z,22,.08,.08,'1b3046')
+        for x in range(-8,9,4):
+            ball(T(x,8.29,z),1.2,1.55,1.2,'ff802c')
+            cyl(T(x,7.37,z),.16,.45,.16,'ffd357')
+    for j in range(8):block(0,.04,-j*5,.18,.03,2.3,'fff7e7')
