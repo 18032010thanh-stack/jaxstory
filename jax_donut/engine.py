@@ -24,8 +24,8 @@ def camera(at,width,yaw=0,elev=0,roll=0,lens=.5):
  eye=(T(*at)@Y(yaw)@X(-elev)@T(0,0,width/lens))[:3,3]
  p=np.array([[2/lens,0,0,0],[0,1.125/lens,0,0],[0,0,-1.00067,-.100033],[0,0,-1,0]],dtype='f')
  VP=p@Z(roll)@look(eye,at)
-L=unit(np.array([-0.52,0.90,0.53]))
-light=S(.042,.042,-.018)@look(L*12+[0,2,0],[0,2,0])
+L=unit(np.array([-0.38,1.0,0.48]))
+light=S(.017,.017,-.012)@look(L*30+[0,6,-8],[0,6,-8])
 vs='''#version 330
 in vec3 pos,norm;in vec2 uv;
 uniform mat4 vp,model;
@@ -39,15 +39,40 @@ uniform sampler2D tex;
 uniform sampler2DShadow sh;
 uniform float kind;
 out vec4 f;
+float hash2(vec2 p){
+ vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
+ a+=dot(a,a.yzx+33.33);
+ return fract((a.x+a.y)*a.z);
+}
+float noise2(vec2 p){
+ vec2 u=fract(p),i=floor(p);
+ u=u*u*(3.-2.*u);
+ return mix(mix(hash2(i),hash2(i+vec2(1,0)),u.x),
+            mix(hash2(i+vec2(0,1)),hash2(i+1.),u.x),u.y);
+}
+float weather(vec2 p){
+ return .58*noise2(p)+.26*noise2(2.13*p+8.)+.11*noise2(4.4*p)+.05*noise2(9.*p);
+}
+vec3 skyDay(vec3 r){
+ float y=r.y;
+ vec3 blue=mix(vec3(.53,.82,1.),vec3(.02,.35,.86),smoothstep(-.04,.56,y));
+ vec2 p=vec2(atan(r.x,-r.z)*5.2,y*10.)+vec2(8.2,13.);
+ float a=weather(p);
+ float base=weather(p+vec2(.06,.32));
+ float mass=smoothstep(.475,.535,a)*smoothstep(-.045,.14,y);
+ float sun=smoothstep(.0,.16,a-base);
+ vec3 cloud=mix(vec3(.78,.87,.99),vec3(1.,.992,.955),sun);
+ return mix(blue,cloud,mass);
+}
 void main(){
- vec3 n=normalize(N),v=normalize(eye-P),l=normalize(vec3(-.52,.9,.53));
+ vec3 n=normalize(N),v=normalize(eye-P),l=normalize(vec3(-.38,1.,.48));
  vec2 uv=tc;
  if(kind==2.)uv=fract(uv);
  if(kind==3.)uv=clamp(uv,0.001,.999);
  vec4 t=texture(tex,uv);
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
- if(kind==1. && max(abs(P.x),abs(P.z))>63.){f=vec4(mix(vec3(.63,.87,1.),vec3(.065,.35,.89),smoothstep(-.10,.80,-v.y)),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
+ if(kind==1. && max(abs(P.x),abs(P.z))>63.){f=vec4(skyDay(-v),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
  if(kind>=4.){
   vec3 ray=reflect(-v,n);
   float k=ray.y+.45*ray.x;
@@ -111,22 +136,22 @@ void main(){
  q.z-=.00032+.00055*(1.-abs(d));
  shade=0.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
- shade+=texture(sh,q+vec3(float(i),float(j),0.)*.00086)/9.;
+ shade+=texture(sh,q+vec3(float(i),float(j),0.)*.00029)/9.;
  }
  float h=pow(max(dot(n,normalize(v+l)),0.),44.);
  float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
- vec3 amb=vec3(.703,.705,.76)+n.y*.108+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.105;
+ vec3 amb=vec3(.45,.51,.64)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
  float contact=.84+.16*smoothstep(0.,.68,P.y);
- vec3 rgb=c*(amb+vec3(.412,.367,.29)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
+ vec3 rgb=c*(amb+vec3(.72,.624,.46)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
  rgb+=vec3(1.,.95,.87)*h*shade*(kind==2.?.038:.15)+rim*vec3(.087,.106,.136);
- f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.42*smoothstep(18.,82.,length(eye-P))),1);
+ f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.27*smoothstep(25.,98.,length(eye-P))),1);
 }'''
 prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
 dp=ctx.program(vertex_shader='''#version 330
 in vec3 pos;uniform mat4 model,vp;
 void main(){gl_Position=vp*model*vec4(pos,1);}''',fragment_shader='#version 330\nvoid main(){}')
 prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobytes());dp['vp'].write(light.T.tobytes())
-shadow=ctx.depth_texture((1536,1536));shadow.repeat_x=shadow.repeat_y=False
+shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
 sf=ctx.framebuffer(depth_attachment=shadow)
 texs={}; meshes={};queue=[]
 def texture(name,img,mips=True):

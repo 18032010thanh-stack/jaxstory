@@ -22,20 +22,44 @@ def printboard(m,w,h,lines,bg,ink):
         texture(key,im)
     box(m,w+.1,h+.1,.1,white);flat(m@T(0,0,.056),w,h,key)
 texture('oak',Image.open('oak.jpg'))
-lathe('crown',[(.5*cos(a),.5*sin(a),cos(a),sin(a)) for a in np.linspace(-pi/2,pi/2,7)],9)
+# Folded, serrated leaves. Each side has a ridge and a row of pointed blades.
+def frond():
+    pos=[];nor=[]
+    def tri(a,b,c):
+        n=unit(np.cross(np.subtract(b,a),np.subtract(c,a)))
+        if n[1]<0:n=-n
+        pos.extend([a,b,c]);nor.extend([n]*3)
+    def rib(t,z=0):
+        return (t,.32*sin(pi*t)-.24*t-.45*abs(z),z)
+    for k in range(10):
+        a=k/10; b=a+.1
+        for side in (-1,1):
+            w=side*.19*sin(pi*(a+.05))**.65
+            p=rib(a); q=rib(b); r=rib(min(1,a+.15),w); h=rib(b,w*.43)
+            tri(p,q,h);tri(p,h,r)
+    geo('frond',pos,nor,[(0,0)]*len(pos),list(range(len(pos))))
+frond()
 def plant(m,s=1):
     cyl(m@T(0,.26*s,0),.74*s,.52*s,.74*s,'cc5e36')
-    for a in range(0,360,60):
-        draw('crown',m@Y(a)@T(.25*s,.78*s,0)@Z(-41)@S(.24*s,.97*s,.39*s),'5aa23c' if a%120 else '248749')
+    for a in range(0,360,45):
+        draw('frond',m@T(0,.5*s,0)@Y(a)@Z(48+a%29)@S(s),'5aa23c' if a%90 else '248749')
 def tree(x,z):
-    m=T(x,.23,z)
-    cyl(m@T(0,2.65,0),.42,5.3,.42,'6f4129')
-    for i in range(8):
-        a=i*137
-        q=m@Y(a)
-        cyl(q@T(.68,4.6,0)@Z(-40),.21,2.4,.21,'744024')
-        draw('crown',q@T(1.24,5.98+.53*(i%4),0)@S(3.34,3.43,3.41),['267b40','429535','63ae2e','8abf36'][i%4])
-    b(m,0,.18,0,1.7,.36,1.7,'c28a63')
+    # A tapered palm with a bent trunk and separate tiers of arched leaves.
+    phase=abs(x*37+z*11)
+    m=T(x,.23,z)@Y(phase*7)
+    height=6.3+phase%3
+    b(m,0,.18,0,1.7,.36,1.7,'b26c42')
+    for k in range(10):
+        h=height/10; d=.62-.028*k
+        m=m@Z(1.9-k*.46)
+        cyl(m@T(0,h*.5,0),d,h+.04,d,'9a6338' if k%2 else '81502f')
+        cyl(m@T(0,h-.04,0),d+.04,.085,d+.04,'583720')
+        m=m@T(0,h,0)
+    for j in range(17):
+        pitch=(-14,11,41)[j%3]+7*sin(j*16+phase)
+        length=(3.48,3.16,2.53)[j%3]*(1+.1*cos(j+phase))
+        draw('frond',m@Y(137*j)@Z(pitch)@S(length, length, length*1.35),
+             ('116437','168739','70b528','26983c','488f1b')[j%5])
 def house(m,i):
     palette=[('ffce63','bd4331'),('68c8c0','176783'),('fb9478','983454'),('ffedbe','168278'),('92b2e1','384c94'),('ffc88e','bf3724')]
     wall,trim=palette[i%6];n=[2,3,2,1,2][i%5];top=7+5*n
@@ -143,7 +167,7 @@ def fruit():
             for k in range(3):
                 t=q@T(x+(j-1.5)*.56,2.35+.06*sin(j+k),.53*(k-1))
                 ball(t,.59,.56,.58,'ff861c' if x<0 else 'a0c934' if x>0 else 'e82e29')
-                draw('crown',t@T(.08,.29,0)@Z(29)@S(.28,.09,.16),'357032')
+                draw('frond',t@T(0,.29,0)@Z(29)@S(.28,.14,.32),'357032')
         b(q,x,2.2,1,2.28,.36,.14,'f4cc8e','oak')
     b(q,0,1.49,1.34,4.74,2.32,.18,'ffde97','oak')
     printboard(q@T(0,1.49,1.46),4.51,1.88,["TRÁI CÂY","BẾN MÂY"],"ffdf86","9a222a")
@@ -161,7 +185,7 @@ def quay():
         for j in range(4):
             house(T(s*26,0,-5-j*13),j)
         for i in range(9):
-            draw('crown',T(s*(27+i*4),1,-52+sin(i)*5)@S(23,29+i*2,26),'589875')
+            box(T(s*(27+i*4),1,-52+sin(i)*5)@Y(32*i)@Z(43),19,21+i,22,'589875')
     for j in range(42):
         z=16+j*.77; y=.4+1.84*sin(pi*j/41)
         b(I,0,y-.34,z,7.8,.48,.765,'ffdeaf','oak')
