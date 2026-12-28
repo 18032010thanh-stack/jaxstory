@@ -105,6 +105,7 @@ def move(obj,m):
 def snapshot():
  keys={id(v):k for k,v in e.meshes.items()}
  for va,raw,c,tex,kind,_ in e.queue:
+  c=''.join(f'{round(x*255):02x}' for x in c)
   key=keys[id(va)]
   obj=link(b.data.objects.new(key,mesh(key)))
   obj.material_slots[0].link='OBJECT'
