@@ -1,8 +1,8 @@
-name: JAX Shorts • In This Town + Kreelux
+name: JAX Market stills
 on:
   push:
-    branches: [studio/viet-story, 'viet/shorts-*']
-    paths: ['jax_donut/shorts/**', 'jax_donut/cast_profile.py', '.github/workflows/shorts.yml']
+    branches: [viet/shorts-market]
+    paths: ['jax_donut/market.py', 'jax_donut/engine.py', 'jax_donut/shorts/**', 'jax_donut/cast_profile.py', '.github/workflows/shorts.yml']
 permissions:
   contents: read
 jobs:
@@ -69,16 +69,14 @@ jobs:
           exit 1
       - name: Check seven actors and 300 motion frames
         if: steps.request.outputs.mode != 'check'
-        run: python -B -m shorts.qa
-      - name: Render requested plan
-        if: steps.request.outputs.mode == 'proof' || steps.request.outputs.mode == 'render'
-        env:
-          MODE: ${{ steps.request.outputs.mode }}
-        run: python -B -m shorts "$MODE" shorts/plan.json --out proof/frames
+        run: |
+          python -B -m shorts.qa
+          curl -fsSL --retry 2 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg -o oak.jpg
+          python -B market.py
       - uses: actions/upload-artifact@v4
         if: steps.request.outputs.mode != 'check'
         with:
-          name: shorts-proof
-          path: jax_donut/proof/
+          name: market-proof
+          path: jax_donut/market-proof/
           if-no-files-found: error
           retention-days: 3
