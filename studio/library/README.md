@@ -21,4 +21,8 @@ Dùng [cast_profile.py](../../jax_donut/cast_profile.py) để tra mã vai và k
 
 ## Bản đã dựng
 
+[Tới liền!](../toi-lien/README.md) · [Kịch bản theo vai](../toi-lien/Kich-ban.md) · [Phụ đề](../toi-lien/Toi-lien.srt)
+
+### Điểm đổi tiền
+
 [52 ảnh](../ben-may-52/README.md) · [14 cảnh thử V2](../ben-may-film/qa-v2/README.md) · [Phim V2 Full HD không tiếng](../ben-may-film/qa-fullhd/README.md) · [Nguồn tài nguyên](../../CREDITS.md)

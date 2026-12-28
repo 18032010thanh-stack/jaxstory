@@ -2,7 +2,9 @@
 
 **Đã duyệt tiếp quản.** Trao đổi bằng tiếng Việt. Dùng nhánh [viet/ben-may-assets](https://github.com/18032010thanh-stack/jaxstory/tree/viet/ben-may-assets). Đọc trang này là đủ để nối việc. Chỉ mở tệp liên quan trực tiếp đến yêu cầu mới. Bỏ báo cáo bảy mục, kiểm tra năng lực, đọc lại lịch sử và xin tiếp quản lại.
 
-**Mốc hiện tại** — Chủ dự án đã duyệt V2. Đã ghép đủ 52 cảnh và dựng [bản hình V2 Full HD không tiếng](studio/ben-may-film/qa-fullhd/README.md). [Tải MP4](https://github.com/18032010thanh-stack/jaxstory/releases/download/ben-may-52-v2-fullhd-silent/Ben-May-52-V2-FullHD-Silent.mp4) · 2 phút 59 giây · 1080 × 1920 · 30 fps · 5.370 khung · 149 cú máy. Giữ mặt V1. Dùng [bảng dựng Full HD](studio/ben-may-film/fullhd-plan.json) khi tra vị trí cảnh trong bản này. Chưa dùng âm thanh hay phụ đề. Chỉ ghép tiếng khi có yêu cầu.
+**Mốc hiện tại** — [Tới liền!](studio/toi-lien/README.md) là tập mới của Jax ở Bến Mây. [Tải MP4](https://github.com/18032010thanh-stack/jaxstory/releases/download/toi-lien-jax-v1/Toi-lien-JAX-FullHD.mp4) · [Kịch bản](studio/toi-lien/Kich-ban.md) · [SRT](studio/toi-lien/Toi-lien.srt). 35 cảnh, 66 cú máy, 3.164 khung, 1080 × 1920, 30 fps. Phim có chữ trên hình, chưa ghép tiếng. Dùng [bảng dựng của tập](studio/toi-lien/shots.json) khi sửa. Giữ giọng kể đời thường miền Nam và nhân vật V1. Chưa có bản thu để căn lời.
+
+**Tập trước · Điểm đổi tiền** — Chủ dự án đã duyệt V2. Đã ghép đủ 52 cảnh và dựng [bản hình V2 Full HD không tiếng](studio/ben-may-film/qa-fullhd/README.md). [Tải MP4](https://github.com/18032010thanh-stack/jaxstory/releases/download/ben-may-52-v2-fullhd-silent/Ben-May-52-V2-FullHD-Silent.mp4) · 2 phút 59 giây · 1080 × 1920 · 30 fps · 5.370 khung · 149 cú máy. Giữ mặt V1. Dùng [bảng dựng Full HD](studio/ben-may-film/fullhd-plan.json) khi tra vị trí cảnh trong bản này. Chưa dùng âm thanh hay phụ đề. Chỉ ghép tiếng khi có yêu cầu.
 
 **[Thư viện nhân vật](studio/library/README.md)** — [Jax V1 có nội suy chuyển động](studio/library/characters/jax/README.md). Đã tách động tác ở cảnh 18, 21, 25, 29, 45 và 52 thành mã dùng lại. Mặt V1 đổi theo mốc. Giữ riêng hệ Shorts R6. Bản phim đã phát hành không thay đổi.
 

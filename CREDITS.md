@@ -1,3 +1,7 @@
+# Bến Mây · Tới liền!
+
+Tập mới dùng lại mặt V1, nhân vật và bối cảnh của Bến Mây, trong đó có vịt bông Duck Plush, nội thất, thực phẩm, nhà cửa và phương tiện đã ghi nguồn bên dưới. Chỉ thay đổi cách bố trí, diễn xuất, góc máy và nhịp dựng. Chữ trên hình dùng DejaVu Sans Bold theo [giấy phép DejaVu](jax_donut/A/fonts/DejaVu-LICENSE.txt).
+
 # Bến Mây · Điểm đổi tiền
 Bộ 52 ảnh tĩnh và bản phim không tiếng dùng biểu cảm V1 của art.face theo yêu cầu chủ dự án. Bản V2 dựng trực tiếp ở 1080 × 1920, giữ ngoại hình V1 và dùng lại các tài nguyên dưới đây. Bản dựng điều chỉnh máy quay, diễn xuất và ánh sáng cho 14 cảnh, đồng thời giữ màu cá chiên liền mạch ở cảnh 45–47.
 
