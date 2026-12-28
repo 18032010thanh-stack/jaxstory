@@ -170,6 +170,10 @@ def pho(f,plate=False):
 
 def dish_set(f=222):
     room(False)
+    for s in (-1,1):
+        box(T(s*7.4,3.37,-4.34),4.16,.18,1.48,'d99f6d','oak',2)
+        place('pot_enamel_01',T(s*6.42,3.47,-4.31),width=1.82)
+        place('vintage_electric_kettle',T(s*8.36,3.47,-4.31),1.49)
     block(0,5,-5.24,22,10,.18,'adc7e6',False)
     for j in range(10):
         block(0,.1+j*.91,-5.13,22,.028,.02,'f2faff',False)

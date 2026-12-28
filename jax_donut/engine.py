@@ -70,6 +70,10 @@ void main(){
  if(reflecting && P.y < -1.225)discard;
  vec3 n=normalize(N),v=normalize(eye-P),l=normalize(vec3(-.38,1.,.48));
  vec2 uv=tc;
+ if(kind<=-6.){
+  uv=abs(n.y)>.6?P.xz:vec2(abs(n.x)>.6?P.z:P.x,P.y);
+  uv/=kind==-6.?10.:(kind==-7.?4.4:2.6);
+ }
  if(kind==2.)uv=fract(uv);
  if(kind==3.)uv=clamp(uv,0.001,.999);
  vec4 t=texture(tex,uv);
@@ -131,7 +135,7 @@ void main(){
   c*=ao*(.967+tint-.075*line);
  }else if(kind==-4.){
   // Water shading below uses the same light and shadow map as the quay.
- }else if(kind<0.){
+ }else if(kind<0. && kind>-6.){
   float grain=fract(sin(dot(floor(P.xz*58.),vec2(27.19,31.11)))*1234.91);
   c+=.036*(grain-.5);
   if(kind==-1.){
@@ -175,10 +179,10 @@ void main(){
  }
  float h=pow(max(dot(n,normalize(v+l)),0.),44.);
  float rim=pow(1.-max(0.,abs(dot(n,v))),3.);
- vec3 amb=vec3(.45,.51,.64)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
+ vec3 amb=vec3(.50,.51,.56)+n.y*.067+max(0.,dot(n,normalize(vec3(.8,.2,-.6))))*.07;
  float contact=.84+.16*smoothstep(0.,.68,P.y);
  vec3 rgb=c*(amb+vec3(.72,.624,.46)*max(0.,d)*shade)*(1.-.09*(1.-shade))*contact;
- rgb+=vec3(1.,.95,.87)*h*shade*(kind==2.?.038:.15)+rim*vec3(.087,.106,.136);
+ rgb+=vec3(1.,.95,.87)*h*shade*(kind==0.?.052:.021)+rim*vec3(.044,.055,.067);
  f=vec4(mix(rgb*vec3(.95,.94,.96),vec3(.65,.83,1.),.27*smoothstep(25.,98.,length(eye-P))),1);
 }'''
 prog=ctx.program(vertex_shader=vs,fragment_shader=fs)
@@ -231,8 +235,8 @@ def ball(m,w,h,d,c):draw('ball',m@S(w,h,d),c)
 def cyl(m,w,h,d,c):draw('cyl',m@S(w,h,d),c)
 def flat(m,w,h,tex):draw('plane',m@T(0,0,-.5)@S(w,h,1),'ffffff',tex,1,False)
 def setup(w):
- global W,H,fbo
- W=w;H=w*16//9;fbo=ctx.simple_framebuffer((W,H))
+ global W,H,fbo,zbuf
+ W=w;H=w*16//9;zbuf=ctx.depth_texture((W,H));fbo=ctx.framebuffer([ctx.texture((W,H),3)],zbuf)
  ctx.enable(gl.DEPTH_TEST)
 def render(water_height=None):
  sf.use();sf.clear(depth=1.)
@@ -251,7 +255,20 @@ def render(water_height=None):
  paint(VP,eye,False)
  if water_height is not None:reflection.release()
  queue.clear()
- return np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)[::-1].copy()
+ image=np.frombuffer(fbo.read(components=3,alignment=1),np.uint8).reshape(H,W,3)
+ # Paired depth samples cancel planar slopes and reject distant silhouettes.
+ depth=.100033/(2.00067-2*np.frombuffer(zbuf.read(),np.float32).reshape(H,W))
+ z=depth[::2,::2].copy()
+ occ=np.zeros_like(z)
+ for r in (3,9,18):
+  pad=cv2.copyMakeBorder(z,r,r,r,r,cv2.BORDER_REPLICATE)
+  def diff(y,x):
+   delta=z-pad[r+y:r+y+len(z),r+x:r+x+z.shape[1]]
+   return np.clip(delta/(.025*r+.03),-1,1)*np.clip(1.12-abs(delta)*.64,0,1)
+  for dy,dx in [(r,0),(0,r),(r,r),(r,-r)]:
+   occ+=np.maximum(0,diff(dy,dx)+diff(-dy,-dx))
+ ao=cv2.resize(cv2.GaussianBlur(occ,(5,5),1.15),(W,H))
+ return (image*(1-np.minimum(.32,ao*.056))[:,:,None]).astype('uint8')[::-1].copy()
 def paint(view,position,reflection):
  fbo.use();fbo.clear(.77,.85,.97)
  shadow.use(1);prog['vp'].write(view.T.tobytes());prog['eye'].value=tuple(position)

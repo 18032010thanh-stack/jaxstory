@@ -2,7 +2,10 @@
 from score_action import *
 
 def counter(color='7c4736',h=2.4,z=2.33,w=10):
-    block(0,h/2,z,w,h,1.4,color)
+    box(T(0,h/2,z),w,h,1.4,'dfae82','oak',2)
+    for x in range(-4,5):
+        box(T(x,h*.48,z+.704),.93,h*.87,.026,'e8ba8d','oak',2)
+    place('wicker_basket_01',T(-w*.41,h+.1,z),width=1.48)
     block(0,h,z,w+.1,.18,1.59,'fff6d9')
     for x in range(-4,5):
         ball(T(x,1.56+.024*x*x,z+.74),.16,.16,.16,'ffdb9b')
@@ -10,7 +13,10 @@ def meal(i,b):
     for x in [-3.4,0,3.4]:chair(x,-.74)
     box(T(0,2.38,2.32),11.6,.28,3.12,'fff0d5','wood',2)
     for x in (-4.9,4.9):block(x,1.15,2.04,.46,2.3,.49,'7d4123')
-    for j in range(-5,6):block(0,2.534,2.29+j*.26,11.53,.02,.256,'30bac8' if j%2 else 'fff1d5')
+    box(T(0,2.534,2.41),11.57,.022,1.48,'ca4a36' if i in (6,7,8) else '238489','linen',-8)
+    for z in (1.81,3.01):block(0,2.551,z,11.56,.01,.043,'ffe6a0')
+    flowers(-5.17,2.53,1.69,1.03)
+    place('pot_enamel_01',T(4.95,2.54,3.04),width=1.45)
     for j,x in enumerate([-3.35,0,3.35]):
         kit('bowl',T(x,2.57,1.55)@S(2.46))
         kit('chopstick',T(x+.92,2.57,1.73)@S(3.3))

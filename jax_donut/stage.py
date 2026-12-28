@@ -96,18 +96,27 @@ def school(clear=False,overhead=False):
    desk(x,z);chair(x,z-2)
  for x in [-5.8,5.8]:desk(x,-2.55)
 def room(home,overhead=False):
- for j in range(7):box(T(0,-.09,j*3.6-5.2),25,.18,3.6,'e3c9a3','wood',2,False)
- box(T(0,5,-5.7),25,11,.37,'fff0db' if not home else 'fff2dd','',0,False)
- box(T(0,1.77,-5.46),25,3.56,.18,'68b6b4' if not home else '8f5642','',0,False)
+ for j in range(7):box(T(0,-.09,j*3.6-5.2),25,.18,3.6,'fff1dc','parquet',-6,False)
+ box(T(0,5,-5.7),25,11,.37,'fff0db' if not home else 'fff2dd','wall',-7,False)
+ box(T(0,1.77,-5.46),25,3.56,.18,'68b6b4' if not home else 'bb8561','oak',2,False)
  for s in [-1,1]:
-  box(T(11*s,5,0),.3,11,31,'ffe7c9','',0,False)
+  box(T(11*s,5,0),.3,11,31,'ffe7c9','wall',-7,False)
   for z in [-2,3,8]:
    box(T(10.81*s,4.5,z),.24,5,4.41,'ffffff','',0,False)
    for i in [-1,1]:box(T(10.69*s,4.5,z+1.04*i),.09,4.62,1.92,'97ddff','',1,False)
  if overhead:return
  box(T(0,9.8,0),25,.1,30,'fff4de','',0,False)
- for z in [-3,2,7]:
-  box(T(0,9.71,z),4,.11,1.5,'ffffff','',1,False)
+ from props_cc import place
+ for x in (-9,-3,3,9):
+  box(T(x,9.51,2),.25,.46,15,'b07953','oak',2,False)
+ for y,h,w in [(3.55,.19,.29),(.2,.39,.32),(9.39,.43,.57),(9.06,.13,.41)]:
+  box(T(0,y,-5.28),22,h,w,'f4c993','oak',2,False)
+ for x in range(-10,11):
+  box(T(x,1.79,-5.31),.058,3.32,.09,'945634','oak',2,False)
+ place('ceiling_fan',T(0,9.73,-1.8),width=5.25,top=True)
+ for x in (-5.5,5.5):
+  place('modern_ceiling_lamp_01',T(x,9.7,-2.7),height=2.25,top=True)
+  cyl(T(x,7.43,-2.7),.64,.07,.64,'fff4b0')
 def desk(x,z):
  box(T(x,2.40,z),4.83,.24,2.79,'fff1d5','wood',2)
  box(T(x,2.14,z),4.45,.38,2.46,'566781')

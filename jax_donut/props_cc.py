@@ -18,7 +18,9 @@ def load_prop(name):
         uv[:,1]=1-uv[:,1]
         material=mesh.visual.material
         im=material.baseColorTexture
-        assert im is not None,key
+        if im is None:
+            if name=="wall_clock" or material.alphaMode=="BLEND":continue
+            im=Image.new("RGB",(8,8),tuple(material.main_color[:3]))
         texture(key,im.convert('RGB'))
         texs[key].repeat_x=texs[key].repeat_y=True
         geo(key,mesh.vertices-origin,mesh.vertex_normals,uv,mesh.faces)
