@@ -1,0 +1,24 @@
+name: Bến Mây • 10 ảnh tĩnh
+on:
+  push:
+    branches: [viet/ben-may-assets]
+    paths: ['.github/workflows/asset-pack.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd studio/ben-may-assets
+          test "$(ls ??-day.jpg ??-night.jpg | wc -l)" -eq 10
+          zip -j Ben-May-10.zip ??-day.jpg ??-night.jpg ../../CREDITS.md metrics.json
+          gh release create ben-may-assets-v1 Ben-May-10.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Bến Mây · 10 ảnh ngày và đêm · V1' --notes 'Bản thử vật liệu, phương tiện và bóng đổ. Ảnh tĩnh 720 × 1280.' --prerelease
+          gh release download ben-may-assets-v1 --repo "$GITHUB_REPOSITORY" -p Ben-May-10.zip -D verify
+          cmp Ben-May-10.zip verify/Ben-May-10.zip
