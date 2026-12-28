@@ -12,16 +12,29 @@ def pair(code,place,view):
     actors=[t for _,_,_,t,k,_ in queue if k==3]
     assert actors and all(t.startswith('face') for t in actors)
     saved=queue.copy()
-    mapped=sorted({t for _,_,_,t,_,_ in saved if t in e.pbr_maps})
+    mapped=sorted({e.material_key(t,k) for _,_,_,t,k,_ in saved if e.material_key(t,k) in e.pbr_maps})
+    if place=='town':
+        assert all(any(t.startswith('fleet-'+r+'-') for t in mapped) for r in ['taxi','truck','scooter','boat'])
+    else:
+        for r in (['side_table_01'] if place=='living' else ['painted_wooden_table','painted_wooden_chair_01']):
+            assert any(t.startswith('cc-'+r) for t in mapped)
     assert mapped
     for mode in ['day','night']:
         queue[:]=saved
         count=light_set(place,mode)
         im=Image.fromarray(render(water_height=-1.225 if place=='town' else None))
+        occupancy=[]
+        if count:
+            shadow=e.atlas_depth
+            w,h=shadow.size
+            size=w//12
+            depth=np.frombuffer(shadow.depth.read(),np.float32).reshape(h,w)
+            occupancy=[int(np.count_nonzero(depth[(i//2)*size:(i//2+1)*size,(i%2)*6*size:(i%2+1)*6*size]<.99999)) for i in range(count)]
+            assert min(occupancy)>0,occupancy
         key=code+'-'+mode+'.jpg'
         assert im.size==(720,1280) and np.std(im)>10
         im.save(root/key,quality=95,subsampling=0)
-        records.append(dict(file=key,lights=count,mapped=mapped,faces=actors,eye=e.eye.tolist(),mean=round(float(np.mean(im)),1)))
+        records.append(dict(file=key,shadow_pixels=occupancy,lights=count,mapped=mapped,faces=actors,eye=e.eye.tolist(),mean=round(float(np.mean(im)),1)))
     assert records[-1]['mean']<records[-2]['mean']
 for code,view in zip(['01','02','03'],views):
     queue.extend(scene);populate()
@@ -29,7 +42,7 @@ for code,view in zip(['01','02','03'],views):
 sets.home('living')
 home.actor('left','jax','happy',gesture=.45,look=12)
 home.actor('right','ben','smile',look=-12,held='notebook',side=-1,raiseby=.91)
-box(T(5.25,1.09,1.16),2,2.18,2,'fff0dc','oak',2)
+props.place('side_table_01',T(5.25,0,1.16),height=2.18)
 home.prop('reading_lamp','desk_lamp_arm_01',height=2.4)
 pair('04','living',((0,3.9,.55),11.73,-8,7,0,.82))
 sets.home('dine');meal(45,False)

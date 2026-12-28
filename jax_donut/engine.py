@@ -199,6 +199,9 @@ prog['mirrorMap']=2;prog['tex']=0;prog['sh']=1;prog['light'].write(light.T.tobyt
 shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
 sf=ctx.framebuffer(depth_attachment=shadow)
 prog['normalMap']=3;prog['armMap']=4
+from point_shadows import ShadowAtlas
+atlas_depth=ShadowAtlas(ctx)
+prog['localDepth']=5
 pbr_maps={}
 def surface(key,normal,arm):
  for suffix,src in [('n',normal),('a',arm)]:
@@ -210,6 +213,7 @@ def surface(key,normal,arm):
 
 def lighting(mode,lights):
  if mode not in ('day','night') or len(lights)>24:raise ValueError(mode)
+ atlas_depth.lights=list(lights)
  prog['night'].value=mode=='night'
  positions=np.zeros((24,4),'f');colors=np.zeros((24,3),'f')
  for i,(xyz,radius,energy) in enumerate(lights):
@@ -228,6 +232,7 @@ def geo(name,pos,nor,uv,ind):
  a=np.hstack([np.array(i).reshape(-1,s) for i,s in zip((pos,nor,uv),(3,3,2))]).astype('f')
  b=ctx.buffer(a);idx=ctx.buffer(np.array(ind,'i'))
  meshes[name]=ctx.vertex_array(prog,[(b,'3f 3f 2f','pos','norm','uv')],idx),ctx.vertex_array(dp,[(b,'3f 20x','pos')],idx)
+ atlas_depth.register(meshes[name],a[:,:3])
 def grid(name,a):
  a=np.array(a);h,w=a.shape[:2]
  ids=[(k,k+1,k+w,k+w,k+1,k+w+1) for i in range(h-1) for j in range(w-1) for k in [i*w+j]]
@@ -265,6 +270,8 @@ def setup(w):
  ctx.enable(gl.DEPTH_TEST)
 def render(water_height=None):
  prog['domestic'].value=any(t.startswith('cc-modern_ceiling_lamp') for _,_,_,t,_,_ in queue)
+ atlas_depth.draw(queue,dp)
+ dp['vp'].write(light.T.tobytes())
  sf.use();sf.clear(depth=1.)
  mod=dp['model']
  for va,m,c,t,k,cast in queue:
@@ -295,10 +302,16 @@ def render(water_height=None):
    occ+=np.maximum(0,diff(dy,dx)+diff(-dy,-dx))
  ao=cv2.resize(cv2.GaussianBlur(occ,(5,5),1.15),(W,H))
  return (image*(1-np.minimum(.32,ao*.056))[:,:,None]).astype('uint8')[::-1].copy()
+def material_key(t,k):
+ if not t and k==-5 and 'wall' in pbr_maps:return 'wall'
+ if not t and k==-2 and 'asphalt' in pbr_maps:return 'asphalt'
+ return t
+
 def paint(view,position,reflection):
  glow={rgb(k):val for k,val in emissions.items()}
  texs[''].use(3);texs[''].use(4)
  fbo.use();fbo.clear(.77,.85,.97)
+ atlas_depth.depth.use(5)
  shadow.use(1);prog['vp'].write(view.T.tobytes());prog['eye'].value=tuple(position)
  mod=prog['model'];col=prog['col'];kind=prog['kind'];prev=None
  for va,m,c,t,k,cast in sorted(queue,key=lambda a:a[4]==-3):
@@ -307,8 +320,7 @@ def paint(view,position,reflection):
    ctx.enable(gl.BLEND)
    ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
   prog['emission'].value=glow.get(c,0)
-  if not t and k==-5 and 'wall' in pbr_maps:t='wall'
-  if not t and k==-2 and 'asphalt' in pbr_maps:t='asphalt'
+  t=material_key(t,k)
   if t!=prev:
    texs[t].use(0);prev=t
    prog['mapped'].value=t in pbr_maps

@@ -26,7 +26,7 @@ town=Anchors(kiosk=(7.2,.225,-8.8,-72),vendor=(8.81,.225,-9.33,-62),
     shopper=(3.99,0,-7.74,103),buyer=(4.74,0,-4.61,132),
     neighbour=(-6.0,0,-16.2,49),crossing=(-.74,0,-13.08,-74),
     shopfront=(8.74,.225,2.1,-60),walker=(-8.57,.225,-1.72,123),
-    taxi=(-4.23,0,-6.84,12),van=(3.11,0,-26,175),
+    taxi=(-3.59,0,-7.07,8),van=(3.17,0,-26,172),
     pier=(1.4,.30,16,-25),pier_friend=(-1.52,.44,16.77,61),
     gate_left=(-4.7,7.1,15.8),gate_right=(4.7,7.1,15.8),fruit_light=(6,5,-8.8))
 home=Anchors(reading_lamp=(5.25,2.19,1.16,-90),study_lamp=(1.4,2.55,2.5,-90),sofa=(0,0,-2.59),bed=(0,1.75,-1.95),desk=(0,2.55,2.48),
@@ -61,28 +61,10 @@ def light_set(place,mode):
     lighting(mode,lamps)
     return len(lamps)
 
-def vehicle(q,paint):
-    from engine import box,cyl,Z
-    def part(x,y,z,w,h,d,c):
-        box(q@T(x,y,z),w,h,d,c)
-    part(0,1.17,0,3.9,1.14,7.14,paint)
-    part(0,2.15,-.38,3.5,1.41,4.64,'244461')
-    part(0,2.93,-.38,3.66,.21,4.77,'fff1d1')
-    for s in (-1,1):
-        for z in (-2.56,-.34,1.81):part(s*1.75,2.23,z,.15,1.37,.15,paint)
-        for z in (-2.24,2.24):
-            wheel=q@T(1.86*s,.67,z)@Z(90)
-            cyl(wheel,1.34,.44,1.34,'212636')
-            cyl(wheel,.74,.47,.74,'a7b2bb')
-        part(1.21*s,1.31,3.58,.91,.42,.12,'fff4b0')
-        part(1.44*s,1.21,-3.59,.61,.39,.12,'ff482a')
-        part(2*s,2.07,1.36,.49,.28,.34,paint)
-    part(0,.72,3.6,3.77,.22,.18,'35424a')
-    part(0,1.2,3.59,1.32,.39,.12,'243240')
-
 def populate():
-    vehicle(town.at('taxi'),'ffaf22')
-    vehicle(town.at('van'),'168e94')
+    from fleet_assets import fleet
+    fleet('taxi',town.at('taxi'),7.34)
+    fleet('truck',town.at('van'),10.9)
     for mark,name,mood,opts in [
         ('vendor','mom','happy',dict(gesture=.62)),('shopper','sau','smile',dict(held='tea')),
         ('buyer','tu','wow',dict(look=-20)),('neighbour','dad','smile',dict(walk=.75)),

@@ -38,6 +38,7 @@ jobs:
           python -B fetch_decor.py
           python -B -c "from props_cc import *; from pathlib import Path; [load_prop(n.name) for n in Path('decor').iterdir()]; load_prop('duck')"
           python -B fleet_check.py
+          python -B light_test.py
           cat proof/summary.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

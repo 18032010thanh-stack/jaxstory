@@ -10,9 +10,9 @@ def counter(color='7c4736',h=2.4,z=2.33,w=10):
     for x in range(-4,5):
         ball(T(x,1.56+.024*x*x,z+.74),.16,.16,.16,'ffdb9b')
 def meal(i,b):
-    for x in [-3.4,0,3.4]:chair(x,-.74)
-    box(T(0,2.38,2.32),11.6,.28,3.12,'fff0d5','wood',2)
-    for x in (-4.9,4.9):block(x,1.15,2.04,.46,2.3,.49,'7d4123')
+    for x in [-3.4,0,3.4]:
+        place('painted_wooden_chair_01',T(x,0,-.54)@Y(180)@S(1.25,1,1),height=3.43)
+    place('painted_wooden_table',T(0,0,2.32)@S(1.84,1,1.07),height=2.52)
     box(T(0,2.534,2.41),11.57,.022,1.48,'ca4a36' if i in (6,7,8) else '238489','linen',-8)
     for z in (1.81,3.01):block(0,2.551,z,11.56,.01,.043,'ffe6a0')
     flowers(-5.17,2.53,1.69,1.03)
