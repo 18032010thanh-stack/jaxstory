@@ -1,6 +1,6 @@
 # Jax Studio
 
-**[Start here in Codex](START_HERE.md)** · [Production source](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series) · [Current handoff](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/HANDOFF.md)
+[Tiếp tục Bến Mây](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) · [Bắt đầu](START_HERE.md) · [Prompt cho Codex](CODEX_PROMPT.txt) · [JAX tiếng Anh](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series)
 
 ## Jax Story · Public render worker
 

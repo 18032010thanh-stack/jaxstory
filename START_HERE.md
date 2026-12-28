@@ -1,24 +1,14 @@
-# Continue Jax Studio in Codex
+# JAX Studio · Tiếp tục công việc
 
-Reply in Vietnamese. Keep production files and on-screen text in English. The [studio branch](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series) contains the series. The default branch hosts a separate Blender worker.
+[Tiếp tục Bến Mây](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) · Nhánh `viet/ben-may-assets` · Trả lời tiếng Việt.
 
-## First response
+Đã duyệt tiếp quản. Chỉ mở CONTINUE.md của nhánh trên và phần cần cho yêu cầu mới. Bỏ báo cáo bảy mục và bài kiểm tra năng lực. Đã giao 10 ảnh thử mặt V1, chờ phản hồi. Giữ ảnh tĩnh đến khi có lệnh khác. Chỉ dùng GitHub Actions miễn phí cho việc nặng.
 
-Follow [TAKEOVER.md](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/TAKEOVER.md) on the studio branch. Inspect the project read-only and explain it in Vietnamese, with the actual commit, source evidence, uncertainties and proposed next action. The user will review your report before production.
+Nếu đã nhận chỉ đạo cụ thể, làm tiếp ngay. Không dựng lại để chứng minh năng lực. Bộ ảnh mới chưa áp dụng toàn tập.
 
-## Load the current project
+- [Lời giao việc](CODEX_PROMPT.txt)
+- [Tài liệu, nguồn, lịch sử và mốc giao](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/docs/README.md)
+- [Mười ảnh mới nhất](https://github.com/18032010thanh-stack/jaxstory/tree/viet/ben-may-assets/studio/ben-may-assets)
+- [JAX tiếng Anh nếu được yêu cầu riêng](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/HANDOFF.md)
 
-Use the latest `studio/jax-series` branch of `18032010thanh-stack/jaxstory`. In a new workspace with Git access:
-
-```sh
-git clone --single-branch --branch studio/jax-series https://github.com/18032010thanh-stack/jaxstory.git jax-studio
-cd jax-studio
-```
-
-If the repository is already open, inspect its branch and working tree. Fetch the studio branch and use a separate worktree if necessary to preserve local changes. With the GitHub connector, read files at ref `studio/jax-series`.
-
-1. Read [AGENTS.md](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/AGENTS.md), [HANDOFF.md](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/HANDOFF.md) and [CODEX_PROMPT.txt](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/CODEX_PROMPT.txt).
-2. Read [series.json](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/studio/series.json) and [SCENES.md](https://github.com/18032010thanh-stack/jaxstory/blob/studio/jax-series/studio/SCENES.md). Use the current handoff for episode status, approved masters and asset reuse rules.
-3. Complete the seven-part understanding report and stop. Wait for explicit user approval of that report before making changes or starting production, even if a reference is already attached. If access fails, identify the missing evidence and wait. A push to `render/studio` triggers a build.
-
-The public repository can be read without credentials. Writing changes and launching GitHub Actions require an authorized GitHub connection. Keep private materials outside this public repository.
+Main chứa bộ chạy Blender độc lập. Khi đổi nhánh, giữ các thay đổi cục bộ. Không đẩy vào nhánh render để bàn giao.
