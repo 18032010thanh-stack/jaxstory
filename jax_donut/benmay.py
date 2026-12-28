@@ -259,11 +259,12 @@ def lane():
 district();quay();lane();fruit()
 scene=queue.copy();queue.clear()
 views=[((0,7,-12),48,-12,29,0,.84),((1,5,-13),17,-7,5,0,.85),((4.5,5.8,15),25,17,14,0,.93)]
-sheet=Image.new('RGB',(1080,640))
-for i,v in enumerate(views):
-    queue.extend(scene);camera(*v)
-    print('camera',i,e.eye)
-    im=Image.fromarray(render(water_height=-1.225))
-    im.save(out/f'benmay{i+1}.png')
-    sheet.paste(im.resize((360,640),Image.Resampling.LANCZOS),(i*360,0))
-sheet.save(out/'cast.jpg',quality=96)
+if __name__=="__main__":
+    sheet=Image.new('RGB',(1080,640))
+    for i,v in enumerate(views):
+        queue.extend(scene);camera(*v)
+        print('camera',i,e.eye)
+        im=Image.fromarray(render(water_height=-1.225))
+        im.save(out/f'benmay{i+1}.png')
+        sheet.paste(im.resize((360,640),Image.Resampling.LANCZOS),(i*360,0))
+    sheet.save(out/'cast.jpg',quality=96)

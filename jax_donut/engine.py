@@ -75,7 +75,7 @@ void main(){
  vec4 t=texture(tex,uv);
  vec3 c=mix(col,t.rgb*col,t.a);
  if(kind==3.)c=mix(col,t.rgb,t.a);
- if(kind==1. && max(abs(P.x),abs(P.z))>63.){f=vec4(skyDay(-v),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
+ if(kind==1. && max(abs(P.x),abs(P.z))>64.9){f=vec4(skyDay(-v),1);return;} if(kind==1.){f=vec4(c*vec3(.84,.82,.85),1);return;}
  if(kind>=4.){
   vec3 ray=reflect(-v,n);
   float k=ray.y+.45*ray.x;
