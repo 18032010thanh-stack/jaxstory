@@ -59,4 +59,23 @@
 ## Bối cảnh
 [P01 Toàn cảnh](P01.jpg) · [P02 Phố chợ](P02.jpg) · [P03 Bến thuyền](P03.jpg) · [P04 Rau quả](P04.jpg) · [P05 Phở bò](P05.jpg) · [P06 Trà sữa](P06.jpg) · [P07 Bánh mì](P07.jpg) · [P08 Phòng khách](P08.jpg) · [P09 Nhà hàng](P09.jpg) · [P10 Tiệm tóc](P10.jpg) · [P11 Bàn học](P11.jpg) · [P12 Phòng ăn](P12.jpg) · [P13 Lớp bổ túc](P13.jpg) · [P14 Trung tâm](P14.jpg) · [P15 Cửa nhà](P15.jpg) · [P16 Phòng tắm](P16.jpg) · [P17 Phòng ngủ](P17.jpg) · [P18 Đường đêm](P18.jpg) · [P19 Bếp nhà hàng](P19.jpg)
 
-Mô hình đồ ăn và nội thất từ Kenney [Food Kit](https://kenney.nl/assets/food-kit) và [Furniture Kit](https://kenney.nl/assets/furniture-kit) theo CC0. Vân gỗ của Poly Haven [Wood Table 001](https://polyhaven.com/a/wood_table_001) theo CC0. Nhân vật JAX và biểu cảm HD của chủ dự án.
+Mô hình đồ ăn và nội thất từ Kenney [Food Kit](https://kenney.nl/assets/food-kit) và [Furniture Kit](https://kenney.nl/assets/furniture-kit) theo CC0. Vân gỗ của Poly Haven [Wood Table 001](https://polyhaven.com/a/wood_table_001) theo CC0. Nhân vật JAX và biểu cảm V1 của chủ dự án.
+# Bến Mây · Điểm đổi tiền
+Riêng bộ ảnh tĩnh dùng biểu cảm V1 của art.face theo yêu cầu chủ dự án. Không chuyển đổi HD. Giữ khung dựng, ngoại hình và động tác.
+
+[Duck Plush](https://sketchfab.com/3d-models/duck-plush-886b9a0dfbc34cf2bea40cfb724457a6) của [SunnyBuns](https://sketchfab.com/SunnyBuns), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giữ nguyên GLB, chỉnh tỉ lệ và góc đặt khi dựng, kết xuất thành ảnh.
+
+[Poly Haven](https://polyhaven.com/license) · CC0. Danh sách tệp và mã kiểm tra trong sources.json. Sử dụng màu bề mặt, điều chỉnh sắc độ vải và vữa.
+- [ceiling_fan](https://polyhaven.com/a/ceiling_fan)
+- [ceramic_vase_01](https://polyhaven.com/a/ceramic_vase_01)
+- [desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01)
+- [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet)
+- [modern_ceiling_lamp_01](https://polyhaven.com/a/modern_ceiling_lamp_01)
+- [pot_enamel_01](https://polyhaven.com/a/pot_enamel_01)
+- [rough_linen](https://polyhaven.com/a/rough_linen)
+- [sofa_02](https://polyhaven.com/a/sofa_02)
+- [vintage_electric_kettle](https://polyhaven.com/a/vintage_electric_kettle)
+- [wall_clock](https://polyhaven.com/a/wall_clock)
+- [white_plaster_rough_01](https://polyhaven.com/a/white_plaster_rough_01)
+- [wicker_basket_01](https://polyhaven.com/a/wicker_basket_01)
+- [wood_table_001](https://polyhaven.com/a/wood_table_001)
