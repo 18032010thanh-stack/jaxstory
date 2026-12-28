@@ -1,17 +1,15 @@
 """Vietnamese V3. Static story beats and clean location plates only."""
 from benmay import *
-from shorts import r6
+import props_cc as props
 from cast_profile import CAST,verify
 import town3 as film, locks3 as locks, score_sets as sets, feature_stage as stage3, takes, json
 from atlas import window,room as newroom,shelves,table
 from diem_assets import kit,sofa,rug
 verify(CAST)
 setup(720)
-faces=dict(smile=0,happy=2,wow=17,laugh=3,cry=24,yum=5,cool=8,wink=4,panic=19,sad=23,shut=26)
+props.materials()
 def still(path):
-    for i,(va,m,c,t,k,cast) in enumerate(queue):
-        if k==3:
-            queue[i]=(va,m,c,r6.hd(faces[t[4:]]),k,cast)
+    assert all(t.startswith('face') for _,_,_,t,k,_ in queue if k==3)
     im=Image.fromarray(render(water_height=-1.225 if any(row[4]==-4 for row in queue) else None))
     assert im.size==(720,1280) and np.std(im)>9,path
     im.save(path,quality=95,subsampling=0)

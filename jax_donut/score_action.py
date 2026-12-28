@@ -62,11 +62,8 @@ def sheet(m,name,stain=0):
         ball(m@T(.37,.144,.048)@S(stain),.26,.16,.04,'c63b18')
 
 def duck(m):
-    ball(m,1.02,.75,.82,'ffcb36')
-    ball(m@T(0,.48,.14),.71,.68,.7,'ffdc49')
-    for s in (-1,1):ball(m@T(s*.149,.54,.45),.071,.082,.053,'37232b')
-    ball(m@T(0,.393,.516),.37,.12,.23,'ff7623')
-    for s in (-1,1):ball(m@T(s*.224,-.29,.26),.25,.11,.38,'ff7623')
+    from props_cc import place
+    place('duck',m@T(0,-.35,0)@Y(-26),1.23)
 
 def prop(m,k):
     if k=='tea':tea(m)

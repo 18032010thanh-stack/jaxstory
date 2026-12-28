@@ -1,0 +1,39 @@
+"""CC0 set dressing and SunnyBuns' CC BY 4.0 duck. See DECOR.md."""
+from engine import *
+import trimesh
+@lru_cache(None)
+def load_prop(name):
+    model=trimesh.load('duck-plush.glb' if name=='duck' else f'decor/{name}/model.gltf',force='scene',process=False)
+    low,high=model.bounds
+    origin=(low+high)/2
+    origin[1]=low[1]
+    names=[]
+    print(name,'size',high-low,flush=True)
+    for i,node in enumerate(model.graph.nodes_geometry):
+        mat,geo_id=model.graph[node]
+        mesh=model.geometry[geo_id].copy()
+        mesh.apply_transform(mat)
+        key=f'cc-{name}-{i}'
+        uv=np.array(mesh.visual.uv)
+        uv[:,1]=1-uv[:,1]
+        material=mesh.visual.material
+        im=material.baseColorTexture
+        assert im is not None,key
+        texture(key,im.convert('RGB'))
+        texs[key].repeat_x=texs[key].repeat_y=True
+        geo(key,mesh.vertices-origin,mesh.vertex_normals,uv,mesh.faces)
+        names.append(key)
+    return names,high-low
+def place(name,m,height=None,width=None,top=False,tint='ffffff'):
+    parts,size=load_prop(name)
+    scale=width/size[0] if width else height/size[1]
+    world=m@S(scale)@T(0,-size[1] if top else 0,0)
+    for key in parts:draw(key,world,tint,key)
+def materials():
+    for name in ('linen','wall','parquet'):
+        im=Image.open(name+'.jpg').convert('RGB')
+        if name!='parquet':
+            from PIL import ImageOps
+            im=ImageOps.colorize(ImageOps.autocontrast(im.convert('L'),cutoff=1),'#968572' if name=='linen' else '#bcaa92','#ffffff')
+        texture(name,im)
+        texs[name].repeat_x=texs[name].repeat_y=True

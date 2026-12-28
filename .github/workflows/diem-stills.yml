@@ -1,7 +1,7 @@
 name: Diem doi tien • Ben May stills
 on:
   push:
-    branches: [viet/ben-may-scenes]
+    branches: [viet/ben-may-v1-decor]
     paths: ['jax_donut/**', '.github/workflows/diem-stills.yml']
 permissions:
   contents: read
@@ -26,57 +26,19 @@ jobs:
           python -B cast_profile.py
           python -B -m unittest -v shorts.test_plan
           python -B -m shorts check shorts/example.json
-      - name: Read render request
-        id: request
-        run: |
-          mode=$(cat shorts/REQUEST)
-          case "$mode" in
-            check|qa|proof|render) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
-            *) exit 1 ;;
-          esac
-          if [[ -f shorts/plan.json || "$mode" == proof || "$mode" == render ]]; then
-            python -B -m shorts check shorts/plan.json
-          fi
-      - name: Open single-run HD receiver
-        if: steps.request.outputs.mode != 'check'
-        id: init
-        run: |
-          pip -q install cryptography
-          python shorts/transfer.py init >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        if: steps.request.outputs.mode != 'check'
-        with:
-          name: public-1-${{ steps.init.outputs.peer }}
-          path: ${{ runner.temp }}/public.txt
-          retention-days: 1
       - name: Install CPU renderer
-        if: steps.request.outputs.mode != 'check'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
           pip -q install numpy==1.26.4 scipy==1.14.1 moderngl pillow opencv-python-headless==4.10.0.84 imageio-ffmpeg
-      - name: Receive only private face textures
-        if: steps.request.outputs.mode != 'check'
+      - name: Fetch pinned CC0 sets and render V1 stills
         run: |
-          for i in {1..60}; do
-            if git fetch -q origin "refs/heads/lab-inbox-$GITHUB_RUN_ID-$PART" 2>/dev/null; then
-              python shorts/transfer.py open
-              exit
-            fi
-            sleep 5
-          done
-          echo 'No HD input. Refusing to replace HD with V1.'
-          exit 1
-      - name: Check seven actors and 300 motion frames
-        if: steps.request.outputs.mode != 'check'
-        run: |
-          python -B -m shorts.qa
-          curl -fsSL --retry 2 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg -o oak.jpg
-          python -B stills.py
+          pip -q install trimesh==4.6.13
+          python -B fetch_decor.py
+          python -B -c "from props_cc import *; from pathlib import Path; [load_prop(n.name) for n in Path('decor').iterdir()]; load_prop('duck')"
       - uses: actions/upload-artifact@v4
-        if: steps.request.outputs.mode != 'check'
         with:
-          name: diem-stills
+          name: decor-proof
           path: jax_donut/market-proof/
           if-no-files-found: error
           retention-days: 3
