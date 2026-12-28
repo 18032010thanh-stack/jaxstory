@@ -46,14 +46,19 @@ def inspect(key):
     depth=np.frombuffer(e.zbuf.read(),np.float32).reshape(e.H,e.W)
     depths=.100033/(2.00067-2*depth)
     visible=0
-    for center,t in faces:
+    lead_clear=False
+    for idx,(center,t) in enumerate(faces):
         p=e.VP@np.r_[center,1]
         if p[3]<=0 or max(abs(p[:2]))>=p[3]:continue
         x,y=((p[:2]/p[3]+1)*[e.W/2,e.H/2]).astype(int)
         # Probe the rendered depth along nine rays to each head. Hair, hands
         # and intentionally foreground props can also trigger this warning.
         crop=depths[max(0,y-5):y+6:5,max(0,x-5):x+6:5]
-        if np.median(crop)>p[3]-1.07:visible+=1
+        if np.median(crop)>p[3]-1.07:
+            visible+=1
+            if idx==0:lead_clear=True
+    if isinstance(key,int) and 2179<=key<2273 and not lead_clear:
+        alerts.append('check-Jax')
     if faces and not visible:alerts.append('check-face-or-insert')
     if np.percentile(depths,5)<.22:alerts.append('near-lens')
     name=str(key)+'.jpg'
@@ -92,6 +97,8 @@ def sample(f):
     return inspect(f)
 shots=[(f"{r['id']:02} · C{r['scene']:02} · {f}",sample(f)) for r in plan for f in r['frames']]
 sheets('shots',shots,3)
+tests=[(str(f),sample(f)) for f in (713,720,728,735,741,747,2179,2182,2193,2208,2226,2249,2272,5077,5078,5079,5086,5105)]
+sheets('retake',tests,3)
 pairs=[(str(f),sample(f)) for edit in EDITS for f in (edit-1,edit)]
 sheets('cuts',pairs,2)
 assert all((root/r['file']).is_file() for r in records.values())
