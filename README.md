@@ -1,6 +1,6 @@
 # JAX Storytime
 
-**[Hài gia đình qua lời kể của Jax](docs/storytelling.md) · [EN04 · Kịch bản 40 giây](en04/script.md) · [Nhà gia đình và ảnh kiểm tra](en04/README.md)**
+**[Hài gia đình qua lời kể của Jax](docs/storytelling.md) · [EN04 · Kịch bản 40 giây](en04/script.md) · [Phim thử EN04](en04/test/README.md) · [Nhà gia đình và ảnh kiểm tra](en04/README.md)**
 
 **[Chuẩn hình và ánh sáng nhà gia đình](docs/environment.md) · [Cách chọn hành động chính](docs/storytelling.md#dựng-hành-động-hài)**
 

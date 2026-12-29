@@ -1,6 +1,6 @@
 # EN04 · We Tried to Steal One Cookie From Mom
 
-**Bản đọc thử tiếng Anh · 40 giây dự kiến · 3 phân cảnh · 12 cú máy · 1 nhà, 2 khu vực.** Chưa sản xuất. Toàn bộ diễn ra trong phòng khách thông bếp. Jax kể chuyện, bố diễn bằng mắt và tiếng sủa, mẹ nói từ hành lang, chó Biscuit là nhân chứng.
+**Bản đọc thử tiếng Anh · 40 giây dự kiến · 3 phân cảnh · 12 cú máy · 1 nhà, 2 khu vực.** Đã có [bản thử diễn xuất có tiếng](test/README.md). Toàn bộ diễn ra trong phòng khách thông bếp. Jax kể chuyện, bố diễn bằng mắt và tiếng sủa, mẹ nói từ hành lang, chó Biscuit là nhân chứng.
 
 Theo [phong cách Hài gia đình qua lời kể của Jax](../docs/storytelling.md), Jax đổ oan cho Biscuit. Thủ pháp **Chuyện bé, nhiệm vụ lớn** biến việc ăn vụng thành một phi vụ. Thủ pháp **Giả tài liệu** dùng hình từ camera an ninh để lộ thủ phạm. Tình tiết phải đọc được ngay cả khi không bật phụ đề.
 

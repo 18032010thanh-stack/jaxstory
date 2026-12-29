@@ -7,6 +7,8 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 root = here.parent
 rows = json.loads((here/'ACTION_INDEX.json').read_text())
+# The action index also contains original JAX rehearsals without source frames.
+rows = [row for row in rows if row['source'] == 'Hv-AtzyrkmQ']
 images = {}
 for r in rows:
     if r.get('sample_fps') == 12:

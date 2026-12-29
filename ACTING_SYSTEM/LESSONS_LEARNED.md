@@ -11,3 +11,9 @@
 - D067, D077, D108–109. Giữ hình chữ V của hai tay qua cú cắt về bàn. Tách người nghe ăn dở và người kể đang cười. D036 là một phản ứng khác dù cùng căn phòng.
 - D031, D112, D131–135. Cho thấy tay trước phản ứng của người bị đe dọa. Đến đoạn ba thế hệ, giữ cái tất nhỏ tách khỏi tóc mẹ. Jax cúi xuống nhường đường nhìn, bố lùi xa mới giơ bảng.
 - HM007 và HM207. Bảng HI và góc sau đầu bác sĩ không xác nhận được nét mặt. Giữ điều chưa thấy trong ghi chú. Mốc ngoài bữa tối cách nhau nửa giây nên không suy ra số lần chớp, va chạm hay nhịp âm thanh.
+
+### EN04 · Bánh của mẹ
+
+- C05, C06 và C10. Khi cần giấu người sủa, giữ tay áo xanh và bánh trong khung, đưa miệng bố ra ngoài. Góc cao phát lại cùng động tác sau 14 giây. Chỉ chuyển sang cận mặt khi con đã quay đi.
+- C10. Tay trái với lệch ô 11 khiến bánh như tự bay lên. Đổi tay phải, hướng vai tới ô 11 rồi cắt cận miệng. [Trước](../VISUAL_REVIEW/COMPARISONS/EN04-take1/C10-375.png) · [Sau](../VISUAL_REVIEW/COMPARISONS/EN04-take2/C10-370.png)
+- C12. Máy ngoài tường phòng khách cho khung gần đen dù tọa độ chiếu của diễn viên nằm gọn trong hình. Đưa máy vào trước tường rồi mở rộng ống kính. Kiểm tra ảnh thật ở khung đầu và cuối. [Trước](../VISUAL_REVIEW/COMPARISONS/EN04-take1/C12-445.png) · [Sau](../VISUAL_REVIEW/COMPARISONS/EN04-take2/C12-445.png)

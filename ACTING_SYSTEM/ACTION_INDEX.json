@@ -9771,7 +9771,8 @@
   "gaze": "Nhìn ra trước khi nghe tiếng sủa",
   "cue": "Giữ miệng khép",
   "usage": "Giấu người sủa",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py"
  },
  {
@@ -9789,7 +9790,8 @@
   "gaze": "Ngoài khung",
   "cue": "Dặn từ ngoài khung",
   "usage": "Cho thấy đủ mười hai chiếc",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  },
  {
@@ -9807,7 +9809,8 @@
   "gaze": "Nhìn bố rồi chỉ bếp",
   "cue": "Rủ bố canh cửa",
   "usage": "Thống nhất kế hoạch",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM011"
  },
@@ -9826,7 +9829,8 @@
   "gaze": "Cúi xuống rồi gật nhẹ",
   "cue": "Nghe lời đề nghị",
   "usage": "Thống nhất kế hoạch",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM015"
  },
@@ -9845,7 +9849,8 @@
   "gaze": "Đổi mắt từ bố xuống bánh",
   "cue": "Tiến sát khay",
   "usage": "Đánh lạc hướng bằng vẻ nghiêm túc",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM011"
  },
@@ -9864,7 +9869,8 @@
   "gaze": "Quét mắt sang lối vào",
   "cue": "Canh hành lang",
   "usage": "Đánh lạc hướng bằng vẻ nghiêm túc",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM214"
  },
@@ -9883,7 +9889,8 @@
   "gaze": "Nghiêng đầu nhìn xuống trước tiếng sủa",
   "cue": "Xem bánh phía mình",
   "usage": "Bố nảy ý ăn vụng",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM027"
  },
@@ -9902,7 +9909,8 @@
   "gaze": "Rụt tay và xoay người về phía tiếng động",
   "cue": "Sắp chạm bánh",
   "usage": "Bố nảy ý ăn vụng",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM218"
  },
@@ -9921,7 +9929,8 @@
   "gaze": "Cúi thấp về phía chó",
   "cue": "Xin chó im",
   "usage": "Jax trách nhầm Biscuit",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM234"
  },
@@ -9940,7 +9949,8 @@
   "gaze": "Giữ miệng khép",
   "cue": "Làm chứng",
   "usage": "Jax trách nhầm Biscuit",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py"
  },
  {
@@ -9958,7 +9968,8 @@
   "gaze": "Đưa bánh lên ngoài khung",
   "cue": "Ăn khi Jax quay đi",
   "usage": "Jax trách nhầm Biscuit",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM010"
  },
@@ -9977,7 +9988,8 @@
   "gaze": "Ngẩng mắt về bố",
   "cue": "Đòi nửa chiếc",
   "usage": "Tìm ô bánh khuyết",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM016"
  },
@@ -9996,7 +10008,8 @@
   "gaze": "Liếc lại rồi nhìn cửa",
   "cue": "Tỏ vẻ vô can",
   "usage": "Tìm ô bánh khuyết",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM214"
  },
@@ -10015,7 +10028,8 @@
   "gaze": "Ngoài khung",
   "cue": "Hỏi ai làm ồn",
   "usage": "Đổ lỗi",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  },
  {
@@ -10033,7 +10047,8 @@
   "gaze": "Giật nảy và chỉ về chó",
   "cue": "Tránh bị phạt",
   "usage": "Đổ lỗi",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM011"
  },
@@ -10052,7 +10067,8 @@
   "gaze": "Nín nhai",
   "cue": "Giấu bánh",
   "usage": "Đổ lỗi",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM214"
  },
@@ -10071,7 +10087,8 @@
   "gaze": "Giữ im tại sàn",
   "cue": "Chịu phạt oan",
   "usage": "Nghe tiếng nuốt",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py"
  },
  {
@@ -10089,7 +10106,8 @@
   "gaze": "Hạ cằm rồi khựng",
   "cue": "Cố nuốt êm",
   "usage": "Nghe tiếng nuốt",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM027"
  },
@@ -10108,7 +10126,8 @@
   "gaze": "Ngoài khung",
   "cue": "Phạt chó",
   "usage": "Nghe tiếng nuốt",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  },
  {
@@ -10126,7 +10145,8 @@
   "gaze": "Ngoài khung",
   "cue": "Xác minh tiếng động",
   "usage": "Cùng hành động ở camera an ninh",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  },
  {
@@ -10144,7 +10164,8 @@
   "gaze": "Sủa rồi đưa bánh lên khi con xoay",
   "cue": "Đánh lạc hướng để lấy bánh",
   "usage": "Cùng hành động ở camera an ninh",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM010"
  },
@@ -10163,7 +10184,8 @@
   "gaze": "Xoay đi trước khi bánh rời khay",
   "cue": "Ngăn chó sủa",
   "usage": "Cùng hành động ở camera an ninh",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM232"
  },
@@ -10182,7 +10204,8 @@
   "gaze": "Đứng im dưới góc máy",
   "cue": "Nhân chứng",
   "usage": "Cùng hành động ở camera an ninh",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py"
  },
  {
@@ -10200,7 +10223,8 @@
   "gaze": "Ngước chậm",
   "cue": "Nhìn xem bố hiểu chưa",
   "usage": "Bánh thưởng cho chó",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM016"
  },
@@ -10219,7 +10243,8 @@
   "gaze": "Tròn mắt và rụt cằm",
   "cue": "Nghe mẹ nói hết",
   "usage": "Bánh thưởng cho chó",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM015"
  },
@@ -10238,7 +10263,8 @@
   "gaze": "Ngoài khung",
   "cue": "Nói rõ thành phần",
   "usage": "Bánh thưởng cho chó",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  },
  {
@@ -10256,7 +10282,8 @@
   "gaze": "Đưa tay rồi nhìn xuống nền",
   "cue": "Giả chó xin thêm",
   "usage": "Đổi chỗ",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py",
   "source_lesson": "HM021"
  },
@@ -10275,7 +10302,8 @@
   "gaze": "Cắt sang tư thế trên sofa",
   "cue": "Được minh oan",
   "usage": "Đổi chỗ",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/stage04.py"
  },
  {
@@ -10293,7 +10321,8 @@
   "gaze": "Ngoài khung",
   "cue": "Chia chỗ",
   "usage": "Đổi chỗ",
-  "status": "built",
+  "status": "reviewed",
+  "review": "en04/test/review/EN04.mp4",
   "code": "en04/test/dialogue.py"
  }
 ]
