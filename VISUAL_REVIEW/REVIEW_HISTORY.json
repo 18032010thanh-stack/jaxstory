@@ -38,5 +38,52 @@
       "environment": "Cảnh thử loại ánh sáng trực tiếp của đèn hắt khỏi diễn viên. Không thay nhà gốc. Chỉ đạt cho thử tương thích ánh sáng, không duyệt thay máy."
     },
     "blockers": []
+  },
+  {
+    "plan": "dinner-v2",
+    "folder": "VISUAL_REVIEW/COMPARISONS/dinner-draft",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "revise",
+    "notes": {
+      "D008-017": "Mắt bố mất đồng tử ở Misc 26 nên không thấy đang nhìn ai.",
+      "D011-073": "Misc 16 khiến mẹ như đang lo khi đã vung tay."
+    },
+    "blockers": [
+      "Thay mắt trống và giữ nét cảnh cáo."
+    ]
+  },
+  {
+    "plan": "dinner-v2",
+    "folder": "VISUAL_REVIEW/COMPARISONS/dinner-misc",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "pass",
+    "evidence": "e7764bdf97f48f3d7008d207034b6add8ec88df1f7f5ee0782dbc4780e89d894",
+    "preview": "Blender 4.3.2 Workbench, một luồng, so trực tiếp 16 cặp. Cần xem lại phim Actions 4.4.3.",
+    "notes": {
+      "D007-000": "Tay bố ở miệng, mẹ quay lưng, bé khuất, giữ nhịp ăn.",
+      "D007-009": "Jax xoay và hỏi, tay hạ đủ để lộ mặt em trai.",
+      "D008-017": "Tay bố đang rơi, miệng và mắt đã thay. Hai con chưa cùng phản ứng.",
+      "D008-020": "Bố há miệng rộng, em trai bắt đầu ngửa mặt, Jax khựng trước.",
+      "D008-023": "Tay bố ra khỏi khuôn hình, Jax ở mép phải, mắt em trai ngước.",
+      "D009-032": "Mẹ mỉm cười hạ mí, hai tay còn thấp, bé khuất.",
+      "D009-035": "Mẹ nhếch môi, nheo mắt trước lúc tay nâng, rõ hơn V1.",
+      "D009-040": "Mẹ quay sang bố, cánh tay vươn, bé chỉ lộ một phần.",
+      "D010-047": "Bảng đã ở trên tay ngay lúc cắt, không kéo qua mặt.",
+      "D010-057": "Tay nằm dưới viền, bố liếc sang bảng. Máy vẫn giữ mắt thay vì cắt riêng chữ.",
+      "D011-065": "Nét cười mẹ tắt, Jax quay sang, tay mẹ còn thấp.",
+      "D011-073": "Mày mẹ ép xuống, tay cao sát đầu. Động tác thay chiếc dép, mạnh hơn mẫu.",
+      "D012-078": "Bố còn giữ câu hỏi, em trai ngồi yên, Jax nhìn cao.",
+      "D012-080": "Cắt ngay sang OKAY! cùng nét nghiến răng và cổ tay xoay ra.",
+      "D012-081": "Tay trả lại trục, chữ vẫn đọc rõ, mắt và tóc không bị che.",
+      "D012-092": "Bố rụt cằm, còn giữ răng và câu đáp. Jax bị cắt bớt ở biên phải."
+    },
+    "checks": {
+      "direction": "Không kéo bảng qua mặt, giữ góc máy V1 và dùng chữ phía trên cổ tay.",
+      "character": "Giữ tóc và áo bố. Mẹ cười nhếch, đổi sang giận. Bé bị che, không xác nhận nét ở nguồn.",
+      "motion": "Jax đổi nét trước, em trai ngước trễ. Câu hỏi chờ qua cú cắt, kết đúng nhịp cổ tay."
+    },
+    "blockers": []
   }
 ]

@@ -23,7 +23,7 @@ for key in "${keys[@]}"; do cp "frames/${key#*-}.png" "out/study/$key.png"; done
 /usr/bin/python3 "$gate" dinner-v2 compare out/study
 if [[ "$mode" == render ]]; then
   ffmpeg -v error -framerate 12 -i frames/%03d.png -an -pix_fmt yuv420p -crf 13 -movflags faststart out/study/dinner-v2.mp4
-  bash lab/compare.sh handoff/source/dinner out/study/dinner-v2.mp4 out/study/compare.mp4
+  JAX_LABEL="JAX V2" bash lab/compare.sh handoff/source/dinner out/study/dinner-v2.mp4 out/study/compare.mp4
   for f in out/study/*.mp4; do
     test "$(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 "$f")" = 93
   done
