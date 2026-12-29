@@ -8,7 +8,7 @@ permissions:
 jobs:
   study:
     if: github.event.repository.private == false
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 12
     env:
       LIBGL_ALWAYS_SOFTWARE: 1
