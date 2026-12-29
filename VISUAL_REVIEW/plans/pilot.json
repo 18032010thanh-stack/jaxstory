@@ -1,0 +1,37 @@
+{
+  "domains": [
+    "direction",
+    "character",
+    "motion",
+    "environment"
+  ],
+  "risks": {
+    "E1": "So da, tường và tóc ở góc Conspiracy.",
+    "E2": "Kiểm tra màu tủ xanh và mặt đảo tại Lookout.",
+    "E3": "Chạy kiểm tra cấu trúc recolor và giữ máy cũ.",
+    "C1": "Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà.",
+    "C2": "Kiểm tra mắt lúc buông tay ở cỡ điện thoại.",
+    "D1": "Đọc lại cả hai vai ở hình thu nhỏ.",
+    "D2": "Kiểm tra chữ không che mắt hay bàn tay lúc đổi ý.",
+    "M1": "Xem chuỗi trước và sau phản ứng, giữ im có lý do.",
+    "M2": "Xem tắt tiếng, ghi ý đọc được sau cú cắt."
+  },
+  "inputs": [
+    "pilot/acting.json",
+    "pilot/*.py",
+    "pilot/*.sh",
+    "scripts/*.py",
+    "assets/cast/**/*"
+  ],
+  "frames": {
+    "offer": "previews/hold0.png",
+    "tug": "previews/pull0.png",
+    "dave": "previews/pull1.png",
+    "wave": "previews/pull2.png",
+    "dave_return": "previews/snap0.png",
+    "breakout": "previews/snap1.png",
+    "grief": "previews/strings.png"
+  },
+  "acting": "pilot/acting.json",
+  "video": "review/JAX-Puppet-Pilot-30s.mp4"
+}

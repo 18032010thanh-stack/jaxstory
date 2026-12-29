@@ -83,3 +83,5 @@ bash run environment room
 ```
 
 Ảnh Cycles ít mẫu xuất vào `out/environment/`. Ba ảnh mẫu lưu trong kho đã qua Open Image Denoise, ảnh thô từ lệnh trên có thể còn hạt. Kiểm tra tự động chỉ xác nhận tài nguyên và thiết lập kỹ thuật. Bộ lệnh pilot cũ vẫn tái tạo bản thử 30 giây theo thiết lập ban đầu.
+
+Đọc VISUAL_REVIEW/SKILL.md từ gốc kho trước khi dựng. Chạy cổng preview trước ảnh chốt, render trước phim dài và deliver sau khi xem bản ghép. Lưu lỗi mới cùng ảnh minh họa.

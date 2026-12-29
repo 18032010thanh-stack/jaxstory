@@ -43,3 +43,5 @@ Chủ dự án duyệt bốn phong cách 02–05. Số đầu là mã phong các
 Giữ khối người to, tay tròn và nét mặt cường điệu. Thử hình tượng ông bố thợ sửa đồ với vai hơi xuôi, tóc đen cắt gọn có hai mảng bạc ở thái dương lấy từ phụ kiện có sẵn, một bên mày thường nhấc cao. Áo kem xắn tay với yếm xanh dầu và miếng vá cam lệch ngực in trên texture. Nhìn thu nhỏ vẫn nhận ra mảng yếm, tóc và dáng vai. Đừng gắn dụng cụ lủng lẳng vào hông. Thói quen diễn là nheo một mắt như căn vít mỗi khi làm việc vặt hết sức nghiêm túc.
 
 Jax áo xanh là người bày mưu. Độ tương phản đến từ việc cậu điều khiển cả vụ bằng ánh mắt trong khi bố khổng lồ làm theo. Chưa gán sức mạnh cho con. Bố V4 tóc đen vẫn là rig chuẩn để kiểm tra kích thước. Chỉ thay sau khi duyệt mẫu mới. Xem lại dáng trong khung khi đổi tỷ lệ.
+
+Đọc VISUAL_REVIEW/SKILL.md từ gốc kho trước khi dựng. Chạy cổng preview trước ảnh chốt, render trước phim dài và deliver sau khi xem bản ghép. Lưu lỗi mới cùng ảnh minh họa.

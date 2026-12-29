@@ -1,0 +1,29 @@
+{
+  "domains": [
+    "environment",
+    "character"
+  ],
+  "risks": {
+    "E1": "So da, tường và tóc ở góc Conspiracy.",
+    "E2": "Kiểm tra màu tủ xanh và mặt đảo tại Lookout.",
+    "E3": "Chạy kiểm tra cấu trúc recolor và giữ máy cũ.",
+    "C1": "Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà.",
+    "C2": "Kiểm tra mắt lúc buông tay ở cỡ điện thoại."
+  },
+  "inputs": [
+    "en04/*.py",
+    "en04/JAX-EN04-Balanced.blend",
+    "en04/original/*.blend",
+    "pilot/motion.py",
+    "lab/Dad-Tank-V2.blend",
+    "scripts/stage.py",
+    "VISUAL_REVIEW/REFERENCES/*.png",
+    "VISUAL_REVIEW/COMPARISONS/EN04-*.png",
+    "assets/cast/**/*"
+  ],
+  "frames": {
+    "Conspiracy-Tank": "VISUAL_REVIEW/APPROVED_FRAMES/Conspiracy-final.png",
+    "Lookout-Tank": "VISUAL_REVIEW/APPROVED_FRAMES/Lookout-final.png",
+    "Conspiracy-Lift": "VISUAL_REVIEW/APPROVED_FRAMES/Conspiracy-final.png"
+  }
+}

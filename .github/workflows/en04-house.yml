@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y python3-pil
+      - run: /usr/bin/python3 VISUAL_REVIEW/validate_visual.py house ${{ contains(github.event.head_commit.message, '[house-preview]') && 'preview' || 'render' }}
       - name: Install Blender 4.3.2
         run: |
           curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
@@ -22,6 +24,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0
       - name: Build and reopen packed scene
+        if: "!contains(github.event.head_commit.message, '[house-preview]')"
         run: |
           python3 scripts/check.py
           bash run home
@@ -33,6 +36,8 @@ jobs:
           blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/framing.py -- tank Conspiracy Lookout
           blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/framing.py -- tank-lift Conspiracy
 
+      - name: Compare the two rooms and the higher aim
+        run: /usr/bin/python3 VISUAL_REVIEW/validate_visual.py house compare out/home
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: family-house

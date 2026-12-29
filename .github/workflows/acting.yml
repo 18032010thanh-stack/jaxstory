@@ -2,7 +2,7 @@ name: Acting index
 on:
   push:
     branches: [studio/jax-storytime]
-    paths: ['ACTING_SYSTEM/**', 'pilot/acting.json', 'lab/plan.json', '.github/workflows/acting.yml']
+    paths: ['VISUAL_REVIEW/**', 'ACTING_SYSTEM/**', 'pilot/acting.json', 'lab/plan.json', '.github/workflows/acting.yml']
 permissions:
   contents: read
 jobs:
@@ -14,3 +14,5 @@ jobs:
       - run: python3 ACTING_SYSTEM/validate_acting.py lab/plan.json
       - run: python3 ACTING_SYSTEM/validate_acting.py pilot/acting.json
       - run: python3 ACTING_SYSTEM/test_gate.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y python3-pil
+      - run: /usr/bin/python3 VISUAL_REVIEW/test_visual.py

@@ -1,0 +1,43 @@
+{
+  "domains": [
+    "direction",
+    "character",
+    "motion"
+  ],
+  "risks": {
+    "C1": "Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà.",
+    "C2": "Kiểm tra mắt lúc buông tay ở cỡ điện thoại.",
+    "D1": "Đọc lại cả hai vai ở hình thu nhỏ.",
+    "D2": "Kiểm tra chữ không che mắt hay bàn tay lúc đổi ý.",
+    "M1": "Xem chuỗi trước và sau phản ứng, giữ im có lý do.",
+    "M2": "Xem tắt tiếng, ghi ý đọc được sau cú cắt."
+  },
+  "inputs": [
+    "scripts/stage.py",
+    "assets/cast/**/*",
+    "lab/Dad-Tank-V2.blend",
+    "lab/v2/plan.json",
+    "lab/v2/*.py",
+    "lab/compare.sh",
+    "handoff/source/dinner/*.png",
+    "handoff/face/*.zip",
+    "handoff/face/channels.json",
+    "lab/v2/build.sh"
+  ],
+  "frames": {
+    "D007-000": "handoff/source/dinner/000.png",
+    "D007-009": "handoff/source/dinner/009.png",
+    "D008-017": "handoff/source/dinner/017.png",
+    "D008-023": "handoff/source/dinner/023.png",
+    "D009-032": "handoff/source/dinner/032.png",
+    "D009-040": "handoff/source/dinner/040.png",
+    "D010-057": "handoff/source/dinner/057.png",
+    "D011-065": "handoff/source/dinner/065.png",
+    "D011-073": "handoff/source/dinner/073.png",
+    "D012-078": "handoff/source/dinner/078.png",
+    "D012-081": "handoff/source/dinner/081.png",
+    "D012-092": "handoff/source/dinner/092.png"
+  },
+  "acting": "lab/v2/plan.json",
+  "video": "lab/v2/review/compare.mp4"
+}

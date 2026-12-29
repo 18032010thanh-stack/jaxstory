@@ -6,3 +6,5 @@
 5. Chạy python3 ACTING_SYSTEM/validate_acting.py đường_dẫn_plan trước render. Mọi workflow phim mới phải gọi lệnh này trước cài Blender. Cảnh tĩnh môi trường không thuộc cổng này. Xem lại thủ công hướng mắt, nhịp hài, động cơ, khoảng ngừng và phản ứng theo vai. Không lấy trạng thái CI làm duyệt nghệ thuật.
 
 Ghi source và window [giây vào, giây ra] trong plan. Cổng đối chiếu lại toàn bộ ID của khoảng này kể cả khi mất cả vai trong cast lẫn actors. Danh mục cũ của phim Puppet nằm ở PILOT.json. Nếu dùng vai hoặc cảnh khác, mô tả adaptation. Chạy python3 ACTING_SYSTEM/test_gate.py để kiểm tra các lỗi mẫu.
+
+Đọc VISUAL_REVIEW/SKILL.md từ gốc kho trước khi dựng. Chạy cổng preview trước ảnh chốt, render trước phim dài và deliver sau khi xem bản ghép. Lưu lỗi mới cùng ảnh minh họa.
