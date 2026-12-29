@@ -10,7 +10,7 @@
 
 ## Quy tắc dựng phim
 
-- Đọc [bốn phong cách đã duyệt và bảng mã kịch bản](docs/storytelling.md). Với EN04 dùng [kịch bản riêng](en04/script.md) và [nhà có nội thất vừa phải](en04/README.md). Giữ nguyên bản đủ để phục hồi tọa độ. Giữ đồ sinh hoạt theo cụm ở rìa và chừa vùng hành động chính. Dùng bản Balanced cho EN04, giữ Light và Full để đối chiếu. Đạo cụ nhỏ lấy từ nguồn mạng đã kiểm tra giấy phép. Không tự vẽ.
+- Đọc [phong cách Hài gia đình qua lời kể của Jax, ba thủ pháp và danh mục kịch bản](docs/storytelling.md). Với EN04 dùng [kịch bản riêng](en04/script.md) và [nhà có nội thất vừa phải](en04/README.md). Giữ nguyên bản đủ để phục hồi tọa độ. Giữ đồ sinh hoạt theo cụm ở rìa và chừa vùng hành động chính. Dùng bản Balanced cho EN04, giữ Light và Full để đối chiếu. Đạo cụ nhỏ lấy từ nguồn mạng đã kiểm tra giấy phép. Không tự vẽ.
 
 - Trước khi dựng, đọc [nguyên tắc chọn cảnh và cắt hành động](docs/storytelling.md#dựng-hành-động-hài), [chuẩn môi trường](docs/environment.md) và kịch bản của tập. Với nhà gia đình, xem hai ảnh có diễn viên của EN04 trước. Ba ảnh Puppet là tài liệu riêng của [phim cũ](docs/plan.md).
 - Chọn nhân vật chính của cú máy, điều phải thấy, điều cần giấu và tư thế chốt rồi mới làm chuyển động. Ưu tiên góc nhìn, tiêu cự, ánh mắt và thời điểm cắt. Cho nhân vật phụ xuất hiện ngay giữa hành động. Cho phép lướt xuyên hoặc chồng hình nếu câu chuyện vẫn dễ hiểu. Không dùng kiểm tra va chạm hoặc khoảng trống phụ đề làm điều kiện bắt buộc cho mọi cảnh.

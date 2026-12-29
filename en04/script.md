@@ -2,7 +2,7 @@
 
 **Bản đọc thử tiếng Anh · 40 giây dự kiến · 3 phân cảnh · 12 cú máy · 1 nhà, 2 khu vực.** Chưa sản xuất. Toàn bộ diễn ra trong phòng khách thông bếp. Jax kể chuyện, bố diễn bằng mắt và tiếng sủa, mẹ nói từ hành lang, chó Biscuit là nhân chứng.
 
-Phong cách chính **04** biến việc ăn vụng thành một phi vụ. Dùng **02** khi Jax đổ oan cho Biscuit và **03** khi máy an ninh cho thấy thủ phạm. Tình tiết phải đọc được ngay cả khi không bật phụ đề.
+Theo [phong cách Hài gia đình qua lời kể của Jax](../docs/storytelling.md), Jax đổ oan cho Biscuit. Thủ pháp **Chuyện bé, nhiệm vụ lớn** biến việc ăn vụng thành một phi vụ. Thủ pháp **Giả tài liệu** dùng hình từ camera an ninh để lộ thủ phạm. Tình tiết phải đọc được ngay cả khi không bật phụ đề.
 
 ## 1 · Giao việc ở phòng khách và bếp · 0–10 giây
 
