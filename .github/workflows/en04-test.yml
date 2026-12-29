@@ -25,3 +25,54 @@ jobs:
           done
           .tts/bin/python en04/test/dialogue.py
           bash en04/test/results.sh out/audio
+  picture:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[en04-film]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[full]') && '[0,1,2,3,4,5]' || '[0]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 ACTING_SYSTEM/validate_acting.py en04/test/plan.json
+          python3 -m pip install -q Pillow
+          python3 VISUAL_REVIEW/validate_visual.py en04 "$(head -1 en04/test/request.txt)"
+      - run: |
+          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.4/blender-4.4.3-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          tar xf /tmp/bl.tar.xz -C /tmp
+          mkdir -p out/face
+          unzip -qo handoff/face/Rbx*.zip -d out/face
+          unzip -qo handoff/face/exporter*.zip -d out/face
+          mode=$(head -1 en04/test/request.txt)
+          /tmp/blender-4.4.3-linux-x64/blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/test/stage04.py -- "$mode" ${{ matrix.part }} 6
+          if [[ "$mode" == preview ]]; then
+            python3 VISUAL_REVIEW/validate_visual.py en04 compare out/en04
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ matrix.part }}
+          path: out/en04
+          if-no-files-found: error
+          retention-days: 2
+  export:
+    needs: picture
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stills-*
+          path: out/en04
+          merge-multiple: true
+      - run: |
+          if [[ "$(head -1 en04/test/request.txt)" == render ]]; then
+            bash pilot/ffmpeg.sh
+            python3 en04/test/finish.py
+          fi
+          bash en04/test/results.sh out/en04

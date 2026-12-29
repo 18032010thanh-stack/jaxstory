@@ -1,0 +1,55 @@
+{
+  "domains": [
+    "direction",
+    "character",
+    "motion",
+    "environment"
+  ],
+  "risks": {
+    "C1": "Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà.",
+    "C2": "Kiểm tra mắt lúc buông tay ở cỡ điện thoại.",
+    "D1": "Chỉ lộ mặt bố sủa khi xem lại qua CCTV.",
+    "D2": "Dùng cú cắt qua mắt Jax để giấu động tác cầm bánh.",
+    "M1": "Dành nhịp im trước khi bố xin ăn.",
+    "M2": "Kiểm tra bố liếc khay trước tiếng sủa và Jax quay đi trước khi bánh mất.",
+    "E1": "So da, tường và tóc ở góc Conspiracy.",
+    "E2": "Kiểm tra màu tủ xanh và mặt đảo tại Lookout.",
+    "E3": "Chạy kiểm tra cấu trúc recolor và giữ máy cũ.",
+    "E4": "Xem ranh ngang trên cả da và áo, kiểm tra khoảng trên tóc."
+  },
+  "inputs": [
+    "en04/test/stage04.py",
+    "en04/test/timing.py",
+    "en04/test/plan.json",
+    "en04/JAX-EN04-Balanced.blend",
+    "en04/lighting.py",
+    "scripts/stage.py",
+    "pilot/motion.py",
+    "lab/Dad-Tank-V2.blend",
+    "lab/v2/face.py",
+    "assets/cast/**/*",
+    "handoff/face/*.zip",
+    "handoff/face/channels.json"
+  ],
+  "frames": {
+    "C01-007": "en04/review/Lookout.jpg",
+    "C02-036": "en04/review/Lookout.jpg",
+    "C03-097": "en04/review/Conspiracy.jpg",
+    "C04-137": "en04/review/Lookout.jpg",
+    "C05-166": "handoff/source/dinner/016.png",
+    "C05-184": "en04/review/Lookout.jpg",
+    "C06-204": "en04/review/Lookout.jpg",
+    "C07-236": "en04/review/Lookout.jpg",
+    "C07-251": "handoff/source/dinner/008.png",
+    "C08-293": "handoff/source/dinner/035.png",
+    "C09-319": "handoff/source/dinner/080.png",
+    "C10-352": "en04/review/Lookout.jpg",
+    "C10-375": "en04/review/Lookout.jpg",
+    "C11-410": "en04/review/Lookout.jpg",
+    "C11-425": "handoff/source/dinner/023.png",
+    "C12-445": "en04/review/Conspiracy.jpg",
+    "C12-477": "en04/review/Conspiracy.jpg"
+  },
+  "acting": "en04/test/plan.json",
+  "video": "en04/test/review/EN04.mp4"
+}

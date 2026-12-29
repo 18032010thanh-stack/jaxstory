@@ -1,0 +1,389 @@
+{
+  "source": "EN04-Cookie",
+  "window": [
+    0,
+    40
+  ],
+  "shots": [
+    {
+      "id": "C01",
+      "focus": "Giấu người sủa",
+      "cast": [
+        "Biscuit"
+      ],
+      "actors": {
+        "Biscuit": [
+          {
+            "id": "EN04-01",
+            "query": "EN04-01",
+            "intent": "Giữ miệng khép",
+            "reaction": "Nhìn ra trước khi nghe tiếng sủa",
+            "reason": "Dùng mẫu chó tĩnh đã có, giữ bằng chứng miệng khép."
+          }
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "focus": "Cho thấy đủ mười hai chiếc",
+      "cast": [
+        "Mẹ"
+      ],
+      "actors": {
+        "Mẹ": [
+          {
+            "id": "EN04-02",
+            "query": "EN04-02",
+            "intent": "Dặn từ ngoài khung",
+            "reaction": "Nhấn Hands off rồi tắt đèn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "focus": "Thống nhất kế hoạch",
+      "cast": [
+        "Jax",
+        "Bố"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "EN04-03",
+            "query": "EN04-03",
+            "intent": "Rủ bố canh cửa",
+            "reaction": "Nhìn bố rồi chỉ bếp",
+            "adaptation": "HM011 · Nhìn bố rồi chỉ bếp"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-04",
+            "query": "EN04-04",
+            "intent": "Nghe lời đề nghị",
+            "reaction": "Cúi xuống rồi gật nhẹ",
+            "adaptation": "HM015 · Cúi xuống rồi gật nhẹ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "focus": "Đánh lạc hướng bằng vẻ nghiêm túc",
+      "cast": [
+        "Jax",
+        "Bố"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "EN04-05",
+            "query": "EN04-05",
+            "intent": "Tiến sát khay",
+            "reaction": "Đổi mắt từ bố xuống bánh",
+            "adaptation": "HM011 · Đổi mắt từ bố xuống bánh"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-06",
+            "query": "EN04-06",
+            "intent": "Canh hành lang",
+            "reaction": "Quét mắt sang lối vào",
+            "adaptation": "HM214 · Quét mắt sang lối vào"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "focus": "Bố nảy ý ăn vụng",
+      "cast": [
+        "Bố",
+        "Jax"
+      ],
+      "actors": {
+        "Bố": [
+          {
+            "id": "EN04-07",
+            "query": "EN04-07",
+            "intent": "Xem bánh phía mình",
+            "reaction": "Nghiêng đầu nhìn xuống trước tiếng sủa",
+            "adaptation": "HM027 · Nghiêng đầu nhìn xuống trước tiếng sủa"
+          }
+        ],
+        "Jax": [
+          {
+            "id": "EN04-08",
+            "query": "EN04-08",
+            "intent": "Sắp chạm bánh",
+            "reaction": "Rụt tay và xoay người về phía tiếng động",
+            "adaptation": "HM218 · Rụt tay và xoay người về phía tiếng động"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "focus": "Jax trách nhầm Biscuit",
+      "cast": [
+        "Jax",
+        "Biscuit",
+        "Bố"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "EN04-09",
+            "query": "EN04-09",
+            "intent": "Xin chó im",
+            "reaction": "Cúi thấp về phía chó",
+            "adaptation": "HM234 · Cúi thấp về phía chó"
+          }
+        ],
+        "Biscuit": [
+          {
+            "id": "EN04-10",
+            "query": "EN04-10",
+            "intent": "Làm chứng",
+            "reaction": "Giữ miệng khép",
+            "reason": "Dùng mẫu chó tĩnh đã có, giữ bằng chứng miệng khép."
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-11",
+            "query": "EN04-11",
+            "intent": "Ăn khi Jax quay đi",
+            "reaction": "Đưa bánh lên ngoài khung",
+            "adaptation": "HM010 · Đưa bánh lên ngoài khung"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "focus": "Tìm ô bánh khuyết",
+      "cast": [
+        "Jax",
+        "Bố"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "EN04-12",
+            "query": "EN04-12",
+            "intent": "Đòi nửa chiếc",
+            "reaction": "Ngẩng mắt về bố",
+            "adaptation": "HM016 · Ngẩng mắt về bố"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-13",
+            "query": "EN04-13",
+            "intent": "Tỏ vẻ vô can",
+            "reaction": "Liếc lại rồi nhìn cửa",
+            "adaptation": "HM214 · Liếc lại rồi nhìn cửa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "focus": "Đổ lỗi",
+      "cast": [
+        "Mẹ",
+        "Jax",
+        "Bố"
+      ],
+      "actors": {
+        "Mẹ": [
+          {
+            "id": "EN04-14",
+            "query": "EN04-14",
+            "intent": "Hỏi ai làm ồn",
+            "reaction": "Gọi từ hành lang"
+          }
+        ],
+        "Jax": [
+          {
+            "id": "EN04-15",
+            "query": "EN04-15",
+            "intent": "Tránh bị phạt",
+            "reaction": "Giật nảy và chỉ về chó",
+            "adaptation": "HM011 · Giật nảy và chỉ về chó"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-16",
+            "query": "EN04-16",
+            "intent": "Giấu bánh",
+            "reaction": "Nín nhai",
+            "adaptation": "HM214 · Nín nhai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "focus": "Nghe tiếng nuốt",
+      "cast": [
+        "Biscuit",
+        "Bố",
+        "Mẹ"
+      ],
+      "actors": {
+        "Biscuit": [
+          {
+            "id": "EN04-17",
+            "query": "EN04-17",
+            "intent": "Chịu phạt oan",
+            "reaction": "Giữ im tại sàn",
+            "reason": "Dùng mẫu chó tĩnh đã có, giữ bằng chứng miệng khép."
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-18",
+            "query": "EN04-18",
+            "intent": "Cố nuốt êm",
+            "reaction": "Hạ cằm rồi khựng",
+            "adaptation": "HM027 · Hạ cằm rồi khựng"
+          }
+        ],
+        "Mẹ": [
+          {
+            "id": "EN04-19",
+            "query": "EN04-19",
+            "intent": "Phạt chó",
+            "reaction": "Dừng khi nghe bố nuốt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "focus": "Cùng hành động ở camera an ninh",
+      "cast": [
+        "Mẹ",
+        "Bố",
+        "Jax",
+        "Biscuit"
+      ],
+      "actors": {
+        "Mẹ": [
+          {
+            "id": "EN04-20",
+            "query": "EN04-20",
+            "intent": "Xác minh tiếng động",
+            "reaction": "Gọi xem lại máy"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-21",
+            "query": "EN04-21",
+            "intent": "Đánh lạc hướng để lấy bánh",
+            "reaction": "Sủa rồi đưa bánh lên khi con xoay",
+            "adaptation": "HM010 · Sủa rồi đưa bánh lên khi con xoay"
+          }
+        ],
+        "Jax": [
+          {
+            "id": "EN04-22",
+            "query": "EN04-22",
+            "intent": "Ngăn chó sủa",
+            "reaction": "Xoay đi trước khi bánh rời khay",
+            "adaptation": "HM232 · Xoay đi trước khi bánh rời khay"
+          }
+        ],
+        "Biscuit": [
+          {
+            "id": "EN04-23",
+            "query": "EN04-23",
+            "intent": "Nhân chứng",
+            "reaction": "Đứng im dưới góc máy",
+            "reason": "Dùng mẫu chó tĩnh đã có, giữ bằng chứng miệng khép."
+          }
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "focus": "Bánh thưởng cho chó",
+      "cast": [
+        "Jax",
+        "Bố",
+        "Mẹ"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "EN04-24",
+            "query": "EN04-24",
+            "intent": "Nhìn xem bố hiểu chưa",
+            "reaction": "Ngước chậm",
+            "adaptation": "HM016 · Ngước chậm"
+          }
+        ],
+        "Bố": [
+          {
+            "id": "EN04-25",
+            "query": "EN04-25",
+            "intent": "Nghe mẹ nói hết",
+            "reaction": "Tròn mắt và rụt cằm",
+            "adaptation": "HM015 · Tròn mắt và rụt cằm"
+          }
+        ],
+        "Mẹ": [
+          {
+            "id": "EN04-26",
+            "query": "EN04-26",
+            "intent": "Nói rõ thành phần",
+            "reaction": "Ngắt trước For the dog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C12",
+      "focus": "Đổi chỗ",
+      "cast": [
+        "Bố",
+        "Biscuit",
+        "Mẹ"
+      ],
+      "actors": {
+        "Bố": [
+          {
+            "id": "EN04-27",
+            "query": "EN04-27",
+            "intent": "Giả chó xin thêm",
+            "reaction": "Đưa tay rồi nhìn xuống nền",
+            "adaptation": "HM021 · Đưa tay rồi nhìn xuống nền"
+          }
+        ],
+        "Biscuit": [
+          {
+            "id": "EN04-28",
+            "query": "EN04-28",
+            "intent": "Được minh oan",
+            "reaction": "Cắt sang tư thế trên sofa",
+            "reason": "Dùng mẫu chó tĩnh đã có, giữ bằng chứng miệng khép."
+          }
+        ],
+        "Mẹ": [
+          {
+            "id": "EN04-29",
+            "query": "EN04-29",
+            "intent": "Chia chỗ",
+            "reaction": "Cho Biscuit lên và bố xuống"
+          }
+        ]
+      }
+    }
+  ]
+}

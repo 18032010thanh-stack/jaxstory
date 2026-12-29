@@ -9755,5 +9755,545 @@
  {"id": "JCS10", "source": "JAX-Chair-Show", "time": [7, 11], "reference": "S03", "actor": "Bố", "action": "kiên nhẫn quan sát", "gaze": "Tiếp tục nhìn lên", "face": "Giữ biểu cảm đơn giản", "cue": "Canh xem ghế có tự đứng lại", "usage": "Biến thể từ HM107 trong bài xếp ghế", "group": "hold", "status": "built", "code": "lab/chair-show/play.py", "source_lesson": "HM107"},
  {"id": "JCS11", "source": "JAX-Chair-Show", "time": [7, 11], "reference": "S03", "actor": "Em gái", "action": "nhìn trên cao", "gaze": "Giữ mắt trên đỉnh ghế", "face": "Giữ biểu cảm đơn giản", "cue": "Chờ kết quả", "usage": "Biến thể từ HM226 trong bài xếp ghế", "group": "hold", "status": "built", "code": "lab/chair-show/play.py", "source_lesson": "HM226"},
  {"id": "JCS12", "source": "JAX-Chair-Show", "time": [7, 8.7], "reference": "S03", "actor": "Em trai", "action": "gật chắc nịch", "gaze": "Gật một cái rồi khựng khi ghế chao", "face": "Giữ biểu cảm đơn giản", "cue": "Tỏ vẻ chắc chắn", "usage": "Biến thể từ HM211 trong bài xếp ghế", "group": "motion", "status": "built", "code": "lab/chair-show/play.py", "source_lesson": "HM211"},
- {"id": "JCS13", "source": "JAX-Chair-Show", "time": [8.7, 11], "reference": "S03", "actor": "Em trai", "action": "lùi tránh ghế", "gaze": "Lùi một bước ngắn sau khi ghế chao", "face": "Giữ biểu cảm đơn giản", "cue": "Tránh xa chồng ghế", "usage": "Biến thể từ HM236 trong bài xếp ghế", "group": "motion", "status": "built", "code": "lab/chair-show/play.py", "source_lesson": "HM236"}
+ {"id": "JCS13", "source": "JAX-Chair-Show", "time": [8.7, 11], "reference": "S03", "actor": "Em trai", "action": "lùi tránh ghế", "gaze": "Lùi một bước ngắn sau khi ghế chao", "face": "Giữ biểu cảm đơn giản", "cue": "Tránh xa chồng ghế", "usage": "Biến thể từ HM236 trong bài xếp ghế", "group": "motion", "status": "built", "code": "lab/chair-show/play.py", "source_lesson": "HM236"},
+ {
+  "id": "EN04-01",
+  "actor": "Biscuit",
+  "time": [
+   0,
+   3
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C01",
+  "action": "Nhìn ra trước khi nghe tiếng sủa",
+  "group": "hold",
+  "face": "Nhìn ra trước khi nghe tiếng sủa",
+  "gaze": "Nhìn ra trước khi nghe tiếng sủa",
+  "cue": "Giữ miệng khép",
+  "usage": "Giấu người sủa",
+  "status": "built",
+  "code": "en04/test/stage04.py"
+ },
+ {
+  "id": "EN04-02",
+  "actor": "Mẹ",
+  "time": [
+   3,
+   6
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C02",
+  "action": "Nhấn Hands off rồi tắt đèn",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Dặn từ ngoài khung",
+  "usage": "Cho thấy đủ mười hai chiếc",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ },
+ {
+  "id": "EN04-03",
+  "actor": "Jax",
+  "time": [
+   6,
+   10
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C03",
+  "action": "Nhìn bố rồi chỉ bếp",
+  "group": "motion",
+  "face": "Nhìn bố rồi chỉ bếp",
+  "gaze": "Nhìn bố rồi chỉ bếp",
+  "cue": "Rủ bố canh cửa",
+  "usage": "Thống nhất kế hoạch",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM011"
+ },
+ {
+  "id": "EN04-04",
+  "actor": "Bố",
+  "time": [
+   6,
+   10
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C03",
+  "action": "Cúi xuống rồi gật nhẹ",
+  "group": "motion",
+  "face": "Cúi xuống rồi gật nhẹ",
+  "gaze": "Cúi xuống rồi gật nhẹ",
+  "cue": "Nghe lời đề nghị",
+  "usage": "Thống nhất kế hoạch",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM015"
+ },
+ {
+  "id": "EN04-05",
+  "actor": "Jax",
+  "time": [
+   10,
+   13
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C04",
+  "action": "Đổi mắt từ bố xuống bánh",
+  "group": "motion",
+  "face": "Đổi mắt từ bố xuống bánh",
+  "gaze": "Đổi mắt từ bố xuống bánh",
+  "cue": "Tiến sát khay",
+  "usage": "Đánh lạc hướng bằng vẻ nghiêm túc",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM011"
+ },
+ {
+  "id": "EN04-06",
+  "actor": "Bố",
+  "time": [
+   10,
+   13
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C04",
+  "action": "Quét mắt sang lối vào",
+  "group": "motion",
+  "face": "Quét mắt sang lối vào",
+  "gaze": "Quét mắt sang lối vào",
+  "cue": "Canh hành lang",
+  "usage": "Đánh lạc hướng bằng vẻ nghiêm túc",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM214"
+ },
+ {
+  "id": "EN04-07",
+  "actor": "Bố",
+  "time": [
+   13,
+   16
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C05",
+  "action": "Nghiêng đầu nhìn xuống trước tiếng sủa",
+  "group": "motion",
+  "face": "Nghiêng đầu nhìn xuống trước tiếng sủa",
+  "gaze": "Nghiêng đầu nhìn xuống trước tiếng sủa",
+  "cue": "Xem bánh phía mình",
+  "usage": "Bố nảy ý ăn vụng",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM027"
+ },
+ {
+  "id": "EN04-08",
+  "actor": "Jax",
+  "time": [
+   13,
+   16
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C05",
+  "action": "Rụt tay và xoay người về phía tiếng động",
+  "group": "motion",
+  "face": "Rụt tay và xoay người về phía tiếng động",
+  "gaze": "Rụt tay và xoay người về phía tiếng động",
+  "cue": "Sắp chạm bánh",
+  "usage": "Bố nảy ý ăn vụng",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM218"
+ },
+ {
+  "id": "EN04-09",
+  "actor": "Jax",
+  "time": [
+   16,
+   19
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C06",
+  "action": "Cúi thấp về phía chó",
+  "group": "motion",
+  "face": "Cúi thấp về phía chó",
+  "gaze": "Cúi thấp về phía chó",
+  "cue": "Xin chó im",
+  "usage": "Jax trách nhầm Biscuit",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM234"
+ },
+ {
+  "id": "EN04-10",
+  "actor": "Biscuit",
+  "time": [
+   16,
+   19
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C06",
+  "action": "Giữ miệng khép",
+  "group": "hold",
+  "face": "Giữ miệng khép",
+  "gaze": "Giữ miệng khép",
+  "cue": "Làm chứng",
+  "usage": "Jax trách nhầm Biscuit",
+  "status": "built",
+  "code": "en04/test/stage04.py"
+ },
+ {
+  "id": "EN04-11",
+  "actor": "Bố",
+  "time": [
+   16,
+   19
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C06",
+  "action": "Đưa bánh lên ngoài khung",
+  "group": "motion",
+  "face": "Đưa bánh lên ngoài khung",
+  "gaze": "Đưa bánh lên ngoài khung",
+  "cue": "Ăn khi Jax quay đi",
+  "usage": "Jax trách nhầm Biscuit",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM010"
+ },
+ {
+  "id": "EN04-12",
+  "actor": "Jax",
+  "time": [
+   19,
+   22
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C07",
+  "action": "Ngẩng mắt về bố",
+  "group": "motion",
+  "face": "Ngẩng mắt về bố",
+  "gaze": "Ngẩng mắt về bố",
+  "cue": "Đòi nửa chiếc",
+  "usage": "Tìm ô bánh khuyết",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM016"
+ },
+ {
+  "id": "EN04-13",
+  "actor": "Bố",
+  "time": [
+   19,
+   22
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C07",
+  "action": "Liếc lại rồi nhìn cửa",
+  "group": "motion",
+  "face": "Liếc lại rồi nhìn cửa",
+  "gaze": "Liếc lại rồi nhìn cửa",
+  "cue": "Tỏ vẻ vô can",
+  "usage": "Tìm ô bánh khuyết",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM214"
+ },
+ {
+  "id": "EN04-14",
+  "actor": "Mẹ",
+  "time": [
+   22,
+   25
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C08",
+  "action": "Gọi từ hành lang",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Hỏi ai làm ồn",
+  "usage": "Đổ lỗi",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ },
+ {
+  "id": "EN04-15",
+  "actor": "Jax",
+  "time": [
+   22,
+   25
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C08",
+  "action": "Giật nảy và chỉ về chó",
+  "group": "motion",
+  "face": "Giật nảy và chỉ về chó",
+  "gaze": "Giật nảy và chỉ về chó",
+  "cue": "Tránh bị phạt",
+  "usage": "Đổ lỗi",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM011"
+ },
+ {
+  "id": "EN04-16",
+  "actor": "Bố",
+  "time": [
+   22,
+   25
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C08",
+  "action": "Nín nhai",
+  "group": "motion",
+  "face": "Nín nhai",
+  "gaze": "Nín nhai",
+  "cue": "Giấu bánh",
+  "usage": "Đổ lỗi",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM214"
+ },
+ {
+  "id": "EN04-17",
+  "actor": "Biscuit",
+  "time": [
+   25,
+   27
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C09",
+  "action": "Giữ im tại sàn",
+  "group": "hold",
+  "face": "Giữ im tại sàn",
+  "gaze": "Giữ im tại sàn",
+  "cue": "Chịu phạt oan",
+  "usage": "Nghe tiếng nuốt",
+  "status": "built",
+  "code": "en04/test/stage04.py"
+ },
+ {
+  "id": "EN04-18",
+  "actor": "Bố",
+  "time": [
+   25,
+   27
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C09",
+  "action": "Hạ cằm rồi khựng",
+  "group": "motion",
+  "face": "Hạ cằm rồi khựng",
+  "gaze": "Hạ cằm rồi khựng",
+  "cue": "Cố nuốt êm",
+  "usage": "Nghe tiếng nuốt",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM027"
+ },
+ {
+  "id": "EN04-19",
+  "actor": "Mẹ",
+  "time": [
+   25,
+   27
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C09",
+  "action": "Dừng khi nghe bố nuốt",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Phạt chó",
+  "usage": "Nghe tiếng nuốt",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ },
+ {
+  "id": "EN04-20",
+  "actor": "Mẹ",
+  "time": [
+   27,
+   32
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C10",
+  "action": "Gọi xem lại máy",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Xác minh tiếng động",
+  "usage": "Cùng hành động ở camera an ninh",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ },
+ {
+  "id": "EN04-21",
+  "actor": "Bố",
+  "time": [
+   27,
+   32
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C10",
+  "action": "Sủa rồi đưa bánh lên khi con xoay",
+  "group": "motion",
+  "face": "Sủa rồi đưa bánh lên khi con xoay",
+  "gaze": "Sủa rồi đưa bánh lên khi con xoay",
+  "cue": "Đánh lạc hướng để lấy bánh",
+  "usage": "Cùng hành động ở camera an ninh",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM010"
+ },
+ {
+  "id": "EN04-22",
+  "actor": "Jax",
+  "time": [
+   27,
+   32
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C10",
+  "action": "Xoay đi trước khi bánh rời khay",
+  "group": "motion",
+  "face": "Xoay đi trước khi bánh rời khay",
+  "gaze": "Xoay đi trước khi bánh rời khay",
+  "cue": "Ngăn chó sủa",
+  "usage": "Cùng hành động ở camera an ninh",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM232"
+ },
+ {
+  "id": "EN04-23",
+  "actor": "Biscuit",
+  "time": [
+   27,
+   32
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C10",
+  "action": "Đứng im dưới góc máy",
+  "group": "hold",
+  "face": "Đứng im dưới góc máy",
+  "gaze": "Đứng im dưới góc máy",
+  "cue": "Nhân chứng",
+  "usage": "Cùng hành động ở camera an ninh",
+  "status": "built",
+  "code": "en04/test/stage04.py"
+ },
+ {
+  "id": "EN04-24",
+  "actor": "Jax",
+  "time": [
+   32,
+   36
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C11",
+  "action": "Ngước chậm",
+  "group": "motion",
+  "face": "Ngước chậm",
+  "gaze": "Ngước chậm",
+  "cue": "Nhìn xem bố hiểu chưa",
+  "usage": "Bánh thưởng cho chó",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM016"
+ },
+ {
+  "id": "EN04-25",
+  "actor": "Bố",
+  "time": [
+   32,
+   36
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C11",
+  "action": "Tròn mắt và rụt cằm",
+  "group": "motion",
+  "face": "Tròn mắt và rụt cằm",
+  "gaze": "Tròn mắt và rụt cằm",
+  "cue": "Nghe mẹ nói hết",
+  "usage": "Bánh thưởng cho chó",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM015"
+ },
+ {
+  "id": "EN04-26",
+  "actor": "Mẹ",
+  "time": [
+   32,
+   36
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C11",
+  "action": "Ngắt trước For the dog",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Nói rõ thành phần",
+  "usage": "Bánh thưởng cho chó",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ },
+ {
+  "id": "EN04-27",
+  "actor": "Bố",
+  "time": [
+   36,
+   40
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C12",
+  "action": "Đưa tay rồi nhìn xuống nền",
+  "group": "motion",
+  "face": "Đưa tay rồi nhìn xuống nền",
+  "gaze": "Đưa tay rồi nhìn xuống nền",
+  "cue": "Giả chó xin thêm",
+  "usage": "Đổi chỗ",
+  "status": "built",
+  "code": "en04/test/stage04.py",
+  "source_lesson": "HM021"
+ },
+ {
+  "id": "EN04-28",
+  "actor": "Biscuit",
+  "time": [
+   36,
+   40
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C12",
+  "action": "Cắt sang tư thế trên sofa",
+  "group": "hold",
+  "face": "Cắt sang tư thế trên sofa",
+  "gaze": "Cắt sang tư thế trên sofa",
+  "cue": "Được minh oan",
+  "usage": "Đổi chỗ",
+  "status": "built",
+  "code": "en04/test/stage04.py"
+ },
+ {
+  "id": "EN04-29",
+  "actor": "Mẹ",
+  "time": [
+   36,
+   40
+  ],
+  "source": "EN04-Cookie",
+  "reference": "C12",
+  "action": "Cho Biscuit lên và bố xuống",
+  "group": "timing",
+  "face": "Lời ngoài khung",
+  "gaze": "Ngoài khung",
+  "cue": "Chia chỗ",
+  "usage": "Đổi chỗ",
+  "status": "built",
+  "code": "en04/test/dialogue.py"
+ }
 ]
