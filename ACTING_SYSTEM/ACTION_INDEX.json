@@ -302,7 +302,36 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    0,
+    15
+   ],
+   "misc": [
+    [
+     0,
+     121
+    ],
+    [
+     4,
+     98
+    ],
+    [
+     12,
+     39
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-000-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-009-pair.png"
+   ],
+   "note": "Bàn tay ở gần miệng chỉ trong nhịp ăn, mắt liếc sang người hỏi trước khi buông."
+  }
  },
  {
   "id": "HM011",
@@ -322,7 +351,48 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    0,
+    15
+   ],
+   "misc": [
+    [
+     0,
+     99
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     6,
+     113
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     12,
+     113
+    ],
+    [
+     15,
+     23
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-000-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-009-pair.png"
+   ],
+   "note": "Xoay đầu và nâng khuỷu, miệng mở rồi khép trước cú cắt."
+  }
  },
  {
   "id": "HM012",
@@ -342,7 +412,36 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    0,
+    15
+   ],
+   "misc": [
+    [
+     0,
+     99
+    ],
+    [
+     6,
+     98
+    ],
+    [
+     13,
+     99
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-000-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-009-pair.png"
+   ],
+   "note": "Giữ thấp, đổi hướng mắt, để khoảng bên trên cho tay Jax đi qua."
+  }
  },
  {
   "id": "HM013",
@@ -362,7 +461,28 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    0,
+    15
+   ],
+   "misc": [
+    [
+     0,
+     8
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-000-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-009-pair.png"
+   ],
+   "note": "Lưng hướng máy, giữ dáng nghe. Mặt không phải điểm đọc."
+  }
  },
  {
   "id": "HM014",
@@ -381,7 +501,28 @@
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "face_v2": {
+   "status": "built",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    0,
+    15
+   ],
+   "misc": [
+    [
+     0,
+     47
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-000-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D007-009-pair.png"
+   ],
+   "note": "Chỉ lộ tóc và một phần đầu, chưa đủ để xác nhận nét nguồn."
+  }
  },
  {
   "id": "HM015",
@@ -401,7 +542,37 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    16,
+    29
+   ],
+   "misc": [
+    [
+     16,
+     20
+    ],
+    [
+     19,
+     102
+    ],
+    [
+     27,
+     20
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-017-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-020-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-023-pair.png"
+   ],
+   "note": "Mắt đổi khi tay đang rơi, khựng rồi ngước. Không kéo dài động tác ăn."
+  }
  },
  {
   "id": "HM016",
@@ -421,7 +592,41 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    16,
+    29
+   ],
+   "misc": [
+    [
+     16,
+     99
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     26,
+     52
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-017-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-020-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-023-pair.png"
+   ],
+   "note": "Ngửa cằm trễ hơn anh, tay dừng ở vị trí cũ."
+  }
  },
  {
   "id": "HM017",
@@ -441,7 +646,33 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    16,
+    29
+   ],
+   "misc": [
+    [
+     16,
+     102
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-017-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-020-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D008-023-pair.png"
+   ],
+   "note": "Miệng há ngay sau cú cắt, đứng hình phía biên phải."
+  }
  },
  {
   "id": "HM018",
@@ -461,7 +692,37 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    30,
+    46
+   ],
+   "misc": [
+    [
+     30,
+     8
+    ],
+    [
+     34,
+     5
+    ],
+    [
+     45,
+     8
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-032-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-035-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-040-pair.png"
+   ],
+   "note": "Cười mím rồi chuyển nụ cười lệch trước lúc xoay và đưa tay."
+  }
  },
  {
   "id": "HM019",
@@ -481,7 +742,29 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    30,
+    46
+   ],
+   "misc": [
+    [
+     30,
+     98
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-032-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-035-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-040-pair.png"
+   ],
+   "note": "Lộ vai và một phần mặt ở rìa. Giữ trục hướng mẹ, không thêm động tác lớn."
+  }
  },
  {
   "id": "HM020",
@@ -500,7 +783,29 @@
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "face_v2": {
+   "status": "built",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    30,
+    46
+   ],
+   "misc": [
+    [
+     30,
+     99
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-032-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-035-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D009-040-pair.png"
+   ],
+   "note": "Tay mẹ che phần trên khuôn mặt. Nguồn chỉ có một phần đầu."
+  }
  },
  {
   "id": "HM021",
@@ -520,7 +825,32 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    47,
+    64
+   ],
+   "misc": [
+    [
+     47,
+     16
+    ],
+    [
+     49,
+     39
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-047-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-057-pair.png"
+   ],
+   "note": "Tay ở trên ngay đầu cú cắt, mắt liếc về câu hỏi khi máy tiến sát."
+  }
  },
  {
   "id": "HM022",
@@ -540,7 +870,28 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    47,
+    64
+   ],
+   "misc": [
+    [
+     47,
+     52
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-047-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-057-pair.png"
+   ],
+   "note": "Hướng đầu lên phía bảng ở đầu cú máy, ra khỏi khung lúc máy tiến."
+  }
  },
  {
   "id": "HM023",
@@ -560,7 +911,28 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    47,
+    64
+   ],
+   "misc": [
+    [
+     47,
+     52
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-047-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D010-057-pair.png"
+   ],
+   "note": "Ngước từ thấp, tóc ở sát cạnh dưới khi máy tiến."
+  }
  },
  {
   "id": "HM024",
@@ -580,7 +952,36 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    65,
+    76
+   ],
+   "misc": [
+    [
+     65,
+     17
+    ],
+    [
+     68,
+     14
+    ],
+    [
+     72,
+     18
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-065-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-073-pair.png"
+   ],
+   "note": "Mặt đã hết cười trước khi tay nâng. Kết với hai mày ép xuống."
+  }
  },
  {
   "id": "HM025",
@@ -600,7 +1001,28 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    65,
+    76
+   ],
+   "misc": [
+    [
+     65,
+     20
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-065-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-073-pair.png"
+   ],
+   "note": "Ngửa nhẹ, dừng vai hướng mẹ khi khuỷu mẹ nhấc lên."
+  }
  },
  {
   "id": "HM026",
@@ -619,7 +1041,28 @@
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "face_v2": {
+   "status": "built",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    65,
+    76
+   ],
+   "misc": [
+    [
+     65,
+     23
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-065-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D011-073-pair.png"
+   ],
+   "note": "Bé lộ sau khuỷu tay, không đủ hình nguồn để xác nhận hướng mắt."
+  }
  },
  {
   "id": "HM027",
@@ -639,7 +1082,34 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    77,
+    92
+   ],
+   "misc": [
+    [
+     77,
+     39
+    ],
+    [
+     80,
+     116
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-078-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-080-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-081-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-092-pair.png"
+   ],
+   "note": "Ở khung 080 đổi câu và nghiến răng. Rút cằm sau khi cổ tay về vị trí."
+  }
  },
  {
   "id": "HM028",
@@ -659,7 +1129,34 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    77,
+    92
+   ],
+   "misc": [
+    [
+     77,
+     52
+    ],
+    [
+     83,
+     23
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-078-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-080-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-081-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-092-pair.png"
+   ],
+   "note": "Ngước theo tay ở mép phải rồi đổi nét khi câu trả lời xuất hiện."
+  }
  },
  {
   "id": "HM029",
@@ -679,7 +1176,30 @@
   "status": "reviewed",
   "sample_fps": 12,
   "code": "lab/play.py",
-  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt.",
+  "face_v2": {
+   "status": "reviewed",
+   "code": "lab/v2/play.py",
+   "face_code": "lab/v2/face.py",
+   "video": "lab/v2/review/compare.mp4",
+   "frames": [
+    77,
+    92
+   ],
+   "misc": [
+    [
+     77,
+     23
+    ]
+   ],
+   "proof": [
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-078-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-080-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-081-pair.png",
+    "VISUAL_REVIEW/COMPARISONS/dinner-misc/D012-092-pair.png"
+   ],
+   "note": "Giữ thân bất động, nhường nhịp cuối cho động tác đổi ý của bố."
+  }
  },
  {
   "id": "HM030",
