@@ -1,0 +1,27 @@
+name: EN04 cookie rehearsal
+on:
+  push:
+    branches: [studio/jax-storytime]
+    paths: ['en04/test/request.txt']
+permissions:
+  contents: read
+jobs:
+  voices:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[en04-voice]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash pilot/ffmpeg.sh
+          python3 -m venv .tts
+          .tts/bin/pip -q install kokoro-onnx==0.4.9 'numpy<2.3' scipy soundfile
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -fsSL --retry 3 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f" -o "$f"
+          done
+          .tts/bin/python en04/test/dialogue.py
+          bash en04/test/results.sh out/audio
