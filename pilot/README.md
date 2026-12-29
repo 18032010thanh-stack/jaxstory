@@ -1,5 +1,7 @@
 # Bố bị giật dây · Đợt 1
 
+**[Chuẩn môi trường hiện hành và 3 cảnh mẫu](../docs/environment.md)** · Áp dụng khi dựng cảnh mới. Bộ ảnh Workbench và video 30 giây lưu lại giai đoạn thử trước.
+
 [Video 30 giây](../review/JAX-Puppet-Pilot-30s.mp4) · [Phụ đề tùy chọn](../review/Pilot-EN.srt) · [Lời thoại 18 cảnh](English-script.md) · [Bản đọc máy](takes/English.mp3) · [Mốc 193 câu](takes/Timing.csv) · [Phụ đề bản đọc](takes/English.srt)
 
 Đây là bốn đoạn thử ghép theo thời gian, có bước nhảy từ sân nhà sang căn cứ. Cảnh dài giải thích chiếc khiên và bản sao chưa nằm trong bản thử. Chờ duyệt trước khi làm phim dài.

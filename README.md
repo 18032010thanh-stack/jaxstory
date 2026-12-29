@@ -1,10 +1,16 @@
 # JAX Storytime
 
+**[Chuẩn môi trường hiện hành và 3 cảnh mẫu](docs/environment.md)** · Áp dụng khi dựng cảnh mới. Bộ ảnh Workbench và video 30 giây lưu lại giai đoạn thử trước.
+
+| Bếp và phòng khách | Sân sau | Phòng giật dây |
+|---|---|---|
+| ![Bếp](previews/environment/kitchen.png) | ![Sân](previews/environment/yard.png) | ![Phòng](previews/environment/room.png) |
+
 **Đợt 1 · [Video thử 30 giây](review/JAX-Puppet-Pilot-30s.mp4) · [Lời thoại, bản đọc thử và kiểm tra chuyển động](pilot/README.md)**
 
 **Bố bị giật dây** · [Kịch bản tiếng Việt và tình trạng dự án](docs/plan.md) · [9 cảnh Blender](scenes) · [16 ảnh thử](previews)
 
-Nhánh riêng cho phim dài. Xem nhóm ảnh bên dưới để duyệt bố cục và cảm xúc. Các ảnh bên dưới là bản kiểm tra tĩnh trước video thử.
+Nhánh riêng cho phim dài. Xem ảnh mẫu phía trên để dựng môi trường. Phần Puppet Man bên dưới lưu các thử nghiệm bố cục và cảm xúc cũ.
 
 Standalone long-form Blender project. The approved story plan is in [docs/plan.md](docs/plan.md). Original shorts and their production queue are managed separately on studio/jax-series.
 

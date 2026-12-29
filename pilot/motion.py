@@ -55,13 +55,15 @@ def hero(x,y,z,size,role='Jax'):
    o.rotation_euler.y=s*(1.56+.32*alarm)
   mouth.scale=(1.28-.32*op,1,max(.12,op))
  return u,b.data.objects[role+' Head'],b.data.objects[role+' Left Arm'],b.data.objects[role+' Right Arm'],play
-def offer():
- init()
- A.location=(3.48,0,.08);A.rotation_euler.z=rad(-33);shadow(3.5,0,5.6,2.2)
- j,h,l,r,act=hero(-2.78,-1,3.06,1);j.rotation_euler.z=rad(36);shadow(-2.78,-1,3.2,1.69)
+def offer(legacy_set=True):
+ init(legacy_set)
+ A.location=(3.48,0,.08);A.rotation_euler.z=rad(-33)
+ j,h,l,r,act=hero(-2.78,-1,3.06,1);j.rotation_euler.z=rad(36)
  f=fruit()
- for i in range(2):
-  part(None,(-7.5,2,.6+i*.32),(4.8,.19,.24),'c47a45')
+ if legacy_set:
+  shadow(3.5,0,5.6,2.2);shadow(-2.78,-1,3.2,1.69)
+  for i in range(2):
+   part(None,(-7.5,2,.6+i*.32),(4.8,.19,.24),'c47a45')
  def draw(t):
   # Banana on the outstretched right arm, jerk back upon contact.
   wind=bump(t,.63,1,1.32)
@@ -223,15 +225,17 @@ def breakout():
   elif t<1.55:view((.05+shake*.04,0,5.36),(2,-24,6),9.84-1.21*flex)
   else:view((.15*shake,0,6.6),(1,-25,8),16.4-1.5*a(t,2.71,4))
  return draw
-def grief():
- init(False);base_room()
- for x in [-4,4]:
-  for y in [1,4]:part(None,(x,y,.013),(.08,2.5,.034),glow)
+def grief(legacy_set=True):
+ init(False)
+ if legacy_set:
+  base_room()
+  for x in [-4,4]:
+   for y in [1,4]:part(None,(x,y,.013),(.08,2.5,.034),glow)
  j=actor('Jax',(-.23,-3.5,5),.86,'down','jax','jax/body.png',ch=None)
  j.rotation_euler=M(((0,0,-1),(1,0,0),(0,-1,0))).to_euler()
  for side in ('Right','Left'):b.data.objects['Jax '+side+' Arm'].rotation_euler.x=rad(9)
  cords=[linkbar(None,.033,'fff59b','cyl') for i in range(24)]
- shade=oval(None,(0,-5,.047),(4.85,2.08,.03),'6b3233')
+ shade=oval(None,(0,-5,.047),(4.85,2.08,.03),'6b3233') if legacy_set else None
  u=fruit();u.location=(3.68,-4.12,.36);u.rotation_euler.z=-.45
  hands=[]
  for s,l in [(-1,'Left'),(1,'Right')]:
@@ -265,7 +269,7 @@ def grief():
   j.location=(-.23,palm.y-.11,palm.z+.891)
   settle=a(t,4.15,4.98)
   j.location=j.location.lerp(V((-.23,-4.98,.56)),settle)
-  shade.scale.y=.43+drop*.56
+  if legacy_set:shade.scale.y=.43+drop*.56
   for k in range(12):
    s=(-1,1)[k//6];side='Left' if s==-1 else 'Right'
    p=at(side+' Arm',(1.49*s,0,2.4+(k%6)*.38)) if k%6<5 else at('Head',(.42*s,0,5.7))

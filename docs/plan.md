@@ -1,10 +1,12 @@
 # JAX STORYTIME • Bố bị giật dây
+
+**[Chuẩn môi trường hiện hành và 3 cảnh mẫu](environment.md)** · Áp dụng khi dựng cảnh mới. Bộ ảnh Workbench và video 30 giây lưu lại giai đoạn thử trước.
 Khung chuyển thể đã duyệt để thử bằng ảnh tĩnh. Dùng Bố V4 tóc đen, Jax kể ngôi thứ nhất, tiếng Anh, khung ngang 16:9. Các mốc dưới là thời gian nguồn 14 phút 47 giây, chưa phải độ dài bản dựng. Mục tiêu bản Jax khoảng 11–12 phút, chốt theo bản đọc thử. Giữ kết mở. Tách khỏi loạt Shorts và lịch EP17.
 
 ## Kịch bản phân cảnh
 Mỗi đoạn ghi hành động, điểm cắt và câu thoại mẫu mới. Các câu của Jax được ghi bằng tiếng Anh để đọc thử. Bố giao tiếp bằng bảng, nét mặt và tiếng gầm.
 
-**00:00–00:32 • Có gì đó sai với bố.** Mở sát quả chuối đang chìa ra. Bố gạt đi. Cắt sang Jax nhìn hạn sử dụng rồi nhìn bố. “I checked the banana. The banana was fine.” Chỉ lúc bố quay lại mới thấy tròng mắt trắng. Lồng hồi tưởng ngắn về ông ngoại về sau bốn ngày, chấm trắng trong mắt vàng là camera của Nobody. Hắn sai Puppet Man đến bắt Jax vì năng lực chưa thức tỉnh. Không đòi khán giả phải xem tập trước.
+**00:00–00:32 • Có gì đó sai với bố.** Mở sát quả chuối Jax chìa ra ở ranh giới bếp và phòng khách. Bố gạt đi. Cắt sang Jax nhìn hạn sử dụng rồi nhìn bố. “I checked the banana. The banana was fine.” Chỉ lúc bố quay lại mới thấy tròng mắt trắng. Lồng hồi tưởng ngắn về ông ngoại về sau bốn ngày, chấm trắng trong mắt vàng là camera của Nobody. Hắn sai Puppet Man đến bắt Jax vì năng lực chưa thức tỉnh. Không đòi khán giả phải xem tập trước.
 
 **00:32–01:16 • Lời cảnh báo cuối.** Mọi người chắn trước Jax. Tay bố run khi giơ RUN. Jax định bước tới vì tưởng bố cầu cứu. Bảng rơi ngửa, tay hết run, đầu ngẩng, nền nứt theo bước chân. Chú bấm nút đỏ. Chuyển nhanh qua những đêm chú lắp hệ thống bảo vệ sau lần em bé bị bắt. Giữ sự khác nhau giữa bố cố cứu con và cơ thể đã bị chiếm.
 
@@ -51,7 +53,7 @@ Mỗi đoạn ghi hành động, điểm cắt và câu thoại mẫu mới. Cá
 Thứ tự ưu tiên dựa trên thứ dễ làm hỏng cảnh nhất. Kiểm kê JAX, tìm asset ngoài, thử nhập và đổi vật liệu, ghép lại, cuối cùng mới tự dựng phần thiếu. Mỗi món so tối đa 2 ứng viên trong lượt đầu. Nếu cả hai không hợp, ghi nguyên nhân rồi mới quyết định. Không dùng thời gian tìm đạo cụ xa khung trước khi khóa chuyển động chính.
 
 - Robot và xe. Thử [Animated Mech](https://quaternius.com/packs/animatedmech.html) và [Animated Robot](https://quaternius.com/packs/animatedrobot.html) trước. Dùng chung khớp nếu được. Biến thể gạch cần mảng ngực tháo được, đào đất cần đầu rời, vô hình cần bóng và khăn, xe cần bánh và đèn. Kiểm tra trực tiếp cánh tay có ôm được vai V4. Gói Kenney chỉ có tay máy công nghiệp. Không coi đó là robot người hoàn chỉnh.
-- Sân, gara, bếp và nhà giả. Dùng chung 1 bố cục. Tìm bổ sung theo cụm “suburban garage modular”, “low poly baby crib”, “laundry drying rack”, “slipper”, “handbag”, “wig”, “pacifier”, “mailbox”, “bus”. Ưu tiên Kenney, Poly Haven, Poly Pizza có giấy phép rõ. [Cửa cuốn](https://polyhaven.com/a/rollershutter_door) là ứng viên. Giữ chuối cùng kích thước từ sân đến cuối.
+- Sân, gara, bếp và nhà giả. Dùng chung 1 bố cục. Tìm bổ sung theo cụm “suburban garage modular”, “low poly baby crib”, “laundry drying rack”, “slipper”, “handbag”, “wig”, “pacifier”, “mailbox”, “bus”. Ưu tiên Kenney, Poly Haven, Poly Pizza có giấy phép rõ. [Cửa cuốn](https://polyhaven.com/a/rollershutter_door) là ứng viên. Giữ chuối cùng kích thước từ trong nhà đến cuối. Cần thể hiện cách chuối ra sân.
 - Phố và mái nhà dùng đường, nhà EP05, xe tải và xe van trong kit. Dùng một xe gần có cửa rời, các xe xa dùng bản sao. Trạng thái nhà nguyên vẹn, bụi, trống chỉ còn tay nắm. Tìm “door knob”, “rooftop parapet”, “male top hat”, “iron teeth”.
 - Hồ và căn cứ. [Animated Fish](https://quaternius.com/packs/animatedfish.html), [Modular Sci-Fi Megakit](https://quaternius.com/packs/modularscifimegakit.html), “vault hatch”, “crab”, “control room”, “glass dome”. Dùng ba cao độ mặt hồ và gợn nước thay mô phỏng chất lỏng. Băng chuyền lặp đoạn giữa, cuộn vạch theo bước chân. Dùng màn hình phát lại cảnh đã xuất ở phòng thật.
 - Chỉ tạo riêng sau khi thiếu asset phù hợp. Dây điều khiển bám vào khớp, hiệu ứng đứt, điểm nắm, tường thủng, phồng cơ và các biểu cảm. Đám đông dùng nhóm gần có hành động rõ, nhân bản lệch thời điểm cho hậu cảnh.
