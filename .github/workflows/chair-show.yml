@@ -4,7 +4,7 @@ on:
     branches: [studio/jax-storytime]
     paths: ['lab/chair-show/request.txt', '.github/workflows/chair-show.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   study:
     if: github.event.repository.private == false
@@ -42,7 +42,10 @@ jobs:
             ffmpeg -v error -framerate 12 -i out/chair-show/frames/%03d.png \
               -vf "subtitles=lab/chair-show/captions.srt:force_style='FontName=DejaVu Sans,FontSize=16,Outline=1.6,MarginV=13'" \
               -an -c:v libx264 -pix_fmt yuv420p -crf 17 -movflags +faststart out/chair-show/chair-show.mp4
-            test "$(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 out/chair-show/chair-show.mp4)" = 132
+            bash lab/chair-show/compare.sh
+            for video in out/chair-show/*.mp4; do
+              test "$(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 "$video")" = 132
+            done
           fi
       - uses: actions/upload-artifact@v4
         with:
@@ -52,3 +55,15 @@ jobs:
             out/chair-show/*.sha256
             out/chair-show/*.mp4
           if-no-files-found: error
+      - name: Save review files on a result branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          find out/chair-show -maxdepth 1 -type f \( -name '*.png' -o -name '*.sha256' -o -name '*.mp4' \) -print0 |
+            xargs -0 git add --force --
+          git commit -m "Save chair-show ${GITHUB_RUN_ID} result"
+          git push origin "HEAD:refs/heads/studio/chair-show-result-${GITHUB_RUN_ID}"
