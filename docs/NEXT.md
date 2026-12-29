@@ -1,4 +1,6 @@
-# Chỉ mở khi cần sửa hoặc triển khai Bến Mây
+# Quy trình cũ của bộ ảnh thử Bến Mây
+
+Chỉ tra cứu khi được yêu cầu. Làm theo [hướng dẫn bàn giao](../CONTINUE.md) để chọn phiên bản và phạm vi công việc.
 
 ## Đúng nhánh
 

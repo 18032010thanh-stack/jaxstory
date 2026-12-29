@@ -2,7 +2,9 @@
 
 **[Tiếp tục từ đây](CONTINUE.md)** · [Chỉ mục tài liệu](docs/README.md) · [Lời giao việc](CODEX_PROMPT.txt)
 
-Chủ dự án đã duyệt tiếp quản. Ưu tiên yêu cầu mới nhất. Không lặp lại báo cáo tiếp quản hoặc kiểm tra năng lực. Bến Mây giữ mặt V1 cho bộ ảnh tĩnh và bản phim không tiếng. Các mục HD bên dưới dành cho dự án khác.
+Chủ dự án đã duyệt tiếp quản. Nếu chưa có yêu cầu cụ thể, hỏi đúng một câu **“Bạn muốn mình làm gì tiếp theo với JAX Studio?”** rồi chờ trả lời. Nếu đã có yêu cầu, làm theo phạm vi đó. Không kiểm tra năng lực, báo cáo tiếp quản hoặc xin tiếp quản lại.
+
+Chỉ ghi vào bàn giao những gì chủ dự án đã duyệt rõ ràng. Không ghi phần chưa duyệt vào tài liệu bàn giao, bộ quy tắc hay mặc định của hệ thống. Việc đã dựng, kiểm tra hoặc tải lên GitHub không có nghĩa là đã duyệt. Không tự chọn phiên bản Bến Mây. Nếu cần chọn bản mà chưa rõ, hỏi lại trước khi làm.
 
 Trước khi tự dựng đồ vật mới, phải tìm và so sánh asset miễn phí, ghi nguồn và lý do trong assets.json. Xem phần bắt buộc trong ENVIRONMENT.md. Không bỏ qua check_builders.py.
 Khi cần, tra mục tương ứng trong [quy trình môi trường](ENVIRONMENT.md). Lưu bằng chứng và báo rõ các mục chưa kiểm tra.

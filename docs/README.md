@@ -6,10 +6,10 @@
 
 - Nhánh thực hiện Bến Mây là `viet/ben-may-assets`. [studio/viet-story](https://github.com/18032010thanh-stack/jaxstory/tree/studio/viet-story) giữ hệ thống Shorts Việt dùng chung. Main giữ bộ chạy Blender khác. Nhánh JAX tiếng Anh độc lập.
 - Giữ gương mặt V1 cho Điểm đổi tiền, chữ tiếng Việt, tối đa hai câu mỗi cảnh. Thị trấn riêng, không sao chép bản đồ tham chiếu. Khi dựng lại chỉ thay phần được yêu cầu. Hình khối low-poly, bóng tiếp xúc, mây, cây lá góc cạnh. Kiểm tra đồ trong khung trước khi trang trí ngoài khung.
-- Đã duyệt tiếp quản và phát triển engine. Phạm vi gần nhất là mười ảnh thử. Không suy ra phê duyệt sản xuất hàng loạt hoặc làm phim.
+- Xem [hướng dẫn bàn giao](../CONTINUE.md) để xác định phạm vi. Các mốc lịch sử bên dưới không phải lệnh thực hiện.
 - [Năm bước](../PIPELINE.md) · [Sáu mục môi trường](../ENVIRONMENT.md) · [Nguồn và quyền sử dụng](../CREDITS.md) · [Bộ mặt và vật liệu](../jax_donut/DECOR.md) · [Hồ sơ chọn mẫu](../jax_donut/assets.json) · [Tài liệu gốc của hai bộ hướng dẫn](handbook/README.md).
 
-## Lịch sử theo thứ tự gần nhất
+## Lịch sử tham khảo
 
 | Mốc | Thành quả và trạng thái |
 |---|---|
