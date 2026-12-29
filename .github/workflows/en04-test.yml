@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(contains(github.event.head_commit.message, '[full]') && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]' || '[0,1,2,3]') }}
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[resume-3]') && '[3]' || contains(github.event.head_commit.message, '[full]') && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]' || '[0,1,2,3]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,13 +42,19 @@ jobs:
           python3 -m pip install -q Pillow
           python3 VISUAL_REVIEW/validate_visual.py en04 "$(head -1 en04/test/request.txt)"
       - run: |
-          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.4/blender-4.4.3-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          for host in https://download.blender.org/release https://mirrors.dotsrc.org/blender/release https://ftp.halifax.rwth-aachen.de/blender/release; do
+            if curl -fLsS --retry 2 --max-time 100 "$host/Blender4.4/blender-4.4.3-linux-x64.tar.xz" -o /tmp/bl.tar.xz; then
+              break
+            fi
+          done
           tar xf /tmp/bl.tar.xz -C /tmp
           mkdir -p out/face
           unzip -qo handoff/face/Rbx*.zip -d out/face
           unzip -qo handoff/face/exporter*.zip -d out/face
           mode=$(head -1 en04/test/request.txt)
-          /tmp/blender-4.4.3-linux-x64/blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/test/stage04.py -- "$mode" ${{ matrix.part }} ${{ strategy.job-total }}
+          count=${{ strategy.job-total }}
+          if [[ "$mode" == render ]]; then count=16; fi
+          /tmp/blender-4.4.3-linux-x64/blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/test/stage04.py -- "$mode" ${{ matrix.part }} "$count"
       - uses: actions/upload-artifact@v4
         with:
           name: stills-${{ matrix.part }}
@@ -60,8 +66,17 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: contains(github.event.head_commit.message, '[resume-3]')
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52633393418
+          pattern: stills-*
+          path: out/en04
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
           pattern: stills-*
