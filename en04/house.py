@@ -30,7 +30,6 @@ b.data.objects.remove(st.cam, do_unlink=True)
 S.world.node_tree.nodes["Background"].inputs[1].default_value = 0.115
 S.view_settings.view_transform = "AgX"
 S.view_settings.look = "AgX - Medium High Contrast"
-S.view_settings.exposure = 0.04
 S.cycles.max_bounces = 3
 S.cycles.samples = 12
 S.cycles.use_denoising = False
@@ -209,27 +208,10 @@ def camera(n, p, target, lens):
 e.D = D
 brick = e.texmat("red_brick_03", 8, (1.2, 0.82, 0.7), (0.015, 0.006, 0.003))
 e.D = ROOT / "assets/environment"
-# White joinery, warm ivory plaster and a bright blue evening sky.
-timber = rgb("f4f9ff")
-ceiling = rgb("fffefb")
-wall = rgb("fff7eb")
-e.oak = e.texmat("wooden_floor_02", 20, (1.2, 1.1, 1.0), (0.115, 0.048, 0.013))
-night = e.bright("459ce3", 1.3)
-# A simple horizon in the glazing, without staging a town outside.
-nodes = night.node_tree.nodes
-link = night.node_tree.links.new
-z = nodes.new("ShaderNodeSeparateXYZ")
-link(nodes.new("ShaderNodeNewGeometry").outputs["Position"], z.inputs[0])
-t = nodes.new("ShaderNodeMath")
-t.operation = "LESS_THAN"
-t.inputs[1].default_value = 4.98
-link(z.outputs[2], t.inputs[0])
-mix = nodes.new("ShaderNodeMixRGB")
-mix.inputs[1].default_value = (0.018, 0.304, 0.84, 1)
-mix.inputs[2].default_value = (0.097, 0.42, 0.053, 1)
-link(t.outputs[0], mix.inputs[0])
-link(mix.outputs[0], nodes["Principled BSDF"].inputs["Emission Color"])
-nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.008, 0.008, 0.008, 1)
+timber = e.texmat("wood_table_001", 6, (2.7, 2.8, 2.5), (0.09, 0.029, 0.012))
+ceiling = e.texmat("wooden_floor_02", 20, (0.85, 0.76, 0.65))
+wall = e.texmat("sandy_gravel", 10, (0.32, 0.32, 0.34), (0.63, 0.57, 0.435))
+night = e.bright("355484", 0.39)
 H = 11.45
 section("01 Shell")
 
@@ -256,19 +238,11 @@ def wallrun(ax, k, start, end, mat, openings=()):
             put(l, r, sill, top, night, 0.09, "Dusk glazing")
             for g in (sill, top):
                 put(l, r, g - 0.1, g + 0.1, timber, 0.61, "Sill")
-            count = 2 if width > 4 else 1
+            count = max(2, round(width / 3))
             for j in range(count + 1):
                 v = l + width * j / count
                 put(v - 0.09, v + 0.09, sill, top, timber, 0.38, "Mullion")
-            put(
-                l,
-                r,
-                (top + sill) / 2 - 0.09,
-                (top + sill) / 2 + 0.09,
-                timber,
-                0.38,
-                "Transom",
-            )
+            put(l, r, top - 1.62, top - 1.46, timber, 0.38, "Transom")
         last = r
     put(last, end, 0, H)
 
@@ -290,7 +264,7 @@ wallrun(
     [win(-16, 14, 0.68), door(-3, 6), win(10.2, 12), win(21.5, 5)],
 )
 wallrun("Y", 26, 0, 24, wall, [win(10, 10, 3.9)])
-wallrun("X", 24, -26, -10, wall)
+wallrun("X", 24, -26, -10, brick)
 wallrun("X", 24, -3, 26, wall, [win(17.8, 2.98, 4.1)])
 wallrun(
     "Y",
@@ -325,7 +299,7 @@ def tiles(x0, y0, n, m, w, d):
 tiles(4, 0, 10, 11, 2.2, 24 / 11)
 tiles(-26, 24, 8, 5, 2, 2)
 panel((4, 12, 0.019), (0.11, 24, 0.04), "ac7421", "Threshold")
-panel((-19, 22.9, 5.75), (10, 2, 11.5), wall, "Hearth wall")
+panel((-19, 22.9, 5.75), (10, 2, 11.5), brick, "Hearth wall")
 for x in (-25.65, -9, 1.1, 25.6):
     panel((x, 0.18, H / 2), (0.54, 0.72, H), timber, "Post")
 # Upper and lower courses and broad eaves tie the brick core to the timber wing.
@@ -341,12 +315,16 @@ for n in [-25.8, 25.8]:
 section("02 Roof")
 for x, y, w, d in [(0, 12, 56, 28), (-14.5, 51, 27, 50)]:
     panel((x, y, H + 0.31), (w, d, 0.62), ceiling, "Soffit")
-    panel((x, y, H + 0.72), (w + 0.14, d + 0.14, 0.22), "f5f7fc", "Flat roof")
+    panel((x, y, H + 0.72), (w + 0.14, d + 0.14, 0.22), "26333c", "Flat roof")
     for v in (-1, 1):
         panel((x, y + v * d / 2, H + 0.27), (w, 0.22, 0.9), timber, "Fascia")
         panel((x + v * w / 2, y, H + 0.27), (0.22, d, 0.9), timber, "Fascia")
+for x in range(-24, 26, 4):
+    panel((x, 12, H - 0.08), (0.18, 24, 0.17), timber, "Batten")
+for y in range(26, 74, 4):
+    panel((-14.5, y, H - 0.08), (23, 0.18, 0.17), timber, "Batten")
 section("03 Entrance and doors")
-prop("doorwayFront", -3, 0, 0, 6, 0.52, 9.55, 180, {"metalDark": "a06032"})
+prop("doorwayFront", -3, 0, 0, 6, 0.52, 9.55, 180)
 for y, width in [(29, 5), (39, 5), (52, 5), (63, 6)]:
     prop(
         "doorwayFront",
@@ -362,8 +340,8 @@ for y, width in [(29, 5), (39, 5), (52, 5), (63, 6)]:
 prop("coatRackStanding", 1.8, 1.68, 0, 2.37, 2.37, 6.3)
 prop("rugDoormat", -3, 1.74, 0.03, 5.5, 2.5, 0.056)
 section("04 Kitchen")
-sage = {"wood": "69adcb", "woodDark": "79afc9", "metal": "ecdfca"}
-upper = {"wood": "8bbdda", "woodDark": "92bed9", "metal": "bddded"}
+sage = {"wood": "37675f", "woodDark": "264644", "metal": "ecdfca"}
+upper = {"wood": "f3d8a2", "woodDark": "cc9d65", "metal": "906242"}
 for i, n in enumerate(
     [
         "kitchenCabinetDrawer",
@@ -396,7 +374,7 @@ prop(
     4.14,
     3.49,
     7.7,
-    paint={"metalLight": "eef7ff", "metalMedium": "a4c6db"},
+    paint={"metalLight": "78adb1", "metalMedium": "284d52"},
 )
 for x in [6.87, 14.8, 21.9]:
     light(x, 21.65, 5.91, 52, 1.7, (1, 0.63, 0.29), (x, 22.6, 3.76))
@@ -413,7 +391,7 @@ for i in range(4):
     prop(
         "kitchenCabinetDrawer", 10.5 + i * 3, 12.4, 0.015, 2.997, 3.98, 3.27, 180, sage
     )
-panel((15, 12.4, 3.43), (12.55, 4.57, 0.33), "f0dfc6", "Island countertop")
+panel((15, 12.4, 3.43), (12.55, 4.57, 0.33), "faf2d6", "Island countertop")
 prop("cutting-board", 19.16, 12.57, 3.595, 2.72, 2.18, 0.14, -8)
 prop("rollingPin", 19.46, 12.36, 3.735, 2.29, 0.64, 0.48, -18)
 prop("mug", 10.35, 12.61, 3.595, 0.94)
@@ -438,7 +416,7 @@ for i in range(12):
         for slot in piece.material_slots:
             if slot.material and slot.material.name.startswith("colormap"):
                 slot.link = "OBJECT"
-                slot.material = rgb("a9541b")
+                slot.material = rgb("be732c")
 b.context.view_layer.update()
 for o in list(col.objects):
     if "slot" in o:
@@ -473,9 +451,9 @@ prop(
     10.8,
     0.068,
     0,
-    {"carpet": "dfad66", "carpetDarker": "fff0cc"},
+    {"carpet": "98432d", "carpetDarker": "e9ad5a"},
 )
-prop("loungeSofaLong", -16.22, 7.75, 0.1, 10.7, 5.34, 4.25, 180, {"carpet": "819aae"})
+prop("loungeSofaLong", -16.22, 7.75, 0.1, 10.7, 5.34, 4.25, 180, {"carpet": "457c87"})
 prop("loungeChair", -23.2, 13.7, 0.015, 4.57, 3.86, 4.06, 69, {"carpet": "d79542"})
 prop("tableCoffee", -16.2, 13.25, 0.1, 7, 3.77, 1.65)
 prop("books", -17.63, 13.38, 1.75, 1.98, 1.4, 0.88, -8)
@@ -563,10 +541,7 @@ for y in [25.8, 45.5, 56.22, 71.7]:
     prop("plantSmall1", -4.45, y, 0.03, 2.14, 2.14, 3.66)
 prop("rugRectangle", -7.16, 49, 0.01, 23, 3, 0.07, 90, {"carpet": "93402a"})
 section("13 Dog | optional")
-# Park the old placeholder in the archive only. Actual animated pet pending.
-dog = prop("animal-dog", 7.78, 6.14, 0.02, 2.15, a=31, name="EN04.Biscuit")
-for obj in [dog, *dog.children_recursive]:
-    obj.hide_render = obj.hide_viewport = True
+prop("animal-dog", 7.78, 6.14, 0.02, 2.15, a=31, name="EN04.Biscuit")
 prop("bowl", 6.35, 3.28, 0.02, 1.7, 1.65, 0.72, paint=None)
 section("14 Lighting")
 for x, y, w, p in [
@@ -582,10 +557,10 @@ for x, y, w, p in [
     (-6.5, 50, 5, 420),
     (-6, 67, 5, 510),
 ]:
-    light(x, y, 10.56, p * 1.08, w * 1.35, (1, 0.91, 0.82))
+    light(x, y, 10.56, p, w)
 for x in (10.9, 15, 19.1):
     prop("lampSquareCeiling", x, 12.48, 8.88, 1.26, 1.26, 2.57)
-    light(x, 12.46, 8.54, 24, 1.52, (1, 0.70, 0.39))
+    light(x, 12.46, 8.54, 108, 1.52, (1, 0.70, 0.39))
 for x, y in [
     (-16, 12),
     (1, 12),
@@ -598,25 +573,16 @@ for x, y in [
     (-6, 66),
 ]:
     prop("lampSquareCeiling", x, y, 10.68, 1.56, 1.56, 0.77)
-light(17, 1, 7, 1020, 9, (0.48, 0.71, 1), (14, 14, 4))
-light(-23, 1, 6, 900, 9, (0.51, 0.7, 1), (-18, 14, 4))
+light(17, 1, 7, 860, 8, (0.48, 0.71, 1), (14, 14, 4))
+light(-23, 1, 6, 550, 7, (0.51, 0.7, 1), (-18, 14, 4))
 light(14, 19.97, 5.67, 250, 4, (1, 0.69, 0.44), (14, 22, 4))
 light(-23, 6.2, 6.45, 151, 1.9)
-# Bounce off the ceiling and soft frontal fill keep the eyes legible.
-for x in [-16, 0, 15]:
-    light(x, 11.7, 7.05, 660, 11, (1, 0.965, 0.93), (x, 11.7, 12))
-light(-15, 20.1, 7.3, 880, 10, (1, 0.94, 0.87), (-16, 8, 5.1))
-light(6, 5, 7, 810, 9, (1, 0.94, 0.85), (16, 15, 5.1))
-light(24, 9, 7, 740, 8, (0.86, 0.95, 1), (15, 15, 4.7))
 section("15 Cameras")
 cams = {}
 for n, p, t, lens in [
-    ("Kitchen", (12.3, 1.7, 6.25), (14.05, 16.4, 4.56), 24),
-    ("Conspiracy", (-15.9, 18.86, 6.24), (-16.75, 10.7, 5.58), 18.4),
-    ("Lookout", (4.5, 4.25, 6.08), (14.68, 13.6, 5.19), 28),
-    ("Reaction", (11.4, 10.7, 6.32), (15.38, 17, 7.22), 38),
+    ("Kitchen", (6.4, 1.1, 5.69), (14.35, 16.4, 4.55), 21),
     ("Tray", (14.92, 6.75, 8.41), (14.8, 12.28, 3.81), 32),
-    ("Living", (-6.1, 18.8, 5.6), (-17.8, 8.6, 4.36), 25),
+    ("Living", (-4.7, 1.1, 5.83), (-17, 14.1, 4), 24),
     ("Hall", (-6.7, 32, 5), (-5, 10, 4), 27),
     ("Security", (24.86, 2, 10.35), (12.7, 12, 2.77), 20),
     ("Kids", (-11.26, 37.23, 6.61), (-19.7, 42.55, 3.0), 17),

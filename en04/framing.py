@@ -8,7 +8,7 @@ import bpy as b
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "pilot"))
 import motion as m
-import stage as st
+from mathutils import Vector
 
 out = root / "out/home"
 m.init(False)
@@ -38,6 +38,24 @@ for actor in actors:
     cast.objects.link(actor)
 b.context.window.scene = s
 b.context.view_layer.update()
+
+
+# Framing tests exist only in this unsaved review scene. Master cameras stay untouched.
+for name, eye, target, lens in [
+    ("Conspiracy", (-15.9, 18.86, 6.24), (-16.75, 10.7, 5.58), 18.4),
+    ("Lookout", (4.5, 4.25, 6.08), (14.68, 13.6, 5.19), 28),
+    ("Reaction", (11.4, 10.7, 6.32), (15.38, 17, 7.22), 38),
+]:
+    cam = b.data.objects.new(name, b.data.cameras.new(name))
+    cast.objects.link(cam)
+    cam.location = eye
+    cam.rotation_euler = (
+        (Vector(target) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
+    )
+    cam.data.lens = lens
+# The old dog stays in the original and recolored files pending the animated asset.
+for o in s.objects["EN04.Biscuit"].children_recursive:
+    o.hide_render = True
 
 
 def mark(n):
