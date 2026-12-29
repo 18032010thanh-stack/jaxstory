@@ -2,7 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 if [[ ${1:-} == home ]]; then
-  exec blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/recolor.py
+  blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/recolor.py
+  exec blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/balanced.py
 fi
 if [[ ${1:-} == home-legacy ]]; then
   blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/house.py

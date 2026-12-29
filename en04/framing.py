@@ -29,7 +29,7 @@ for im in b.data.images:
     if im.users and im.source == "FILE" and not im.packed_file:
         im.pack()
 actors = [o for o in m.S.objects if o.type not in ("CAMERA", "LIGHT")]
-with b.data.libraries.load(str(out / "JAX-EN04-Light.blend")) as (a, z):
+with b.data.libraries.load(str(out / "JAX-EN04-Balanced.blend")) as (a, z):
     z.scenes = a.scenes
 s = z.scenes[0]
 cast = b.data.collections.new("Review actors")
