@@ -1,0 +1,65 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAX Storytime · Sổ diễn xuất</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191e;color:#f7f2e9;font:16px/1.53 system-ui,sans-serif}
+header,main{max-width:1310px;margin:auto;padding:24px 4%}header{display:flex;align-items:center;gap:18px;border-bottom:1px solid #364045}
+header strong{font-size:24px;letter-spacing:-1px}b,small,.accent{color:#f9bc76}small{font-weight:650;letter-spacing:1.1px}
+main{display:grid;grid-template-columns:300px 1fr;gap:5%}h1{margin:.3em 0;font-size:clamp(24px,3vw,38px);line-height:1.2}
+button,input,select{color:inherit;background:#1c292f;border:1px solid #425055;border-radius:8px;padding:10px;font:inherit;cursor:pointer;text-align:left}
+input,select{width:100%;margin-bottom:8px}button:hover,button:focus-visible{border-color:#f9bc76}button:disabled{opacity:.4}
+nav{max-height:66vh;overflow-y:auto;padding-right:5px}nav button{width:100%;display:block;margin-bottom:4px;font-size:14px}
+nav button.active{background:#3b332c;border-color:#f9bc76}aside{position:sticky;top:12px;align-self:start}p{margin:.45em 0}
+#count,#meta,footer{color:#b8c8ce;font-size:14px;margin:10px 0}
+#scene{display:flex;gap:10px;overflow-x:auto;margin:22px 0 10px;padding-bottom:4px}
+#scene button{flex:0 0 clamp(172px,29%,286px);padding:5px;font-size:13px}img{width:100%;display:block;border-radius:5px;margin-bottom:6px}
+#scene button.selected{border-color:#7ae0cb}figure{margin:0 0 16px;display:flex;align-items:center;gap:15px}
+figure img{width:min(52%,480px)}figcaption{color:#7ae0cb}article{border-top:1px solid #364045;padding:14px 0}
+#peers button{font-size:14px;padding:5px 9px;margin:3px}h3{margin:12px 0 4px;color:#7ae0cb;font-size:16px}footer{border-top:1px solid #364045;padding-top:12px}
+@media(max-width:760px){main{display:block}aside{position:static}nav{max-height:142px}header{flex-wrap:wrap;gap:4px}section{margin-top:20px}figure{display:block}figure img{width:100%}}
+</style>
+<header><strong><b>JAX</b> Storytime</strong><span>How My Dad Met My Mom · Sổ diễn xuất</span></header>
+<main><aside><input type="search" id="query" aria-label="Tìm kiếm" placeholder="Tìm ID, vai, ánh mắt, động tác">
+<select id="filter" aria-label="Bộ lọc"><option value="">Tất cả các vai</option><option value="support">Vai tách thêm</option><option value="wait">Cần xem kỹ</option><option value="dinner">Bữa tối · 12 fps</option></select>
+<div id="count"></div><nav id="list"></nav></aside>
+<section><small id="tag"></small><h1 id="title"></h1><div id="meta"></div><div id="scene"></div>
+<figure><img id="large" alt="Tư thế tham chiếu"><figcaption id="caption"></figcaption></figure>
+<article id="notes"></article><div id="peers"></div>
+<footer>Ảnh gốc do chủ dự án cung cấp. Ảnh ngoài bữa tối lấy cách nhau 0,5 giây. Dấu * chỉ ảnh liền trước hoặc sau khoảng ghi trong hàng đợi. Mốc này giúp đọc cú cắt. Động cơ và nhịp hài là nhận xét để dựng thử. Dữ liệu nguồn không xác nhận chất lượng bản diễn JAX.</footer></section></main>
+<script>
+const [data,images]=/*DATA*/null;
+const $=id=>document.getElementById(id),byId=new Map(data.map(r=>[r.id,r]));
+data.sort((a,b)=>a.reference.localeCompare(b.reference)||a.id.localeCompare(b.id));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
+const line=(el,type,txt)=>{let x=document.createElement(type);x.textContent=txt;el.append(x);return x};
+const time=t=>Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0');
+let selected=byId.get(location.hash.slice(1))||byId.get('HM018');
+function choose(r){
+ selected=r;history.replaceState(null,'','#'+r.id);
+ $('tag').textContent=r.reference+'   /   '+r.id+'   ·   '+time(r.time[0])+' – '+time(r.time[1])+'   ·   '+r.sample_fps+' fps';
+ $('title').textContent=r.actor+' · '+r.action;
+ $('meta').textContent=(r.uncertain?'Cần xem kỹ  ·  ':'')+(r.related?'Liên quan '+r.related+'  ·  ':'')+(r.sample_fps===12?'Nguồn bữa tối':'Đã ghi tư thế nguồn');
+ $('scene').replaceChildren();$('notes').replaceChildren();$('peers').replaceChildren();
+ for(let f of r.poses){
+ let i=Number(f.split('/').pop().split('.')[0]),t=r.sample_fps===12?10+i/12:i/2;
+ let label=time(t)+(r.boundary_samples?.includes(f)?' *':'');
+ let el=line($('scene'),'button',''),img=line(el,'img','');img.src='data:image/png;base64,'+images[f];img.alt=label;line(el,'span',label);
+ el.onclick=()=>{for(let x of $('scene').children)x.classList.toggle('selected',x===el);$('large').src=img.src;$('caption').textContent=label+'  ·  '+f.split('/').slice(-2).join('/')};
+ }
+ $('scene').firstChild.click();$('scene').scrollLeft=0;
+ for(let [k,v] of [['Tư thế và chuyển động',r.pose],['Hướng nhìn',r.gaze],['Biểu cảm',r.face],['Nhịp và tương tác',r.timing]]){
+ line($('notes'),'h3',k);line($('notes'),'p',v)}
+ for(let [title,items] of [['Cùng cú máy',data.filter(x=>x.reference===r.reference&&x!==r)],['Biến thể có thể dùng lại',(r.variants||[]).map(id=>byId.get(id))]]){
+ if(!items.length)continue;line($('peers'),'h3',title);
+ for(let x of items)line($('peers'),'button',x.id+' · '+x.actor).onclick=()=>{choose(x);$('title').scrollIntoView({block:'nearest'})}}
+ for(let b of $('list').children)b.classList.toggle('active',b.dataset.id===r.id)
+}
+function search(){
+ let terms=norm($('query').value).trim().split(/\s+/),filter=$('filter').value;
+ let found=data.filter(r=>(!filter||(filter==='wait'&&r.uncertain)||(filter==='support'&&r.related)||(filter==='dinner'&&r.sample_fps===12))&&terms.every(x=>norm([r.reference,r.id,r.actor,r.pose,r.face,r.gaze,r.timing,r.action].join(' ')).includes(x)));
+ $('count').textContent=found.length+' mục  ·  '+new Set(found.map(r=>r.reference)).size+' cụm';$('list').replaceChildren();
+ for(let r of found){let b=line($('list'),'button','');b.dataset.id=r.id;line(b,'small',r.reference+'  /  '+r.id);line(b,'div',r.actor+' · '+r.action);b.onclick=()=>choose(r)}
+ if(found.length){choose(found.includes(selected)?selected:found[0]);$('list').querySelector('.active')?.scrollIntoView({block:'nearest'})}
+}
+$('query').oninput=search;$('filter').onchange=search;search()
+</script></html>

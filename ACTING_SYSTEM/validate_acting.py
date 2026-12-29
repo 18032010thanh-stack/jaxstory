@@ -25,6 +25,26 @@ for a in read(D/'ACTION_INDEX.json')+read(D/'PILOT.json'):
   require((D.parent/a['code']).is_file(),i+' thiếu code')
  if a['status']=='reviewed':fields(a,'review')
  idx[i]=a;ranges[s].append((l,r));counts[a['status']]+=1
+for i,a in idx.items():
+ if a.get('source')!='Hv-AtzyrkmQ' or a['sample_fps']!=2:continue
+ fields(a,'pose timing')
+ samples=a['poses']
+ require(samples and samples==sorted(set(samples)),i+' lỗi thứ tự tư thế')
+ offsets=[]
+ for path in samples:
+  p=pathlib.Path(path)
+  require(p.parent.as_posix()=='handoff/source/overview' and p.suffix=='.png' and (D.parent/p).is_file(),i+' thiếu ảnh '+path)
+  t=int(p.stem)/2
+  start,end=a['time']
+  require(start-1<=t<end+1,i+' ảnh lệch cụm')
+  if not start<=t<end:offsets.append(path)
+ require(offsets==a.get('boundary_samples',[]),i+' thiếu cảnh báo ảnh sát cắt')
+ for key in a.get('variants',[]):
+  require(key in idx and i in idx[key].get('variants',[]) or key in idx and idx[key]['sample_fps']==12,i+' thiếu liên kết biến thể '+key)
+ for k in a.get('supporting',[]):
+  require(k in idx and idx[k]['related']==i and idx[k]['reference']==a['reference'],i+' thiếu vai phụ '+k)
+ if 'related' in a:
+  require(i in idx[a['related']]['supporting'],i+' thiếu liên kết vai gốc')
 gaps={}
 for s,duration in sources.items():
  t=0;gaps[s]=[]
@@ -34,6 +54,13 @@ for s,duration in sources.items():
 coverage=dict(actions=len(idx),scenes=len({(a['source'],a['reference']) for a in idx.values()}),groups=dict(collections.Counter(a['group'] for a in idx.values())),status=dict(counts),pending=[i for i,a in idx.items() if a['status']=='logged'],gaps=gaps)
 coverage['by_source']={s:dict(entries=sum(a['source']==s for a in idx.values()),status=dict(collections.Counter(a['status'] for a in idx.values() if a['source']==s))) for s in sources}
 coverage['awaiting_review']=[i for i,a in idx.items() if a['status']=='built']
+observed=[i for i,a in idx.items() if 'poses' in a]
+coverage['source_study']={
+ 'observations':len(observed),
+ 'clusters':len({idx[i]['reference'] for i in observed}),
+ 'supporting':sum('related' in idx[i] for i in observed),
+ 'uncertain':[i for i in observed if idx[i].get('uncertain')],
+ 'near_cuts':[i for i in observed if idx[i].get('boundary_samples')]}
 file=D/'COVERAGE.json'
 args=sys.argv[1:]
 if args==['--update']:file.write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+'\n')

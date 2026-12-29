@@ -1,240 +1,332 @@
-﻿Cụm,ID,Vai,Bắt đầu,Kết thúc,Hành động,V1,Việc tiếp,Ảnh gợi ý
-D007,HM010,Bố,10.0,11.333,giữ tay sát miệng,reviewed,Face V2,handoff/source/dinner/008.png
-D007,HM011,Jax,10.0,11.333,xoay hỏi bố nhấc tay,reviewed,Face V2,handoff/source/dinner/008.png
-D007,HM012,Em trai,10.0,11.333,ngồi nhìn bố,reviewed,Face V2,handoff/source/dinner/008.png
-D007,HM013,Mẹ,10.0,11.333,ngồi quay lưng về máy,reviewed,Face V2,handoff/source/dinner/008.png
-D007,HM014,Em bé,10.0,11.333,ngồi khuất sau anh,built,Face V2,handoff/source/dinner/008.png
-D008,HM015,Bố,11.333,12.5,há miệng buông tay rồi đứng hình,reviewed,Face V2,handoff/source/dinner/023.png
-D008,HM016,Em trai,11.333,12.5,há miệng nhìn lên,reviewed,Face V2,handoff/source/dinner/023.png
-D008,HM017,Jax,11.333,12.5,dừng hỏi nhìn bố,reviewed,Face V2,handoff/source/dinner/023.png
-D009,HM018,Mẹ,12.5,13.917,mỉm cười rồi xoay đầu giơ tay ra hiệu,reviewed,Face V2,handoff/source/dinner/039.png
-D009,HM019,Jax,12.5,13.917,ngồi nghe ở mép trái,reviewed,Face V2,handoff/source/dinner/039.png
-D009,HM020,Em bé,12.5,13.917,nhìn qua vai anh,built,Face V2,handoff/source/dinner/039.png
-D010,HM021,Bố,13.917,15.417,giơ tay cao hỏi lại giữ dáng,reviewed,Face V2,handoff/source/dinner/056.png
-D010,HM022,Jax,13.917,15.417,nhìn lên tay bố,reviewed,Face V2,handoff/source/dinner/056.png
-D010,HM023,Em trai,13.917,15.417,ngước theo,reviewed,Face V2,handoff/source/dinner/056.png
-D011,HM024,Mẹ,15.417,16.417,tắt cười nâng tay dứt khoát rồi giữ sát đầu,reviewed,Face V2,handoff/source/dinner/071.png
-D011,HM025,Jax,15.417,16.417,dõi theo mẹ,reviewed,Face V2,handoff/source/dinner/071.png
-D011,HM026,Em bé,15.417,16.417,nhìn từ sau anh,built,Face V2,handoff/source/dinner/071.png
-D012,HM027,Bố,16.417,17.75,nghiến răng xoay tay đổi ý rồi rụt đầu,reviewed,Face V2,handoff/source/dinner/085.png
-D012,HM028,Jax,16.417,17.75,theo dõi bố,reviewed,Face V2,handoff/source/dinner/085.png
-D012,HM029,Em trai,16.417,17.75,ngồi im cạnh anh,reviewed,Face V2,handoff/source/dinner/085.png
-D001,HM001,Bố,0.0,3.0,nâng con trên một tay,logged,Học theo vai,handoff/source/overview/003.png
-D001,HM002,Con,0.0,3.0,giữ thăng bằng trên cao,logged,Học theo vai,handoff/source/overview/003.png
-D001,HM003,Người xem,0.0,3.0,ngước lên cạnh bố,logged,Học theo vai,handoff/source/overview/003.png
-D002,HM004,Bố,3.0,4.0,chìa bảng chào thay lời,logged,Học theo vai,handoff/source/overview/007.png
-D003,HM005,Bố,4.0,6.0,đưa tay lên miệng cạnh đống chuối,logged,Học theo vai,handoff/source/overview/010.png
-D004,HM006,Bố,6.0,8.0,khựng nhe răng rồi che mặt,logged,Học theo vai,handoff/source/overview/014.png
-D005,HM007,Mẹ,8.0,9.0,đứng cạnh bố,logged,Học theo vai,handoff/source/overview/017.png
-D005,HM008,Bố,8.0,9.0,giơ bảng giữa nhà,logged,Học theo vai,handoff/source/overview/017.png
-D006,HM009,Hai con,9.0,10.0,đứng cạnh nhau quay về máy,logged,Học theo vai,handoff/source/overview/019.png
-D013,HM030,Bố trẻ,17.75,22.0,đứng gầy cạnh cột khi máy ngước lên,logged,Học theo vai,handoff/source/overview/040.png
-D013,HM031,Người đi đường,17.75,22.0,đứng nhìn từ cửa,logged,Học theo vai,handoff/source/overview/040.png
-D014,HM032,Bố trẻ,22.0,23.0,trố mắt nghiến răng khi khoe thắt lưng,logged,Học theo vai,handoff/source/overview/045.png
-D015,HM033,Bố trẻ,23.0,25.0,bước lọt qua mưa,logged,Học theo vai,handoff/source/overview/048.png
-D015,HM034,Người đi đường,23.0,25.0,trú dưới ô,logged,Học theo vai,handoff/source/overview/048.png
-D016,HM035,Bố trẻ,25.0,27.0,ngửa người trượt trong bồn tắm,logged,Học theo vai,handoff/source/overview/052.png
-D017,HM036,Bố trẻ,27.0,29.0,đưa bảng nhỏ chào,logged,Học theo vai,handoff/source/overview/056.png
-D017,HM037,Bạn đường,27.0,29.0,quay về phía bảng,logged,Học theo vai,handoff/source/overview/056.png
-D018,HM038,Nhóm bắt nạt,29.0,31.0,vây sát trêu chọc,logged,Học theo vai,handoff/source/overview/060.png
-D018,HM039,Bố trẻ,29.0,31.0,đứng kẹt ở giữa,logged,Học theo vai,handoff/source/overview/060.png
-D019,HM040,Nhóm bắt nạt,31.0,33.0,dùng bố làm dây nhảy,logged,Học theo vai,handoff/source/overview/064.png
-D019,HM041,Bố trẻ,31.0,33.0,bị kéo ngang rồi trở lại tư thế đứng căng cứng,logged,Học theo vai,handoff/source/overview/064.png
-D020,HM042,Bố trẻ,33.0,34.0,ngồi co vai một mình trên ghế,logged,Học theo vai,handoff/source/overview/067.png
-D021,HM043,Bố trẻ,34.0,38.0,"cúi nhìn phần ăn rồi thử nâng bút, nghiến răng",logged,Học theo vai,handoff/source/overview/072.png
-D022,HM044,Bố trẻ,38.0,39.0,quay về người mới tới,logged,Học theo vai,handoff/source/overview/077.png
-D023,HM045,Môi trường,39.0,40.0,xe chạy vào khung,logged,Mốc cắt,handoff/source/overview/079.png
-D024,HM046,Mẹ trẻ,40.0,43.0,bước từ cạnh xe về máy rồi giơ tay chào,logged,Học theo vai,handoff/source/overview/083.png
-D024,HM047,Vệ sĩ,40.0,43.0,chạy tỏa ra phía sau,logged,Học theo vai,handoff/source/overview/083.png
-D025,HM048,Ông ngoại,43.0,44.0,ngồi nhìn qua cửa kính,logged,Học theo vai,handoff/source/overview/087.png
-D026,HM049,Môi trường,44.0,47.0,cắt nhanh qua các tài sản,logged,Mốc cắt,handoff/source/overview/091.png
-D027,HM050,Mẹ trẻ,47.0,48.0,đứng quan sát,logged,Học theo vai,handoff/source/overview/095.png
-D027,HM051,Đám đông,47.0,48.0,hướng về cô gái,logged,Học theo vai,handoff/source/overview/095.png
-D028,HM052,Bắt nạt,48.0,50.0,áp sát giật kem,logged,Học theo vai,handoff/source/overview/098.png
-D028,HM053,Đứa trẻ,48.0,50.0,đứng thấp giữa đám,logged,Học theo vai,handoff/source/overview/098.png
-D028,HM054,Đồng bọn,48.0,50.0,vây hai bên,logged,Học theo vai,handoff/source/overview/098.png
-D029,HM055,Đám đông,50.0,52.0,đứng khựng,logged,Học theo vai,handoff/source/overview/102.png
-D029,HM056,Vệ sĩ,50.0,52.0,ngoảnh đi,logged,Học theo vai,handoff/source/overview/102.png
-D030,HM057,Mẹ trẻ,52.0,54.0,tiến thẳng tới đối thủ,logged,Học theo vai,handoff/source/overview/106.png
-D030,HM058,Bắt nạt,52.0,54.0,đứng đối mặt,logged,Học theo vai,handoff/source/overview/106.png
-D031,HM059,Mẹ trẻ,54.0,57.0,vung tay tát bằng dép,logged,Học theo vai,handoff/source/overview/111.png
-D031,HM060,Bắt nạt,54.0,57.0,bật ngang bay vào đài phun,logged,Học theo vai,handoff/source/overview/111.png
-D032,HM061,Đồng bọn,57.0,58.0,quay chạy tán loạn,logged,Học theo vai,handoff/source/overview/115.png
-D032,HM062,Mẹ trẻ,57.0,58.0,giữ vị trí,logged,Học theo vai,handoff/source/overview/115.png
-D033,HM063,Mẹ trẻ,58.0,60.0,trả kem rồi rời đi,logged,Học theo vai,handoff/source/overview/118.png
-D033,HM064,Đứa trẻ,58.0,60.0,đón lấy,logged,Học theo vai,handoff/source/overview/118.png
-D034,HM065,Bố trẻ,60.0,62.0,sững lại rồi mắt hóa tim tay mở,logged,Học theo vai,handoff/source/overview/122.png
-D035,HM066,Vệ sĩ,62.0,64.0,đứng vòng quanh mẹ,logged,Học theo vai,handoff/source/overview/126.png
-D035,HM067,Mẹ trẻ,62.0,64.0,đứng giữa,logged,Học theo vai,handoff/source/overview/126.png
-D036,HM068,Bố,64.0,65.0,giật người ở bàn ăn,logged,Học theo vai,handoff/source/overview/129.png
-D037,HM069,Bố trẻ,65.0,69.0,quyết tâm bước tới mang bảng lớn,logged,Học theo vai,handoff/source/overview/134.png
-D038,HM070,Bố trẻ,69.0,73.0,tay bị kéo lên chân rời đất lướt qua công viên,logged,Học theo vai,handoff/source/overview/142.png
-D039,HM071,Mẹ trẻ,73.0,77.0,quay nhìn lên trời,logged,Học theo vai,handoff/source/overview/150.png
-D039,HM072,Vệ sĩ,73.0,77.0,đứng chắn hai bên,logged,Học theo vai,handoff/source/overview/150.png
-D039,HM073,Bố trẻ,73.0,77.0,bay xa như diều,logged,Học theo vai,handoff/source/overview/150.png
-D040,HM074,Khán giả,77.0,80.0,tụ trước màn hình,logged,Học theo vai,handoff/source/overview/157.png
-D040,HM075,Phát thanh viên,77.0,80.0,đưa tin,logged,Học theo vai,handoff/source/overview/157.png
-D041,HM076,Crusher,80.0,84.0,áp đảo trước cửa tháp rồi giơ yêu sách,logged,Học theo vai,handoff/source/overview/164.png
-D041,HM077,Mẹ trẻ,80.0,84.0,bị giữ,logged,Học theo vai,handoff/source/overview/164.png
-D041,HM078,Lính,80.0,84.0,canh hai phía,logged,Học theo vai,handoff/source/overview/164.png
-D042,HM079,Vệ sĩ,84.0,86.0,chạy thành hàng,logged,Học theo vai,handoff/source/overview/170.png
-D042,HM080,Ông ngoại,84.0,86.0,đứng chờ,logged,Học theo vai,handoff/source/overview/170.png
-D043,HM081,Ông ngoại,86.0,88.0,đối diện thùng trả về,logged,Học theo vai,handoff/source/overview/174.png
-D044,HM082,Bố trẻ,88.0,91.0,đứng bật dậy giơ bảng quyết tâm,logged,Học theo vai,handoff/source/overview/179.png
-D045,HM083,Bố trẻ,91.0,93.0,đi đến gõ cửa,logged,Học theo vai,handoff/source/overview/184.png
-D046,HM084,Crusher,93.0,96.0,nhìn bảng bật cười đóng cửa,logged,Học theo vai,handoff/source/overview/189.png
-D046,HM085,Bố trẻ,93.0,96.0,đứng chìa bảng,logged,Học theo vai,handoff/source/overview/189.png
-D047,HM086,Bố trẻ,96.0,99.0,bị thổi bay đáp ngửa xuống giường,logged,Học theo vai,handoff/source/overview/195.png
-D048,HM087,Bố trẻ,99.0,102.0,ngồi nghiến răng rồi viết giơ lời thề,logged,Học theo vai,handoff/source/overview/201.png
-D049,HM088,Bố trẻ,102.0,103.0,bước khỏi thị trấn,logged,Học theo vai,handoff/source/overview/205.png
-D050,HM089,Môi trường,103.0,104.0,toàn cảnh tháp,logged,Mốc cắt,handoff/source/overview/207.png
-D051,HM090,Mẹ trẻ,104.0,107.0,"quay từ song cửa về phía lính, giơ vật xanh",logged,Học theo vai,handoff/source/overview/211.png
-D051,HM091,Lính,104.0,107.0,đứng cạnh giường,logged,Học theo vai,handoff/source/overview/211.png
-D052,HM092,Lính,107.0,108.0,cúi làm vệ sinh,logged,Học theo vai,handoff/source/overview/215.png
-D052,HM093,Mẹ trẻ,107.0,108.0,đứng giám sát,logged,Học theo vai,handoff/source/overview/215.png
-D053,HM094,Crusher,108.0,110.0,ngồi cúi trên bài tập,logged,Học theo vai,handoff/source/overview/218.png
-D054,HM095,Lính,110.0,112.0,co cụm run sợ,logged,Học theo vai,handoff/source/overview/222.png
-D054,HM096,Mẹ trẻ,110.0,112.0,đứng đối diện,logged,Học theo vai,handoff/source/overview/222.png
-D055,HM097,Mẹ trẻ,112.0,114.0,thử cửa rồi ngồi khoanh tay đợi,logged,Học theo vai,handoff/source/overview/226.png
-D056,HM098,Bố trẻ,114.0,116.0,leo dốc tới cửa hang,logged,Học theo vai,handoff/source/overview/230.png
-D057,HM099,Khỉ thầy,116.0,119.0,xuất hiện ở cửa hang,logged,Học theo vai,handoff/source/overview/235.png
-D057,HM100,Bố trẻ,116.0,119.0,giơ bảng xin học,logged,Học theo vai,handoff/source/overview/235.png
-D058,HM101,Khỉ thầy,119.0,122.0,giơ tay cười xoay lưng,logged,Học theo vai,handoff/source/overview/241.png
-D058,HM102,Bố trẻ,119.0,122.0,giữ bảng,logged,Học theo vai,handoff/source/overview/241.png
-D059,HM103,Bố trẻ,122.0,125.0,đứng chờ rồi ngồi bất động trong tuyết,logged,Học theo vai,handoff/source/overview/247.png
-D060,HM104,Khỉ thầy,125.0,128.0,ném chuối,logged,Học theo vai,handoff/source/overview/253.png
-D060,HM105,Bố trẻ,125.0,128.0,ngồi nhận rồi đứng cạnh thầy,logged,Học theo vai,handoff/source/overview/253.png
-D061,HM106,Khỉ thầy,128.0,133.0,làm mẫu nâng đá ăn chuối và giữ im lặng,logged,Học theo vai,handoff/source/overview/261.png
-D061,HM107,Bố trẻ,128.0,133.0,đứng quan sát,logged,Học theo vai,handoff/source/overview/261.png
-D062,HM108,Bố,133.0,135.0,ngồi im ở bàn,logged,Học theo vai,handoff/source/overview/268.png
-D062,HM109,Hai con,133.0,135.0,ngồi cạnh bố,logged,Học theo vai,handoff/source/overview/268.png
-D063,HM110,Bố trẻ,135.0,136.0,gồng nâng chuối thất bại,logged,Học theo vai,handoff/source/overview/271.png
-D063,HM111,Khỉ thầy,135.0,136.0,đứng nhìn,logged,Học theo vai,handoff/source/overview/271.png
-D064,HM112,Bố trẻ,136.0,137.0,giơ đá quá đầu,logged,Học theo vai,handoff/source/overview/273.png
-D064,HM113,Khỉ thầy,136.0,137.0,quan sát,logged,Học theo vai,handoff/source/overview/273.png
-D065,HM114,Bố trẻ,137.0,139.0,nâng thầy lên,logged,Học theo vai,handoff/source/overview/276.png
-D065,HM115,Khỉ thầy,137.0,139.0,nằm ngang dang tay,logged,Học theo vai,handoff/source/overview/276.png
-D066,HM116,Bố trẻ,139.0,141.0,ăn liên tục bên đống chuối,logged,Học theo vai,handoff/source/overview/280.png
-D066,HM117,Khỉ thầy,139.0,141.0,đứng cạnh,logged,Học theo vai,handoff/source/overview/280.png
-D067,HM118,Bố,141.0,143.0,siết người bung áo khoe cơ,logged,Học theo vai,handoff/source/overview/284.png
-D067,HM119,Khỉ thầy,141.0,143.0,đứng sau vai,logged,Học theo vai,handoff/source/overview/284.png
-D068,HM120,Bố,143.0,145.0,ôm khỉ con trước ngực,logged,Học theo vai,handoff/source/overview/288.png
-D068,HM121,Khỉ con,143.0,145.0,bám bố,logged,Học theo vai,handoff/source/overview/288.png
-D069,HM122,Khỉ thầy,145.0,149.0,trao chuối chỉ xuống núi,logged,Học theo vai,handoff/source/overview/294.png
-D069,HM123,Bố,145.0,149.0,đón rồi quay đi,logged,Học theo vai,handoff/source/overview/294.png
-D070,HM124,Bố,149.0,154.0,sải bước vào phố giơ tay,logged,Học theo vai,handoff/source/overview/303.png
-D070,HM125,Chó,149.0,154.0,đứng nhìn bất động,logged,Học theo vai,handoff/source/overview/303.png
-D071,HM126,Bố,154.0,158.0,đi thẳng vào đám lính,logged,Học theo vai,handoff/source/overview/312.png
-D071,HM127,Lính,154.0,158.0,chạy tới rồi bật tung lên trời,logged,Học theo vai,handoff/source/overview/312.png
-D072,HM128,Bố,158.0,161.0,đi xuyên tường,logged,Học theo vai,handoff/source/overview/319.png
-D073,HM129,Crusher,161.0,163.0,ngồi ngai rồi đứng bật dậy dang tay,logged,Học theo vai,handoff/source/overview/324.png
-D074,HM130,Bố,163.0,165.0,giơ bảng cũ,logged,Học theo vai,handoff/source/overview/328.png
-D075,HM131,Bố trẻ,165.0,166.0,hồi tưởng giơ bảng ở công viên,logged,Học theo vai,handoff/source/overview/331.png
-D076,HM132,Crusher,166.0,167.0,ngửa người cười,logged,Học theo vai,handoff/source/overview/333.png
-D077,HM133,Bố,167.0,170.0,gồng hai tay,logged,Học theo vai,handoff/source/overview/337.png
-D077,HM134,Crusher,167.0,170.0,bật khỏi ngai ôm ngực,logged,Học theo vai,handoff/source/overview/337.png
-D078,HM135,Môi trường,170.0,171.0,lâu đài rung,logged,Mốc cắt,handoff/source/overview/341.png
-D079,HM136,Crusher,171.0,175.0,quỳ giơ tay van xin rồi ôm mặt,logged,Học theo vai,handoff/source/overview/346.png
-D080,HM137,Mẹ trẻ,175.0,178.0,ngồi trên lưng lính quay nhìn bố,logged,Học theo vai,handoff/source/overview/353.png
-D080,HM138,Lính,175.0,178.0,quỳ đỡ mẹ,logged,Học theo vai,handoff/source/overview/353.png
-D080,HM139,Bố,175.0,178.0,đứng đối diện,logged,Học theo vai,handoff/source/overview/353.png
-D081,HM140,Bố,178.0,180.0,giơ bảng tiết lộ thân phận,logged,Học theo vai,handoff/source/overview/358.png
-D082,HM141,Mẹ trẻ,180.0,181.0,mỉm cười mắt tim,logged,Học theo vai,handoff/source/overview/361.png
-D083,HM142,Bố,181.0,183.0,chìa tay,logged,Học theo vai,handoff/source/overview/364.png
-D083,HM143,Mẹ trẻ,181.0,183.0,rời chỗ ngồi và nắm tay bố,logged,Học theo vai,handoff/source/overview/364.png
-D084,HM144,Bố,183.0,185.0,đi giữa hàng người,logged,Học theo vai,handoff/source/overview/368.png
-D084,HM145,Khách,183.0,185.0,giơ tay mừng,logged,Học theo vai,handoff/source/overview/368.png
-D085,HM146,Ông ngoại,185.0,188.0,bắt tay vung tay đề nghị thưởng,logged,Học theo vai,handoff/source/overview/373.png
-D085,HM147,Bố,185.0,188.0,đứng nghe,logged,Học theo vai,handoff/source/overview/373.png
-D086,HM148,Bố,188.0,190.0,giơ bảng xin hẹn hò,logged,Học theo vai,handoff/source/overview/378.png
-D086,HM149,Khách,188.0,190.0,đứng khựng,logged,Học theo vai,handoff/source/overview/378.png
-D087,HM150,Ông ngoại,190.0,194.0,ngước lên rồi cau mày xua tay,logged,Học theo vai,handoff/source/overview/384.png
-D087,HM151,Bố,190.0,194.0,đứng nhìn xuống,logged,Học theo vai,handoff/source/overview/384.png
-D087,HM152,Vệ sĩ,190.0,194.0,giữ hàng sau lưng,logged,Học theo vai,handoff/source/overview/384.png
-D088,HM153,Mẹ trẻ,194.0,197.0,tiến vào giữa phân bua,logged,Học theo vai,handoff/source/overview/391.png
-D088,HM154,Ông ngoại,194.0,197.0,đối mặt con,logged,Học theo vai,handoff/source/overview/391.png
-D088,HM155,Bố,194.0,197.0,đứng sau,logged,Học theo vai,handoff/source/overview/391.png
-D089,HM156,Ông ngoại,197.0,200.0,chìa séc,logged,Học theo vai,handoff/source/overview/397.png
-D089,HM157,Mẹ trẻ,197.0,200.0,đứng giữa hai người,logged,Học theo vai,handoff/source/overview/397.png
-D090,HM158,Bố,200.0,203.0,nhìn tờ séc rồi xé đôi,logged,Học theo vai,handoff/source/overview/403.png
-D090,HM159,Ông ngoại,200.0,203.0,đưa tay chờ,logged,Học theo vai,handoff/source/overview/403.png
-D091,HM160,Ông ngoại,203.0,205.0,đỏ mặt nổi giận,logged,Học theo vai,handoff/source/overview/408.png
-D092,HM161,Băng nhóm,205.0,210.0,đi hàng dài đá cửa giày bật ra,logged,Học theo vai,handoff/source/overview/415.png
-D093,HM162,Bố,210.0,214.0,mở cửa tiếp tục ăn,logged,Học theo vai,handoff/source/overview/424.png
-D093,HM163,Băng nhóm,210.0,214.0,xông vào đấm,logged,Học theo vai,handoff/source/overview/424.png
-D094,HM164,Bố,214.0,216.0,gồng tay,logged,Học theo vai,handoff/source/overview/430.png
-D094,HM165,Băng nhóm,214.0,216.0,bay xuống sông,logged,Học theo vai,handoff/source/overview/430.png
-D095,HM166,Ông ngoại,216.0,217.0,ra lệnh tiếp viện,logged,Học theo vai,handoff/source/overview/433.png
-D096,HM167,Băng nhóm,217.0,220.0,đứng thành hàng rồi nằm nối nhau,logged,Học theo vai,handoff/source/overview/437.png
-D096,HM168,Bố,217.0,220.0,bước qua lưng họ,logged,Học theo vai,handoff/source/overview/437.png
-D097,HM169,Đô vật,220.0,223.0,giơ tay thách đấu,logged,Học theo vai,handoff/source/overview/443.png
-D097,HM170,Bố,220.0,223.0,khoanh tay rồi ôm đối thủ,logged,Học theo vai,handoff/source/overview/443.png
-D098,HM171,Đô vật,223.0,224.0,đứng bán hoa,logged,Học theo vai,handoff/source/overview/447.png
-D099,HM172,Bố,224.0,228.0,chụp lưới kéo căng rồi thả diều,logged,Học theo vai,handoff/source/overview/452.png
-D100,HM173,Ông ngoại,228.0,232.0,tới tận cửa chỉ tay từ chối,logged,Học theo vai,handoff/source/overview/460.png
-D100,HM174,Bố,228.0,232.0,đứng trên bậc,logged,Học theo vai,handoff/source/overview/460.png
-D101,HM175,Mẹ trẻ,232.0,235.0,trèo khỏi cửa sổ đeo túi rồi gõ cửa,logged,Học theo vai,handoff/source/overview/467.png
-D102,HM176,Bố,235.0,238.0,xuất hiện ở cửa gom chuối,logged,Học theo vai,handoff/source/overview/473.png
-D102,HM177,Mẹ trẻ,235.0,238.0,đứng đợi,logged,Học theo vai,handoff/source/overview/473.png
-D103,HM178,Bố,238.0,239.0,chạy cùng mẹ,logged,Học theo vai,handoff/source/overview/477.png
-D103,HM179,Mẹ trẻ,238.0,239.0,chạy sát bố,logged,Học theo vai,handoff/source/overview/477.png
-D104,HM180,Ông ngoại,239.0,244.0,giận dữ gọi người,logged,Học theo vai,handoff/source/overview/483.png
-D104,HM181,Các nhóm,239.0,244.0,tập hợp thành hàng,logged,Học theo vai,handoff/source/overview/483.png
-D105,HM182,Anh em khổng lồ,244.0,248.0,xếp hàng áp sát,logged,Học theo vai,handoff/source/overview/492.png
-D105,HM183,Bố,244.0,248.0,kéo trói cả nhóm,logged,Học theo vai,handoff/source/overview/492.png
-D105,HM184,Mẹ trẻ,244.0,248.0,đứng cạnh,logged,Học theo vai,handoff/source/overview/492.png
-D106,HM185,Người tay máy,248.0,251.0,đối mặt đưa hai tay ra,logged,Học theo vai,handoff/source/overview/499.png
-D106,HM186,Bố,248.0,251.0,bẻ hai cánh tay,logged,Học theo vai,handoff/source/overview/499.png
-D106,HM187,Mẹ trẻ,248.0,251.0,đứng phía sau,logged,Học theo vai,handoff/source/overview/499.png
-D107,HM188,Crusher,251.0,256.0,chạy tới cùng đồng bọn rồi bay về ngai,logged,Học theo vai,handoff/source/overview/507.png
-D107,HM189,Bố,251.0,256.0,ném đối thủ,logged,Học theo vai,handoff/source/overview/507.png
-D108,HM190,Băng nhóm,256.0,258.0,bao vây,logged,Học theo vai,handoff/source/overview/514.png
-D108,HM191,Bố,256.0,258.0,vung tay đánh bật,logged,Học theo vai,handoff/source/overview/514.png
-D109,HM192,Jax,258.0,260.0,kể tại bàn ăn,logged,Học theo vai,handoff/source/overview/518.png
-D109,HM193,Bố,258.0,260.0,giơ tay,logged,Học theo vai,handoff/source/overview/518.png
-D110,HM194,Bố,260.0,262.0,dang tay che cho mẹ,logged,Học theo vai,handoff/source/overview/522.png
-D110,HM195,Mẹ trẻ,260.0,262.0,nép sau lưng,logged,Học theo vai,handoff/source/overview/522.png
-D111,HM196,Bố,262.0,264.0,giơ bảng cầu hôn trên đỉnh núi,logged,Học theo vai,handoff/source/overview/526.png
-D111,HM197,Mẹ trẻ,262.0,264.0,đứng đối diện,logged,Học theo vai,handoff/source/overview/526.png
-D112,HM198,Mẹ trẻ,264.0,267.0,nhận lời rồi vung dép,logged,Học theo vai,handoff/source/overview/531.png
-D112,HM199,Bố,264.0,267.0,đón cú đánh,logged,Học theo vai,handoff/source/overview/531.png
-D113,HM200,Khỉ thầy,267.0,269.0,ăn bánh cưới,logged,Học theo vai,handoff/source/overview/536.png
-D113,HM201,Cặp đôi,267.0,269.0,đứng cạnh,logged,Học theo vai,handoff/source/overview/536.png
-D114,HM202,Bố,269.0,270.0,bế con,logged,Học theo vai,handoff/source/overview/539.png
-D114,HM203,Mẹ,269.0,270.0,ngồi trên giường,logged,Học theo vai,handoff/source/overview/539.png
-D115,HM204,Em trai,270.0,272.0,ngồi trên giường rồi giường đổ,logged,Học theo vai,handoff/source/overview/542.png
-D115,HM205,Bố,270.0,272.0,đứng cạnh mẹ,logged,Học theo vai,handoff/source/overview/542.png
-D116,HM206,Em bé,272.0,275.0,ngồi nhìn thẳng,logged,Học theo vai,handoff/source/overview/547.png
-D116,HM207,Bác sĩ,272.0,275.0,há miệng quay đi,logged,Học theo vai,handoff/source/overview/547.png
-D117,HM208,Bố,275.0,278.0,nâng rồi hạ bảng kết chuyện,logged,Học theo vai,handoff/source/overview/553.png
-D117,HM209,Cả nhà,275.0,278.0,ngồi nhìn,logged,Học theo vai,handoff/source/overview/553.png
-D118,HM210,Mẹ,278.0,279.0,lau mắt,logged,Học theo vai,handoff/source/overview/557.png
-D119,HM211,Em trai,279.0,280.0,ngừng ăn,logged,Học theo vai,handoff/source/overview/559.png
-D119,HM212,Jax,279.0,280.0,ngồi cạnh,logged,Học theo vai,handoff/source/overview/559.png
-D120,HM213,Môi trường,280.0,282.0,giữ cửa trong ba tiếng gõ,logged,Mốc cắt,handoff/source/overview/562.png
-D121,HM214,Bố,282.0,283.0,dừng nhai đột ngột,logged,Học theo vai,handoff/source/overview/565.png
-D122,HM215,Mẹ,283.0,284.0,đứng dậy hướng về cửa,logged,Học theo vai,handoff/source/overview/567.png
-D123,HM216,Bố,284.0,288.0,ra mở cửa,logged,Học theo vai,handoff/source/overview/572.png
-D123,HM217,Ông ngoại,284.0,288.0,đứng một mình cười,logged,Học theo vai,handoff/source/overview/572.png
-D124,HM218,Hai con,288.0,289.0,há miệng sững sờ,logged,Học theo vai,handoff/source/overview/577.png
-D125,HM219,Ông ngoại,289.0,290.0,cười chào con,logged,Học theo vai,handoff/source/overview/579.png
-D126,HM220,Mẹ,290.0,291.0,đứng há miệng cạnh bàn,logged,Học theo vai,handoff/source/overview/581.png
-D127,HM221,Ông ngoại,291.0,293.0,nhìn bố rồi nhìn qua vai,logged,Học theo vai,handoff/source/overview/584.png
-D127,HM222,Bố,291.0,293.0,đứng chặn cửa,logged,Học theo vai,handoff/source/overview/584.png
-D128,HM223,Em bé,293.0,294.0,ngồi nhìn về cửa,logged,Học theo vai,handoff/source/overview/587.png
-D129,HM224,Bố,294.0,297.0,che miệng nhìn khách,logged,Học theo vai,handoff/source/overview/591.png
-D129,HM225,Ông ngoại,294.0,297.0,tiến vào chỉ về phía cháu,logged,Học theo vai,handoff/source/overview/591.png
-D130,HM226,Em bé,297.0,299.0,nhìn thẳng cười,logged,Học theo vai,handoff/source/overview/596.png
-D131,HM227,Mẹ,299.0,301.0,bước chắn trước con nâng dép,logged,Học theo vai,handoff/source/overview/600.png
-D131,HM228,Em bé,299.0,301.0,ngồi phía sau,logged,Học theo vai,handoff/source/overview/600.png
-D132,HM229,Ông ngoại,301.0,304.0,cười đáp giơ dép vàng,logged,Học theo vai,handoff/source/overview/605.png
-D132,HM230,Bố,301.0,304.0,đứng sau,logged,Học theo vai,handoff/source/overview/605.png
-D133,HM231,Mẹ,304.0,305.0,nghiêng sang thì thầm,logged,Học theo vai,handoff/source/overview/609.png
-D133,HM232,Jax,304.0,305.0,quay sang nghe,logged,Học theo vai,handoff/source/overview/609.png
-D134,HM233,Em bé,305.0,308.0,giơ tất,logged,Học theo vai,handoff/source/overview/613.png
-D134,HM234,Jax,305.0,308.0,cúi tránh,logged,Học theo vai,handoff/source/overview/613.png
-D135,HM235,Ba thế hệ,308.0,310.0,giữ thế đối đầu giơ tay,logged,Học theo vai,handoff/source/overview/618.png
-D135,HM236,Bố,308.0,310.0,lùi ra xa,logged,Học theo vai,handoff/source/overview/618.png
-D136,HM237,Bố,310.0,313.0,lùi chậm giơ bảng không tham gia,logged,Học theo vai,handoff/source/overview/623.png
-D137,HM238,Jax,313.0,314.517,nhìn thẳng giơ tay kết chuyện,logged,Học theo vai,handoff/source/overview/628.png
-D137,HM239,Gia đình,313.0,314.517,giữ thế đối đầu,logged,Học theo vai,handoff/source/overview/628.png
+﻿Cụm,ID,Vai,Bắt đầu,Kết thúc,Hành động,V1,Việc tiếp,Ảnh gợi ý,Ghi hình nguồn,Mốc ảnh (giây),Đối chiếu thêm
+D007,HM010,Bố,10.0,11.333,giữ tay sát miệng,reviewed,Face V2,handoff/source/dinner/008.png,12 fps,,
+D007,HM011,Jax,10.0,11.333,xoay hỏi bố nhấc tay,reviewed,Face V2,handoff/source/dinner/008.png,12 fps,,
+D007,HM012,Em trai,10.0,11.333,ngồi nhìn bố,reviewed,Face V2,handoff/source/dinner/008.png,12 fps,,
+D007,HM013,Mẹ,10.0,11.333,ngồi quay lưng về máy,reviewed,Face V2,handoff/source/dinner/008.png,12 fps,,
+D007,HM014,Em bé,10.0,11.333,ngồi khuất sau anh,built,Face V2,handoff/source/dinner/008.png,12 fps,,
+D008,HM015,Bố,11.333,12.5,há miệng buông tay rồi đứng hình,reviewed,Face V2,handoff/source/dinner/023.png,12 fps,,
+D008,HM016,Em trai,11.333,12.5,há miệng nhìn lên,reviewed,Face V2,handoff/source/dinner/023.png,12 fps,,
+D008,HM017,Jax,11.333,12.5,dừng hỏi nhìn bố,reviewed,Face V2,handoff/source/dinner/023.png,12 fps,,
+D009,HM018,Mẹ,12.5,13.917,mỉm cười rồi xoay đầu giơ tay ra hiệu,reviewed,Face V2,handoff/source/dinner/039.png,12 fps,,
+D009,HM019,Jax,12.5,13.917,ngồi nghe ở mép trái,reviewed,Face V2,handoff/source/dinner/039.png,12 fps,,
+D009,HM020,Em bé,12.5,13.917,nhìn qua vai anh,built,Face V2,handoff/source/dinner/039.png,12 fps,,
+D010,HM021,Bố,13.917,15.417,giơ tay cao hỏi lại giữ dáng,reviewed,Face V2,handoff/source/dinner/056.png,12 fps,,
+D010,HM022,Jax,13.917,15.417,nhìn lên tay bố,reviewed,Face V2,handoff/source/dinner/056.png,12 fps,,
+D010,HM023,Em trai,13.917,15.417,ngước theo,reviewed,Face V2,handoff/source/dinner/056.png,12 fps,,
+D011,HM024,Mẹ,15.417,16.417,tắt cười nâng tay dứt khoát rồi giữ sát đầu,reviewed,Face V2,handoff/source/dinner/071.png,12 fps,,
+D011,HM025,Jax,15.417,16.417,dõi theo mẹ,reviewed,Face V2,handoff/source/dinner/071.png,12 fps,,
+D011,HM026,Em bé,15.417,16.417,nhìn từ sau anh,built,Face V2,handoff/source/dinner/071.png,12 fps,,
+D012,HM027,Bố,16.417,17.75,nghiến răng xoay tay đổi ý rồi rụt đầu,reviewed,Face V2,handoff/source/dinner/085.png,12 fps,,
+D012,HM028,Jax,16.417,17.75,theo dõi bố,reviewed,Face V2,handoff/source/dinner/085.png,12 fps,,
+D012,HM029,Em trai,16.417,17.75,ngồi im cạnh anh,reviewed,Face V2,handoff/source/dinner/085.png,12 fps,,
+D001,HM001,Bố,0.0,3.0,nâng con trên một tay,logged,Bổ sung ảnh,handoff/source/overview/003.png,Đã ghi mẫu 2 fps,"0.0, 1.5, 2.5",
+D001,HM002,Con,0.0,3.0,giữ thăng bằng trên cao,logged,Bổ sung ảnh,handoff/source/overview/003.png,Đã ghi mẫu 2 fps,"0.0, 1.5, 2.5",
+D001,HM003,Người xem,0.0,3.0,ngước lên cạnh bố,logged,Bổ sung ảnh,handoff/source/overview/003.png,Đã ghi mẫu 2 fps,"0.0, 1.5, 2.5",
+D002,HM004,Bố,3.0,4.0,chìa bảng chào thay lời,logged,Bổ sung ảnh,handoff/source/overview/007.png,Đã ghi mẫu 2 fps,"3.0, 3.5",
+D003,HM005,Bố,4.0,6.0,đưa tay lên miệng cạnh đống chuối,logged,Bổ sung ảnh,handoff/source/overview/010.png,Đã ghi mẫu 2 fps,"4.0, 4.5, 5.0",
+D004,HM006,Bố,6.0,8.0,khựng nhe răng rồi che mặt,logged,Chờ dựng,handoff/source/overview/014.png,Đã ghi mẫu 2 fps,"6.0, 6.5, 7.0",
+D005,HM007,Mẹ,8.0,9.0,đứng cạnh bố,logged,Bổ sung ảnh,handoff/source/overview/017.png,Đã ghi mẫu 2 fps,"8.0, 8.5",
+D005,HM008,Bố,8.0,9.0,giơ bảng giữa nhà,logged,Bổ sung ảnh,handoff/source/overview/017.png,Đã ghi mẫu 2 fps,"8.0, 8.5",
+D006,HM009,Hai con,9.0,10.0,đứng cạnh nhau quay về máy,logged,Chờ dựng,handoff/source/overview/019.png,Đã ghi mẫu 2 fps,"9.0, 9.5",
+D013,HM030,Bố trẻ,17.75,22.0,đứng gầy cạnh cột khi máy ngước lên,logged,Chờ dựng,handoff/source/overview/040.png,Đã ghi mẫu 2 fps,"18.0, 19.0, 21.0, 21.5",
+D013,HM031,Người đi đường,17.75,22.0,đứng nhìn từ cửa,logged,Bổ sung ảnh,handoff/source/overview/040.png,Đã ghi mẫu 2 fps,"18.0, 19.5, 20.5, 21.5",
+D014,HM032,Bố trẻ,22.0,23.0,trố mắt nghiến răng khi khoe thắt lưng,logged,Bổ sung ảnh,handoff/source/overview/045.png,Đã ghi mẫu 2 fps,"22.0, 22.5",
+D015,HM033,Bố trẻ,23.0,25.0,bước lọt qua mưa,logged,Chờ dựng,handoff/source/overview/048.png,Đã ghi mẫu 2 fps,"23.0, 23.5, 24.0, 24.5",
+D015,HM034,Người đi đường,23.0,25.0,trú dưới ô,logged,Chờ dựng,handoff/source/overview/048.png,Đã ghi mẫu 2 fps,"23.0, 23.5, 24.5",
+D016,HM035,Bố trẻ,25.0,27.0,ngửa người trượt trong bồn tắm,logged,Chờ dựng,handoff/source/overview/052.png,Đã ghi mẫu 2 fps,"25.0, 25.5, 26.0",
+D017,HM036,Bố trẻ,27.0,29.0,đưa bảng nhỏ chào,logged,Bổ sung ảnh,handoff/source/overview/056.png,Đã ghi mẫu 2 fps,"27.0, 28.0, 28.5",
+D017,HM037,Bạn đường,27.0,29.0,quay về phía bảng,logged,Chờ dựng,handoff/source/overview/056.png,Đã ghi mẫu 2 fps,"27.0, 27.5, 28.5",
+D018,HM038,Nhóm bắt nạt,29.0,31.0,vây sát trêu chọc,logged,Chờ dựng,handoff/source/overview/060.png,Đã ghi mẫu 2 fps,"29.0, 29.5, 30.0",
+D018,HM039,Bố trẻ,29.0,31.0,đứng kẹt ở giữa,logged,Chờ dựng,handoff/source/overview/060.png,Đã ghi mẫu 2 fps,"29.0, 30.0",
+D019,HM040,Nhóm bắt nạt,31.0,33.0,dùng bố làm dây nhảy,logged,Chờ dựng,handoff/source/overview/064.png,Đã ghi mẫu 2 fps,"31.0, 31.5, 32.0",
+D019,HM041,Bố trẻ,31.0,33.0,bị kéo ngang rồi trở lại tư thế đứng căng cứng,logged,Chờ dựng,handoff/source/overview/064.png,Đã ghi mẫu 2 fps,"31.0, 32.0, 32.5",
+D020,HM042,Bố trẻ,33.0,34.0,ngồi co vai một mình trên ghế,logged,Chờ dựng,handoff/source/overview/067.png,Đã ghi mẫu 2 fps,"33.0, 33.5",
+D021,HM043,Bố trẻ,34.0,38.0,"cúi nhìn phần ăn rồi thử nâng bút, nghiến răng",logged,Chờ dựng,handoff/source/overview/072.png,Đã ghi mẫu 2 fps,"34.0, 35.0, 36.0, 37.0",
+D022,HM044,Bố trẻ,38.0,39.0,quay về người mới tới,logged,Chờ dựng,handoff/source/overview/077.png,Đã ghi mẫu 2 fps,"38.0, 38.5",
+D023,HM045,Môi trường,39.0,40.0,xe chạy vào khung,logged,Mốc cắt,handoff/source/overview/079.png,Đã ghi mẫu 2 fps,"39.0, 39.5",
+D024,HM046,Mẹ trẻ,40.0,43.0,bước từ cạnh xe về máy rồi giơ tay chào,logged,Chờ dựng,handoff/source/overview/083.png,Đã ghi mẫu 2 fps,"40.0, 41.0, 42.0, 42.5",
+D024,HM047,Vệ sĩ,40.0,43.0,chạy tỏa ra phía sau,logged,Chờ dựng,handoff/source/overview/083.png,Đã ghi mẫu 2 fps,"41.0, 41.5, 42.5",
+D025,HM048,Ông ngoại,43.0,44.0,ngồi nhìn qua cửa kính,logged,Bổ sung ảnh,handoff/source/overview/087.png,Đã ghi mẫu 2 fps,"43.0, 43.5",
+D026,HM049,Môi trường,44.0,47.0,cắt nhanh qua các tài sản,logged,Mốc cắt,handoff/source/overview/091.png,Đã ghi mẫu 2 fps,"44.0, 45.0, 46.0",
+D027,HM050,Mẹ trẻ,47.0,48.0,đứng quan sát,logged,Chờ dựng,handoff/source/overview/095.png,Đã ghi mẫu 2 fps,"47.0, 47.5",
+D027,HM051,Đám đông,47.0,48.0,hướng về cô gái,logged,Chờ dựng,handoff/source/overview/095.png,Đã ghi mẫu 2 fps,"47.0, 47.5",
+D028,HM052,Bắt nạt,48.0,50.0,áp sát giật kem,logged,Chờ dựng,handoff/source/overview/098.png,Đã ghi mẫu 2 fps,"48.0, 49.0, 49.5",
+D028,HM053,Đứa trẻ,48.0,50.0,đứng thấp giữa đám,logged,Chờ dựng,handoff/source/overview/098.png,Đã ghi mẫu 2 fps,"48.0, 48.5, 49.5",
+D028,HM054,Đồng bọn,48.0,50.0,vây hai bên,logged,Chờ dựng,handoff/source/overview/098.png,Đã ghi mẫu 2 fps,"48.0, 49.0, 49.5",
+D029,HM055,Đám đông,50.0,52.0,đứng khựng,logged,Chờ dựng,handoff/source/overview/102.png,Đã ghi mẫu 2 fps,"50.0, 50.5",
+D029,HM056,Vệ sĩ,50.0,52.0,ngoảnh đi,logged,Chờ dựng,handoff/source/overview/102.png,Đã ghi mẫu 2 fps,"51.0, 51.5, 52.0",
+D030,HM057,Mẹ trẻ,52.0,54.0,tiến thẳng tới đối thủ,logged,Chờ dựng,handoff/source/overview/106.png,Đã ghi mẫu 2 fps,"53.0, 54.0, 54.5",
+D030,HM058,Bắt nạt,52.0,54.0,đứng đối mặt,logged,Bổ sung ảnh,handoff/source/overview/106.png,Đã ghi mẫu 2 fps,"53.0, 53.5, 54.5",
+D031,HM059,Mẹ trẻ,54.0,57.0,vung tay tát bằng dép,logged,Bổ sung ảnh,handoff/source/overview/111.png,Đã ghi mẫu 2 fps,"54.5, 55.0",
+D031,HM060,Bắt nạt,54.0,57.0,bật ngang bay vào đài phun,logged,Chờ dựng,handoff/source/overview/111.png,Đã ghi mẫu 2 fps,"55.0, 56.0, 56.5",
+D032,HM061,Đồng bọn,57.0,58.0,quay chạy tán loạn,logged,Chờ dựng,handoff/source/overview/115.png,Đã ghi mẫu 2 fps,"57.0, 57.5, 58.0",
+D032,HM062,Mẹ trẻ,57.0,58.0,giữ vị trí,logged,Bổ sung ảnh,handoff/source/overview/115.png,Đã ghi mẫu 2 fps,"58.0, 58.5",
+D033,HM063,Mẹ trẻ,58.0,60.0,trả kem rồi rời đi,logged,Chờ dựng,handoff/source/overview/118.png,Đã ghi mẫu 2 fps,"58.5, 59.0, 59.5",
+D033,HM064,Đứa trẻ,58.0,60.0,đón lấy,logged,Bổ sung ảnh,handoff/source/overview/118.png,Đã ghi mẫu 2 fps,"58.5, 59.0, 59.5",
+D034,HM065,Bố trẻ,60.0,62.0,sững lại rồi mắt hóa tim tay mở,logged,Chờ dựng,handoff/source/overview/122.png,Đã ghi mẫu 2 fps,"60.0, 60.5, 61.0, 61.5",
+D035,HM066,Vệ sĩ,62.0,64.0,đứng vòng quanh mẹ,logged,Chờ dựng,handoff/source/overview/126.png,Đã ghi mẫu 2 fps,"62.0, 62.5, 63.0",
+D035,HM067,Mẹ trẻ,62.0,64.0,đứng giữa,logged,Chờ dựng,handoff/source/overview/126.png,Đã ghi mẫu 2 fps,"62.0, 62.5, 63.0",
+D036,HM068,Bố,64.0,65.0,giật người ở bàn ăn,logged,Chờ dựng,handoff/source/overview/129.png,Đã ghi mẫu 2 fps,"63.5, 64.0, 64.5",
+D037,HM069,Bố trẻ,65.0,69.0,quyết tâm bước tới mang bảng lớn,logged,Chờ dựng,handoff/source/overview/134.png,Đã ghi mẫu 2 fps,"65.0, 66.0, 67.0, 68.0",
+D038,HM070,Bố trẻ,69.0,73.0,tay bị kéo lên chân rời đất lướt qua công viên,logged,Chờ dựng,handoff/source/overview/142.png,Đã ghi mẫu 2 fps,"69.0, 69.5, 70.5, 72.0, 72.5",
+D039,HM071,Mẹ trẻ,73.0,77.0,quay nhìn lên trời,logged,Chờ dựng,handoff/source/overview/150.png,Đã ghi mẫu 2 fps,"73.0, 74.0, 75.0",
+D039,HM072,Vệ sĩ,73.0,77.0,đứng chắn hai bên,logged,Chờ dựng,handoff/source/overview/150.png,Đã ghi mẫu 2 fps,"73.0, 73.5",
+D039,HM073,Bố trẻ,73.0,77.0,bay xa như diều,logged,Chờ dựng,handoff/source/overview/150.png,Đã ghi mẫu 2 fps,"74.0, 75.5, 76.5",
+D040,HM074,Khán giả,77.0,80.0,tụ trước màn hình,logged,Chờ dựng,handoff/source/overview/157.png,Đã ghi mẫu 2 fps,"77.0, 77.5, 78.0",
+D040,HM075,Phát thanh viên,77.0,80.0,đưa tin,logged,Chờ dựng,handoff/source/overview/157.png,Đã ghi mẫu 2 fps,"78.5, 79.0, 79.5",
+D041,HM076,Crusher,80.0,84.0,áp đảo trước cửa tháp rồi giơ yêu sách,logged,Chờ dựng,handoff/source/overview/164.png,Đã ghi mẫu 2 fps,"80.0, 81.5, 82.5, 83.5",
+D041,HM077,Mẹ trẻ,80.0,84.0,bị giữ,logged,Bổ sung ảnh,handoff/source/overview/164.png,Đã ghi mẫu 2 fps,"80.0, 81.0, 82.0",
+D041,HM078,Lính,80.0,84.0,canh hai phía,logged,Chờ dựng,handoff/source/overview/164.png,Đã ghi mẫu 2 fps,"81.0, 82.0, 83.0",
+D042,HM079,Vệ sĩ,84.0,86.0,chạy thành hàng,logged,Chờ dựng,handoff/source/overview/170.png,Đã ghi mẫu 2 fps,"84.0, 84.5, 85.5",
+D042,HM080,Ông ngoại,84.0,86.0,đứng chờ,logged,Chờ dựng,handoff/source/overview/170.png,Đã ghi mẫu 2 fps,"84.0, 85.0, 85.5",
+D043,HM081,Ông ngoại,86.0,88.0,đối diện thùng trả về,logged,Chờ dựng,handoff/source/overview/174.png,Đã ghi mẫu 2 fps,"86.0, 86.5, 87.0",
+D044,HM082,Bố trẻ,88.0,91.0,đứng bật dậy giơ bảng quyết tâm,logged,Chờ dựng,handoff/source/overview/179.png,Đã ghi mẫu 2 fps,"88.0, 88.5, 89.5, 90.0",
+D045,HM083,Bố trẻ,91.0,93.0,đi đến gõ cửa,logged,Chờ dựng,handoff/source/overview/184.png,Đã ghi mẫu 2 fps,"91.0, 92.0, 92.5",
+D046,HM084,Crusher,93.0,96.0,nhìn bảng bật cười đóng cửa,logged,Chờ dựng,handoff/source/overview/189.png,Đã ghi mẫu 2 fps,"93.0, 93.5, 94.0",
+D046,HM085,Bố trẻ,93.0,96.0,đứng chìa bảng,logged,Chờ dựng,handoff/source/overview/189.png,Đã ghi mẫu 2 fps,"93.0, 94.0, 94.5",
+D047,HM086,Bố trẻ,96.0,99.0,bị thổi bay đáp ngửa xuống giường,logged,Bổ sung ảnh,handoff/source/overview/195.png,Đã ghi mẫu 2 fps,"96.0, 97.0, 97.5, 98.5",
+D048,HM087,Bố trẻ,99.0,102.0,ngồi nghiến răng rồi viết giơ lời thề,logged,Chờ dựng,handoff/source/overview/201.png,Đã ghi mẫu 2 fps,"99.0, 99.5, 100.5, 101.5",
+D049,HM088,Bố trẻ,102.0,103.0,bước khỏi thị trấn,logged,Chờ dựng,handoff/source/overview/205.png,Đã ghi mẫu 2 fps,"102.0, 102.5",
+D050,HM089,Môi trường,103.0,104.0,toàn cảnh tháp,logged,Mốc cắt,handoff/source/overview/207.png,Đã ghi mẫu 2 fps,"103.0, 103.5",
+D051,HM090,Mẹ trẻ,104.0,107.0,"quay từ song cửa về phía lính, giơ vật xanh",logged,Chờ dựng,handoff/source/overview/211.png,Đã ghi mẫu 2 fps,"104.0, 105.0, 105.5, 106.5",
+D051,HM091,Lính,104.0,107.0,đứng cạnh giường,logged,Bổ sung ảnh,handoff/source/overview/211.png,Đã ghi mẫu 2 fps,"106.0, 106.5",
+D052,HM092,Lính,107.0,108.0,cúi làm vệ sinh,logged,Bổ sung ảnh,handoff/source/overview/215.png,Đã ghi mẫu 2 fps,"107.0, 107.5",
+D052,HM093,Mẹ trẻ,107.0,108.0,đứng giám sát,logged,Chờ dựng,handoff/source/overview/215.png,Đã ghi mẫu 2 fps,"107.0, 107.5",
+D053,HM094,Crusher,108.0,110.0,ngồi cúi trên bài tập,logged,Bổ sung ảnh,handoff/source/overview/218.png,Đã ghi mẫu 2 fps,"108.0, 109.0, 109.5",
+D054,HM095,Lính,110.0,112.0,co cụm run sợ,logged,Bổ sung ảnh,handoff/source/overview/222.png,Đã ghi mẫu 2 fps,"110.0, 110.5, 111.0",
+D054,HM096,Mẹ trẻ,110.0,112.0,đứng đối diện,logged,Chờ dựng,handoff/source/overview/222.png,Đã ghi mẫu 2 fps,"110.5, 111.0",
+D055,HM097,Mẹ trẻ,112.0,114.0,thử cửa rồi ngồi khoanh tay đợi,logged,Bổ sung ảnh,handoff/source/overview/226.png,Đã ghi mẫu 2 fps,"112.0, 112.5, 113.0, 113.5",
+D056,HM098,Bố trẻ,114.0,116.0,leo dốc tới cửa hang,logged,Chờ dựng,handoff/source/overview/230.png,Đã ghi mẫu 2 fps,"114.0, 114.5, 115.5",
+D057,HM099,Khỉ thầy,116.0,119.0,xuất hiện ở cửa hang,logged,Chờ dựng,handoff/source/overview/235.png,Đã ghi mẫu 2 fps,"116.0, 117.0, 118.0, 118.5",
+D057,HM100,Bố trẻ,116.0,119.0,giơ bảng xin học,logged,Bổ sung ảnh,handoff/source/overview/235.png,Đã ghi mẫu 2 fps,"117.0, 117.5, 118.5",
+D058,HM101,Khỉ thầy,119.0,122.0,giơ tay cười xoay lưng,logged,Bổ sung ảnh,handoff/source/overview/241.png,Đã ghi mẫu 2 fps,"119.0, 120.0, 120.5, 121.0",
+D058,HM102,Bố trẻ,119.0,122.0,giữ bảng,logged,Chờ dựng,handoff/source/overview/241.png,Đã ghi mẫu 2 fps,"119.0, 119.5, 121.0, 121.5",
+D059,HM103,Bố trẻ,122.0,125.0,đứng chờ rồi ngồi bất động trong tuyết,logged,Chờ dựng,handoff/source/overview/247.png,Đã ghi mẫu 2 fps,"122.0, 123.0, 123.5, 124.5",
+D060,HM104,Khỉ thầy,125.0,128.0,ném chuối,logged,Bổ sung ảnh,handoff/source/overview/253.png,Đã ghi mẫu 2 fps,"125.0, 125.5, 126.5",
+D060,HM105,Bố trẻ,125.0,128.0,ngồi nhận rồi đứng cạnh thầy,logged,Chờ dựng,handoff/source/overview/253.png,Đã ghi mẫu 2 fps,"125.0, 125.5, 126.5, 127.0",
+D061,HM106,Khỉ thầy,128.0,133.0,làm mẫu nâng đá ăn chuối và giữ im lặng,logged,Chờ dựng,handoff/source/overview/261.png,Đã ghi mẫu 2 fps,"128.0, 129.5, 130.5, 131.5, 132.5",
+D061,HM107,Bố trẻ,128.0,133.0,đứng quan sát,logged,Chờ dựng,handoff/source/overview/261.png,Đã ghi mẫu 2 fps,"128.0, 129.5, 130.5, 132.5",
+D062,HM108,Bố,133.0,135.0,ngồi im ở bàn,logged,Bổ sung ảnh,handoff/source/overview/268.png,Đã ghi mẫu 2 fps,"133.0, 133.5, 134.0",
+D062,HM109,Hai con,133.0,135.0,ngồi cạnh bố,logged,Chờ dựng,handoff/source/overview/268.png,Đã ghi mẫu 2 fps,"133.0, 134.0",
+D063,HM110,Bố trẻ,135.0,136.0,gồng nâng chuối thất bại,logged,Bổ sung ảnh,handoff/source/overview/271.png,Đã ghi mẫu 2 fps,"134.5, 135.0",
+D063,HM111,Khỉ thầy,135.0,136.0,đứng nhìn,logged,Chờ dựng,handoff/source/overview/271.png,Đã ghi mẫu 2 fps,"134.5, 135.0",
+D064,HM112,Bố trẻ,136.0,137.0,giơ đá quá đầu,logged,Chờ dựng,handoff/source/overview/273.png,Đã ghi mẫu 2 fps,"136.0, 136.5",
+D064,HM113,Khỉ thầy,136.0,137.0,quan sát,logged,Chờ dựng,handoff/source/overview/273.png,Đã ghi mẫu 2 fps,"136.0, 136.5",
+D065,HM114,Bố trẻ,137.0,139.0,nâng thầy lên,logged,Chờ dựng,handoff/source/overview/276.png,Đã ghi mẫu 2 fps,"137.0, 137.5, 138.0",
+D065,HM115,Khỉ thầy,137.0,139.0,nằm ngang dang tay,logged,Chờ dựng,handoff/source/overview/276.png,Đã ghi mẫu 2 fps,"137.0, 137.5, 138.0",
+D066,HM116,Bố trẻ,139.0,141.0,ăn liên tục bên đống chuối,logged,Chờ dựng,handoff/source/overview/280.png,Đã ghi mẫu 2 fps,"139.0, 139.5, 140.0, 140.5",
+D066,HM117,Khỉ thầy,139.0,141.0,đứng cạnh,logged,Chờ dựng,handoff/source/overview/280.png,Đã ghi mẫu 2 fps,"139.0, 140.0, 140.5",
+D067,HM118,Bố,141.0,143.0,siết người bung áo khoe cơ,logged,Chờ dựng,handoff/source/overview/284.png,Đã ghi mẫu 2 fps,"141.0, 141.5, 142.0, 142.5, 143.0",
+D067,HM119,Khỉ thầy,141.0,143.0,đứng sau vai,logged,Bổ sung ảnh,handoff/source/overview/284.png,Đã ghi mẫu 2 fps,"141.0, 142.0, 143.0",
+D068,HM120,Bố,143.0,145.0,ôm khỉ con trước ngực,logged,Chờ dựng,handoff/source/overview/288.png,Đã ghi mẫu 2 fps,"143.5, 144.0, 144.5",
+D068,HM121,Khỉ con,143.0,145.0,bám bố,logged,Bổ sung ảnh,handoff/source/overview/288.png,Đã ghi mẫu 2 fps,"143.5, 144.0, 144.5",
+D069,HM122,Khỉ thầy,145.0,149.0,trao chuối chỉ xuống núi,logged,Bổ sung ảnh,handoff/source/overview/294.png,Đã ghi mẫu 2 fps,"145.0, 146.0, 147.0, 148.0",
+D069,HM123,Bố,145.0,149.0,đón rồi quay đi,logged,Chờ dựng,handoff/source/overview/294.png,Đã ghi mẫu 2 fps,"146.0, 147.0, 147.5, 148.5",
+D070,HM124,Bố,149.0,154.0,sải bước vào phố giơ tay,logged,Chờ dựng,handoff/source/overview/303.png,Đã ghi mẫu 2 fps,"149.0, 150.5, 151.5, 153.0",
+D070,HM125,Chó,149.0,154.0,đứng nhìn bất động,logged,Chờ dựng,handoff/source/overview/303.png,Đã ghi mẫu 2 fps,"151.5, 152.0, 152.5",
+D071,HM126,Bố,154.0,158.0,đi thẳng vào đám lính,logged,Chờ dựng,handoff/source/overview/312.png,Đã ghi mẫu 2 fps,"154.0, 155.0, 156.0, 156.5",
+D071,HM127,Lính,154.0,158.0,chạy tới rồi bật tung lên trời,logged,Chờ dựng,handoff/source/overview/312.png,Đã ghi mẫu 2 fps,"154.5, 155.0, 156.0, 157.0, 157.5",
+D072,HM128,Bố,158.0,161.0,đi xuyên tường,logged,Chờ dựng,handoff/source/overview/319.png,Đã ghi mẫu 2 fps,"159.0, 159.5, 160.0, 160.5",
+D073,HM129,Crusher,161.0,163.0,ngồi ngai rồi đứng bật dậy dang tay,logged,Chờ dựng,handoff/source/overview/324.png,Đã ghi mẫu 2 fps,"161.0, 161.5, 162.0, 162.5",
+D074,HM130,Bố,163.0,165.0,giơ bảng cũ,logged,Chờ dựng,handoff/source/overview/328.png,Đã ghi mẫu 2 fps,"163.0, 163.5, 164.0",
+D075,HM131,Bố trẻ,165.0,166.0,hồi tưởng giơ bảng ở công viên,logged,Bổ sung ảnh,handoff/source/overview/331.png,Đã ghi mẫu 2 fps,165.0,
+D076,HM132,Crusher,166.0,167.0,ngửa người cười,logged,Chờ dựng,handoff/source/overview/333.png,Đã ghi mẫu 2 fps,"165.5, 166.0",
+D077,HM133,Bố,167.0,170.0,gồng hai tay,logged,Bổ sung ảnh,handoff/source/overview/337.png,Đã ghi mẫu 2 fps,167.0,
+D077,HM134,Crusher,167.0,170.0,bật khỏi ngai ôm ngực,logged,Chờ dựng,handoff/source/overview/337.png,Đã ghi mẫu 2 fps,"167.5, 168.0, 168.5, 169.0",
+D078,HM135,Môi trường,170.0,171.0,lâu đài rung,logged,Bổ sung ảnh,handoff/source/overview/341.png,Đã ghi mẫu 2 fps,170.0,
+D079,HM136,Crusher,171.0,175.0,quỳ giơ tay van xin rồi ôm mặt,logged,Bổ sung ảnh,handoff/source/overview/346.png,Đã ghi mẫu 2 fps,"171.0, 171.5, 172.0, 173.0, 174.0",
+D080,HM137,Mẹ trẻ,175.0,178.0,ngồi trên lưng lính quay nhìn bố,logged,Chờ dựng,handoff/source/overview/353.png,Đã ghi mẫu 2 fps,"175.0, 176.0, 176.5, 177.5",
+D080,HM138,Lính,175.0,178.0,quỳ đỡ mẹ,logged,Bổ sung ảnh,handoff/source/overview/353.png,Đã ghi mẫu 2 fps,"175.0, 175.5, 176.0",
+D080,HM139,Bố,175.0,178.0,đứng đối diện,logged,Bổ sung ảnh,handoff/source/overview/353.png,Đã ghi mẫu 2 fps,"175.0, 175.5",
+D081,HM140,Bố,178.0,180.0,giơ bảng tiết lộ thân phận,logged,Chờ dựng,handoff/source/overview/358.png,Đã ghi mẫu 2 fps,"178.0, 178.5, 179.0",
+D082,HM141,Mẹ trẻ,180.0,181.0,mỉm cười mắt tim,logged,Chờ dựng,handoff/source/overview/361.png,Đã ghi mẫu 2 fps,"179.5, 180.0, 180.5",
+D083,HM142,Bố,181.0,183.0,chìa tay,logged,Chờ dựng,handoff/source/overview/364.png,Đã ghi mẫu 2 fps,"181.0, 181.5, 182.0",
+D083,HM143,Mẹ trẻ,181.0,183.0,rời chỗ ngồi và nắm tay bố,logged,Bổ sung ảnh,handoff/source/overview/364.png,Đã ghi mẫu 2 fps,"181.0, 181.5, 182.0",
+D084,HM144,Bố,183.0,185.0,đi giữa hàng người,logged,Chờ dựng,handoff/source/overview/368.png,Đã ghi mẫu 2 fps,"182.5, 183.0, 183.5",
+D084,HM145,Khách,183.0,185.0,giơ tay mừng,logged,Bổ sung ảnh,handoff/source/overview/368.png,Đã ghi mẫu 2 fps,"183.0, 183.5, 184.0",
+D085,HM146,Ông ngoại,185.0,188.0,bắt tay vung tay đề nghị thưởng,logged,Bổ sung ảnh,handoff/source/overview/373.png,Đã ghi mẫu 2 fps,"185.0, 185.5, 186.5",
+D085,HM147,Bố,185.0,188.0,đứng nghe,logged,Bổ sung ảnh,handoff/source/overview/373.png,Đã ghi mẫu 2 fps,185.0,
+D086,HM148,Bố,188.0,190.0,giơ bảng xin hẹn hò,logged,Chờ dựng,handoff/source/overview/378.png,Đã ghi mẫu 2 fps,"188.0, 188.5, 189.0",
+D086,HM149,Khách,188.0,190.0,đứng khựng,logged,Chờ dựng,handoff/source/overview/378.png,Đã ghi mẫu 2 fps,"188.0, 189.5",
+D087,HM150,Ông ngoại,190.0,194.0,ngước lên rồi cau mày xua tay,logged,Chờ dựng,handoff/source/overview/384.png,Đã ghi mẫu 2 fps,"190.0, 191.5, 192.0, 193.0",
+D087,HM151,Bố,190.0,194.0,đứng nhìn xuống,logged,Chờ dựng,handoff/source/overview/384.png,Đã ghi mẫu 2 fps,"190.0, 191.0, 191.5",
+D087,HM152,Vệ sĩ,190.0,194.0,giữ hàng sau lưng,logged,Chờ dựng,handoff/source/overview/384.png,Đã ghi mẫu 2 fps,"190.0, 191.5, 192.5",
+D088,HM153,Mẹ trẻ,194.0,197.0,tiến vào giữa phân bua,logged,Chờ dựng,handoff/source/overview/391.png,Đã ghi mẫu 2 fps,"194.0, 194.5, 195.0, 196.5",
+D088,HM154,Ông ngoại,194.0,197.0,đối mặt con,logged,Chờ dựng,handoff/source/overview/391.png,Đã ghi mẫu 2 fps,"195.0, 196.0, 196.5",
+D088,HM155,Bố,194.0,197.0,đứng sau,logged,Chờ dựng,handoff/source/overview/391.png,Đã ghi mẫu 2 fps,"194.0, 195.0, 196.5",
+D089,HM156,Ông ngoại,197.0,200.0,chìa séc,logged,Chờ dựng,handoff/source/overview/397.png,Đã ghi mẫu 2 fps,"197.0, 197.5, 198.5, 199.5",
+D089,HM157,Mẹ trẻ,197.0,200.0,đứng giữa hai người,logged,Chờ dựng,handoff/source/overview/397.png,Đã ghi mẫu 2 fps,"198.0, 198.5, 199.0",
+D090,HM158,Bố,200.0,203.0,nhìn tờ séc rồi xé đôi,logged,Chờ dựng,handoff/source/overview/403.png,Đã ghi mẫu 2 fps,"200.5, 201.0, 201.5, 202.0",
+D090,HM159,Ông ngoại,200.0,203.0,đưa tay chờ,logged,Bổ sung ảnh,handoff/source/overview/403.png,Đã ghi mẫu 2 fps,"200.0, 201.5",
+D091,HM160,Ông ngoại,203.0,205.0,đỏ mặt nổi giận,logged,Chờ dựng,handoff/source/overview/408.png,Đã ghi mẫu 2 fps,"202.5, 203.0, 203.5, 204.0",
+D092,HM161,Băng nhóm,205.0,210.0,đi hàng dài đá cửa giày bật ra,logged,Bổ sung ảnh,handoff/source/overview/415.png,Đã ghi mẫu 2 fps,"205.0, 206.0, 207.0, 208.0, 209.0",
+D093,HM162,Bố,210.0,214.0,mở cửa tiếp tục ăn,logged,Chờ dựng,handoff/source/overview/424.png,Đã ghi mẫu 2 fps,"210.0, 211.5, 212.5, 213.0",
+D093,HM163,Băng nhóm,210.0,214.0,xông vào đấm,logged,Chờ dựng,handoff/source/overview/424.png,Đã ghi mẫu 2 fps,"210.5, 211.0, 212.0",
+D094,HM164,Bố,214.0,216.0,gồng tay,logged,Bổ sung ảnh,handoff/source/overview/430.png,Đã ghi mẫu 2 fps,214.0,
+D094,HM165,Băng nhóm,214.0,216.0,bay xuống sông,logged,Bổ sung ảnh,handoff/source/overview/430.png,Đã ghi mẫu 2 fps,"214.0, 214.5, 215.0",
+D095,HM166,Ông ngoại,216.0,217.0,ra lệnh tiếp viện,logged,Chờ dựng,handoff/source/overview/433.png,Đã ghi mẫu 2 fps,"216.0, 216.5",
+D096,HM167,Băng nhóm,217.0,220.0,đứng thành hàng rồi nằm nối nhau,logged,Chờ dựng,handoff/source/overview/437.png,Đã ghi mẫu 2 fps,"217.0, 217.5, 218.0, 219.5",
+D096,HM168,Bố,217.0,220.0,bước qua lưng họ,logged,Chờ dựng,handoff/source/overview/437.png,Đã ghi mẫu 2 fps,"218.0, 218.5, 219.0, 219.5",
+D097,HM169,Đô vật,220.0,223.0,giơ tay thách đấu,logged,Chờ dựng,handoff/source/overview/443.png,Đã ghi mẫu 2 fps,"220.0, 221.0, 222.0, 222.5",
+D097,HM170,Bố,220.0,223.0,khoanh tay rồi ôm đối thủ,logged,Chờ dựng,handoff/source/overview/443.png,Đã ghi mẫu 2 fps,"220.0, 221.0, 221.5, 222.5",
+D098,HM171,Đô vật,223.0,224.0,đứng bán hoa,logged,Chờ dựng,handoff/source/overview/447.png,Đã ghi mẫu 2 fps,"223.0, 223.5",
+D099,HM172,Bố,224.0,228.0,chụp lưới kéo căng rồi thả diều,logged,Chờ dựng,handoff/source/overview/452.png,Đã ghi mẫu 2 fps,"224.0, 225.0, 225.5, 226.0, 227.5",
+D100,HM173,Ông ngoại,228.0,232.0,tới tận cửa chỉ tay từ chối,logged,Chờ dựng,handoff/source/overview/460.png,Đã ghi mẫu 2 fps,"228.5, 229.5, 230.0, 230.5",
+D100,HM174,Bố,228.0,232.0,đứng trên bậc,logged,Chờ dựng,handoff/source/overview/460.png,Đã ghi mẫu 2 fps,"228.0, 229.0, 231.0, 231.5",
+D101,HM175,Mẹ trẻ,232.0,235.0,trèo khỏi cửa sổ đeo túi rồi gõ cửa,logged,Chờ dựng,handoff/source/overview/467.png,Đã ghi mẫu 2 fps,"232.0, 233.0, 233.5, 234.5, 235.0",
+D102,HM176,Bố,235.0,238.0,xuất hiện ở cửa gom chuối,logged,Chờ dựng,handoff/source/overview/473.png,Đã ghi mẫu 2 fps,"236.0, 236.5, 237.0, 237.5",
+D102,HM177,Mẹ trẻ,235.0,238.0,đứng đợi,logged,Chờ dựng,handoff/source/overview/473.png,Đã ghi mẫu 2 fps,"236.0, 236.5, 237.5",
+D103,HM178,Bố,238.0,239.0,chạy cùng mẹ,logged,Bổ sung ảnh,handoff/source/overview/477.png,Đã ghi mẫu 2 fps,238.0,
+D103,HM179,Mẹ trẻ,238.0,239.0,chạy sát bố,logged,Bổ sung ảnh,handoff/source/overview/477.png,Đã ghi mẫu 2 fps,238.0,
+D104,HM180,Ông ngoại,239.0,244.0,giận dữ gọi người,logged,Chờ dựng,handoff/source/overview/483.png,Đã ghi mẫu 2 fps,"239.0, 239.5, 240.0, 240.5",
+D104,HM181,Các nhóm,239.0,244.0,tập hợp thành hàng,logged,Chờ dựng,handoff/source/overview/483.png,Đã ghi mẫu 2 fps,"241.0, 241.5, 242.0, 242.5, 243.0",
+D105,HM182,Anh em khổng lồ,244.0,248.0,xếp hàng áp sát,logged,Chờ dựng,handoff/source/overview/492.png,Đã ghi mẫu 2 fps,"244.0, 244.5, 245.0, 246.0, 247.0",
+D105,HM183,Bố,244.0,248.0,kéo trói cả nhóm,logged,Chờ dựng,handoff/source/overview/492.png,Đã ghi mẫu 2 fps,"244.0, 245.0, 246.5, 247.0",
+D105,HM184,Mẹ trẻ,244.0,248.0,đứng cạnh,logged,Chờ dựng,handoff/source/overview/492.png,Đã ghi mẫu 2 fps,"243.5, 244.0, 244.5",
+D106,HM185,Người tay máy,248.0,251.0,đối mặt đưa hai tay ra,logged,Chờ dựng,handoff/source/overview/499.png,Đã ghi mẫu 2 fps,"248.0, 249.0, 249.5, 250.5",
+D106,HM186,Bố,248.0,251.0,bẻ hai cánh tay,logged,Chờ dựng,handoff/source/overview/499.png,Đã ghi mẫu 2 fps,"249.0, 250.0, 250.5",
+D106,HM187,Mẹ trẻ,248.0,251.0,đứng phía sau,logged,Chờ dựng,handoff/source/overview/499.png,Đã ghi mẫu 2 fps,"248.0, 249.0, 249.5",
+D107,HM188,Crusher,251.0,256.0,chạy tới cùng đồng bọn rồi bay về ngai,logged,Chờ dựng,handoff/source/overview/507.png,Đã ghi mẫu 2 fps,"251.0, 252.0, 252.5, 254.0, 255.0, 255.5",
+D107,HM189,Bố,251.0,256.0,ném đối thủ,logged,Chờ dựng,handoff/source/overview/507.png,Đã ghi mẫu 2 fps,"252.0, 253.5, 254.0",
+D108,HM190,Băng nhóm,256.0,258.0,bao vây,logged,Chờ dựng,handoff/source/overview/514.png,Đã ghi mẫu 2 fps,"256.0, 256.5",
+D108,HM191,Bố,256.0,258.0,vung tay đánh bật,logged,Chờ dựng,handoff/source/overview/514.png,Đã ghi mẫu 2 fps,"256.0, 257.0, 257.5",
+D109,HM192,Jax,258.0,260.0,kể tại bàn ăn,logged,Chờ dựng,handoff/source/overview/518.png,Đã ghi mẫu 2 fps,"258.0, 258.5, 259.5",
+D109,HM193,Bố,258.0,260.0,giơ tay,logged,Chờ dựng,handoff/source/overview/518.png,Đã ghi mẫu 2 fps,"259.0, 259.5",
+D110,HM194,Bố,260.0,262.0,dang tay che cho mẹ,logged,Chờ dựng,handoff/source/overview/522.png,Đã ghi mẫu 2 fps,"260.0, 260.5, 261.0",
+D110,HM195,Mẹ trẻ,260.0,262.0,nép sau lưng,logged,Bổ sung ảnh,handoff/source/overview/522.png,Đã ghi mẫu 2 fps,"260.0, 261.0",
+D111,HM196,Bố,262.0,264.0,giơ bảng cầu hôn trên đỉnh núi,logged,Chờ dựng,handoff/source/overview/526.png,Đã ghi mẫu 2 fps,"262.0, 262.5, 263.0, 263.5",
+D111,HM197,Mẹ trẻ,262.0,264.0,đứng đối diện,logged,Chờ dựng,handoff/source/overview/526.png,Đã ghi mẫu 2 fps,"261.5, 262.0, 264.0",
+D112,HM198,Mẹ trẻ,264.0,267.0,nhận lời rồi vung dép,logged,Chờ dựng,handoff/source/overview/531.png,Đã ghi mẫu 2 fps,"264.0, 264.5, 265.0, 265.5",
+D112,HM199,Bố,264.0,267.0,đón cú đánh,logged,Chờ dựng,handoff/source/overview/531.png,Đã ghi mẫu 2 fps,"264.5, 265.5, 266.0, 266.5",
+D113,HM200,Khỉ thầy,267.0,269.0,ăn bánh cưới,logged,Chờ dựng,handoff/source/overview/536.png,Đã ghi mẫu 2 fps,"267.0, 267.5, 268.0, 268.5",
+D113,HM201,Cặp đôi,267.0,269.0,đứng cạnh,logged,Chờ dựng,handoff/source/overview/536.png,Đã ghi mẫu 2 fps,"267.0, 267.5",
+D114,HM202,Bố,269.0,270.0,bế con,logged,Chờ dựng,handoff/source/overview/539.png,Đã ghi mẫu 2 fps,"269.0, 269.5",
+D114,HM203,Mẹ,269.0,270.0,ngồi trên giường,logged,Chờ dựng,handoff/source/overview/539.png,Đã ghi mẫu 2 fps,"269.0, 269.5",
+D115,HM204,Em trai,270.0,272.0,ngồi trên giường rồi giường đổ,logged,Chờ dựng,handoff/source/overview/542.png,Đã ghi mẫu 2 fps,"270.0, 270.5, 271.0",
+D115,HM205,Bố,270.0,272.0,đứng cạnh mẹ,logged,Bổ sung ảnh,handoff/source/overview/542.png,Đã ghi mẫu 2 fps,"270.0, 271.0",
+D116,HM206,Em bé,272.0,275.0,ngồi nhìn thẳng,logged,Chờ dựng,handoff/source/overview/547.png,Đã ghi mẫu 2 fps,"272.0, 272.5, 273.0, 273.5",
+D116,HM207,Bác sĩ,272.0,275.0,há miệng quay đi,logged,Bổ sung ảnh,handoff/source/overview/547.png,Đã ghi mẫu 2 fps,"274.0, 274.5",
+D117,HM208,Bố,275.0,278.0,nâng rồi hạ bảng kết chuyện,logged,Chờ dựng,handoff/source/overview/553.png,Đã ghi mẫu 2 fps,"275.0, 276.0, 276.5, 277.0, 277.5",
+D117,HM209,Cả nhà,275.0,278.0,ngồi nhìn,logged,Chờ dựng,handoff/source/overview/553.png,Đã ghi mẫu 2 fps,"275.0, 276.0",
+D118,HM210,Mẹ,278.0,279.0,lau mắt,logged,Chờ dựng,handoff/source/overview/557.png,Đã ghi mẫu 2 fps,"278.0, 278.5",
+D119,HM211,Em trai,279.0,280.0,ngừng ăn,logged,Chờ dựng,handoff/source/overview/559.png,Đã ghi mẫu 2 fps,"279.0, 279.5",
+D119,HM212,Jax,279.0,280.0,ngồi cạnh,logged,Chờ dựng,handoff/source/overview/559.png,Đã ghi mẫu 2 fps,"279.0, 279.5",
+D120,HM213,Môi trường,280.0,282.0,giữ cửa trong ba tiếng gõ,logged,Mốc cắt,handoff/source/overview/562.png,Đã ghi mẫu 2 fps,"280.0, 280.5, 281.0",
+D121,HM214,Bố,282.0,283.0,dừng nhai đột ngột,logged,Chờ dựng,handoff/source/overview/565.png,Đã ghi mẫu 2 fps,"282.0, 282.5",
+D122,HM215,Mẹ,283.0,284.0,đứng dậy hướng về cửa,logged,Bổ sung ảnh,handoff/source/overview/567.png,Đã ghi mẫu 2 fps,283.0,
+D123,HM216,Bố,284.0,288.0,ra mở cửa,logged,Bổ sung ảnh,handoff/source/overview/572.png,Đã ghi mẫu 2 fps,"284.0, 285.0, 285.5",
+D123,HM217,Ông ngoại,284.0,288.0,đứng một mình cười,logged,Chờ dựng,handoff/source/overview/572.png,Đã ghi mẫu 2 fps,"284.0, 285.0, 285.5, 286.5",
+D124,HM218,Hai con,288.0,289.0,há miệng sững sờ,logged,Bổ sung ảnh,handoff/source/overview/577.png,Đã ghi mẫu 2 fps,288.0,
+D125,HM219,Ông ngoại,289.0,290.0,cười chào con,logged,Chờ dựng,handoff/source/overview/579.png,Đã ghi mẫu 2 fps,"289.0, 289.5",
+D126,HM220,Mẹ,290.0,291.0,đứng há miệng cạnh bàn,logged,Chờ dựng,handoff/source/overview/581.png,Đã ghi mẫu 2 fps,"290.0, 290.5",
+D127,HM221,Ông ngoại,291.0,293.0,nhìn bố rồi nhìn qua vai,logged,Chờ dựng,handoff/source/overview/584.png,Đã ghi mẫu 2 fps,"291.5, 292.0",
+D127,HM222,Bố,291.0,293.0,đứng chặn cửa,logged,Chờ dựng,handoff/source/overview/584.png,Đã ghi mẫu 2 fps,"291.0, 291.5, 292.0",
+D128,HM223,Em bé,293.0,294.0,ngồi nhìn về cửa,logged,Chờ dựng,handoff/source/overview/587.png,Đã ghi mẫu 2 fps,"293.0, 293.5",
+D129,HM224,Bố,294.0,297.0,che miệng nhìn khách,logged,Chờ dựng,handoff/source/overview/591.png,Đã ghi mẫu 2 fps,"294.0, 295.0, 296.5",
+D129,HM225,Ông ngoại,294.0,297.0,tiến vào chỉ về phía cháu,logged,Chờ dựng,handoff/source/overview/591.png,Đã ghi mẫu 2 fps,"294.5, 295.0, 295.5, 296.5",
+D130,HM226,Em bé,297.0,299.0,nhìn thẳng cười,logged,Chờ dựng,handoff/source/overview/596.png,Đã ghi mẫu 2 fps,"297.0, 297.5, 298.0, 298.5",
+D131,HM227,Mẹ,299.0,301.0,bước chắn trước con nâng dép,logged,Chờ dựng,handoff/source/overview/600.png,Đã ghi mẫu 2 fps,"299.0, 299.5, 300.0, 300.5",
+D131,HM228,Em bé,299.0,301.0,ngồi phía sau,logged,Chờ dựng,handoff/source/overview/600.png,Đã ghi mẫu 2 fps,"299.0, 300.0, 300.5",
+D132,HM229,Ông ngoại,301.0,304.0,cười đáp giơ dép vàng,logged,Chờ dựng,handoff/source/overview/605.png,Đã ghi mẫu 2 fps,"301.0, 301.5, 302.0, 303.0",
+D132,HM230,Bố,301.0,304.0,đứng sau,logged,Chờ dựng,handoff/source/overview/605.png,Đã ghi mẫu 2 fps,"301.0, 302.5, 303.0",
+D133,HM231,Mẹ,304.0,305.0,nghiêng sang thì thầm,logged,Chờ dựng,handoff/source/overview/609.png,Đã ghi mẫu 2 fps,"304.0, 304.5",
+D133,HM232,Jax,304.0,305.0,quay sang nghe,logged,Chờ dựng,handoff/source/overview/609.png,Đã ghi mẫu 2 fps,"304.0, 304.5, 305.0",
+D134,HM233,Em bé,305.0,308.0,giơ tất,logged,Bổ sung ảnh,handoff/source/overview/613.png,Đã ghi mẫu 2 fps,"305.0, 306.0, 307.0, 307.5",
+D134,HM234,Jax,305.0,308.0,cúi tránh,logged,Chờ dựng,handoff/source/overview/613.png,Đã ghi mẫu 2 fps,"305.5, 306.0, 306.5",
+D135,HM235,Ba thế hệ,308.0,310.0,giữ thế đối đầu giơ tay,logged,Chờ dựng,handoff/source/overview/618.png,Đã ghi mẫu 2 fps,"308.0, 309.0, 309.5",
+D135,HM236,Bố,308.0,310.0,lùi ra xa,logged,Chờ dựng,handoff/source/overview/618.png,Đã ghi mẫu 2 fps,"308.0, 308.5, 309.5",
+D136,HM237,Bố,310.0,313.0,lùi chậm giơ bảng không tham gia,logged,Chờ dựng,handoff/source/overview/623.png,Đã ghi mẫu 2 fps,"310.0, 310.5, 311.0, 311.5, 312.0",
+D137,HM238,Jax,313.0,314.517,nhìn thẳng giơ tay kết chuyện,logged,Chờ dựng,handoff/source/overview/628.png,Đã ghi mẫu 2 fps,"312.5, 313.0, 314.0, 314.5",
+D137,HM239,Gia đình,313.0,314.517,giữ thế đối đầu,logged,Chờ dựng,handoff/source/overview/628.png,Đã ghi mẫu 2 fps,"313.0, 313.5, 314.5",
+D001,HM003-A,Tóc nâu áo trắng,0.0,2.0,"Đứng bên trái trước cửa, tay chếch ra.",logged,Bổ sung ảnh,handoff/source/overview/000.png,Đã ghi mẫu 2 fps,"0.0, 1.5",HM003
+D001,HM003-B,Áo ca rô xanh,1.5,3.0,"Đứng gần chân bố, ngả người ra sau.",logged,Chờ dựng,handoff/source/overview/003.png,Đã ghi mẫu 2 fps,"1.5, 2.5",HM003
+D001,HM003-C,Hai người nền,0.0,3.0,"Đứng sát nhà xanh, áo vàng và áo nhạt hiện ở hai bên.",logged,Bổ sung ảnh,handoff/source/overview/000.png,Đã ghi mẫu 2 fps,"0.0, 2.5",HM003
+D002,HM004-A,Người áo xanh,3.0,4.0,"Đứng thấp phía trước, giữ hướng khi bảng nâng.",logged,Bổ sung ảnh,handoff/source/overview/006.png,Đã ghi mẫu 2 fps,"3.0, 3.5",HM004
+D002,HM004-B,Hai người nền,3.0,4.0,"Đứng cạnh cửa bên phải, làm mốc chiều cao.",logged,Bổ sung ảnh,handoff/source/overview/006.png,Đã ghi mẫu 2 fps,"3.0, 3.5",HM004
+D004,HM006-A,Người áo đen,6.5,7.5,"Ngồi mép trái cạnh đèn, giữ yên trong lúc bố giật mình.",logged,Bổ sung ảnh,handoff/source/overview/013.png,Đã ghi mẫu 2 fps,"6.5, 7.0",HM006
+D005,HM008-A,Người áo đen,8.0,9.0,"Ngồi sát mép trái, chỉ lộ nửa người.",logged,Bổ sung ảnh,handoff/source/overview/016.png,Đã ghi mẫu 2 fps,"8.0, 8.5",HM008
+D006,HM009-A,Con bên trái,9.0,10.0,"Đứng thấp hơn, tay hạ sát thân.",logged,Chờ dựng,handoff/source/overview/018.png,Đã ghi mẫu 2 fps,"9.0, 9.5",HM009
+D006,HM009-B,Con bên phải,9.0,10.0,"Đứng cao hơn, đầu ngay dưới dấu hỏi.",logged,Chờ dựng,handoff/source/overview/018.png,Đã ghi mẫu 2 fps,"9.0, 9.5",HM009
+D015,HM034-A,Người ô xanh,23.0,24.5,"Áo vàng dừng bên trái, sát cán ô.",logged,Bổ sung ảnh,handoff/source/overview/046.png,Đã ghi mẫu 2 fps,"23.0, 24.0",HM034
+D015,HM034-B,Người ô đỏ,23.0,24.0,"Áo trắng lướt qua sát bố, mái ô cắt ngang vai.",logged,Bổ sung ảnh,handoff/source/overview/046.png,Đã ghi mẫu 2 fps,"23.0, 23.5",HM034
+D015,HM034-C,Người ô đen,23.5,24.5,"Áo xanh phía sau, đi giữa hai ô sáng.",logged,Bổ sung ảnh,handoff/source/overview/047.png,Đã ghi mẫu 2 fps,"23.5, 24.0",HM034
+D018,HM038-A,Mũ đỏ,29.0,30.5,"Gập cánh tay ở sát ngực, đứng gần nhất.",logged,Chờ dựng,handoff/source/overview/058.png,Đã ghi mẫu 2 fps,"29.0, 30.0",HM038
+D018,HM038-B,Tóc nâu áo đỏ,29.0,30.5,"Đứng sau mũ đỏ, cánh tay đưa về trước.",logged,Chờ dựng,handoff/source/overview/058.png,Đã ghi mẫu 2 fps,"29.0, 30.0",HM038
+D019,HM040-A,Mũ đỏ,31.0,32.0,"Đầu cao hơn nhóm rồi hạ, hai tay dang khi nhảy.",logged,Chờ dựng,handoff/source/overview/062.png,Đã ghi mẫu 2 fps,"31.0, 31.5",HM040
+D019,HM040-B,Tóc nâu,31.0,32.0,"Đứng trái, tay đưa ngang giữ một đầu.",logged,Bổ sung ảnh,handoff/source/overview/062.png,Đã ghi mẫu 2 fps,"31.0, 31.5",HM040
+D019,HM040-C,Áo đen,31.0,32.0,"Đứng phải, nghiêng người giữ đầu kia.",logged,Chờ dựng,handoff/source/overview/062.png,Đã ghi mẫu 2 fps,"31.0, 31.5",HM040
+D019,HM040-D,Áo xanh,31.0,32.0,Ở rìa trái xa nhóm.,logged,Chờ dựng,handoff/source/overview/062.png,Đã ghi mẫu 2 fps,"31.0, 31.5",HM040
+D024,HM047-A,Vệ sĩ trái,41.0,43.0,"Chạy lên phía trái vai mẹ, tay chéo ngực.",logged,Chờ dựng,handoff/source/overview/082.png,Đã ghi mẫu 2 fps,"41.0, 42.0, 42.5",HM047
+D024,HM047-B,Vệ sĩ phải,41.5,43.0,"Vào trễ từ phải khung, dừng lùi sau vai mẹ.",logged,Chờ dựng,handoff/source/overview/083.png,Đã ghi mẫu 2 fps,"41.5, 42.0, 42.5",HM047
+D027,HM051-A,Áo vàng,47.0,47.5,"Tay sát đầu, đứng bên phải dưới cây.",logged,Bổ sung ảnh,handoff/source/overview/094.png,Đã ghi mẫu 2 fps,47.0,HM051
+D028,HM054-A,Tóc nâu áo đỏ,49.0,50.0,Tay gập chéo trước người bên phải.,logged,Chờ dựng,handoff/source/overview/098.png,Đã ghi mẫu 2 fps,"49.0, 49.5",HM054
+D028,HM054-B,Áo đen,49.0,50.0,Đứng lệch sau vai trái mũ đỏ.,logged,Bổ sung ảnh,handoff/source/overview/098.png,Đã ghi mẫu 2 fps,"49.0, 49.5",HM054
+D028,HM054-C,Mẹ trẻ,48.0,49.5,"Đứng sau đứa trẻ, chưa can thiệp.",logged,Bổ sung ảnh,handoff/source/overview/096.png,Đã ghi mẫu 2 fps,"48.0, 49.0",HM054
+D029,HM056-A,Mẹ trẻ,51.0,53.0,"Đứng trước cổng, nhích gần máy rồi chuyển sang đối mặt.",logged,Chờ dựng,handoff/source/overview/102.png,Đã ghi mẫu 2 fps,"51.0, 52.0, 52.5",HM056
+D030,HM058-A,Đứa trẻ,53.0,54.0,"Ngồi thấp bên phải, không rời tầm nhìn.",logged,Chờ dựng,handoff/source/overview/106.png,Đã ghi mẫu 2 fps,"53.0, 53.5",HM058
+D030,HM058-B,Bạn áo đen,54.0,55.0,"Đứng sau vai mẹ, sát hàng rào.",logged,Bổ sung ảnh,handoff/source/overview/108.png,Đã ghi mẫu 2 fps,"54.0, 54.5",HM058
+D031,HM060-A,Người áo trắng,55.0,56.0,"Hai tay ôm đầu, đứng ngoài rìa phải.",logged,Chờ dựng,handoff/source/overview/110.png,Đã ghi mẫu 2 fps,"55.0, 55.5",HM060
+D031,HM060-B,Bạn áo đỏ,55.0,56.0,"Ngả ra sau, hai tay bật lên mặt.",logged,Chờ dựng,handoff/source/overview/110.png,Đã ghi mẫu 2 fps,"55.0, 55.5",HM060
+D032,HM061-A,Áo đen,57.5,58.5,"Chạy chếch trái, tay nâng gần đầu.",logged,Chờ dựng,handoff/source/overview/115.png,Đã ghi mẫu 2 fps,"57.5, 58.0",HM061
+D032,HM061-B,Áo đỏ,57.5,58.5,"Tóc nâu, chân tách bước, tay ôm đầu.",logged,Chờ dựng,handoff/source/overview/115.png,Đã ghi mẫu 2 fps,"57.5, 58.0",HM061
+D036,HM068-A,Con trái,64.0,65.0,"Ngả ra sau, tay lên khỏi mặt bàn.",logged,Chờ dựng,handoff/source/overview/128.png,Đã ghi mẫu 2 fps,"64.0, 64.5",HM068
+D036,HM068-B,Con phải,64.0,65.0,"Khuỷu lên sát mặt, thân nghiêng.",logged,Bổ sung ảnh,handoff/source/overview/128.png,Đã ghi mẫu 2 fps,"64.0, 64.5",HM068
+D036,HM068-C,Mẹ,64.0,65.0,"Ngồi ghế phải, gần như đứng hình.",logged,Chờ dựng,handoff/source/overview/128.png,Đã ghi mẫu 2 fps,"64.0, 64.5",HM068
+D037,HM069-A,Người đi đường,66.5,68.5,Các dáng thấp rải trên đường cạnh cổng.,logged,Chờ dựng,handoff/source/overview/133.png,Đã ghi mẫu 2 fps,"66.5, 68.0",HM069
+D040,HM074-A,Tóc nâu,77.5,78.5,Tay nâng gần tai bên trái.,logged,Bổ sung ảnh,handoff/source/overview/155.png,Đã ghi mẫu 2 fps,"77.5, 78.0",HM074
+D040,HM074-B,Tóc đen,77.5,78.5,"Hai khuỷu chìa ra hai phía, tay ôm đầu.",logged,Bổ sung ảnh,handoff/source/overview/155.png,Đã ghi mẫu 2 fps,"77.5, 78.0",HM074
+D041,HM078-A,Lính trái,81.0,82.5,Áo đen đưa tay ngang trước cửa.,logged,Chờ dựng,handoff/source/overview/162.png,Đã ghi mẫu 2 fps,"81.0, 82.0",HM078
+D041,HM078-B,Lính phải,81.0,82.5,"Áo đen đứng sát vai mẹ, lọt sau Crusher.",logged,Chờ dựng,handoff/source/overview/162.png,Đã ghi mẫu 2 fps,"81.0, 82.0",HM078
+D043,HM081-A,Người trong thùng,87.0,87.5,"Nhiều đầu ngang miệng hộp, chưa tách được từng vai.",logged,Bổ sung ảnh,handoff/source/overview/174.png,Đã ghi mẫu 2 fps,87.0,HM081
+D062,HM109-A,Con trái,133.0,134.5,"Tay kê gần cằm, ngửa ra sau.",logged,Chờ dựng,handoff/source/overview/266.png,Đã ghi mẫu 2 fps,"133.0, 134.0",HM109
+D062,HM109-B,Con phải,133.0,134.5,"Tì ngang bàn, giữ vai thấp.",logged,Chờ dựng,handoff/source/overview/266.png,Đã ghi mẫu 2 fps,"133.0, 134.0",HM109
+D068,HM121-A,Khỉ thầy,143.5,145.0,Đứng sau lưng trò bên trái.,logged,Chờ dựng,handoff/source/overview/287.png,Đã ghi mẫu 2 fps,"143.5, 144.5",HM121
+D080,HM139-A,Crusher,175.0,176.5,Quỳ sâu bên phải khung sau lưng nhóm.,logged,Chờ dựng,handoff/source/overview/350.png,Đã ghi mẫu 2 fps,"175.0, 176.0",HM139
+D081,HM140-A,Mẹ trẻ,178.0,179.0,"Ngồi đối diện phía trái, vẫn cao hơn những lính đỡ.",logged,Chờ dựng,handoff/source/overview/356.png,Đã ghi mẫu 2 fps,"178.0, 178.5",HM140
+D083,HM143-A,Lính đỡ mẹ,181.0,182.5,"Giữ chồng ngang cạnh ghế, không bật dậy.",logged,Chờ dựng,handoff/source/overview/362.png,Đã ghi mẫu 2 fps,"181.0, 182.0",HM143
+D084,HM145-A,Vệ sĩ trái,183.0,184.5,"Tay dựng chéo, đứng ngang hàng.",logged,Chờ dựng,handoff/source/overview/366.png,Đã ghi mẫu 2 fps,"183.0, 184.0",HM145
+D084,HM145-B,Vệ sĩ phải,183.0,184.5,"Tay mở sát vai người kế bên, chừa lối.",logged,Chờ dựng,handoff/source/overview/366.png,Đã ghi mẫu 2 fps,"183.0, 184.0",HM145
+D085,HM147-A,Vệ sĩ,185.5,187.0,Các tay vẫn giơ sau lưng ông khi tiền rơi.,logged,Chờ dựng,handoff/source/overview/371.png,Đã ghi mẫu 2 fps,"185.5, 186.5",HM147
+D086,HM149-A,Người kính xanh,189.5,190.0,"Hai tay co lên sát tai, đầu ngửa.",logged,Bổ sung ảnh,handoff/source/overview/379.png,Đã ghi mẫu 2 fps,189.5,HM149
+D087,HM152-A,Mẹ trẻ,190.0,191.0,Đã đứng giữa ở hậu cảnh trước khi lên tiếng.,logged,Bổ sung ảnh,handoff/source/overview/380.png,Đã ghi mẫu 2 fps,"190.0, 190.5",HM152
+D089,HM157-A,Bố,198.0,199.5,"Giữ vai bên trái, tay chưa với tới.",logged,Bổ sung ảnh,handoff/source/overview/396.png,Đã ghi mẫu 2 fps,"198.0, 199.0",HM157
+D090,HM159-A,Mẹ trẻ,201.5,202.5,Đứng cạnh tay bố giữa hai vệ sĩ.,logged,Chờ dựng,handoff/source/overview/403.png,Đã ghi mẫu 2 fps,"201.5, 202.0",HM159
+D092,HM161-A,Người dẫn đầu,207.0,209.0,"Đứng trên cùng, một chân duỗi cao trong cú cận.",logged,Bổ sung ảnh,handoff/source/overview/414.png,Đã ghi mẫu 2 fps,"207.0, 208.0, 208.5",HM161
+D092,HM161-B,Nhóm sau,206.5,210.0,"Chen dưới bậc, giữ hàng khi người trước đá.",logged,Chờ dựng,handoff/source/overview/413.png,Đã ghi mẫu 2 fps,"206.5, 208.5, 209.5",HM161
+D104,HM181-A,Nhóm đội mũ,241.0,242.0,"Mũ rộng vành, đứng xen kẽ áo đen.",logged,Chờ dựng,handoff/source/overview/482.png,Đã ghi mẫu 2 fps,"241.0, 241.5",HM181
+D104,HM181-B,Vệ sĩ,241.5,242.5,"Vai sát nhau, cà vạt sáng, tay xuôi.",logged,Chờ dựng,handoff/source/overview/483.png,Đã ghi mẫu 2 fps,"241.5, 242.0",HM181
+D104,HM181-C,Nhóm đầu trọc,242.5,243.5,"Nhiều hàng sâu, đầu nhấp khác độ cao.",logged,Chờ dựng,handoff/source/overview/485.png,Đã ghi mẫu 2 fps,"242.5, 243.0",HM181
+D107,HM189-A,Lính theo sau,252.5,254.0,Giữ hàng ngang làm nền lúc trùm bị nhấc lên.,logged,Chờ dựng,handoff/source/overview/505.png,Đã ghi mẫu 2 fps,"252.5, 253.0, 253.5",HM189
+D107,HM189-B,Mẹ trẻ,253.5,254.0,Tóc trắng và áo hồng cạnh chuối dưới cánh tay ném.,logged,Bổ sung ảnh,handoff/source/overview/507.png,Đã ghi mẫu 2 fps,253.5,HM189
+D109,HM193-A,Em trai,258.0,260.0,Một tay nâng chuối sát miệng rồi ngả người khi bố đứng lên.,logged,Chờ dựng,handoff/source/overview/516.png,Đã ghi mẫu 2 fps,"258.0, 258.5, 259.5",HM193
+D109,HM193-B,Mẹ,258.5,260.0,"Tóc trắng mép phải, giữ vai thấp.",logged,Chờ dựng,handoff/source/overview/517.png,Đã ghi mẫu 2 fps,"258.5, 259.5",HM193
+D110,HM195-A,Người áo đen,260.5,261.5,"Cánh tay hướng vào, thân bị đẩy khỏi mép trái.",logged,Chờ dựng,handoff/source/overview/521.png,Đã ghi mẫu 2 fps,"260.5, 261.0",HM195
+D113,HM201-A,Bố,267.0,268.0,"Đứng giữa bánh và cô dâu, tay xuôi.",logged,Chờ dựng,handoff/source/overview/534.png,Đã ghi mẫu 2 fps,"267.0, 267.5",HM201
+D113,HM201-B,Mẹ,267.0,268.0,"Đứng trong váy sáng bên phải, giữ vị trí.",logged,Chờ dựng,handoff/source/overview/534.png,Đã ghi mẫu 2 fps,"267.0, 267.5",HM201
+D114,HM203-A,Trẻ áo xanh,269.0,270.0,Ngồi trên cánh tay bố sát vai mẹ.,logged,Chờ dựng,handoff/source/overview/538.png,Đã ghi mẫu 2 fps,"269.0, 269.5",HM203
+D115,HM205-A,Mẹ,270.0,271.5,"Ngồi sau áo vàng, thân đổi độ cao khi giường nghiêng.",logged,Chờ dựng,handoff/source/overview/540.png,Đã ghi mẫu 2 fps,"270.0, 271.0",HM205
+D115,HM205-B,Trẻ áo xanh,270.5,271.5,"Ở cao bên tay bố, không rơi theo.",logged,Bổ sung ảnh,handoff/source/overview/541.png,Đã ghi mẫu 2 fps,"270.5, 271.0",HM205
+D116,HM207-A,Mẹ,272.0,274.0,"Tóc bạc sau vai bé, thân làm điểm tựa.",logged,Chờ dựng,handoff/source/overview/544.png,Đã ghi mẫu 2 fps,"272.0, 273.0, 273.5",HM207
+D116,HM207-B,Trẻ áo xanh,273.0,274.0,"Cắt mép trái, gần hơn khi máy tiến.",logged,Chờ dựng,handoff/source/overview/546.png,Đã ghi mẫu 2 fps,"273.0, 273.5",HM207
+D117,HM209-A,Mẹ,275.0,276.5,"Ngồi bên phải, tóc sáng chiếm lưng ghế.",logged,Chờ dựng,handoff/source/overview/550.png,Đã ghi mẫu 2 fps,"275.0, 276.0",HM209
+D117,HM209-B,Em trai,275.0,277.5,"Giữ tay ngay miệng, ngồi sát bố.",logged,Bổ sung ảnh,handoff/source/overview/550.png,Đã ghi mẫu 2 fps,"275.0, 276.0, 277.0",HM209
+D117,HM209-C,Jax,275.0,276.5,Tay mở hai bên ở phía bên kia bàn.,logged,Chờ dựng,handoff/source/overview/550.png,Đã ghi mẫu 2 fps,"275.0, 276.0",HM209
+D119,HM212-A,Bố,279.0,280.0,Tay và một phần ngực sát nải chuối ở mép trái.,logged,Bổ sung ảnh,handoff/source/overview/558.png,Đã ghi mẫu 2 fps,"279.0, 279.5",HM212
+D121,HM214-A,Em trai,282.0,282.5,Tay và chuối còn ở mép phải.,logged,Bổ sung ảnh,handoff/source/overview/564.png,Đã ghi mẫu 2 fps,282.0,HM214
+D122,HM215-A,Em bé,283.0,283.5,"Đầu tóc trắng lộ giữa ghế và tủ, thân khuất.",logged,Bổ sung ảnh,handoff/source/overview/566.png,Đã ghi mẫu 2 fps,283.0,HM215
+D124,HM218-A,Em trai,288.0,288.5,"Bên trái, tay ngừng trước ngực.",logged,Bổ sung ảnh,handoff/source/overview/576.png,Đã ghi mẫu 2 fps,288.0,HM218
+D124,HM218-B,Jax,288.0,288.5,"Ngồi cao bên phải, hai tay dang.",logged,Bổ sung ảnh,handoff/source/overview/576.png,Đã ghi mẫu 2 fps,288.0,HM218
+D124,HM218-C,Em bé,288.0,288.5,Thấp ở sát ghế bên phải Jax.,logged,Bổ sung ảnh,handoff/source/overview/576.png,Đã ghi mẫu 2 fps,288.0,HM218
+D126,HM220-A,Jax,290.0,291.0,"Quay nửa mặt về mẹ ở mép phải, vẫn ngồi.",logged,Chờ dựng,handoff/source/overview/580.png,Đã ghi mẫu 2 fps,"290.0, 290.5",HM220
+D128,HM223-A,Mẹ,293.0,294.0,"Tóc dài chiếm tiền cảnh trái, khuất nửa bàn.",logged,Bổ sung ảnh,handoff/source/overview/586.png,Đã ghi mẫu 2 fps,"293.0, 293.5",HM223
+D129,HM225-A,Mẹ,295.0,297.0,"Ngồi gần phía bé, chưa đứng chắn.",logged,Bổ sung ảnh,handoff/source/overview/590.png,Đã ghi mẫu 2 fps,"295.0, 296.5",HM225
+D133,HM232-A,Em bé,304.5,305.5,"Thấy qua vai mẹ, cánh tay đen tách khỏi ghế.",logged,Chờ dựng,handoff/source/overview/609.png,Đã ghi mẫu 2 fps,"304.5, 305.0",HM232
+D134,HM234-A,Mẹ,306.0,307.5,"Đứng trước ghế, dép xanh vẫn dựng ở tay.",logged,Chờ dựng,handoff/source/overview/612.png,Đã ghi mẫu 2 fps,"306.0, 307.0",HM234
+D135,HM235-A,Ông ngoại,308.0,309.5,"Giữ dép vàng trên vai, đứng phía cửa.",logged,Chờ dựng,handoff/source/overview/616.png,Đã ghi mẫu 2 fps,"308.0, 309.0",HM235
+D135,HM235-B,Mẹ,308.0,309.5,"Dép xanh trên đầu, tay chếch về trước.",logged,Chờ dựng,handoff/source/overview/616.png,Đã ghi mẫu 2 fps,"308.0, 309.0",HM235
+D135,HM235-C,Em bé,308.5,310.0,"Giơ tất sát vai mẹ, ngồi sau cùng.",logged,Bổ sung ảnh,handoff/source/overview/617.png,Đã ghi mẫu 2 fps,"308.5, 309.5",HM235
+D135,HM235-D,Jax,308.0,309.5,"Tóc đen thấp ở giữa, tạo đường nhìn thông giữa hai phía.",logged,Bổ sung ảnh,handoff/source/overview/616.png,Đã ghi mẫu 2 fps,"308.0, 309.0",HM235
+D137,HM239-A,Bố,313.5,314.517,Giữ bảng cao phía trái cửa.,logged,Chờ dựng,handoff/source/overview/627.png,Đã ghi mẫu 2 fps,"313.5, 314.5",HM239
+D137,HM239-B,Ông ngoại,313.5,314.517,"Đứng phía dưới bảng, tay còn giơ.",logged,Bổ sung ảnh,handoff/source/overview/627.png,Đã ghi mẫu 2 fps,"313.5, 314.5",HM239
+D137,HM239-C,Mẹ,313.5,314.517,Giữ dép xanh trên vai Jax.,logged,Chờ dựng,handoff/source/overview/627.png,Đã ghi mẫu 2 fps,"313.5, 314.5",HM239
+D137,HM239-D,Em bé,313.5,314.517,Giữ tay và tất cao nhất ở mép phải.,logged,Bổ sung ảnh,handoff/source/overview/627.png,Đã ghi mẫu 2 fps,"313.5, 314.5",HM239

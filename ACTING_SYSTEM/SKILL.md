@@ -8,3 +8,9 @@
 Ghi source và window [giây vào, giây ra] trong plan. Cổng đối chiếu lại toàn bộ ID của khoảng này kể cả khi mất cả vai trong cast lẫn actors. Danh mục cũ của phim Puppet nằm ở PILOT.json. Nếu dùng vai hoặc cảnh khác, mô tả adaptation. Chạy python3 ACTING_SYSTEM/test_gate.py để kiểm tra các lỗi mẫu.
 
 Đọc VISUAL_REVIEW/SKILL.md từ gốc kho trước khi dựng. Chạy cổng preview trước ảnh chốt, render trước phim dài và deliver sau khi xem bản ghép. Lưu lỗi mới cùng ảnh minh họa.
+
+## Tra cứu tư thế nguồn
+
+Tạo bản tra cứu tự chứa bằng `python3 ACTING_SYSTEM/study.py ../JAX-Acting.html`. Dùng mã HM, tên vai hoặc từ khóa không dấu. Trong mỗi mục, chọn ảnh để xem đúng mốc rồi mở các vai cùng cú máy hoặc biến thể liên quan. Mã có hậu tố là vai tách thêm trong cùng cụm. Trường related chỉ về mục liên quan, có thể là vai đứng cạnh. Giữ cả hai khi dựng.
+
+Mốc time của các mục gốc là ranh giới cũ của hàng đợi. Mẫu sát cú cắt có thể nằm ở cụm liền kề, được đánh dấu * và lưu trong boundary_samples. Mốc của vai tách thêm chỉ khoanh vùng mẫu nhìn thấy. Các trường pose, gaze, face mô tả ảnh. timing là gợi ý về dụng ý và nhịp hài. Không lấy kịch bản hoặc lời tự động làm chứng cứ về cử chỉ bị che. Giữ trạng thái logged tới khi dựng, kể cả mục có tư thế nguồn. Với vai bị khuất hoặc thiếu mẫu, ưu tiên bổ sung từ đúng đoạn ngắn có liên quan.
