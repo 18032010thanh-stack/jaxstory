@@ -1,6 +1,6 @@
-## Điểm dừng của chủ dự án
+## Tiến độ Face V2
 
-Dừng sau phần kiểm tra hình ảnh. Chỉ tiếp tục phần dưới khi chủ dự án yêu cầu làm tiếp. Lượt thử Face V2 đã hủy lúc còn xếp hàng. Chưa render phim V2. Demo chỉ dùng kênh misc_fx trong textures/Misc của MrXen0, giữ rig bố. Không ghép thêm các bộ mắt, mày và miệng rời.
+Chủ dự án đã yêu cầu tiếp tục. Đang thử ảnh chốt Face V2. Chưa render phim V2. Demo chỉ dùng kênh misc_fx trong textures/Misc của MrXen0, giữ rig bố. Không ghép thêm các bộ mắt, mày và miệng rời.
 Khi tiếp tục, đọc VISUAL_REVIEW/SKILL.md và ACTING_SYSTEM/SKILL.md. Dùng lab/v2/plan.json và workflow face-v2.yml. Đẩy thay đổi lab/v2/request.txt với giá trị preview để lấy ảnh chốt. Chỉ dùng render khi đã xem cặp ảnh, ghi biên bản và qua hai cổng. Xem bản ghép, chạy deliver trước khi gửi. Bản V1 giữ riêng.
 
 # JAX Storytime · bàn giao diễn xuất Face V2
