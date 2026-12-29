@@ -11,7 +11,7 @@ args = sys.argv[sys.argv.index("--") + 1 :]
 small = args[0] == "check"
 if small:
     args = args[1:]
-s.cycles.samples = 3 if small else 16
+s.cycles.samples = 3 if small else 10
 s.cycles.use_denoising = not small
 s.cycles.max_bounces = 2 if small else 4
 for n in args:
