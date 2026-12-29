@@ -20,3 +20,8 @@ Mốc time của các mục gốc là ranh giới cũ của hàng đợi. Mẫu 
 - Ưu tiên động tác thường dùng. Tra theo thứ tự tái dùng → biến thể → tạo mới. Với một nhóm động tác gần nhau, học một lần từ mẫu rõ nhất. Các lần còn lại chỉ cần giữ ID, mốc và điểm khác.
 - Ghi ngắn người diễn muốn gì, khán giả cần hiểu gì và một cách biến tấu cho JAX. Không lấy độ giống từng khung làm thước đo.
 - Chọn ít ảnh đại diện ngay từ đầu, một cặp cho mỗi ý cần kiểm tra. Xem bản ghép một lượt. Nếu hiểu hướng nhìn, ý và nhịp thì dừng. Chỉ thử lại phần khiến người xem hiểu sai. Không dựng riêng những vai đã có trong cùng một góc chỉ để so thêm.
+
+
+## Khi đã học xong video nguồn
+
+Với phim mới và các lần sửa diễn xuất, dùng những gì đã ghi trong thư viện. Tự xác định nhân vật vừa thấy hoặc nghe gì, muốn gì và người xem cần nhận ra điều gì. Chọn nhịp hành động cho tình huống mới. Theo chỉ dẫn của chủ dự án, chỉ xem hình của bản đang dựng. Đặt hai tư thế trong cùng cảnh mới cạnh nhau để duyệt hướng nhìn và phản ứng theo VISUAL_REVIEW. Chỉ mở lại phim cũ hoặc làm clip đối chiếu với phim cũ khi chủ dự án yêu cầu rõ.

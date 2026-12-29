@@ -154,5 +154,39 @@
     "render_run": 52631108285,
     "playback": "Kiểm tra các mốc trên bản ghép và tiếng Anh. Cú sủa ở 29,33 giây khớp miệng bố, ô bánh trống đọc rõ, đoạn cuối có nhịp dừng. Chó là mẫu tĩnh, đổi vị trí bằng cắt cảnh. Còn giữ dáng lâu ở đầu và chuyển mặt theo nấc.",
     "video_sha256": "68af773f81815311a4f975078aedf476c5e2a820eb6cf5cb7e32a7253f5d0889"
+  },
+  {
+    "plan": "en04",
+    "folder": "VISUAL_REVIEW/COMPARISONS/EN04-reactions",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "pass",
+    "run": 52633040937,
+    "evidence": "cf43b60d1b0b0d6c30750ebd8482b5e5a2d55028ef3dda1142d0ab1abf3986ed",
+    "notes": {
+      "C01-027": "Máy khép dần vào chó, mõm và cả hai mắt nằm trong khuôn.",
+      "C02-066": "Máy dịch dọc khay, vẫn đếm được ba hàng bốn chiếc.",
+      "C03-112": "Jax nhìn bố chờ trả lời. Bố gật xuống sau khi con chỉ.",
+      "C04-148": "Jax hạ cằm và mắt xuống khay, bố còn canh cửa.",
+      "C05-159": "Mí mắt bố khép ở 159, sau đó mở và nhìn xuống bánh ở 166.",
+      "C06-214": "Nghe tiếng giòn, Jax ngừng cúi và xoay đầu. Chó là mẫu tĩnh.",
+      "C07-241": "Jax nhô lên nhìn ô trống, bánh đủ tách nhau để đếm.",
+      "C07-257": "Bố vừa quay xuống con sau lúc Jax ngẩng mặt hỏi.",
+      "C08-276": "Jax nhìn về giọng mẹ trước khi nhìn xuống và hạ tay chỉ chó.",
+      "C09-322": "Bố mở mắt và thả hàm sau khi nuốt.",
+      "C10-358": "Bố khép miệng, Jax mới xoay lưng, thấy chó ở góc trái.",
+      "C10-368": "Bố với tới ô 11 khi Jax đã cúi xuống. Tay không che mặt con.",
+      "C11-398": "Jax ngẩng lên, sau đó bố nhìn lại khi mẹ giải thích.",
+      "C11-417": "Mắt bố liếc sang một bên trước khi khép hàm và đổi sắc mặt.",
+      "C12-454": "Sau tiếng xin, bố nghiêng và liếc về phía chó.",
+      "C12-465": "Bố còn nhấc tay lúc chó đã trên đệm, sau đó vai và mặt hạ xuống."
+    },
+    "checks": {
+      "direction": "Xét các nhịp trước và sau của cùng cảnh mới, mỗi lần đổi hướng đều có đích nhìn.",
+      "character": "Đồng tử của bố nằm trong mắt. Jax có chớp và đáp lại bố.",
+      "motion": "Jax ngước trước, bố đáp bằng gật và đổi điểm nhìn. Hai tay xin ăn lệch nhau.",
+      "environment": "Bếp sáng ấm. Mặt bố ở sofa còn tối khi cúi xuống, tư thế vẫn rõ."
+    },
+    "blockers": []
   }
 ]

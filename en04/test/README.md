@@ -1,8 +1,8 @@
 # EN04 · We Tried to Steal One Cookie From Mom
 
-[Phim thử](review/EN04.mp4) · [Các động tác đối chiếu](review/EN04-compare.mp4) · [Kịch bản](../script.md) · [Nhịp từng vai](plan.json)
+[Phim thử](review/EN04.mp4) · [Kịch bản](../script.md) · [Nhịp từng vai](plan.json)
 
-Bản dựng thử 40 giây trên nhà Balanced V2. Hình 640 × 360, 12 fps với các khoảng giữ dáng. Kênh tiếng Anh dùng lại giọng đọc thử của Jax và mẹ trong pilot. Mẹ nói ngoài khung. Chọn phụ đề English trong trình phát nếu cần.
+Bản dựng thử 40 giây trên nhà Balanced V2. Hình 640 × 360, 12 fps, 480 khung được tính riêng trong Blender. Kênh tiếng Anh dùng lại giọng đọc thử của Jax và mẹ trong pilot. Mẹ nói ngoài khung. Chọn phụ đề English trong trình phát nếu cần.
 
 ## Diễn xuất
 
@@ -10,7 +10,8 @@ Bản dựng thử 40 giây trên nhà Balanced V2. Hình 640 × 360, 12 fps v�
 - Bố dùng Dad-Tank-V2 và các mặt Misc của Face V2. Bố liếc bánh, nuốt, rồi khựng khi nghe “For the dog”. Mẫu HM010, HM015, HM027. Cú cuối gập tay xin ăn theo biến thể HM021.
 - Lúc 15,3 giây, máy hạ khỏi miệng bố. Khi xem lại ở 29,3 giây, máy cao cho thấy bố sủa và Jax quay đi. Cắt từ tay phải ở ô 11 sang miệng bố trước tiếng giòn. Hai đoạn dùng chung tư thế theo thời gian và âm thanh trong dialogue.py.
 - Biscuit dùng mẫu tĩnh Kenney hiện có. Cắt từ sàn sang đệm ở câu “Biscuit, up”. Chờ rig có chuyển động để diễn riêng mắt, tai và hai chân trước.
-- Bản đối chiếu ghép sáu đoạn nguồn bên trái với sáu biến thể bên phải. Chữ phía trên ghi giây của từng phim. Âm thanh tham chiếu được loại bỏ.
+- Dùng hai thời điểm của cùng một cú máy mới để xem hành động và phản ứng. Ở cú 05, bố nhìn xuống rồi ngả đầu. Ở cú 11, Jax đổi hướng nhìn trước khi bố hiểu câu cuối của mẹ.
+- Trong [acting.py](acting.py), chuyển động mắt của bố dùng họa tiết Misc 1, 14, 16, 20 và 102. Các mặt đặc biệt khác giữ hình vẽ sẵn. Các mốc liếc, chớp, nghiêng đầu và dồn trọng lượng nằm trong [stage04.py](stage04.py). Khẩu hình của Jax theo biên độ tiếng ở các câu nói trong cảnh, đóng khi chuyển sang lời dẫn.
 
 ## Tái lập
 
@@ -18,4 +19,4 @@ Trên nhánh studio/jax-storytime, workflow en04-test.yml nhận thay đổi ở
 
 cues.wav chứa hai tiếng sủa tạo bằng Sound. Dùng lại hiệu ứng có sẵn từ pilot/foley và ghép tiếng giòn ở hai mốc cách nhau 14 giây. Giọng thử Kokoro dùng am_fenrir cho Jax và af_heart cho mẹ.
 
-[Ảnh duyệt](../../VISUAL_REVIEW/COMPARISONS/EN04-take2) · [GitHub Actions](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52631108285)
+[Ảnh duyệt](../../VISUAL_REVIEW/COMPARISONS/EN04-reactions) · [GitHub Actions](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52633040937)
