@@ -2,7 +2,7 @@ name: EN04 interior stills
 on:
   push:
     branches: [studio/jax-storytime]
-    paths: ['en04/house.py','en04/views.py','en04/light.py','.github/workflows/en04-house.yml']
+    paths: ['en04/house.py','en04/views.py','en04/light.py','en04/check.py','.github/workflows/en04-house.yml']
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 scripts/check.py
           bash run home
+          blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/check.py
           blender -b -t 4 --disable-autoexec out/home/JAX-EN04-Light.blend --python-exit-code 1 -P en04/views.py -- Kitchen Tray Security Living Dog
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

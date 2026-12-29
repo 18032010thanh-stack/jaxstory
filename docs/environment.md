@@ -2,6 +2,12 @@
 
 Giữ hình khối và biểu cảm Roblox của nhân vật. Dựng không gian có tỷ lệ, công năng và chiều sâu như một nơi có người sống. Khi nhìn một khung hình tắt tiếng, người xem cần nhận ra nhân vật đang ở đâu, nhìn gì và sắp tương tác với vật nào.
 
+## Nhà gia đình · phiên bản cho từng tập
+
+- Xem [bản EN04](../en04/README.md). Giữ một nhà gốc để lưu tọa độ. Tách bản quay theo kịch bản. Chỉ dùng phòng xuất hiện trong phim, giữ lối diễn thông và ưu tiên khoảng trống trước sofa. Phòng khách thường chỉ cần 3–4 món. Không tự động thêm bàn trà, ghế phụ, cây hay đồ trang trí. Bếp chỉ đưa vào khi có hành động ở bếp.
+- Nội thất nhỏ và đạo cụ nhỏ phải lấy từ asset trên mạng có nguồn, quyền dùng và bản lưu kiểm chứng. Tái sử dụng bản đã tải. Không tự vẽ hay dựng thay nếu thiếu. Loại vật thừa ra khỏi bản quay để không còn vật cản ẩn. Khi cần khôi phục, lấy đúng vật và tọa độ từ bản gốc.
+- Trước khi dựng chuyển động, đo lối đi với rig hiện hành. Khi có cúi, xoay, với tay hoặc trao vật, kiểm tra hình trước, tại và sau điểm chạm từ góc quay và góc phụ. Thử lại vùng thay đổi khi thêm món mới. Kiểm tra tĩnh chỉ sàng lọc rủi ro.
+
 ## Ba cảnh mốc của Bố bị giật dây
 
 Các ảnh dưới là mẫu định hướng 3D. Mốc thời gian thuộc video tham chiếu người dùng cung cấp. Giữ rig R6 của JAX, bố V4 tóc đen và Jax áo xanh.
@@ -27,7 +33,7 @@ Tường ấm có vân nhẹ, giường gỗ có đệm, đèn đầu giường 
 ## Quy trình cho mỗi bối cảnh mới
 
 1. Chọn ảnh công trình thực tế hoặc mốc phim cùng công năng. Vẽ sơ đồ cửa, lối đi, hướng sáng, vật nhân vật chạm và hướng máy. Giữ bố cục xuyên cảnh. Dùng kích thước nhân vật để kiểm tra cửa, ghế và khoảng với tay.
-2. Tra thư viện trước, rồi tìm asset miễn phí có quyền sử dụng rõ ràng. Chỉ tự dựng phần còn thiếu hoặc phần cần biến hình. Ghi nguồn và giấy phép. Ưu tiên hình dáng dễ đọc và chi tiết nhìn thấy trong khung.
+2. Tra thư viện trước, rồi tìm asset miễn phí có quyền sử dụng rõ ràng. Có thể tự dựng kiến trúc lớn theo mẫu thực tế. Với đồ nhỏ áp dụng quy tắc nguồn ở trên. Ghi nguồn và giấy phép. Ưu tiên hình dáng dễ đọc và chi tiết nhìn thấy trong khung.
 3. Dựng tiền cảnh, vùng hành động, hậu cảnh. Phân biệt gỗ, vải, gạch, cỏ bằng hướng vân, tỷ lệ và độ phản sáng. Tránh cây hộp xanh ngọc lặp đều, thảm cỏ một màu, đồ đạc vô dụng, bóng oval giả hoặc độ bóng nhựa đồng loạt.
 4. Dùng camera phối cảnh cho cảnh kể chuyện. Chọn tiêu cự theo bố cục. Bám hướng sáng cửa sổ, trời hoặc đèn trong cảnh, giữ bóng tiếp xúc. Tránh cháy da, tóc và vật trắng. Thử nhìn ở kích thước điện thoại.
 5. Trước chuyển động, so ảnh dựng với mẫu và ghi điểm cần sửa. Ưu tiên một góc kể chuyện và thêm góc kiểm tra khi có nguy cơ che mặt, hở tường hoặc xuyên vật. Khi có tiếp xúc mới, xem cả trước, trong và sau va chạm. Chỉ render dài sau khi đã kiểm tra hình và có duyệt sản xuất. Tác vụ nặng chạy trên GitHub Actions miễn phí.

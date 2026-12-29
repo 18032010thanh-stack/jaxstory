@@ -1,5 +1,7 @@
 # JAX Storytime
 
+**[Bốn phong cách kể chuyện](docs/storytelling.md) · [EN04 · Kịch bản 40 giây](en04/script.md) · [Nhà gia đình và ảnh kiểm tra](en04/README.md)**
+
 **[Chuẩn môi trường hiện hành và 3 cảnh mẫu](docs/environment.md)** · Áp dụng khi dựng cảnh mới. Bộ ảnh Workbench và video 30 giây lưu lại giai đoạn thử trước.
 
 | Bếp và phòng khách | Sân sau | Phòng giật dây |

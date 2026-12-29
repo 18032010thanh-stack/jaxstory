@@ -1,0 +1,71 @@
+{
+  "full": 146,
+  "light": 44,
+  "retained_objects": 539,
+  "assets": {
+    "doorwayFront": 5,
+    "kitchenCabinetDrawer": 6,
+    "kitchenCabinetUpperDouble": 5,
+    "kitchenCabinet": 3,
+    "kitchenStove": 1,
+    "hoodModern": 1,
+    "kitchenSink": 1,
+    "kitchenFridgeLarge": 1,
+    "plate-rectangle": 1,
+    "cookie": 12,
+    "rugRectangle": 1,
+    "loungeSofaLong": 1,
+    "cabinetTelevision": 1,
+    "televisionModern": 1,
+    "animal-dog": 1,
+    "lampSquareCeiling": 3
+  },
+  "Dad": {
+    "points": [
+      [
+        -16,
+        14.3
+      ],
+      [
+        -6,
+        14.3
+      ],
+      [
+        -3,
+        17.4
+      ],
+      [
+        14.8,
+        17.4
+      ]
+    ],
+    "samples": 405,
+    "half_width": 3.35,
+    "half_depth": 1.6,
+    "height": 9.05
+  },
+  "Jax": {
+    "points": [
+      [
+        -7.6,
+        10
+      ],
+      [
+        1,
+        2.8
+      ],
+      [
+        14.8,
+        2.8
+      ],
+      [
+        14.8,
+        8.9
+      ]
+    ],
+    "samples": 394,
+    "half_width": 2.08,
+    "half_depth": 1.04,
+    "height": 5.75
+  }
+}
