@@ -5,9 +5,9 @@ base=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(base/'scripts'))
 import stage as st
 from stage import *
-def init(back=True):
+def init(back=True, rig='assets/cast/Dad-V4.blend'):
  global A,S,cam
- start();A,S,cam=st.A,st.S,st.cam
+ start(rig);A,S,cam=st.A,st.S,st.cam
  S.render.resolution_percentage=100;S.render.resolution_x=1280;S.render.resolution_y=720
  S.render.image_settings.file_format='PNG';S.render.image_settings.compression=14
  S.display.render_aa='5';S.display.shading.show_cavity=True

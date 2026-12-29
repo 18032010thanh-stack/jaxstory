@@ -4,9 +4,9 @@ from math import sin,cos,pi,radians as rad
 from mathutils import Vector as V,Quaternion as Q,Matrix as M
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-def reset():
+def reset(rig="assets/cast/Dad-V4.blend"):
  global A,S,C,cam,cache,mc
- b.ops.wm.open_mainfile(filepath=str(root/'assets/cast/Dad-V4.blend'),use_scripts=False)
+ b.ops.wm.open_mainfile(filepath=str(root/rig),use_scripts=False)
  S=b.context.scene;A=b.data.objects['DAD | R6'];C=S.collection;cam=S.camera;cache={};mc={}
  A.animation_data_clear()
  for p in A.pose.bones:p.matrix_basis=M.Identity(4)
@@ -58,10 +58,10 @@ def color(k):
  if k not in mc:mc[k]=mat(k,tuple((int(k[n:n+2],16)/255)**2.2 for n in (0,2,4)))
  return mc[k]
 B='101323';W='fff8eb';Y='ffba18';ink='192337';steel='576781';glow='58fcff';wine='ea2d30';teal='127e91';snow='dfebfc';vio='8042bf'
-def start():
+def start(rig='assets/cast/Dad-V4.blend'):
  global H;H="Head"
  global B,W
- reset();B=color('100b14');W=color('ffffff')
+ reset(rig);B=color('100b14');W=color('ffffff')
 def put(o,p,parent=None):
  o.parent=parent;o.location=p;return o
 def empty(n,p=(0,0,0),pa=None):

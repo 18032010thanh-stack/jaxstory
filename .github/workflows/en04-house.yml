@@ -28,6 +28,11 @@ jobs:
           blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/check.py
           blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/views.py -- Kitchen Living Dining Bath Kids Parents Sister Hall Plan
 
+      - name: Check tank in both approved views and a separate higher aim
+        run: |
+          blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/framing.py -- tank Conspiracy Lookout
+          blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/framing.py -- tank-lift Conspiracy
+
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: family-house

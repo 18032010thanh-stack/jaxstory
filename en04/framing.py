@@ -11,8 +11,22 @@ import motion as m
 from mathutils import Vector
 
 out = root / "out/home"
-m.init(False)
+args = sys.argv[sys.argv.index("--") + 1 :]
+lift = args[0] == "tank-lift"
+tank = lift or args[0] == "tank"
+if tank:
+    args.pop(0)
+    m.init(False, "lab/Dad-Tank-V2.blend")
+else:
+    m.init(False)
+home = root / "en04" if tank else out
+out.mkdir(parents=True, exist_ok=True)
 dad = m.A
+floor_offset = dad.location.z if tank else 0.0
+if tank:
+    assert b.data.objects["Torso | sculpt"].active_material.name == "Honey"
+    assert b.data.objects["Dad | charcoal stringer"].parent_bone == "Torso"
+    print("Tank test, floor offset:", floor_offset)
 dad.rotation_mode = "XYZ"
 jax, head, left, right, play = m.hero(0, 0, 3.06, 1)
 for mat in b.data.materials:
@@ -29,7 +43,7 @@ for im in b.data.images:
     if im.users and im.source == "FILE" and not im.packed_file:
         im.pack()
 actors = [o for o in m.S.objects if o.type not in ("CAMERA", "LIGHT")]
-with b.data.libraries.load(str(out / "JAX-EN04-Balanced.blend")) as (a, z):
+with b.data.libraries.load(str(home / "JAX-EN04-Balanced.blend")) as (a, z):
     z.scenes = a.scenes
 s = z.scenes[0]
 cast = b.data.collections.new("Review actors")
@@ -48,6 +62,9 @@ for name, eye, target, lens in [
 ]:
     cam = b.data.objects.new(name, b.data.cameras.new(name))
     cast.objects.link(cam)
+    if lift and name == "Conspiracy":
+        # Raise only the temporary test camera's aim for the longer legs.
+        target = Vector(target) + Vector((0, 0, 0.78))
     cam.location = eye
     cam.rotation_euler = (
         (Vector(target) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
@@ -86,6 +103,7 @@ def mark(n):
         left.rotation_euler = (r(-86), r(9), 0)
         right.rotation_euler = (r(-13), r(-7), 0)
         play(-0.93, 0.9, 0.72, 0, 0.7)
+    dad.location.z += floor_offset
     s.camera = s.objects[n]
     b.context.view_layer.update()
 
@@ -93,7 +111,6 @@ def mark(n):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lighting
 
-args = sys.argv[sys.argv.index("--") + 1 :]
 draft = args[0] == "check"
 s.cycles.samples = 3 if draft else 12
 s.cycles.max_bounces = 2 if draft else 4
@@ -103,5 +120,6 @@ s.render.resolution_x, s.render.resolution_y = 1152, 648
 for n in args[int(draft) :]:
     lighting.set_room(s, n != "Conspiracy")
     mark(n)
-    s.render.filepath = str(out / (n + ".png"))
+    suffix = "-Lift" if lift else "-Tank" if tank else ""
+    s.render.filepath = str(out / (n + suffix + ".png"))
     b.ops.render.render(write_still=True, scene=s.name)
