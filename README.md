@@ -63,3 +63,6 @@ Files in scenes are the central samples and the cast lineup, not every pose. Reb
 - Add finger curl and wrist compensation, hand withdrawal, shoulder and ear contact for the grief beat. Render the reverse angle.
 - Add the invisibility transition, clothesline, scene dressing, damaged states, secondary crowd and transformation. Check readable silhouettes after effects.
 - Lock a fresh voice and sound timeline before final animation. Never use these static setups as a production signoff.
+
+## Trước khi dựng phim
+Đọc [skill diễn xuất](ACTING_SYSTEM/SKILL.md) và [tiến độ](ACTING_SYSTEM/COVERAGE.json). Tra cứu trước khi tạo mới. Chạy bộ kiểm tra trước khi render.

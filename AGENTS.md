@@ -18,3 +18,6 @@
 - Chuẩn nhà gia đình từ EN04 trở đi là V2 đã duyệt trong [lighting.py](en04/lighting.py). Giữ tường kem, trần dịu, gỗ ấm và tủ xanh nhạt. Tắt tự phát sáng ở tường, trần và tủ. Chọn chế độ phòng sau khi nạp nhân vật theo [hướng dẫn](docs/environment.md). Giữ thân bố sáng hơn ở phòng khách và ánh sáng ấm hơn ở bếp. Hỏi trước khi đổi chuẩn. en04/house.py và scripts/environment.py là mã dựng gốc. Tìm trong thư viện và nguồn miễn phí có giấy phép rõ, lưu nguồn. Giữ bố V4 tóc đen và Jax áo xanh cho đến khi duyệt tạo hình mới. Chờ repo thú cưng của chủ dự án để dùng chuyển động có sẵn.
 - Xem ảnh từ góc khán giả. Chỉ kiểm tra thêm tiếp xúc có ảnh hưởng tới hành động chính hoặc trò đùa. Sửa thứ gây hiểu nhầm trong hình. Dùng GitHub Actions miễn phí cho tác vụ nặng.
 - Bản 30 giây và bộ ảnh Workbench cũ là tư liệu thử chuyển động. Giữ chúng để tái lập. Không lấy nền phẳng của chúng làm chuẩn hình ảnh. Chờ chủ dự án duyệt trước khi làm phim dài.
+
+## Trước khi dựng phim
+Đọc [skill diễn xuất](ACTING_SYSTEM/SKILL.md) và [tiến độ](ACTING_SYSTEM/COVERAGE.json). Tra cứu trước khi tạo mới. Chạy bộ kiểm tra trước khi render.

@@ -1,0 +1,13 @@
+name: Acting index
+on:
+  push:
+    branches: [studio/jax-storytime]
+    paths: ['ACTING_SYSTEM/**', '.github/workflows/acting.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ACTING_SYSTEM/validate_acting.py
