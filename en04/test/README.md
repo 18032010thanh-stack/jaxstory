@@ -19,4 +19,4 @@ Trên nhánh studio/jax-storytime, workflow en04-test.yml nhận thay đổi ở
 
 cues.wav chứa hai tiếng sủa tạo bằng Sound. Dùng lại hiệu ứng có sẵn từ pilot/foley và ghép tiếng giòn ở hai mốc cách nhau 14 giây. Giọng thử Kokoro dùng am_fenrir cho Jax và af_heart cho mẹ.
 
-[Ảnh duyệt](../../VISUAL_REVIEW/COMPARISONS/EN04-reactions) · [GitHub Actions](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52633040937)
+[Ảnh duyệt](../../VISUAL_REVIEW/COMPARISONS/EN04-reactions) · [Xuất phim](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52634297205)
