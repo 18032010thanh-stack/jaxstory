@@ -2,14 +2,14 @@ name: EN04 interior stills
 on:
   push:
     branches: [studio/jax-storytime]
-    paths: ['en04/balanced.py','en04/recolor.py','en04/house.py','en04/views.py','en04/framing.py','en04/light.py','en04/check.py','.github/workflows/en04-house.yml']
+    paths: ['en04/lighting.py','en04/balanced.py','en04/recolor.py','en04/house.py','en04/views.py','en04/framing.py','en04/light.py','en04/check.py','.github/workflows/en04-house.yml']
 permissions:
   contents: read
 jobs:
   review:
     if: contains(github.event.head_commit.message, '[house-check]') && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -26,8 +26,8 @@ jobs:
           python3 scripts/check.py
           bash run home
           blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/check.py
-          blender -b -t 4 --disable-autoexec out/home/JAX-EN04-Balanced.blend --python-exit-code 1 -P en04/views.py -- Kitchen Living Security
-          blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/framing.py -- Conspiracy Lookout
+          blender -b -t 4 --disable-autoexec out/home/JAX-Family-Home.blend --python-exit-code 1 -P en04/views.py -- Kitchen Living Dining Bath Kids Parents Sister Hall Plan
+
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: family-house

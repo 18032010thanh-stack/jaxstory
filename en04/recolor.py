@@ -110,24 +110,36 @@ def snapshot(scene):
     return result, scene.camera.name, scene.view_settings.exposure
 
 
+sys.path.insert(0, str(root / "en04"))
+import lighting
+
+
+def structure(scene):
+    objects, camera, exposure = snapshot(scene)
+    return {k: v for k, v in objects.items() if v[0] != "LIGHT"}, camera, exposure
+
+
 report = {}
 for file in ["JAX-EN04-Light.blend", "JAX-Family-Home.blend"]:
     b.ops.wm.open_mainfile(
         filepath=str(source / file), load_ui=False, use_scripts=False
     )
     s = b.context.scene
-    ref = snapshot(s)
+    ref = structure(s)
     paint(s)
+    lighting.apply(s)
     b.context.preferences.filepaths.save_version = 0
     b.ops.wm.save_as_mainfile(filepath=str(out / file), compress=True)
     b.ops.wm.open_mainfile(filepath=str(out / file), load_ui=False, use_scripts=False)
     s = b.context.scene
-    assert ref == snapshot(s), file
+    assert ref == structure(s), file
+    assert s["JAX lighting"] == "V2"
     assert all(i.packed_file for i in b.data.images if i.users and i.source == "FILE")
     report[file] = {
         "source_sha256": hashlib.sha256((source / file).read_bytes()).hexdigest(),
         "objects": len(s.objects),
-        "matched": True,
+        "geometry_and_cameras_matched": True,
+        "lighting": "V2",
         "cameras": len([o for o in s.objects if o.type == "CAMERA"]),
         "lights": len([o for o in s.objects if o.type == "LIGHT"]),
     }

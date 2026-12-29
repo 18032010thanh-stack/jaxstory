@@ -2,6 +2,14 @@
 
 Áp dụng cho nhánh kể chuyện `studio/jax-storytime`. Giữ riêng hàng đợi JAX Shorts.
 
+## Hỏi trước khi làm
+
+- Trước khi bắt đầu một thay đổi, nêu ngắn gọn phần sẽ sửa, phần giữ nguyên và kết quả sẽ gửi. Hỏi rõ những lựa chọn còn mơ hồ và chờ chủ dự án xác nhận. Nếu đã được duyệt rõ, thực hiện đúng phạm vi đó, không hỏi lại cùng một việc.
+- Nếu phát sinh ý tưởng ngoài phạm vi đã duyệt, giải thích lý do và hỏi trước khi thực hiện. Không tự đổi nhà, đồ đạc, góc máy hay nhân vật khi yêu cầu chỉ liên quan đến màu và ánh sáng.
+- Với bản thử theo video, đối chiếu trực tiếp đúng số ảnh và mốc thời gian được chỉ định. Xem lại kết quả và gửi ảnh cạnh nhau. Khi chủ dự án yêu cầu xem trước, giữ bản thử riêng và chờ duyệt trước khi thay bản chính hoặc đẩy lên GitHub.
+
+## Quy tắc dựng phim
+
 - Đọc [bốn phong cách đã duyệt và bảng mã kịch bản](docs/storytelling.md). Với EN04 dùng [kịch bản riêng](en04/script.md) và [nhà có nội thất vừa phải](en04/README.md). Giữ nguyên bản đủ để phục hồi tọa độ. Giữ đồ sinh hoạt theo cụm ở rìa và chừa vùng hành động chính. Dùng bản Balanced cho EN04, giữ Light và Full để đối chiếu. Đạo cụ nhỏ lấy từ nguồn mạng đã kiểm tra giấy phép. Không tự vẽ.
 
 - Trước khi dựng, đọc [nguyên tắc chọn cảnh và cắt hành động](docs/storytelling.md#dựng-hành-động-hài), [chuẩn môi trường](docs/environment.md) và kịch bản của tập. Với nhà gia đình, xem hai ảnh có diễn viên của EN04 trước. Ba ảnh Puppet là tài liệu riêng của [phim cũ](docs/plan.md).

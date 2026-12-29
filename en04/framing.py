@@ -90,6 +90,9 @@ def mark(n):
     b.context.view_layer.update()
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lighting
+
 args = sys.argv[sys.argv.index("--") + 1 :]
 draft = args[0] == "check"
 s.cycles.samples = 3 if draft else 12
@@ -98,6 +101,7 @@ s.cycles.use_denoising = not draft
 s.render.resolution_percentage = 50 if draft else 100
 s.render.resolution_x, s.render.resolution_y = 1152, 648
 for n in args[int(draft) :]:
+    lighting.set_room(s, n != "Conspiracy")
     mark(n)
     s.render.filepath = str(out / (n + ".png"))
     b.ops.render.render(write_still=True, scene=s.name)
