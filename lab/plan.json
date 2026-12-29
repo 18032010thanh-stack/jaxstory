@@ -1,0 +1,252 @@
+{
+ "shots": [
+  {
+   "id": "D007",
+   "focus": "Bố|giữ tay sát miệng",
+   "actors": {
+    "Bố": [
+     {
+      "query": "HM010",
+      "id": "HM010",
+      "intent": "giữ tay sát miệng",
+      "reaction": "Bố|giữ tay sát miệng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM011",
+      "id": "HM011",
+      "intent": "xoay hỏi bố nhấc tay",
+      "reaction": "Bố|giữ tay sát miệng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em trai": [
+     {
+      "query": "HM012",
+      "id": "HM012",
+      "intent": "ngồi nhìn bố",
+      "reaction": "Bố|giữ tay sát miệng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Mẹ": [
+     {
+      "query": "HM013",
+      "id": "HM013",
+      "intent": "ngồi quay lưng về máy",
+      "reaction": "Bố|giữ tay sát miệng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em bé": [
+     {
+      "query": "HM014",
+      "id": "HM014",
+      "intent": "ngồi khuất sau anh",
+      "reaction": "Bố|giữ tay sát miệng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Jax",
+    "Em trai",
+    "Mẹ",
+    "Em bé"
+   ]
+  },
+  {
+   "id": "D008",
+   "focus": "Bố|há miệng buông tay rồi đứng hình",
+   "actors": {
+    "Bố": [
+     {
+      "query": "HM015",
+      "id": "HM015",
+      "intent": "há miệng buông tay rồi đứng hình",
+      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em trai": [
+     {
+      "query": "HM016",
+      "id": "HM016",
+      "intent": "há miệng nhìn lên",
+      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM017",
+      "id": "HM017",
+      "intent": "dừng hỏi nhìn bố",
+      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Em trai",
+    "Jax"
+   ]
+  },
+  {
+   "id": "D009",
+   "focus": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+   "actors": {
+    "Mẹ": [
+     {
+      "query": "HM018",
+      "id": "HM018",
+      "intent": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM019",
+      "id": "HM019",
+      "intent": "ngồi nghe ở mép trái",
+      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em bé": [
+     {
+      "query": "HM020",
+      "id": "HM020",
+      "intent": "nhìn qua vai anh",
+      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Mẹ",
+    "Jax",
+    "Em bé"
+   ]
+  },
+  {
+   "id": "D010",
+   "focus": "Bố|giơ tay cao hỏi lại giữ dáng",
+   "actors": {
+    "Bố": [
+     {
+      "query": "HM021",
+      "id": "HM021",
+      "intent": "giơ tay cao hỏi lại giữ dáng",
+      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM022",
+      "id": "HM022",
+      "intent": "nhìn lên tay bố",
+      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em trai": [
+     {
+      "query": "HM023",
+      "id": "HM023",
+      "intent": "ngước theo",
+      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Jax",
+    "Em trai"
+   ]
+  },
+  {
+   "id": "D011",
+   "focus": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+   "actors": {
+    "Mẹ": [
+     {
+      "query": "HM024",
+      "id": "HM024",
+      "intent": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM025",
+      "id": "HM025",
+      "intent": "dõi theo mẹ",
+      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em bé": [
+     {
+      "query": "HM026",
+      "id": "HM026",
+      "intent": "nhìn từ sau anh",
+      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Mẹ",
+    "Jax",
+    "Em bé"
+   ]
+  },
+  {
+   "id": "D012",
+   "focus": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+   "actors": {
+    "Bố": [
+     {
+      "query": "HM027",
+      "id": "HM027",
+      "intent": "nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Jax": [
+     {
+      "query": "HM028",
+      "id": "HM028",
+      "intent": "theo dõi bố",
+      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ],
+    "Em trai": [
+     {
+      "query": "HM029",
+      "id": "HM029",
+      "intent": "ngồi im cạnh anh",
+      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reason": "giữ phản ứng trong cú máy"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Jax",
+    "Em trai"
+   ]
+  }
+ ]
+}

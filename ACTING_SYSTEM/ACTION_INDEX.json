@@ -1,1 +1,4324 @@
-[]
+[
+ {
+  "id": "HM001",
+  "actor": "Bố",
+  "time": [
+   0.0,
+   3.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D001",
+  "action": "nâng con trên một tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|nâng con trên một tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM002",
+  "actor": "Con",
+  "time": [
+   0.0,
+   3.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D001",
+  "action": "giữ thăng bằng trên cao",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|nâng con trên một tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM003",
+  "actor": "Người xem",
+  "time": [
+   0.0,
+   3.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D001",
+  "action": "ngước lên cạnh bố",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngước lên cạnh bố",
+  "cue": "Bố|nâng con trên một tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM004",
+  "actor": "Bố",
+  "time": [
+   3.0,
+   4.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D002",
+  "action": "chìa bảng chào thay lời",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chìa bảng chào thay lời",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM005",
+  "actor": "Bố",
+  "time": [
+   4.0,
+   6.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D003",
+  "action": "đưa tay lên miệng cạnh đống chuối",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đưa tay lên miệng cạnh đống chuối",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM006",
+  "actor": "Bố",
+  "time": [
+   6.0,
+   8.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D004",
+  "action": "khựng nhe răng rồi che mặt",
+  "group": "timing",
+  "face": "khựng nhe răng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|khựng nhe răng rồi che mặt",
+  "usage": "ngắt nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM007",
+  "actor": "Mẹ",
+  "time": [
+   8.0,
+   9.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D005",
+  "action": "đứng cạnh bố",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|đứng cạnh bố",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM008",
+  "actor": "Bố",
+  "time": [
+   8.0,
+   9.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D005",
+  "action": "giơ bảng giữa nhà",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|đứng cạnh bố",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM009",
+  "actor": "Hai con",
+  "time": [
+   9.0,
+   10.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D006",
+  "action": "đứng cạnh nhau quay về máy",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Hai con|đứng cạnh nhau quay về máy",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM010",
+  "actor": "Bố",
+  "time": [
+   10.0,
+   11.333
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D007",
+  "action": "giữ tay sát miệng",
+  "group": "interaction",
+  "face": "đang ăn",
+  "gaze": "về phía con",
+  "cue": "Bố|giữ tay sát miệng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM011",
+  "actor": "Jax",
+  "time": [
+   10.0,
+   11.333
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D007",
+  "action": "xoay hỏi bố nhấc tay",
+  "group": "interaction",
+  "face": "tò mò",
+  "gaze": "về bố",
+  "cue": "Bố|giữ tay sát miệng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM012",
+  "actor": "Em trai",
+  "time": [
+   10.0,
+   11.333
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D007",
+  "action": "ngồi nhìn bố",
+  "group": "interaction",
+  "face": "há miệng",
+  "gaze": "ngước nhìn bố",
+  "cue": "Bố|giữ tay sát miệng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM013",
+  "actor": "Mẹ",
+  "time": [
+   10.0,
+   11.333
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D007",
+  "action": "ngồi quay lưng về máy",
+  "group": "interaction",
+  "face": "khuất mặt",
+  "gaze": "qua hai con về bố",
+  "cue": "Bố|giữ tay sát miệng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM014",
+  "actor": "Em bé",
+  "time": [
+   10.0,
+   11.333
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D007",
+  "action": "ngồi khuất sau anh",
+  "group": "interaction",
+  "face": "khuất một phần",
+  "gaze": "qua vai anh",
+  "cue": "Bố|giữ tay sát miệng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM015",
+  "actor": "Bố",
+  "time": [
+   11.333,
+   12.5
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D008",
+  "action": "há miệng buông tay rồi đứng hình",
+  "group": "expression",
+  "face": "mắt tròn miệng O",
+  "gaze": "xuống chỗ tay rơi",
+  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "usage": "đổi nét mặt",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM016",
+  "actor": "Em trai",
+  "time": [
+   11.333,
+   12.5
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D008",
+  "action": "há miệng nhìn lên",
+  "group": "expression",
+  "face": "há miệng",
+  "gaze": "ngước nhìn bố",
+  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "usage": "đổi nét mặt",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM017",
+  "actor": "Jax",
+  "time": [
+   11.333,
+   12.5
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D008",
+  "action": "dừng hỏi nhìn bố",
+  "group": "interaction",
+  "face": "ngạc nhiên",
+  "gaze": "về bố",
+  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM018",
+  "actor": "Mẹ",
+  "time": [
+   12.5,
+   13.917
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D009",
+  "action": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "group": "expression",
+  "face": "mỉm cười",
+  "gaze": "qua hai con về bố",
+  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "usage": "đổi nét mặt",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM019",
+  "actor": "Jax",
+  "time": [
+   12.5,
+   13.917
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D009",
+  "action": "ngồi nghe ở mép trái",
+  "group": "interaction",
+  "face": "ngạc nhiên",
+  "gaze": "về mẹ",
+  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM020",
+  "actor": "Em bé",
+  "time": [
+   12.5,
+   13.917
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D009",
+  "action": "nhìn qua vai anh",
+  "group": "interaction",
+  "face": "khuất một phần",
+  "gaze": "qua vai anh",
+  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM021",
+  "actor": "Bố",
+  "time": [
+   13.917,
+   15.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D010",
+  "action": "giơ tay cao hỏi lại giữ dáng",
+  "group": "interaction",
+  "face": "lo lắng",
+  "gaze": "về mẹ",
+  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM022",
+  "actor": "Jax",
+  "time": [
+   13.917,
+   15.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D010",
+  "action": "nhìn lên tay bố",
+  "group": "interaction",
+  "face": "ngạc nhiên",
+  "gaze": "về bố",
+  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM023",
+  "actor": "Em trai",
+  "time": [
+   13.917,
+   15.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D010",
+  "action": "ngước theo",
+  "group": "interaction",
+  "face": "há miệng",
+  "gaze": "ngước nhìn bố",
+  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM024",
+  "actor": "Mẹ",
+  "time": [
+   15.417,
+   16.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D011",
+  "action": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "group": "expression",
+  "face": "nghiêm",
+  "gaze": "qua hai con về bố",
+  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "usage": "đổi nét mặt",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM025",
+  "actor": "Jax",
+  "time": [
+   15.417,
+   16.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D011",
+  "action": "dõi theo mẹ",
+  "group": "interaction",
+  "face": "ngạc nhiên",
+  "gaze": "về mẹ",
+  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM026",
+  "actor": "Em bé",
+  "time": [
+   15.417,
+   16.417
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D011",
+  "action": "nhìn từ sau anh",
+  "group": "interaction",
+  "face": "khuất một phần",
+  "gaze": "qua vai anh",
+  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM027",
+  "actor": "Bố",
+  "time": [
+   16.417,
+   17.75
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D012",
+  "action": "nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "group": "interaction",
+  "face": "nghiến răng rồi cứng mặt",
+  "gaze": "về mẹ",
+  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM028",
+  "actor": "Jax",
+  "time": [
+   16.417,
+   17.75
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D012",
+  "action": "theo dõi bố",
+  "group": "interaction",
+  "face": "ngạc nhiên",
+  "gaze": "về bố",
+  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM029",
+  "actor": "Em trai",
+  "time": [
+   16.417,
+   17.75
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D012",
+  "action": "ngồi im cạnh anh",
+  "group": "hold",
+  "face": "há miệng",
+  "gaze": "ngước nhìn bố",
+  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "usage": "giữ nhịp",
+  "status": "built",
+  "sample_fps": 12,
+  "code": "lab/play.py"
+ },
+ {
+  "id": "HM030",
+  "actor": "Bố trẻ",
+  "time": [
+   17.75,
+   22.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D013",
+  "action": "đứng gầy cạnh cột khi máy ngước lên",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng gầy cạnh cột khi máy ngước lên",
+  "cue": "Bố trẻ|đứng gầy cạnh cột khi máy ngước lên",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM031",
+  "actor": "Người đi đường",
+  "time": [
+   17.75,
+   22.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D013",
+  "action": "đứng nhìn từ cửa",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng nhìn từ cửa",
+  "cue": "Bố trẻ|đứng gầy cạnh cột khi máy ngước lên",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM032",
+  "actor": "Bố trẻ",
+  "time": [
+   22.0,
+   23.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D014",
+  "action": "trố mắt nghiến răng khi khoe thắt lưng",
+  "group": "expression",
+  "face": "trố mắt nghiến răng khi khoe thắt lưng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|trố mắt nghiến răng khi khoe thắt lưng",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM033",
+  "actor": "Bố trẻ",
+  "time": [
+   23.0,
+   25.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D015",
+  "action": "bước lọt qua mưa",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|bước lọt qua mưa",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM034",
+  "actor": "Người đi đường",
+  "time": [
+   23.0,
+   25.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D015",
+  "action": "trú dưới ô",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|bước lọt qua mưa",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM035",
+  "actor": "Bố trẻ",
+  "time": [
+   25.0,
+   27.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D016",
+  "action": "ngửa người trượt trong bồn tắm",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|ngửa người trượt trong bồn tắm",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM036",
+  "actor": "Bố trẻ",
+  "time": [
+   27.0,
+   29.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D017",
+  "action": "đưa bảng nhỏ chào",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|đưa bảng nhỏ chào",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM037",
+  "actor": "Bạn đường",
+  "time": [
+   27.0,
+   29.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D017",
+  "action": "quay về phía bảng",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|đưa bảng nhỏ chào",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM038",
+  "actor": "Nhóm bắt nạt",
+  "time": [
+   29.0,
+   31.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D018",
+  "action": "vây sát trêu chọc",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Nhóm bắt nạt|vây sát trêu chọc",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM039",
+  "actor": "Bố trẻ",
+  "time": [
+   29.0,
+   31.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D018",
+  "action": "đứng kẹt ở giữa",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Nhóm bắt nạt|vây sát trêu chọc",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM040",
+  "actor": "Nhóm bắt nạt",
+  "time": [
+   31.0,
+   33.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D019",
+  "action": "dùng bố làm dây nhảy",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Nhóm bắt nạt|dùng bố làm dây nhảy",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM041",
+  "actor": "Bố trẻ",
+  "time": [
+   31.0,
+   33.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D019",
+  "action": "bị kéo ngang rồi trở lại tư thế đứng căng cứng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Nhóm bắt nạt|dùng bố làm dây nhảy",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM042",
+  "actor": "Bố trẻ",
+  "time": [
+   33.0,
+   34.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D020",
+  "action": "ngồi co vai một mình trên ghế",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|ngồi co vai một mình trên ghế",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM043",
+  "actor": "Bố trẻ",
+  "time": [
+   34.0,
+   38.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D021",
+  "action": "cúi nhìn phần ăn rồi thử nâng bút nghiến răng",
+  "group": "pose",
+  "face": "thử nâng bút nghiến răng",
+  "gaze": "cúi nhìn phần ăn",
+  "cue": "Bố trẻ|cúi nhìn phần ăn rồi thử nâng bút nghiến răng",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM044",
+  "actor": "Bố trẻ",
+  "time": [
+   38.0,
+   39.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D022",
+  "action": "quay về người mới tới",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|quay về người mới tới",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM045",
+  "actor": "Môi trường",
+  "time": [
+   39.0,
+   40.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D023",
+  "action": "xe chạy vào khung",
+  "group": "cut",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Môi trường|xe chạy vào khung",
+  "usage": "chuyển cảnh",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM046",
+  "actor": "Mẹ trẻ",
+  "time": [
+   40.0,
+   43.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D024",
+  "action": "đứng trước xe bước về máy",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|đứng trước xe bước về máy",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM047",
+  "actor": "Vệ sĩ",
+  "time": [
+   40.0,
+   43.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D024",
+  "action": "chạy tỏa ra phía sau",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|đứng trước xe bước về máy",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM048",
+  "actor": "Ông ngoại",
+  "time": [
+   43.0,
+   44.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D025",
+  "action": "ngồi nhìn qua cửa kính",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngồi nhìn qua cửa kính",
+  "cue": "Ông ngoại|ngồi nhìn qua cửa kính",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM049",
+  "actor": "Môi trường",
+  "time": [
+   44.0,
+   47.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D026",
+  "action": "cắt nhanh qua các tài sản",
+  "group": "cut",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Môi trường|cắt nhanh qua các tài sản",
+  "usage": "chuyển cảnh",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM050",
+  "actor": "Mẹ trẻ",
+  "time": [
+   47.0,
+   48.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D027",
+  "action": "đứng quan sát",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|đứng quan sát",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM051",
+  "actor": "Đám đông",
+  "time": [
+   47.0,
+   48.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D027",
+  "action": "hướng về cô gái",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "hướng về cô gái",
+  "cue": "Mẹ trẻ|đứng quan sát",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM052",
+  "actor": "Bắt nạt",
+  "time": [
+   48.0,
+   50.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D028",
+  "action": "áp sát giật kem",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bắt nạt|áp sát giật kem",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM053",
+  "actor": "Đứa trẻ",
+  "time": [
+   48.0,
+   50.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D028",
+  "action": "đứng thấp giữa đám",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bắt nạt|áp sát giật kem",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM054",
+  "actor": "Đồng bọn",
+  "time": [
+   48.0,
+   50.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D028",
+  "action": "vây hai bên",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bắt nạt|áp sát giật kem",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM055",
+  "actor": "Đám đông",
+  "time": [
+   50.0,
+   52.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D029",
+  "action": "đứng khựng",
+  "group": "timing",
+  "face": "đứng khựng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đám đông|đứng khựng",
+  "usage": "ngắt nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM056",
+  "actor": "Vệ sĩ",
+  "time": [
+   50.0,
+   52.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D029",
+  "action": "ngoảnh đi",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đám đông|đứng khựng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM057",
+  "actor": "Mẹ trẻ",
+  "time": [
+   52.0,
+   54.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D030",
+  "action": "tiến thẳng tới đối thủ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|tiến thẳng tới đối thủ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM058",
+  "actor": "Bắt nạt",
+  "time": [
+   52.0,
+   54.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D030",
+  "action": "đứng đối mặt",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng đối mặt",
+  "cue": "Mẹ trẻ|tiến thẳng tới đối thủ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM059",
+  "actor": "Mẹ trẻ",
+  "time": [
+   54.0,
+   57.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D031",
+  "action": "vung tay tát bằng dép",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|vung tay tát bằng dép",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM060",
+  "actor": "Bắt nạt",
+  "time": [
+   54.0,
+   57.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D031",
+  "action": "bật ngang bay vào đài phun",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|vung tay tát bằng dép",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM061",
+  "actor": "Đồng bọn",
+  "time": [
+   57.0,
+   58.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D032",
+  "action": "quay chạy tán loạn",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đồng bọn|quay chạy tán loạn",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM062",
+  "actor": "Mẹ trẻ",
+  "time": [
+   57.0,
+   58.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D032",
+  "action": "giữ vị trí",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đồng bọn|quay chạy tán loạn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM063",
+  "actor": "Mẹ trẻ",
+  "time": [
+   58.0,
+   60.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D033",
+  "action": "trả kem rồi rời đi",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|trả kem rồi rời đi",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM064",
+  "actor": "Đứa trẻ",
+  "time": [
+   58.0,
+   60.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D033",
+  "action": "đón lấy",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|trả kem rồi rời đi",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM065",
+  "actor": "Bố trẻ",
+  "time": [
+   60.0,
+   62.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D034",
+  "action": "sững lại rồi mắt hóa tim tay mở",
+  "group": "expression",
+  "face": "sững lại",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|sững lại rồi mắt hóa tim tay mở",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM066",
+  "actor": "Vệ sĩ",
+  "time": [
+   62.0,
+   64.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D035",
+  "action": "đứng vòng quanh mẹ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Vệ sĩ|đứng vòng quanh mẹ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM067",
+  "actor": "Mẹ trẻ",
+  "time": [
+   62.0,
+   64.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D035",
+  "action": "đứng giữa",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Vệ sĩ|đứng vòng quanh mẹ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM068",
+  "actor": "Bố",
+  "time": [
+   64.0,
+   65.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D036",
+  "action": "giật người ở bàn ăn",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|giật người ở bàn ăn",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM069",
+  "actor": "Bố trẻ",
+  "time": [
+   65.0,
+   69.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D037",
+  "action": "quyết tâm bước tới mang bảng lớn",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|quyết tâm bước tới mang bảng lớn",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM070",
+  "actor": "Bố trẻ",
+  "time": [
+   69.0,
+   73.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D038",
+  "action": "tay bị kéo lên chân rời đất lướt qua công viên",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|tay bị kéo lên chân rời đất lướt qua công viên",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM071",
+  "actor": "Mẹ trẻ",
+  "time": [
+   73.0,
+   77.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D039",
+  "action": "quay nhìn lên trời",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "quay nhìn lên trời",
+  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM072",
+  "actor": "Vệ sĩ",
+  "time": [
+   73.0,
+   77.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D039",
+  "action": "đứng chắn hai bên",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM073",
+  "actor": "Bố trẻ",
+  "time": [
+   73.0,
+   77.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D039",
+  "action": "bay xa như diều",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM074",
+  "actor": "Khán giả",
+  "time": [
+   77.0,
+   80.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D040",
+  "action": "tụ trước màn hình",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khán giả|tụ trước màn hình",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM075",
+  "actor": "Phát thanh viên",
+  "time": [
+   77.0,
+   80.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D040",
+  "action": "đưa tin",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khán giả|tụ trước màn hình",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM076",
+  "actor": "Crusher",
+  "time": [
+   80.0,
+   84.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D041",
+  "action": "áp đảo trước cửa tháp rồi giơ yêu sách",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM077",
+  "actor": "Mẹ trẻ",
+  "time": [
+   80.0,
+   84.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D041",
+  "action": "bị giữ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM078",
+  "actor": "Lính",
+  "time": [
+   80.0,
+   84.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D041",
+  "action": "canh hai phía",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM079",
+  "actor": "Vệ sĩ",
+  "time": [
+   84.0,
+   86.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D042",
+  "action": "chạy thành hàng",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Vệ sĩ|chạy thành hàng",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM080",
+  "actor": "Ông ngoại",
+  "time": [
+   84.0,
+   86.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D042",
+  "action": "đứng chờ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Vệ sĩ|chạy thành hàng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM081",
+  "actor": "Ông ngoại",
+  "time": [
+   86.0,
+   88.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D043",
+  "action": "đối diện thùng trả về",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|đối diện thùng trả về",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM082",
+  "actor": "Bố trẻ",
+  "time": [
+   88.0,
+   91.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D044",
+  "action": "đứng bật dậy giơ bảng quyết tâm",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|đứng bật dậy giơ bảng quyết tâm",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM083",
+  "actor": "Bố trẻ",
+  "time": [
+   91.0,
+   93.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D045",
+  "action": "đi đến gõ cửa",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|đi đến gõ cửa",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM084",
+  "actor": "Crusher",
+  "time": [
+   93.0,
+   96.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D046",
+  "action": "nhìn bảng bật cười đóng cửa",
+  "group": "pantomime",
+  "face": "nhìn bảng bật cười đóng cửa",
+  "gaze": "nhìn bảng bật cười đóng cửa",
+  "cue": "Crusher|nhìn bảng bật cười đóng cửa",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM085",
+  "actor": "Bố trẻ",
+  "time": [
+   93.0,
+   96.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D046",
+  "action": "đứng chìa bảng",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|nhìn bảng bật cười đóng cửa",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM086",
+  "actor": "Bố trẻ",
+  "time": [
+   96.0,
+   99.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D047",
+  "action": "bị thổi bay đáp ngửa xuống giường",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|bị thổi bay đáp ngửa xuống giường",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM087",
+  "actor": "Bố trẻ",
+  "time": [
+   99.0,
+   102.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D048",
+  "action": "ngồi nghiến răng rồi viết giơ lời thề",
+  "group": "pose",
+  "face": "ngồi nghiến răng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|ngồi nghiến răng rồi viết giơ lời thề",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM088",
+  "actor": "Bố trẻ",
+  "time": [
+   102.0,
+   103.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D049",
+  "action": "bước khỏi thị trấn",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|bước khỏi thị trấn",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM089",
+  "actor": "Môi trường",
+  "time": [
+   103.0,
+   104.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D050",
+  "action": "toàn cảnh tháp",
+  "group": "cut",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Môi trường|toàn cảnh tháp",
+  "usage": "chuyển cảnh",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM090",
+  "actor": "Mẹ trẻ",
+  "time": [
+   104.0,
+   107.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D051",
+  "action": "ôm mặt rồi đổi sang ra lệnh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|ôm mặt rồi đổi sang ra lệnh",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM091",
+  "actor": "Lính",
+  "time": [
+   104.0,
+   107.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D051",
+  "action": "đứng cạnh giường",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|ôm mặt rồi đổi sang ra lệnh",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM092",
+  "actor": "Lính",
+  "time": [
+   107.0,
+   108.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D052",
+  "action": "cúi làm vệ sinh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Lính|cúi làm vệ sinh",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM093",
+  "actor": "Mẹ trẻ",
+  "time": [
+   107.0,
+   108.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D052",
+  "action": "đứng giám sát",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Lính|cúi làm vệ sinh",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM094",
+  "actor": "Crusher",
+  "time": [
+   108.0,
+   110.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D053",
+  "action": "ngồi cúi trên bài tập",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|ngồi cúi trên bài tập",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM095",
+  "actor": "Lính",
+  "time": [
+   110.0,
+   112.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D054",
+  "action": "co cụm run sợ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Lính|co cụm run sợ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM096",
+  "actor": "Mẹ trẻ",
+  "time": [
+   110.0,
+   112.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D054",
+  "action": "đứng đối diện",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Lính|co cụm run sợ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM097",
+  "actor": "Mẹ trẻ",
+  "time": [
+   112.0,
+   114.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D055",
+  "action": "nhìn cửa thép rồi chờ",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "nhìn cửa thép",
+  "cue": "Mẹ trẻ|nhìn cửa thép rồi chờ",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM098",
+  "actor": "Bố trẻ",
+  "time": [
+   114.0,
+   116.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D056",
+  "action": "leo dốc tới cửa hang",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|leo dốc tới cửa hang",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM099",
+  "actor": "Khỉ thầy",
+  "time": [
+   116.0,
+   119.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D057",
+  "action": "xuất hiện ở cửa hang",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|xuất hiện ở cửa hang",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM100",
+  "actor": "Bố trẻ",
+  "time": [
+   116.0,
+   119.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D057",
+  "action": "giơ bảng xin học",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|xuất hiện ở cửa hang",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM101",
+  "actor": "Khỉ thầy",
+  "time": [
+   119.0,
+   122.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D058",
+  "action": "giơ tay cười xoay lưng",
+  "group": "expression",
+  "face": "giơ tay cười xoay lưng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|giơ tay cười xoay lưng",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM102",
+  "actor": "Bố trẻ",
+  "time": [
+   119.0,
+   122.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D058",
+  "action": "giữ bảng",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|giơ tay cười xoay lưng",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM103",
+  "actor": "Bố trẻ",
+  "time": [
+   122.0,
+   125.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D059",
+  "action": "đứng chờ rồi ngồi bất động trong tuyết",
+  "group": "hold",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|đứng chờ rồi ngồi bất động trong tuyết",
+  "usage": "giữ nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM104",
+  "actor": "Khỉ thầy",
+  "time": [
+   125.0,
+   128.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D060",
+  "action": "ném chuối",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|ném chuối",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM105",
+  "actor": "Bố trẻ",
+  "time": [
+   125.0,
+   128.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D060",
+  "action": "ngồi nhận rồi đứng cạnh thầy",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|ném chuối",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM106",
+  "actor": "Khỉ thầy",
+  "time": [
+   128.0,
+   133.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D061",
+  "action": "làm mẫu nâng đá ăn chuối và giữ im lặng",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|làm mẫu nâng đá ăn chuối và giữ im lặng",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM107",
+  "actor": "Bố trẻ",
+  "time": [
+   128.0,
+   133.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D061",
+  "action": "đứng quan sát",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|làm mẫu nâng đá ăn chuối và giữ im lặng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM108",
+  "actor": "Bố",
+  "time": [
+   133.0,
+   135.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D062",
+  "action": "ngồi im ở bàn",
+  "group": "hold",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ngồi im ở bàn",
+  "usage": "giữ nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM109",
+  "actor": "Hai con",
+  "time": [
+   133.0,
+   135.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D062",
+  "action": "ngồi cạnh bố",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ngồi im ở bàn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM110",
+  "actor": "Bố trẻ",
+  "time": [
+   135.0,
+   136.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D063",
+  "action": "gồng nâng chuối thất bại",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|gồng nâng chuối thất bại",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM111",
+  "actor": "Khỉ thầy",
+  "time": [
+   135.0,
+   136.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D063",
+  "action": "đứng nhìn",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng nhìn",
+  "cue": "Bố trẻ|gồng nâng chuối thất bại",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM112",
+  "actor": "Bố trẻ",
+  "time": [
+   136.0,
+   137.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D064",
+  "action": "giơ đá quá đầu",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|giơ đá quá đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM113",
+  "actor": "Khỉ thầy",
+  "time": [
+   136.0,
+   137.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D064",
+  "action": "quan sát",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|giơ đá quá đầu",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM114",
+  "actor": "Bố trẻ",
+  "time": [
+   137.0,
+   139.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D065",
+  "action": "nâng thầy lên",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|nâng thầy lên",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM115",
+  "actor": "Khỉ thầy",
+  "time": [
+   137.0,
+   139.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D065",
+  "action": "nằm ngang dang tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|nâng thầy lên",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM116",
+  "actor": "Bố trẻ",
+  "time": [
+   139.0,
+   141.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D066",
+  "action": "ăn liên tục bên đống chuối",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|ăn liên tục bên đống chuối",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM117",
+  "actor": "Khỉ thầy",
+  "time": [
+   139.0,
+   141.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D066",
+  "action": "đứng cạnh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|ăn liên tục bên đống chuối",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM118",
+  "actor": "Bố",
+  "time": [
+   141.0,
+   143.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D067",
+  "action": "siết người bung áo khoe cơ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|siết người bung áo khoe cơ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM119",
+  "actor": "Khỉ thầy",
+  "time": [
+   141.0,
+   143.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D067",
+  "action": "đứng sau vai",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|siết người bung áo khoe cơ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM120",
+  "actor": "Bố",
+  "time": [
+   143.0,
+   145.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D068",
+  "action": "ôm khỉ con trước ngực",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ôm khỉ con trước ngực",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM121",
+  "actor": "Khỉ con",
+  "time": [
+   143.0,
+   145.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D068",
+  "action": "bám bố",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ôm khỉ con trước ngực",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM122",
+  "actor": "Khỉ thầy",
+  "time": [
+   145.0,
+   149.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D069",
+  "action": "trao chuối chỉ xuống núi",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|trao chuối chỉ xuống núi",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM123",
+  "actor": "Bố",
+  "time": [
+   145.0,
+   149.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D069",
+  "action": "đón rồi quay đi",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|trao chuối chỉ xuống núi",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM124",
+  "actor": "Bố",
+  "time": [
+   149.0,
+   154.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D070",
+  "action": "sải bước vào phố giơ tay",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|sải bước vào phố giơ tay",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM125",
+  "actor": "Chó",
+  "time": [
+   149.0,
+   154.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D070",
+  "action": "đứng nhìn bất động",
+  "group": "hold",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng nhìn bất động",
+  "cue": "Bố|sải bước vào phố giơ tay",
+  "usage": "giữ nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM126",
+  "actor": "Bố",
+  "time": [
+   154.0,
+   158.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D071",
+  "action": "đi thẳng vào đám lính",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đi thẳng vào đám lính",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM127",
+  "actor": "Lính",
+  "time": [
+   154.0,
+   158.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D071",
+  "action": "chạy tới rồi bật tung lên trời",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đi thẳng vào đám lính",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM128",
+  "actor": "Bố",
+  "time": [
+   158.0,
+   161.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D072",
+  "action": "đi xuyên tường",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đi xuyên tường",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM129",
+  "actor": "Crusher",
+  "time": [
+   161.0,
+   163.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D073",
+  "action": "ngồi ngai rồi đứng bật dậy dang tay",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|ngồi ngai rồi đứng bật dậy dang tay",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM130",
+  "actor": "Bố",
+  "time": [
+   163.0,
+   165.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D074",
+  "action": "giơ bảng cũ",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|giơ bảng cũ",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM131",
+  "actor": "Bố trẻ",
+  "time": [
+   165.0,
+   166.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D075",
+  "action": "hồi tưởng giơ bảng ở công viên",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố trẻ|hồi tưởng giơ bảng ở công viên",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM132",
+  "actor": "Crusher",
+  "time": [
+   166.0,
+   167.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D076",
+  "action": "ngửa người cười",
+  "group": "expression",
+  "face": "ngửa người cười",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|ngửa người cười",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM133",
+  "actor": "Bố",
+  "time": [
+   167.0,
+   170.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D077",
+  "action": "gồng hai tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|gồng hai tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM134",
+  "actor": "Crusher",
+  "time": [
+   167.0,
+   170.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D077",
+  "action": "bật khỏi ngai ôm ngực",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|gồng hai tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM135",
+  "actor": "Môi trường",
+  "time": [
+   170.0,
+   171.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D078",
+  "action": "lâu đài rung",
+  "group": "cut",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Môi trường|lâu đài rung",
+  "usage": "chuyển cảnh",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM136",
+  "actor": "Crusher",
+  "time": [
+   171.0,
+   175.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D079",
+  "action": "quỳ giơ tay van xin rồi ôm mặt",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|quỳ giơ tay van xin rồi ôm mặt",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM137",
+  "actor": "Mẹ trẻ",
+  "time": [
+   175.0,
+   178.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D080",
+  "action": "ngồi trên lưng lính quay nhìn bố",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngồi trên lưng lính quay nhìn bố",
+  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM138",
+  "actor": "Lính",
+  "time": [
+   175.0,
+   178.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D080",
+  "action": "quỳ đỡ mẹ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM139",
+  "actor": "Bố",
+  "time": [
+   175.0,
+   178.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D080",
+  "action": "đứng đối diện",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM140",
+  "actor": "Bố",
+  "time": [
+   178.0,
+   180.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D081",
+  "action": "giơ bảng tiết lộ thân phận",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|giơ bảng tiết lộ thân phận",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM141",
+  "actor": "Mẹ trẻ",
+  "time": [
+   180.0,
+   181.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D082",
+  "action": "mỉm cười mắt tim",
+  "group": "expression",
+  "face": "mỉm cười mắt tim",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|mỉm cười mắt tim",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM142",
+  "actor": "Bố",
+  "time": [
+   181.0,
+   183.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D083",
+  "action": "chìa tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chìa tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM143",
+  "actor": "Mẹ trẻ",
+  "time": [
+   181.0,
+   183.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D083",
+  "action": "đưa tay đáp lại",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chìa tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM144",
+  "actor": "Bố",
+  "time": [
+   183.0,
+   185.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D084",
+  "action": "đi giữa hàng người",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đi giữa hàng người",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM145",
+  "actor": "Khách",
+  "time": [
+   183.0,
+   185.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D084",
+  "action": "giơ tay mừng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|đi giữa hàng người",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM146",
+  "actor": "Ông ngoại",
+  "time": [
+   185.0,
+   188.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D085",
+  "action": "bắt tay vung tay đề nghị thưởng",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|bắt tay vung tay đề nghị thưởng",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM147",
+  "actor": "Bố",
+  "time": [
+   185.0,
+   188.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D085",
+  "action": "đứng nghe",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|bắt tay vung tay đề nghị thưởng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM148",
+  "actor": "Bố",
+  "time": [
+   188.0,
+   190.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D086",
+  "action": "giơ bảng xin hẹn hò",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|giơ bảng xin hẹn hò",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM149",
+  "actor": "Khách",
+  "time": [
+   188.0,
+   190.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D086",
+  "action": "đứng khựng",
+  "group": "timing",
+  "face": "đứng khựng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|giơ bảng xin hẹn hò",
+  "usage": "ngắt nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM150",
+  "actor": "Ông ngoại",
+  "time": [
+   190.0,
+   194.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D087",
+  "action": "ngước lên rồi cau mày xua tay",
+  "group": "interaction",
+  "face": "cau mày xua tay",
+  "gaze": "ngước lên",
+  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM151",
+  "actor": "Bố",
+  "time": [
+   190.0,
+   194.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D087",
+  "action": "đứng nhìn xuống",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng nhìn xuống",
+  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM152",
+  "actor": "Vệ sĩ",
+  "time": [
+   190.0,
+   194.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D087",
+  "action": "giữ hàng sau lưng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM153",
+  "actor": "Mẹ trẻ",
+  "time": [
+   194.0,
+   197.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D088",
+  "action": "tiến vào giữa phân bua",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM154",
+  "actor": "Ông ngoại",
+  "time": [
+   194.0,
+   197.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D088",
+  "action": "đối mặt con",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đối mặt con",
+  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM155",
+  "actor": "Bố",
+  "time": [
+   194.0,
+   197.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D088",
+  "action": "đứng sau",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM156",
+  "actor": "Ông ngoại",
+  "time": [
+   197.0,
+   200.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D089",
+  "action": "chìa séc",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|chìa séc",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM157",
+  "actor": "Mẹ trẻ",
+  "time": [
+   197.0,
+   200.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D089",
+  "action": "đứng giữa hai người",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|chìa séc",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM158",
+  "actor": "Bố",
+  "time": [
+   200.0,
+   203.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D090",
+  "action": "nhìn tờ séc rồi xé đôi",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "nhìn tờ séc",
+  "cue": "Bố|nhìn tờ séc rồi xé đôi",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM159",
+  "actor": "Ông ngoại",
+  "time": [
+   200.0,
+   203.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D090",
+  "action": "đưa tay chờ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|nhìn tờ séc rồi xé đôi",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM160",
+  "actor": "Ông ngoại",
+  "time": [
+   203.0,
+   205.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D091",
+  "action": "đỏ mặt nổi giận",
+  "group": "pose",
+  "face": "đỏ mặt nổi giận",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|đỏ mặt nổi giận",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM161",
+  "actor": "Băng nhóm",
+  "time": [
+   205.0,
+   210.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D092",
+  "action": "đi hàng dài đá cửa giày bật ra",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Băng nhóm|đi hàng dài đá cửa giày bật ra",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM162",
+  "actor": "Bố",
+  "time": [
+   210.0,
+   214.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D093",
+  "action": "mở cửa tiếp tục ăn",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|mở cửa tiếp tục ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM163",
+  "actor": "Băng nhóm",
+  "time": [
+   210.0,
+   214.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D093",
+  "action": "xông vào đấm",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|mở cửa tiếp tục ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM164",
+  "actor": "Bố",
+  "time": [
+   214.0,
+   216.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D094",
+  "action": "gồng tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|gồng tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM165",
+  "actor": "Băng nhóm",
+  "time": [
+   214.0,
+   216.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D094",
+  "action": "bay xuống sông",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|gồng tay",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM166",
+  "actor": "Ông ngoại",
+  "time": [
+   216.0,
+   217.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D095",
+  "action": "ra lệnh tiếp viện",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|ra lệnh tiếp viện",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM167",
+  "actor": "Băng nhóm",
+  "time": [
+   217.0,
+   220.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D096",
+  "action": "đứng thành hàng rồi nằm nối nhau",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Băng nhóm|đứng thành hàng rồi nằm nối nhau",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM168",
+  "actor": "Bố",
+  "time": [
+   217.0,
+   220.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D096",
+  "action": "bước qua lưng họ",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Băng nhóm|đứng thành hàng rồi nằm nối nhau",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM169",
+  "actor": "Đô vật",
+  "time": [
+   220.0,
+   223.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D097",
+  "action": "giơ tay thách đấu",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đô vật|giơ tay thách đấu",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM170",
+  "actor": "Bố",
+  "time": [
+   220.0,
+   223.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D097",
+  "action": "khoanh tay rồi ôm đối thủ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đô vật|giơ tay thách đấu",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM171",
+  "actor": "Đô vật",
+  "time": [
+   223.0,
+   224.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D098",
+  "action": "đứng bán hoa",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Đô vật|đứng bán hoa",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM172",
+  "actor": "Bố",
+  "time": [
+   224.0,
+   228.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D099",
+  "action": "chụp lưới kéo căng rồi thả diều",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chụp lưới kéo căng rồi thả diều",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM173",
+  "actor": "Ông ngoại",
+  "time": [
+   228.0,
+   232.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D100",
+  "action": "tới tận cửa chỉ tay từ chối",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|tới tận cửa chỉ tay từ chối",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM174",
+  "actor": "Bố",
+  "time": [
+   228.0,
+   232.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D100",
+  "action": "đứng trên bậc",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|tới tận cửa chỉ tay từ chối",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM175",
+  "actor": "Mẹ trẻ",
+  "time": [
+   232.0,
+   235.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D101",
+  "action": "trèo khỏi cửa sổ đeo túi rồi gõ cửa",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|trèo khỏi cửa sổ đeo túi rồi gõ cửa",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM176",
+  "actor": "Bố",
+  "time": [
+   235.0,
+   238.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D102",
+  "action": "xuất hiện ở cửa gom chuối",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|xuất hiện ở cửa gom chuối",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM177",
+  "actor": "Mẹ trẻ",
+  "time": [
+   235.0,
+   238.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D102",
+  "action": "đứng đợi",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|xuất hiện ở cửa gom chuối",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM178",
+  "actor": "Bố",
+  "time": [
+   238.0,
+   239.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D103",
+  "action": "chạy cùng mẹ",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chạy cùng mẹ",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM179",
+  "actor": "Mẹ trẻ",
+  "time": [
+   238.0,
+   239.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D103",
+  "action": "chạy sát bố",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|chạy cùng mẹ",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM180",
+  "actor": "Ông ngoại",
+  "time": [
+   239.0,
+   244.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D104",
+  "action": "giận dữ gọi người",
+  "group": "interaction",
+  "face": "giận dữ gọi người",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|giận dữ gọi người",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM181",
+  "actor": "Các nhóm",
+  "time": [
+   239.0,
+   244.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D104",
+  "action": "tập hợp thành hàng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|giận dữ gọi người",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM182",
+  "actor": "Anh em khổng lồ",
+  "time": [
+   244.0,
+   248.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D105",
+  "action": "xếp hàng áp sát",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM183",
+  "actor": "Bố",
+  "time": [
+   244.0,
+   248.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D105",
+  "action": "kéo trói cả nhóm",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM184",
+  "actor": "Mẹ trẻ",
+  "time": [
+   244.0,
+   248.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D105",
+  "action": "đứng cạnh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM185",
+  "actor": "Người tay máy",
+  "time": [
+   248.0,
+   251.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D106",
+  "action": "đối mặt đưa hai tay ra",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đối mặt đưa hai tay ra",
+  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM186",
+  "actor": "Bố",
+  "time": [
+   248.0,
+   251.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D106",
+  "action": "bẻ hai cánh tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM187",
+  "actor": "Mẹ trẻ",
+  "time": [
+   248.0,
+   251.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D106",
+  "action": "đứng phía sau",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM188",
+  "actor": "Crusher",
+  "time": [
+   251.0,
+   256.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D107",
+  "action": "chạy tới cùng đồng bọn rồi bay về ngai",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|chạy tới cùng đồng bọn rồi bay về ngai",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM189",
+  "actor": "Bố",
+  "time": [
+   251.0,
+   256.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D107",
+  "action": "ném đối thủ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Crusher|chạy tới cùng đồng bọn rồi bay về ngai",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM190",
+  "actor": "Băng nhóm",
+  "time": [
+   256.0,
+   258.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D108",
+  "action": "bao vây",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Băng nhóm|bao vây",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM191",
+  "actor": "Bố",
+  "time": [
+   256.0,
+   258.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D108",
+  "action": "vung tay đánh bật",
+  "group": "motion",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Băng nhóm|bao vây",
+  "usage": "chuyển động",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM192",
+  "actor": "Jax",
+  "time": [
+   258.0,
+   260.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D109",
+  "action": "kể tại bàn ăn",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Jax|kể tại bàn ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM193",
+  "actor": "Bố",
+  "time": [
+   258.0,
+   260.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D109",
+  "action": "giơ tay",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Jax|kể tại bàn ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM194",
+  "actor": "Bố",
+  "time": [
+   260.0,
+   262.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D110",
+  "action": "dang tay che cho mẹ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|dang tay che cho mẹ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM195",
+  "actor": "Mẹ trẻ",
+  "time": [
+   260.0,
+   262.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D110",
+  "action": "nép sau lưng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|dang tay che cho mẹ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM196",
+  "actor": "Bố",
+  "time": [
+   262.0,
+   264.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D111",
+  "action": "quỳ giơ bảng cầu hôn",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|quỳ giơ bảng cầu hôn",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM197",
+  "actor": "Mẹ trẻ",
+  "time": [
+   262.0,
+   264.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D111",
+  "action": "đứng đối diện",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|quỳ giơ bảng cầu hôn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM198",
+  "actor": "Mẹ trẻ",
+  "time": [
+   264.0,
+   267.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D112",
+  "action": "nhận lời rồi vung dép",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|nhận lời rồi vung dép",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM199",
+  "actor": "Bố",
+  "time": [
+   264.0,
+   267.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D112",
+  "action": "đón cú đánh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ trẻ|nhận lời rồi vung dép",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM200",
+  "actor": "Khỉ thầy",
+  "time": [
+   267.0,
+   269.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D113",
+  "action": "ăn bánh cưới",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|ăn bánh cưới",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM201",
+  "actor": "Cặp đôi",
+  "time": [
+   267.0,
+   269.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D113",
+  "action": "đứng cạnh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Khỉ thầy|ăn bánh cưới",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM202",
+  "actor": "Bố",
+  "time": [
+   269.0,
+   270.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D114",
+  "action": "bế con",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|bế con",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM203",
+  "actor": "Mẹ",
+  "time": [
+   269.0,
+   270.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D114",
+  "action": "ngồi trên giường",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|bế con",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM204",
+  "actor": "Em trai",
+  "time": [
+   270.0,
+   272.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D115",
+  "action": "ngồi trên giường rồi giường đổ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em trai|ngồi trên giường rồi giường đổ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM205",
+  "actor": "Bố",
+  "time": [
+   270.0,
+   272.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D115",
+  "action": "đứng cạnh mẹ",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em trai|ngồi trên giường rồi giường đổ",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM206",
+  "actor": "Em bé",
+  "time": [
+   272.0,
+   275.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D116",
+  "action": "ngồi nhìn thẳng",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngồi nhìn thẳng",
+  "cue": "Em bé|ngồi nhìn thẳng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM207",
+  "actor": "Bác sĩ",
+  "time": [
+   272.0,
+   275.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D116",
+  "action": "há miệng quay đi",
+  "group": "expression",
+  "face": "há miệng quay đi",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em bé|ngồi nhìn thẳng",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM208",
+  "actor": "Bố",
+  "time": [
+   275.0,
+   278.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D117",
+  "action": "nâng rồi hạ bảng kết chuyện",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|nâng rồi hạ bảng kết chuyện",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM209",
+  "actor": "Cả nhà",
+  "time": [
+   275.0,
+   278.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D117",
+  "action": "ngồi nhìn",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngồi nhìn",
+  "cue": "Bố|nâng rồi hạ bảng kết chuyện",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM210",
+  "actor": "Mẹ",
+  "time": [
+   278.0,
+   279.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D118",
+  "action": "lau mắt",
+  "group": "expression",
+  "face": "lau mắt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|lau mắt",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM211",
+  "actor": "Em trai",
+  "time": [
+   279.0,
+   280.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D119",
+  "action": "ngừng ăn",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em trai|ngừng ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM212",
+  "actor": "Jax",
+  "time": [
+   279.0,
+   280.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D119",
+  "action": "ngồi cạnh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em trai|ngừng ăn",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM213",
+  "actor": "Môi trường",
+  "time": [
+   280.0,
+   282.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D120",
+  "action": "giữ cửa trong ba tiếng gõ",
+  "group": "cut",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Môi trường|giữ cửa trong ba tiếng gõ",
+  "usage": "chuyển cảnh",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM214",
+  "actor": "Bố",
+  "time": [
+   282.0,
+   283.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D121",
+  "action": "dừng nhai đột ngột",
+  "group": "timing",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|dừng nhai đột ngột",
+  "usage": "ngắt nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM215",
+  "actor": "Mẹ",
+  "time": [
+   283.0,
+   284.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D122",
+  "action": "đứng dậy hướng về cửa",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "đứng dậy hướng về cửa",
+  "cue": "Mẹ|đứng dậy hướng về cửa",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM216",
+  "actor": "Bố",
+  "time": [
+   284.0,
+   288.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D123",
+  "action": "ra mở cửa",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ra mở cửa",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM217",
+  "actor": "Ông ngoại",
+  "time": [
+   284.0,
+   288.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D123",
+  "action": "đứng một mình cười",
+  "group": "expression",
+  "face": "đứng một mình cười",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|ra mở cửa",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM218",
+  "actor": "Hai con",
+  "time": [
+   288.0,
+   289.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D124",
+  "action": "há miệng sững sờ",
+  "group": "expression",
+  "face": "há miệng sững sờ",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Hai con|há miệng sững sờ",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM219",
+  "actor": "Ông ngoại",
+  "time": [
+   289.0,
+   290.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D125",
+  "action": "cười chào con",
+  "group": "expression",
+  "face": "cười chào con",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|cười chào con",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM220",
+  "actor": "Mẹ",
+  "time": [
+   290.0,
+   291.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D126",
+  "action": "đứng há miệng cạnh bàn",
+  "group": "expression",
+  "face": "đứng há miệng cạnh bàn",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|đứng há miệng cạnh bàn",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM221",
+  "actor": "Ông ngoại",
+  "time": [
+   291.0,
+   293.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D127",
+  "action": "nhìn bố rồi nhìn qua vai",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "nhìn bố",
+  "cue": "Ông ngoại|nhìn bố rồi nhìn qua vai",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM222",
+  "actor": "Bố",
+  "time": [
+   291.0,
+   293.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D127",
+  "action": "đứng chặn cửa",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|nhìn bố rồi nhìn qua vai",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM223",
+  "actor": "Em bé",
+  "time": [
+   293.0,
+   294.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D128",
+  "action": "ngồi nhìn về cửa",
+  "group": "pose",
+  "face": "chưa xác định nét mặt",
+  "gaze": "ngồi nhìn về cửa",
+  "cue": "Em bé|ngồi nhìn về cửa",
+  "usage": "dáng chốt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM224",
+  "actor": "Bố",
+  "time": [
+   294.0,
+   297.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D129",
+  "action": "che miệng nhìn khách",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "che miệng nhìn khách",
+  "cue": "Bố|che miệng nhìn khách",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM225",
+  "actor": "Ông ngoại",
+  "time": [
+   294.0,
+   297.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D129",
+  "action": "tiến vào chỉ về phía cháu",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|che miệng nhìn khách",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM226",
+  "actor": "Em bé",
+  "time": [
+   297.0,
+   299.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D130",
+  "action": "nhìn thẳng cười",
+  "group": "expression",
+  "face": "nhìn thẳng cười",
+  "gaze": "nhìn thẳng cười",
+  "cue": "Em bé|nhìn thẳng cười",
+  "usage": "đổi nét mặt",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM227",
+  "actor": "Mẹ",
+  "time": [
+   299.0,
+   301.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D131",
+  "action": "bước chắn trước con nâng dép",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|bước chắn trước con nâng dép",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM228",
+  "actor": "Em bé",
+  "time": [
+   299.0,
+   301.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D131",
+  "action": "ngồi phía sau",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|bước chắn trước con nâng dép",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM229",
+  "actor": "Ông ngoại",
+  "time": [
+   301.0,
+   304.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D132",
+  "action": "cười đáp giơ dép vàng",
+  "group": "pantomime",
+  "face": "cười đáp giơ dép vàng",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|cười đáp giơ dép vàng",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM230",
+  "actor": "Bố",
+  "time": [
+   301.0,
+   304.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D132",
+  "action": "đứng sau",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ông ngoại|cười đáp giơ dép vàng",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM231",
+  "actor": "Mẹ",
+  "time": [
+   304.0,
+   305.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D133",
+  "action": "nghiêng sang thì thầm",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|nghiêng sang thì thầm",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM232",
+  "actor": "Jax",
+  "time": [
+   304.0,
+   305.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D133",
+  "action": "quay sang nghe",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Mẹ|nghiêng sang thì thầm",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM233",
+  "actor": "Em bé",
+  "time": [
+   305.0,
+   308.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D134",
+  "action": "giơ tất",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em bé|giơ tất",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM234",
+  "actor": "Jax",
+  "time": [
+   305.0,
+   308.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D134",
+  "action": "cúi tránh",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Em bé|giơ tất",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM235",
+  "actor": "Ba thế hệ",
+  "time": [
+   308.0,
+   310.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D135",
+  "action": "giữ thế đối đầu giơ tay",
+  "group": "hold",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ba thế hệ|giữ thế đối đầu giơ tay",
+  "usage": "giữ nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM236",
+  "actor": "Bố",
+  "time": [
+   308.0,
+   310.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D135",
+  "action": "lùi ra xa",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Ba thế hệ|giữ thế đối đầu giơ tay",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM237",
+  "actor": "Bố",
+  "time": [
+   310.0,
+   313.0
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D136",
+  "action": "lùi chậm giơ bảng không tham gia",
+  "group": "pantomime",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Bố|lùi chậm giơ bảng không tham gia",
+  "usage": "diễn vật tưởng tượng",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM238",
+  "actor": "Jax",
+  "time": [
+   313.0,
+   314.517
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D137",
+  "action": "nhìn thẳng giơ tay kết chuyện",
+  "group": "interaction",
+  "face": "chưa xác định nét mặt",
+  "gaze": "nhìn thẳng giơ tay kết chuyện",
+  "cue": "Jax|nhìn thẳng giơ tay kết chuyện",
+  "usage": "phản ứng nhiều vai",
+  "status": "logged",
+  "sample_fps": 1
+ },
+ {
+  "id": "HM239",
+  "actor": "Gia đình",
+  "time": [
+   313.0,
+   314.517
+  ],
+  "source": "Hv-AtzyrkmQ",
+  "reference": "D137",
+  "action": "giữ thế đối đầu",
+  "group": "hold",
+  "face": "chưa xác định nét mặt",
+  "gaze": "chưa rõ hướng mắt",
+  "cue": "Jax|nhìn thẳng giơ tay kết chuyện",
+  "usage": "giữ nhịp",
+  "status": "logged",
+  "sample_fps": 1
+ }
+]

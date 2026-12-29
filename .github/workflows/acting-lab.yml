@@ -1,0 +1,37 @@
+name: Silent acting study
+on:
+  push:
+    branches: [studio/jax-storytime]
+    paths: ['lab/request.txt']
+permissions:
+  contents: read
+jobs:
+  study:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 1
+      LP_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 ACTING_SYSTEM/validate_acting.py lab/plan.json
+      - name: Install Blender 4.3.2
+        run: |
+          set -eu
+          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          tar xf /tmp/bl.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri xvfb xauth
+          bash pilot/ffmpeg.sh
+      - run: |
+          mkdir -p frames
+          xvfb-run -a blender -b -t 4 --disable-autoexec --python-exit-code 1 -P lab/play.py -- $(seq 0 92)
+          ffmpeg -v error -framerate 12 -i frames/%03d.png -pix_fmt yuv420p -crf 13 acting.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acting
+          path: acting.mp4
