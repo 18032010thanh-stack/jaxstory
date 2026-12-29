@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   acting:
-    if: contains(github.event.head_commit.message, '[picture]')
+    if: contains(github.event.head_commit.message, '[picture]') || contains(github.event.head_commit.message, '[finish]')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -71,6 +71,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   finish:
+    needs: acting
     if: contains(github.event.head_commit.message, '[finish]')
     runs-on: ubuntu-24.04
     timeout-minutes: 8

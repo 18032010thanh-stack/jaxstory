@@ -12,10 +12,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|nâng con trên một tay",
+  "cue": "nâng con trên một tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM002",
@@ -30,10 +30,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|nâng con trên một tay",
+  "cue": "nâng con trên một tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM003",
@@ -48,10 +48,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "ngước lên cạnh bố",
-  "cue": "Bố|nâng con trên một tay",
+  "cue": "nâng con trên một tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM004",
@@ -66,10 +66,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chìa bảng chào thay lời",
+  "cue": "chìa bảng chào thay lời",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM005",
@@ -84,10 +84,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đưa tay lên miệng cạnh đống chuối",
+  "cue": "đưa tay lên miệng cạnh đống chuối",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM006",
@@ -100,12 +100,12 @@
   "reference": "D004",
   "action": "khựng nhe răng rồi che mặt",
   "group": "timing",
-  "face": "khựng nhe răng",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|khựng nhe răng rồi che mặt",
+  "face": "nhe răng",
+  "gaze": "về người đối diện",
+  "cue": "khựng nhe răng rồi che mặt",
   "usage": "ngắt nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM007",
@@ -120,10 +120,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|đứng cạnh bố",
+  "cue": "đứng cạnh bố",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM008",
@@ -138,10 +138,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|đứng cạnh bố",
+  "cue": "đứng cạnh bố",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM009",
@@ -156,10 +156,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Hai con|đứng cạnh nhau quay về máy",
+  "cue": "đứng cạnh nhau quay về máy",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM010",
@@ -174,11 +174,12 @@
   "group": "interaction",
   "face": "đang ăn",
   "gaze": "về phía con",
-  "cue": "Bố|giữ tay sát miệng",
+  "cue": "giữ tay sát miệng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM011",
@@ -193,11 +194,12 @@
   "group": "interaction",
   "face": "tò mò",
   "gaze": "về bố",
-  "cue": "Bố|giữ tay sát miệng",
+  "cue": "giữ tay sát miệng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM012",
@@ -212,11 +214,12 @@
   "group": "interaction",
   "face": "há miệng",
   "gaze": "ngước nhìn bố",
-  "cue": "Bố|giữ tay sát miệng",
+  "cue": "giữ tay sát miệng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM013",
@@ -231,11 +234,12 @@
   "group": "interaction",
   "face": "khuất mặt",
   "gaze": "qua hai con về bố",
-  "cue": "Bố|giữ tay sát miệng",
+  "cue": "giữ tay sát miệng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D007 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM014",
@@ -250,7 +254,7 @@
   "group": "interaction",
   "face": "khuất một phần",
   "gaze": "qua vai anh",
-  "cue": "Bố|giữ tay sát miệng",
+  "cue": "giữ tay sát miệng",
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
@@ -268,12 +272,13 @@
   "action": "há miệng buông tay rồi đứng hình",
   "group": "expression",
   "face": "mắt tròn miệng O",
-  "gaze": "xuống chỗ tay rơi",
-  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "gaze": "nhìn xuống rồi ngước lên",
+  "cue": "há miệng buông tay rồi đứng hình",
   "usage": "đổi nét mặt",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM016",
@@ -288,11 +293,12 @@
   "group": "expression",
   "face": "há miệng",
   "gaze": "ngước nhìn bố",
-  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "cue": "há miệng buông tay rồi đứng hình",
   "usage": "đổi nét mặt",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM017",
@@ -307,11 +313,12 @@
   "group": "interaction",
   "face": "ngạc nhiên",
   "gaze": "về bố",
-  "cue": "Bố|há miệng buông tay rồi đứng hình",
+  "cue": "há miệng buông tay rồi đứng hình",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D008 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM018",
@@ -326,11 +333,12 @@
   "group": "expression",
   "face": "mỉm cười",
   "gaze": "qua hai con về bố",
-  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "cue": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
   "usage": "đổi nét mặt",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM019",
@@ -345,11 +353,12 @@
   "group": "interaction",
   "face": "ngạc nhiên",
   "gaze": "về mẹ",
-  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "cue": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D009 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM020",
@@ -364,7 +373,7 @@
   "group": "interaction",
   "face": "khuất một phần",
   "gaze": "qua vai anh",
-  "cue": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+  "cue": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
@@ -383,11 +392,12 @@
   "group": "interaction",
   "face": "lo lắng",
   "gaze": "về mẹ",
-  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "cue": "giơ tay cao hỏi lại giữ dáng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM022",
@@ -402,11 +412,12 @@
   "group": "interaction",
   "face": "ngạc nhiên",
   "gaze": "về bố",
-  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "cue": "giơ tay cao hỏi lại giữ dáng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM023",
@@ -421,11 +432,12 @@
   "group": "interaction",
   "face": "há miệng",
   "gaze": "ngước nhìn bố",
-  "cue": "Bố|giơ tay cao hỏi lại giữ dáng",
+  "cue": "giơ tay cao hỏi lại giữ dáng",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D010 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM024",
@@ -440,11 +452,12 @@
   "group": "expression",
   "face": "nghiêm",
   "gaze": "qua hai con về bố",
-  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "cue": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
   "usage": "đổi nét mặt",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM025",
@@ -459,11 +472,12 @@
   "group": "interaction",
   "face": "ngạc nhiên",
   "gaze": "về mẹ",
-  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "cue": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D011 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM026",
@@ -478,7 +492,7 @@
   "group": "interaction",
   "face": "khuất một phần",
   "gaze": "qua vai anh",
-  "cue": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+  "cue": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
   "usage": "phản ứng nhiều vai",
   "status": "built",
   "sample_fps": 12,
@@ -495,13 +509,14 @@
   "reference": "D012",
   "action": "nghiến răng xoay tay đổi ý rồi rụt đầu",
   "group": "interaction",
-  "face": "nghiến răng rồi cứng mặt",
+  "face": "nghiến răng và cúi đầu",
   "gaze": "về mẹ",
-  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "cue": "nghiến răng xoay tay đổi ý rồi rụt đầu",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM028",
@@ -516,11 +531,12 @@
   "group": "interaction",
   "face": "ngạc nhiên",
   "gaze": "về bố",
-  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "cue": "nghiến răng xoay tay đổi ý rồi rụt đầu",
   "usage": "phản ứng nhiều vai",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM029",
@@ -535,11 +551,12 @@
   "group": "hold",
   "face": "há miệng",
   "gaze": "ngước nhìn bố",
-  "cue": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+  "cue": "nghiến răng xoay tay đổi ý rồi rụt đầu",
   "usage": "giữ nhịp",
-  "status": "built",
+  "status": "reviewed",
   "sample_fps": 12,
-  "code": "lab/play.py"
+  "code": "lab/play.py",
+  "review": "Bản nhẹ 12 fps, xem ghép đôi D012 theo lab/review.md. Chờ chủ dự án duyệt."
  },
  {
   "id": "HM030",
@@ -554,10 +571,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng gầy cạnh cột khi máy ngước lên",
-  "cue": "Bố trẻ|đứng gầy cạnh cột khi máy ngước lên",
+  "cue": "đứng gầy cạnh cột khi máy ngước lên",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM031",
@@ -572,10 +589,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng nhìn từ cửa",
-  "cue": "Bố trẻ|đứng gầy cạnh cột khi máy ngước lên",
+  "cue": "đứng gầy cạnh cột khi máy ngước lên",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM032",
@@ -588,12 +605,12 @@
   "reference": "D014",
   "action": "trố mắt nghiến răng khi khoe thắt lưng",
   "group": "expression",
-  "face": "trố mắt nghiến răng khi khoe thắt lưng",
+  "face": "mắt tròn, nghiến răng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|trố mắt nghiến răng khi khoe thắt lưng",
+  "cue": "trố mắt nghiến răng khi khoe thắt lưng",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM033",
@@ -608,10 +625,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|bước lọt qua mưa",
+  "cue": "bước lọt qua mưa",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM034",
@@ -626,10 +643,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|bước lọt qua mưa",
+  "cue": "bước lọt qua mưa",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM035",
@@ -644,10 +661,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|ngửa người trượt trong bồn tắm",
+  "cue": "ngửa người trượt trong bồn tắm",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM036",
@@ -661,11 +678,11 @@
   "action": "đưa bảng nhỏ chào",
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|đưa bảng nhỏ chào",
+  "gaze": "người đối diện",
+  "cue": "đưa bảng nhỏ chào",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM037",
@@ -680,10 +697,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|đưa bảng nhỏ chào",
+  "cue": "đưa bảng nhỏ chào",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM038",
@@ -698,10 +715,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Nhóm bắt nạt|vây sát trêu chọc",
+  "cue": "vây sát trêu chọc",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM039",
@@ -715,11 +732,11 @@
   "action": "đứng kẹt ở giữa",
   "group": "interaction",
   "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Nhóm bắt nạt|vây sát trêu chọc",
+  "gaze": "nhóm bắt nạt",
+  "cue": "vây sát trêu chọc",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM040",
@@ -734,10 +751,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Nhóm bắt nạt|dùng bố làm dây nhảy",
+  "cue": "dùng bố làm dây nhảy",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM041",
@@ -752,10 +769,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Nhóm bắt nạt|dùng bố làm dây nhảy",
+  "cue": "dùng bố làm dây nhảy",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM042",
@@ -768,12 +785,12 @@
   "reference": "D020",
   "action": "ngồi co vai một mình trên ghế",
   "group": "pose",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|ngồi co vai một mình trên ghế",
+  "face": "miệng trễ",
+  "gaze": "phía trước",
+  "cue": "ngồi co vai một mình trên ghế",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM043",
@@ -784,14 +801,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D021",
-  "action": "cúi nhìn phần ăn rồi thử nâng bút nghiến răng",
+  "action": "cúi nhìn phần ăn rồi thử nâng bút, nghiến răng",
   "group": "pose",
   "face": "thử nâng bút nghiến răng",
   "gaze": "cúi nhìn phần ăn",
-  "cue": "Bố trẻ|cúi nhìn phần ăn rồi thử nâng bút nghiến răng",
+  "cue": "cúi nhìn phần ăn rồi thử nâng bút, nghiến răng",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM044",
@@ -806,10 +823,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|quay về người mới tới",
+  "cue": "quay về người mới tới",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM045",
@@ -822,12 +839,12 @@
   "reference": "D023",
   "action": "xe chạy vào khung",
   "group": "cut",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Môi trường|xe chạy vào khung",
+  "face": "không áp dụng",
+  "gaze": "không áp dụng",
+  "cue": "xe chạy vào khung",
   "usage": "chuyển cảnh",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM046",
@@ -838,14 +855,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D024",
-  "action": "đứng trước xe bước về máy",
+  "action": "bước từ cạnh xe về máy rồi giơ tay chào",
   "group": "motion",
-  "face": "chưa xác định nét mặt",
+  "face": "mỉm cười",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|đứng trước xe bước về máy",
+  "cue": "bước từ cạnh xe về máy rồi giơ tay chào",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM047",
@@ -860,10 +877,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|đứng trước xe bước về máy",
+  "cue": "bước từ cạnh xe về máy rồi giơ tay chào",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM048",
@@ -878,10 +895,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "ngồi nhìn qua cửa kính",
-  "cue": "Ông ngoại|ngồi nhìn qua cửa kính",
+  "cue": "ngồi nhìn qua cửa kính",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM049",
@@ -894,12 +911,12 @@
   "reference": "D026",
   "action": "cắt nhanh qua các tài sản",
   "group": "cut",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Môi trường|cắt nhanh qua các tài sản",
+  "face": "không áp dụng",
+  "gaze": "không áp dụng",
+  "cue": "cắt nhanh qua các tài sản",
   "usage": "chuyển cảnh",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM050",
@@ -914,10 +931,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|đứng quan sát",
+  "cue": "đứng quan sát",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM051",
@@ -932,10 +949,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "hướng về cô gái",
-  "cue": "Mẹ trẻ|đứng quan sát",
+  "cue": "đứng quan sát",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM052",
@@ -950,10 +967,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bắt nạt|áp sát giật kem",
+  "cue": "áp sát giật kem",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM053",
@@ -968,10 +985,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bắt nạt|áp sát giật kem",
+  "cue": "áp sát giật kem",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM054",
@@ -986,10 +1003,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bắt nạt|áp sát giật kem",
+  "cue": "áp sát giật kem",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM055",
@@ -1004,10 +1021,10 @@
   "group": "timing",
   "face": "đứng khựng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đám đông|đứng khựng",
+  "cue": "đứng khựng",
   "usage": "ngắt nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM056",
@@ -1022,10 +1039,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đám đông|đứng khựng",
+  "cue": "đứng khựng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM057",
@@ -1040,10 +1057,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|tiến thẳng tới đối thủ",
+  "cue": "tiến thẳng tới đối thủ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM058",
@@ -1058,10 +1075,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng đối mặt",
-  "cue": "Mẹ trẻ|tiến thẳng tới đối thủ",
+  "cue": "tiến thẳng tới đối thủ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM059",
@@ -1076,10 +1093,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|vung tay tát bằng dép",
+  "cue": "vung tay tát bằng dép",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM060",
@@ -1094,10 +1111,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|vung tay tát bằng dép",
+  "cue": "vung tay tát bằng dép",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM061",
@@ -1112,10 +1129,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đồng bọn|quay chạy tán loạn",
+  "cue": "quay chạy tán loạn",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM062",
@@ -1130,10 +1147,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đồng bọn|quay chạy tán loạn",
+  "cue": "quay chạy tán loạn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM063",
@@ -1148,10 +1165,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|trả kem rồi rời đi",
+  "cue": "trả kem rồi rời đi",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM064",
@@ -1166,10 +1183,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|trả kem rồi rời đi",
+  "cue": "trả kem rồi rời đi",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM065",
@@ -1182,12 +1199,12 @@
   "reference": "D034",
   "action": "sững lại rồi mắt hóa tim tay mở",
   "group": "expression",
-  "face": "sững lại",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|sững lại rồi mắt hóa tim tay mở",
+  "face": "ngạc nhiên rồi mắt tim",
+  "gaze": "mẹ trẻ",
+  "cue": "sững lại rồi mắt hóa tim tay mở",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM066",
@@ -1202,10 +1219,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Vệ sĩ|đứng vòng quanh mẹ",
+  "cue": "đứng vòng quanh mẹ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM067",
@@ -1220,10 +1237,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Vệ sĩ|đứng vòng quanh mẹ",
+  "cue": "đứng vòng quanh mẹ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM068",
@@ -1235,13 +1252,13 @@
   "source": "Hv-AtzyrkmQ",
   "reference": "D036",
   "action": "giật người ở bàn ăn",
-  "group": "pose",
-  "face": "chưa xác định nét mặt",
+  "group": "timing",
+  "face": "kinh ngạc",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|giật người ở bàn ăn",
+  "cue": "giật người ở bàn ăn",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM069",
@@ -1256,10 +1273,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|quyết tâm bước tới mang bảng lớn",
+  "cue": "quyết tâm bước tới mang bảng lớn",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM070",
@@ -1271,13 +1288,13 @@
   "source": "Hv-AtzyrkmQ",
   "reference": "D038",
   "action": "tay bị kéo lên chân rời đất lướt qua công viên",
-  "group": "pose",
+  "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|tay bị kéo lên chân rời đất lướt qua công viên",
+  "cue": "tay bị kéo lên chân rời đất lướt qua công viên",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM071",
@@ -1292,10 +1309,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "quay nhìn lên trời",
-  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "cue": "quay nhìn lên trời",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM072",
@@ -1310,10 +1327,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "cue": "quay nhìn lên trời",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM073",
@@ -1328,10 +1345,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|quay nhìn lên trời",
+  "cue": "quay nhìn lên trời",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM074",
@@ -1346,10 +1363,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khán giả|tụ trước màn hình",
+  "cue": "tụ trước màn hình",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM075",
@@ -1364,10 +1381,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khán giả|tụ trước màn hình",
+  "cue": "tụ trước màn hình",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM076",
@@ -1382,10 +1399,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "cue": "áp đảo trước cửa tháp rồi giơ yêu sách",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM077",
@@ -1400,10 +1417,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "cue": "áp đảo trước cửa tháp rồi giơ yêu sách",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM078",
@@ -1418,10 +1435,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|áp đảo trước cửa tháp rồi giơ yêu sách",
+  "cue": "áp đảo trước cửa tháp rồi giơ yêu sách",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM079",
@@ -1436,10 +1453,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Vệ sĩ|chạy thành hàng",
+  "cue": "chạy thành hàng",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM080",
@@ -1454,10 +1471,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Vệ sĩ|chạy thành hàng",
+  "cue": "chạy thành hàng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM081",
@@ -1472,10 +1489,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|đối diện thùng trả về",
+  "cue": "đối diện thùng trả về",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM082",
@@ -1490,10 +1507,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|đứng bật dậy giơ bảng quyết tâm",
+  "cue": "đứng bật dậy giơ bảng quyết tâm",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM083",
@@ -1508,10 +1525,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|đi đến gõ cửa",
+  "cue": "đi đến gõ cửa",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM084",
@@ -1526,10 +1543,10 @@
   "group": "pantomime",
   "face": "nhìn bảng bật cười đóng cửa",
   "gaze": "nhìn bảng bật cười đóng cửa",
-  "cue": "Crusher|nhìn bảng bật cười đóng cửa",
+  "cue": "nhìn bảng bật cười đóng cửa",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM085",
@@ -1544,10 +1561,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|nhìn bảng bật cười đóng cửa",
+  "cue": "nhìn bảng bật cười đóng cửa",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM086",
@@ -1562,10 +1579,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|bị thổi bay đáp ngửa xuống giường",
+  "cue": "bị thổi bay đáp ngửa xuống giường",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM087",
@@ -1580,10 +1597,10 @@
   "group": "pose",
   "face": "ngồi nghiến răng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|ngồi nghiến răng rồi viết giơ lời thề",
+  "cue": "ngồi nghiến răng rồi viết giơ lời thề",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM088",
@@ -1598,10 +1615,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|bước khỏi thị trấn",
+  "cue": "bước khỏi thị trấn",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM089",
@@ -1614,12 +1631,12 @@
   "reference": "D050",
   "action": "toàn cảnh tháp",
   "group": "cut",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Môi trường|toàn cảnh tháp",
+  "face": "không áp dụng",
+  "gaze": "không áp dụng",
+  "cue": "toàn cảnh tháp",
   "usage": "chuyển cảnh",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM090",
@@ -1630,14 +1647,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D051",
-  "action": "ôm mặt rồi đổi sang ra lệnh",
+  "action": "quay từ song cửa về phía lính, giơ vật xanh",
   "group": "interaction",
-  "face": "chưa xác định nét mặt",
+  "face": "bình thản",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|ôm mặt rồi đổi sang ra lệnh",
+  "cue": "quay từ song cửa về phía lính, giơ vật xanh",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM091",
@@ -1652,10 +1669,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|ôm mặt rồi đổi sang ra lệnh",
+  "cue": "quay từ song cửa về phía lính, giơ vật xanh",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM092",
@@ -1670,10 +1687,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Lính|cúi làm vệ sinh",
+  "cue": "cúi làm vệ sinh",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM093",
@@ -1688,10 +1705,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Lính|cúi làm vệ sinh",
+  "cue": "cúi làm vệ sinh",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM094",
@@ -1706,10 +1723,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|ngồi cúi trên bài tập",
+  "cue": "ngồi cúi trên bài tập",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM095",
@@ -1724,10 +1741,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Lính|co cụm run sợ",
+  "cue": "co cụm run sợ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM096",
@@ -1742,10 +1759,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Lính|co cụm run sợ",
+  "cue": "co cụm run sợ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM097",
@@ -1756,14 +1773,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D055",
-  "action": "nhìn cửa thép rồi chờ",
+  "action": "thử cửa rồi ngồi khoanh tay đợi",
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "nhìn cửa thép",
-  "cue": "Mẹ trẻ|nhìn cửa thép rồi chờ",
+  "cue": "thử cửa rồi ngồi khoanh tay đợi",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM098",
@@ -1778,10 +1795,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|leo dốc tới cửa hang",
+  "cue": "leo dốc tới cửa hang",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM099",
@@ -1796,10 +1813,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|xuất hiện ở cửa hang",
+  "cue": "xuất hiện ở cửa hang",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM100",
@@ -1814,10 +1831,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|xuất hiện ở cửa hang",
+  "cue": "xuất hiện ở cửa hang",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM101",
@@ -1832,10 +1849,10 @@
   "group": "expression",
   "face": "giơ tay cười xoay lưng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|giơ tay cười xoay lưng",
+  "cue": "giơ tay cười xoay lưng",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM102",
@@ -1850,10 +1867,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|giơ tay cười xoay lưng",
+  "cue": "giơ tay cười xoay lưng",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM103",
@@ -1868,10 +1885,10 @@
   "group": "hold",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|đứng chờ rồi ngồi bất động trong tuyết",
+  "cue": "đứng chờ rồi ngồi bất động trong tuyết",
   "usage": "giữ nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM104",
@@ -1886,10 +1903,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|ném chuối",
+  "cue": "ném chuối",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM105",
@@ -1904,10 +1921,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|ném chuối",
+  "cue": "ném chuối",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM106",
@@ -1922,10 +1939,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|làm mẫu nâng đá ăn chuối và giữ im lặng",
+  "cue": "làm mẫu nâng đá ăn chuối và giữ im lặng",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM107",
@@ -1940,10 +1957,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|làm mẫu nâng đá ăn chuối và giữ im lặng",
+  "cue": "làm mẫu nâng đá ăn chuối và giữ im lặng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM108",
@@ -1958,10 +1975,10 @@
   "group": "hold",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ngồi im ở bàn",
+  "cue": "ngồi im ở bàn",
   "usage": "giữ nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM109",
@@ -1976,10 +1993,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ngồi im ở bàn",
+  "cue": "ngồi im ở bàn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM110",
@@ -1994,10 +2011,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|gồng nâng chuối thất bại",
+  "cue": "gồng nâng chuối thất bại",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM111",
@@ -2012,10 +2029,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng nhìn",
-  "cue": "Bố trẻ|gồng nâng chuối thất bại",
+  "cue": "gồng nâng chuối thất bại",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM112",
@@ -2030,10 +2047,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|giơ đá quá đầu",
+  "cue": "giơ đá quá đầu",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM113",
@@ -2048,10 +2065,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|giơ đá quá đầu",
+  "cue": "giơ đá quá đầu",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM114",
@@ -2066,10 +2083,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|nâng thầy lên",
+  "cue": "nâng thầy lên",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM115",
@@ -2084,10 +2101,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|nâng thầy lên",
+  "cue": "nâng thầy lên",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM116",
@@ -2102,10 +2119,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|ăn liên tục bên đống chuối",
+  "cue": "ăn liên tục bên đống chuối",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM117",
@@ -2120,10 +2137,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|ăn liên tục bên đống chuối",
+  "cue": "ăn liên tục bên đống chuối",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM118",
@@ -2138,10 +2155,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|siết người bung áo khoe cơ",
+  "cue": "siết người bung áo khoe cơ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM119",
@@ -2156,10 +2173,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|siết người bung áo khoe cơ",
+  "cue": "siết người bung áo khoe cơ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM120",
@@ -2174,10 +2191,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ôm khỉ con trước ngực",
+  "cue": "ôm khỉ con trước ngực",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM121",
@@ -2192,10 +2209,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ôm khỉ con trước ngực",
+  "cue": "ôm khỉ con trước ngực",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM122",
@@ -2210,10 +2227,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|trao chuối chỉ xuống núi",
+  "cue": "trao chuối chỉ xuống núi",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM123",
@@ -2228,10 +2245,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|trao chuối chỉ xuống núi",
+  "cue": "trao chuối chỉ xuống núi",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM124",
@@ -2246,10 +2263,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|sải bước vào phố giơ tay",
+  "cue": "sải bước vào phố giơ tay",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM125",
@@ -2264,10 +2281,10 @@
   "group": "hold",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng nhìn bất động",
-  "cue": "Bố|sải bước vào phố giơ tay",
+  "cue": "sải bước vào phố giơ tay",
   "usage": "giữ nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM126",
@@ -2282,10 +2299,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đi thẳng vào đám lính",
+  "cue": "đi thẳng vào đám lính",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM127",
@@ -2300,10 +2317,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đi thẳng vào đám lính",
+  "cue": "đi thẳng vào đám lính",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM128",
@@ -2318,10 +2335,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đi xuyên tường",
+  "cue": "đi xuyên tường",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM129",
@@ -2336,10 +2353,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|ngồi ngai rồi đứng bật dậy dang tay",
+  "cue": "ngồi ngai rồi đứng bật dậy dang tay",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM130",
@@ -2354,10 +2371,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|giơ bảng cũ",
+  "cue": "giơ bảng cũ",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM131",
@@ -2372,10 +2389,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố trẻ|hồi tưởng giơ bảng ở công viên",
+  "cue": "hồi tưởng giơ bảng ở công viên",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM132",
@@ -2390,10 +2407,10 @@
   "group": "expression",
   "face": "ngửa người cười",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|ngửa người cười",
+  "cue": "ngửa người cười",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM133",
@@ -2408,10 +2425,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|gồng hai tay",
+  "cue": "gồng hai tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM134",
@@ -2426,10 +2443,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|gồng hai tay",
+  "cue": "gồng hai tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM135",
@@ -2442,12 +2459,12 @@
   "reference": "D078",
   "action": "lâu đài rung",
   "group": "cut",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Môi trường|lâu đài rung",
+  "face": "không áp dụng",
+  "gaze": "không áp dụng",
+  "cue": "lâu đài rung",
   "usage": "chuyển cảnh",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM136",
@@ -2462,10 +2479,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|quỳ giơ tay van xin rồi ôm mặt",
+  "cue": "quỳ giơ tay van xin rồi ôm mặt",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM137",
@@ -2478,12 +2495,12 @@
   "reference": "D080",
   "action": "ngồi trên lưng lính quay nhìn bố",
   "group": "interaction",
-  "face": "chưa xác định nét mặt",
-  "gaze": "ngồi trên lưng lính quay nhìn bố",
-  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "face": "nhướng mày",
+  "gaze": "bố",
+  "cue": "ngồi trên lưng lính quay nhìn bố",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM138",
@@ -2498,10 +2515,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "cue": "ngồi trên lưng lính quay nhìn bố",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM139",
@@ -2516,10 +2533,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|ngồi trên lưng lính quay nhìn bố",
+  "cue": "ngồi trên lưng lính quay nhìn bố",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM140",
@@ -2534,10 +2551,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|giơ bảng tiết lộ thân phận",
+  "cue": "giơ bảng tiết lộ thân phận",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM141",
@@ -2552,10 +2569,10 @@
   "group": "expression",
   "face": "mỉm cười mắt tim",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|mỉm cười mắt tim",
+  "cue": "mỉm cười mắt tim",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM142",
@@ -2570,10 +2587,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chìa tay",
+  "cue": "chìa tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM143",
@@ -2584,14 +2601,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D083",
-  "action": "đưa tay đáp lại",
+  "action": "rời chỗ ngồi và nắm tay bố",
   "group": "interaction",
   "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chìa tay",
+  "gaze": "về bố",
+  "cue": "chìa tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM144",
@@ -2606,10 +2623,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đi giữa hàng người",
+  "cue": "đi giữa hàng người",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM145",
@@ -2624,10 +2641,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|đi giữa hàng người",
+  "cue": "đi giữa hàng người",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM146",
@@ -2642,10 +2659,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|bắt tay vung tay đề nghị thưởng",
+  "cue": "bắt tay vung tay đề nghị thưởng",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM147",
@@ -2660,10 +2677,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|bắt tay vung tay đề nghị thưởng",
+  "cue": "bắt tay vung tay đề nghị thưởng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM148",
@@ -2678,10 +2695,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|giơ bảng xin hẹn hò",
+  "cue": "giơ bảng xin hẹn hò",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM149",
@@ -2696,10 +2713,10 @@
   "group": "timing",
   "face": "đứng khựng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|giơ bảng xin hẹn hò",
+  "cue": "giơ bảng xin hẹn hò",
   "usage": "ngắt nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM150",
@@ -2714,10 +2731,10 @@
   "group": "interaction",
   "face": "cau mày xua tay",
   "gaze": "ngước lên",
-  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "cue": "ngước lên rồi cau mày xua tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM151",
@@ -2732,10 +2749,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng nhìn xuống",
-  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "cue": "ngước lên rồi cau mày xua tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM152",
@@ -2750,10 +2767,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|ngước lên rồi cau mày xua tay",
+  "cue": "ngước lên rồi cau mày xua tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM153",
@@ -2768,10 +2785,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "cue": "tiến vào giữa phân bua",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM154",
@@ -2786,10 +2803,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đối mặt con",
-  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "cue": "tiến vào giữa phân bua",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM155",
@@ -2804,10 +2821,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|tiến vào giữa phân bua",
+  "cue": "tiến vào giữa phân bua",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM156",
@@ -2822,10 +2839,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|chìa séc",
+  "cue": "chìa séc",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM157",
@@ -2840,10 +2857,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|chìa séc",
+  "cue": "chìa séc",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM158",
@@ -2858,10 +2875,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "nhìn tờ séc",
-  "cue": "Bố|nhìn tờ séc rồi xé đôi",
+  "cue": "nhìn tờ séc rồi xé đôi",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM159",
@@ -2876,10 +2893,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|nhìn tờ séc rồi xé đôi",
+  "cue": "nhìn tờ séc rồi xé đôi",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM160",
@@ -2892,12 +2909,12 @@
   "reference": "D091",
   "action": "đỏ mặt nổi giận",
   "group": "pose",
-  "face": "đỏ mặt nổi giận",
+  "face": "đỏ bừng, miệng mở",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|đỏ mặt nổi giận",
+  "cue": "đỏ mặt nổi giận",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM161",
@@ -2912,10 +2929,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Băng nhóm|đi hàng dài đá cửa giày bật ra",
+  "cue": "đi hàng dài đá cửa giày bật ra",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM162",
@@ -2930,10 +2947,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|mở cửa tiếp tục ăn",
+  "cue": "mở cửa tiếp tục ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM163",
@@ -2948,10 +2965,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|mở cửa tiếp tục ăn",
+  "cue": "mở cửa tiếp tục ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM164",
@@ -2966,10 +2983,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|gồng tay",
+  "cue": "gồng tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM165",
@@ -2984,10 +3001,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|gồng tay",
+  "cue": "gồng tay",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM166",
@@ -3002,10 +3019,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|ra lệnh tiếp viện",
+  "cue": "ra lệnh tiếp viện",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM167",
@@ -3020,10 +3037,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Băng nhóm|đứng thành hàng rồi nằm nối nhau",
+  "cue": "đứng thành hàng rồi nằm nối nhau",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM168",
@@ -3038,10 +3055,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Băng nhóm|đứng thành hàng rồi nằm nối nhau",
+  "cue": "đứng thành hàng rồi nằm nối nhau",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM169",
@@ -3056,10 +3073,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đô vật|giơ tay thách đấu",
+  "cue": "giơ tay thách đấu",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM170",
@@ -3074,10 +3091,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đô vật|giơ tay thách đấu",
+  "cue": "giơ tay thách đấu",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM171",
@@ -3092,10 +3109,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Đô vật|đứng bán hoa",
+  "cue": "đứng bán hoa",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM172",
@@ -3110,10 +3127,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chụp lưới kéo căng rồi thả diều",
+  "cue": "chụp lưới kéo căng rồi thả diều",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM173",
@@ -3128,10 +3145,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|tới tận cửa chỉ tay từ chối",
+  "cue": "tới tận cửa chỉ tay từ chối",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM174",
@@ -3146,10 +3163,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|tới tận cửa chỉ tay từ chối",
+  "cue": "tới tận cửa chỉ tay từ chối",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM175",
@@ -3164,10 +3181,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|trèo khỏi cửa sổ đeo túi rồi gõ cửa",
+  "cue": "trèo khỏi cửa sổ đeo túi rồi gõ cửa",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM176",
@@ -3182,10 +3199,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|xuất hiện ở cửa gom chuối",
+  "cue": "xuất hiện ở cửa gom chuối",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM177",
@@ -3200,10 +3217,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|xuất hiện ở cửa gom chuối",
+  "cue": "xuất hiện ở cửa gom chuối",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM178",
@@ -3218,10 +3235,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chạy cùng mẹ",
+  "cue": "chạy cùng mẹ",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM179",
@@ -3236,10 +3253,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|chạy cùng mẹ",
+  "cue": "chạy cùng mẹ",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM180",
@@ -3254,10 +3271,10 @@
   "group": "interaction",
   "face": "giận dữ gọi người",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|giận dữ gọi người",
+  "cue": "giận dữ gọi người",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM181",
@@ -3272,10 +3289,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|giận dữ gọi người",
+  "cue": "giận dữ gọi người",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM182",
@@ -3290,10 +3307,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "cue": "xếp hàng áp sát",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM183",
@@ -3308,10 +3325,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "cue": "xếp hàng áp sát",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM184",
@@ -3326,10 +3343,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Anh em khổng lồ|xếp hàng áp sát",
+  "cue": "xếp hàng áp sát",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM185",
@@ -3344,10 +3361,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "đối mặt đưa hai tay ra",
-  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "cue": "đối mặt đưa hai tay ra",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM186",
@@ -3362,10 +3379,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "cue": "đối mặt đưa hai tay ra",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM187",
@@ -3380,10 +3397,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Người tay máy|đối mặt đưa hai tay ra",
+  "cue": "đối mặt đưa hai tay ra",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM188",
@@ -3398,10 +3415,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|chạy tới cùng đồng bọn rồi bay về ngai",
+  "cue": "chạy tới cùng đồng bọn rồi bay về ngai",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM189",
@@ -3416,10 +3433,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Crusher|chạy tới cùng đồng bọn rồi bay về ngai",
+  "cue": "chạy tới cùng đồng bọn rồi bay về ngai",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM190",
@@ -3434,10 +3451,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Băng nhóm|bao vây",
+  "cue": "bao vây",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM191",
@@ -3452,10 +3469,10 @@
   "group": "motion",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Băng nhóm|bao vây",
+  "cue": "bao vây",
   "usage": "chuyển động",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM192",
@@ -3468,12 +3485,12 @@
   "reference": "D109",
   "action": "kể tại bàn ăn",
   "group": "interaction",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Jax|kể tại bàn ăn",
+  "face": "mỉm cười",
+  "gaze": "về máy",
+  "cue": "kể tại bàn ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM193",
@@ -3488,10 +3505,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Jax|kể tại bàn ăn",
+  "cue": "kể tại bàn ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM194",
@@ -3506,10 +3523,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|dang tay che cho mẹ",
+  "cue": "dang tay che cho mẹ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM195",
@@ -3524,10 +3541,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|dang tay che cho mẹ",
+  "cue": "dang tay che cho mẹ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM196",
@@ -3538,14 +3555,14 @@
   ],
   "source": "Hv-AtzyrkmQ",
   "reference": "D111",
-  "action": "quỳ giơ bảng cầu hôn",
+  "action": "giơ bảng cầu hôn trên đỉnh núi",
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|quỳ giơ bảng cầu hôn",
+  "cue": "giơ bảng cầu hôn trên đỉnh núi",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM197",
@@ -3560,10 +3577,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|quỳ giơ bảng cầu hôn",
+  "cue": "giơ bảng cầu hôn trên đỉnh núi",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM198",
@@ -3578,10 +3595,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|nhận lời rồi vung dép",
+  "cue": "nhận lời rồi vung dép",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM199",
@@ -3596,10 +3613,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ trẻ|nhận lời rồi vung dép",
+  "cue": "nhận lời rồi vung dép",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM200",
@@ -3614,10 +3631,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|ăn bánh cưới",
+  "cue": "ăn bánh cưới",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM201",
@@ -3632,10 +3649,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Khỉ thầy|ăn bánh cưới",
+  "cue": "ăn bánh cưới",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM202",
@@ -3650,10 +3667,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|bế con",
+  "cue": "bế con",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM203",
@@ -3668,10 +3685,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|bế con",
+  "cue": "bế con",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM204",
@@ -3686,10 +3703,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em trai|ngồi trên giường rồi giường đổ",
+  "cue": "ngồi trên giường rồi giường đổ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM205",
@@ -3704,10 +3721,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em trai|ngồi trên giường rồi giường đổ",
+  "cue": "ngồi trên giường rồi giường đổ",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM206",
@@ -3722,10 +3739,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "ngồi nhìn thẳng",
-  "cue": "Em bé|ngồi nhìn thẳng",
+  "cue": "ngồi nhìn thẳng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM207",
@@ -3740,10 +3757,10 @@
   "group": "expression",
   "face": "há miệng quay đi",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em bé|ngồi nhìn thẳng",
+  "cue": "ngồi nhìn thẳng",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM208",
@@ -3758,10 +3775,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|nâng rồi hạ bảng kết chuyện",
+  "cue": "nâng rồi hạ bảng kết chuyện",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM209",
@@ -3776,10 +3793,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "ngồi nhìn",
-  "cue": "Bố|nâng rồi hạ bảng kết chuyện",
+  "cue": "nâng rồi hạ bảng kết chuyện",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM210",
@@ -3792,12 +3809,12 @@
   "reference": "D118",
   "action": "lau mắt",
   "group": "expression",
-  "face": "lau mắt",
+  "face": "rơi nước mắt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|lau mắt",
+  "cue": "lau mắt",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM211",
@@ -3812,10 +3829,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em trai|ngừng ăn",
+  "cue": "ngừng ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM212",
@@ -3830,10 +3847,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em trai|ngừng ăn",
+  "cue": "ngừng ăn",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM213",
@@ -3846,12 +3863,12 @@
   "reference": "D120",
   "action": "giữ cửa trong ba tiếng gõ",
   "group": "cut",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Môi trường|giữ cửa trong ba tiếng gõ",
+  "face": "không áp dụng",
+  "gaze": "không áp dụng",
+  "cue": "giữ cửa trong ba tiếng gõ",
   "usage": "chuyển cảnh",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM214",
@@ -3866,10 +3883,10 @@
   "group": "timing",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|dừng nhai đột ngột",
+  "cue": "dừng nhai đột ngột",
   "usage": "ngắt nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM215",
@@ -3884,10 +3901,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "đứng dậy hướng về cửa",
-  "cue": "Mẹ|đứng dậy hướng về cửa",
+  "cue": "đứng dậy hướng về cửa",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM216",
@@ -3902,10 +3919,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ra mở cửa",
+  "cue": "ra mở cửa",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM217",
@@ -3920,10 +3937,10 @@
   "group": "expression",
   "face": "đứng một mình cười",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|ra mở cửa",
+  "cue": "ra mở cửa",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM218",
@@ -3938,10 +3955,10 @@
   "group": "expression",
   "face": "há miệng sững sờ",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Hai con|há miệng sững sờ",
+  "cue": "há miệng sững sờ",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM219",
@@ -3956,10 +3973,10 @@
   "group": "expression",
   "face": "cười chào con",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|cười chào con",
+  "cue": "cười chào con",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM220",
@@ -3972,12 +3989,12 @@
   "reference": "D126",
   "action": "đứng há miệng cạnh bàn",
   "group": "expression",
-  "face": "đứng há miệng cạnh bàn",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|đứng há miệng cạnh bàn",
+  "face": "mắt tròn, miệng mở",
+  "gaze": "cửa",
+  "cue": "đứng há miệng cạnh bàn",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM221",
@@ -3992,10 +4009,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "nhìn bố",
-  "cue": "Ông ngoại|nhìn bố rồi nhìn qua vai",
+  "cue": "nhìn bố rồi nhìn qua vai",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM222",
@@ -4010,10 +4027,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|nhìn bố rồi nhìn qua vai",
+  "cue": "nhìn bố rồi nhìn qua vai",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM223",
@@ -4028,10 +4045,10 @@
   "group": "pose",
   "face": "chưa xác định nét mặt",
   "gaze": "ngồi nhìn về cửa",
-  "cue": "Em bé|ngồi nhìn về cửa",
+  "cue": "ngồi nhìn về cửa",
   "usage": "dáng chốt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM224",
@@ -4046,10 +4063,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "che miệng nhìn khách",
-  "cue": "Bố|che miệng nhìn khách",
+  "cue": "che miệng nhìn khách",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM225",
@@ -4064,10 +4081,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|che miệng nhìn khách",
+  "cue": "che miệng nhìn khách",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM226",
@@ -4082,10 +4099,10 @@
   "group": "expression",
   "face": "nhìn thẳng cười",
   "gaze": "nhìn thẳng cười",
-  "cue": "Em bé|nhìn thẳng cười",
+  "cue": "nhìn thẳng cười",
   "usage": "đổi nét mặt",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM227",
@@ -4100,10 +4117,10 @@
   "group": "pantomime",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|bước chắn trước con nâng dép",
+  "cue": "bước chắn trước con nâng dép",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM228",
@@ -4118,10 +4135,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|bước chắn trước con nâng dép",
+  "cue": "bước chắn trước con nâng dép",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM229",
@@ -4136,10 +4153,10 @@
   "group": "pantomime",
   "face": "cười đáp giơ dép vàng",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|cười đáp giơ dép vàng",
+  "cue": "cười đáp giơ dép vàng",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM230",
@@ -4154,10 +4171,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ông ngoại|cười đáp giơ dép vàng",
+  "cue": "cười đáp giơ dép vàng",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM231",
@@ -4172,10 +4189,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|nghiêng sang thì thầm",
+  "cue": "nghiêng sang thì thầm",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM232",
@@ -4190,10 +4207,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Mẹ|nghiêng sang thì thầm",
+  "cue": "nghiêng sang thì thầm",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM233",
@@ -4208,10 +4225,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em bé|giơ tất",
+  "cue": "giơ tất",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM234",
@@ -4226,10 +4243,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Em bé|giơ tất",
+  "cue": "giơ tất",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM235",
@@ -4244,10 +4261,10 @@
   "group": "hold",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ba thế hệ|giữ thế đối đầu giơ tay",
+  "cue": "giữ thế đối đầu giơ tay",
   "usage": "giữ nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM236",
@@ -4262,10 +4279,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Ba thế hệ|giữ thế đối đầu giơ tay",
+  "cue": "giữ thế đối đầu giơ tay",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM237",
@@ -4278,12 +4295,12 @@
   "reference": "D136",
   "action": "lùi chậm giơ bảng không tham gia",
   "group": "pantomime",
-  "face": "chưa xác định nét mặt",
-  "gaze": "chưa rõ hướng mắt",
-  "cue": "Bố|lùi chậm giơ bảng không tham gia",
+  "face": "căng thẳng",
+  "gaze": "gia đình",
+  "cue": "lùi chậm giơ bảng không tham gia",
   "usage": "diễn vật tưởng tượng",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM238",
@@ -4298,10 +4315,10 @@
   "group": "interaction",
   "face": "chưa xác định nét mặt",
   "gaze": "nhìn thẳng giơ tay kết chuyện",
-  "cue": "Jax|nhìn thẳng giơ tay kết chuyện",
+  "cue": "nhìn thẳng giơ tay kết chuyện",
   "usage": "phản ứng nhiều vai",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  },
  {
   "id": "HM239",
@@ -4316,9 +4333,9 @@
   "group": "hold",
   "face": "chưa xác định nét mặt",
   "gaze": "chưa rõ hướng mắt",
-  "cue": "Jax|nhìn thẳng giơ tay kết chuyện",
+  "cue": "nhìn thẳng giơ tay kết chuyện",
   "usage": "giữ nhịp",
   "status": "logged",
-  "sample_fps": 1
+  "sample_fps": 2
  }
 ]

@@ -2,7 +2,7 @@ name: Acting index
 on:
   push:
     branches: [studio/jax-storytime]
-    paths: ['ACTING_SYSTEM/**', '.github/workflows/acting.yml']
+    paths: ['ACTING_SYSTEM/**', 'pilot/acting.json', 'lab/plan.json', '.github/workflows/acting.yml']
 permissions:
   contents: read
 jobs:
@@ -11,3 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 ACTING_SYSTEM/validate_acting.py
+      - run: python3 ACTING_SYSTEM/validate_acting.py lab/plan.json
+      - run: python3 ACTING_SYSTEM/validate_acting.py pilot/acting.json
+      - run: python3 ACTING_SYSTEM/test_gate.py

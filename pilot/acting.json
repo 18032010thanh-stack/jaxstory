@@ -1,0 +1,195 @@
+{
+ "shots": [
+  {
+   "id": "offer",
+   "focus": "đưa chuối rồi rụt tay",
+   "actors": {
+    "Jax": [
+     {
+      "id": "PIL01",
+      "query": "đưa chuối rồi rụt tay",
+      "intent": "đưa chuối rồi rụt tay",
+      "reaction": "đưa chuối rồi rụt tay",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Bố": [
+     {
+      "id": "PIL02",
+      "query": "gạt chuối rồi quay đầu",
+      "intent": "gạt chuối rồi quay đầu",
+      "reaction": "đưa chuối rồi rụt tay",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Jax",
+    "Bố"
+   ]
+  },
+  {
+   "id": "tug",
+   "focus": "ghì chân xoay thân tung đấm",
+   "actors": {
+    "Bố": [
+     {
+      "id": "PIL03",
+      "query": "ghì chân xoay thân tung đấm",
+      "intent": "ghì chân xoay thân tung đấm",
+      "reaction": "ghì chân xoay thân tung đấm",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Vệ sĩ máy": [
+     {
+      "id": "PIL04",
+      "query": "kéo giữ hai phía",
+      "intent": "kéo giữ hai phía",
+      "reaction": "ghì chân xoay thân tung đấm",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Vệ sĩ máy"
+   ]
+  },
+  {
+   "id": "dave",
+   "focus": "giơ tay chào qua lỗ",
+   "actors": {
+    "Dave": [
+     {
+      "id": "PIL05",
+      "query": "giơ tay chào qua lỗ",
+      "intent": "giơ tay chào qua lỗ",
+      "reaction": "giơ tay chào qua lỗ",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Mason": [
+     {
+      "id": "PIL06",
+      "query": "khựng sau cú đấm",
+      "intent": "khựng sau cú đấm",
+      "reaction": "giơ tay chào qua lỗ",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Dave",
+    "Mason"
+   ]
+  },
+  {
+   "id": "wave",
+   "focus": "giơ tay đáp theo phản xạ",
+   "actors": {
+    "Jax": [
+     {
+      "id": "PIL07",
+      "query": "giơ tay đáp theo phản xạ",
+      "intent": "giơ tay đáp theo phản xạ",
+      "reaction": "giơ tay đáp theo phản xạ",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Jax"
+   ]
+  },
+  {
+   "id": "dave_return",
+   "focus": "tiếp tục vẫy",
+   "actors": {
+    "Dave": [
+     {
+      "id": "PIL08",
+      "query": "tiếp tục vẫy",
+      "intent": "tiếp tục vẫy",
+      "reaction": "tiếp tục vẫy",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Mason": [
+     {
+      "id": "PIL09",
+      "query": "giữ tư thế",
+      "intent": "giữ tư thế",
+      "reaction": "tiếp tục vẫy",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Dave",
+    "Mason"
+   ]
+  },
+  {
+   "id": "breakout",
+   "focus": "siết tay bật tung",
+   "actors": {
+    "Bố": [
+     {
+      "id": "PIL10",
+      "query": "siết tay bật tung",
+      "intent": "siết tay bật tung",
+      "reaction": "siết tay bật tung",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Redline": [
+     {
+      "id": "PIL11",
+      "query": "bay xoay ra ngoài",
+      "intent": "bay xoay ra ngoài",
+      "reaction": "siết tay bật tung",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Redline"
+   ]
+  },
+  {
+   "id": "grief",
+   "focus": "gào rồi quỳ cúi nghe",
+   "actors": {
+    "Bố": [
+     {
+      "id": "PIL12",
+      "query": "gào rồi quỳ cúi nghe",
+      "intent": "gào rồi quỳ cúi nghe",
+      "reaction": "gào rồi quỳ cúi nghe",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ],
+    "Jax": [
+     {
+      "id": "PIL13",
+      "query": "nằm im",
+      "intent": "nằm im",
+      "reaction": "gào rồi quỳ cúi nghe",
+      "reason": "giữ nhịp để đọc phản ứng chính"
+     }
+    ]
+   },
+   "cast": [
+    "Bố",
+    "Jax"
+   ]
+  }
+ ],
+ "source": "Puppet30",
+ "window": [
+  0,
+  30
+ ]
+}

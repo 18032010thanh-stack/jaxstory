@@ -27,8 +27,8 @@ def kid(n,x,y,scale,hair,outfit,shade,face='wow'):
  return u
 jax=kid('Jax',1.2,.3,1.09,'jax','jax/body.png',None)
 bro=kid('Brother',-1.72,.48,.93,'ben','ziggy.png','201d28')
-baby=kid('Baby',3.74,1.35,.68,'rosa',None,'f8e3ab','normal')
-mom=kid('Mom',5.8,-.45,1.12,'mom','lead_f.png','e9dac3','normal')
+baby=kid('Baby',3.98,1.6,.74,'rosa',None,'f8e3ab','normal')
+mom=kid('Mom',6.06,-.45,1.12,'mom','lead_f.png','e9dac3','normal')
 h=next(o for o in joint('Mom Head').children if o.name.startswith('Face'))
 smile=[o for o in h.children if o.location.z<-.1]
 brows=[rod(h,(s*.07,-.616,.115),(s*.34,-.55,.223),.042,'46322d') for s in (-1,1)]
@@ -41,28 +41,31 @@ def play(f):
  def head(n,x,y,z):joint(n+' Head').rotation_euler=tuple(map(rad,(x,y,z)))
  q=e(t,.23,.35)-e(t,1.26,.22);drop=e(t,1.31,.25);point=e(t,2.91,.4)-e(t,4,.36);warn=e(t,5.72,.23);ask=e(t,3.78,.42);flip=e(t,6.5,.13)-e(t,6.63,.15);gulp=e(t,6.8,.24)
  A.rotation_euler.z=rad(31 if t<3.91 else 14)
- A['Face']=0 if t<1.27 else 1 if t<3.85 else 2 if t<6.4 else 3 if t<7.15 else 4;A.update_tag()
- rot('Head',-6+16*drop-25*(e(t,1.86,.27))+24*gulp,4*q-9*ask,7-18*q+15*e(t,2,.3)-27*flip)
+ A['Face']=0 if t<1.27 else 1 if t<3.85 else 2 if t<6.4 else 3 ;A.update_tag()
+ rot('Head',-6+16*drop-25*(e(t,1.86,.27))+24*gulp,4*q-9*ask,-12-11*q+10*e(t,2,.3)-27*flip)
  rot('Left Arm',-113+101*drop+5*sin(12*t)*(1-drop),-23+44*drop,23*(1-drop))
  rot('Right Arm',-25-116*ask+13*flip,-16+40*ask,15*ask+52*flip)
  rot('Right Hand',0,32,108*flip-14*gulp)
- rot('Torso',4*drop-7*ask+8*gulp,5*flip,0)
+ rot('Torso',4*drop-7*ask+11*gulp,5*flip,0)
  jax.rotation_euler.z=rad(-21);bro.rotation_euler.z=rad(-16);baby.rotation_euler.z=rad(-21)
  head('Jax',-14-10*q+8*drop,8*q,-14-19*q+83*e(t,2.34,.3)-78*e(t,3.7,.3)+77*e(t,5.1,.3)-80*e(t,6.3,.25))
- arm('Jax','Left',-75-60*q,22+16*q,-3);arm('Jax','Right',-74-10*q,-15-24*q)
+ arm('Jax','Left',-56-68*q,3+8*q,-3);arm('Jax','Right',-74-10*q,-15-24*q)
  head('Brother',-16-17*e(t,1.43,.22)+11*e(t,2,.25),-5,-23);head('Baby',-15,8,31*point-16)
  for n in ['Brother','Baby']:
   arm(n,'Left',-71,5);arm(n,'Right',-79,-8)
  mom.rotation_euler.z=rad(-120 if t<2.5 else -23)
  head('Mom',2-9*point,7*point-5*warn,-18*point-9*warn)
- arm('Mom','Right',-80,0);arm('Mom','Left',-75-39*point-89*warn,9+21*point+6*warn,-9)
+ arm('Mom','Right',-80,0);arm('Mom','Left',-75-39*point-89*warn,5+8*point+6*warn,-9)
  for o in smile:o.hide_render=t>=5.4
  for o in brows+[lip]:o.hide_render=t<5.4
  if f<16:view(-.6,0,3.86,18.5-.85*t,0,6)
- elif f<30:view(-4.23,0,5.05,11.6,-.12,-2)
- elif f<47:view(5.35,-.3,4.36,6.9+.42*point,.05,1)
+ elif f<30:view(-4.23,0,5.12,11.6,.07,-2)
+ elif f<47:view(5.56,-.3,4.36,7.5+.42*point,.05,1)
  elif f<65:view(-4.4,0,5.85+.8*e(t,4.35,.5),13-4.4*e(t,4.35,.5),.1,4)
- elif f<77:view(3.95,.1,4.73,9.4-1.7*warn,-.11,-2)
+ elif f<77:view(4.3,.1,4.73,10.3-1.8*warn,-.11,-2)
  else:view(-4.38,0,6.48,13-2.2*gulp,.15,3)
  S.render.filepath=str(root/'frames'/('%03d.png'%f));b.ops.render.render(write_still=True)
+if "--draft" in sys.argv:
+ S.render.resolution_percentage=75;S.display.render_aa="FXAA";sys.argv.remove("--draft")
+
 for f in map(int,sys.argv[sys.argv.index('--')+1:]):play(f)

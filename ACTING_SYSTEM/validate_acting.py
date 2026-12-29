@@ -11,10 +11,11 @@ def fields(a,keys):
  for k in keys.split():
   require(isinstance(a.get(k),str) and a[k].strip() not in ('','?','TODO'),str(a.get('id','shot'))+' thiếu '+k)
 sources=read(D/'sources.json')
+sources['Puppet30']=30
 idx={}
 ranges=collections.defaultdict(list)
 counts=collections.Counter()
-for a in read(D/'ACTION_INDEX.json'):
+for a in read(D/'ACTION_INDEX.json')+read(D/'PILOT.json'):
  fields(a,'id source actor action gaze face cue usage group status reference')
  i=a['id'];s=a['source'];l,r=a['time']
  require(i not in idx and s in sources and 0<=l<r<=sources[s],i+' ID hoặc mốc lỗi')
@@ -31,6 +32,8 @@ for s,duration in sources.items():
   if l>t:gaps[s].append([t,l])
   t=max(r,t)
 coverage=dict(actions=len(idx),scenes=len({(a['source'],a['reference']) for a in idx.values()}),groups=dict(collections.Counter(a['group'] for a in idx.values())),status=dict(counts),pending=[i for i,a in idx.items() if a['status']=='logged'],gaps=gaps)
+coverage['by_source']={s:dict(entries=sum(a['source']==s for a in idx.values()),status=dict(collections.Counter(a['status'] for a in idx.values() if a['source']==s))) for s in sources}
+coverage['awaiting_review']=[i for i,a in idx.items() if a['status']=='built']
 file=D/'COVERAGE.json'
 args=sys.argv[1:]
 if args==['--update']:file.write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+'\n')
@@ -40,6 +43,14 @@ else:
  require(read(file)==coverage,'COVERAGE cũ, chạy --update')
  if args:
   plan=read(args[0]);require(plan.get('shots'),'thiếu cảnh')
+  fields(plan,'source')
+  source=plan['source']
+  start,end=plan['window']
+  require(source in sources and 0<=start<end<=sources[source],'nguồn hoặc mốc sai')
+  expected={i for i,a in idx.items() if a['source']==source and a['group']!='cut' and a['time'][0]<end and a['time'][1]>start}
+  actual={v['id'] for s in plan['shots'] for tr in s['actors'].values() for v in tr}
+  require(expected and expected<=actual,'thiếu mục trong đoạn '+str(sorted(expected-actual)))
+  require(not any(l<end and r>start for l,r in gaps[source]),'khoảng thời gian chưa ghi nhận')
   for shot in plan['shots']:
    fields(shot,'id focus')
    require(shot.get('cast') and set(shot['cast'])==set(shot.get('actors',{})),shot['id']+' thiếu diễn viên')
@@ -51,6 +62,7 @@ else:
      hits=search(a['query'])
      require(a['id'] in hits,who+' tra cứu không khớp '+str(hits))
      entry=idx[a['id']]
+     require(entry['actor']==who and entry['reference']==shot['id'] or a.get('adaptation','').strip(),who+' cần giải thích biến thể')
      require(entry['status']!='logged',a['id']+' chưa dựng')
      if a['id']==prev or entry['group']=='hold':fields(a,'reason')
      if a.get('new') and len(hits)>1:fields(a,'reason')

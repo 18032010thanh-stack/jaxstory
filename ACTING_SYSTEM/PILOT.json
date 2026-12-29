@@ -1,0 +1,236 @@
+[
+ {
+  "id": "PIL01",
+  "source": "Puppet30",
+  "time": [
+   0,
+   10
+  ],
+  "reference": "offer",
+  "actor": "Jax",
+  "action": "đưa chuối rồi rụt tay",
+  "face": "ngạc nhiên",
+  "gaze": "tem rồi mắt bố",
+  "cue": "đưa chuối rồi rụt tay",
+  "usage": "offer",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL02",
+  "source": "Puppet30",
+  "time": [
+   0,
+   10
+  ],
+  "reference": "offer",
+  "actor": "Bố",
+  "action": "gạt chuối rồi quay đầu",
+  "face": "mắt trắng",
+  "gaze": "về con",
+  "cue": "đưa chuối rồi rụt tay",
+  "usage": "offer",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL03",
+  "source": "Puppet30",
+  "time": [
+   10,
+   14.25
+  ],
+  "reference": "tug",
+  "actor": "Bố",
+  "action": "ghì chân xoay thân tung đấm",
+  "face": "căng cứng",
+  "gaze": "Mason",
+  "cue": "ghì chân xoay thân tung đấm",
+  "usage": "tug",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL04",
+  "source": "Puppet30",
+  "time": [
+   10,
+   14.25
+  ],
+  "reference": "tug",
+  "actor": "Vệ sĩ máy",
+  "action": "kéo giữ hai phía",
+  "face": "mặt máy",
+  "gaze": "bố",
+  "cue": "ghì chân xoay thân tung đấm",
+  "usage": "tug",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL05",
+  "source": "Puppet30",
+  "time": [
+   14.25,
+   15.52
+  ],
+  "reference": "dave",
+  "actor": "Dave",
+  "action": "giơ tay chào qua lỗ",
+  "face": "bình thản",
+  "gaze": "Jax",
+  "cue": "giơ tay chào qua lỗ",
+  "usage": "dave",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL06",
+  "source": "Puppet30",
+  "time": [
+   14.25,
+   15.52
+  ],
+  "reference": "dave",
+  "actor": "Mason",
+  "action": "khựng sau cú đấm",
+  "face": "mặt máy",
+  "gaze": "trước mặt",
+  "cue": "giơ tay chào qua lỗ",
+  "usage": "dave",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL07",
+  "source": "Puppet30",
+  "time": [
+   15.52,
+   16.48
+  ],
+  "reference": "wave",
+  "actor": "Jax",
+  "action": "giơ tay đáp theo phản xạ",
+  "face": "chớp mắt",
+  "gaze": "Dave",
+  "cue": "giơ tay đáp theo phản xạ",
+  "usage": "wave",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL08",
+  "source": "Puppet30",
+  "time": [
+   16.48,
+   17
+  ],
+  "reference": "dave_return",
+  "actor": "Dave",
+  "action": "tiếp tục vẫy",
+  "face": "bình thản",
+  "gaze": "Jax",
+  "cue": "tiếp tục vẫy",
+  "usage": "dave_return",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL09",
+  "source": "Puppet30",
+  "time": [
+   16.48,
+   17
+  ],
+  "reference": "dave_return",
+  "actor": "Mason",
+  "action": "giữ tư thế",
+  "face": "mặt máy",
+  "gaze": "trước mặt",
+  "cue": "tiếp tục vẫy",
+  "usage": "dave_return",
+  "status": "built",
+  "group": "hold",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL10",
+  "source": "Puppet30",
+  "time": [
+   17,
+   21
+  ],
+  "reference": "breakout",
+  "actor": "Bố",
+  "action": "siết tay bật tung",
+  "face": "gồng",
+  "gaze": "đối thủ",
+  "cue": "siết tay bật tung",
+  "usage": "breakout",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL11",
+  "source": "Puppet30",
+  "time": [
+   17,
+   21
+  ],
+  "reference": "breakout",
+  "actor": "Redline",
+  "action": "bay xoay ra ngoài",
+  "face": "mặt máy",
+  "gaze": "bố",
+  "cue": "siết tay bật tung",
+  "usage": "breakout",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL12",
+  "source": "Puppet30",
+  "time": [
+   21,
+   30
+  ],
+  "reference": "grief",
+  "actor": "Bố",
+  "action": "gào rồi quỳ cúi nghe",
+  "face": "từ giận sang khóc",
+  "gaze": "Jax",
+  "cue": "gào rồi quỳ cúi nghe",
+  "usage": "grief",
+  "status": "built",
+  "group": "interaction",
+  "code": "pilot/motion.py"
+ },
+ {
+  "id": "PIL13",
+  "source": "Puppet30",
+  "time": [
+   21,
+   30
+  ],
+  "reference": "grief",
+  "actor": "Jax",
+  "action": "nằm im",
+  "face": "bất động",
+  "gaze": "khép mắt",
+  "cue": "gào rồi quỳ cúi nghe",
+  "usage": "grief",
+  "status": "built",
+  "group": "hold",
+  "code": "pilot/motion.py"
+ }
+]

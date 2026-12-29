@@ -6,46 +6,46 @@
    "actors": {
     "Bố": [
      {
-      "query": "HM010",
+      "query": "giữ tay sát miệng",
       "id": "HM010",
       "intent": "giữ tay sát miệng",
-      "reaction": "Bố|giữ tay sát miệng",
+      "reaction": "về phía con · đang ăn",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM011",
+      "query": "xoay hỏi bố nhấc tay",
       "id": "HM011",
       "intent": "xoay hỏi bố nhấc tay",
-      "reaction": "Bố|giữ tay sát miệng",
+      "reaction": "về bố · tò mò",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em trai": [
      {
-      "query": "HM012",
+      "query": "ngồi nhìn bố",
       "id": "HM012",
       "intent": "ngồi nhìn bố",
-      "reaction": "Bố|giữ tay sát miệng",
+      "reaction": "ngước nhìn bố · há miệng",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Mẹ": [
      {
-      "query": "HM013",
+      "query": "ngồi quay lưng về máy",
       "id": "HM013",
       "intent": "ngồi quay lưng về máy",
-      "reaction": "Bố|giữ tay sát miệng",
+      "reaction": "qua hai con về bố · khuất mặt",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em bé": [
      {
-      "query": "HM014",
+      "query": "ngồi khuất sau anh",
       "id": "HM014",
       "intent": "ngồi khuất sau anh",
-      "reaction": "Bố|giữ tay sát miệng",
+      "reaction": "qua vai anh · khuất một phần",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -64,28 +64,28 @@
    "actors": {
     "Bố": [
      {
-      "query": "HM015",
+      "query": "há miệng buông tay rồi đứng hình",
       "id": "HM015",
       "intent": "há miệng buông tay rồi đứng hình",
-      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reaction": "nhìn xuống rồi ngước lên · mắt tròn miệng O",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em trai": [
      {
-      "query": "HM016",
+      "query": "há miệng nhìn lên",
       "id": "HM016",
       "intent": "há miệng nhìn lên",
-      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reaction": "ngước nhìn bố · há miệng",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM017",
+      "query": "dừng hỏi nhìn bố",
       "id": "HM017",
       "intent": "dừng hỏi nhìn bố",
-      "reaction": "Bố|há miệng buông tay rồi đứng hình",
+      "reaction": "về bố · ngạc nhiên",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -102,28 +102,28 @@
    "actors": {
     "Mẹ": [
      {
-      "query": "HM018",
+      "query": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
       "id": "HM018",
       "intent": "mỉm cười rồi xoay đầu giơ tay ra hiệu",
-      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reaction": "qua hai con về bố · mỉm cười",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM019",
+      "query": "ngồi nghe ở mép trái",
       "id": "HM019",
       "intent": "ngồi nghe ở mép trái",
-      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reaction": "về mẹ · ngạc nhiên",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em bé": [
      {
-      "query": "HM020",
+      "query": "nhìn qua vai anh",
       "id": "HM020",
       "intent": "nhìn qua vai anh",
-      "reaction": "Mẹ|mỉm cười rồi xoay đầu giơ tay ra hiệu",
+      "reaction": "qua vai anh · khuất một phần",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -140,28 +140,28 @@
    "actors": {
     "Bố": [
      {
-      "query": "HM021",
+      "query": "giơ tay cao hỏi lại giữ dáng",
       "id": "HM021",
       "intent": "giơ tay cao hỏi lại giữ dáng",
-      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reaction": "về mẹ · lo lắng",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM022",
+      "query": "nhìn lên tay bố",
       "id": "HM022",
       "intent": "nhìn lên tay bố",
-      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reaction": "về bố · ngạc nhiên",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em trai": [
      {
-      "query": "HM023",
+      "query": "ngước theo",
       "id": "HM023",
       "intent": "ngước theo",
-      "reaction": "Bố|giơ tay cao hỏi lại giữ dáng",
+      "reaction": "ngước nhìn bố · há miệng",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -178,28 +178,28 @@
    "actors": {
     "Mẹ": [
      {
-      "query": "HM024",
+      "query": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
       "id": "HM024",
       "intent": "tắt cười nâng tay dứt khoát rồi giữ sát đầu",
-      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reaction": "qua hai con về bố · nghiêm",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM025",
+      "query": "dõi theo mẹ",
       "id": "HM025",
       "intent": "dõi theo mẹ",
-      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reaction": "về mẹ · ngạc nhiên",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em bé": [
      {
-      "query": "HM026",
+      "query": "nhìn từ sau anh",
       "id": "HM026",
       "intent": "nhìn từ sau anh",
-      "reaction": "Mẹ|tắt cười nâng tay dứt khoát rồi giữ sát đầu",
+      "reaction": "qua vai anh · khuất một phần",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -216,28 +216,28 @@
    "actors": {
     "Bố": [
      {
-      "query": "HM027",
+      "query": "nghiến răng xoay tay đổi ý rồi rụt đầu",
       "id": "HM027",
       "intent": "nghiến răng xoay tay đổi ý rồi rụt đầu",
-      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reaction": "về mẹ · nghiến răng và cúi đầu",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Jax": [
      {
-      "query": "HM028",
+      "query": "theo dõi bố",
       "id": "HM028",
       "intent": "theo dõi bố",
-      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reaction": "về bố · ngạc nhiên",
       "reason": "giữ phản ứng trong cú máy"
      }
     ],
     "Em trai": [
      {
-      "query": "HM029",
+      "query": "ngồi im cạnh anh",
       "id": "HM029",
       "intent": "ngồi im cạnh anh",
-      "reaction": "Bố|nghiến răng xoay tay đổi ý rồi rụt đầu",
+      "reaction": "ngước nhìn bố · há miệng",
       "reason": "giữ phản ứng trong cú máy"
      }
     ]
@@ -248,5 +248,10 @@
     "Em trai"
    ]
   }
+ ],
+ "source": "Hv-AtzyrkmQ",
+ "window": [
+  10,
+  17.75
  ]
 }

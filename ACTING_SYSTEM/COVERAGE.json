@@ -1,19 +1,20 @@
 {
-  "actions": 239,
-  "scenes": 137,
+  "actions": 252,
+  "scenes": 144,
   "groups": {
-    "interaction": 131,
+    "interaction": 142,
     "pantomime": 30,
-    "timing": 4,
-    "pose": 22,
+    "timing": 5,
+    "pose": 20,
     "expression": 16,
-    "hold": 6,
-    "motion": 25,
+    "hold": 8,
+    "motion": 26,
     "cut": 5
   },
   "status": {
     "logged": 219,
-    "built": 20
+    "reviewed": 17,
+    "built": 16
   },
   "pending": [
     "HM001",
@@ -237,6 +238,41 @@
     "HM239"
   ],
   "gaps": {
-    "Hv-AtzyrkmQ": []
-  }
+    "Hv-AtzyrkmQ": [],
+    "Puppet30": []
+  },
+  "by_source": {
+    "Hv-AtzyrkmQ": {
+      "entries": 239,
+      "status": {
+        "logged": 219,
+        "reviewed": 17,
+        "built": 3
+      }
+    },
+    "Puppet30": {
+      "entries": 13,
+      "status": {
+        "built": 13
+      }
+    }
+  },
+  "awaiting_review": [
+    "HM014",
+    "HM020",
+    "HM026",
+    "PIL01",
+    "PIL02",
+    "PIL03",
+    "PIL04",
+    "PIL05",
+    "PIL06",
+    "PIL07",
+    "PIL08",
+    "PIL09",
+    "PIL10",
+    "PIL11",
+    "PIL12",
+    "PIL13"
+  ]
 }
