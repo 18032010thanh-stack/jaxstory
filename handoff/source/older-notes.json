@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "name": "Câu hỏi làm rơi chuối",
+    "frames_s": [
+      11.6,
+      12,
+      13
+    ],
+    "face_option": "face/01-freeze.png",
+    "mix": "sound/01.wav",
+    "acting": "Bố đứng khựng, miệng tròn, tay buông. Để quả chuối di chuyển trong lúc thân người gần như đứng yên. Cắt sang mẹ mỉm cười để thấy ai đang nắm quyền.",
+    "audio_note": "Giọng kể đọc ngắn từng hành động. Đừng để tiếng rơi át câu hỏi."
+  },
+  {
+    "id": 2,
+    "name": "Đổi ý trong một nhịp",
+    "frames_s": [
+      14,
+      15,
+      16,
+      16.85,
+      17
+    ],
+    "face_option": "face/05-panic.png",
+    "mix": "sound/02.wav",
+    "acting": "Bố chìa bảng hỏi lại. Mẹ chỉ cần giơ dép, bố lập tức giơ bảng đồng ý. Đối chiếu răng nghiến ở 16,85 giây với miệng chữ O trước đó.",
+    "audio_note": "Người kể lên giọng khi đọc bảng hỏi. Tiếng vút ngắn báo đổi bảng rồi giọng bật mạnh ở chữ OKAY."
+  },
+  {
+    "id": 3,
+    "name": "Gầy đến vô lý",
+    "frames_s": [
+      22
+    ],
+    "face_option": "face/06-absurd.png",
+    "mix": "sound/03.wav",
+    "acting": "Mắt trắng lớn, đồng tử bé xíu, hàm rơi. Chiếc nhẫn làm thắt lưng cho ta một thước đo độ gầy.",
+    "audio_note": "Đọc chuyện vô lý như một sự thật bình thường."
+  },
+  {
+    "id": 4,
+    "name": "Bị dùng làm dây nhảy",
+    "frames_s": [
+      32
+    ],
+    "face_option": "face/07-strain.png",
+    "mix": "sound/04.wav",
+    "acting": "Vai bị giữ, thân căng, hàm cắn chặt. Nếu dựng lại cần thấy cả người gây lực và hướng kéo trong cùng khung.",
+    "audio_note": "Nhấn vào từ cuối khi khán giả nhận ra trò bắt nạt."
+  },
+  {
+    "id": 5,
+    "name": "Nâng bút như nâng tạ",
+    "frames_s": [
+      37
+    ],
+    "face_option": "face/07-strain.png",
+    "mix": "sound/05.wav",
+    "acting": "Gập thân sâu, đầu chúi sát tay, thêm giọt mồ hôi. Vật càng nhỏ thì nỗ lực quá mức càng buồn cười.",
+    "audio_note": "Chừa chỗ cho khán giả nhận ra vật nặng là cây bút."
+  },
+  {
+    "id": 6,
+    "name": "Ai sẽ can thiệp?",
+    "frames_s": [
+      52,
+      53,
+      54
+    ],
+    "face_option": "face/04-warning.png",
+    "mix": "sound/06.wav",
+    "acting": "Mẹ cau mày rồi tiến sát kẻ cướp kem. Chuyển từ chính diện sang góc ngang để thấy chênh lệch vóc dáng và tay cầm dép.",
+    "audio_note": "Lời kể nêu kích cỡ đối thủ trước khi tiết lộ vũ khí."
+  },
+  {
+    "id": 7,
+    "name": "Dép nhỏ, hậu quả lớn",
+    "frames_s": [
+      55,
+      55.15,
+      56,
+      57
+    ],
+    "face_option": "face/08-yell.png",
+    "mix": "sound/07.wav",
+    "acting": "Nhìn tay mẹ, vòng va chạm và quỹ đạo bay. Đổi sang toàn cảnh để thấy khoảng cách rồi cắt gần lúc rơi xuống đài phun. Mặt gào là phương án diễn thêm cho kẻ bị đánh.",
+    "audio_note": "Tiếng đập ngay trước chữ SMACK. Cú rơi có một điểm nhấn riêng, cách cú đầu khoảng hai giây."
+  },
+  {
+    "id": 8,
+    "name": "Tấm bảng thành cánh diều",
+    "frames_s": [
+      68,
+      69,
+      70
+    ],
+    "face_option": "face/03-unsure.png",
+    "mix": "sound/08.wav",
+    "acting": "Giữ hai tay bám cán. Bảng nghiêng trước rồi thân người mới bị kéo chéo theo. Mắt liếc lên là gợi ý thêm trước khi mất thăng bằng.",
+    "audio_note": "Đặt tiếng gió từ lúc bảng nghiêng để báo nguyên nhân."
+  },
+  {
+    "id": 9,
+    "name": "Cô ấy có thấy không?",
+    "frames_s": [
+      71,
+      72,
+      73
+    ],
+    "face_option": "face/09-sideeye.png",
+    "mix": "sound/09.wav",
+    "acting": "Kéo xa để người thành chấm nhỏ rồi cắt về cô gái đang quay lưng. Nếu thêm góc mặt chỉ nên liếc nhẹ, đừng cho cô ấy nhận ra anh.",
+    "audio_note": "Lời kể chuyển từ chuyến bay sang điều cô gái thực sự nhớ."
+  },
+  {
+    "id": 10,
+    "name": "Đến cứu nhầm người",
+    "frames_s": [
+      175,
+      176,
+      177
+    ],
+    "face_option": "face/09-sideeye.png",
+    "mix": "sound/10.wav",
+    "acting": "Mẹ ngồi trên đám lính. Bố vừa đến cứu lại phải ngước nhìn. Giữ vẻ thản nhiên khi hỏi người trước mặt là ai.",
+    "audio_note": "Câu hỏi ngắn mở khoảng trống cho câu trả lời bằng bảng."
+  },
+  {
+    "id": 11,
+    "name": "Nhận ra nhau",
+    "frames_s": [
+      178,
+      179,
+      180
+    ],
+    "face_option": "face/10-relief.png",
+    "mix": "sound/11.wav",
+    "acting": "Cho đọc trọn bảng THE KITE! rồi mới cắt sang nụ cười và tim hồng. Chi tiết tưởng thất bại lúc trước lại giúp hai người nhận ra nhau.",
+    "audio_note": "Nhấn hai từ trên bảng. Không cần kể lại cảnh bay."
+  },
+  {
+    "id": 12,
+    "name": "Ông ngoại cũng có dép",
+    "frames_s": [
+      299,
+      301,
+      303
+    ],
+    "face_option": "face/02-calm.png",
+    "mix": "sound/12.wav",
+    "acting": "Ông cười trước khi giơ dép vàng. Bố ở phía sau mở to mắt. Hai phản ứng đối nghịch cùng kể một câu đùa.",
+    "audio_note": "Chuyển từ giọng kể sang lời thì thầm để gợi ai đã dạy mẹ."
+  },
+  {
+    "id": 13,
+    "name": "Đến lượt em bé",
+    "frames_s": [
+      305,
+      307,
+      309
+    ],
+    "face_option": "face/04-warning.png",
+    "mix": "sound/13.wav",
+    "acting": "Em bé nhấc tất lên, mặt gồng như sắp quyết đấu. Cắt rộng để so ba thế hệ và ba món đồ.",
+    "audio_note": "Tiếng trẻ con bật to sau cụm tiny sock. Lời kể sau đó coi đây là cuộc đại chiến."
+  },
+  {
+    "id": 14,
+    "name": "Người to nhất xin rút",
+    "frames_s": [
+      311,
+      312
+    ],
+    "face_option": "face/01-freeze.png",
+    "mix": "sound/14.wav",
+    "acting": "Bố lùi về mép khung, giơ bảng rồi giữ nguyên mặt sững. Đừng nhảy thêm một nhịp sau khi chữ đã đọc được.",
+    "audio_note": "Giọng đọc bảng dứt khoát trái với dáng rụt rè. Đây là điểm kết trước lời mời xem tiếp."
+  }
+]

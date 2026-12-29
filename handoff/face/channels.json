@@ -1,0 +1,83 @@
+[
+  {
+    "channel_id": "additions",
+    "object_name": "Additions",
+    "material_name": "MT_Additions",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Additions/addition.0001.png",
+    "files": 23
+  },
+  {
+    "channel_id": "left_brow",
+    "object_name": "LeftBrow",
+    "material_name": "MT_LeftBrow",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyebrows/L/L_eyebrow.0001.png",
+    "files": 6
+  },
+  {
+    "channel_id": "left_eye",
+    "object_name": "LeftEye",
+    "material_name": "MT_LeftEye",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyes/L/L_eye.0001.png",
+    "files": 58
+  },
+  {
+    "channel_id": "left_eyelashes",
+    "object_name": "LeftEyelashes",
+    "material_name": "MT_LeftEyelashes",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyelashes/L/texture.0001.png",
+    "files": 10
+  },
+  {
+    "channel_id": "misc_fx",
+    "object_name": "Misc",
+    "material_name": "MT_Misc",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Misc/texture.0001.png",
+    "files": 140
+  },
+  {
+    "channel_id": "mouth",
+    "object_name": "Mouth",
+    "material_name": "MT_Mouth",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Mouth/Speech/mouth.0001.png",
+    "files": 74
+  },
+  {
+    "channel_id": "right_brow",
+    "object_name": "RightBrow",
+    "material_name": "MT_RightBrow",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyebrows/R/R_eyebrow.0001.png",
+    "files": 6
+  },
+  {
+    "channel_id": "right_eye",
+    "object_name": "RightEye",
+    "material_name": "MT_RightEye",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyes/R/R_eye.0001.png",
+    "files": 58
+  },
+  {
+    "channel_id": "right_eyelashes",
+    "object_name": "RightEyelashes",
+    "material_name": "MT_RightEyelashes",
+    "image_node_name": "Image Texture",
+    "status": "READY",
+    "path": "//textures/Eyelashes/R/texture.0001.png",
+    "files": 10
+  }
+]

@@ -1,0 +1,7 @@
+# Face V2 · điểm nối kỹ thuật
+
+- RbxFacePanelRig_v0.1_MrXen0.zip là tệp người dùng cung cấp. Giữ nguyên cấu trúc lồng hai thư mục, đặt textures cạnh file blend. Không lưu đè bằng Blender cũ.
+- exporter-773bc81.zip chứa mã nguồn và LICENSE của https://github.com/mr-xen0/rbx-faceanim-exporter tại 773bc81e50af6a38f2b73e044a0192e07b2cff16. GPL-3.0 của exporter không tự xác định giấy phép của texture. Không có xác nhận kênh video gốc dùng đúng bộ này.
+- Đã dùng discovery.discover_scene_channels và manifest.build_sequence_manifest của repo để đọc FacePanel trong file thật. Kết quả ở channels.json. READY chỉ cho biết tìm được node và dãy ảnh. Chưa ghép vào R6 hay kiểm tra diễn hoạt. Chưa có bảng ánh xạ cảm xúc sang ID ảnh. Chọn từ ảnh thật, không gán theo phỏng đoán.
+- Add-on khai báo Blender 4.4.0. File rig có dấu phiên bản 404.30. Máy và workflow V1 dùng 4.3.2. Khi đọc với --disable-autoexec một biểu thức vị trí FacePanel bị chặn. Dùng Blender 4.4 tương thích cho nhánh thử hoặc điều khiển trực tiếp chỉ số ảnh đã phát hiện, giữ chặn tự chạy khi mở file ngoài. Không bật tự động chạy toàn cục.
+- Gắn mặt theo Head và tách vật liệu, ImageUser và đích driver cho từng nhân vật. Ẩn mặt cũ chỉ trên bản sao V2. Chọn kênh độc lập cho mắt, mày, miệng. Khóa đổi texture theo stepped/constant. Kiểm tra alpha và hướng trái phải với một ảnh có nhiều vai. Nếu Workbench không hiện nhiều lớp trong suốt, ghép các lớp thành một decal mặt cho mỗi tổ hợp rồi cache. Không cần Moon Animator để render trong Blender.
