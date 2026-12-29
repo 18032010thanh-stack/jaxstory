@@ -113,5 +113,42 @@
       "C10 tay lệch bánh",
       "C12 tường che máy"
     ]
+  },
+  {
+    "plan": "en04",
+    "folder": "VISUAL_REVIEW/COMPARISONS/EN04-take2",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "pass",
+    "run": 52630764631,
+    "evidence": "65bf6ebf77031e822f988d18c67f718786ceee68180d38762afa618b9626cf61",
+    "notes": {
+      "C01-007": "Biscuit chiếm khung, lưỡi hồng tĩnh dễ nhận ra.",
+      "C02-036": "Ba hàng bốn bánh đọc được ngay trên đĩa trắng.",
+      "C03-097": "Jax ở trái ngước nhìn bố. Bố cúi xuống, tay không che mắt.",
+      "C04-137": "Bố canh phía xa, Jax bên kia đảo. Tông vàng ấm và tủ xanh còn rõ.",
+      "C05-166": "Bố cúi mắt xuống, tóc che một góc mắt nhưng hướng đầu rõ.",
+      "C05-184": "Chỉ thấy tay áo xanh gần bánh, đã giấu miệng bố.",
+      "C06-204": "Mắt Jax hướng xuống chó, vai bố khuất sau con.",
+      "C07-236": "Đã thấy trọn ba hàng và ô thiếu ở hàng gần máy.",
+      "C07-251": "Jax ngước sang bố. Tay ở thấp hơn cằm.",
+      "C08-293": "Jax mở mắt lớn và nhìn xuống, bố đứng im phía sau.",
+      "C09-319": "Cận bố nghiến răng ở nhịp nuốt. Mặt tách khỏi cửa sổ.",
+      "C10-352": "Góc cao lộ bố mở miệng, Jax và chó còn trong khung.",
+      "C10-366": "Jax đã quay lưng. Bố với xuống mép khay phía ông.",
+      "C10-370": "Bàn tay ở ô số 11, sẵn sàng cắt cận.",
+      "C10-375": "Bánh ở sát miệng bố, khuất một mắt khi cúi. Đủ rõ ai lấy.",
+      "C11-410": "Jax đã ngẩng về phía bố sau câu mẹ nói.",
+      "C11-425": "Mặt bố đứng hình ngay sau chữ dog, cả hai mắt rõ.",
+      "C12-445": "Đã thấy cả hai tay xin ăn và chó bên sofa, tường hết che.",
+      "C12-477": "Chó ngồi trên đệm, bố cúi nhìn sàn. Mặt bố hơi tối ở nhịp cuối."
+    },
+    "checks": {
+      "direction": "Để khay ở giữa, giấu miệng bố rồi phát lại qua góc cao.",
+      "character": "Mắt Jax phản ứng trước thân, bố đổi mặt khi mẹ nói rõ.",
+      "motion": "Jax quay đi trước khi tay bố đến khay. Động tác xin ăn tách khỏi cú nuốt.",
+      "environment": "Bản Balanced lên màu ấm. Máy trong phòng đã thấy được sofa."
+    },
+    "blockers": []
   }
 ]
