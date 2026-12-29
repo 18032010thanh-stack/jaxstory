@@ -53,7 +53,7 @@
             "id": "EN04-03",
             "query": "EN04-03",
             "intent": "Rủ bố canh cửa",
-            "reaction": "Nhìn bố rồi chỉ bếp",
+            "reaction": "Dò mắt từ bố sang bếp trước khi chỉ, nhìn lại để chờ câu trả lời.",
             "adaptation": "HM011 · Nhìn bố rồi chỉ bếp"
           }
         ],
@@ -62,7 +62,7 @@
             "id": "EN04-04",
             "query": "EN04-04",
             "intent": "Nghe lời đề nghị",
-            "reaction": "Cúi xuống rồi gật nhẹ",
+            "reaction": "Nhìn con, liếc theo lời rủ, chớp mắt và gật khi đã đồng ý.",
             "adaptation": "HM015 · Cúi xuống rồi gật nhẹ"
           }
         ]
@@ -81,7 +81,7 @@
             "id": "EN04-05",
             "query": "EN04-05",
             "intent": "Tiến sát khay",
-            "reaction": "Đổi mắt từ bố xuống bánh",
+            "reaction": "Chuyển đồng tử về bánh, chớp rồi mới hạ cằm.",
             "adaptation": "HM011 · Đổi mắt từ bố xuống bánh"
           }
         ],
@@ -90,7 +90,7 @@
             "id": "EN04-06",
             "query": "EN04-06",
             "intent": "Canh hành lang",
-            "reaction": "Quét mắt sang lối vào",
+            "reaction": "Dò cửa, giữ vai hơi nghiêng và đổi hướng mắt trước khi thân xoay.",
             "adaptation": "HM214 · Quét mắt sang lối vào"
           }
         ]
@@ -109,7 +109,7 @@
             "id": "EN04-07",
             "query": "EN04-07",
             "intent": "Xem bánh phía mình",
-            "reaction": "Nghiêng đầu nhìn xuống trước tiếng sủa",
+            "reaction": "Liếc bánh, cúi đầu rồi nhìn nhanh sang Jax để kiểm tra.",
             "adaptation": "HM027 · Nghiêng đầu nhìn xuống trước tiếng sủa"
           }
         ],
@@ -138,7 +138,7 @@
             "id": "EN04-09",
             "query": "EN04-09",
             "intent": "Xin chó im",
-            "reaction": "Cúi thấp về phía chó",
+            "reaction": "Cúi xuống xin chó, giật mắt về sau khi nghe tiếng giòn.",
             "adaptation": "HM234 · Cúi thấp về phía chó"
           }
         ],
@@ -175,7 +175,7 @@
             "id": "EN04-12",
             "query": "EN04-12",
             "intent": "Đòi nửa chiếc",
-            "reaction": "Ngẩng mắt về bố",
+            "reaction": "Đảo mắt tìm ô trống, nhìn lên hỏi bố rồi nhìn xuống kiểm tra lại.",
             "adaptation": "HM016 · Ngẩng mắt về bố"
           }
         ],
@@ -184,7 +184,7 @@
             "id": "EN04-13",
             "query": "EN04-13",
             "intent": "Tỏ vẻ vô can",
-            "reaction": "Liếc lại rồi nhìn cửa",
+            "reaction": "Nghe câu hỏi, liếc Jax rồi vội nhìn đi.",
             "adaptation": "HM214 · Liếc lại rồi nhìn cửa"
           }
         ]
@@ -212,7 +212,7 @@
             "id": "EN04-15",
             "query": "EN04-15",
             "intent": "Tránh bị phạt",
-            "reaction": "Giật nảy và chỉ về chó",
+            "reaction": "Giật mình, nhìn mẹ, đảo mắt xuống Biscuit trước khi chỉ.",
             "adaptation": "HM011 · Giật nảy và chỉ về chó"
           }
         ],
@@ -250,7 +250,7 @@
             "id": "EN04-18",
             "query": "EN04-18",
             "intent": "Cố nuốt êm",
-            "reaction": "Hạ cằm rồi khựng",
+            "reaction": "Nuốt, rụt vai và tìm máy khi mẹ nhắc lại.",
             "adaptation": "HM027 · Hạ cằm rồi khựng"
           }
         ],
@@ -325,7 +325,7 @@
             "id": "EN04-24",
             "query": "EN04-24",
             "intent": "Nhìn xem bố hiểu chưa",
-            "reaction": "Ngước chậm",
+            "reaction": "Nhìn bố, liếc khay để hiểu rồi nhìn lại ông.",
             "adaptation": "HM016 · Ngước chậm"
           }
         ],
@@ -334,7 +334,7 @@
             "id": "EN04-25",
             "query": "EN04-25",
             "intent": "Nghe mẹ nói hết",
-            "reaction": "Tròn mắt và rụt cằm",
+            "reaction": "Tìm phản ứng của Jax, chớp mắt rồi khựng ở chữ dog.",
             "adaptation": "HM015 · Tròn mắt và rụt cằm"
           }
         ],
@@ -362,7 +362,7 @@
             "id": "EN04-27",
             "query": "EN04-27",
             "intent": "Giả chó xin thêm",
-            "reaction": "Đưa tay rồi nhìn xuống nền",
+            "reaction": "Hai tay nhấc lệch nhịp, nhìn theo chó, hạ vai khi nghe Dad, floor.",
             "adaptation": "HM021 · Đưa tay rồi nhìn xuống nền"
           }
         ],
