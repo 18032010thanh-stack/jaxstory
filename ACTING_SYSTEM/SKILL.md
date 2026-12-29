@@ -14,3 +14,9 @@ Ghi source và window [giây vào, giây ra] trong plan. Cổng đối chiếu l
 Tạo bản tra cứu tự chứa bằng `python3 ACTING_SYSTEM/study.py ../JAX-Acting.html`. Dùng mã HM, tên vai hoặc từ khóa không dấu. Trong mỗi mục, chọn ảnh để xem đúng mốc rồi mở các vai cùng cú máy hoặc biến thể liên quan. Mã có hậu tố là vai tách thêm trong cùng cụm. Trường related chỉ về mục liên quan, có thể là vai đứng cạnh. Giữ cả hai khi dựng.
 
 Mốc time của các mục gốc là ranh giới cũ của hàng đợi. Mẫu sát cú cắt có thể nằm ở cụm liền kề, được đánh dấu * và lưu trong boundary_samples. Mốc của vai tách thêm chỉ khoanh vùng mẫu nhìn thấy. Các trường pose, gaze, face mô tả ảnh. timing là gợi ý về dụng ý và nhịp hài. Không lấy kịch bản hoặc lời tự động làm chứng cứ về cử chỉ bị che. Giữ trạng thái logged tới khi dựng, kể cả mục có tư thế nguồn. Với vai bị khuất hoặc thiếu mẫu, ưu tiên bổ sung từ đúng đoạn ngắn có liên quan.
+
+## Bài học ngắn theo yêu cầu của chủ dự án
+
+- Ưu tiên động tác thường dùng. Tra theo thứ tự tái dùng → biến thể → tạo mới. Với một nhóm động tác gần nhau, học một lần từ mẫu rõ nhất. Các lần còn lại chỉ cần giữ ID, mốc và điểm khác.
+- Ghi ngắn người diễn muốn gì, khán giả cần hiểu gì và một cách biến tấu cho JAX. Không lấy độ giống từng khung làm thước đo.
+- Chọn ít ảnh đại diện ngay từ đầu, một cặp cho mỗi ý cần kiểm tra. Xem bản ghép một lượt. Nếu hiểu hướng nhìn, ý và nhịp thì dừng. Chỉ thử lại phần khiến người xem hiểu sai. Không dựng riêng những vai đã có trong cùng một góc chỉ để so thêm.

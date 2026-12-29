@@ -49,6 +49,8 @@ function choose(r){
  $('scene').firstChild.click();$('scene').scrollLeft=0;
  for(let [k,v] of [['Tư thế và chuyển động',r.pose],['Hướng nhìn',r.gaze],['Biểu cảm',r.face],['Nhịp và tương tác',r.timing]]){
  line($('notes'),'h3',k);line($('notes'),'p',v)}
+ if(r.face_v2){let v=r.face_v2;line($('notes'),'h3','JAX V2 · '+(v.status==='built'?'Chờ ảnh rõ':'Đã xem kỹ thuật'));
+ line($('notes'),'p',v.note);line($('notes'),'p','Misc  ·  '+v.misc.map(([f,i])=>'f'+f+' → '+String(i).padStart(4,'0')).join('    /    '))}
  for(let [title,items] of [['Cùng cú máy',data.filter(x=>x.reference===r.reference&&x!==r)],['Biến thể có thể dùng lại',(r.variants||[]).map(id=>byId.get(id))]]){
  if(!items.length)continue;line($('peers'),'h3',title);
  for(let x of items)line($('peers'),'button',x.id+' · '+x.actor).onclick=()=>{choose(x);$('title').scrollIntoView({block:'nearest'})}}

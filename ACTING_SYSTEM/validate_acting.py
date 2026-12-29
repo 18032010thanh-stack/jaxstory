@@ -61,6 +61,17 @@ coverage['source_study']={
  'supporting':sum('related' in idx[i] for i in observed),
  'uncertain':[i for i in observed if idx[i].get('uncertain')],
  'near_cuts':[i for i in observed if idx[i].get('boundary_samples')]}
+versioned={i:a['face_v2'] for i,a in idx.items() if 'face_v2' in a}
+if versioned:
+ require(set(versioned)=={f'HM{n:03}' for n in range(10,30)},'thiếu vai Face V2')
+ for i,v in versioned.items():
+  fields(v,'status code face_code video note')
+  l,r=[round((t-10)*12) for t in idx[i]['time']]
+  require(v['frames']==[l,r-1] and v['status'] in ('built','reviewed'),i+' mốc V2')
+  require(v['misc'] and v['misc'][0][0]==l and all(l<=f<r and 1<=n<=140 for f,n in v['misc']),i+' Misc')
+  require(v['proof'] and all((D.parent/p).is_file() for p in [v['code'],v['face_code'],v['video'],*v['proof']]),i+' thiếu bằng chứng V2')
+ coverage['dinner_v2']={'status':dict(collections.Counter(v['status'] for v in versioned.values())),
+                         'awaiting_review':[i for i,v in versioned.items() if v['status']=='built']}
 file=D/'COVERAGE.json'
 args=sys.argv[1:]
 if args==['--update']:file.write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+'\n')

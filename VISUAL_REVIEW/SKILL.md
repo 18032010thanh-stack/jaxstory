@@ -8,3 +8,5 @@
 6. Xem lại video đã ghép, lưu final_seen, playback và video_sha256 (mã từ sha256sum của video). Chạy deliver trước công bố. Ghi khiếm khuyết mới và ví dụ, nguyên nhân, cách sửa, cách phòng vào thư viện. CI xác minh tệp và biên bản, không chứng minh người xem đã nhìn hay tự đánh giá độ hài. Duyệt kỹ thuật không thay quyền duyệt sáng tạo của chủ dự án.
 
 Yêu cầu Python 3 và Pillow. Thử lỗi bằng `python3 VISUAL_REVIEW/test_visual.py`. Không có biên bản thì các luồng cũ chỉ được phép thử ảnh, không tự dùng video lịch sử làm bằng chứng.
+
+Với bài học diễn xuất, ưu tiên một mẫu rõ cho mỗi động tác thường dùng. Giữ các vai trong cùng khung, tránh lặp lại cặp giống nhau. Mỗi cú máy chỉ chọn mốc cần để đọc ý chính. Cảnh lặp dùng lại mục đã học. Xem bản ghép một lượt rồi dừng nếu câu chuyện rõ.
