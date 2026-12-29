@@ -1,0 +1,167 @@
+{
+  "source": "JAX-Chair-Show",
+  "window": [
+    0,
+    11
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "focus": "Jax nhìn máy rồi dẫn mắt sang ghế",
+      "cast": [
+        "Jax",
+        "Bố",
+        "Em gái",
+        "Em trai"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "JCS01",
+            "query": "JCS01",
+            "intent": "Kể vụ bán vé",
+            "reaction": "Nhìn máy, sau đó quay nhìn ghế",
+            "adaptation": "Lấy ý từ HM238 và đổi tình huống sang chồng ghế."
+          }
+        ],
+        "Bố": [
+          {
+            "id": "JCS02",
+            "query": "JCS02",
+            "intent": "Quan sát độ cân bằng",
+            "reaction": "Nhìn chồng ghế, chân đứng vững",
+            "adaptation": "Lấy ý từ HM107 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ],
+        "Em gái": [
+          {
+            "id": "JCS03",
+            "query": "JCS03",
+            "intent": "Theo dõi bố",
+            "reaction": "Nhìn chếch lên chồng ghế",
+            "adaptation": "Lấy ý từ HM228 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ],
+        "Em trai": [
+          {
+            "id": "JCS04",
+            "query": "JCS04",
+            "intent": "Chờ được góp lời",
+            "reaction": "Đứng cạnh em, nhìn về ghế",
+            "adaptation": "Lấy ý từ HM211 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "focus": "Bố nghiêng đầu và em gái đòi thêm",
+      "cast": [
+        "Jax",
+        "Bố",
+        "Em gái",
+        "Em trai"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "JCS05",
+            "query": "JCS05",
+            "intent": "Đợi phản ứng của bố",
+            "reaction": "Giữ mắt về phía ghế",
+            "adaptation": "Lấy ý từ HM232 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ],
+        "Bố": [
+          {
+            "id": "JCS06",
+            "query": "JCS06",
+            "intent": "Kiểm tra chiếc đĩa trên cùng",
+            "reaction": "Ngước rồi nghiêng đầu để nhìn rõ",
+            "adaptation": "Lấy ý từ HM105 và đổi tình huống sang chồng ghế."
+          }
+        ],
+        "Em gái": [
+          {
+            "id": "JCS07",
+            "query": "JCS07",
+            "intent": "Muốn thêm một tầng",
+            "reaction": "Ngước rồi chồm nhẹ về ghế",
+            "adaptation": "Lấy ý từ HM228 và đổi tình huống sang chồng ghế."
+          }
+        ],
+        "Em trai": [
+          {
+            "id": "JCS08",
+            "query": "JCS08",
+            "intent": "Đợi chồng ghế đứng im",
+            "reaction": "Giữ dáng nghiêm",
+            "adaptation": "Lấy ý từ HM211 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "focus": "Em trai gật, ghế chao, em lùi",
+      "cast": [
+        "Jax",
+        "Bố",
+        "Em gái",
+        "Em trai"
+      ],
+      "actors": {
+        "Jax": [
+          {
+            "id": "JCS09",
+            "query": "JCS09",
+            "intent": "Bắt lỗi em trai",
+            "reaction": "Liếc lên ghế rồi quay về máy",
+            "adaptation": "Lấy ý từ HM238 và đổi tình huống sang chồng ghế."
+          }
+        ],
+        "Bố": [
+          {
+            "id": "JCS10",
+            "query": "JCS10",
+            "intent": "Canh xem ghế có tự đứng lại",
+            "reaction": "Tiếp tục nhìn lên",
+            "adaptation": "Lấy ý từ HM107 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ],
+        "Em gái": [
+          {
+            "id": "JCS11",
+            "query": "JCS11",
+            "intent": "Chờ kết quả",
+            "reaction": "Giữ mắt trên đỉnh ghế",
+            "adaptation": "Lấy ý từ HM226 và đổi tình huống sang chồng ghế.",
+            "reason": "Chừa chỗ cho phản ứng của vai đang dẫn cú máy."
+          }
+        ],
+        "Em trai": [
+          {
+            "id": "JCS12",
+            "query": "JCS12",
+            "intent": "Tỏ vẻ chắc chắn",
+            "reaction": "Gật một cái rồi khựng khi ghế chao",
+            "adaptation": "Lấy ý từ HM211 và đổi tình huống sang chồng ghế."
+          },
+          {
+            "id": "JCS13",
+            "query": "JCS13",
+            "intent": "Tránh xa chồng ghế",
+            "reaction": "Lùi một bước ngắn sau khi ghế chao",
+            "adaptation": "Lấy ý từ HM236 và đổi tình huống sang chồng ghế."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "domains": [
+    "direction",
+    "character",
+    "motion"
+  ],
+  "risks": {
+    "C1": "Dùng ba nhân vật với tạo hình có sẵn trên sàn tập sáng, dễ phân biệt.",
+    "C2": "Xem hướng nhìn của ba vai so với ghế trong khung rộng.",
+    "D1": "Thấy chồng ghế cao lên giữa hai cú cùng góc.",
+    "D2": "Phụ đề nằm phía dưới và không che đầu nhân vật.",
+    "M1": "Giữ im sau cái gật rồi mới cho ghế chao.",
+    "M2": "Xem tắt tiếng để kiểm tra em trai lùi khỏi ghế sau lúc chao."
+  },
+  "inputs": [
+    "scripts/stage.py",
+    "assets/cast/**/*",
+    "en04/assets/kenney.zip",
+    "lab/chair-show/play.py",
+    "lab/chair-show/plan.json",
+    "lab/chair-show/captions.srt"
+  ],
+  "frames": {
+    "S01-027": "handoff/source/overview/625.png",
+    "S02-056": "handoff/source/overview/250.png",
+    "S03-096": "handoff/source/overview/616.png"
+  },
+  "acting": "lab/chair-show/plan.json",
+  "video": "lab/chair-show/review/chair-show.mp4"
+}

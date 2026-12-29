@@ -1,20 +1,20 @@
 {
-  "actions": 344,
-  "scenes": 144,
+  "actions": 357,
+  "scenes": 147,
   "groups": {
     "interaction": 234,
     "pantomime": 30,
     "timing": 5,
     "pose": 20,
     "expression": 16,
-    "hold": 8,
-    "motion": 26,
+    "hold": 15,
+    "motion": 32,
     "cut": 5
   },
   "status": {
     "logged": 311,
     "reviewed": 17,
-    "built": 16
+    "built": 29
   },
   "pending": [
     "HM001",
@@ -331,6 +331,7 @@
   ],
   "gaps": {
     "Hv-AtzyrkmQ": [],
+    "JAX-Chair-Show": [],
     "Puppet30": []
   },
   "by_source": {
@@ -340,6 +341,12 @@
         "logged": 311,
         "reviewed": 17,
         "built": 3
+      }
+    },
+    "JAX-Chair-Show": {
+      "entries": 13,
+      "status": {
+        "built": 13
       }
     },
     "Puppet30": {
@@ -353,6 +360,19 @@
     "HM014",
     "HM020",
     "HM026",
+    "JCS01",
+    "JCS02",
+    "JCS03",
+    "JCS04",
+    "JCS05",
+    "JCS06",
+    "JCS07",
+    "JCS08",
+    "JCS09",
+    "JCS10",
+    "JCS11",
+    "JCS12",
+    "JCS13",
     "PIL01",
     "PIL02",
     "PIL03",
