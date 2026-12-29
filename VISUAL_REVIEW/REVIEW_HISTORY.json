@@ -89,5 +89,29 @@
     "video_sha256": "5a85884fe20bc04746a6c9fbaf0bb415c0af7807432a6d15155ce37dc5ec77b7",
     "run": 52497757695,
     "playback": "Xem một lượt các mốc chính của MP4. Sáu cú cắt đồng bộ. Mẹ nhếch môi rồi cảnh cáo. Bố đổi chữ trước khi rụt đầu. Mặt bé khuất trong ảnh tham chiếu. 93 khung, 12 fps, 7,75 giây, không tiếng."
+  },
+  {
+    "plan": "en04",
+    "folder": "VISUAL_REVIEW/COMPARISONS/EN04-take1",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "revise",
+    "run": 52630171177,
+    "evidence": "e82b94eac9b486684d6c228c083acf1679541fcdfdc489cea11f1888410a14b4",
+    "notes": {
+      "C10-375": "Tay bố lệch sang trái, bánh lên miệng thiếu tiếp xúc.",
+      "C12-445": "Máy ngoài phòng bị tường chắn.",
+      "C07-236": "Mép gần của khay bị cắt."
+    },
+    "checks": {
+      "direction": "Đưa máy cuối vào trong phòng.",
+      "character": "Đổi góc nghiêng Jax để đọc rõ mắt.",
+      "motion": "Đổi tay lấy bánh và cắt cận miệng.",
+      "environment": "Giữ ánh sáng, chuyển máy vào trong."
+    },
+    "blockers": [
+      "C10 tay lệch bánh",
+      "C12 tường che máy"
+    ]
   }
 ]

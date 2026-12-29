@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(contains(github.event.head_commit.message, '[full]') && '[0,1,2,3,4,5]' || '[0]') }}
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[full]') && '[0,1,2,3,4,5]' || '[0,1,2,3]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,10 +48,7 @@ jobs:
           unzip -qo handoff/face/Rbx*.zip -d out/face
           unzip -qo handoff/face/exporter*.zip -d out/face
           mode=$(head -1 en04/test/request.txt)
-          /tmp/blender-4.4.3-linux-x64/blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/test/stage04.py -- "$mode" ${{ matrix.part }} 6
-          if [[ "$mode" == preview ]]; then
-            python3 VISUAL_REVIEW/validate_visual.py en04 compare out/en04
-          fi
+          /tmp/blender-4.4.3-linux-x64/blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/test/stage04.py -- "$mode" ${{ matrix.part }} ${{ strategy.job-total }}
       - uses: actions/upload-artifact@v4
         with:
           name: stills-${{ matrix.part }}
@@ -74,5 +71,8 @@ jobs:
           if [[ "$(head -1 en04/test/request.txt)" == render ]]; then
             bash pilot/ffmpeg.sh
             python3 en04/test/finish.py
+          else
+            python3 -m pip install -q Pillow
+            python3 VISUAL_REVIEW/validate_visual.py en04 compare out/en04
           fi
           bash en04/test/results.sh out/en04
