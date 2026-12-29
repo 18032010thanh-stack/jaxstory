@@ -1,38 +1,47 @@
 # Nhà gia đình · EN04
 
-**[Mở bản quay gọn](JAX-EN04-Light.blend) · [Nhà gốc có đủ đồ](JAX-Family-Home.blend) · [Kịch bản 40 giây](script.md) · [Phong cách 04](../docs/storytelling.md)**
+**[Mở bản mặc định](JAX-EN04-Balanced.blend) · [Bản gọn](JAX-EN04-Light.blend) · [Nhà gốc có đủ đồ](JAX-Family-Home.blend) · [Kịch bản 40 giây](script.md) · [Phong cách 04](../docs/storytelling.md)**
 
-Cả hai file dùng Blender 4.3.2, có sẵn vật liệu, ảnh đóng gói và máy quay. Đây là bối cảnh tĩnh. Bố, mẹ, Jax và hoạt hình chưa được đưa vào file. Mặc định dùng bản gọn. Phòng khách chỉ để sofa, thảm, kệ và TV. Bếp giữ thiết bị cố định, đảo bếp, đèn và khay bánh. Chó là nhân vật tĩnh để lấy tỉ lệ, đặt tại điểm diễn. Không có thị trấn ngoài cửa sổ.
+## Bản mặc định · thêm lại đồ trong nhà
 
-![Góc máy cố định nhìn từ bếp về phòng khách](review/Security.jpg)
+![Cùng vị trí máy, bên trái là bản gọn đã đổi màu, bên phải là bản nội thất vừa](review/Furnishings.jpg)
 
-| Phòng khách | Bếp |
+Bên trái là bản gọn đã đổi màu, bên phải là bản dùng cho EN04. [balanced.py](balanced.py) lấy đúng 21 món từ bản đầy đủ. Giữ toàn bộ 539 đối tượng của bản gọn và vị trí cũ của mọi món. [Danh sách](balanced.json) tính từng chồng sách và loa riêng.
+
+- Phòng khách có ghế đơn, đèn cây, kệ sách, cây và đôi loa. Giữ khoảng trống trước sofa.
+- Bếp có hai ghế quầy, máy pha cà phê, cốc, máy nướng, nồi, lò vi sóng, thớt và cây cán bột. Khay bánh vẫn ở giữa. Chưa đưa bàn ăn và bàn trà trở lại.
+- [Phòng khách](review/Living.jpg) · [Bếp](review/Kitchen.jpg) · [Máy an ninh](review/Security.jpg).
+
+## Cùng ngôi nhà · hai bảng màu
+
+![Trái là màu gốc, phải là màu sáng, cùng camera](review/Compare.jpg)
+
+**Bên trái là bản trước. Bên phải là bản đổi màu.** So từ đúng máy Living và Kitchen. Tường và mảng tường sau TV đổi sang trắng ngà, trần cùng khung cửa trắng, kính xanh sáng, tủ bếp xanh nhạt. Giữ nguyên sàn gỗ, sofa, TV, thảm, đèn thả, khay và 12 bánh.
+
+- [Ảnh trước khi đổi màu](original/review) · [Bản gọn gốc](original/JAX-EN04-Light.blend) và [bản đủ gốc](original/JAX-Family-Home.blend) là hai file ở mốc 18dd4e9. [recolor.py](recolor.py) mở trực tiếp hai file này trong Blender 4.3.2, gán vật liệu mới cho bề mặt đã chọn và lưu bản sao.
+- [Kết quả đối chiếu](palette-check.json) sau khi mở lại hai bản. Bản gọn giữ 539 đối tượng, bản đủ giữ 786. Kiểm tra vị trí, góc, kích thước, tọa độ đỉnh, cấu trúc lưới, máy quay, đèn và phơi sáng. Giữ cả 13 máy và 21 nguồn sáng trong mỗi file. Độ sáng mới đến từ màu, độ phản xạ và độ tự sáng của vật liệu.
+- Chó trong file cũ còn nguyên để không đổi cảnh. Chờ chủ dự án gửi repo thú cưng có hoạt ảnh. Không đầu tư thêm vào mẫu tạm.
+- Dùng bản gọn khi cần sàn trống hơn. [Ảnh góc an ninh](review/Security.jpg) cho thấy mối liên hệ giữa phòng khách, đảo bếp và hành lang.
+
+## Thử góc có nhân vật
+
+| 03 · Rủ bố ăn vụng | 04 · Bố canh bánh |
 |---|---|
-| ![Khoảng trống trước sofa](review/Living.jpg) | ![Phía Jax đến lấy bánh](review/Kitchen.jpg) |
-| ![Khay ba hàng bốn bánh](review/Tray.jpg) | ![Biscuit ở góc thấp](review/Dog.jpg) |
+| ![Bố và Jax](review/Conspiracy.jpg) | ![Bố canh cửa](review/Lookout.jpg) |
 
-## Giữ vị trí qua từng tập
-
-- File nhà gốc giữ cả khu ăn, phòng tắm, giặt, ba phòng ngủ và hành lang. Dùng bản này để lựa đồ khi tập khác cần. Không phải quay hết. [Xem mặt bằng và các phòng](review/Full.jpg).
-- Bản EN04 xuất phát từ chính file nhà gốc. Bỏ hẳn 102 trong 146 đối tượng gốc của asset nhập về. 44 mục còn lại tính cả 12 bánh, cửa, đèn, tủ lắp ghép, chó và khay. Số này không phải số vật nhân vật phải chạm. Script so ma trận thế giới của mọi đối tượng còn lại. Các món giữ nguyên vị trí, hướng và kích thước.
-- Khi làm tập sau, sao chép bản gọn. Từ nhà gốc, dùng **File → Append → Object** để lấy lại đúng nhóm đồ kèm các phần con, hoặc bổ sung nhóm cần giữ trong hàm `needed` của [light.py](light.py) rồi dựng lại. Tránh nhập trùng phòng hoặc di chuyển gốc. Thử lại các đường đi và góc máy bị ảnh hưởng.
-- Trong **15 Cameras**, chọn Living, Kitchen, Tray, Security hoặc Dog. Máy Plan xem bản đầy đủ từ trên, tắt 02 Roof và các chụp đèn khi xem mặt bằng. Ảnh kiểm tra dùng đèn sáng để soi bố cục. Trước khi quay, cần phiên bản ánh sáng đêm, xác nhận hướng nhìn của bố, vị trí miệng chó và kiểm tra phần khung bị đèn thả che.
-
-## Kiểm tra đường đi
-
-[Biên bản tự động](light.json) ghi tọa độ và số mẫu. Dùng bao hộp theo trục khi nhân vật hạ tay, lấy dư so với bề rộng và chiều sâu rig đứng. Bố đi phía sau đảo, Jax vòng phía trước tránh Biscuit. Tính cả các mặt bếp, đèn, tường và chó, bỏ qua sàn và thảm thấp. Hai dải kiểm tra không cắt vật cản tại 405 điểm của bố và 394 điểm của Jax. Chưa đo quay người, vung tay, với bánh, chó tới sofa hay nhiều người đi cùng lúc. Khi diễn, phải xem lại điểm chạm theo [ghi chú từng cú máy](script.md).
+[framing.py](framing.py) dùng cảnh tạm để thử bố V4, Jax R6, ẩn chó tĩnh và thử máy quay. Các file nhà giữ nguyên hệ thống máy quay gốc. Trong phim, cắt từ lúc bố gật đầu sang lúc đã canh cửa. Góc an ninh được dành cho đoạn hé lộ thủ phạm. [Nguyên tắc chọn cảnh](../docs/storytelling.md#dựng-hành-động-hài).
 
 ## Tham khảo và nguồn
 
-Thiết kế dựa vào [thuyết minh Jacobs House I](https://usonia1.com/description/) và [ảnh kiến trúc, nội thất](https://usonia1.com/gallery/). Lấy bố cục chữ L, mái đua thấp, nhịp kính rộng, lõi gạch, trần gỗ và cách phòng sinh hoạt nối với hành lang riêng. Điều chỉnh cửa, khoảng giữa bếp và đảo theo người bố R6. Đảo, vị trí tủ, thiết bị và màu nội thất là lựa chọn riêng cho JAX. Cảnh trong nhà ở khoảng 00:22–00:25 của phim tham chiếu gợi ý cách dành sàn trống và phân khu gạch, gỗ.
+Thiết kế dựa vào [thuyết minh Jacobs House I](https://usonia1.com/description/) và [ảnh kiến trúc, nội thất](https://usonia1.com/gallery/). Lấy bố cục chữ L, mái đua thấp, nhịp kính rộng, lõi giữa nhà và cách phòng sinh hoạt nối với hành lang riêng. Điều chỉnh cửa, khoảng giữa bếp và đảo theo người bố R6. Đảo, vị trí tủ, thiết bị và màu nội thất là lựa chọn riêng cho JAX. Bảng màu và khung hình dựa trên đoạn 00:05,8–00:11,8 của *How my DAD met my mom*. [Đối chiếu](../docs/environment.md).
 
 - Đồ nhỏ, nội thất, khay, bánh và chó lấy từ bộ Kenney CC0 trên mạng. [Nguồn và mã kiểm tra từng file](assets/sources.json) · [Bản lưu dùng lại](assets/kenney.zip) · [Danh mục nhà đủ](inventory.json).
 - Vật liệu gạch [Poly Haven](https://polyhaven.com/a/red_brick_03) CC0. [Nguồn gỗ và vật liệu dùng chung](../assets/environment/manifest.json). Kiến trúc dựng trong [house.py](house.py) trên nền công cụ môi trường của dự án.
-- [GitHub Actions bản gọn](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52474243872) · [Bản đầy đủ](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52473640190). Lưu ảnh xem nhanh trong kho để xem sau khi tệp tạm hết hạn.
+- [GitHub Actions · bản đổi màu](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52478057484) · [Bản có thêm đồ](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52478364494). [Bản trước khi đổi màu](https://github.com/18032010thanh-stack/jaxstory/tree/18dd4e9cc6e73a82d0177d132e8cabe395bb6df9/en04).
 
 ## Tái lập
 
-Chạy từ gốc dự án. Dựng hai file vào thư mục tạm, không ghi đè file đã duyệt. Chỉ dựng ảnh kiểm tra nặng trên GitHub Actions miễn phí. Workflow `en04-house.yml` dùng nhãn `[house-check]` trong tiêu đề commit có thay đổi mã dựng cảnh hoặc workflow, xuất 5 ảnh bản gọn.
+Chạy từ gốc dự án. Xuất ba file vào thư mục tạm, không ghi đè file đã duyệt. Chỉ dựng ảnh kiểm tra nặng trên GitHub Actions miễn phí. Workflow `en04-house.yml` dùng nhãn `[house-check]` trong tiêu đề commit có thay đổi mã dựng cảnh hoặc workflow, xuất 3 ảnh nhà và 2 ảnh có diễn viên. Lệnh bash run home-legacy chỉ để tái lập cách dựng cũ, bao gồm phép thử lối đi lịch sử. Quy trình đổi màu và thử khung hình không chạy phép thử đó.
 
 ```bash
 bash run home

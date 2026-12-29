@@ -2,9 +2,11 @@
 
 Áp dụng cho nhánh kể chuyện `studio/jax-storytime`. Giữ riêng hàng đợi JAX Shorts.
 
-- Đọc [bốn phong cách đã duyệt và bảng mã kịch bản](docs/storytelling.md). Với EN04 dùng [kịch bản riêng](en04/script.md) và [nhà gọn](en04/README.md). Giữ nguyên bản đủ để phục hồi tọa độ. Chỉ giữ vật cần diễn và nhận diện phòng. Đạo cụ nhỏ lấy từ nguồn mạng đã kiểm tra giấy phép. Không tự vẽ.
+- Đọc [bốn phong cách đã duyệt và bảng mã kịch bản](docs/storytelling.md). Với EN04 dùng [kịch bản riêng](en04/script.md) và [nhà có nội thất vừa phải](en04/README.md). Giữ nguyên bản đủ để phục hồi tọa độ. Giữ đồ sinh hoạt theo cụm ở rìa và chừa vùng hành động chính. Dùng bản Balanced cho EN04, giữ Light và Full để đối chiếu. Đạo cụ nhỏ lấy từ nguồn mạng đã kiểm tra giấy phép. Không tự vẽ.
 
-- Trước khi dựng hoặc sửa cảnh, đọc [chuẩn môi trường](docs/environment.md), xem ba ảnh mẫu và đối chiếu kịch bản của tập tương ứng, [Puppet](docs/plan.md) hoặc [EN04](en04/script.md). Dựng bối cảnh trước chuyển động. Dùng `scripts/environment.py` làm điểm xuất phát cho cảnh mới.
-- Tìm trong thư viện và nguồn miễn phí có giấy phép rõ trước khi tự dựng. Ghi nguồn, kiểm tra tỷ lệ với rig R6. Giữ bố V4 tóc đen và Jax áo xanh.
-- Kiểm tra ảnh tĩnh ở góc kể chuyện và góc có nguy cơ che khuất trước khi render dài. So lại các tiếp xúc mới trong chuyển động. Ghi rõ lỗi còn lại. Dùng GitHub Actions miễn phí cho tác vụ nặng.
+- Trước khi dựng, đọc [nguyên tắc chọn cảnh và cắt hành động](docs/storytelling.md#dựng-hành-động-hài), [chuẩn môi trường](docs/environment.md) và kịch bản của tập. Với nhà gia đình, xem hai ảnh có diễn viên của EN04 trước. Ba ảnh Puppet là tài liệu riêng của [phim cũ](docs/plan.md).
+- Chọn nhân vật chính của cú máy, điều phải thấy, điều cần giấu và tư thế chốt rồi mới làm chuyển động. Ưu tiên góc nhìn, tiêu cự, ánh mắt và thời điểm cắt. Cho nhân vật phụ xuất hiện ngay giữa hành động. Cho phép lướt xuyên hoặc chồng hình nếu câu chuyện vẫn dễ hiểu. Không dùng kiểm tra va chạm hoặc khoảng trống phụ đề làm điều kiện bắt buộc cho mọi cảnh.
+- Khi yêu cầu đổi màu nhà, mở đúng file đã duyệt rồi chỉ sửa vật liệu. Giữ nguyên cấu trúc, nội thất, camera và đèn. Dùng ảnh cùng góc để đối chiếu. Thử máy có diễn viên ở cảnh riêng.
+- Nhà gia đình mặc định tường trắng ngà, trần trắng, sàn gỗ ấm, bếp xanh nhạt, nhân vật sáng rõ. Dùng en04/recolor.py cho biến thể màu. en04/house.py và scripts/environment.py là mã dựng gốc. Tìm trong thư viện và nguồn miễn phí có giấy phép rõ, lưu nguồn. Giữ bố V4 tóc đen và Jax áo xanh cho đến khi duyệt tạo hình mới. Chờ repo thú cưng của chủ dự án để dùng chuyển động có sẵn.
+- Xem ảnh từ góc khán giả. Chỉ kiểm tra thêm tiếp xúc có ảnh hưởng tới hành động chính hoặc trò đùa. Sửa thứ gây hiểu nhầm trong hình. Dùng GitHub Actions miễn phí cho tác vụ nặng.
 - Bản 30 giây và bộ ảnh Workbench cũ là tư liệu thử chuyển động. Giữ chúng để tái lập. Không lấy nền phẳng của chúng làm chuẩn hình ảnh. Chờ chủ dự án duyệt trước khi làm phim dài.

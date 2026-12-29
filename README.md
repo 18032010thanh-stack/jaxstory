@@ -2,17 +2,21 @@
 
 **[Bốn phong cách kể chuyện](docs/storytelling.md) · [EN04 · Kịch bản 40 giây](en04/script.md) · [Nhà gia đình và ảnh kiểm tra](en04/README.md)**
 
-**[Chuẩn môi trường hiện hành và 3 cảnh mẫu](docs/environment.md)** · Áp dụng khi dựng cảnh mới. Bộ ảnh Workbench và video 30 giây lưu lại giai đoạn thử trước.
+**[Chuẩn hình và ánh sáng nhà gia đình](docs/environment.md) · [Cách chọn hành động chính](docs/storytelling.md#dựng-hành-động-hài)**
 
-| Bếp và phòng khách | Sân sau | Phòng giật dây |
+| Jax giao nhiệm vụ | Bố canh bánh | Đổi màu cùng một căn nhà |
 |---|---|---|
-| ![Bếp](previews/environment/kitchen.png) | ![Sân](previews/environment/yard.png) | ![Phòng](previews/environment/room.png) |
+| ![Phòng khách](en04/review/Conspiracy.jpg) | ![Bếp](en04/review/Lookout.jpg) | ![So sánh](en04/review/Compare.jpg) |
+
+Ảnh thử bố cục có nhân vật. Để dựng tiếp, mở [nhà nội thất vừa phải](en04/JAX-EN04-Balanced.blend). Dùng [nhà đầy đủ](en04/JAX-Family-Home.blend) khi cần lấy lại nội thất. Chờ repo thú cưng để đưa chuyển động vào.
+
+## Thử nghiệm trước đây · Bố bị giật dây
 
 **Đợt 1 · [Video thử 30 giây](review/JAX-Puppet-Pilot-30s.mp4) · [Lời thoại, bản đọc thử và kiểm tra chuyển động](pilot/README.md)**
 
 **Bố bị giật dây** · [Kịch bản tiếng Việt và tình trạng dự án](docs/plan.md) · [9 cảnh Blender](scenes) · [16 ảnh thử](previews)
 
-Nhánh riêng cho phim dài. Xem ảnh mẫu phía trên để dựng môi trường. Phần Puppet Man bên dưới lưu các thử nghiệm bố cục và cảm xúc cũ.
+Nhánh riêng cho JAX Storytime. Phần Puppet Man bên dưới lưu các thử nghiệm bố cục và cảm xúc cũ.
 
 Standalone long-form Blender project. The approved story plan is in [docs/plan.md](docs/plan.md). Original shorts and their production queue are managed separately on studio/jax-series.
 
