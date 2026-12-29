@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+if [[ ${1:-} == home ]]; then
+  exec blender -b -t 4 --disable-autoexec --python-exit-code 1 -P en04/house.py
+fi
 if [[ ${1:-} == environment ]]; then
   shift
   exec blender -b -t 4 --disable-autoexec --python-exit-code 1 -P scripts/environment.py -- "$@"
