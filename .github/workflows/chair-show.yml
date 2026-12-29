@@ -2,7 +2,7 @@ name: Jax chair show
 on:
   push:
     branches: [studio/jax-storytime]
-    paths: ['lab/chair-show/request.txt']
+    paths: ['lab/chair-show/request.txt', '.github/workflows/chair-show.yml']
 permissions:
   contents: read
 jobs:
@@ -20,12 +20,13 @@ jobs:
       - name: Check acting and visual plan
         run: |
           python3 ACTING_SYSTEM/validate_acting.py lab/chair-show/plan.json
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil
           /usr/bin/python3 VISUAL_REVIEW/validate_visual.py chair-show "$(cat lab/chair-show/request.txt)"
       - name: Install render tools
         run: |
           set -eu
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth libegl1 libegl-mesa0 libgl1-mesa-dri python3-pil fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends xvfb xauth libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core
           curl -fLsS --retry 3 https://download.blender.org/release/Blender4.4/blender-4.4.3-linux-x64.tar.xz -o /tmp/jax-blender.tar.xz
           tar xf /tmp/jax-blender.tar.xz -C /tmp
           echo /tmp/blender-4.4.3-linux-x64 >> "$GITHUB_PATH"
