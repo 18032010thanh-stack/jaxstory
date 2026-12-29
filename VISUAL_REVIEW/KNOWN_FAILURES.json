@@ -1,11 +1,82 @@
 [
- {"id":"E1","domain":"environment","cause":"Tường và trần tối hoặc tự phát sáng làm cháy mặt.","example":"VISUAL_REVIEW/COMPARISONS/EN04-06.png","fix":"Dùng V2, trần dịu và đèn hắt.","prevent":"So da, tường và tóc ở góc Conspiracy."},
- {"id":"E2","domain":"environment","cause":"Bếp thiếu độ ấm, đổi phòng cộng dồn màu đèn.","example":"VISUAL_REVIEW/COMPARISONS/EN04-10.png","fix":"Đọc lại base_rgb rồi áp set_room.","prevent":"Kiểm tra màu tủ xanh và mặt đảo tại Lookout."},
- {"id":"E3","domain":"environment","cause":"Dựng lại nhà khi chỉ sửa màu làm xê dịch cấu trúc và mật độ đồ.","example":"en04/review/v1/Furnishings.jpg","fix":"Dùng lại Balanced và tọa độ Full, giữ Light.","prevent":"Chạy kiểm tra cấu trúc recolor và giữ máy cũ."},
- {"id":"C1","domain":"character","cause":"Quy tắc Cocoa không điều khiển thân Honey của bố áo ba lỗ.","example":"VISUAL_REVIEW/APPROVED_FRAMES/Conspiracy-final.png","fix":"Thử riêng Honey với áo, tóc và chiều cao thật.","prevent":"Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà."},
- {"id":"C2","domain":"character","cause":"HM015 quay nghiêng làm mất mắt lúc khựng.","example":"handoff/source/dinner/023.png","fix":"Quay gần thẳng rồi mới ngước.","prevent":"Kiểm tra mắt lúc buông tay ở cỡ điện thoại."},
- {"id":"D1","domain":"direction","cause":"HM011 nhấc tay che mặt em, làm mất người nghe.","example":"handoff/source/dinner/008.png","fix":"Hạ tay và khép khuỷu về người Jax.","prevent":"Đọc lại cả hai vai ở hình thu nhỏ."},
- {"id":"D2","domain":"direction","cause":"HM021 và HM027 kéo chữ qua mặt làm mất nhịp và bàn tay.","example":"handoff/bubble/JAX-Bubble-01.png","fix":"Cắt thẳng vào tay đã giơ, đổi câu bằng cổ tay ngắn.","prevent":"Kiểm tra chữ không che mắt hay bàn tay lúc đổi ý."},
- {"id":"M1","domain":"motion","cause":"Mẹ cười hiền, hai con ít đổi miệng và dễ phản ứng cùng lúc.","example":"handoff/source/dinner/039.png","fix":"Đổi mày, mắt rồi miệng, so le điểm dừng.","prevent":"Xem chuỗi trước và sau phản ứng, giữ im có lý do."},
- {"id":"M2","domain":"motion","cause":"Bỏ chữ khiến khó hiểu bố vừa đổi câu trả lời.","example":"handoff/source/dinner/085.png","fix":"Phân biệt hỏi lại, cảnh cáo và đổi ý bằng tư thế chốt.","prevent":"Xem tắt tiếng, ghi ý đọc được sau cú cắt."}
+  {
+    "id": "E1",
+    "domain": "environment",
+    "cause": "Tường và trần tối hoặc tự phát sáng làm cháy mặt.",
+    "example": "VISUAL_REVIEW/COMPARISONS/EN04-06.png",
+    "fix": "Dùng V2, trần dịu và đèn hắt.",
+    "prevent": "So da, tường và tóc ở góc Conspiracy."
+  },
+  {
+    "id": "E2",
+    "domain": "environment",
+    "cause": "Bếp thiếu độ ấm, đổi phòng cộng dồn màu đèn.",
+    "example": "VISUAL_REVIEW/COMPARISONS/EN04-10.png",
+    "fix": "Đọc lại base_rgb rồi áp set_room.",
+    "prevent": "Kiểm tra màu tủ xanh và mặt đảo tại Lookout."
+  },
+  {
+    "id": "E3",
+    "domain": "environment",
+    "cause": "Dựng lại nhà khi chỉ sửa màu làm xê dịch cấu trúc và mật độ đồ.",
+    "example": "en04/review/v1/Furnishings.jpg",
+    "fix": "Dùng lại Balanced và tọa độ Full, giữ Light.",
+    "prevent": "Chạy kiểm tra cấu trúc recolor và giữ máy cũ."
+  },
+  {
+    "id": "C1",
+    "domain": "character",
+    "cause": "Quy tắc Cocoa không điều khiển thân Honey của bố áo ba lỗ.",
+    "example": "VISUAL_REVIEW/APPROVED_FRAMES/Conspiracy-final.png",
+    "fix": "Thử riêng Honey với áo, tóc và chiều cao thật.",
+    "prevent": "Đối chiếu cả hai phòng trước khi dùng bố mới trong nhà."
+  },
+  {
+    "id": "C2",
+    "domain": "character",
+    "cause": "HM015 quay nghiêng làm mất mắt lúc khựng.",
+    "example": "handoff/source/dinner/023.png",
+    "fix": "Quay gần thẳng rồi mới ngước.",
+    "prevent": "Kiểm tra mắt lúc buông tay ở cỡ điện thoại."
+  },
+  {
+    "id": "D1",
+    "domain": "direction",
+    "cause": "HM011 nhấc tay che mặt em, làm mất người nghe.",
+    "example": "handoff/source/dinner/008.png",
+    "fix": "Hạ tay và khép khuỷu về người Jax.",
+    "prevent": "Đọc lại cả hai vai ở hình thu nhỏ."
+  },
+  {
+    "id": "D2",
+    "domain": "direction",
+    "cause": "HM021 và HM027 kéo chữ qua mặt làm mất nhịp và bàn tay.",
+    "example": "handoff/bubble/JAX-Bubble-01.png",
+    "fix": "Cắt thẳng vào tay đã giơ, đổi câu bằng cổ tay ngắn.",
+    "prevent": "Kiểm tra chữ không che mắt hay bàn tay lúc đổi ý."
+  },
+  {
+    "id": "M1",
+    "domain": "motion",
+    "cause": "Mẹ cười hiền, hai con ít đổi miệng và dễ phản ứng cùng lúc.",
+    "example": "handoff/source/dinner/039.png",
+    "fix": "Đổi mày, mắt rồi miệng, so le điểm dừng.",
+    "prevent": "Xem chuỗi trước và sau phản ứng, giữ im có lý do."
+  },
+  {
+    "id": "M2",
+    "domain": "motion",
+    "cause": "Bỏ chữ khiến khó hiểu bố vừa đổi câu trả lời.",
+    "example": "handoff/source/dinner/085.png",
+    "fix": "Phân biệt hỏi lại, cảnh cáo và đổi ý bằng tư thế chốt.",
+    "prevent": "Xem tắt tiếng, ghi ý đọc được sau cú cắt."
+  },
+  {
+    "id": "E4",
+    "domain": "environment",
+    "cause": "Đèn hắt hướng lên cắt ngang ngực bố cao ở 6,15 m trong cảnh thử.",
+    "example": "VISUAL_REVIEW/COMPARISONS/tank-538312a/Conspiracy-Lift.png",
+    "fix": "Tách diễn viên khỏi ánh sáng trực tiếp của đèn hắt trong bản thử.",
+    "prevent": "Xem ranh ngang trên cả da và áo, kiểm tra khoảng trên tóc."
+  }
 ]

@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "plan": "house",
+    "folder": "VISUAL_REVIEW/COMPARISONS/tank-538312a",
+    "reviewer": "Codex",
+    "seen": true,
+    "decision": "revise",
+    "run": 52491727454,
+    "evidence": "3adc74ef76ab7184b9779370ce88c4d19b0ef3d240bf341acd6ad6f4765a8d47",
+    "notes": {
+      "Conspiracy-Tank": "Đỉnh tóc sát biên trên, có vệt ngang chia đôi hai tay và áo.",
+      "Conspiracy-Lift": "Đủ khoảng trên tóc nhưng vệt ngang vẫn rõ trên thân.",
+      "Lookout-Tank": "Da và cổ áo dưới đèn bếp sáng hơn, vẫn tách được áo và khay."
+    },
+    "checks": {
+      "character": "Thân Honey sáng, áo đen hiện rõ, không áp màu Cocoa.",
+      "environment": "Đường ranh trên cả da và áo trùng mặt phẳng đèn hắt phòng khách."
+    },
+    "blockers": [
+      "Vệt sáng ngang ngực, tóc sát biên."
+    ]
+  }
+]

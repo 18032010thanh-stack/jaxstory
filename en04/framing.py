@@ -50,6 +50,18 @@ cast = b.data.collections.new("Review actors")
 s.collection.children.link(cast)
 for actor in actors:
     cast.objects.link(actor)
+# Isolated tank test. Keep the original lights and indirect ceiling bounce.
+# The taller torso intersects the upward-facing area emitter at z=6.15.
+if tank:
+    receivers = b.data.collections.new("House only, no direct bounce on cast")
+    for child in s.collection.children:
+        if child != cast:
+            receivers.children.link(child)
+    for obj in s.collection.objects:
+        receivers.objects.link(obj)
+    for ob in s.objects:
+        if ob.type == "LIGHT" and ob.name.startswith("Bounce"):
+            ob.light_linking.receiver_collection = receivers
 b.context.window.scene = s
 b.context.view_layer.update()
 
