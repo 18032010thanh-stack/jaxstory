@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -9,7 +10,7 @@ import validate_visual as v
 
 class Gate(unittest.TestCase):
     def test_catalog(self):
-        for name in ('house', 'dinner-v1', 'pilot'):
+        for name in ('house', 'dinner-v1', 'dinner-v2', 'pilot'):
             v.check(name, 'preview')
 
     def test_fail_closed(self):
@@ -22,7 +23,7 @@ class Gate(unittest.TestCase):
                 im.save(Path(tmp)/(n+'.png'))
             rules = [dict(domain=d,id=d,example='ref.png',**{k:'Detailed test case' for k in ['cause','fix','prevent']}) for d in v.DOMAINS]
             (base/'KNOWN_FAILURES.json').write_text(json.dumps(rules))
-            plan = dict(domains=['motion'],risks={'motion':'Check the hold'},inputs=['code'],frames={'shot':'ref.png'})
+            plan = dict(video='film.mp4',domains=['motion'],risks={'motion':'Check the hold'},inputs=['code'],frames={'shot':'ref.png'})
             (base/'plans/test.json').write_text(json.dumps(plan))
             code = Path(tmp)/'code'
             code.write_text('before')
@@ -36,6 +37,15 @@ class Gate(unittest.TestCase):
                        evidence=v.evidence('test','.')[1])
             history.write_text(json.dumps([row]))
             v.check('test','render')
+            video = Path(tmp)/'film.mp4'
+            video.write_bytes(b'preview')
+            reviewed = dict(row,final_seen=True,playback='Checked motion test',
+                            video_sha256=hashlib.sha256(video.read_bytes()).hexdigest())
+            history.write_text(json.dumps([row,reviewed]))
+            v.check('test','deliver')
+            video.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                v.check('test','deliver')
             for bad in [dict(seen=False),dict(notes={}),dict(blockers=['eyes']),dict(evidence='wrong')]:
                 history.write_text(json.dumps([row,dict(row,**bad)]))
                 with self.assertRaises(ValueError):

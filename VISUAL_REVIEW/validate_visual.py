@@ -123,8 +123,8 @@ def check(name, stage):
     rows = [r for r in history if r["plan"] == name]
     require(rows, "Chưa xem ảnh so sánh")
     row = rows[-1]
-    require(row["decision"] == "pass" and row["seen"] is True and row["reviewer"].strip()
-            and not row["blockers"], "Chưa duyệt kỹ thuật hoặc còn lỗi")
+    require(row["decision"] == "pass" and row["seen"] is True and isinstance(row["reviewer"],str) and row["reviewer"].strip()
+            and row["blockers"] == [], "Chưa duyệt kỹ thuật hoặc còn lỗi")
     require(set(row["notes"]) == set(plan["frames"]) and all(map(note,row["notes"].values())),
             "Thiếu nhận xét từng ảnh")
     require(set(row["checks"]) == set(plan["domains"]) and all(map(note,row["checks"].values())),
@@ -133,7 +133,7 @@ def check(name, stage):
     require(proof == row["evidence"], "Ảnh đã đổi sau khi xem")
     if stage == "deliver":
         require(row["final_seen"] is True and note(row["playback"]) and
-                row["video_sha256"] == digest([plan["video"]]), "Chưa xem đúng bản phim")
+                row["video_sha256"] == hashlib.sha256(file(plan["video"]).read_bytes()).hexdigest(), "Chưa xem đúng bản phim")
 
 
 if __name__ == "__main__":

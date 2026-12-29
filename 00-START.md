@@ -1,10 +1,15 @@
+## Điểm dừng của chủ dự án
+
+Dừng sau phần kiểm tra hình ảnh. Chỉ tiếp tục phần dưới khi chủ dự án yêu cầu làm tiếp. Lượt thử Face V2 đã hủy lúc còn xếp hàng. Chưa render phim V2. Demo chỉ dùng kênh misc_fx trong textures/Misc của MrXen0, giữ rig bố. Không ghép thêm các bộ mắt, mày và miệng rời.
+Khi tiếp tục, đọc VISUAL_REVIEW/SKILL.md và ACTING_SYSTEM/SKILL.md. Dùng lab/v2/plan.json và workflow face-v2.yml. Đẩy thay đổi lab/v2/request.txt với giá trị preview để lấy ảnh chốt. Chỉ dùng render khi đã xem cặp ảnh, ghi biên bản và qua hai cổng. Xem bản ghép, chạy deliver trước khi gửi. Bản V1 giữ riêng.
+
 # JAX Storytime · bàn giao diễn xuất Face V2
 
 Đưa CODEX_PROMPT.txt cho Codex. Thư mục gốc của ZIP là ảnh chụp mã nguồn của nhánh studio/jax-storytime tại thời điểm bàn giao. Dùng bản clone nhánh đó để tiếp tục commit. Đọc ACTING_SYSTEM/SKILL.md rồi mở lô đầu trong handoff/QUEUE.csv.
 
 ## Việc đầu tiên
 
-Giữ bản bữa tối cũ trong lab/review. Bắt đầu bản Face V2 từ lab/play.py. Phiên bản V2 trong tên Dad-Tank-V2.blend chỉ nói về tạo hình bố. Chưa có cảnh phim nào dùng Face V2. V1 đã dựng đủ 6 cú máy, nhưng mẹ cười còn hiền, miệng hai con ít thay đổi và cử chỉ không truyền đủ ý câu trả lời. Xem lab/review.md. Ba mục em bé HM014, HM020, HM026 vẫn chờ quan sát vì bị che.
+Giữ bản bữa tối cũ trong lab/review. Tiếp tục ở lab/v2, giữ nguyên lab/play.py. Phiên bản V2 trong tên Dad-Tank-V2.blend chỉ nói về tạo hình bố. Bản thử riêng lab/v2 đã có mã, chưa có ảnh duyệt Face V2. V1 đã dựng đủ 6 cú máy, nhưng mẹ cười còn hiền, miệng hai con ít thay đổi và cử chỉ không truyền đủ ý câu trả lời. Xem lab/review.md. Ba mục em bé HM014, HM020, HM026 vẫn chờ quan sát vì bị che.
 
 | Khung tính từ 0 | Cụm | Điều phải thấy |
 |---|---|---|

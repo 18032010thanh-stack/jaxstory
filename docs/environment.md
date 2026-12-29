@@ -85,3 +85,11 @@ bash run environment room
 Ảnh Cycles ít mẫu xuất vào `out/environment/`. Ba ảnh mẫu lưu trong kho đã qua Open Image Denoise, ảnh thô từ lệnh trên có thể còn hạt. Kiểm tra tự động chỉ xác nhận tài nguyên và thiết lập kỹ thuật. Bộ lệnh pilot cũ vẫn tái tạo bản thử 30 giây theo thiết lập ban đầu.
 
 Đọc VISUAL_REVIEW/SKILL.md từ gốc kho trước khi dựng. Chạy cổng preview trước ảnh chốt, render trước phim dài và deliver sau khi xem bản ghép. Lưu lỗi mới cùng ảnh minh họa.
+
+### Bố áo ba lỗ và đèn hắt
+
+[Trước và sau ở hai phòng](../VISUAL_REVIEW/COMPARISONS/Honey-before-after.jpg) · [Ảnh gốc và biên bản](../VISUAL_REVIEW/REVIEW_HISTORY.json)
+
+Trong cảnh thử riêng, bố áo ba lỗ dùng Honey. Không gán màu Cocoa của bản cũ cho Honey vì đầu, tay và thân cùng dùng vật liệu này. Đèn hắt hướng lên ở z = 6,15 cắt ngang áo và cánh tay. Với chế độ tank trong framing.py, giữ nguyên vị trí, màu và công suất đèn, dùng Light Linking để đèn hắt chỉ chiếu trực tiếp lên nhà. Ánh sáng phản xạ vẫn tới nhân vật. Khi nạp dàn vai mới, kiểm tra bộ nhận sáng không chứa diễn viên.
+
+Ảnh thử ở máy Conspiracy cũ bị cắt đỉnh tóc. Bản Conspiracy-Lift chỉ nâng điểm ngắm máy tạm 0,78 đơn vị để thử. Không đổi máy trong nhà gốc. Góc Lookout dùng nguyên thiết lập. Khi dùng nhân vật này ở cảnh khác cần đối chiếu lại.
