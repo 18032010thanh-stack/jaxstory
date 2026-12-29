@@ -2,7 +2,18 @@
 
 Giữ hình khối và biểu cảm Roblox của nhân vật. Dựng không gian có tỷ lệ, công năng và chiều sâu như một nơi có người sống. Khi nhìn một khung hình tắt tiếng, người xem cần nhận ra nhân vật đang ở đâu, nhìn gì và sắp tương tác với vật nào.
 
-## Nhà gia đình · chuẩn hình hiện tại
+## Nhà gia đình · V2 đã duyệt
+
+Áp dụng cho các tập sau. Dùng [nhà đủ nội thất](../en04/JAX-Family-Home.blend) để lấy cảnh và bản Balanced cho EN04. Hai ảnh dưới là ảnh duyệt trực tiếp từ lần thử V2. Các ảnh so màu trước đó chỉ lưu lịch sử.
+
+### Thiết lập trong Blender 4.3.2
+
+- Dùng [lighting.py](../en04/lighting.py). Các file đã đóng gói có sẵn V2. Khi tạo lại nhà từ nguồn, lệnh `bash run home` gọi thiết lập này một lần. Giữ nguyên máy, phơi sáng và vị trí nội thất.
+- Sau khi nạp bố V4 và trước khi xuất mỗi cú máy, gọi `lighting.set_room(scene, False)` cho phòng khách hoặc `lighting.set_room(scene, True)` cho bếp. Xem cách dùng trong [framing.py](../en04/framing.py). Mỗi lần đổi phòng sẽ đọc lại màu đèn gốc. Không cộng dồn màu khi đổi cảnh. File nhà mở ở chế độ bếp, nhân vật được nạp riêng.
+- Tường phòng khách #FFEFD8, bếp #FFE6B4, trần #FAF8F5, mặt đảo #D1B494. Vật liệu tường, trần và tủ bếp không tự phát sáng. Dùng ba nguồn sáng hắt trần 430, 360 và 465 W. Công suất đèn có sẵn nhân 0,88 bên phòng khách và 0,77 bên bếp.
+- Màu thân bố V4 trong không gian RGB tuyến tính là (0,224 / 0,061 / 0,015) ở phòng khách và (0,145 / 0,035 / 0,009) ở bếp. Khi quay bếp, nhân màu đèn phía bếp theo từng kênh với (1,05 / 1,015 / 0,79). Các phòng phía sau dùng cùng bảng màu, tận dụng đèn riêng theo công năng.
+
+### Mốc hình
 
 | Cảnh hai bố con | Cảnh nhóm ở bếp |
 |---|---|
@@ -17,7 +28,7 @@ Mốc đối chiếu là video *How my DAD met my mom* do chủ dự án cung c�
 
 ## Khi chủ dự án chỉ yêu cầu đổi màu
 
-Lấy đúng file Blender đã chọn làm đầu vào. Đổi vật liệu của các bề mặt cần chỉnh. Giữ nguyên tường, cửa, nan trần, sàn, đồ đạc, đạo cụ, vị trí đèn và thiết lập máy. Luôn xuất hình từ chính máy cũ để xem thay đổi. Thử vị trí máy khác hay thêm diễn viên trong cảnh xem thử độc lập. [Đối chiếu cùng góc](../en04/review/Compare.jpg).
+Lấy đúng file Blender đã chọn làm đầu vào. Đổi vật liệu của các bề mặt cần chỉnh. Giữ nguyên tường, cửa, nan trần, sàn, đồ đạc, đạo cụ, vị trí đèn và thiết lập máy. Luôn xuất hình từ chính máy cũ để xem thay đổi. Thử vị trí máy khác hay thêm diễn viên trong cảnh xem thử độc lập. [Ví dụ đối chiếu V1, chỉ dùng để tham khảo góc máy](../en04/review/v1/Compare.jpg).
 
 ## Nhà gia đình · phiên bản cho từng tập
 

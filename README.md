@@ -4,11 +4,11 @@
 
 **[Chuẩn hình và ánh sáng nhà gia đình](docs/environment.md) · [Cách chọn hành động chính](docs/storytelling.md#dựng-hành-động-hài)**
 
-| Jax giao nhiệm vụ | Bố canh bánh | Đổi màu cùng một căn nhà |
+| Jax giao nhiệm vụ | Bố canh bánh | Nhà đầy đủ V2 |
 |---|---|---|
-| ![Phòng khách](en04/review/Conspiracy.jpg) | ![Bếp](en04/review/Lookout.jpg) | ![So sánh](en04/review/Compare.jpg) |
+| ![Phòng khách](en04/review/Conspiracy.jpg) | ![Bếp](en04/review/Lookout.jpg) | ![So sánh](en04/review/Full.jpg) |
 
-Ảnh thử bố cục có nhân vật. Để dựng tiếp, mở [nhà nội thất vừa phải](en04/JAX-EN04-Balanced.blend). Dùng [nhà đầy đủ](en04/JAX-Family-Home.blend) khi cần lấy lại nội thất. Chờ repo thú cưng để đưa chuyển động vào.
+Chuẩn màu và ánh sáng V2 đã duyệt. [Luật hỏi trước khi làm](AGENTS.md). Để dựng tiếp, mở [nhà nội thất vừa phải](en04/JAX-EN04-Balanced.blend). Dùng [nhà đầy đủ](en04/JAX-Family-Home.blend) khi cần lấy lại nội thất. Chờ repo thú cưng để đưa chuyển động vào.
 
 ## Thử nghiệm trước đây · Bố bị giật dây
 
