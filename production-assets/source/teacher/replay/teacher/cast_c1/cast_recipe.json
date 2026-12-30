@@ -1,0 +1,257 @@
+{
+  "status": "SOURCE_IDENTIFIED_CANDIDATE_C6",
+  "episode": "Teacher",
+  "donor": "assets/cast/jax/avatar.json",
+  "pinned_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "identity_only_changes_are_listed": {
+    "TCH-DAVIS": {
+      "source_frames": [
+        1629,
+        2345
+      ],
+      "state": "pale cyan skin after realizes live mic; same original mesh, hair, wardrobe and props, selected face state from Misc only"
+    }
+  },
+  "policy": "Fixed scale and original mesh/pivots per role. No scene-specific mesh, hair, outfit, body proportion or face UV mutations. Only poses, genuine Misc indices and explicitly named source plot color states can change.",
+  "roles": [
+    {
+      "id": "TCH-LEAD",
+      "alias": "Lead",
+      "wardrobe": "black",
+      "scale": 0.91,
+      "skin": "ffdc9e",
+      "hair": "jax",
+      "identity": "black zip distressed dress and pointed black fringe; branch Jax accessory recolored and cosmetically dressed",
+      "source": [
+        0,
+        38,
+        236,
+        758,
+        1120,
+        2205
+      ],
+      "misc": 133,
+      "uv": [
+        1.0,
+        0.935,
+        -0.025
+      ]
+    },
+    {
+      "id": "TCH-DAVIS",
+      "alias": "Davis",
+      "wardrobe": "davis",
+      "scale": 1.0,
+      "skin": "ffe0aa",
+      "hair": "davis",
+      "identity": "teacher brown side sweep, green V knit, red tie, khaki, wearable LED and black headset; local source-matched look",
+      "source": [
+        0,
+        61,
+        148,
+        242,
+        462,
+        588,
+        1633,
+        2345
+      ],
+      "misc": 1,
+      "uv": [
+        1.0,
+        0.955,
+        0.012
+      ]
+    },
+    {
+      "id": "TCH-PRINCIPAL",
+      "alias": "Principal",
+      "wardrobe": "principal",
+      "scale": 1.045,
+      "skin": "e6d0b4",
+      "hair": null,
+      "identity": "local original-R6 bald adult with clear black rounded-corner spectacle frame, gray fibred mustache accessory and navy suit/tie",
+      "source": [
+        1328,
+        1389,
+        1468,
+        2250
+      ],
+      "misc": 44
+    },
+    {
+      "id": "TCH-ORANGE",
+      "alias": "Orange",
+      "wardrobe": "orange",
+      "scale": 0.87,
+      "skin": "f9dcc3",
+      "hair": "orange",
+      "identity": "long central part orange hair and blue jacket over stripe; local source-matched hair",
+      "source": [
+        16,
+        236,
+        758,
+        1120,
+        2205
+      ],
+      "misc": 18
+    },
+    {
+      "id": "TCH-REDHEAD",
+      "alias": "Redhead",
+      "wardrobe": "redhead",
+      "scale": 0.87,
+      "skin": "ffe0b2",
+      "hair": "jax",
+      "hair_color": "bd240c",
+      "identity": "red spiky hair and pale four-leaf graphic on black shirt",
+      "source": [
+        16,
+        236,
+        758,
+        1120,
+        2205
+      ],
+      "misc": 18
+    },
+    {
+      "id": "TCH-STRIPE",
+      "alias": "Brunette",
+      "wardrobe": "brunette",
+      "scale": 0.86,
+      "skin": "ba7752",
+      "hair": "brunette",
+      "identity": "warm skin, long dark hair, mint/white-sleeve loose striped shirt and pink bottom",
+      "source": [
+        16,
+        236,
+        758,
+        1120,
+        2205
+      ],
+      "misc": 102
+    },
+    {
+      "id": "TCH-BLAZER",
+      "alias": "LeftStudent",
+      "wardrobe": "leftstudent",
+      "scale": 0.87,
+      "skin": "ffd9b0",
+      "hair": "theo",
+      "hair_color": "714135",
+      "identity": "straight brown hairstyle on branch Theo donor geometry; gray blazer and dark skirt blocks with source red detail",
+      "source": [
+        0,
+        236,
+        758,
+        1120,
+        2205
+      ],
+      "misc": 102
+    },
+    {
+      "id": "TCH-SPORT",
+      "alias": "Sport",
+      "wardrobe": "sport",
+      "scale": 0.95,
+      "skin": "c88c54",
+      "hair": "davis",
+      "identity": "warm tan school pupil, dark cafe swept-up style distinct from Davis, red sports shirt with white piping and chest crest, dark shorts",
+      "source": [
+        62,
+        68,
+        236
+      ],
+      "misc": 102
+    },
+    {
+      "id": "TCH-BLOND-DARK",
+      "alias": "BlondDark",
+      "wardrobe": "primary_dark",
+      "scale": 0.88,
+      "skin": "f4d39a",
+      "hair": "jax",
+      "hair_color": "edc647",
+      "identity": "gold-blond branch donor hair, dark green jacket with chest gold accent, warm tan trousers",
+      "source": [
+        62,
+        68,
+        236
+      ],
+      "misc": 25
+    },
+    {
+      "id": "TCH-BLOND-WHITE",
+      "alias": "BlondWhite",
+      "wardrobe": "primary_white",
+      "scale": 0.88,
+      "skin": "f8dba5",
+      "hair": "jax",
+      "hair_color": "e9c453",
+      "identity": "hay-blond crown, pale closed jacket and neutral trousers, matching rear row",
+      "source": [
+        62,
+        68,
+        236
+      ],
+      "misc": 25
+    },
+    {
+      "id": "TCH-NERD",
+      "alias": "Nerd",
+      "wardrobe": "nerd",
+      "scale": 0.95,
+      "skin": "ffe0b1",
+      "hair": "jax",
+      "hair_color": "090706",
+      "identity": "bumpy black hair and signature N3RD white bib, black straps and sleeveless",
+      "source": [
+        97,
+        108,
+        236
+      ],
+      "misc": 18
+    },
+    {
+      "id": "TCH-CAT",
+      "alias": "CatBlack",
+      "wardrobe": "catblack",
+      "scale": 0.91,
+      "skin": "e7d0bc",
+      "hair": "theo",
+      "hair_color": "221921",
+      "identity": "side-swept long black fringe and small cat accessory above crown, black top and check cuffs, light lower face",
+      "source": [
+        236
+      ],
+      "misc": 98
+    },
+    {
+      "id": "TCH-PLAID",
+      "alias": "AuburnPlaid",
+      "wardrobe": "auburnplaid",
+      "scale": 0.9,
+      "skin": "edc69f",
+      "hair": "jax",
+      "hair_color": "a25028",
+      "identity": "short auburn hair, purple plaid shirt and mottled sleeve, light skin",
+      "source": [
+        236
+      ],
+      "misc": 25
+    },
+    {
+      "id": "TCH-SKY",
+      "alias": "SkyBlue",
+      "wardrobe": "skyblue",
+      "scale": 0.9,
+      "skin": "ba9069",
+      "hair": "jax",
+      "hair_color": "101216",
+      "identity": "short black coarse swept hair and sky-blue shirt, distinct brown-tan skin",
+      "source": [
+        236
+      ],
+      "misc": 25
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "cast": {
+      "archive": {
+        "bytes": 6195230,
+        "sha256": "308fce651479965056a359116e408dc46143dc38ca4b99e19db0a1e82699d1f4"
+      },
+      "files": [
+        {
+          "path": "cast/Teacher_C6_EDITABLE.blend",
+          "bytes": 52054188,
+          "sha256": "bddd6cf7a2a739fd7d14a2920cca8d73e284af033abcaa3d68deda1f8a25531d"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/cast/cast.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "bf7051d0f1aacde0a60136169a159fde596fe409e924beea4a7d7377c7e19005"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part02",
+          "bytes": 2000926,
+          "sha256": "c151a3d85eb75b229096e1b1d219fe12947d4872319a1679f6acf50e12e02467"
+        }
+      ]
+    },
+    "scene01": {
+      "archive": {
+        "bytes": 7114598,
+        "sha256": "05517c4734cc71c82c8075b535ecda371568434349342858769a248c5e36aa1e"
+      },
+      "files": [
+        {
+          "path": "native/S01_Interior_0000.blend",
+          "bytes": 42355780,
+          "sha256": "4e0a4cc6a8f9b7c64bb765bc52571785b007c889f2e31ea732f809cf682cdc4b"
+        },
+        {
+          "path": "native/S01_Yard_0239.blend",
+          "bytes": 52534868,
+          "sha256": "6b42fc750a7efe35b36e5b7581422b9058fea01ea7436341d2417fa93d21e829"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene01/scene01.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "a5f0b9fc2ebda714ad2a10dfaa92cbecfc7f90b63f276a4a5b217b65f0bcdf65"
+        },
+        {
+          "path": "parts/scene01/scene01.tar.zst.part02",
+          "bytes": 2920294,
+          "sha256": "aaa454cb4af59f9c36c175e0b63a6637325721d2464899f46c07cd5e135c573e"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene01-R3-reopened-baseline-silent.mp4",
+      "bytes": 3552397,
+      "sha256": "109848c6fbed7bb9d789cc1d3d202390f28365d68b4f96039c0197b2919f715f"
+    }
+  ]
+}

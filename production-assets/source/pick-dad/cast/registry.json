@@ -1,0 +1,948 @@
+{
+  "identity_manifest": {
+    "project": "Pick Dad / Agent 3",
+    "branch_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+    "scope": "All named performers; roster of ten football brothers is explicit in frames 1626\u20131687. Unseen back details are reasonable authored continuations, not claimed as observable source facts.",
+    "immutable_policy": "Use these exact IDs, R6 pivots, base rest proportions, hair/outfit/material/accessory ID in all shots. Only gestures, head/gaze, authentic Misc by beat, position and camera can change. AP05 has only the explicitly pictured football gag costume variant; same rig/head/hair ID.",
+    "roles": [
+      {
+        "id": "PD_MOM",
+        "object": "Mom",
+        "source": [
+          0,
+          55,
+          93,
+          1742,
+          2190
+        ],
+        "look": "platinum blunt/straight fringe with longer side locks, pale mint knit/white Peter Pan blouse, cream layer and socks with cyan outsole"
+      },
+      {
+        "id": "PD_SON_JUDGE",
+        "object": "Lead",
+        "source": [
+          67,
+          75,
+          169,
+          350,
+          1550
+        ],
+        "story_relationship": "Mom\u2019s son and on-screen judge, not actual Dad and no proven given name",
+        "look": "black parted shag, pale warm head, distressed matte zip with slim silver zipper; straw/carton or gavel are shots' props, never part of face"
+      },
+      {
+        "id": "PD_AP01",
+        "object": "Applicant 1",
+        "source": [
+          93,
+          239,
+          291
+        ],
+        "look": "amber/medium tan skin, layered dark chestnut brown quiff, white athletic band beneath front fringe, dark crimson zip and trousers with white stripes, white shoes, bib 1"
+      },
+      {
+        "id": "PD_AP02",
+        "object": "Applicant 2",
+        "source": [
+          97,
+          502,
+          573
+        ],
+        "look": "lemon swept hair, pale head, black short-sleeved warm furry paw-print tee, distressed dark denim, low silver chains and belt, black shoes; bib 2"
+      },
+      {
+        "id": "PD_AP03",
+        "object": "Applicant 3",
+        "source": [
+          97,
+          797,
+          860
+        ],
+        "look": "bright windswept orange hair, white band, crossed cheek bandage, red-black plaid open shirt over black tee, washed light ripped denim, brown shoes; bib 3"
+      },
+      {
+        "id": "PD_AP04",
+        "object": "Applicant 4",
+        "source": [
+          97,
+          1184,
+          1258
+        ],
+        "look": "ash-white swept hair, cyan segmented luminous horizontal visor, dark navy gray-green geometric suit and segmented knee armor, bib 4, no Nokia in permanent rig"
+      },
+      {
+        "id": "PD_AP05",
+        "object": "Applicant 5",
+        "source": [
+          1487,
+          1495,
+          1602,
+          1742
+        ],
+        "look": "ordinary canonical stock R6 (not Family Dad), medium messy black hair, pale cyan polo/white sash, black neck lanyard/whistle, charcoal trousers/white shoes, bib 5"
+      },
+      {
+        "id": "PD_AP05_FOOTBALL",
+        "object": "Applicant 5 Game",
+        "same_actor_as": "PD_AP05",
+        "narrative_only_frames": [
+          1626,
+          1741
+        ],
+        "look": "same ordinary original R6 and black hair; explicitly shown red football shirt and black shorts, pale socks and white shoes"
+      },
+      {
+        "id": "PD_AP06",
+        "object": "Applicant 6",
+        "source": [
+          97,
+          1810,
+          1886,
+          2120
+        ],
+        "look": "pale bald head, rectangular clear black frames, gray squared moustache, deep gray jacket, white collar/blue tie, charcoals, bib 6"
+      },
+      {
+        "id": "PD_CLASSROOM_WOMAN",
+        "object": "Classroom Teacher",
+        "source": [
+          2026,
+          2035,
+          2059
+        ],
+        "look": "auburn polished high bun with swept front tendrils, thin black lenses, red satin waistcoat/bow tie, pale gray short sleeves, cream socks and dark brown shoes"
+      },
+      {
+        "id": "PD_FAMILY_DAD_RESERVED",
+        "object": "DAD | R6",
+        "source": [],
+        "look": "original pinned lab/Dad-Tank-V2.blend (whole original armature); held ready only for actual family Dad, not a for-sure on-screen Pick Dad applicant and not source runner"
+      }
+    ],
+    "football_brothers": {
+      "count": 10,
+      "source": [
+        1626,
+        1645,
+        1694,
+        1718,
+        1741
+      ],
+      "identities": "PD_BRO_01 \u2026 PD_BRO_10, fixed unique black short hair variations, canonical R6 scaled uniformly once by character, face identity by true Misc. #5 as the 11th team player in the explicit gag only.",
+      "distinct_source_note": "reference only partly shows some in the compressed lineup; exact reused ID, costume and variant assignment are fixed across both angles, detail beyond visible scope not claimed exact"
+    }
+  },
+  "pack_sha256": "223519426db95b9464c7d62b57286c91c3f65019c93a199698b13b3f038342fa",
+  "identities": {
+    "PD_MOM": {
+      "role_object": "Mom",
+      "immutable_id": "PD_MOM",
+      "rig_sha256": "d1db9554eb57d617a1f99202b4b8aafbc143e52b86aa598a4876240931f6161f",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Mom hair / crown",
+        "Mom hair / face lock -1:0",
+        "Mom hair / face lock -1:1",
+        "Mom hair / face lock -1:2",
+        "Mom hair / face lock 1:0",
+        "Mom hair / face lock 1:1",
+        "Mom hair / face lock 1:2",
+        "Mom hair / fringe 0",
+        "Mom hair / fringe 1",
+        "Mom hair / fringe 2",
+        "Mom hair / fringe 3",
+        "Mom hair / fringe 4",
+        "Mom hair / fringe 5",
+        "Mom hair / fringe 6",
+        "Mom hair / fringe 7",
+        "Mom hair / fringe 8",
+        "Mom hair / straight curtain",
+        "Mom | Head",
+        "Mom | Left Arm",
+        "Fixed shoe outsole.012",
+        "Mom | Left Leg",
+        "Mom | Right Arm",
+        "Fixed shoe outsole.013",
+        "Mom | Right Leg",
+        "Mom | Torso"
+      ],
+      "material_texture_names": [
+        "Mom_Misc_1.exr",
+        "mint_arm.png",
+        "mint_legs.png",
+        "mint_torso.png"
+      ]
+    },
+    "PD_SON_JUDGE": {
+      "role_object": "Lead",
+      "immutable_id": "PD_SON_JUDGE",
+      "rig_sha256": "39a984509d2e5c3dd0d738ad3d4e2eae15666dcf8effec9a0e3abb88f5550bdc",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Lead hair / carried-left kink",
+        "Lead hair / curved curtain strand -1:0",
+        "Lead hair / curved curtain strand -1:1",
+        "Lead hair / curved curtain strand -1:2",
+        "Lead hair / curved curtain strand -1:3",
+        "Lead hair / curved curtain strand -1:4",
+        "Lead hair / curved curtain strand -1:5",
+        "Lead hair / curved curtain strand -1:6",
+        "Lead hair / curved curtain strand -1:7",
+        "Lead hair / curved curtain strand 1:0",
+        "Lead hair / curved curtain strand 1:1",
+        "Lead hair / curved curtain strand 1:2",
+        "Lead hair / curved curtain strand 1:3",
+        "Lead hair / curved curtain strand 1:4",
+        "Lead hair / curved curtain strand 1:5",
+        "Lead hair / curved curtain strand 1:6",
+        "Lead hair / curved curtain strand 1:7",
+        "Lead hair / outer flyaway 0",
+        "Lead hair / outer flyaway 1",
+        "Lead hair / outer flyaway 2",
+        "Lead hair / outer flyaway 3",
+        "Lead hair / outer flyaway 4",
+        "Lead hair / rounded curtains cap",
+        "Lead | Head",
+        "Lead | Left Arm",
+        "Lead | Left Leg",
+        "Lead | Right Arm",
+        "Lead | Right Leg",
+        "Lead | Torso"
+      ],
+      "material_texture_names": [
+        "Lead_Misc_47.exr",
+        "black_arm.png",
+        "black_legs.png",
+        "black_torso.png"
+      ]
+    },
+    "PD_AP01": {
+      "role_object": "Applicant 1",
+      "immutable_id": "PD_AP01",
+      "rig_sha256": "7b73b47f9a5010bb76839bbc31f3c703224f61334fd349c2182b49657de94ac8",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 1 / curved asymmetric black lock 0",
+        "Applicant 1 / curved asymmetric black lock 1",
+        "Applicant 1 / curved asymmetric black lock 2",
+        "Applicant 1 / curved asymmetric black lock 3",
+        "Applicant 1 / curved asymmetric black lock 4",
+        "Hairband layer",
+        "Applicant 1 | Head",
+        "Applicant 1 hair",
+        "Applicant 1 | Left Arm",
+        "Applicant 1 | Left Leg",
+        "Fixed shoe outsole",
+        "Applicant 1 | Right Arm",
+        "Applicant 1 | Right Leg",
+        "Fixed shoe outsole.001",
+        "1",
+        "Applicant 1 | Torso",
+        "Audition card red edge",
+        "Source audition card 1"
+      ],
+      "material_texture_names": [
+        "Applicant_1_Misc_34.exr",
+        "applicant_1_arm.png",
+        "applicant_1_legs.png",
+        "applicant_1_torso.png"
+      ]
+    },
+    "PD_AP02": {
+      "role_object": "Applicant 2",
+      "immutable_id": "PD_AP02",
+      "rig_sha256": "9135e90482bfa0167257632d7e7bc5d1d309bad62d38b4dd97927ab0651fabd3",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 2 / curved asymmetric black lock 0",
+        "Applicant 2 / curved asymmetric black lock 1",
+        "Applicant 2 / curved asymmetric black lock 2",
+        "Applicant 2 / curved asymmetric black lock 3",
+        "Applicant 2 / curved asymmetric black lock 4",
+        "Applicant 2 | Head",
+        "Applicant 2 hair",
+        "Applicant 2 | Left Arm",
+        "Applicant 2 | Left Leg",
+        "Fixed shoe outsole.002",
+        "Applicant 2 | Right Arm",
+        "Applicant 2 | Right Leg",
+        "Fixed shoe outsole.003",
+        "2",
+        "Applicant 2 | Torso",
+        "Audition card red edge.001",
+        "Black buckle belt",
+        "Buckle opening",
+        "Cool silver belt buckle",
+        "Detail.003",
+        "Detail.004",
+        "Detail.005",
+        "Detail.006",
+        "Detail.007",
+        "Detail.008",
+        "Detail.009",
+        "Detail.010",
+        "Detail.011",
+        "Detail.012",
+        "Detail.013",
+        "Detail.014",
+        "Detail.015",
+        "Detail.016",
+        "Detail.017",
+        "Detail.018",
+        "Source audition card 2"
+      ],
+      "material_texture_names": [
+        "Applicant_2_Misc_5.exr",
+        "applicant_2_arm.png",
+        "applicant_2_legs.png",
+        "applicant_2_torso.png"
+      ]
+    },
+    "PD_AP03": {
+      "role_object": "Applicant 3",
+      "immutable_id": "PD_AP03",
+      "rig_sha256": "ba254b39dfe84ce82d4f29acbdb0b67b2b946c62081005c5a2dfdb18c488940a",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 3 / curved asymmetric black lock 0",
+        "Applicant 3 / curved asymmetric black lock 1",
+        "Applicant 3 / curved asymmetric black lock 2",
+        "Applicant 3 / curved asymmetric black lock 3",
+        "Applicant 3 / curved asymmetric black lock 4",
+        "Crossed fabric cheek bandage",
+        "Bandage woven stripe",
+        "Bandage woven stripe.001",
+        "Bandage woven stripe.002",
+        "Crossed fabric cheek bandage.001",
+        "Bandage woven stripe.003",
+        "Bandage woven stripe.004",
+        "Bandage woven stripe.005",
+        "Hairband layer.001",
+        "Applicant 3 | Head",
+        "Applicant 3 hair",
+        "Applicant 3 | Left Arm",
+        "Applicant 3 | Left Leg",
+        "Fixed shoe outsole.004",
+        "Applicant 3 | Right Arm",
+        "Applicant 3 | Right Leg",
+        "Fixed shoe outsole.005",
+        "3",
+        "Applicant 3 | Torso",
+        "Audition card red edge.002",
+        "Source audition card 3"
+      ],
+      "material_texture_names": [
+        "Applicant_3_Misc_34.exr",
+        "applicant_3_arm.png",
+        "applicant_3_legs.png",
+        "applicant_3_torso.png"
+      ]
+    },
+    "PD_AP04": {
+      "role_object": "Applicant 4",
+      "immutable_id": "PD_AP04",
+      "rig_sha256": "0adba9e13492f50f36fb479c103f64b7dd1f02a5cca41fe1a3828c694efc69e8",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 4 / curved asymmetric black lock 0",
+        "Applicant 4 / curved asymmetric black lock 1",
+        "Applicant 4 / curved asymmetric black lock 2",
+        "Applicant 4 / curved asymmetric black lock 3",
+        "Applicant 4 / curved asymmetric black lock 4",
+        "Cyan optic shell",
+        "Cyan visor panel",
+        "Fixed optic division",
+        "Fixed optic division.001",
+        "Applicant 4 | Head",
+        "Applicant 4 hair",
+        "Applicant 4 | Left Arm",
+        "Applicant 4 | Left Leg",
+        "Fixed shoe outsole.006",
+        "Rigid suit knee detail",
+        "Applicant 4 | Right Arm",
+        "Applicant 4 | Right Leg",
+        "Fixed shoe outsole.007",
+        "Rigid suit knee detail.001",
+        "4",
+        "Applicant 4 | Torso",
+        "Audition card red edge.003",
+        "Source audition card 4"
+      ],
+      "material_texture_names": [
+        "Applicant_4_Misc_1.exr",
+        "applicant_4_arm.png",
+        "applicant_4_legs.png",
+        "applicant_4_torso.png"
+      ]
+    },
+    "PD_AP05": {
+      "role_object": "Applicant 5",
+      "immutable_id": "PD_AP05",
+      "rig_sha256": "3bb81aaa59f1a26ced58526a3702a0d54c28fdf867358788ccedd1eef721b419",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 5 / curved asymmetric black lock 0",
+        "Applicant 5 / curved asymmetric black lock 1",
+        "Applicant 5 / curved asymmetric black lock 2",
+        "Applicant 5 / curved asymmetric black lock 3",
+        "Applicant 5 / curved asymmetric black lock 4",
+        "Applicant 5 | Head",
+        "Applicant 5 hair",
+        "Applicant 5 | Left Arm",
+        "Applicant 5 | Left Leg",
+        "Fixed shoe outsole.008",
+        "Applicant 5 | Right Arm",
+        "Applicant 5 | Right Leg",
+        "Fixed shoe outsole.009",
+        "5",
+        "Applicant 5 | Torso",
+        "Audition card red edge.004",
+        "Link.007",
+        "Link.008",
+        "Link.009",
+        "Link.010",
+        "Link.011",
+        "Link.012",
+        "Link.013",
+        "Link.014",
+        "Original-style silver lanyard whistle",
+        "Source audition card 5"
+      ],
+      "material_texture_names": [
+        "Applicant_5_Misc_88.exr",
+        "applicant_5_arm.png",
+        "applicant_5_legs.png",
+        "applicant_5_torso.png"
+      ]
+    },
+    "PD_AP05_FOOTBALL": {
+      "role_object": "Applicant 5 Game",
+      "immutable_id": "PD_AP05_FOOTBALL",
+      "rig_sha256": "4afb59015391347a6f6cfce93f4231ab2d657ce80f4112f6586a2376a4b23c5d",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Applicant 5 Game / curved asymmetric black lock 0",
+        "Applicant 5 Game / curved asymmetric black lock 1",
+        "Applicant 5 Game / curved asymmetric black lock 2",
+        "Applicant 5 Game / curved asymmetric black lock 3",
+        "Applicant 5 Game / curved asymmetric black lock 4",
+        "Applicant 5 Game | Head",
+        "Applicant 5 Game hair",
+        "Applicant 5 Game | Left Arm",
+        "Applicant 5 Game | Left Leg",
+        "Fixed shoe outsole.016",
+        "Applicant 5 Game | Right Arm",
+        "Applicant 5 Game | Right Leg",
+        "Fixed shoe outsole.017",
+        "Applicant 5 Game | Torso"
+      ],
+      "material_texture_names": [
+        "Applicant_5_Game_Misc_34.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_AP06": {
+      "role_object": "Applicant 6",
+      "immutable_id": "PD_AP06",
+      "rig_sha256": "b03f95a7251dffeef25400bf1eec2d9eec6b9648c47370a5330c62d813e8af10",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Eyewear bridge",
+        "Fine open eyewear side",
+        "Fine open eyewear side.001",
+        "Fine open eyewear side.002",
+        "Fine open eyewear side.003",
+        "Fixed gray moustache wing",
+        "Gray moustache fiber shade",
+        "Gray moustache fiber shade.001",
+        "Gray moustache fiber shade.002",
+        "Gray moustache fiber shade.003",
+        "Gray moustache fiber shade.004",
+        "Gray moustache fiber shade.005",
+        "Gray moustache fiber shade.006",
+        "Fixed gray moustache wing.001",
+        "Gray moustache fiber shade.007",
+        "Gray moustache fiber shade.008",
+        "Gray moustache fiber shade.009",
+        "Gray moustache fiber shade.010",
+        "Gray moustache fiber shade.011",
+        "Gray moustache fiber shade.012",
+        "Gray moustache fiber shade.013",
+        "Gray moustache center",
+        "Open eyewear frame",
+        "Open eyewear frame.001",
+        "Open eyewear frame.002",
+        "Open eyewear frame.003",
+        "Applicant 6 | Head",
+        "Applicant 6 | Left Arm",
+        "Applicant 6 | Left Leg",
+        "Fixed shoe outsole.010",
+        "Applicant 6 | Right Arm",
+        "Applicant 6 | Right Leg",
+        "Fixed shoe outsole.011",
+        "6",
+        "Applicant 6 | Torso",
+        "Audition card red edge.005",
+        "Source audition card 6"
+      ],
+      "material_texture_names": [
+        "Applicant_6_Misc_24.exr",
+        "applicant_6_arm.png",
+        "applicant_6_legs.png",
+        "applicant_6_torso.png"
+      ]
+    },
+    "PD_CLASSROOM_WOMAN": {
+      "role_object": "Classroom Teacher",
+      "immutable_id": "PD_CLASSROOM_WOMAN",
+      "rig_sha256": "17cc32b8e42fd627ee8ae016c4e31c2ce145f9fc416cf6527206c77dcab88625",
+      "scale_fixed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh_names": [
+        "Auburn swept hair cap",
+        "Bun ridge",
+        "Bun ridge.001",
+        "Bun ridge.002",
+        "Bun ridge.003",
+        "Bun ridge.004",
+        "Bun ridge.005",
+        "Bun ridge.006",
+        "Bun ridge.007",
+        "Bun ridge.008",
+        "Bun ridge.009",
+        "Bun ridge.010",
+        "Eyewear bridge.001",
+        "Fine open eyewear side.004",
+        "Fine open eyewear side.005",
+        "Fine open eyewear side.006",
+        "Fine open eyewear side.007",
+        "Fixed classroom curl",
+        "Fixed classroom curl.001",
+        "Fixed classroom curl.002",
+        "Fixed classroom curl.003",
+        "Fixed classroom curl.004",
+        "Fixed classroom curl.005",
+        "Fixed classroom curl.006",
+        "Fixed classroom curl.007",
+        "Fixed classroom curl.008",
+        "Fixed classroom curl.009",
+        "Open eyewear frame.004",
+        "Open eyewear frame.005",
+        "Open eyewear frame.006",
+        "Open eyewear frame.007",
+        "Signature high auburn bun",
+        "Classroom Teacher | Head",
+        "Classroom Teacher | Left Arm",
+        "Classroom Teacher | Left Leg",
+        "Fixed shoe outsole.014",
+        "Classroom Teacher | Right Arm",
+        "Classroom Teacher | Right Leg",
+        "Fixed shoe outsole.015",
+        "Classroom Teacher | Torso",
+        "Detail.019",
+        "Detail.020",
+        "Detail.021"
+      ],
+      "material_texture_names": [
+        "Classroom_Teacher_Misc_47.exr",
+        "teacher_arm.png",
+        "teacher_legs.png",
+        "teacher_torso.png"
+      ]
+    },
+    "PD_FAMILY_DAD_RESERVED": {
+      "role_object": "DAD | R6",
+      "immutable_id": "PD_FAMILY_DAD_RESERVED",
+      "rig_sha256": "01b12952ed9c38b85489a794fb3b3275bf426e0a0bdc5d965274058e348cb583",
+      "scale_fixed": [
+        1.3899999856948853,
+        1.3899999856948853,
+        1.3899999856948853
+      ],
+      "mesh_names": [
+        "Dad | charcoal stringer",
+        "Left Arm | sculpt",
+        "Left Hand | sculpt",
+        "Left Leg | sculpt",
+        "Pal Hair | 63690008",
+        "R6 | Head",
+        "R6 | Left Arm",
+        "R6 | Left Leg",
+        "R6 | Right Arm",
+        "R6 | Right Leg",
+        "R6 | Torso",
+        "Right Arm | sculpt",
+        "Right Hand | sculpt",
+        "Right Leg | sculpt",
+        "Torso | sculpt"
+      ],
+      "material_texture_names": [
+        "Dad contour knit",
+        "Dad plain knit",
+        "Dad_Misc_47.exr"
+      ]
+    },
+    "PD_BRO_01": {
+      "role_object": "Brother 01",
+      "immutable_id": "PD_BRO_01",
+      "rig_sha256": "b41d05f6519d8e48b1a725a179222c797b4337ddb82ef66c29f8537bf93906f4",
+      "scale_fixed": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "mesh_names": [
+        "Brother 01 / curved asymmetric black lock 0",
+        "Brother 01 / curved asymmetric black lock 1",
+        "Brother 01 / curved asymmetric black lock 2",
+        "Brother 01 / curved asymmetric black lock 3",
+        "Brother 01 / curved asymmetric black lock 4",
+        "Brother 01 | Head",
+        "Brother 01 hair",
+        "Brother 01 | Left Arm",
+        "Brother 01 | Left Leg",
+        "Fixed shoe outsole.018",
+        "Brother 01 | Right Arm",
+        "Brother 01 | Right Leg",
+        "Fixed shoe outsole.019",
+        "Brother 01 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_01_Misc_47.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_02": {
+      "role_object": "Brother 02",
+      "immutable_id": "PD_BRO_02",
+      "rig_sha256": "14ba1931dbbb7cdf9265d8f7c55da077038819369d2381b41b4063ce01fa82dd",
+      "scale_fixed": [
+        0.7400000095367432,
+        0.7400000095367432,
+        0.7400000095367432
+      ],
+      "mesh_names": [
+        "Brother 02 / curved asymmetric black lock 0",
+        "Brother 02 / curved asymmetric black lock 1",
+        "Brother 02 / curved asymmetric black lock 2",
+        "Brother 02 / curved asymmetric black lock 3",
+        "Brother 02 / curved asymmetric black lock 4",
+        "Brother 02 | Head",
+        "Brother 02 hair",
+        "Brother 02 | Left Arm",
+        "Brother 02 | Left Leg",
+        "Fixed shoe outsole.020",
+        "Brother 02 | Right Arm",
+        "Brother 02 | Right Leg",
+        "Fixed shoe outsole.021",
+        "Brother 02 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_02_Misc_1.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_03": {
+      "role_object": "Brother 03",
+      "immutable_id": "PD_BRO_03",
+      "rig_sha256": "f012b6cac923cdd892c434f5d61e0aed4be805af15c6045d68ffbbeca0e9060d",
+      "scale_fixed": [
+        0.6800000071525574,
+        0.6800000071525574,
+        0.6800000071525574
+      ],
+      "mesh_names": [
+        "Brother 03 / curved asymmetric black lock 0",
+        "Brother 03 / curved asymmetric black lock 1",
+        "Brother 03 / curved asymmetric black lock 2",
+        "Brother 03 / curved asymmetric black lock 3",
+        "Brother 03 / curved asymmetric black lock 4",
+        "Brother 03 | Head",
+        "Brother 03 hair",
+        "Brother 03 | Left Arm",
+        "Brother 03 | Left Leg",
+        "Fixed shoe outsole.022",
+        "Brother 03 | Right Arm",
+        "Brother 03 | Right Leg",
+        "Fixed shoe outsole.023",
+        "Brother 03 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_03_Misc_86.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_04": {
+      "role_object": "Brother 04",
+      "immutable_id": "PD_BRO_04",
+      "rig_sha256": "14a31269e6f7f003d45442d55bcb49181708381b685c8ef50a12f6628eee9f41",
+      "scale_fixed": [
+        0.7599999904632568,
+        0.7599999904632568,
+        0.7599999904632568
+      ],
+      "mesh_names": [
+        "Brother 04 / curved asymmetric black lock 0",
+        "Brother 04 / curved asymmetric black lock 1",
+        "Brother 04 / curved asymmetric black lock 2",
+        "Brother 04 / curved asymmetric black lock 3",
+        "Brother 04 / curved asymmetric black lock 4",
+        "Brother 04 | Head",
+        "Brother 04 hair",
+        "Brother 04 | Left Arm",
+        "Brother 04 | Left Leg",
+        "Fixed shoe outsole.024",
+        "Brother 04 | Right Arm",
+        "Brother 04 | Right Leg",
+        "Fixed shoe outsole.025",
+        "Brother 04 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_04_Misc_47.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_05": {
+      "role_object": "Brother 05",
+      "immutable_id": "PD_BRO_05",
+      "rig_sha256": "59e251575abab320ea7f8c82d004be1698c98def44ef0e14a9dd6a8ea3d27cf4",
+      "scale_fixed": [
+        0.7200000286102295,
+        0.7200000286102295,
+        0.7200000286102295
+      ],
+      "mesh_names": [
+        "Brother 05 / curved asymmetric black lock 0",
+        "Brother 05 / curved asymmetric black lock 1",
+        "Brother 05 / curved asymmetric black lock 2",
+        "Brother 05 / curved asymmetric black lock 3",
+        "Brother 05 / curved asymmetric black lock 4",
+        "Brother 05 | Head",
+        "Brother 05 hair",
+        "Brother 05 | Left Arm",
+        "Brother 05 | Left Leg",
+        "Fixed shoe outsole.026",
+        "Brother 05 | Right Arm",
+        "Brother 05 | Right Leg",
+        "Fixed shoe outsole.027",
+        "Brother 05 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_05_Misc_109.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_06": {
+      "role_object": "Brother 06",
+      "immutable_id": "PD_BRO_06",
+      "rig_sha256": "3fc40acb50e6ef7810178b110cf1c93fbc655dacb995616fb9f4ee44a04cc0f3",
+      "scale_fixed": [
+        0.6700000166893005,
+        0.6700000166893005,
+        0.6700000166893005
+      ],
+      "mesh_names": [
+        "Brother 06 / curved asymmetric black lock 0",
+        "Brother 06 / curved asymmetric black lock 1",
+        "Brother 06 / curved asymmetric black lock 2",
+        "Brother 06 / curved asymmetric black lock 3",
+        "Brother 06 / curved asymmetric black lock 4",
+        "Brother 06 | Head",
+        "Brother 06 hair",
+        "Brother 06 | Left Arm",
+        "Brother 06 | Left Leg",
+        "Fixed shoe outsole.028",
+        "Brother 06 | Right Arm",
+        "Brother 06 | Right Leg",
+        "Fixed shoe outsole.029",
+        "Brother 06 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_06_Misc_35.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_07": {
+      "role_object": "Brother 07",
+      "immutable_id": "PD_BRO_07",
+      "rig_sha256": "02bddff955efdfb9ef65611e23d9807291b94f173df6f3e6f606cab94dac4294",
+      "scale_fixed": [
+        0.7400000095367432,
+        0.7400000095367432,
+        0.7400000095367432
+      ],
+      "mesh_names": [
+        "Brother 07 / curved asymmetric black lock 0",
+        "Brother 07 / curved asymmetric black lock 1",
+        "Brother 07 / curved asymmetric black lock 2",
+        "Brother 07 / curved asymmetric black lock 3",
+        "Brother 07 / curved asymmetric black lock 4",
+        "Brother 07 | Head",
+        "Brother 07 hair",
+        "Brother 07 | Left Arm",
+        "Brother 07 | Left Leg",
+        "Fixed shoe outsole.030",
+        "Brother 07 | Right Arm",
+        "Brother 07 | Right Leg",
+        "Fixed shoe outsole.031",
+        "Brother 07 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_07_Misc_47.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_08": {
+      "role_object": "Brother 08",
+      "immutable_id": "PD_BRO_08",
+      "rig_sha256": "b06321f522e2661b33c817a4f03e36d64cd76589fa1ac6b90b7f9f0351e6a682",
+      "scale_fixed": [
+        0.6899999976158142,
+        0.6899999976158142,
+        0.6899999976158142
+      ],
+      "mesh_names": [
+        "Brother 08 / curved asymmetric black lock 0",
+        "Brother 08 / curved asymmetric black lock 1",
+        "Brother 08 / curved asymmetric black lock 2",
+        "Brother 08 / curved asymmetric black lock 3",
+        "Brother 08 / curved asymmetric black lock 4",
+        "Brother 08 | Head",
+        "Brother 08 hair",
+        "Brother 08 | Left Arm",
+        "Brother 08 | Left Leg",
+        "Fixed shoe outsole.032",
+        "Brother 08 | Right Arm",
+        "Brother 08 | Right Leg",
+        "Fixed shoe outsole.033",
+        "Brother 08 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_08_Misc_1.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_09": {
+      "role_object": "Brother 09",
+      "immutable_id": "PD_BRO_09",
+      "rig_sha256": "df28aa879e7042538e7c285eaad86b6d62ed5c32d2f552b205cf20542303030d",
+      "scale_fixed": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "mesh_names": [
+        "Brother 09 / curved asymmetric black lock 0",
+        "Brother 09 / curved asymmetric black lock 1",
+        "Brother 09 / curved asymmetric black lock 2",
+        "Brother 09 / curved asymmetric black lock 3",
+        "Brother 09 / curved asymmetric black lock 4",
+        "Brother 09 | Head",
+        "Brother 09 hair",
+        "Brother 09 | Left Arm",
+        "Brother 09 | Left Leg",
+        "Fixed shoe outsole.034",
+        "Brother 09 | Right Arm",
+        "Brother 09 | Right Leg",
+        "Fixed shoe outsole.035",
+        "Brother 09 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_09_Misc_48.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    },
+    "PD_BRO_10": {
+      "role_object": "Brother 10",
+      "immutable_id": "PD_BRO_10",
+      "rig_sha256": "ae4efa1ea5c0899a12cb29c915777fc1e95fd55678146a91a4169564fcaac945",
+      "scale_fixed": [
+        0.7200000286102295,
+        0.7200000286102295,
+        0.7200000286102295
+      ],
+      "mesh_names": [
+        "Brother 10 / curved asymmetric black lock 0",
+        "Brother 10 / curved asymmetric black lock 1",
+        "Brother 10 / curved asymmetric black lock 2",
+        "Brother 10 / curved asymmetric black lock 3",
+        "Brother 10 / curved asymmetric black lock 4",
+        "Brother 10 | Head",
+        "Brother 10 hair",
+        "Brother 10 | Left Arm",
+        "Brother 10 | Left Leg",
+        "Fixed shoe outsole.036",
+        "Brother 10 | Right Arm",
+        "Brother 10 | Right Leg",
+        "Fixed shoe outsole.037",
+        "Brother 10 | Torso"
+      ],
+      "material_texture_names": [
+        "Brother_10_Misc_86.exr",
+        "pitch_arm.png",
+        "pitch_legs.png",
+        "pitch_torso.png"
+      ]
+    }
+  },
+  "state": "asset registry awaiting actual art review; no shot or episode approved by this file"
+}

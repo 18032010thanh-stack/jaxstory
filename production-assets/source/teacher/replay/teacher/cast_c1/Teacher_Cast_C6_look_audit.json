@@ -1,0 +1,961 @@
+{
+  "status": "candidate_pending_owner",
+  "cast_count": 14,
+  "rest_verified_count": 84,
+  "asset_set": {
+    "Lead": {
+      "id": "TCH-LEAD",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.91,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "d12a8c6e5ee3eaed69510e8ea7ce77141503935d73126424c142f06612a7a269"
+    },
+    "Davis": {
+      "id": "TCH-DAVIS",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 1.0,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "155a0c34f649624671dbc1b2135f4d0301dbd164f710ad126e928bafe0f7137a"
+    },
+    "Principal": {
+      "id": "TCH-PRINCIPAL",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 1.045,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "9c10bed36f999d009ebae4459d37758dec5b2e58dbcda8f4623ef02ce835168b"
+    },
+    "Orange": {
+      "id": "TCH-ORANGE",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.87,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "20cd7a95268a2ce33c7c0dc9befc060a2015fd0a408b78dbcec702297eaeafe4"
+    },
+    "Redhead": {
+      "id": "TCH-REDHEAD",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.87,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "e746369df2286098d4d48a17bb28948dd803257b1d404d13b0479870e87d8bdb"
+    },
+    "Brunette": {
+      "id": "TCH-STRIPE",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.86,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "eca891ea39e33712ffacf2cbf4408008ea6c2a0ae169afd7467f43eeff49ff70"
+    },
+    "LeftStudent": {
+      "id": "TCH-BLAZER",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.87,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "f77cd34430d942bb8c6c36920690b13553aee0babe38a16ab8f843eb57c6284a"
+    },
+    "Sport": {
+      "id": "TCH-SPORT",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.95,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "da4f860407b8d4245feef7ed6e5467fdb684edfb2d178d72aa03208743bb7a78"
+    },
+    "BlondDark": {
+      "id": "TCH-BLOND-DARK",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.88,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "9475dcd6d5a176f3ddc578a4ba93f15a8300684f322fe706ea7fc343144f5b43"
+    },
+    "BlondWhite": {
+      "id": "TCH-BLOND-WHITE",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.88,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "a0eab41aa39e519cd2c8a6b3de5a169934849d4522fb0cd0c70e46a690d80472"
+    },
+    "Nerd": {
+      "id": "TCH-NERD",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.95,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "6ed439dd314ad26a2d069d11486729db146f9606b2902604d7fe9746fb174980"
+    },
+    "CatBlack": {
+      "id": "TCH-CAT",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.91,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "be3e8e2ba589b9d6b5f57e424c2c49c7bb8be621ca98298f9db7be37168fe1b7"
+    },
+    "AuburnPlaid": {
+      "id": "TCH-PLAID",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.9,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "2ce2badf610b4cad9cbee99df709e181e46faef4d96094b0cf8e3ab0ff0621c8"
+    },
+    "SkyBlue": {
+      "id": "TCH-SKY",
+      "rig": {
+        "Torso": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Head": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "vertices": 517,
+          "faces": 846
+        },
+        "Left Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Arm": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            1.0,
+            0.0,
+            0.5
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Left Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            -0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        },
+        "Right Leg": {
+          "mesh_rest_error": 0.0,
+          "pivot": [
+            0.5,
+            0.0,
+            -1.0
+          ],
+          "vertices": 42,
+          "faces": 44
+        }
+      },
+      "original_floor_scale": 0.9,
+      "body_source_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+      "immutable_look_sha256": "9ff9d5d392e03862c322087c0a62e38bec3be23eddda6e734ab3a0f484895abd"
+    }
+  },
+  "recipe_sha256": "40bec4c936bcf5515a93a7bbb13dfcfdb40dfd8e592199140b1bb4261460af96",
+  "packed_standalone_blend_sha256": "978a6c54d9b1fff71d15a01a08e6bf1fc41902bb8419475706a13c5dddc18eee"
+}

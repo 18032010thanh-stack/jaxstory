@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "cast": {
+      "archive": {
+        "bytes": 21681017,
+        "sha256": "a39754a0888b5e92f40289d9b86aa3be027fbc6090bdf8758087bfb4dfa057b8"
+      },
+      "files": [
+        {
+          "path": "cast/Pick_Dad_E4_SON_EDITABLE.blend",
+          "bytes": 97722036,
+          "sha256": "6331f8947b5f178c0feb74ec0249694f2f41ab99ca04a987423c354a1be35425"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/cast/cast.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "d81b8cbeff0a5500da3c67921ed7b5adf6db463cd482255a7cd9a35100f74b82"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "ea2f67f46c3d1d1e8b6480ef4ed41fb6a7f710498a2600832bef824c46b06702"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "32c64b52e6060cc21aaad9a34de0a28d08e925930bff721e76653f12150f301d"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "292b0225a2e2ff56ef76756d2fd41fa7b63b64dda13a1c8332abcca9f4eaa33d"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part05",
+          "bytes": 4194304,
+          "sha256": "5f34d3497b948663593eaa685a8aa21682f70a98b29bd11c89e1d40b6fb89975"
+        },
+        {
+          "path": "parts/cast/cast.tar.zst.part06",
+          "bytes": 709497,
+          "sha256": "5ea7e617549e1b62a3433506f5a07f4cb950da2030639302f1ec875bba99cd30"
+        }
+      ]
+    },
+    "scene01": {
+      "archive": {
+        "bytes": 15170831,
+        "sha256": "4a32e9049c54f20ef549d9a18a33e3bf893c5bfa44d6ed5d8fb490cac121f2d1"
+      },
+      "files": [
+        {
+          "path": "native/S01_01.blend",
+          "bytes": 20941116,
+          "sha256": "ed7f093505affc0420c476126fc070317bbe05113c0fb911beb38ddfec0d5b16"
+        },
+        {
+          "path": "native/S01_02.blend",
+          "bytes": 41589656,
+          "sha256": "58962d5a11b2b7aeabef2933b6abf8a23673832152f38ff11070df3102d6ae97"
+        },
+        {
+          "path": "native/S01_03.blend",
+          "bytes": 21298824,
+          "sha256": "ecf775659096c11e82933fb47baee6a69b6b2453531d87f79a316bfa133a31cb"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene01/scene01.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "005ad6b55e2511f26f0e8d609164ae5151ab53991cae73eb4b97575f3d8104ae"
+        },
+        {
+          "path": "parts/scene01/scene01.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "a5455befcd3b3d475bc8b74bd6e8ad4ddbcb4c55881c76d3fbbb510e7e21de56"
+        },
+        {
+          "path": "parts/scene01/scene01.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "dbaae785622b9367fb22e1c92efc9c380ce0e77b8c71e65765e579bb61549f70"
+        },
+        {
+          "path": "parts/scene01/scene01.tar.zst.part04",
+          "bytes": 2587919,
+          "sha256": "cb66772e2cf32bf7f58670bbc7360608a3540168aaf6798ebc492389cfe5a571"
+        }
+      ]
+    },
+    "scene02": {
+      "archive": {
+        "bytes": 16425817,
+        "sha256": "aba93a069ddcd90f37fbc731f1edcb0b22c12887f5e6bb134fece1049202ca6a"
+      },
+      "files": [
+        {
+          "path": "native/S02_04.blend",
+          "bytes": 46725316,
+          "sha256": "14e03411ae95864f082cbe0d285e72075e551bf9962e303e4a4ae4cc760f6114"
+        },
+        {
+          "path": "native/S02_05.blend",
+          "bytes": 18852584,
+          "sha256": "2770db7bc13322e86a7057d94ea8233f816242fe77faaa0cda4c80e43858fc75"
+        },
+        {
+          "path": "native/S02_06.blend",
+          "bytes": 17971572,
+          "sha256": "9b2e4d6dff74e8d0ceead9e999252418a98282b2e8e73afaa018c2a98f7ca9a4"
+        },
+        {
+          "path": "native/S02_07.blend",
+          "bytes": 59778724,
+          "sha256": "019fe47b6e3e7402e13078429e4a1b9121163e52e0372098120985b3701f01ee"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene02/scene02.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "b2e67f4e75ca440af65841b55247df8056742a24b39947bac51b48023977d0f3"
+        },
+        {
+          "path": "parts/scene02/scene02.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "617553d634fd7c89814782a2956fc4e4f777dfaa9e5305d488987a94a3e5fa5e"
+        },
+        {
+          "path": "parts/scene02/scene02.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "34f1392d6b205628e0686a3ce0cef84cdd426bfea1b8fabd2de6d38d273c835e"
+        },
+        {
+          "path": "parts/scene02/scene02.tar.zst.part04",
+          "bytes": 3842905,
+          "sha256": "f53e382652a009fb2e1025c2add95b1655e73c7788a47bc010eba475c7bc58f2"
+        }
+      ]
+    },
+    "scene03": {
+      "archive": {
+        "bytes": 17140750,
+        "sha256": "4b75a7a4813c76b38da7285c881aab2c8518328ea3d3e02ac3d365a4af7fd4cc"
+      },
+      "files": [
+        {
+          "path": "native/S03_08.blend",
+          "bytes": 59730060,
+          "sha256": "e9d8b81591909e1228dac9a23fd5dbef8e065ab6e9afba4d6a503103dace1924"
+        },
+        {
+          "path": "native/S03_09.blend",
+          "bytes": 64960492,
+          "sha256": "c9cb6144bed47ce8a7b6fb4ca9e5fae8c91c301f81227d66b8dac64d1a327a79"
+        },
+        {
+          "path": "native/S03_10.blend",
+          "bytes": 76054232,
+          "sha256": "f6ad5d839c677a749ed136649f127f446188e1446700d55c92f4e92af0c90161"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene03/scene03.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "7df0e8b6ecfc7af11522bda8bd4ff1f302ea64c41aca1eca0fddd122ae8d6b68"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "bc800c4693335a15713af5aa4e369d996d6bbb0ef3835dcd70241af794936836"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "b85261112a7da4d427ffb3d93260aa8c412777cb31e21f2f67839819d36f78c1"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "8070cec485445c38e6527a2582b14cd4c112d6ea8032a75d220a6264f4600994"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part05",
+          "bytes": 363534,
+          "sha256": "65a16f046ab607981b300216bf553cde65c6fbf99b1be2961b8088444e52a108"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/pick-dad/scene01-E4-SON-silent.mp4",
+      "bytes": 1589511,
+      "sha256": "b35d8f7454613a8b76e4e48cb6d9bbbd17d48115dda6270d391930c67f445ef6"
+    },
+    {
+      "path": "production-assets/renders/pick-dad/scene02-E4-SON-silent.mp4",
+      "bytes": 1710440,
+      "sha256": "5123a3bac16cc6e9076a0612d4e34002b97adc28ba259bb0bb9603568e97e522"
+    },
+    {
+      "path": "production-assets/renders/pick-dad/scene03-E4-SON-silent.mp4",
+      "bytes": 2578613,
+      "sha256": "5e7e379475ad5c2fd1241e123418ecb861327c1be2b194079cc829ff10c37cf3"
+    }
+  ]
+}

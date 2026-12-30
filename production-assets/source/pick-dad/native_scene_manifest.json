@@ -1,0 +1,476 @@
+{
+  "project": "Pick Dad",
+  "canonical donor_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "native_fps": 60,
+  "review_resolution": [
+    540,
+    960
+  ],
+  "completed_narrative_scenes": [
+    "S01",
+    "S02",
+    "S03"
+  ],
+  "native_frame_count": 764,
+  "production_status": "independently passed silent whole-scene visual review; not final/audio",
+  "native_components": [
+    {
+      "id": "S01_01",
+      "source_range": [
+        0,
+        92
+      ],
+      "local_frame_start": 1,
+      "file": "native/S01_01.blend",
+      "sample_native_frame": 67
+    },
+    {
+      "id": "S01_02",
+      "source_range": [
+        93,
+        141
+      ],
+      "local_frame_start": 1,
+      "file": "native/S01_02.blend",
+      "sample_native_frame": 110
+    },
+    {
+      "id": "S01_03",
+      "source_range": [
+        142,
+        226
+      ],
+      "local_frame_start": 1,
+      "file": "native/S01_03.blend",
+      "sample_native_frame": 192
+    },
+    {
+      "id": "S02_04",
+      "source_range": [
+        227,
+        337
+      ],
+      "local_frame_start": 1,
+      "file": "native/S02_04.blend",
+      "sample_native_frame": 283
+    },
+    {
+      "id": "S02_05",
+      "source_range": [
+        338,
+        382
+      ],
+      "local_frame_start": 1,
+      "file": "native/S02_05.blend",
+      "sample_native_frame": 358
+    },
+    {
+      "id": "S02_06",
+      "source_range": [
+        383,
+        422
+      ],
+      "local_frame_start": 1,
+      "file": "native/S02_06.blend",
+      "sample_native_frame": 401
+    },
+    {
+      "id": "S02_07",
+      "source_range": [
+        423,
+        461
+      ],
+      "local_frame_start": 1,
+      "file": "native/S02_07.blend",
+      "sample_native_frame": 437
+    },
+    {
+      "id": "S03_08",
+      "source_range": [
+        462,
+        505
+      ],
+      "local_frame_start": 1,
+      "file": "native/S03_08.blend",
+      "sample_native_frame": 485
+    },
+    {
+      "id": "S03_09",
+      "source_range": [
+        506,
+        622
+      ],
+      "local_frame_start": 1,
+      "file": "native/S03_09.blend",
+      "sample_native_frame": 573
+    },
+    {
+      "id": "S03_10",
+      "source_range": [
+        623,
+        763
+      ],
+      "local_frame_start": 1,
+      "file": "native/S03_10.blend",
+      "sample_native_frame": 729
+    }
+  ],
+  "scene_captions": {
+    "S01": [
+      [
+        0,
+        9,
+        "MY"
+      ],
+      [
+        10,
+        21,
+        "MOM"
+      ],
+      [
+        22,
+        35,
+        "SAID"
+      ],
+      [
+        36,
+        47,
+        "YOU"
+      ],
+      [
+        48,
+        62,
+        "CHOOSE"
+      ],
+      [
+        63,
+        71,
+        "YOUR"
+      ],
+      [
+        72,
+        79,
+        "NEW"
+      ],
+      [
+        80,
+        92,
+        "DAD"
+      ],
+      [
+        93,
+        97,
+        "DAD"
+      ],
+      [
+        98,
+        109,
+        "SIX"
+      ],
+      [
+        110,
+        126,
+        "GUYS"
+      ],
+      [
+        127,
+        136,
+        "SHOWED"
+      ],
+      [
+        137,
+        141,
+        "UP"
+      ],
+      [
+        142,
+        143,
+        "UP"
+      ],
+      [
+        144,
+        148,
+        "I"
+      ],
+      [
+        149,
+        158,
+        "SAT"
+      ],
+      [
+        159,
+        169,
+        "BEHIND"
+      ],
+      [
+        170,
+        174,
+        "A"
+      ],
+      [
+        175,
+        191,
+        "DESK"
+      ],
+      [
+        192,
+        196,
+        "LIKE"
+      ],
+      [
+        197,
+        203,
+        "A"
+      ],
+      [
+        204,
+        226,
+        "JUDGE"
+      ]
+    ],
+    "S02": [
+      [
+        227,
+        229,
+        "JUDGE"
+      ],
+      [
+        230,
+        239,
+        "GUY"
+      ],
+      [
+        240,
+        249,
+        "NUMBER"
+      ],
+      [
+        250,
+        263,
+        "ONE"
+      ],
+      [
+        264,
+        270,
+        "I\u2019M"
+      ],
+      [
+        271,
+        277,
+        "THE"
+      ],
+      [
+        278,
+        299,
+        "FASTEST"
+      ],
+      [
+        300,
+        311,
+        "MAN"
+      ],
+      [
+        312,
+        334,
+        "ALIVE"
+      ],
+      [
+        335,
+        337,
+        "I"
+      ],
+      [
+        338,
+        344,
+        "I"
+      ],
+      [
+        345,
+        356,
+        "SAID"
+      ],
+      [
+        357,
+        363,
+        "THEN"
+      ],
+      [
+        364,
+        373,
+        "WHY"
+      ],
+      [
+        374,
+        378,
+        "WERE"
+      ],
+      [
+        379,
+        382,
+        "YOU"
+      ],
+      [
+        383,
+        397,
+        "20"
+      ],
+      [
+        398,
+        409,
+        "MINUTES"
+      ],
+      [
+        410,
+        422,
+        "LATE"
+      ],
+      [
+        423,
+        425,
+        "LATE"
+      ],
+      [
+        426,
+        449,
+        "NEXT"
+      ],
+      [
+        450,
+        459,
+        "GUY"
+      ],
+      [
+        460,
+        461,
+        "NUMBER"
+      ]
+    ],
+    "S03": [
+      [
+        462,
+        471,
+        "NUMBER"
+      ],
+      [
+        472,
+        481,
+        "TWO"
+      ],
+      [
+        482,
+        488,
+        "I"
+      ],
+      [
+        489,
+        495,
+        "CAN"
+      ],
+      [
+        496,
+        505,
+        "TURN"
+      ],
+      [
+        506,
+        529,
+        "INVISIBLE"
+      ],
+      [
+        530,
+        537,
+        "HE"
+      ],
+      [
+        538,
+        549,
+        "CLOSED"
+      ],
+      [
+        550,
+        556,
+        "HIS"
+      ],
+      [
+        557,
+        575,
+        "EYES"
+      ],
+      [
+        576,
+        584,
+        "YOU"
+      ],
+      [
+        585,
+        592,
+        "CAN'T"
+      ],
+      [
+        593,
+        601,
+        "SEE"
+      ],
+      [
+        602,
+        606,
+        "ME"
+      ],
+      [
+        607,
+        621,
+        "NOW"
+      ],
+      [
+        622,
+        622,
+        "BRO"
+      ],
+      [
+        623,
+        641,
+        "BRO"
+      ],
+      [
+        642,
+        653,
+        "THAT'S"
+      ],
+      [
+        654,
+        663,
+        "NOT"
+      ],
+      [
+        664,
+        692,
+        "INVISIBLE"
+      ],
+      [
+        693,
+        702,
+        "THAT'S"
+      ],
+      [
+        703,
+        709,
+        "A"
+      ],
+      [
+        710,
+        728,
+        "NAP"
+      ],
+      [
+        729,
+        752,
+        "NEXT"
+      ],
+      [
+        753,
+        763,
+        "GUY"
+      ]
+    ]
+  }
+}
