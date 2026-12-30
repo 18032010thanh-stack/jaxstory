@@ -12,6 +12,9 @@ get(cast+'pick-dad/cast/registry.json',N/'docs/PickDad-registry.json','c3cef01de
 get(cast+'pick-dad/scripts/relink_project_misc.py',N/'relink_project_misc.py','8608a51e7b2a04505cf138ea9d3c640853940130de1e4d5aaae8fc221e366b28')
 get(cast+'slipper-s04-o/payload/assets/special/phone/smallbigsquare-phone.glb',D/'licensed-phone.glb','868e2d7b191defae7b7c8e2908d3cd41d1c7be1a940945737010590e89b35e90')
 get(town+'T1-town-houses.blend',C/'map/maps/T1-original/T1-town-houses.blend','67e4d38004c58212c52f0a462712dbf6d6ef028e54e1d714bc166599c0d20f19')
+food='https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/'
+get(food+'utensil-spoon.glb',D/'cc0-utensil-spoon.glb','dbb39cce42ceaad607f80a3ee0b25a6f7d8f5feec3688f0c66fb585f4621e5f5')
+get(food+'Textures/colormap.png',D/'Textures/colormap.png','75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153')
 z=get(base+'handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip',N/'face.zip','4d5f34b6c796979abba2c9a845d3f81625b630a953684bffee3249cf2a84a89f')
 misc=N/'face/Misc';misc.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(z) as zf:
