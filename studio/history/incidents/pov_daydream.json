@@ -1,0 +1,28 @@
+{
+  "episode": "EP11",
+  "source": "studio/episodes/ep11v3.py",
+  "cause": "The school ceiling shaded the actors and the first fantasy pass left the crown off. The doorway still needed to connect both worlds.",
+  "check": "Read the doorway, eye direction, crown silhouette and cut back to the actual class.",
+  "frames": [
+    23,
+    59,
+    104,
+    155,
+    218,
+    278
+  ],
+  "assets": [
+    "sixth_crown",
+    "sixth_court"
+  ],
+  "evidence": [
+    "ep11_v3/review.jpg",
+    "ep11_v3/README.md"
+  ],
+  "version": 3,
+  "id": "BUG_060",
+  "status": "resolved",
+  "fix": "Light the faces under the canopy, anchor the crown to the turning head, open the sightline on the reverse and cut back to the uncrowned face on a school bell.",
+  "opened": "2026-12-30T10:48:06+00:00",
+  "closed": "2026-12-30T10:48:06+00:00"
+}

@@ -1,5 +1,7 @@
 # Jax Studio project instructions
 
+**School POV exception (EP10 V3 and EP11 V3).** The latest owner decision takes priority over the subscriber rules below. Show what prompts the action, give the partner a visible response and end on its consequence. Bullying is optional. Leave out all channel promotion, phone prompts and count reveals. Keep the acting, camera, sound and review gates.
+
 **Continue the active Vietnamese project at [CONTINUE.md](https://github.com/18032010thanh-stack/jaxstory/blob/viet/ben-may-assets/CONTINUE.md) on `viet/ben-may-assets`.** The owner has approved takeover. Skip the seven-part report, capability tests and a full reread. Use only the context needed for the next request. This branch covers the English episode series.
 
 These instructions apply to this repository. For English episode work, consult [the current owner decisions](OWNER_DECISIONS.md), [the handoff](HANDOFF.md) and [series decisions](studio/series.json) before episode work. Reply in Vietnamese. Keep code, asset names, production notes and on-screen text in English.

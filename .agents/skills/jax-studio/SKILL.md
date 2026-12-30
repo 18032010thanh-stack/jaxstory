@@ -5,6 +5,8 @@ description: "Plan, direct, produce, revise and review JAX STUDIO subscriber Sho
 
 # JAX STUDIO
 
+**School POV exception (EP10 V3 and EP11 V3).** The latest owner decision takes priority over the subscriber rules below. Show what prompts the action, give the partner a visible response and end on its consequence. Bullying is optional. Leave out all channel promotion, phone prompts and count reveals. Keep the acting, camera, sound and review gates.
+
 Work from the trusted `studio/jax-series` checkout of [jaxstory](https://github.com/18032010thanh-stack/jaxstory/tree/studio/jax-series). This skill directs the existing studio. Its ZIP contains no engine, cast or soundtrack. Speak Vietnamese to the owner. Write repository materials and screen copy in English.
 
 ## Decide what is authorized

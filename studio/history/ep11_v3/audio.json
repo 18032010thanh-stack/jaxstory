@@ -1,0 +1,374 @@
+{
+  "music_start_frame": 0,
+  "music_in": 0,
+  "music_speed": 0.82,
+  "original_pitch": false,
+  "first_frame_dbfs": -55.78,
+  "peak": 0.4965816066665018,
+  "cues": [
+    {
+      "frame": 0,
+      "clip": "heel",
+      "pan": -0.24,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 10290,
+      "source_episode": "ep11v3",
+      "source_sha256": "5b7d0e211d4109f0f5ba260239a7ca085e55733bee0244a8a9bcc859ff271e91"
+    },
+    {
+      "frame": 11,
+      "clip": "heel",
+      "pan": -0.12,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep11v3",
+      "source_sha256": "5b7d0e211d4109f0f5ba260239a7ca085e55733bee0244a8a9bcc859ff271e91"
+    },
+    {
+      "frame": 24,
+      "clip": "foot",
+      "pan": 0.33,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep11v3",
+      "source_sha256": "ad95427f073c7776b29fa78baf4d19f58805426119f5168137665ba82d48e4e0"
+    },
+    {
+      "frame": 31,
+      "clip": "cloth",
+      "pan": 0.31,
+      "track": "effects",
+      "target_db": -23,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 16170,
+      "source_episode": "ep11v3",
+      "source_sha256": "c5657ee25604db927c110d710337ac92a08f6556b065627a4547ff6080b6d3ee"
+    },
+    {
+      "frame": 48,
+      "clip": "cloth",
+      "pan": -0.21,
+      "track": "effects",
+      "target_db": -28,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep11v3",
+      "source_sha256": "c5657ee25604db927c110d710337ac92a08f6556b065627a4547ff6080b6d3ee"
+    },
+    {
+      "frame": 54,
+      "clip": "oh",
+      "pan": -0.15,
+      "track": "reactions",
+      "target_db": -21,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 11435
+    },
+    {
+      "frame": 70,
+      "clip": "laugh_light",
+      "pan": 0.3,
+      "track": "reactions",
+      "target_db": -25,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 14700
+    },
+    {
+      "frame": 84,
+      "clip": "foot",
+      "pan": -0.19,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 13230,
+      "source_episode": "ep11v3",
+      "source_sha256": "ad95427f073c7776b29fa78baf4d19f58805426119f5168137665ba82d48e4e0"
+    },
+    {
+      "frame": 94,
+      "clip": "fold",
+      "pan": 0.06,
+      "track": "effects",
+      "target_db": -19,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 17640,
+      "source_episode": "ep11v3",
+      "source_sha256": "ba1377ed7a7782e1086ce2f26659583e264685b9feb4ae0d114375eb4e247d43"
+    },
+    {
+      "frame": 103,
+      "clip": "arch",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -12,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 52920,
+      "source_episode": "ep11v3",
+      "source_sha256": "bc89e27a772d7d3dc6451b4e43b0a9fca6b2695de9f0e1d4b5bc5d8f731b3c29"
+    },
+    {
+      "frame": 114,
+      "clip": "metal",
+      "pan": 0.35,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 22050,
+      "source_episode": "ep11v3",
+      "source_sha256": "a188a2df5e13b4b476d80f83b8c16df02cd24c477f005ff871f69a042535cf12"
+    },
+    {
+      "frame": 136,
+      "clip": "glint",
+      "pan": -0.12,
+      "track": "effects",
+      "target_db": -26,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 26460,
+      "source_episode": "ep11v3",
+      "source_sha256": "4278498269e7ccb3698c24f1c1425ac412921bea10462bdcf4c7c41407a1cd37"
+    },
+    {
+      "frame": 154,
+      "clip": "fold",
+      "pan": 0.34,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 24990,
+      "source_episode": "ep11v3",
+      "source_sha256": "ba1377ed7a7782e1086ce2f26659583e264685b9feb4ae0d114375eb4e247d43"
+    },
+    {
+      "frame": 161,
+      "clip": "fold",
+      "pan": -0.19,
+      "track": "effects",
+      "target_db": -24,
+      "speed": 0.991,
+      "offset": 0,
+      "samples": 22050,
+      "source_episode": "ep11v3",
+      "source_sha256": "ba1377ed7a7782e1086ce2f26659583e264685b9feb4ae0d114375eb4e247d43"
+    },
+    {
+      "frame": 173,
+      "clip": "fold",
+      "pan": 0.17,
+      "track": "effects",
+      "target_db": -25,
+      "speed": 0.991,
+      "offset": 0,
+      "samples": 20580,
+      "source_episode": "ep11v3",
+      "source_sha256": "ba1377ed7a7782e1086ce2f26659583e264685b9feb4ae0d114375eb4e247d43"
+    },
+    {
+      "frame": 207,
+      "clip": "inhale",
+      "pan": 0,
+      "track": "reactions",
+      "target_db": -25,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 19056
+    },
+    {
+      "frame": 223,
+      "clip": "glint",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 30870,
+      "source_episode": "ep11v3",
+      "source_sha256": "4278498269e7ccb3698c24f1c1425ac412921bea10462bdcf4c7c41407a1cd37"
+    },
+    {
+      "frame": 249,
+      "clip": "metal",
+      "pan": -0.3,
+      "track": "effects",
+      "target_db": -21,
+      "speed": 0.991,
+      "offset": 0,
+      "samples": 26460,
+      "source_episode": "ep11v3",
+      "source_sha256": "a188a2df5e13b4b476d80f83b8c16df02cd24c477f005ff871f69a042535cf12"
+    },
+    {
+      "frame": 259,
+      "clip": "metal",
+      "pan": 0.33,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.053,
+      "offset": 0,
+      "samples": 24990,
+      "source_episode": "ep11v3",
+      "source_sha256": "a188a2df5e13b4b476d80f83b8c16df02cd24c477f005ff871f69a042535cf12"
+    },
+    {
+      "frame": 276,
+      "clip": "schoolbell",
+      "pan": 0.09,
+      "track": "effects",
+      "target_db": -14,
+      "speed": 1,
+      "offset": 0,
+      "samples": 47040,
+      "source_episode": "ep11v3",
+      "source_sha256": "449562d336e50989141c02f5bd7a994753cd88424e962dbca4306950fdaa53b9"
+    },
+    {
+      "frame": 284,
+      "clip": "startle",
+      "pan": -0.1,
+      "track": "reactions",
+      "target_db": -20,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 10429
+    },
+    {
+      "frame": 301,
+      "clip": "cloth",
+      "pan": 0,
+      "track": "effects",
+      "target_db": -20,
+      "speed": 0.991,
+      "offset": 0,
+      "samples": 17640,
+      "source_episode": "ep11v3",
+      "source_sha256": "c5657ee25604db927c110d710337ac92a08f6556b065627a4547ff6080b6d3ee"
+    },
+    {
+      "frame": 306,
+      "clip": "foot",
+      "pan": -0.12,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 10290,
+      "source_episode": "ep11v3",
+      "source_sha256": "ad95427f073c7776b29fa78baf4d19f58805426119f5168137665ba82d48e4e0"
+    },
+    {
+      "frame": 316,
+      "clip": "foot",
+      "pan": 0.14,
+      "track": "effects",
+      "target_db": -17,
+      "speed": 0.96,
+      "offset": 0,
+      "samples": 11760,
+      "source_episode": "ep11v3",
+      "source_sha256": "ad95427f073c7776b29fa78baf4d19f58805426119f5168137665ba82d48e4e0"
+    },
+    {
+      "frame": 325,
+      "clip": "foot",
+      "pan": -0.15,
+      "track": "effects",
+      "target_db": -18,
+      "speed": 0.991,
+      "offset": 0,
+      "samples": 10290,
+      "source_episode": "ep11v3",
+      "source_sha256": "ad95427f073c7776b29fa78baf4d19f58805426119f5168137665ba82d48e4e0"
+    },
+    {
+      "frame": 326,
+      "clip": "chuckle",
+      "pan": 0.3,
+      "track": "reactions",
+      "target_db": -20,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 19110
+    },
+    {
+      "frame": 334,
+      "clip": "heel",
+      "pan": 0.06,
+      "track": "effects",
+      "target_db": -22,
+      "speed": 1.022,
+      "offset": 0,
+      "samples": 8820,
+      "source_episode": "ep11v3",
+      "source_sha256": "5b7d0e211d4109f0f5ba260239a7ca085e55733bee0244a8a9bcc859ff271e91"
+    }
+  ],
+  "sections": [
+    [
+      0,
+      -27.85
+    ],
+    [
+      30,
+      -28.9
+    ],
+    [
+      60,
+      -30.06
+    ],
+    [
+      90,
+      -21.36
+    ],
+    [
+      120,
+      -27.51
+    ],
+    [
+      150,
+      -27.19
+    ],
+    [
+      180,
+      -29.58
+    ],
+    [
+      210,
+      -27.24
+    ],
+    [
+      240,
+      -25.92
+    ],
+    [
+      270,
+      -24.03
+    ],
+    [
+      300,
+      -24.29
+    ],
+    [
+      330,
+      -29.38
+    ]
+  ]
+}
