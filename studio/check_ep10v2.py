@@ -6,5 +6,5 @@ if __name__=='__main__':
     import os,subprocess
     from pathlib import Path
     root=Path(sys.argv[1])
-    if os.getenv('GITHUB_ACTIONS')=='true':
+    if os.getenv('GITHUB_ACTIONS')=='true' and (root/'ep10v2.mp4').is_file():
         subprocess.run(['ffmpeg','-v','error','-i',root/'ep10v2.mp4','-vf','scale=108:192,tile=10x10','-q:v','3',root/'motion-%02d.jpg'],check=True)

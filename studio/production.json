@@ -3611,6 +3611,35 @@
           "step": "preview",
           "previous": "892787d308ba30cca8600542fc6cc2e451a06e27700f192081778d0365952803",
           "seal": "5d9a4a499c4530bffed6fadbd80588b4d3e36ee4382de8a31cd8fa2bf292e6ae"
+        },
+        {
+          "run": 52727334655,
+          "notes": "BUG_040 Mimi's green sleeve reaches the shoulder above the red sign. BUG_049 Jax loses his balance, catches himself on the left palm, settles and watches Ziggy cover STOP with one shoe as Mimi mimics the hand. BUG_050 Theo holds the signal and raises his brow first. Jax looks up and answers, Theo stops then dances. BUG_046 The hand meets the right edge of Subscribe and withdraws from the changed button. BUG_048 The paddle slides away and the kick stops until Mimi supports it. BUG_053 The bracing sleeve and the long kick keep their length and the seated support now clears the deck. BUG_054 Jax turns from Theo and steps downstage before his second brow cue. BUG_055 Reverse crane over the ring clears the planet, then a separate low angle frames it above Jax. Reviewed 14 seconds in consecutive audio and picture intervals plus 30 fps samples of impact, landing, face and foot. The wooden thump and stamp separate, rapid clicks lead to the counter and the squeak lands on the catch. Compact R6 feet touch the edge of the sleeve. No planet obstruction remains.",
+          "watched": true,
+          "listened": true,
+          "cues": "ece170f1880afd968adb27dae9bb37bc44bf71f46a912ba42787b33822c56f24",
+          "source": "80be41ed3ce7ea0f13b8897cfcc902a0808f460c0809bc6782257d4ff5a3b0be",
+          "master": "9bde71675dcae9d319ee4d819a473b82b556fb7aa152b9943bd2d3fab0e6a613",
+          "audio": "65797d35928f6a5c52d39e14fae9dd6e6c10f8f5fac32430f6bc84fc0f221dda",
+          "acting": {
+            "samples": 420,
+            "turn": 73.09,
+            "camera_arc": 46.08,
+            "mutual": 45,
+            "max_error": 2e-07
+          },
+          "step": "finish",
+          "previous": "0415c7812bc70f0648eb2a3852204ff044001a8cd3de63ea45eaf56e243150e0",
+          "seal": "a786ba96e6dabfc6cb67d7c7744e25560c041d57d71f77cb4a8f899e204e5253"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f95b6e45b96d50e4400f7c8371e11b285600a7a6/JAX-EP10-V2-The-Final-Boss-1080p.mp4",
+          "notes": "BUG_040 Mimi's green sleeve reaches the shoulder above the red sign. BUG_049 Jax loses his balance, catches himself on the left palm, settles and watches Ziggy cover STOP with one shoe as Mimi mimics the hand. BUG_050 Theo holds the signal and raises his brow first. Jax looks up and answers, Theo stops then dances. BUG_046 The hand meets the right edge of Subscribe and withdraws from the changed button. BUG_048 The paddle slides away and the kick stops until Mimi supports it. BUG_053 The bracing sleeve and the long kick keep their length and the seated support now clears the deck. BUG_054 Jax turns from Theo and steps downstage before his second brow cue. BUG_055 Reverse crane over the ring clears the planet, then a separate low angle frames it above Jax. Register the STOP sign and arena. Use separate sky volumes for wide reverses.",
+          "usage": "cdd56e0e51ba2f43368d732b183c35c80bd378a243cf07e43e7fe36eb7db593b",
+          "assets": 10,
+          "step": "archive",
+          "previous": "f59cefe05209ed6d26fa98aec72addf6c91c56c183381b78e86a1488f5e3b497",
+          "seal": "1a06969b6f710a0b52ccf662d89a17d650a2c2d66419262c2a9dbd89d5245ea1"
         }
       ],
       "performance": 1

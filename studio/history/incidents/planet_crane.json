@@ -1,0 +1,26 @@
+{
+  "episode": "EP10",
+  "source": "studio/episodes/ep10v2.py",
+  "cause": "The planetary sphere intersected the reverse crane and filled the picture with its surface in the initial preview.",
+  "check": "Inspect the entire reverse arc against large celestial geometry and the sky far plane.",
+  "frames": [
+    193,
+    200,
+    209,
+    216,
+    232
+  ],
+  "assets": [
+    "orbit_stage"
+  ],
+  "evidence": [
+    "ep10_v2/review.jpg",
+    "ep10_v2/README.md"
+  ],
+  "version": 2,
+  "id": "BUG_056",
+  "status": "resolved",
+  "fix": "Reserve planet and rings for the forward lens. Verify star field on the reverse and the transition to the planetary portrait.",
+  "opened": "2026-12-30T10:10:10+00:00",
+  "closed": "2026-12-30T10:10:10+00:00"
+}

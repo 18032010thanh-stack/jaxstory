@@ -1,0 +1,72 @@
+{
+  "spill": [
+    "jax",
+    "jax20_mimi",
+    "jax20_set_s08",
+    "stop_paddle"
+  ],
+  "pin": [
+    "jax",
+    "jax20_ziggy",
+    "jax20_set_s08",
+    "stop_paddle"
+  ],
+  "mock": [
+    "jax",
+    "jax20_mimi",
+    "jax20_ziggy",
+    "jax20_set_s08",
+    "stop_paddle"
+  ],
+  "signal": [
+    "jax",
+    "theo",
+    "jax20_set_s08"
+  ],
+  "claim": [
+    "jax",
+    "theo",
+    "jax20_set_s08"
+  ],
+  "brow": [
+    "jax",
+    "jax20_set_s08"
+  ],
+  "shockwave": [
+    "jax",
+    "theo",
+    "jax20_mimi",
+    "jax20_ziggy",
+    "jax20_lead_m",
+    "jax20_lead_f",
+    "orbit_stage"
+  ],
+  "orbit": [
+    "jax",
+    "orbit_stage"
+  ],
+  "tap": [
+    "jax",
+    "theo"
+  ],
+  "loading": [
+    "jax",
+    "rapid_subscribe"
+  ],
+  "total": [
+    "jax"
+  ],
+  "return": [
+    "jax",
+    "jax20_ziggy",
+    "jax20_set_s08",
+    "stop_paddle"
+  ],
+  "balance": [
+    "jax",
+    "jax20_mimi",
+    "jax20_ziggy",
+    "jax20_set_s08",
+    "stop_paddle"
+  ]
+}

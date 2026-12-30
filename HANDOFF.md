@@ -6,6 +6,8 @@
 
 ## Current state
 
+[EP10 V2 · The Final Boss](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f95b6e45b96d50e4400f7c8371e11b285600a7a6/JAX-EP10-V2-The-Final-Boss-1080p.mp4) · [Review](studio/history/ep10_v2/). Studio checks complete. Awaiting owner feedback.
+
 The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [acting retests](studio/history/incidents/README.md).
 
 [EP09 V3 · I Came to See You](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/ed5bbe89537c1a08c8cdec16be6817e6813f8ccd/JAX-EP09-V3-I-Came-to-See-You-1080p.mp4) · [Review](studio/history/ep09_v3/) · [Brief](studio/templates/ep09v3.brief.json). All five gates complete. Awaiting owner review of the redirected film.
@@ -20,7 +22,7 @@ The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The 
 
 [EP06 V2 · They Ruined His Art](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/e426751bd853ef5e586d748f551cc28f8fdec0ae/JAX-EP06-V2-They-Ruined-His-Art-1080p.mp4) · [Review record](studio/history/ep06_v2/) · [Brief](studio/templates/ep06v2.brief.json) · [V1 archive](studio/history/ep06_v1/). All five stages complete. Owner approved EP06 V2. EP05 V1 remains unchanged.
 
-Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the selection and completed production of EP09 V2 and its same-script revision EP09 V3. No subsequent production has been commissioned. Begin with the [handoff guide](00-START.md).
+Read [owner decisions](OWNER_DECISIONS.md) first. Keep EP01–04 intact and use [EP05 V1](studio/history/ep05_v1/) unchanged. The [production ledger](studio/production.json) records the selection and completed production of EP09 V2 and its same-script revision EP09 V3. The owner commissioned two school POV shorts separately. EP09 V3 remains pending. Begin with the [handoff guide](00-START.md).
 
 - [Historical alternative · EP05 V3 · Zero Budget](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f18e9f71365b1f098b9d4929089ca9cf7f8da5bd/JAX-EP05-V3-Zero-Budget-1080p.mp4) · [37.2 s](studio/history/ep05_v3/README.md) · [Shots](studio/episodes/ep05.scenes.json)
 
