@@ -74,7 +74,7 @@ def classroom(f):
             lit(T(s*(.06+.62*a),4,-3.53),.12,8,.08,'fff3ad')
         lit(T(0,4,-4.31),5.5,8,.25,'fff2b8')
         board(f)
-        lens(camera,(-2.54+1.94*a,3.8,.4-2.6*a),6.6-2.11*a,23-21*a,2,-5+6*a)
+        lens(camera,(-2.54+1.94*a,3.8,.4-2.6*a),6.6-2.11*a,-14-16*a,2,-5+6*a)
 
 def court(f):
     firmament()
