@@ -1,0 +1,140 @@
+{
+  "episode": "ep11v3",
+  "renderer": "render11v3",
+  "mix": "mix11v3",
+  "checker": "check_ep11v3",
+  "routes": "check_routes11v3",
+  "contacts": [
+    0,
+    5,
+    12,
+    18,
+    23,
+    28,
+    33,
+    38,
+    42,
+    45,
+    50,
+    54,
+    59,
+    63,
+    67,
+    70,
+    75,
+    79,
+    82,
+    86,
+    90,
+    93,
+    97,
+    101,
+    104,
+    108,
+    112,
+    120,
+    127,
+    134,
+    142,
+    146,
+    150,
+    155,
+    160,
+    165,
+    170,
+    174,
+    179,
+    184,
+    188,
+    196,
+    203,
+    210,
+    217,
+    222,
+    230,
+    236,
+    241,
+    246,
+    251,
+    257,
+    262,
+    269,
+    275,
+    279,
+    283,
+    288,
+    294,
+    298,
+    303,
+    308,
+    316,
+    322,
+    328,
+    336
+  ],
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "arrival": {
+      "frames": [
+        0,
+        40
+      ],
+      "set": "stage"
+    },
+    "after_you": {
+      "frames": [
+        40,
+        78
+      ],
+      "set": "stage"
+    },
+    "threshold": {
+      "frames": [
+        78,
+        103
+      ],
+      "set": "stage"
+    },
+    "coronation": {
+      "frames": [
+        103,
+        148
+      ],
+      "set": "stage"
+    },
+    "salute": {
+      "frames": [
+        148,
+        194
+      ],
+      "set": "stage"
+    },
+    "pride": {
+      "frames": [
+        194,
+        239
+      ],
+      "set": "stage"
+    },
+    "procession": {
+      "frames": [
+        239,
+        278
+      ],
+      "set": "stage"
+    },
+    "bell": {
+      "frames": [
+        278,
+        340
+      ],
+      "set": "stage"
+    }
+  },
+  "cast_profile": "jax20_ai1"
+}

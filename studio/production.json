@@ -3856,6 +3856,35 @@
           "step": "preview",
           "previous": "d1a7e5c78ed84498f0df1d5833014774446932d6c850c5cc675081ac364e4845",
           "seal": "03cfa0227bd907692a62484164b6cb0ee06fc0f807a18c23bab32707b0512ef4"
+        },
+        {
+          "run": 52729727023,
+          "notes": "BUG_040 The unobstructed left palm meets the classroom floor after the green shoulder push. BUG_049 Ziggy turns the green Grade 6 marker to a red Grade 1 as Jax loses his entrance. BUG_050 Theo flips it back and raises an arm. Jax nods and turns for the doorway as Theo follows him. BUG_046 Theo's hand crosses the button edge at 279 and clears the green state. BUG_048 The two troublemakers now stand guard as the ranks bow around the red runner. BUG_053 The palm holds through landing, the crown follows the head and sleeves retain length through the salute. BUG_054 Head leads shoulders on the walking turn, alternating legs carry Jax toward the gate. BUG_055 The reverse clears the flanking guards and reveals the bow in depth. The amber portrait preserves the crown silhouette and the last crane opens the full aisle.\nRechecked the persistent sign through the salute, left camera clearance during the turn and the uninterrupted star field behind the bow. Reviewed the full 13 seconds with audio in four consecutive windows and 30 fps detail on the fall, reply, crossing and bow. The sign stays through the salute and clears the torso as Jax turns. The first impact, sign snap, opening gate hit and closing bass accent remain distinct. The short phone beat keeps the subscriber series format.",
+          "watched": true,
+          "listened": true,
+          "cues": "fb9088f1b1a66191d2c899167012be62b0f8c957bff7af326d5bbf60dbd77914",
+          "source": "7bf4fe2786dc19304db91b620dcb5acde090eb2ab4991443e9f5e7daf727295b",
+          "master": "a60df9a041517fbb2b53a61608645ed37960273e27e4ddaf25e539afd0bf8345",
+          "audio": "7eab99be27fa2620a824c81cf1d4159cd34d67577fbb4d98f6a443a728d49ca3",
+          "acting": {
+            "samples": 390,
+            "turn": 101.0,
+            "camera_arc": 20.97,
+            "mutual": 27,
+            "max_error": 2e-07
+          },
+          "step": "finish",
+          "previous": "f057c23e0eff573ea9ecd781bc05c56d984bceac0a83e2050157103fd447cc52",
+          "seal": "354f5f9975cbf3ecbe2e752c0c3af4707c2e13dd7a79cddf15a5d22c26e3f3a3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89dcc5983170d1a722c6276b2538e2060c8740b8/JAX-EP11-V2-Sixth-Grade-1080p.mp4",
+          "notes": "BUG_040 The unobstructed left palm meets the classroom floor after the green shoulder push. BUG_049 Ziggy turns the green Grade 6 marker to a red Grade 1 as Jax loses his entrance. BUG_050 Theo flips it back and raises an arm. Jax nods and turns for the doorway as Theo follows him. BUG_046 Theo's hand crosses the button edge at 279 and clears the green state. BUG_048 The two troublemakers now stand guard as the ranks bow around the red runner. BUG_053 The palm holds through landing, the crown follows the head and sleeves retain length through the salute. BUG_054 Head leads shoulders on the walking turn, alternating legs carry Jax toward the gate. BUG_055 The reverse clears the flanking guards and reveals the bow in depth. The amber portrait preserves the crown silhouette and the last crane opens the full aisle.\nRechecked the persistent sign through the salute, left camera clearance during the turn and the uninterrupted star field behind the bow. Register the crown and court. Keep the original school furniture away from the bracing hand.",
+          "usage": "53c5afc34d885a9dcb8fdbc82b066a4e4066845949442ae6396825736b1c80a5",
+          "assets": 11,
+          "step": "archive",
+          "previous": "4376e324456dd58a0ad4e8fbde9cefe7b0b8ab3a0ef9325daf702e97dd3ecc37",
+          "seal": "8a1847b893b5960f52ea1dac53dd6e503aa0343dde32055c7825966d512577d3"
         }
       ],
       "performance": 1,
@@ -3866,6 +3895,189 @@
           "old": "c9229d8999e097f8dc02de9ea32b5e17f5892a0451025147fccd940aad7c7f2c"
         }
       ]
+    },
+    {
+      "episode": "ep11v3",
+      "id": "75bcea7227d92983bd7b6802e09c06db",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "POV: You Just Made It to Sixth Grade",
+            "premise": "Jax reaches sixth grade. When a younger pupil salutes his paper crown, he imagines the school as a royal procession stretching across the stars.",
+            "seconds": 13,
+            "hook": "Mimi pushes Jax out of the sixth grade welcome shot at frame zero. He protects his paper crown as he falls.",
+            "beats": [
+              "0\u20131 Mimi pushes Jax off the class mark while a younger student records a sixth grade entrance. Jax lands and checks his paper crown.",
+              "1\u20131.6 Ziggy flips the Grade 6 sign to Grade 1 and points down at Jax. Mimi laughs. Jax looks down.",
+              "1.6\u20133 Theo, the pupil filming the welcome, shows Jax the real Grade 6 side again and salutes his paper crown. Jax catches the look, straightens, nods and turns for his entrance. Theo swings the camera around to follow him.",
+              "3\u20139 In Jax's imagination the classroom door splits open onto a star field. The crown turns gold. Two armored sentries flank him. A reverse angle shows the first ranks bowing on both sides of the runner. Jax raises his chin in a low shot. The two mockers now stand guard.",
+              "9\u201311.8 Theo sees his entrance on Jax's channel, recognizes his salute and chooses Subscribe to see the next school POV. The rising count match cuts to a field of gold lights.",
+              "11.8\u201313 A final pullback reveals the long red carpet and a sea of kneeling pupils. The arch itself is a huge golden VI."
+            ],
+            "ending": "The school becomes a royal court with Mimi and Ziggy guarding the boy they tried to demote.",
+            "difference": "Owner-directed sixth grade reference adaptation. Unlike EP01's apologetic bows the entire procession is an imagined response to seniority. No numerical target, visiting star, retry, recut, chalk illusion, family portrait or fan greeting.",
+            "cost": "School, space court and a real phone insert. Protect the grade, crown silhouette and reverse axis.",
+            "risk": "The court could look like an actual prize for subscriber growth.",
+            "test": "Read the sixth grade caption, reverse the classroom sign, repeat Theo's salute in the fantasy before any count.",
+            "fallback": "Hold the classroom salute longer and match it directly to a low shot of the crown.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "First day of sixth grade",
+                  "goal": "Make an entrance in his paper crown",
+                  "cue": "The push removes his place",
+                  "seen": 1,
+                  "response": "Protect the crown and then answer the salute",
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "Fellow pupil on the mark",
+                  "goal": "Take the entrance spot",
+                  "cue": "Jax at the mark",
+                  "seen": 1,
+                  "response": "She pushes him aside",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Standing by the class placard",
+                  "goal": "Make the new sixth grader look small",
+                  "cue": "Mimi takes his spot",
+                  "seen": 1,
+                  "response": "Reverses the grade as a joke",
+                  "acts": 2
+                },
+                "Theo": {
+                  "presence": "Filming the first day entrance",
+                  "goal": "Record the actual sixth grade welcome",
+                  "cue": "The placard is reversed",
+                  "seen": 2,
+                  "response": "Restores it, salutes and follows the entrance",
+                  "acts": 3
+                }
+              },
+              "relationship": "A younger pupil filming the first day wants a dignified welcome. The rivals want the spotlight.",
+              "cause": "A youngster treating Jax like the senior makes him feel like a king.",
+              "subscription": "Theo recognizes the filmed salute and wants more school POVs.",
+              "without_ending": "An accurate welcome still matters even without a channel.",
+              "push_by": "Mimi",
+              "bullying": {
+                "target": "The sixth grade entrance",
+                "intent": "Claim the welcome shot by embarrassing Jax",
+                "escalator": "Ziggy",
+                "tactic": "flips the Grade 6 sign to Grade 1",
+                "beat": 2,
+                "loss": "Jax is presented as the youngest pupil instead of the oldest.",
+                "exchange": "Theo restores the sign and salutes. Jax nods, and Theo follows his entrance."
+              }
+            }
+          },
+          {
+            "title": "When the Class Plays Your Video",
+            "premise": "A classmate brings back Jax's skipped paper plane tutorial to fix a nose dive. One successful flight gives Jax an imaginary royal flypast.",
+            "seconds": 16,
+            "hook": "At frame zero Ziggy pushes Jax away from the classroom computer as his bent-wing fix comes up. Jax misses a step and lands on the low bench, shielding his plane.",
+            "beats": [
+              "0\u20131.5 Ziggy pushes Jax off the controls to take the class plane challenge. His hand drives Jax's shoulder. A shoe misses, knees fold and Jax braces on the bench as his model lands in his lap. Ben, whose avatar is on the class computer, watches with a drooping plane.",
+              "1.5\u20133 Mimi skips Jax's wing fix to show Ziggy's distance record. She imitates a crash over Jax's lap. Ziggy laughs. Jax lowers his model. Ben's own plane dives straight into his desk.",
+              "3\u20136 Ben compares the crumpled plane nose with the skipped thumbnail, clicks back to Jax and looks over. Jax catches his eye, tilts his own wing tips up and waits. Ben copies the fold shown on the class screen, then launches.",
+              "6\u20138 The plane clears Ziggy's record marker. Ben grins, sees the next loop tutorial on Jax's channel and clicks Subscribe. Lower cursor and rings cut to the rising channel count. Jax follows the glider with his eyes.",
+              "8\u201313 The paper wing wipes across the lens. Its crease becomes a formation of gold jets flanking Jax above a red runway in space. Desk rows peel apart. Reverse past Jax's shoulder to the cheering class, cut low to his slow smirk, then race backwards under the flypast.",
+              "13\u201316 A paper tap on Jax's shoe cuts to class. Ziggy pulls down his own record marker and offers a fresh sheet. Mimi already has an entire ream ready. Jax looks from the stack to her face. His smirk vanishes."
+            ],
+            "ending": "The kid whose lesson was skipped now has a line of students. A ridiculous stack of homework breaks his royal composure.",
+            "difference": "Closest to EP06 in its paper craft spectacle. A student's repeatable success earns instruction requests. No perspective trick, family rescue, target count, celebrity choice, admission test, revised movie or parent portrait.",
+            "cost": "Moderate. Reuse classroom, channel UI and original cast. Match a clear wing silhouette across two scales and instance a small formation.",
+            "risk": "The successful flight might look like Jax's own throw.",
+            "test": "Read the failed flight, raised tips and second release from Ben's side of the same desk, with his sleeves visible and Jax still holding his plane.",
+            "fallback": "Hold both boys in profile through the launch. Move the wing wipe to after the result.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "His tutorial is playing at the class challenge.",
+                  "goal": "Show the fold that stops a dive.",
+                  "cue": "Ziggy drives him off the controls.",
+                  "seen": 1,
+                  "response": "He protects the model and later demonstrates again when Ben looks back.",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Holds the class distance record.",
+                  "goal": "Keep challengers watching his record.",
+                  "cue": "Jax's fix appears at the controls.",
+                  "seen": 1,
+                  "response": "He shoves Jax to claim the computer.",
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "Beside Ziggy at the class playlist.",
+                  "goal": "Keep Ziggy's record on display.",
+                  "cue": "Ziggy clears the controls.",
+                  "seen": 1,
+                  "response": "She skips the lesson and pantomimes its failure.",
+                  "acts": 2
+                },
+                "Ben": {
+                  "presence": "Testing a plane at his desk.",
+                  "goal": "Get his plane past the first desk.",
+                  "cue": "His plane nose dives after the fix is skipped.",
+                  "seen": 2,
+                  "response": "He replays the lesson, checks the fold with Jax and tries again.",
+                  "acts": 3
+                }
+              },
+              "relationship": "A fellow entrant needs Jax's help even though the record holder wants the lesson gone.",
+              "cause": "Ben restores the lesson. Jax models the fold for him and Ben beats the mark.",
+              "subscription": "Ben finds the next trick on the class computer after proving the first one works and subscribes from his own signed-in session. The moving tally starts with his tap and accelerates into the fantasy.",
+              "without_ending": "Ben wants a working plane and Jax can help him immediately.",
+              "push_by": "Ziggy",
+              "bullying": {
+                "target": "Jax's chance to teach the wing fix during the challenge",
+                "intent": "Keep the record safe by withholding the useful step",
+                "escalator": "Mimi",
+                "tactic": "skips Jax's wing fix to show Ziggy's distance record",
+                "beat": 2,
+                "loss": "His classmates miss the key step and see a mock crash instead.",
+                "exchange": "Ben reopens the video and seeks eye contact. Jax raises the tips. Ben adjusts his own plane only after seeing the angle."
+              }
+            }
+          }
+        ],
+        "recommend": 1,
+        "why": "Owner explicitly selected the uploaded sixth grade premise for the second film in place of the plane concept. The unused plane card is retained for comparison only."
+      },
+      "library": "85080765c0a60f3e455fea30dbf38165e0f3d1dedf0a8b79ccf589f24ab59b28",
+      "base": "e218018180e325fbd09de8e1d51dcd4aacaf812d",
+      "events": [
+        {
+          "choice": 1,
+          "owner_approved": true,
+          "reference": "Owner requested a natural, immediately understandable POV revision of the selected concept. Omit forced bullying and the entire channel promotion.",
+          "step": "ideas",
+          "previous": "3152a292efd6fa6f0c90839a5be5487f4b06226a7a1a104e9415c59305a854b1",
+          "seal": "45cd923473e1cd730766a92d2a282f444ee85b815dffa71111c5063bb3b31d04"
+        },
+        {
+          "plan": "ccde5d27748e27656439a8c70319b77fd37c741fd0e9b570ae839619bd57dc5d",
+          "critical": [
+            "arrival",
+            "after_you",
+            "threshold",
+            "coronation",
+            "salute",
+            "pride",
+            "procession",
+            "bell"
+          ],
+          "staging": "Theo steps aside and waits. Jax checks over his shoulder, returns the nod and enters. School bell ends his imagined pageant. See head, shoulder and hip order and the held invitation.",
+          "reuse": "JAX20 plus school room, classroom desks, sixth court and crown. Retest prior sign, sky and contact problems. No phone or channel UI.",
+          "step": "prepare",
+          "previous": "474ccdd469f64e37c2be396e6274a6c96a2da8c0b1bd3f7429e97de02f8f5bca",
+          "seal": "90be2c46c9d030b2eb5faa4a045b3f173d176417807f19b61ad0fad4027c12e0"
+        }
+      ],
+      "revision_of": "ep11v2",
+      "performance": 1,
+      "pov_treatment": "On his first day of sixth grade, Jax mistakes a friendly after-you gesture for royal treatment. The school bell brings him back to the doorway."
     }
   ]
 }

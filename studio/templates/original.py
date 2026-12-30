@@ -22,7 +22,14 @@ def compile_plan(brief, *, archived=False):
     beats=brief['shots']
     if not beats or beats[0].get('beat') not in ('hook','bullying'):
         raise ValueError('Missing opening beat')
-    if not archived and (beats[0]['beat'] != 'bullying' or 0 not in beats[0].get('contacts', [])):
+    pov=brief.get('format')=='school_pov'
+    if pov:
+        if goal is not None or 'click_frames' in brief or beats[0]['beat']!='hook' or 0 not in beats[0]['contacts']:
+            raise ValueError('Open the POV on the situation without a channel goal')
+        if any(s['beat'] in ('loading','reveal','bullying') or s.get('phone_taps') or
+               any('subscribe' in a or 'counter' in a for a in s['assets']) for s in beats):
+            raise ValueError('Unexpected subscriber or bullying beat in the school recut')
+    if not archived and not pov and (beats[0]['beat'] != 'bullying' or 0 not in beats[0].get('contacts', [])):
         raise ValueError('Open with physical bullying and declare shoulder or body contact at frame zero')
     cuts=[0]
     scenes={}
@@ -53,23 +60,26 @@ def compile_plan(brief, *, archived=False):
     if not archived:
         from prevention import review
         review(brief)
+    clock=dict(CUTS=cuts,END=cuts[-1])
     beats_by_name=[s['beat'] for s in beats]
-    if beats_by_name.count('loading')!=1 or beats_by_name.count('reveal')!=1:
-        raise ValueError('Include one loading and one reveal')
-    i=beats_by_name.index('loading')
-    load,reveal=cuts[i:i+2]
-    window=brief.get('click_frames',29)
-    if type(window) is not int or window not in (29,43):raise ValueError('Unsupported click window')
-    if beats_by_name.index('reveal')!=i+1 or reveal-load<=window:
-        raise ValueError('Loading must reach 99% before the click run, then cut to reveal')
-    scenes[beats[i]['name']]['overlay']={'subscribe':True}
+    if not pov:
+        if beats_by_name.count('loading')!=1 or beats_by_name.count('reveal')!=1:
+            raise ValueError('Include one loading and one reveal')
+        i=beats_by_name.index('loading')
+        load,reveal=cuts[i:i+2]
+        window=brief.get('click_frames',29)
+        if type(window) is not int or window not in (29,43):raise ValueError('Unsupported click window')
+        if beats_by_name.index('reveal')!=i+1 or reveal-load<=window:
+            raise ValueError('Loading must reach 99% before the click run, then cut to reveal')
+        scenes[beats[i]['name']]['overlay']={'subscribe':True}
+        clock.update(LOAD=load,CLICK=reveal-window,REVEAL=reveal)
     suffix=episode[2:]
     spec=dict(episode=episode,renderer='render'+suffix,mix='mix'+suffix,checker='check_'+episode,
               routes='check_routes'+suffix,contacts=sorted(set(contacts)),sets=brief['sets'],scenes=scenes)
     if not archived:
         spec['cast_profile']='jax20_ai1'
     return dict(status='draft',story=brief,spec=spec,cues=cues,usage=uses,
-                clock=dict(CUTS=cuts,END=cuts[-1],LOAD=load,CLICK=reveal-window,REVEAL=reveal))
+                clock=clock)
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)

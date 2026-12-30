@@ -8,7 +8,9 @@ The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude tho
 
 The owner selected idea 2 for [EP09 V2 · I Came to See You](studio/history/ep09_v2/) and requested public GitHub delivery. The owner identified stretching arms, weak body turns, frontal cameras and insufficient acting in the film. Preserve V2 for diagnosis.
 
-The owner commissioned [EP09 V3](studio/history/ep09_v3/) with the same selected screenplay and public GitHub delivery. The five gates now check rigid limbs, reciprocal acting, turns, footwork and motivated changes of viewpoint. Keep the EP02 fall and EP03 camera work as references. Apply [BUG_053 through BUG_055](studio/history/incidents/README.md) to future productions. V3 passed studio review and awaits owner review. No next episode is authorized.
+The owner commissioned [EP09 V3](studio/history/ep09_v3/) with the same selected screenplay and public GitHub delivery. The five gates now check rigid limbs, reciprocal acting, turns, footwork and motivated changes of viewpoint. Keep the EP02 fall and EP03 camera work as references. Apply [BUG_053 through BUG_055](studio/history/incidents/README.md) to future productions. V3 passed studio review and awaits owner review. EP09 V3 is still awaiting owner feedback.
+
+The owner selected [The Final Boss](studio/history/ep10_v2/) and directly requested [the sixth grade POV](studio/history/ep11_v2/) based on a supplied school meme. Both V2 films are delivered for review. This commission does not select the paper plane proposal or authorize a follow-up.
 
 ## Cut selection
 

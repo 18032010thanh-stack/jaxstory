@@ -6,6 +6,8 @@
 
 ## Current state
 
+[EP11 V2 · POV - You Just Made It to Sixth Grade](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89dcc5983170d1a722c6276b2538e2060c8740b8/JAX-EP11-V2-Sixth-Grade-1080p.mp4) · [Review](studio/history/ep11_v2/). Studio checks complete. Awaiting owner feedback.
+
 [EP10 V2 · The Final Boss](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f95b6e45b96d50e4400f7c8371e11b285600a7a6/JAX-EP10-V2-The-Final-Boss-1080p.mp4) · [Review](studio/history/ep10_v2/). Studio checks complete. Awaiting owner feedback.
 
 The owner rejected EP08–16 V1 after studio review. EP17–22 are on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. Keep the films and ledger as historical evidence. The five AI1 character designs and outfits are approved independently of the rejected cuts. Load the [current cast and static layouts](studio/library/jax20/README.md) for new work. See [current decisions](OWNER_DECISIONS.md) and [acting retests](studio/history/incidents/README.md).

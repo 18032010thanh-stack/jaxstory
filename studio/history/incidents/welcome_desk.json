@@ -1,0 +1,28 @@
+{
+  "episode": "EP11",
+  "source": "studio/episodes/ep11v2.py",
+  "cause": "The classroom desk cut off the catching hand during the first pass. Flat white behind the crown washed out its edge.",
+  "check": "Inspect shoulder, support and crown outline against the gate on a phone.",
+  "frames": [
+    17,
+    21,
+    23,
+    29,
+    195,
+    227
+  ],
+  "assets": [
+    "sixth_crown",
+    "sixth_court"
+  ],
+  "evidence": [
+    "ep11_v2/review.jpg",
+    "ep11_v2/README.md"
+  ],
+  "version": 2,
+  "id": "BUG_058",
+  "status": "resolved",
+  "fix": "Use the open school configuration with side camera, then an amber center and thin bright rim at the portal.",
+  "opened": "2026-12-30T10:24:35+00:00",
+  "closed": "2026-12-30T10:24:35+00:00"
+}

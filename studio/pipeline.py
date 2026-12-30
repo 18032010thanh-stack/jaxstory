@@ -247,6 +247,8 @@ def validate(state):
             fixed = revision_choice(state['runs'][:position], run['revision_of'], ep, run['proposal'])
             check('from_pair' not in run and (not events or events[0]['choice'] == fixed),
                   'A revision must keep the selected screenplay')
+        if 'pov_treatment' in run:
+            check('revision_of' in run and text(run['pov_treatment']), 'POV recuts need their approved source and treatment')
         if 'from_pair' in run:
             free = remaining_choice(state['runs'][:position], run['from_pair'], run['proposal'])
             check(not events or events[0]['choice'] == free, 'Cannot repeat the archived choice')
@@ -302,7 +304,7 @@ def record(state, step, data, waiver=None):
         data['waiver'] = waiver
     if step == 'finish' and not waiver and data.get('watched') and data.get('listened'):
         from prevention import performance_notes
-        performance_notes(data.get('notes'))
+        performance_notes(data.get('notes'), 'pov_treatment' in run)
     if step != 'archive':
         check(run['library'] == digest(library()), 'Only register assets after final review')
     event = dict(data, step=step, previous=digest(run))
@@ -328,8 +330,12 @@ def plan(run):
     else:
         from prevention import interaction
         interaction(brief)
-    check(brief['premise'] == chosen['premise'] and brief['episode'] == ep == spec['episode'],
+    pov = 'pov_treatment' in run
+    check(pov == (brief.get('format')=='school_pov'), 'Format differs from the recorded instruction')
+    check(brief['premise'] == run.get('pov_treatment', chosen['premise']) and brief['episode'] == ep == spec['episode'],
           'Brief must match the approved premise and episode')
+    if pov:
+        check(all('overlay' not in s for s in spec['scenes'].values()), 'No prompt in a POV recut')
     check(brief.get('click_frames', 29) == 29, 'Keep the rapid mouse action')
     check(all((STUDIO/'episodes'/f'{ep}{suffix}').is_file() for suffix in ('.py','_clock.py','.json'))
           and (STUDIO/(spec['renderer']+'.py')).is_file(), 'Missing episode files or renderer')
@@ -454,12 +460,15 @@ def preview(run, ids, notes, waived=False):
     return result
 
 
-def sound(report, ep):
+def sound(report, ep, *, pov=False):
     check(report['music_start_frame'] == 0 and report['music_speed'] == .82
           and report['original_pitch'] is False, 'Music settings differ')
     cues = report['cues']
     clicks = [c for c in cues if c['clip'] == 'click_run']
-    check(len(clicks) == 1 and clicks[0]['speed'] == 1.5, 'Verify the single fast mouse take')
+    if pov:
+        check(not clicks and cues, 'School POV requires original action cues without mouse audio')
+    else:
+        check(len(clicks) == 1 and clicks[0]['speed'] == 1.5, 'Verify the single fast mouse take')
     effects = [c for c in cues if c['track'] == 'effects' and c['clip'] != 'click_run']
     check(all(c.get('source_episode') == ep for c in effects),
           'Identify fresh action effects with source_episode. Check actual provenance before listening.')
@@ -478,7 +487,7 @@ def finish(state, number, notes, watched, listened):
         check(report['gate'] == digest(run) and report['source'] == fingerprint()
               and report['mode'] != 'preview', 'Different master or stale inputs')
         results = postflight.validate(folder, run['episode'])
-        cues = sound(read(folder/'audio.json'), run['episode'])
+        cues = sound(read(folder/'audio.json'), run['episode'], pov='pov_treatment' in run)
         audit = {}
         if run.get('performance'):
             draft,spec = plan(run)
@@ -586,6 +595,7 @@ def cli():
     new.add_argument('proposal', type=Path)
     new.add_argument('--from-pair',help='Archived pair explicitly commissioned for its other idea')
     new.add_argument('--revision-of',help='Explicit commission to redirect the exact selected script')
+    new.add_argument('--pov-treatment',help='Explicit owner direction for a school POV recut of an existing selection')
     new.add_argument('--replace',action='store_true',help='Replace an unapproved pair on request')
     request = cmds.add_parser('challenge')
     request.add_argument('--choice', type=int, default=0)
@@ -627,6 +637,9 @@ def cli():
             state['runs'].pop()
         begin(state, args.episode, read(args.proposal), args.from_pair, args.revision_of)
         state['runs'][-1]['performance'] = 1
+        if args.pov_treatment is not None:
+            check(args.revision_of and text(args.pov_treatment), 'Supply the original cut and updated treatment')
+            state['runs'][-1]['pov_treatment'] = args.pov_treatment
     else:
         run = active(state)
         events = run['events']

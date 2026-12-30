@@ -6,13 +6,14 @@ import numpy as np
 import soundfile as sf
 from library.audio import stems,S
 
-def mix(ep,clock,edits,envelope):
+def mix(ep,clock,edits,envelope,*,pov=False):
     bed,bank=stems()
     step=S//30
     n=step*clock.END
     cues=[]
     buses={k:np.zeros((n,2)) for k in ('effects','reactions')}
-    for f,clip,db,pan,duration,offset,rate in edits+[(clock.CLICK,'click_run',-14,0,29,0,1.5)]:
+    prompt=[] if pov else [(clock.CLICK,'click_run',-14,0,29,0,1.5)]
+    for f,clip,db,pan,duration,offset,rate in edits+prompt:
         start=f*step
         clip_path=Path('studio/foley')/ep/(clip+'.wav')
         source={}
@@ -26,7 +27,7 @@ def mix(ep,clock,edits,envelope):
         if data.ndim>1:data=data.mean(axis=1)
         data=data[int(sr*offset):]
         x=np.interp(np.arange(0,len(data),rate*sr/S),np.arange(len(data)),data)
-        size=min(duration*step,(clock.CLICK*step if f<clock.CLICK else n)-start)
+        size=min(duration*step,(clock.CLICK*step if not pov and f<clock.CLICK else n)-start)
         if clip=='click_run':assert size>=len(x)
         x=x[:size].copy()
         assert len(x)>64 and np.max(abs(x))>1e-5,(clip,offset)

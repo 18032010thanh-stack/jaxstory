@@ -65,12 +65,22 @@ def interaction(brief):
             frames[shot['name'], offset] = start + offset
         start += shot['duration_frames']
     times = {}
-    for key in ('imbalance', 'landing', 'settle', 'sabotage', 'cue', 'reply', 'adjustment'):
+    pov = brief.get('format') == 'school_pov'
+    keys = ('cue', 'reply', 'adjustment')
+    for key in (('setup', *keys, 'payoff') if pov else ('imbalance', 'landing', 'settle', 'sabotage', *keys)):
         point = points.get(key)
         if not (isinstance(point, list) and len(point) == 2 and isinstance(point[0], str)
                 and type(point[1]) is int and tuple(point) in frames):
             raise ValueError(key+' needs a shot name and declared local contact frame')
         names[key], times[key] = point[0], frames[tuple(point)]
+    if pov:
+        order = [times[k] for k in ('setup', *keys, 'payoff')]
+        if order[0] != 0 or any(a >= b for a,b in zip(order, order[1:])):
+            raise ValueError('POV needs setup, cue, reply, adjustment and payoff in order')
+        for code,key in [('BUG_050','reply'), ('BUG_048','payoff')]:
+            if brief['prevention'].get(code,{}).get('shot') != names[key]:
+                raise ValueError(code+' must cover '+key)
+        return set(names.values())
     if not (names['landing'] == first and 0 < times['imbalance'] < times['landing'] < times['settle']):
         raise ValueError('Keep contact, imbalance and landing in one shot, then show weight settling')
     if times['sabotage'] <= 0 or not times['cue'] < times['reply'] < times['adjustment']:
@@ -81,10 +91,10 @@ def interaction(brief):
     return set(names.values())
 
 
-def performance_notes(notes):
+def performance_notes(notes, pov=False):
     """Require separate human findings at normal speed. Text cannot judge acting."""
     findings = set()
-    for code in ('BUG_049', 'BUG_050'):
+    for code in (('BUG_048','BUG_050') if pov else ('BUG_049', 'BUG_050')):
         match = re.search(r'\b'+code+r'\b(.*?)(?=\bBUG_\d+\b|$)', notes or '', re.S)
         finding = ' '.join(re.findall(r'\w+', match[1].casefold())) if match else ''
         if not finding or finding in findings:
