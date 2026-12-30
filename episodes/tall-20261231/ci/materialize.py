@@ -1,13 +1,19 @@
 """Ephemeral reconstruction from already-authorized, publicly hosted fixed project inputs only.
 No private URL, uploaded reference, credential, or user file enters this recipe. Never upload native intermediates."""
-import hashlib,io,json,os,shutil,subprocess,sys,tarfile,urllib.request,zipfile
+import hashlib,io,json,os,shutil,subprocess,sys,tarfile,time,urllib.request,zipfile
 from pathlib import Path
 ROOT=Path(os.environ['EP_ROOT']);C=Path(os.environ['JAX_COMMON']);N=C/'native_cast';D=ROOT/'native';N.mkdir(parents=True,exist_ok=True);D.mkdir(parents=True,exist_ok=True)
 base='https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/80a4d152e7f34c38513b5b0d8279552b41dc468f/'
 cast='https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/528cd2dfec61b8ef20bd9cd8731ceacacb4be310/production-assets/source/'
 town='https://raw.githubusercontent.com/decadentnz03-svg/ro/ece786593e9c23d2058b876886e3035637c97817/maps/T1-original/'
 def get(url,out,sha):
- out.parent.mkdir(exist_ok=True,parents=True); data=urllib.request.urlopen(url,timeout=180).read();assert hashlib.sha256(data).hexdigest()==sha, out.name;out.write_bytes(data);return out
+ out.parent.mkdir(exist_ok=True,parents=True)
+ for i in range(3):
+  try:
+   data=urllib.request.urlopen(url,timeout=150).read();assert hashlib.sha256(data).hexdigest()==sha,out.name;out.write_bytes(data);return out
+  except Exception:
+   if i==2:raise
+   time.sleep(2**i)
 get(cast+'pick-dad/cast/registry.json',N/'docs/PickDad-registry.json','c3cef01de313ae045131da4246e26e35f39bd80f0790870408509f3663c84830')
 get(cast+'pick-dad/scripts/relink_project_misc.py',N/'relink_project_misc.py','8608a51e7b2a04505cf138ea9d3c640853940130de1e4d5aaae8fc221e366b28')
 get(cast+'slipper-s04-o/payload/assets/special/phone/smallbigsquare-phone.glb',D/'licensed-phone.glb','868e2d7b191defae7b7c8e2908d3cd41d1c7be1a940945737010590e89b35e90')

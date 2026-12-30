@@ -1,7 +1,7 @@
 # Episode-only storyboard sets & practical props. All angles in one logical scene share these objects.
 from episode import *
 import struct
-def school(p):
+def school(p,open_window=False):
  root=emp('School, Gym and class / one continuous world',p)
  # No front panel across the scene opening: ceiling and windows line up across exterior/interior cuts.
  w,d,h=15,8,5.3
@@ -14,6 +14,10 @@ def school(p):
  for i in range(7):
   x=-6.13+i*2.03
   for z in [1.50,3.69]:
+   if open_window and i==2 and z>3:
+    for dx in [-.81,.81]:cube('Open casement jamb',(x+dx,-4.08,z),(.11,.18,1.14),'f5ddb2',root)
+    for dz in [-.54,.54]:cube('Open casement rail',(x,-4.08,z+dz),(1.7,.18,.10),'f5ddb2',root)
+    continue
    cube('Stone window surround',(x,-4.08,z),(1.65,.18,1.14),'f5ddb2',root,.03)
    cube('Blue classroom glazing',(x,-4.191,z),(1.47,.08,.97),'5799b3',root,.022)
    cube('Window middle rail',(x,-4.246,z),(1.47,.02,.033),'c6dde0',root)
@@ -133,3 +137,10 @@ def track_motion(marker,lo,hi,focus,offset,lens=None):
   S.frame_set(f);b.context.view_layer.update();u=(f-lo)/max(1,hi-lo);aim=V(focus(f,u));off=V(offset(f,u) if callable(offset) else offset);location=aim+off
   pos(cam,(f-1)/60,location,'LINEAR');key(cam,(f-1)/60,'rotation_euler',(aim-location).to_track_quat('-Z','Y').to_euler(),'LINEAR')
   if lens:cam.data.lens=lens;cam.data.keyframe_insert('lens',frame=f)
+def torus_prop(n,center,r,thick,finish,pa=None):
+ vs=[];fs=[];A=30;B=8
+ for i in range(A):
+  phi=2*pi*i/A
+  for j in range(B):
+   eta=2*pi*j/B;rad=r+thick*cos(eta);vs.append((rad*cos(phi),rad*sin(phi),thick*sin(eta)));fs.append((i*B+j,((i+1)%A)*B+j,((i+1)%A)*B+(j+1)%B,i*B+(j+1)%B))
+ return obj(n,geom(n,vs,fs,finish),center,pa)
