@@ -30,3 +30,7 @@ This is a scene-level **internal visual/physical QA** record, not an owner accep
 | Voice | 1–6 | 0–2280 | 38.017 s | source analysis only | NOT IN CURRENT PRODUCTION: no new render or scene pass. |
 
 Later scenes beyond the currently listed opening/active range remain source-planned or unverified. A completed scene revision may be reopened for a concrete defect or owner-directed correction. Silence in these review videos is intentional; audio performance and final episode exports remain separate unverified tasks.
+
+## Assembled episode picture review
+
+- **Pick Dad:** all seven scene revisions above independently passed; current whole-picture native assembly independently verified, 2,268 exact native frames at 60 fps, 37.800 s. All 2,268 decoded actual frames are identical to the ordered locked scene sequence, exact chronological PTS and all six adjacent scene joins checked. **Picture-only internal PASS**. No audio track; owner acceptance, 1080×1920/30 fps export and audio are separate tasks.

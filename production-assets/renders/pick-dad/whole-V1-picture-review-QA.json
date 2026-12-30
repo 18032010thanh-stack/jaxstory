@@ -1,0 +1,134 @@
+{
+  "status": "whole V1 picture-only review (not audio, resolution final, or owner approval)",
+  "ranges": [
+    [
+      0,
+      226
+    ],
+    [
+      227,
+      461
+    ],
+    [
+      462,
+      763
+    ],
+    [
+      764,
+      1179
+    ],
+    [
+      1180,
+      1486
+    ],
+    [
+      1487,
+      1789
+    ],
+    [
+      1790,
+      2267
+    ]
+  ],
+  "actual_native_count": 2268,
+  "source_duration": 37.8,
+  "actual_fps": 60,
+  "clip_count": 7,
+  "stream_copy_exact": true,
+  "exact_pts_native": true,
+  "source_components": [
+    {
+      "file": "S01_E4_SON_ACTUAL_F0000-0226_SILENT.mp4",
+      "frames": 227,
+      "sha256": "b35d8f7454613a8b76e4e48cb6d9bbbd17d48115dda6270d391930c67f445ef6",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "227"
+      }
+    },
+    {
+      "file": "S02_E4_SON_ACTUAL_F0227-0461_SILENT.mp4",
+      "frames": 235,
+      "sha256": "5123a3bac16cc6e9076a0612d4e34002b97adc28ba259bb0bb9603568e97e522",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "235"
+      }
+    },
+    {
+      "file": "S03_E4_SON_ACTUAL_F0462-0763_SILENT.mp4",
+      "frames": 302,
+      "sha256": "5e7e379475ad5c2fd1241e123418ecb861327c1be2b194079cc829ff10c37cf3",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "302"
+      }
+    },
+    {
+      "file": "S04_E4_SON_ACTUAL_F0764-1179_SILENT.mp4",
+      "frames": 416,
+      "sha256": "64805ae19adee04d37f43491445fdc4028e729ce50e94cdd12fec6129220e5ed",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "416"
+      }
+    },
+    {
+      "file": "S05_E4_SON_ACTUAL_F1180-1486_SILENT.mp4",
+      "frames": 307,
+      "sha256": "ae8fdf04b90575104d10602739f7bf0c955c0bcf7b5c3ba0c2e52f7bd257387c",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "307"
+      }
+    },
+    {
+      "file": "S06_E4_SON_ACTUAL_F1487-1789_SILENT.mp4",
+      "frames": 303,
+      "sha256": "b1efc0981dc180da0ce567ef7815c47db83fe96443117cabc6d857b2f2d4fca8",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "303"
+      }
+    },
+    {
+      "file": "S07_E4_SON_R2_ACTUAL_F1790-2267_SILENT.mp4",
+      "frames": 478,
+      "sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/60000",
+        "nb_frames": "478"
+      }
+    }
+  ],
+  "actual_sha256": "023aa826767f4ab162e16966d7f999d166681fb9839a892d3db1cdc72fb9b8f5",
+  "independent_native_picture_check": "All 2268 decoded frame MD5s exactly equal ordered approved scene pixels, independent exact 6 scene joints, no audio. This is not final or 1080/30."
+}

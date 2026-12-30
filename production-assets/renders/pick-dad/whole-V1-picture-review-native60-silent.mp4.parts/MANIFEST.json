@@ -1,0 +1,33 @@
+{
+  "format": "ordered concatenation; exact independently verified native picture-only review",
+  "output": "whole-V1-picture-review-native60-silent.mp4",
+  "bytes": 18919152,
+  "sha256": "023aa826767f4ab162e16966d7f999d166681fb9839a892d3db1cdc72fb9b8f5",
+  "parts": [
+    {
+      "path": "part01",
+      "bytes": 3900000,
+      "sha256": "1b4f278c0e15147a88f0bb53ef339497e29a932a066f3e643d34eaebfad00dc2"
+    },
+    {
+      "path": "part02",
+      "bytes": 3900000,
+      "sha256": "288c39b52ca3199fa151a270facf2f0a5b43acdf1942c026fd1e38441779eb3b"
+    },
+    {
+      "path": "part03",
+      "bytes": 3900000,
+      "sha256": "d6cba49122aa0dcadfa90e2cef4ee4c863a644536910c1b6c69c3f7a57ee6e62"
+    },
+    {
+      "path": "part04",
+      "bytes": 3900000,
+      "sha256": "9ac0d60da0f244c25a473030d833dcabe8d3d63fb9decac707822f30fe3d4380"
+    },
+    {
+      "path": "part05",
+      "bytes": 3319152,
+      "sha256": "c4f8cbce05da4686c87608be85cfacb53e0b44c983c186344b054c7179e714cb"
+    }
+  ]
+}

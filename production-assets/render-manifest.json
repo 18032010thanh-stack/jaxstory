@@ -130,6 +130,11 @@
       "sha": "ea49d57f021e1ab86f81630bd4ac5dc0d5fd1821",
       "sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa",
       "bytes": 2804617
+    },
+    "renders/pick-dad/whole-V1-picture-review-proxy-silent.mp4": {
+      "sha": "90a29f5739c00a8c3784e50db2cc81325ace75b0",
+      "sha256": "cb3d6f21d62d88fa78e41e1abe4304e7ebfaa0e8a111088a63f56ac5c6eab447",
+      "bytes": 2124122
     }
   },
   "transported_render": {
@@ -150,6 +155,12 @@
       "bytes": 11924050,
       "parts_manifest": "renders/slipper/scene06-G-silent.mp4.parts/MANIFEST.json",
       "proxy": "renders/slipper/scene06-G-review-proxy-silent.mp4"
+    },
+    "renders/pick-dad/whole-V1-picture-review-native60-silent.mp4": {
+      "sha256": "023aa826767f4ab162e16966d7f999d166681fb9839a892d3db1cdc72fb9b8f5",
+      "bytes": 18919152,
+      "parts_manifest": "renders/pick-dad/whole-V1-picture-review-native60-silent.mp4.parts/MANIFEST.json",
+      "proxy": "renders/pick-dad/whole-V1-picture-review-proxy-silent.mp4"
     }
   },
   "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final."
