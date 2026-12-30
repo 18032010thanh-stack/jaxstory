@@ -109,16 +109,17 @@ def preview_budget(plan, focus):
 def brief(data, pipeline, series, active, focus):
     plan = pipeline.compile_plan(data)
     clock = plan["clock"]
-    if clock["REVEAL"] - clock["CLICK"] != series["click"]["frames"]:
+    pov = data.get("format")=="school_pov"
+    if not pov and clock["REVEAL"] - clock["CLICK"] != series["click"]["frames"]:
         raise ValueError("Use the current click length for new work")
     if active and active["episode"] == data["episode"] and active["events"]:
         choice = active["events"][0]["choice"]
-        if data["premise"] != active["proposal"]["ideas"][choice - 1]["premise"]:
+        if data["premise"] != active.get("pov_treatment", active["proposal"]["ideas"][choice - 1]["premise"]):
             raise ValueError("Premise differs from the recorded choice")
     else:
         print("Standalone draft only. No matching active selection.")
     print(f"\n{data['episode']} · {clock['END']} frames · {clock['END']/30:.2f}s")
-    print("Load / click / reveal", clock["LOAD"], clock["CLICK"], clock["REVEAL"])
+    if not pov: print("Load / click / reveal", clock["LOAD"], clock["CLICK"], clock["REVEAL"])
     preview_budget(plan, focus)
     print("Inspect adjacent pictures at each cut and the listed contact windows (inclusive).")
     for shot, start, stop in zip(data["shots"], clock["CUTS"], clock["CUTS"][1:]):
@@ -135,6 +136,9 @@ def brief(data, pipeline, series, active, focus):
     print("Required interaction shots", sorted(interaction(data)))
     for code, (shot, test) in review(data).items():
         print(code, shot, "—", test)
+    if pov:
+        print("Review the setup, motivation, response, physical payoff and clean audio without a channel prompt.")
+        return
     print("Check the fall, support, deliberate sabotage, mockery and loss. Who changes their action in response?")
     print("Review usable sets, messages inside devices, EP02 stats, voluntary taps and a physical payoff.")
     print("Check actual Actions frames, contact timing, sound and counter progression in the film.")

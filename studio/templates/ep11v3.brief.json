@@ -1,0 +1,297 @@
+{
+  "episode": "ep11v3",
+  "format": "school_pov",
+  "premise": "On his first day of sixth grade, Jax mistakes a friendly after-you gesture for royal treatment. The school bell brings him back to the doorway.",
+  "shots": [
+    {
+      "name": "arrival",
+      "duration_frames": 40,
+      "action": "Jax walks toward the Grade 6 threshold. Theo sees him, looks up and steps out of his path.",
+      "camera": "Travel beside the class line, leave the doorway visible.",
+      "sound": "Two close steps and a shoe squeal",
+      "assets": [
+        "jax",
+        "classroom",
+        "theo",
+        "jax20_mimi",
+        "jax20_ziggy"
+      ],
+      "set": "stage",
+      "contacts": [
+        0,
+        5,
+        12,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "beat": "hook"
+    },
+    {
+      "name": "after_you",
+      "duration_frames": 38,
+      "action": "Theo offers the empty path. Jax checks over his shoulder, then catches the nod meant for him.",
+      "camera": "Cut on the look, settle into a shared profile.",
+      "sound": "Soft breath and cloth",
+      "assets": [
+        "jax",
+        "classroom",
+        "theo",
+        "jax20_mimi",
+        "jax20_ziggy"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        5,
+        10,
+        14,
+        19,
+        23,
+        27,
+        30,
+        35
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "threshold",
+      "duration_frames": 25,
+      "action": "Jax pivots away from Theo and walks between the two pupils. His chin starts to rise.",
+      "camera": "Arc behind Jax and follow his foot.",
+      "sound": "Sole and swelling air",
+      "assets": [
+        "jax",
+        "classroom",
+        "theo",
+        "jax20_mimi",
+        "jax20_ziggy"
+      ],
+      "set": "stage",
+      "contacts": [
+        1,
+        4,
+        8,
+        12,
+        15,
+        19,
+        23
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "coronation",
+      "duration_frames": 45,
+      "action": "A footfall turns the doorway into a golden portal. The same students flank Jax.",
+      "camera": "Low tilted approach that levels out.",
+      "sound": "Deep entrance and brass resonance",
+      "assets": [
+        "jax",
+        "sixth_court",
+        "sixth_crown",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "theo",
+        "ben",
+        "jax20_lead_m",
+        "jax20_lead_f"
+      ],
+      "set": "stage",
+      "contacts": [
+        1,
+        5,
+        9,
+        17,
+        24,
+        31,
+        39,
+        43
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "salute",
+      "duration_frames": 46,
+      "action": "Theo leads the bow. Neighbors notice each other and follow in sequence.",
+      "camera": "Reverse the camera to see the aisle from Jax.",
+      "sound": "Cloth rustles follow the rows",
+      "assets": [
+        "jax",
+        "sixth_court",
+        "sixth_crown",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "theo",
+        "ben",
+        "jax20_lead_m",
+        "jax20_lead_f"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        26,
+        31,
+        36,
+        40
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "pride",
+      "duration_frames": 45,
+      "action": "Jax takes in both sides, lifts one eyebrow and fails to suppress a smile.",
+      "camera": "Low angle move up to his face.",
+      "sound": "A bright glint and a restrained laugh",
+      "assets": [
+        "jax",
+        "sixth_crown",
+        "sixth_court"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        9,
+        16,
+        23,
+        28,
+        36,
+        42
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "procession",
+      "duration_frames": 39,
+      "action": "The sentries present arms and the carpet extends between the bowing rows.",
+      "camera": "Pull back below the arch, keep the crown centered.",
+      "sound": "Two distinct metal beats and the bell begins",
+      "assets": [
+        "jax",
+        "sixth_court",
+        "sixth_crown",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "theo",
+        "ben",
+        "jax20_lead_m",
+        "jax20_lead_f"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        7,
+        12,
+        18,
+        23,
+        30,
+        36
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "bell",
+      "duration_frames": 62,
+      "action": "The bell breaks the fantasy. Jax is in the same ordinary doorway. Theo is still waiting. Jax ducks sheepishly, hurries through and Theo follows.",
+      "camera": "Match the chin then cut wide to the queue moving again.",
+      "sound": "School bell, startled breath, quick running steps and giggle",
+      "assets": [
+        "jax",
+        "classroom",
+        "theo",
+        "jax20_mimi",
+        "jax20_ziggy"
+      ],
+      "set": "stage",
+      "contacts": [
+        1,
+        5,
+        10,
+        16,
+        20,
+        25,
+        30,
+        38,
+        44,
+        50,
+        58
+      ],
+      "beat": "action"
+    }
+  ],
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "interaction": {
+    "setup": [
+      "arrival",
+      0
+    ],
+    "cue": [
+      "arrival",
+      28
+    ],
+    "reply": [
+      "after_you",
+      14
+    ],
+    "adjustment": [
+      "after_you",
+      30
+    ],
+    "payoff": [
+      "bell",
+      44
+    ]
+  },
+  "performance": {
+    "traveler": "j",
+    "partner": "n",
+    "walk": [
+      "threshold"
+    ],
+    "turn": [
+      "threshold"
+    ],
+    "pair": [
+      "after_you"
+    ],
+    "camera": [
+      "salute"
+    ]
+  },
+  "prevention": {
+    "BUG_040": {
+      "shot": "arrival",
+      "test": "Read the setting and the direction of attention in the first beat."
+    },
+    "BUG_048": {
+      "shot": "bell",
+      "test": "The bell breaks the fantasy. Jax is in the same ordinary doorway. Theo is still waiting. Jax ducks sheepishly, hurries through and Theo follows."
+    },
+    "BUG_050": {
+      "shot": "after_you",
+      "test": "Theo offers the empty path. Jax checks over his shoulder, then catches the nod meant for him."
+    },
+    "BUG_053": {
+      "shot": "threshold",
+      "test": "Track shoulder connections and foot contacts through each transfer."
+    },
+    "BUG_054": {
+      "shot": "threshold",
+      "test": "Check planted weight, eye lead and changing torso direction."
+    },
+    "BUG_055": {
+      "shot": "salute",
+      "test": "Inspect the reverse path and foreground clearance."
+    }
+  }
+}
