@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "package": "teacher-audio-original",
+  "scope": "original score and causal Foley technical source; no final audio listening/owner/video approval",
+  "native_count": 2359,
+  "native_rate": 60,
+  "final_even_picture_count": 1180,
+  "final_fps": 30,
+  "duration_s": 39.333333333333336,
+  "exact_pcm_samples_per_channel": 1888000,
+  "sample_rate": 48000,
+  "master_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+  "technical_loudness": {
+    "integrated_LUFS": -16.87,
+    "true_peak_dBTP": -1.94,
+    "LRA_LU": 5.0,
+    "threshold_LUFS": -27.06
+  },
+  "source_clock_exact_cues": 59,
+  "all_four_WAVs_full_decode_and_fresh_byte_exact": true,
+  "transport_restore_all_four_WAVs_SHA_exact": true,
+  "AAC_test_correlation": 0.9994832955120513,
+  "perceptual_audio_listening_verified": false,
+  "file_count_excluding_manifest": 15,
+  "bytes_excluding_manifest": 13164094,
+  "max_file_bytes": 3900000,
+  "transport_manifest_sha256": "e570f4ade277f61331996fe30e7b5545aa3cb7b36d171ff3e4ed809c5b329f67",
+  "files": [
+    {
+      "path": "CREDITS.md",
+      "bytes": 695,
+      "sha256": "e2326053b7e651514ab60c77e06c12bde91868ab8c3ce5c1e311709a3e4f586d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4122,
+      "sha256": "4da8c72c6efee0c9138306774dec78aa2dad7dbb4fca6a6548ca2d70f1445899"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 2301,
+      "sha256": "e570f4ade277f61331996fe30e7b5545aa3cb7b36d171ff3e4ed809c5b329f67"
+    },
+    {
+      "path": "audio_original_manifest.json",
+      "bytes": 45522,
+      "sha256": "9d991c95dea35010ff9c2f02525416c62a5537af1f661ab767ddf85a5eca8ff8"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "b81bbb85710689d08f61898f68f5470df1e978f984c3cc73a17fdcf564da4b7f"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "6ff154c0e642ea7eb56b9d25c475b8be4f1cbeee5e783c1ce17124b1067076f0"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "d5b520bcbb9c634ab100bb5b3de5c3fc147fbd820619ee1984f71f6abd1cb68b"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part04",
+      "bytes": 1347383,
+      "sha256": "3015f058c157feced12084a019cd348c5e2097f86263163c69f15117f151c618"
+    },
+    {
+      "path": "proof/aac_exact_clock_QA.json",
+      "bytes": 769,
+      "sha256": "b3f59698797e0d11ce7715820e1886340c93c96709a4230736a5bc5c82a8546e"
+    },
+    {
+      "path": "proof/audio_cue_picture_evidence.json",
+      "bytes": 7353,
+      "sha256": "50b18a7ae46b63d879b106cf31455d2a15241b10236cfb8fe8ba7d55b295a477"
+    },
+    {
+      "path": "proof/audio_master_signal_QA.json",
+      "bytes": 24514,
+      "sha256": "7878c31eb318292c867e55e1d96ac51d6aea8173a21320c2483bcc3ac5cc31c2"
+    },
+    {
+      "path": "proof/audio_reproducibility_receipt.json",
+      "bytes": 1893,
+      "sha256": "9ec4d5ba97581fea9fb3e24fb3538d186362d8baf08c5bc2dbe09354aa4dbab1"
+    },
+    {
+      "path": "scripts/create_teacher_score_foley.py",
+      "bytes": 20066,
+      "sha256": "45ca2b5752f8fcf7f8eb72a81254be8f6ce0f4631f2ddb371157298a3fb68e97"
+    },
+    {
+      "path": "scripts/master_teacher_audio.py",
+      "bytes": 6302,
+      "sha256": "bfa599c48f39e28c1cfcd7b7f9f18fcc19fbc5ff0bddd0c46de9c36e5cfed4dc"
+    },
+    {
+      "path": "scripts/restore_transport.py",
+      "bytes": 3174,
+      "sha256": "7ba30f6a6304bcc4dfacf71f717373243b21898d276081f4bdaa298a9b0ccd2a"
+    }
+  ]
+}

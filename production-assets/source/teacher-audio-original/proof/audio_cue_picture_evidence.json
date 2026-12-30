@@ -1,0 +1,273 @@
+{
+  "native_picture_clock": {
+    "count": 2359,
+    "fps": 60,
+    "range": [
+      0,
+      2358
+    ]
+  },
+  "final_even_clock": {
+    "count": 1180,
+    "fps": 30,
+    "duration_rational": "1180/30=39.3333333333...",
+    "audio_samples": 1888000,
+    "sample_rate": 48000
+  },
+  "actual_current_scene_fingerprints": [
+    {
+      "scene": 1,
+      "revision": 4,
+      "native_range": [
+        0,
+        239
+      ],
+      "accepted_actual_silent_sha256": "5946edf64e80cb6f0abf4626569c8c94fc4b58cee0c3ce8c340402f99d514f55"
+    },
+    {
+      "scene": 2,
+      "revision": 8,
+      "native_range": [
+        240,
+        399
+      ],
+      "accepted_actual_silent_sha256": "c1c54f6a52dc9c32bfeea9541a192b04c994593d6a83131030be7b021bf4d632"
+    },
+    {
+      "scene": 3,
+      "revision": 9,
+      "native_range": [
+        400,
+        577
+      ],
+      "accepted_actual_silent_sha256": "7b90e533cd41bd685e497081988d31c4bec0fccb8ca3e9d62588e767bc846de8"
+    },
+    {
+      "scene": 4,
+      "revision": 4,
+      "native_range": [
+        578,
+        780
+      ],
+      "accepted_actual_silent_sha256": "991f27e9827efcf62a6f1a8c2afc3371bdb6d6bc28f9d0f25b51f2d0c5bcdf3c"
+    },
+    {
+      "scene": 5,
+      "revision": 5,
+      "native_range": [
+        781,
+        1102
+      ],
+      "accepted_actual_silent_sha256": "9c72e1a32dde402a21831792bde331df4e98fe7a98a51e6f7d75d25ef72e2ac1"
+    },
+    {
+      "scene": 6,
+      "revision": 6,
+      "native_range": [
+        1103,
+        1242
+      ],
+      "accepted_actual_silent_sha256": "1b82c5adc3f9b79336e97debc43d479a609b0b8ef33db10ff7daf8b81c402af0"
+    },
+    {
+      "scene": 7,
+      "revision": 4,
+      "native_range": [
+        1243,
+        1517
+      ],
+      "accepted_actual_silent_sha256": "e103a8da32a3caf4658c215c3ed04c9a6b79ec15ace8b20b4199165a1044ef4f"
+    },
+    {
+      "scene": 8,
+      "revision": 2,
+      "native_range": [
+        1518,
+        1681
+      ],
+      "accepted_actual_silent_sha256": "0793ec473a1c55dda0d44d7467f4af61b6a17765ab53c189608d4407619db816"
+    },
+    {
+      "scene": 9,
+      "revision": 2,
+      "native_range": [
+        1682,
+        1999
+      ],
+      "accepted_actual_silent_sha256": "65a64f2cc5275ea09f6d7a9ce80182446e585b8a617fb20171ceced9db0d68b0"
+    },
+    {
+      "scene": 10,
+      "revision": 3,
+      "native_range": [
+        2000,
+        2153
+      ],
+      "accepted_actual_silent_sha256": "f263773fb7c2c622fc29b13492c2bbc590cb77829913a5880a6dd8e60de01036"
+    },
+    {
+      "scene": 11,
+      "revision": 3,
+      "native_range": [
+        2154,
+        2358
+      ],
+      "accepted_actual_silent_sha256": "5e06e84ed8a4745d696767aea694d742bf9e92fe7185feebcbc4717dcfda5985"
+    }
+  ],
+  "actual_guard_artifacts": {
+    "console": {
+      "project_relative_guard": "scene02_work/scene02_r8/physical_all_native.json",
+      "sha256": "ff190aec793d356c0682ec3f3998d639b41bd330437dc135c68738382507cbfa"
+    },
+    "paper": {
+      "project_relative_guard": "scene05_work/scene05_r5/paper_native_collision_solved.json",
+      "sha256": "5ba802b6ec87009382667e79e6e065de3420890d9d5248528ffde3833b5595fe"
+    },
+    "coffee": {
+      "project_relative_guard": "scene07_work/scene07_r4/office_native_geometry_guard.json",
+      "sha256": "61ba89c5730e8644697ad928e78caddb025b5d2cf7942aba325bb5a5eddd7a76"
+    },
+    "grade": {
+      "project_relative_guard": "scene10_work/scene10_r3/s10_hall_native_geometry_and_grade_guard.json",
+      "sha256": "a1427dc029ec13383e4c293bbca71d07175555d0836224c7de2b4c2922d90907"
+    },
+    "phone": {
+      "project_relative_guard": "scene11_work/scene11_r3/s11_hall_native_geometry_phone_release_guard.json",
+      "sha256": "e7f71db602c9905b860733fd82d41756fa2a44882f5a236b44966bf3d24404cd"
+    }
+  },
+  "actual_console_button_off": {
+    "native_frame": 343,
+    "measured_button_surface_gap": 0.001999958395957957
+  },
+  "actual_unique_paper_releases": {
+    "0": 981,
+    "1": 984,
+    "2": 987,
+    "3": 990,
+    "4": 993,
+    "5": 996,
+    "6": 999,
+    "7": 1002,
+    "8": 1005
+  },
+  "actual_unique_paper_landings": {
+    "0": {
+      "native_frame": 1038,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-08"
+    },
+    "3": {
+      "native_frame": 1048,
+      "true_support_gap": 0.003000020980834961,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-05"
+    },
+    "2": {
+      "native_frame": 1052,
+      "true_support_gap": 0.003000020980834961,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-06"
+    },
+    "4": {
+      "native_frame": 1055,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-04"
+    },
+    "5": {
+      "native_frame": 1061,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-03"
+    },
+    "6": {
+      "native_frame": 1069,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-02"
+    },
+    "7": {
+      "native_frame": 1078,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-01"
+    },
+    "1": {
+      "native_frame": 1080,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-07"
+    },
+    "8": {
+      "native_frame": 1089,
+      "true_support_gap": 0.0029997825622558594,
+      "original_sheet_id": "PROP-TCH-PAPERS-01-SHEET-00"
+    }
+  },
+  "first_grade_visible_from_actual_picture_native_frame": 1065,
+  "actual_visible_coffee_first_droplet_frame": 1463,
+  "actual_visible_coffee_continuation_frame": 1481,
+  "actual_grade_appearance_events": [
+    {
+      "native_frame": 2109,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 06"
+      ]
+    },
+    {
+      "native_frame": 2113,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 05"
+      ]
+    },
+    {
+      "native_frame": 2118,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 03"
+      ]
+    },
+    {
+      "native_frame": 2122,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 04"
+      ]
+    },
+    {
+      "native_frame": 2126,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 02"
+      ]
+    },
+    {
+      "native_frame": 2131,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 01"
+      ]
+    },
+    {
+      "native_frame": 2135,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 00"
+      ]
+    },
+    {
+      "native_frame": 2138,
+      "new_actual_sheet_marks": [
+        "Individual paper stack sheet 07"
+      ]
+    }
+  ],
+  "actual_original_phone_owner_changes": [
+    {
+      "native_frame": 2285,
+      "actual_phone_owner": "held",
+      "same_unique_phone_id": "PROP-TCH-PHONE-01"
+    },
+    {
+      "native_frame": 2314,
+      "actual_phone_owner": "released",
+      "same_unique_phone_id": "PROP-TCH-PHONE-01"
+    },
+    {
+      "native_frame": 2324,
+      "actual_phone_owner": "landed",
+      "same_unique_phone_id": "PROP-TCH-PHONE-01"
+    }
+  ],
+  "other_cues": "Native actual accepted picture chronology reviewed at causal anchors, no reference soundtrack was analyzed or used; no voice/laugh/footstep invented. Each original synthesized effect categorized diegetic vs non-diegetic in manifest."
+}

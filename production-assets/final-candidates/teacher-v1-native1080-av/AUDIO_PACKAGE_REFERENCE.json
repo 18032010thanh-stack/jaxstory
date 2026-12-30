@@ -1,0 +1,10 @@
+{
+  "duplicate_WAV_payload_in_this_package": false,
+  "exact_original_master_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+  "existing_frozen_package_manifest_sha256": "3a43ed4160694e74d693f2534f401c4b07408c075d04d01b0a486ee931e66bda",
+  "existing_frozen_package_transport_sha256": "e570f4ade277f61331996fe30e7b5545aa3cb7b36d171ff3e4ed809c5b329f67",
+  "note": "Original authored music and Foley, no external recording or protected music. Exact source clock 1888000 programme samples/channel at 48k stereo. Existing package holds source, rights credits, reproducibility and original master transport. This generated actual final AV includes its exact encoded mix; no duplicate raw WAV is distributed here.",
+  "original_score_and_causal_Foley": true,
+  "package_name": "teacher-audio-original",
+  "use_existing_public_safe_audio_original_package_reassembler": true
+}

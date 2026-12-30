@@ -1,0 +1,35 @@
+{
+  "all_four_original_WAVs_byte_exact_fresh_reproduction": true,
+  "files": [
+    {
+      "file": "Teacher_original_action_Foley_stem.wav",
+      "published_master_or_stem_sha256": "78e261168f3c30948ec048449d2ef73486aff1a4e60e7164c15015abb304b703",
+      "fresh_independent_reproduction_sha256": "78e261168f3c30948ec048449d2ef73486aff1a4e60e7164c15015abb304b703",
+      "same_bytes": true
+    },
+    {
+      "file": "Teacher_original_phonk_score_stem.wav",
+      "published_master_or_stem_sha256": "a56bce79f03bef0ce05327cc501ded99d799e0d738926af46daf85608b9ceb39",
+      "fresh_independent_reproduction_sha256": "a56bce79f03bef0ce05327cc501ded99d799e0d738926af46daf85608b9ceb39",
+      "same_bytes": true
+    },
+    {
+      "file": "Teacher_original_picture_sync_master.wav",
+      "published_master_or_stem_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+      "fresh_independent_reproduction_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+      "same_bytes": true
+    },
+    {
+      "file": "Teacher_original_picture_sync_mix.wav",
+      "published_master_or_stem_sha256": "40a01dadc0b21f013fcbacb7756e5b6551298a04a661ca1706fe1798b4ebf6ea",
+      "fresh_independent_reproduction_sha256": "40a01dadc0b21f013fcbacb7756e5b6551298a04a661ca1706fe1798b4ebf6ea",
+      "same_bytes": true
+    }
+  ],
+  "generation_script_sha256": "45ca2b5752f8fcf7f8eb72a81254be8f6ce0f4631f2ddb371157298a3fb68e97",
+  "mastering_script_sha256": "bfa599c48f39e28c1cfcd7b7f9f18fcc19fbc5ff0bddd0c46de9c36e5cfed4dc",
+  "native_cue_picture_evidence_sha256": "50b18a7ae46b63d879b106cf31455d2a15241b10236cfb8fe8ba7d55b295a477",
+  "AAC_exact_clock_QA_sha256": "b3f59698797e0d11ce7715820e1886340c93c96709a4230736a5bc5c82a8546e",
+  "master_signal_QA_sha256": "7878c31eb318292c867e55e1d96ac51d6aea8173a21320c2483bcc3ac5cc31c2",
+  "perceptual_audio": "not verified"
+}

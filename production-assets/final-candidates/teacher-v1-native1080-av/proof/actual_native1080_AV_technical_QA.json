@@ -1,0 +1,96 @@
+{
+  "V2": "not produced",
+  "all_decoded_actual_YUV_frames_equal_locked_full_highres_scene_mp4s": true,
+  "audio": {
+    "AAC_decoded_samples": 1888256,
+    "PCM_master_vs_AAC_full_scale_corr": 0.9994833035139407,
+    "channels": 2,
+    "codec_tail_padding_samples": 256,
+    "corrected_timing_best_sample_offset": 0,
+    "duration_samples": 1888000,
+    "perceptual_listening_verified": false,
+    "sample_rate": 48000
+  },
+  "final_av_review_sha256": "036d6b4cc9ae4c02b4cb6b69945714a43dac1ce31a0704bb761ead104912a44f",
+  "frames": 1180,
+  "full_file_decode_pass": true,
+  "independent_scene_and_source_clock_verification": "All 1180 direct output native source ordinals, 131 actual same-camera guides, 22 clean raw/guide sample RGB0, all 1180 deterministic composite RGB receipts and whole actual decoded video signal equality. Independent picture and objective audio signal PASS. Owner listening and approval are separate.",
+  "length_s": 39.333333333333336,
+  "native_resolution": [
+    1080,
+    1920
+  ],
+  "original_audio_master_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+  "owner_review": "pending",
+  "scene_versions": [
+    {
+      "actual_scene_MP4_sha256": "4de63c19ee1dbe99df19f55788ba1cff66c6d95eba1487f9fe865ccd4011152b",
+      "composition_uncompressed_RGB_receipt_sha256": "2161d09edb417fa38a83cf331234537397f949ebbf6746e8f629d585e22f45c3",
+      "scene": 1,
+      "true_native_frames": 120
+    },
+    {
+      "actual_scene_MP4_sha256": "dd54bbc0b251e243acfc947a70274fb985f644751547ae9fe6f25bfa7a1fe78e",
+      "composition_uncompressed_RGB_receipt_sha256": "38812b7a9e3606d8b5df9b1dbf899586c1690d79f91100c679fb7940e254b85f",
+      "scene": 2,
+      "true_native_frames": 80
+    },
+    {
+      "actual_scene_MP4_sha256": "0368d714e9c10535511c77792ce30ed57e50e4b82003b2a0dc9f662a1afb0ace",
+      "composition_uncompressed_RGB_receipt_sha256": "c4ed54e8de197da6a63fb5aafdb6b7b8e4d9445929fdec3009d30344f5019ef2",
+      "scene": 3,
+      "true_native_frames": 89
+    },
+    {
+      "actual_scene_MP4_sha256": "f16887b50bbe4692575fd066e49a4bde97501636c6d3204f650a0784ee4a8d3d",
+      "composition_uncompressed_RGB_receipt_sha256": "c041549b73a018a6f9a4d8fb191ee2a449f674bd6bd95f977aafaf49ad5ac2e5",
+      "scene": 4,
+      "true_native_frames": 102
+    },
+    {
+      "actual_scene_MP4_sha256": "538495f92bda9a12775a0d29a5a8dc186b518e17a95f33474cd894c37c2277b1",
+      "composition_uncompressed_RGB_receipt_sha256": "6ce68f7995aa455dda1999fc73c1da6e31ef730942c3b521059ae369ae1fc411",
+      "scene": 5,
+      "true_native_frames": 161
+    },
+    {
+      "actual_scene_MP4_sha256": "f5edb7afe1ce0b9dc859c164a3595b686701a1c9371995c1ab62531c59319d3f",
+      "composition_uncompressed_RGB_receipt_sha256": "4f2e97c38cda26c25b142850853d5bbe56072b9fd2c4258c0925a11383158e1f",
+      "scene": 6,
+      "true_native_frames": 70
+    },
+    {
+      "actual_scene_MP4_sha256": "eaf9f9a0fe96a0f55651cdf6a91ad0b77dc43b7e3a28816f2618fe8cabd02040",
+      "composition_uncompressed_RGB_receipt_sha256": "5f52acb5cb4b52e6c2cd1f4ac1d1936c068d6a0521d4ba1d9dc2f2fc8ed69adc",
+      "scene": 7,
+      "true_native_frames": 137
+    },
+    {
+      "actual_scene_MP4_sha256": "679bca499efcdcf8be544b3a5fb121983a34859e76cf8d3616239fe493bf80bd",
+      "composition_uncompressed_RGB_receipt_sha256": "68cf8a1fadd569f8df9601ec5d905c19898255091fe6f02c905e1a3a14b7b9f2",
+      "scene": 8,
+      "true_native_frames": 82
+    },
+    {
+      "actual_scene_MP4_sha256": "864b3b8e56ad8126512c58a6d0d3dcdc536da08cc8bb27138e10ee3b2778458f",
+      "composition_uncompressed_RGB_receipt_sha256": "fb317e7306088a43de19012a0bdc8c8724196d4b9fc6770ab524ad83517d0de6",
+      "scene": 9,
+      "true_native_frames": 159
+    },
+    {
+      "actual_scene_MP4_sha256": "6004d6acc440ea2bc8df20f5fa5a18e2627f2818a258c485bf39aea4c6b85384",
+      "composition_uncompressed_RGB_receipt_sha256": "426f12c42084b61511b03328a0a1a610fff9547da592de901f98fb9594c41605",
+      "scene": 10,
+      "true_native_frames": 77
+    },
+    {
+      "actual_scene_MP4_sha256": "f53e25a020ec2ddcd24e1ef1c223b21c47f8d0a9ae1fc6d9e91be98ae03fc6f8",
+      "composition_uncompressed_RGB_receipt_sha256": "2ed1c41963ef9a0a52ae8fbbc57d441ebaa388396979832c4fc2818ad8909cea",
+      "scene": 11,
+      "true_native_frames": 103
+    }
+  ],
+  "stage": "independent whole actual true native V1 picture and objective audio signal PASS; review candidate, perceptual hearing unavailable",
+  "timebase": "30 fps exact f/30 from approved native source even ordinals",
+  "video_mute_sha256": "207e0521d9d78e5529393e8cfbb43c44c493bd55c4f133cb95076cfb51f8169f"
+}

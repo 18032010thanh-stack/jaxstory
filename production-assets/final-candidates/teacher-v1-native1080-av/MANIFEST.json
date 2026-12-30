@@ -1,0 +1,382 @@
+{
+  "actual_duration_s": 39.333333333333336,
+  "actual_full_native_AV_bytes": 38973284,
+  "actual_full_native_AV_sha256": "036d6b4cc9ae4c02b4cb6b69945714a43dac1ce31a0704bb761ead104912a44f",
+  "actual_native_count": 1180,
+  "actual_native_dimensions": [
+    1080,
+    1920
+  ],
+  "all_parts_reassembled_hash_exact": true,
+  "audio_master_sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060",
+  "compact_full_AV_sha256": "717dd34626c257e7c962446f15b1b31e25fd505289beae559940f69db6b3275f",
+  "files": [
+    {
+      "bytes": 896,
+      "path": "AUDIO_PACKAGE_REFERENCE.json",
+      "sha256": "2e0ac33eb5f8a4887dc5d3c1848e02d1d481ddf0aa86d21106ee468866c1390d"
+    },
+    {
+      "bytes": 1242,
+      "path": "CREDITS.md",
+      "sha256": "4cc9e89d4c07c55f1fd0138219e6b511dfc380d42e15622b8d0d13f615c26236"
+    },
+    {
+      "bytes": 4516,
+      "path": "README.md",
+      "sha256": "75860e21fa568ae11b06d856805de6bb66d8b20449c4cc45dcdbc7e81f7dde5c"
+    },
+    {
+      "bytes": 3313,
+      "path": "TRANSPORT.json",
+      "sha256": "e168ebcced1e10d87e377b89c0425eedfed80704b656b3db130691dd831d6e76"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/compact_review_AV.part001",
+      "sha256": "44c8c7a42c96ea2a001c1fd5179cbb6ff61e92961ed61e9304fe1bdfbf07fff0"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/compact_review_AV.part002",
+      "sha256": "e66d3174007ce4ca8517af010faf0f9d7ab7255163f73a5577d784051a640433"
+    },
+    {
+      "bytes": 2312704,
+      "path": "parts/compact_review_AV.part003",
+      "sha256": "0c670e15ca00f75799cd6bd69b4b75d8ceac5253c454f57aff6dc22fd466310f"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part001",
+      "sha256": "cc3e9023d5ce6e364b9a5febb0e2f8d24a97600762942884c0c3556b8b534afa"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part002",
+      "sha256": "afd5ee0a82b3b8ec2f431e8016e61897d4a238ef726b5b2ef2e95287d7d8dfe3"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part003",
+      "sha256": "a9e5fd6a5be624e0e3c9bec57fb9146354bac18e29880d984f9d8b8a11d79c9d"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part004",
+      "sha256": "828c42ba3bcb6f260cad08b7aedf6f41ed66291f4c17a004b110a130f07c5bb6"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part005",
+      "sha256": "9c8b8cec4e42ddcc305b928979799415a4de7da992acfb16ebe643eedcc4e0a3"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part006",
+      "sha256": "d7ece3958ced43da9b7a803bf0e6b2d48dcb4d3d6393132f52beaa95fa8a4659"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part007",
+      "sha256": "22d4ba48b63e4dfebb07846e4d0cc24ee9aad05bf6ac7f7b57f86400560c4d5d"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part008",
+      "sha256": "358edd0a105bf254ee4f9de1b5c3642a1c107c9ec9c4ba1a192e8145bda04eb2"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part009",
+      "sha256": "3dbf99c9a8defbf2f66875556abe070b1e5bc0f9b4eb72e0eb81dd7ad0ee8558"
+    },
+    {
+      "bytes": 3800000,
+      "path": "parts/native1080_actual_AV.part010",
+      "sha256": "ce149761f4078019d684896deb28a2d89e2fe2bed68bf0ec8c8696ac32187865"
+    },
+    {
+      "bytes": 973284,
+      "path": "parts/native1080_actual_AV.part011",
+      "sha256": "cbbbd4a786af72798a07b85fdb29aec16bb0d2e38804e0d858fcfe445497a9cf"
+    },
+    {
+      "bytes": 433,
+      "path": "proof/actual_final_AAC_signal_levels_QA.json",
+      "sha256": "474facd11c064c027946748be6b720af11008dfb3ca00dfe9fbde137f641b292"
+    },
+    {
+      "bytes": 4612,
+      "path": "proof/actual_native1080_AV_technical_QA.json",
+      "sha256": "9a052fc05de6f144fdd52bca411623c9f16344dab8d4516e75200ab699629dd7"
+    },
+    {
+      "bytes": 9418,
+      "path": "proof/all_actual_native1080_clean_rgb.json",
+      "sha256": "0034c51acab3d84ec8d51b79d67b26044f856bb40e3dd9fec5d7c6f38d5ae800"
+    },
+    {
+      "bytes": 24083,
+      "path": "proof/all_true_native1080_raw_receipt_manifest.json",
+      "sha256": "33e601bc9f43c46b588c2071ad6ecb81d3b411755ddd6fe41a251be11373fb88"
+    },
+    {
+      "bytes": 530,
+      "path": "proof/compact_AV_proxy_proof.json",
+      "sha256": "b6c4f3fed372f4e4e05ac286d2ff2723ee04823e1abfa0b4c6074511249e5c6b"
+    },
+    {
+      "bytes": 621,
+      "path": "proof/portable_reassembly_QA.json",
+      "sha256": "2c176bc6a7326ec278bcac571a8ba1a6b4eb5b3a6f792956f3aecf2d026abe83"
+    },
+    {
+      "bytes": 73977,
+      "path": "receipts/S01_composite.json",
+      "sha256": "2161d09edb417fa38a83cf331234537397f949ebbf6746e8f629d585e22f45c3"
+    },
+    {
+      "bytes": 28013,
+      "path": "receipts/S01_interior_scene_support_r3_final.jsonl",
+      "sha256": "f0852efdbefdd49c8e6debdb8437b81c22523be76b12bb0aadcb4f3d323c2403"
+    },
+    {
+      "bytes": 64129,
+      "path": "receipts/S01_yard_scene_r4_final.jsonl",
+      "sha256": "cfd5cea0ff595a9779a63bf2feaf5a8e164cad36a8966819db49c2ff35e6d3a3"
+    },
+    {
+      "bytes": 39571,
+      "path": "receipts/S02_booth_scene_r8.jsonl",
+      "sha256": "bc55c001b7bc14532a004ecc166293f9d556ffe936e358b151d532d1e0465b71"
+    },
+    {
+      "bytes": 46792,
+      "path": "receipts/S02_composite.json",
+      "sha256": "38812b7a9e3606d8b5df9b1dbf899586c1690d79f91100c679fb7940e254b85f"
+    },
+    {
+      "bytes": 28202,
+      "path": "receipts/S03_bathroom_scene_owner_r9.jsonl",
+      "sha256": "ed88d9487825e545c33b033cfa0a94a7c5632fec1545c2a233b3024297f4e87f"
+    },
+    {
+      "bytes": 16912,
+      "path": "receipts/S03_classroom_speaker_scene_final_s3.jsonl",
+      "sha256": "0db510af8b62faea6d036cc9f6e74c982dfe5f6088fda864104b4bbd3e732577"
+    },
+    {
+      "bytes": 52028,
+      "path": "receipts/S03_composite.json",
+      "sha256": "c4ed54e8de197da6a63fb5aafdb6b7b8e4d9445929fdec3009d30344f5019ef2"
+    },
+    {
+      "bytes": 9644,
+      "path": "receipts/S04_class_chorus_scene_final_s4.jsonl",
+      "sha256": "c4626c2867f74d634eaf1e8d28c1f85218fb53fb8029d13ffc1a6ac0372a004f"
+    },
+    {
+      "bytes": 61824,
+      "path": "receipts/S04_composite.json",
+      "sha256": "c041549b73a018a6f9a4d8fb191ee2a449f674bd6bd95f977aafaf49ad5ac2e5"
+    },
+    {
+      "bytes": 23855,
+      "path": "receipts/S04_hallway_scene_full_stair_r4.jsonl",
+      "sha256": "0002ba644ccdec2c9c63434f35e4440d9a0116487b1279f8a86af763facb715d"
+    },
+    {
+      "bytes": 36197,
+      "path": "receipts/S04_school_reaction_scene_r2.jsonl",
+      "sha256": "6c8ff3130ce7b0ac4e368d731180a0c90be46292fffe1dbf1dc0ceda26dc32fe"
+    },
+    {
+      "bytes": 94166,
+      "path": "receipts/S05_composite.json",
+      "sha256": "6ce68f7995aa455dda1999fc73c1da6e31ef730942c3b521059ae369ae1fc411"
+    },
+    {
+      "bytes": 80672,
+      "path": "receipts/S05_paper_throw_scene_r5.jsonl",
+      "sha256": "5d5975c04e3e667955696a181dd1f827bd6df323f6538b214b7547d1e2111309"
+    },
+    {
+      "bytes": 40991,
+      "path": "receipts/S06_composite.json",
+      "sha256": "4f2e97c38cda26c25b142850853d5bbe56072b9fd2c4258c0925a11383158e1f"
+    },
+    {
+      "bytes": 35171,
+      "path": "receipts/S06_lead_protest_scene_r6.jsonl",
+      "sha256": "487424762538976966968f77d1856af4fc7a355a51340a4999d32a32dbc504f0"
+    },
+    {
+      "bytes": 80228,
+      "path": "receipts/S07_composite.json",
+      "sha256": "5f52acb5cb4b52e6c2cd1f4ac1d1936c068d6a0521d4ba1d9dc2f2fc8ed69adc"
+    },
+    {
+      "bytes": 15364,
+      "path": "receipts/S07_hall_insult_r2.jsonl",
+      "sha256": "f63c90c5a075cf2f16de5ef23ec148449300e0a58f3fc2fd01d1beb8cb2571b3"
+    },
+    {
+      "bytes": 53058,
+      "path": "receipts/S07_principal_office_r4.jsonl",
+      "sha256": "2b76db99e3bb4331ae10ffa301b839b69fd33c5822d9e7a3c997a9a0d1701e08"
+    },
+    {
+      "bytes": 48030,
+      "path": "receipts/S08_composite.json",
+      "sha256": "68cf8a1fadd569f8df9601ec5d905c19898255091fe6f02c905e1a3a14b7b9f2"
+    },
+    {
+      "bytes": 41625,
+      "path": "receipts/S08_teacher_pallor_reaction_r2.jsonl",
+      "sha256": "6cde5396c48d5653ced282bb05bfbfc270db6637059f0fb4a167742df4ed0dc5"
+    },
+    {
+      "bytes": 93107,
+      "path": "receipts/S09_composite.json",
+      "sha256": "fb317e7306088a43de19012a0bdc8c8724196d4b9fc6770ab524ad83517d0de6"
+    },
+    {
+      "bytes": 45076,
+      "path": "receipts/S09_s09_classroom_question_r2.jsonl",
+      "sha256": "b12f3eba7713f18b49e983a1bb186b546e0dd255b7f8c33a958de5842c418ef5"
+    },
+    {
+      "bytes": 35467,
+      "path": "receipts/S09_s09_hall_pale_response_r3.jsonl",
+      "sha256": "502fde3e752da6284e1db46b72be6037b0fd11e15f6230d3bd98aa720ee22af5"
+    },
+    {
+      "bytes": 46999,
+      "path": "receipts/S10_composite.json",
+      "sha256": "426f12c42084b61511b03328a0a1a610fff9547da592de901f98fb9594c41605"
+    },
+    {
+      "bytes": 10617,
+      "path": "receipts/S10_s10_classroom_chorus_r4.jsonl",
+      "sha256": "6004656f44215954a058dbd70d855c5869faa503b8c687aa29ddea38cabbb664"
+    },
+    {
+      "bytes": 12990,
+      "path": "receipts/S10_s10_hall_grade_r4.jsonl",
+      "sha256": "c2341c778f4a10eea863eb7d8199f3afbb8e4e78d7d388cec5135a92a5965b60"
+    },
+    {
+      "bytes": 30039,
+      "path": "receipts/S10_s10_school_chorus_r3.jsonl",
+      "sha256": "e4cd2548f823a0bb2fc24f11bc242ccf054ebcd86ace99e24c93a0adf28bcb9f"
+    },
+    {
+      "bytes": 60433,
+      "path": "receipts/S11_composite.json",
+      "sha256": "2ed1c41963ef9a0a52ae8fbbc57d441ebaa388396979832c4fc2818ad8909cea"
+    },
+    {
+      "bytes": 14187,
+      "path": "receipts/S11_s11_classroom_crackle_r2.jsonl",
+      "sha256": "a5eb5e82bf76e58d4490605e2e81883a9cd58371527447dc4ec2b25d9aff220e"
+    },
+    {
+      "bytes": 15136,
+      "path": "receipts/S11_s11_hall_phone_drop_r2.jsonl",
+      "sha256": "028d73ebc7e4910d4f00d0529f72c6d5f455c8d91f75a6c0bbdd2289076b4a98"
+    },
+    {
+      "bytes": 3506,
+      "path": "receipts/S11_s11_original_comic_stinger_r3.jsonl",
+      "sha256": "19110c957f4d16e87587de0011fd1ad60087723924d0c0c31f4ec352a8e660fa"
+    },
+    {
+      "bytes": 19163,
+      "path": "receipts/S11_s11_principal_booth_r2.jsonl",
+      "sha256": "fb1e2fa7cbdc59e7e9069cd647a4c8e041837336509cc44d7763c8043bd199db"
+    },
+    {
+      "bytes": 2177,
+      "path": "scripts/compare_clean_native.py",
+      "sha256": "83ef27f5e255d3fa512e0db6551e08d4a3ba5c201e7bf5de4f4f900c274936ee"
+    },
+    {
+      "bytes": 1628,
+      "path": "scripts/compose_ready.py",
+      "sha256": "6c8372eee4dbdfc8cb42fbc872a062ef0665ca45a4b89812aa973ef6fedf56b3"
+    },
+    {
+      "bytes": 10235,
+      "path": "scripts/compose_scene.py",
+      "sha256": "27afc44094e4770a59ff45afe502db3c4594b2057fcb8f0ec359c68026c8cbc6"
+    },
+    {
+      "bytes": 1583,
+      "path": "scripts/final_AAC_audio_signal_only.py",
+      "sha256": "ee0f5f7289231d492592752dd6d7914614dc9ba184f966e93390bcd38b641503"
+    },
+    {
+      "bytes": 5309,
+      "path": "scripts/final_mux_and_qc.py",
+      "sha256": "488ab1ea6909c015fac302d60318a9aec6d242302a0cfefbbab9988d428462b2"
+    },
+    {
+      "bytes": 2151,
+      "path": "scripts/make_compact_av_proxy.py",
+      "sha256": "3f066a623f82693524df732a13e5275afecafd45162be1ab715beaa72ca461d2"
+    },
+    {
+      "bytes": 58950,
+      "path": "scripts/native1080_jobs.json",
+      "sha256": "907a8af3beb03f716bbec4b3525e8f3b66df4e51b44c3d081ea0938e6deec3bb"
+    },
+    {
+      "bytes": 5817,
+      "path": "scripts/native_worker.py",
+      "sha256": "6fbaae7b5ab084b39eca5d1e48bdb6a52e3aff3e0fd8b8b3f16d383c868d8988"
+    },
+    {
+      "bytes": 5641,
+      "path": "scripts/prepare_jobs.py",
+      "sha256": "4abdf4bb6051d6fd080696870c0a3af78b8c4d9e13fba3fc07d53a4ce97daf4b"
+    },
+    {
+      "bytes": 1047,
+      "path": "scripts/restore_av_transport.py",
+      "sha256": "ae02c12e88ec87b0e5b6a68e23004847d0010011c3161b455ccb295b4bf0e139"
+    },
+    {
+      "bytes": 1864,
+      "path": "scripts/run_jobs.py",
+      "sha256": "fe1749862ac2bb60a89e389f06cf9e6c9bbba0d6b0424d3ae8e0f17cc0e743e0"
+    },
+    {
+      "bytes": 1060,
+      "path": "scripts/run_measured.py",
+      "sha256": "9d6dba07ecd742489836e0b878ca61c298cc853fc742b05cbbc2c07031f18e57"
+    },
+    {
+      "bytes": 1385,
+      "path": "scripts/status_actual.py",
+      "sha256": "6c70c6aca684d5e32f5aea1303e507a9cc5cf3e83dadd59e2d4f8f6e034c7c3b"
+    },
+    {
+      "bytes": 2393,
+      "path": "scripts/verify_all_direct_raw.py",
+      "sha256": "33b59a611ee4cfc4969897bd58c88fac4ed1829e6ac9e0b71201c25246bb9ac3"
+    },
+    {
+      "bytes": 1974,
+      "path": "scripts/verify_clean_batch.py",
+      "sha256": "98eaf09a0be41591d280488e0c27402f14fa36a771b2d8ef8764a312a2fb6231"
+    }
+  ],
+  "max_part_size": 3800000,
+  "native_fps": 30,
+  "package": "Teacher V1 generated actual-only direct native AV transport + compact review + exact safe source/receipt/credits",
+  "portable_restore_smoke_exact_both": true,
+  "source_media_private_rasters_protected_recordings_absent": true,
+  "source_reference": "https://github.com/18032010thanh-stack/jaxstory/tree/80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "status": "Independent picture+objective audio verified; perceptual hearing and owner final acceptance not asserted"
+}

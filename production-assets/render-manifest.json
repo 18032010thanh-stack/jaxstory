@@ -189,6 +189,22 @@
       "parts_manifest": "final-candidates/pick-dad-native1080-av-draft/transport/TRANSPORT_MANIFEST.json",
       "proxy": "final-candidates/pick-dad-native1080-av-draft/Pick_Dad_PLAYBACK_PROXY_540x960_30.mp4",
       "status": "independent picture and objective AV candidate pass; listening and owner acceptance pending"
+    },
+    "final-candidates/teacher-v1-native1080-av/Teacher_V1_true1080x1920_30fps_original_audio_review.mp4": {
+      "sha256": "036d6b4cc9ae4c02b4cb6b69945714a43dac1ce31a0704bb761ead104912a44f",
+      "bytes": 38973284,
+      "parts_manifest": "final-candidates/teacher-v1-native1080-av/TRANSPORT.json",
+      "transport_kind": "native1080_actual_AV",
+      "proxy": "final-candidates/teacher-v1-native1080-av/Teacher_V1_full_AV_compact_720p_review.mp4",
+      "proxy_transport_only": true,
+      "status": "independent picture and objective AV candidate pass; perceptual listening and owner acceptance pending"
+    },
+    "final-candidates/teacher-v1-native1080-av/Teacher_V1_full_AV_compact_720p_review.mp4": {
+      "sha256": "717dd34626c257e7c962446f15b1b31e25fd505289beae559940f69db6b3275f",
+      "bytes": 9912704,
+      "parts_manifest": "final-candidates/teacher-v1-native1080-av/TRANSPORT.json",
+      "transport_kind": "compact_review_AV",
+      "status": "transport-only complete AV review proxy; restore exact parts, not a direct playable file"
     }
   },
   "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final."

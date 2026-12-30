@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "format": "ordered checksum-verified deterministic tar.ustar.zstd; four original PCM WAVs; max decode window128 MiB",
+  "max_part_bytes": 3900000,
+  "groups": {
+    "audio": {
+      "archive": {
+        "bytes": 13047383,
+        "sha256": "7107d3b33ae21f6cfe08471b11b758cd632e42c6634e6ca8d233dceae6c3efc3"
+      },
+      "files": [
+        {
+          "path": "wav/Teacher_original_action_Foley_stem.wav",
+          "bytes": 7552044,
+          "sha256": "78e261168f3c30948ec048449d2ef73486aff1a4e60e7164c15015abb304b703"
+        },
+        {
+          "path": "wav/Teacher_original_phonk_score_stem.wav",
+          "bytes": 7552044,
+          "sha256": "a56bce79f03bef0ce05327cc501ded99d799e0d738926af46daf85608b9ceb39"
+        },
+        {
+          "path": "wav/Teacher_original_picture_sync_master.wav",
+          "bytes": 7552044,
+          "sha256": "25bde2a0be5ac7a63d86906a62ff93bc602e1649dd1050895f3181a18a806060"
+        },
+        {
+          "path": "wav/Teacher_original_picture_sync_mix.wav",
+          "bytes": 7552044,
+          "sha256": "40a01dadc0b21f013fcbacb7756e5b6551298a04a661ca1706fe1798b4ebf6ea"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/audio/audio.tar.zst.part01",
+          "bytes": 3900000,
+          "sha256": "b81bbb85710689d08f61898f68f5470df1e978f984c3cc73a17fdcf564da4b7f"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part02",
+          "bytes": 3900000,
+          "sha256": "6ff154c0e642ea7eb56b9d25c475b8be4f1cbeee5e783c1ce17124b1067076f0"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part03",
+          "bytes": 3900000,
+          "sha256": "d5b520bcbb9c634ab100bb5b3de5c3fc147fbd820619ee1984f71f6abd1cb68b"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part04",
+          "bytes": 1347383,
+          "sha256": "3015f058c157feced12084a019cd348c5e2097f86263163c69f15117f151c618"
+        }
+      ]
+    }
+  },
+  "target_output_clock": {
+    "native_fps": 60,
+    "native_picture_count": 2359,
+    "final_even_picture_count": 1180,
+    "output_fps": 30,
+    "PCM_samples_per_channel": 1888000,
+    "sample_rate": 48000
+  },
+  "music_and_Foley_provenance": "100% original procedural oscillator/noise synthesis; no external audio or source-media recording"
+}

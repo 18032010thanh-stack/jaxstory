@@ -1,0 +1,93 @@
+{
+  "actual_only": true,
+  "files": [
+    {
+      "actual_filename": "Teacher_V1_true1080x1920_30fps_original_audio_review.mp4",
+      "actual_size_bytes": 38973284,
+      "kind": "native1080_actual_AV",
+      "parts": [
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part001",
+          "sha256": "cc3e9023d5ce6e364b9a5febb0e2f8d24a97600762942884c0c3556b8b534afa"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part002",
+          "sha256": "afd5ee0a82b3b8ec2f431e8016e61897d4a238ef726b5b2ef2e95287d7d8dfe3"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part003",
+          "sha256": "a9e5fd6a5be624e0e3c9bec57fb9146354bac18e29880d984f9d8b8a11d79c9d"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part004",
+          "sha256": "828c42ba3bcb6f260cad08b7aedf6f41ed66291f4c17a004b110a130f07c5bb6"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part005",
+          "sha256": "9c8b8cec4e42ddcc305b928979799415a4de7da992acfb16ebe643eedcc4e0a3"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part006",
+          "sha256": "d7ece3958ced43da9b7a803bf0e6b2d48dcb4d3d6393132f52beaa95fa8a4659"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part007",
+          "sha256": "22d4ba48b63e4dfebb07846e4d0cc24ee9aad05bf6ac7f7b57f86400560c4d5d"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part008",
+          "sha256": "358edd0a105bf254ee4f9de1b5c3642a1c107c9ec9c4ba1a192e8145bda04eb2"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part009",
+          "sha256": "3dbf99c9a8defbf2f66875556abe070b1e5bc0f9b4eb72e0eb81dd7ad0ee8558"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/native1080_actual_AV.part010",
+          "sha256": "ce149761f4078019d684896deb28a2d89e2fe2bed68bf0ec8c8696ac32187865"
+        },
+        {
+          "bytes": 973284,
+          "file": "parts/native1080_actual_AV.part011",
+          "sha256": "cbbbd4a786af72798a07b85fdb29aec16bb0d2e38804e0d858fcfe445497a9cf"
+        }
+      ],
+      "sha256": "036d6b4cc9ae4c02b4cb6b69945714a43dac1ce31a0704bb761ead104912a44f"
+    },
+    {
+      "actual_filename": "Teacher_V1_full_AV_compact_720p_review.mp4",
+      "actual_size_bytes": 9912704,
+      "kind": "compact_review_AV",
+      "parts": [
+        {
+          "bytes": 3800000,
+          "file": "parts/compact_review_AV.part001",
+          "sha256": "44c8c7a42c96ea2a001c1fd5179cbb6ff61e92961ed61e9304fe1bdfbf07fff0"
+        },
+        {
+          "bytes": 3800000,
+          "file": "parts/compact_review_AV.part002",
+          "sha256": "e66d3174007ce4ca8517af010faf0f9d7ab7255163f73a5577d784051a640433"
+        },
+        {
+          "bytes": 2312704,
+          "file": "parts/compact_review_AV.part003",
+          "sha256": "0c670e15ca00f75799cd6bd69b4b75d8ceac5253c454f57aff6dc22fd466310f"
+        }
+      ],
+      "sha256": "717dd34626c257e7c962446f15b1b31e25fd505289beae559940f69db6b3275f"
+    }
+  ],
+  "maximum_part_bytes": 3800000,
+  "version": 1
+}
