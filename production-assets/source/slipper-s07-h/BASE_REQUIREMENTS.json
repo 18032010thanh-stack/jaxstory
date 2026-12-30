@@ -1,0 +1,24 @@
+{
+  "base_manifest_sha256": "e250696fc10e71225ca1218d7268124e84dcdb538c61e77f3ca959855d9192eb",
+  "o_manifest_sha256": "c7b4bc1673fc03067c8f538ded7c0d5a529bc5aea8478520c7c4e0582fe62524",
+  "q_manifest_sha256": "885fdaf0c2416491f829397d657935c497f918b17514d438369970c7b4e9d604",
+  "s05_manifest_sha256": "5b776b9882a5ef55abf97a7f6df85f5ab5165623b55c204271a0ca510431bb28",
+  "s06_manifest_sha256": "0c3f9579ce04cef199214d8026d452bbade304c677f8b2c7bfebd0672026c760",
+  "canonical_repo_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "runtime_predecessor_scene": "S06-G exact outgoing accepted source",
+  "actual_current_predecessor_sha256": "f8384532d13eb6e22de63be5454e2425e5053873fa0c585c5ac167a7b9252150",
+  "original_approved_source_chain_sha256": {
+    "scene07_dad.py": "de8df11eff90231cac1acd766e0ea73d0f9ab5c9a2ea25b8cfee471256daad98",
+    "scene07_dad_F.py": "e4649e860084f8364247ef86cb3fd0b4269752cf3a742a2c61be09a481c329b6",
+    "scene07_dad_G.py": "a454d1ab44ddc2a799fd045636faab5c63632ba24b49566e493a5c922e43697d",
+    "scene07_dad_H.py": "b45a121f3859a9ed9072d7a4be4997fd722389277120d0ec0b16b38ccc790f5d"
+  },
+  "portable_source_chain_sha256": {
+    "scene07_dad.py": "371eab0a8b2ff61d2520bb0458eeb83b5620f5e9e202f4614ed5eb25de9bd7f5",
+    "scene07_dad_F.py": "e1a076c2bfb285d83dad16e3568a73b90f852c46fcae4b73c66db71bacde193f",
+    "scene07_dad_G.py": "8e52d1c522c6de38ea043f2ee426956d60ccf063d8624acfe3f1bbf49834cfa2",
+    "scene07_dad_H.py": "ce6d17fb91498e391ceadf62cd7643b19c11d7796fcdc1921e677ee086fe6b84"
+  },
+  "original_provisional_asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+  "owner_approved": false
+}

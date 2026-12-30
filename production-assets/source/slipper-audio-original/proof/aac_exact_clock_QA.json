@@ -1,0 +1,27 @@
+{
+  "AAC_codec": "AAC 192k 48k stereo",
+  "movie_timescale": 48000,
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "time_base": "1/48000",
+        "duration_ts": 2208000,
+        "duration": "46.000000"
+      }
+    ]
+  },
+  "decoded_samples_including_AAC_tail_padding": 2208768,
+  "target_PCM_samples": 2208000,
+  "trailing_padding_samples": 768,
+  "zero_lag_normalized_correlation": 0.9994933422377505,
+  "best_offset_samples": 0,
+  "best_correlation": 0.9994933422377505,
+  "full_decode": true,
+  "AAC_test_only_not_delivered": true,
+  "input_master_sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81"
+}

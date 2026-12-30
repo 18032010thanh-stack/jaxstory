@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "audit/S07_EXACT_NATIVE_CAPTIONS.json",
+      "bytes": 2229,
+      "sha256": "ecc1a3ecbdecfcb932849d66d9e85e10e2624ba3a94cfd12d88d0caa2093c03f"
+    },
+    {
+      "path": "audit/S07_H_camera_config.json",
+      "bytes": 385,
+      "sha256": "ee776c703d7b5bc222f8d284aeb3c8c33fc77bf25727b6b45c6d30db9b03cb1a"
+    },
+    {
+      "path": "audit/provisional_s07_special.py",
+      "bytes": 2376,
+      "sha256": "925c8cc60ab47c3157adc9092ced4b10eae4511a0a41b7d02fe524c1572c6afa"
+    },
+    {
+      "path": "audit/scene07_portable_replay.py",
+      "bytes": 1357,
+      "sha256": "e388fda0827adf7dbbe1baf36c78ab37270a70907e402b8ae529bab3fa1df40d"
+    },
+    {
+      "path": "audit/tank_plant_solver.py",
+      "bytes": 6220,
+      "sha256": "179c99d416e87275404e777719cdb90b0ad5b99b2afde413b7bb0542d4b5946a"
+    },
+    {
+      "path": "caption_s07_h.py",
+      "bytes": 1995,
+      "sha256": "c0675f8fdcafc42c58a45b113aa95750c89b3108ff5caf2c2272ba142a7d594a"
+    },
+    {
+      "path": "lighting/S07_balanced_daylight.sl",
+      "bytes": 1130,
+      "sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "path": "locked/SCENE07_APPROVAL.json",
+      "bytes": 2898,
+      "sha256": "0e53ce7dad22eefdbfad68cc142c36d87524e3d283bb94a20b6270989b935ac6"
+    },
+    {
+      "path": "locked/SCENE07_OUTGOING_2546_2550.json",
+      "bytes": 55405,
+      "sha256": "195a01d857877934bdbf75dcf0e346e9d44c3f22bce590711756474858e14ef1"
+    },
+    {
+      "path": "scene07_dad.py",
+      "bytes": 46717,
+      "sha256": "371eab0a8b2ff61d2520bb0458eeb83b5620f5e9e202f4614ed5eb25de9bd7f5"
+    },
+    {
+      "path": "scene07_dad_F.py",
+      "bytes": 1335,
+      "sha256": "e1a076c2bfb285d83dad16e3568a73b90f852c46fcae4b73c66db71bacde193f"
+    },
+    {
+      "path": "scene07_dad_G.py",
+      "bytes": 1272,
+      "sha256": "8e52d1c522c6de38ea043f2ee426956d60ccf063d8624acfe3f1bbf49834cfa2"
+    },
+    {
+      "path": "scene07_dad_H.py",
+      "bytes": 2264,
+      "sha256": "ce6d17fb91498e391ceadf62cd7643b19c11d7796fcdc1921e677ee086fe6b84"
+    }
+  ]
+}

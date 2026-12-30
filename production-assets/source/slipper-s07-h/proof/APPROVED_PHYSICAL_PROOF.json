@@ -1,0 +1,1132 @@
+{
+  "actual_ground_camera_lower_border_ray_count": 2862,
+  "actual_new_lawn_ray_count": 1802,
+  "actual_ground_lower_border_coverage_clear": true,
+  "actual_true_prop_pair_native": 615,
+  "scene": "S07",
+  "rev": "H",
+  "asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+  "owner_acceptance": false,
+  "actual_native_count": 615,
+  "actual_scene_solids": 183,
+  "actual_guard_categories": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "prop_pair": 0,
+    "support_bad": 0,
+    "grip_bad": 0,
+    "lens": 0,
+    "legacy": 0,
+    "view_block": 0
+  },
+  "actual_Dad_original_37_frame_stance": {
+    "max_pin": 5.3976220359372015e-06,
+    "max_fixed_world_drift": 8.529974461875836e-06,
+    "min_gap": 0.0019995998591184616,
+    "max_gap": 0.002000320702791214,
+    "distinct_fixed_world_anchors": 4
+  },
+  "actual_Dad_contact": {
+    "frame": 2265,
+    "actual_true_sole_surface_gap": 0.008000174537301064,
+    "actual_combined_surface_gap": 0.008000174537301064,
+    "actual_intersection_triangles": 0,
+    "target": "Pal Hair | 63690008",
+    "same_prop": "Slipper sole",
+    "world_nudge": [
+      0.121429443359375,
+      0.02579498291015625,
+      0.014767646789550781
+    ],
+    "selected_orientation_delta": 0,
+    "actual_tried_variants": [
+      {
+        "angle": 0,
+        "actual_sole_gap": 0.008000174537301064,
+        "actual_combined_gap": 0.008000174537301064,
+        "actual_intersections": 0
+      }
+    ],
+    "actual_source_head_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc"
+  },
+  "actual_same_sole_source_surface_contact": {
+    "gap": 0.008000174537301064,
+    "prop_point": [
+      41.79350662231445,
+      -38.250797271728516,
+      8.940048217773438
+    ],
+    "target_point": [
+      41.80127716064453,
+      -38.2491455078125,
+      8.940993309020996
+    ],
+    "prop": "sole",
+    "target": "Pal Hair | 63690008"
+  },
+  "actual_same_linked_medal_local_max": 8.106231689453125e-06,
+  "actual_held_original_palm_max": 0,
+  "actual_same_sole_offscreen_return_pin_max": 0,
+  "actual_pink_visible_stock_right_palm_frames": 34,
+  "actual_pink_surface_gap_max": 1.1483759408292826e-05,
+  "actual_pink_allowed_palm_contact_depth": -0.13221260905265808,
+  "actual_plate_left_palm_pin_max": 0.0,
+  "actual_cloth_two_palm_pins_max": 0.0,
+  "actual_bed_torso_mattress_gap_max": 1.6212463371800823e-08,
+  "actual_bed_hair_pillow_gap_max": 2.0980835067560544e-08,
+  "silent_only": true,
+  "source_code_sha256": "b45a121f3859a9ed9072d7a4be4997fd722389277120d0ec0b16b38ccc790f5d",
+  "actual_guard_sha256": "a697c548041d430b93291de72e87a42a174c56e821c57ee86d3642229be8a7d3",
+  "base_G_actual_individually_rendered": 441,
+  "base_G_actual_exact_RGB_hold_reused": 174,
+  "actual_H_individually_rendered": 96,
+  "actual_H_verified_RGB_hold_reused": 71,
+  "exact_G_native_raw_retained": 448,
+  "actual_camera_only_native_rechecked": 145,
+  "actual_true_stock_fold_native_rechecked": 22,
+  "exact_G_native_retained": 448,
+  "actual_same_G_non_camera_pose_meta_delta_max": 0,
+  "actual_original_fold_palm_span_range": [
+    0.7219035589957771,
+    1.681793491158816
+  ],
+  "actual_original_fold_palm_mid_z_range": [
+    4.069376230239868,
+    4.193145513534546
+  ],
+  "actual_fold_two_palm_pin_max": 0.0,
+  "native_actual_H_fresh_reopen": [
+    {
+      "frame": 2076,
+      "exact_loaded_RGB": true,
+      "actual_packed_source_sha256": "490b16968d9144e128355bef40661e2e3e41095e70ce2c457bc945f634c0043c",
+      "fresh_RGB_sha256": "cea6ba0e773bc82eebf204173623ef46b499b6e26c99cf770ef869093fb52cf6",
+      "same_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "same_original_mesh": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "genuine_MISC": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 2093,
+      "exact_loaded_RGB": true,
+      "actual_packed_source_sha256": "e5aca157c8620bb36b8a34ccd6fdc52e281726c89b443e86c47b48525ad9cc71",
+      "fresh_RGB_sha256": "2a39df3006fdfc713166e9260e7abfc335aec4d3d5072ebef3163396c370bfa2",
+      "same_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "same_original_mesh": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "genuine_MISC": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      }
+    },
+    {
+      "frame": 2101,
+      "exact_loaded_RGB": true,
+      "actual_packed_source_sha256": "9fb0dc00eb114f9e7b9edb36f841d4c17c1489f711ddc122afdd0d950d32de66",
+      "fresh_RGB_sha256": "9f76e84f28f8ecd3bb32edc149eb841d6a49d6de103348b6c8d0af324e72e081",
+      "same_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "same_original_mesh": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "genuine_MISC": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      }
+    },
+    {
+      "frame": 2160,
+      "exact_loaded_RGB": true,
+      "actual_packed_source_sha256": "0c667c05a427f5dde220e3fb2d51d40f186394eda1263d07ed361b2e3d783cb7",
+      "fresh_RGB_sha256": "b8b15173ebea4e8a74266290b44c2dd98b5d5beb4dbf5fab57eeb3c37aeb2115",
+      "same_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "same_original_mesh": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "genuine_MISC": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      }
+    },
+    {
+      "frame": 2485,
+      "exact_loaded_RGB": true,
+      "actual_packed_source_sha256": "2cf8ee010fc9a974673d8c2f5787383322a7a13bbe94a1b472f7ded1eb783e34",
+      "fresh_RGB_sha256": "59a2c21f0f44996d0a379befa6c2d5525351b678264c14f89a16e7b577942276",
+      "same_original_rig": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "same_original_mesh": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "genuine_MISC": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      }
+    }
+  ],
+  "native_actual_G_exact_retained_fresh_reopen": [
+    {
+      "f": 1970,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2006,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2265,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2333,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2395,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2436,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2464,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "f": 2520,
+      "actual_fresh_reopen_RGB_delta": 0,
+      "exact_rig_rest": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "exact_original_mesh_signatures": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "actual_required_face_inventory": {
+        "Dad": {
+          "32": {
+            "image": "Dad Authentic Misc 32",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "5": {
+            "image": "Dad Authentic Misc 5",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "24": {
+            "image": "Dad Authentic Misc 24",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "102": {
+            "image": "Dad Authentic Misc 102",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "31": {
+            "image": "Dad Authentic Misc 31",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "135": {
+            "image": "Dad Authentic Misc 135",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          },
+          "20": {
+            "image": "Dad Authentic Misc 20",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          }
+        },
+        "Son": {
+          "134": {
+            "image": "Son Authentic Misc 134.002",
+            "packed": true,
+            "fake_user": true,
+            "active": true
+          },
+          "24": {
+            "image": "Son Authentic Misc 24.004",
+            "packed": true,
+            "fake_user": true,
+            "active": false
+          }
+        }
+      },
+      "packed_dependencies_clear": true,
+      "authored_studio_light_sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    }
+  ],
+  "actual_G_full_physical_sha256": "35608f64b784e25ad4e9945208cdb446e41a4417f9defd128f5800a6e9eeaf55"
+}

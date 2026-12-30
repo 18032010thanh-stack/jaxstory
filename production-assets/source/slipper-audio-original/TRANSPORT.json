@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "format": "ordered checksum-verified deterministic tar.ustar.zstd; four original PCM WAVs; max decode window128 MiB",
+  "max_part_bytes": 3900000,
+  "groups": {
+    "audio": {
+      "archive": {
+        "bytes": 16649429,
+        "sha256": "7a761c77360e72aea333186833d7c6984c7bd9d085de06059fde08c3c29895d6"
+      },
+      "files": [
+        {
+          "path": "wav/Slipper_original_action_Foley_stem.wav",
+          "bytes": 8832044,
+          "sha256": "d36e2fb9cd24abaabe5776531fc5d292b201512d6b68c8f366dcafe7db10a014"
+        },
+        {
+          "path": "wav/Slipper_original_phonk_score_stem.wav",
+          "bytes": 8832044,
+          "sha256": "caa3fbe6468f1a84b93e24a856b7923fb15ebcb9ae449b2eed9cb5cc43f04ac4"
+        },
+        {
+          "path": "wav/Slipper_original_picture_sync_master.wav",
+          "bytes": 8832044,
+          "sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81"
+        },
+        {
+          "path": "wav/Slipper_original_picture_sync_mix.wav",
+          "bytes": 8832044,
+          "sha256": "08e68ab5389a475b4b41269994216afb38f17158bb928c6935d2e0f82bf65f68"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/audio/audio.tar.zst.part01",
+          "bytes": 3900000,
+          "sha256": "55855ce6203c965a3056dd66a80fcc5ec438ca5852b590ad12e9aa0e81967670"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part02",
+          "bytes": 3900000,
+          "sha256": "ba0da89c64d8b1b81d2e7c75e72432a1f2cbb0db0af0f86c0aa01b5c0e4b578e"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part03",
+          "bytes": 3900000,
+          "sha256": "657426c0fd71791c1807ca941e29fc6688e662424fc934b02b2047f692c6e9c8"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part04",
+          "bytes": 3900000,
+          "sha256": "7115f424b044687a6e7d87ecb3ff4e0844d775c53369f723e79495f616ab1cc9"
+        },
+        {
+          "path": "parts/audio/audio.tar.zst.part05",
+          "bytes": 1049429,
+          "sha256": "83a9163284c7985b095cc1081c473096df1afa8a8805af2171ddb0b6f8e491b6"
+        }
+      ]
+    }
+  },
+  "target_output_clock": {
+    "native_fps": 60,
+    "native_picture_count": 2759,
+    "final_even_picture_count": 1380,
+    "output_fps": 30,
+    "PCM_samples_per_channel": 2208000,
+    "sample_rate": 48000
+  },
+  "music_and_Foley_provenance": "100% original procedural oscillator/noise synthesis; no external audio or source-media recording"
+}

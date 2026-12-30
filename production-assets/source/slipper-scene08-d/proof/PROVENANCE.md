@@ -1,0 +1,3 @@
+# S08-D original content and inherited provisional asset scope
+
+S08 adds only project-authored building, fence, distant ground, same original restoration/trails/hearts and original motion. No new downloaded asset or license claim. The same original real Mom/Son and existing original unique sole/award are from exact preceding locked source; original H selected specialty research candidate donors were not downloaded/authorized, and actual original-only provisional geometry remains the review source. All prior small licensed prop credits are inherited through the exact published source manifests. Official original MISC/hair raster data is externalized and locally restored from the authorized canonical project only. No original user reference picture/audio is distributed.

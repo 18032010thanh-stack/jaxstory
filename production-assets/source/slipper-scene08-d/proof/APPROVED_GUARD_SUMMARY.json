@@ -1,0 +1,35 @@
+{
+  "scene": "S08",
+  "rev": "D",
+  "kind": "full",
+  "checked_native": 208,
+  "actual_structure_count": 202,
+  "source_code_sha256": "84ff22e14df4fd07198a8bc6a35a3bd9e029aa33e2068e33f8f6d49ce78d1420",
+  "actual_elapsed_time_same_prop_ground_pair_checks": [
+    [
+      "S07 actual removable wall tile 2 5",
+      "S07 real fence rail 0.55",
+      0,
+      0
+    ],
+    [
+      "S07 actual removable wall tile 2 5",
+      "S07 true white lawn fence post 18.8",
+      0,
+      0
+    ]
+  ],
+  "actual_elapsed_time_same_prop_ground_pair_failures": [],
+  "all_clear": true,
+  "issues": {
+    "structure": [],
+    "head": [],
+    "cross": [],
+    "noncarrier": [],
+    "support_bad": [],
+    "pin_bad": [],
+    "lens": [],
+    "view_block": [],
+    "legacy": []
+  }
+}

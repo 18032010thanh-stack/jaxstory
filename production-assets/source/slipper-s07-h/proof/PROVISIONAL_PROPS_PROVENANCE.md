@@ -1,0 +1,12 @@
+# S07 provisional specialty prop origin — picture/physics review only
+Owner requested directly source-matched small specialized objects (not generic architecture), and the exact known CC0 downloads were not accessible without additional specific authorization. No donor download was attempted after the review denial; no third-party GLB/texture is claimed or redistributed in this provisional candidate.
+
+| Actual role | Selected research candidate (not downloaded) | Current original provisional geometry |
+|---|---|---|
+| Vivid pink wash item, Dad Right Hand | [Mint Pink Bar of Soap](https://mint.gg/free-3d-models/pink-bar-of-soap), provider CC0, AI-generated disclosure | Original rounded compact pillow shape, magenta material, exact stock original right palm carrier. |
+| Two small dark removed shoes | [Mint Brown Leather Loafer](https://mint.gg/free-3d-models/brown-leather-loafer), provider CC0, AI-generated disclosure | Original rounded low closed-toe shoe mesh pair, matte very-dark material, actual floor support beside true source mud marks. |
+| White square-lattice basket | [Grab3D Shopping Basket](https://grab3d.com/models/props/shopping-basket/), provider CC0, opened actual preview of true lattice | Original independent inset lattice beams, open square/curving rim, true mesh holes and real table support. No opaque proxy. |
+
+The fallback code is original project-authored geometry, not downloaded models, and should not be represented as the selected creators' work. The actual specialized asset state is `PROVISIONAL_ORIGINAL_ONLY` wherever full review media/metadata are generated. Any future replacement with authorized donors requires genuine native physical fit and same scene verification; neither matching CC0 provider's license nor this provisional shape establishes owner approval or public redistribution permission.
+
+Actual self-built main room, real broad hinged entrance, actual separate movable wall panels, kitchen/wood table, bed and ordinary cloth/dishes are project-authored general set objects. The original exact approved muscular Tank actor retains original model, hierarchy, nine-bone rest and scale. Reversible white sock materials only in explicit source time-cut. Balanced neutral Workbench light is project-authored and bundled with source for deterministic clean rerender; it uses original stock mesh and actual scene geometry, no source frame textures.

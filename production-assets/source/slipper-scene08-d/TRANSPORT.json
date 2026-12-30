@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "format": "ordered USTAR zstd exact raw Blender native sampled poses; streaming selective restore, 128 MiB decode window",
+  "max_part_bytes": 3900000,
+  "groups": {
+    "scene08": {
+      "archive": {
+        "bytes": 22981015,
+        "sha256": "30374feed1fe9ca9d017702cceaafc4ba42268f79896b6dfa43c3c5c63de86ce"
+      },
+      "files": [
+        {
+          "path": "native/S08_F2661_reopen.blend",
+          "bytes": 117812818,
+          "sha256": "b59746ccab542459352d006864c4dbdf173f1558071c0f01e63e97d34f34a961"
+        },
+        {
+          "path": "native/S08_F2704_reopen.blend",
+          "bytes": 117789674,
+          "sha256": "6128e3ae8215bded3393c70163b0080831f7e508e6d579d093ebd217c022dbaa"
+        },
+        {
+          "path": "native/S08_F2725_reopen.blend",
+          "bytes": 117789674,
+          "sha256": "7515b6ea705f2c8e7ae1acda1d913a64fe85d639b23529c2f5d28b09ca307c2d"
+        }
+      ],
+      "parts": [
+        {
+          "path": "native_parts/scene08.tar.zst.part01",
+          "bytes": 3900000,
+          "sha256": "cb25194ec25d95818026832ec2913ad8a91d63f51f4f5488e7aea91e92b63e94"
+        },
+        {
+          "path": "native_parts/scene08.tar.zst.part02",
+          "bytes": 3900000,
+          "sha256": "2f09a0eebf8d5765fd3e7918a0a1e25bdcf6d17e2ed1fc892662aa6f8cbbc1e3"
+        },
+        {
+          "path": "native_parts/scene08.tar.zst.part03",
+          "bytes": 3900000,
+          "sha256": "74596b2764859be243b08849308b3ae44755501fb94bdf83884191860428ebc4"
+        },
+        {
+          "path": "native_parts/scene08.tar.zst.part04",
+          "bytes": 3900000,
+          "sha256": "c27ced3a81fdfcc4af611204506409275d8221e7a9af08c8b83954e7018758f8"
+        },
+        {
+          "path": "native_parts/scene08.tar.zst.part05",
+          "bytes": 3900000,
+          "sha256": "c572cc20fa3548e20bacd355a4ac2b95bd5700c11b3af1f32ca0d66c568a62cd"
+        },
+        {
+          "path": "native_parts/scene08.tar.zst.part06",
+          "bytes": 3481015,
+          "sha256": "38605a8d1da5e3126050df4a6bfe4e8a001b11f18655dbe6707c913a27febc0e"
+        }
+      ]
+    }
+  }
+}

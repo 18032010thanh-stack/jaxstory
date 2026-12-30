@@ -1,0 +1,490 @@
+{
+  "scene": "S08",
+  "revision": "D",
+  "checked_actual_native": 208,
+  "actual_individual_Blender_native": 168,
+  "actual_exact_RGB_verified_holds": 40,
+  "actual_render_elapsed": 248.70845940500294,
+  "actual_prior_H_inherited_son_grip_relative_matrix_max": 5.4836273193359375e-06,
+  "actual_elapsed_time_same_stored_prop_static_pairs_checked": 2,
+  "actual_elapsed_time_same_stored_prop_static_failures": 0,
+  "actual_prior_global_neighbor_floor_AABB_checks": 4,
+  "actual_prior_global_neighbor_floor_AABB_failures": 0,
+  "actual_D_C_camera_only_equivalence_sha256": "c1c7d838a0ef64baabbe88733e1fa938734b0961fbfc97c0bd2918b5ab666aa3",
+  "actual_numeric_lens_metadata_schema_bridge_sha256": "66cbdc6965cd9e20815b22e7d8a18340b62c11ee34965c7c97fda66fc36be398",
+  "actual_solid_count": 202,
+  "all_physical_categories": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "support_bad": 0,
+    "pin_bad": 0,
+    "lens": 0,
+    "view_block": 0,
+    "legacy": 0
+  },
+  "actual_original_Mom_true_native_plant": 40,
+  "actual_Mom_fixed_anchor_max_drift": 1.9581884894560517e-06,
+  "actual_Mom_fixed_anchor_max_pin": 1.915582308699824e-06,
+  "actual_Mom_true_floor_ray_gap": [
+    0.001999545842409134,
+    0.0019999928772449493
+  ],
+  "actual_same_sole_original_carrier_pin": {
+    "Son physical grip": 0.0,
+    "Mom true returned grip": 0.0
+  },
+  "actual_same_award_rigid_relative_max": 9.5367431640625e-06,
+  "actual_camera_lower_border_ray_count": 405,
+  "actual_source_exact_restoration": 2661,
+  "actual_source_same_sole_last_Son_frame": 2656,
+  "actual_source_same_sole_first_Mom_pin": 2704,
+  "native_actual_isolated_clean_RGB": [
+    {
+      "frame": 2564,
+      "actual_same_RGB": true,
+      "raw_sha256": "37099627b924e5001ef11e2b441e2319e6b5abe12403ac01aa777671693adb8c",
+      "reopen_sha256": "87a8a40c030559c093638cfaacfc67a27d83a44f214277277d90deb2fd7b575e",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 17",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 115",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2597,
+      "actual_same_RGB": true,
+      "raw_sha256": "b854fb1b6b73c95e9b9c0740e2ac076dae4c756f03e7bc722bf3bbc29fe180b6",
+      "reopen_sha256": "a72a6c4b89cd9aea6e330cc8b3e9bedf819fc96bbcff516c521c3d2620b0728c",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 17",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 115",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2618,
+      "actual_same_RGB": true,
+      "raw_sha256": "d3ea6f7ac7b367222fa0542d389993cb3a175512812b2db148762238b2c22228",
+      "reopen_sha256": "8a28f2c500c90364c4e642ad03bb3e0cae362ffa51bce933c2050ffc1708a2be",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 17",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 47",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2661,
+      "actual_same_RGB": true,
+      "raw_sha256": "facdd7bec5152417c628725487c3212b00e70da108a3ca50bc7f75407e6e5cf0",
+      "reopen_sha256": "125533f870ec25ede1aedbc033cbc9c5b41a4de4284dc1f5e2fb47f0a7753e86",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 5",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 47",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2688,
+      "actual_same_RGB": true,
+      "raw_sha256": "86e582742e015c34bd355a8919f8603caeef4701a7ebf065e88e4f3a8d8d5128",
+      "reopen_sha256": "39dfdff67509d05d7c7efc608dfa3e94fca6e23dcaaacc395cf666547d801c8c",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 5",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 47",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2704,
+      "actual_same_RGB": true,
+      "raw_sha256": "890816eb508c0c0e8e51a011007dcc1ce58c60fb2b57d3866dfe20fddb6ce601",
+      "reopen_sha256": "4e7dca59ea182d9a4f2c571bf66a857b7159c6304d79752fe4e61f187409de2a",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 5",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 59",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 2725,
+      "actual_same_RGB": true,
+      "raw_sha256": "e56fe9ebe2815b2acbf55579e040c20ed68727ff4aee8c3dd74dc378bd7e468a",
+      "reopen_sha256": "6f9a706938fc1910aa1c4d5d7a4e981c5904ca722e4db324d71563381a957ea5",
+      "packed_misc": {
+        "Mom 115": "Mom Authentic Misc 115",
+        "Mom 47": "Mom Authentic Misc 47",
+        "Mom 59": "Mom Authentic Misc 59",
+        "Son 17": "Son Authentic Misc 17",
+        "Son 5": "Son Authentic Misc 5"
+      },
+      "exact_original_actor_signatures": {
+        "Son": {
+          "role": "SL.CH.SON",
+          "exact_body_signatures": {
+            "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+            "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+            "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+            "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+            "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+            "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+          },
+          "active_genuine_image": "Son Authentic Misc 5",
+          "approved_root_scale": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "actual_loaded_root_scale": [
+            0.919999897480011,
+            0.919999897480011,
+            0.9200000166893005
+          ],
+          "actual_float_decomposition_scale_delta": 1.1920928955078125e-07,
+          "actual_same_Son_outgoing_world_delta": 1.5510039119703833e-07
+        },
+        "Mom": {
+          "role": "SL.CH.MOM_REAL",
+          "exact_body_signatures": {
+            "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+            "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+            "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+            "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+            "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+            "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+          },
+          "active_genuine_image": "Mom Authentic Misc 59",
+          "approved_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_loaded_root_scale": [
+            0.949999988079071,
+            0.949999988079071,
+            0.949999988079071
+          ],
+          "actual_float_decomposition_scale_delta": 0.0,
+          "actual_same_Son_outgoing_world_delta": 0.0
+        }
+      }
+    }
+  ],
+  "actual_guard_sha256": "b8e292e09c7b149e750774426a4c883da4370a02d0d25e8897a7efbf775f4bf6",
+  "source_code_sha256": "84ff22e14df4fd07198a8bc6a35a3bd9e029aa33e2068e33f8f6d49ce78d1420",
+  "silent_only": true,
+  "owner_approved": false
+}

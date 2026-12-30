@@ -1,0 +1,36 @@
+{
+  "all_four_original_WAVs_byte_exact_fresh_reproduction": true,
+  "files": [
+    {
+      "file": "Slipper_original_action_Foley_stem.wav",
+      "production_sha256": "d36e2fb9cd24abaabe5776531fc5d292b201512d6b68c8f366dcafe7db10a014",
+      "fresh_reproduced_sha256": "d36e2fb9cd24abaabe5776531fc5d292b201512d6b68c8f366dcafe7db10a014",
+      "same_bytes": true
+    },
+    {
+      "file": "Slipper_original_phonk_score_stem.wav",
+      "production_sha256": "caa3fbe6468f1a84b93e24a856b7923fb15ebcb9ae449b2eed9cb5cc43f04ac4",
+      "fresh_reproduced_sha256": "caa3fbe6468f1a84b93e24a856b7923fb15ebcb9ae449b2eed9cb5cc43f04ac4",
+      "same_bytes": true
+    },
+    {
+      "file": "Slipper_original_picture_sync_master.wav",
+      "production_sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81",
+      "fresh_reproduced_sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81",
+      "same_bytes": true
+    },
+    {
+      "file": "Slipper_original_picture_sync_mix.wav",
+      "production_sha256": "08e68ab5389a475b4b41269994216afb38f17158bb928c6935d2e0f82bf65f68",
+      "fresh_reproduced_sha256": "08e68ab5389a475b4b41269994216afb38f17158bb928c6935d2e0f82bf65f68",
+      "same_bytes": true
+    }
+  ],
+  "generation_script_sha256": "08eeb87b4e7a70bcbd4cef68a7590b2a5ea86e33919e9a3e4b0089e15ed10c6c",
+  "mastering_script_sha256": "8f70e2778b03bb89c5c807c476d233dfa615ad32945fce7bbbd61b4aa788cfb2",
+  "final_actual_cue_map_sha256": "906bdd60b92d01d4689142f94642643037ed39f8b9f82db550367bc967a420f2",
+  "AAC_exact_clock_QA_sha256": "88be64c65bbe671902577a25296494da9fde11e6958715c1e90145f9ebeb5d74",
+  "master_signal_QA_sha256": "f322e93dded151b5e902a1c96f3e5037de6d142915020e57570921e305f1bb27",
+  "owner_asset_status": "PROVISIONAL_ORIGINAL_ONLY remains S07-H inherited S08-D, no owner visual/audio final approval",
+  "perceptual_audio": "not verified"
+}

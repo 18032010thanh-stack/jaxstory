@@ -1,0 +1,31 @@
+{
+  "scene": "S07",
+  "rev": "H",
+  "asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+  "checked_native": 615,
+  "solid_count": 183,
+  "actual_source_sha256": "b45a121f3859a9ed9072d7a4be4997fd722389277120d0ec0b16b38ccc790f5d",
+  "configuration_sha256": "ee776c703d7b5bc222f8d284aeb3c8c33fc77bf25727b6b45c6d30db9b03cb1a",
+  "base_G_actual_guard_sha256": "d04b41075bc12f62de778b9af249eaafd396cd13519920d2a9a30ee5aef4ea62",
+  "all_clear": true,
+  "issues": {
+    "structure": [],
+    "head": [],
+    "cross": [],
+    "noncarrier": [],
+    "prop_pair": [],
+    "support_bad": [],
+    "grip_bad": [],
+    "lens": [],
+    "legacy": [],
+    "view_block": []
+  },
+  "actual_camera_only_native_rechecked": 145,
+  "actual_motion_native_rechecked": 22,
+  "exact_G_inherited_native_count": 448,
+  "original_non_camera_pose_meta_equal_max": 0,
+  "camera_audit_elapsed": 175.28929623799922,
+  "fold_audit_elapsed": 57.74227501099813,
+  "frame_count": 615,
+  "actual_guard_sha256": "a697c548041d430b93291de72e87a42a174c56e821c57ee86d3642229be8a7d3"
+}

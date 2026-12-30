@@ -1,0 +1,39 @@
+{
+  "status": "INDEPENDENT_PROVISIONAL_SCENE_PICTURE_PHYSICS_PASS",
+  "scene": "S07",
+  "revision": "H",
+  "asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+  "owner_approved": false,
+  "native_range": [
+    1936,
+    2550
+  ],
+  "native_count": 615,
+  "actual_sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+  "source_code": "scene07_dad_H.py",
+  "source_code_sha256": "ce6d17fb91498e391ceadf62cd7643b19c11d7796fcdc1921e677ee086fe6b84",
+  "immutable_base_G": "scene07_dad_G.py",
+  "immutable_base_G_sha256": "8e52d1c522c6de38ea043f2ee426956d60ccf063d8624acfe3f1bbf49834cfa2",
+  "camera_configuration": "audit/S07_H_camera_config.json",
+  "camera_configuration_sha256": "ee776c703d7b5bc222f8d284aeb3c8c33fc77bf25727b6b45c6d30db9b03cb1a",
+  "base_G_actual_guard_sha256": "d04b41075bc12f62de778b9af249eaafd396cd13519920d2a9a30ee5aef4ea62",
+  "complete_guard_sha256": "a697c548041d430b93291de72e87a42a174c56e821c57ee86d3642229be8a7d3",
+  "raw_frame_receipt_sha256": "cf8cf05b6215ee23e988d7693a31e997e3f533022dad9e591d540cb9f307f111",
+  "composite_frame_receipt_sha256": "f91b92f6e40ec7f425710f295a3d4494e1d656a74d20f5c209c71020c2fdb81f",
+  "receipt_lock_sha256": "6cb16d0dcc0bb8edf1b36a64fb3863db9119fedb94a296ad85ace64efb103760",
+  "outgoing_state": "locked/SCENE07_OUTGOING_2546_2550.json",
+  "outgoing_state_sha256": "195a01d857877934bdbf75dcf0e346e9d44c3f22bce590711756474858e14ef1",
+  "original_Dad_rig_rest_signature": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+  "same_linked_award": "Original same actual red-gold S06 award and single sole exact Son grip after offscreen actual return f2311, same physical matrix exact.",
+  "independent_review": "Entire G615 current source/actual previously reviewed; H revised167 current native source actual in same PTS, prior448 exact decoded retained, S06-G\u2192S07 H exact joint; physical all615 categories zero, actual 5 fresh RGB +8 exact G retained. User-provided source only; no final/audio or external donor approval.",
+  "provisional_specialty_source_sha256": "925c8cc60ab47c3157adc9092ced4b10eae4511a0a41b7d02fe524c1572c6afa",
+  "original_approved_source_sha256": "b45a121f3859a9ed9072d7a4be4997fd722389277120d0ec0b16b38ccc790f5d",
+  "original_approved_lock_sha256": "16890e783c79a1300c4cf7bf0481a2b3a40cf8562502ff86f3715da1201cb2f8",
+  "portable_source_chain": {
+    "scene07_dad.py": "371eab0a8b2ff61d2520bb0458eeb83b5620f5e9e202f4614ed5eb25de9bd7f5",
+    "scene07_dad_F.py": "e1a076c2bfb285d83dad16e3568a73b90f852c46fcae4b73c66db71bacde193f",
+    "scene07_dad_G.py": "8e52d1c522c6de38ea043f2ee426956d60ccf063d8624acfe3f1bbf49834cfa2",
+    "scene07_dad_H.py": "ce6d17fb91498e391ceadf62cd7643b19c11d7796fcdc1921e677ee086fe6b84"
+  },
+  "authorized_rehydrated_cast_binding": "Only actor library load path changed, full original canonical cast and all original pose/rig functions remain unchanged."
+}

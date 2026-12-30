@@ -1,0 +1,29 @@
+# Slipper S08-D — real Mom return and happy ending (provisional)
+
+Current independent complete picture/physical PASS and exact preceding S07-H joint. Global F2551–2758, 208 native authored pictures, 432×768 at 60 fps. Current original actual-only silent SHA-256 f0a4b4c13a31f6d8669c798fdd4fc44a928cc0d2e17d062be50d1dd94be2dba8. Earlier S07-H three specialty props remain **PROVISIONAL_ORIGINAL_ONLY**, no approved donor access or owner asset/final/audio approval; no new donor assets in S08-D.
+
+Complete original same physical real Mom actor and Son, genuine stock rigid gait, actual broad hinged home doorway, original unique blue/mint sole and same red-gold linked award from S06/S07, true original Son restoration, authentic real Mom expression and exact prepared original palm. Same sole first free F2657, same original Son appearance restored F2661, real Mom exact same unique sole and award first palm pin F2704, actual happy hearts F2720, original joyful hold F2747–2758 instead of unrelated washed-out external stinger. No literal animal or new voucher/award/sole, no source frame texture. Source H prior physical original stage is reused via exact local authorized restoration of its accepted F2520 pose proven same RGB/outgoing physical state as native F2550. Existing staged shoes/debris retain their original geometry and are physically placed clear of Mom's path.
+
+Current complete original procedural D scene source (scene08_return_draft.py, actual approved SHA-256 unchanged) generates all 208 native states. File retains historical draft filename, but the actual current D picture/physical lock and exact current camera source are pinned; do not mistake it for an unapproved source-only proposal. Previous stage adapter changes are only checked portable local stage/repository binding: no actor/material, pose, physical behavior or camera formulas changed. Three stored current D actual native editable poses F2661 (identity restoration), F2704 (physical same-sole Mom catch), F2725 (happy hold) are actual sampled poses, not a fully keyed multiframe .blend timeline.
+
+## Replay approved original D source
+
+Use exact separately published Slipper S01–03 portable base, exact S05-I shared caption-font source, and S07-H current source (including its upstream manifests and actual sampled stage transport), canonical authorized jaxstory checkout pinned at 80a4d152e7f34c38513b5b0d8279552b41dc468f. Requires Blender 4.3.2, Python 3, Pillow/NumPy, Git, Zstandard and FFmpeg. The wrapper verifies both full package manifests, reconstructs only exact previous H outgoing native F2520 via streaming selective restore, locally rehydrates original authorized official MISC and hair and performs actual RGB verification against accepted H F2520/F2550 receipt before evaluating original D. The existing H outgoing physical original role/world, original same sole/award, exact original root/joints/camera assertions are retained. No previous raw protected source/reference frames or prior runtime cast .blend are needed publicly.
+
+    python render_s08_d.py --base /path/to/slipper --s05 /path/to/slipper-s05-i --s07 /path/to/slipper-s07-h --repo /path/to/pinned-jaxstory --out ../s08-check --smoke
+    python render_s08_d.py --base /path/to/slipper --s05 /path/to/slipper-s05-i --s07 /path/to/slipper-s07-h --repo /path/to/pinned-jaxstory --out ../s08-replay
+
+Smoke evaluates all 208 native source procedural states sequentially, rendering five representative actual anchors. Full outputs all 208 current native pictures/captions. --metadata-only evaluates all native states with no D picture rendering. The actual approved current original D encoded prior visual can be reproduced from exact current authored captioned picture frames alone:
+
+    python scripts/recompose_approved_actual.py --current-captioned ../s08-replay/S08_captioned --output ../s08-current-provisional-actual.mp4
+
+The original complete independently passed actual D silent picture was separately recomposed byte-identical from existing approved original current 208 generated captioned files and fully decoded. This verifies actual original composition without publishing or using source footage.
+
+## Editable native sample restore
+
+    python scripts/restore_selected_pose.py --group scene08 --member native/S08_F2704_reopen.blend --output ../s08-portable
+    blender -b --disable-autoexec ../s08-portable/native/S08_F2704_reopen.blend --python-exit-code 97 -P scripts/relink_project_misc_hair.py -- --misc-dir "$MISC_DIR" --repo /path/to/pinned-jaxstory --output ../s08-local/F2704.blend
+
+MISC_DIR is local authorized canonical extracted textures/Misc folder. The streaming transport validates all raw members and materializes only selected samples. Original/derived protected face and hair raster payloads are absent; neutral scalar placeholders carry canonical local indices/source hashes and matte/authorized hair color formula. Exact original identity, rig and geometry remain intact. Local rehydrated real official textures must not be committed publicly. No reference video/image/audio, source frames, raw private paired review material, unlicensed donor data or internal paths distributed.
+
+Complete original current 208 raw and captioned native accepted receipt hashes, original full physical proof, prior H runtime proof, C→D non-camera equivalence and numeric lens metadata schema bridge, and portable current source/pose smoke checks are supplied. The actual current numeric saved-root epsilon and lens-schema proof are disclosed rather than falsely claiming bit-identical numeric values from a differently serialized previous stage. No final owner, full episode, 1080p30 or audio listening approval. Source prior credited licensed assets and original-only provisional S07 specialty props inherit exactly from pinned H; D structures/effects are authored original.

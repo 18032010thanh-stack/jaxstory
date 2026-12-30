@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "package": "slipper-scene08-d",
+  "scope": "current S08-D independently passed provisional original-only picture/physical, not owner final",
+  "files": [
+    {
+      "path": "BASE_REQUIREMENTS.json",
+      "bytes": 1272,
+      "sha256": "1199ea430c5aaa29d6b6412241a789a6f53a32295d69be846e32ec8e61e891b0"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 1342,
+      "sha256": "f8cc0c32ac1a75ac1cfb46f34cc0872b38ad989ef6ce529cd966224da9a95d23"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5865,
+      "sha256": "d1034e28d19be0e9455906246df1ca1b6d41cbc8d0433a70c8fca196095f865f"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 19076,
+      "sha256": "d46628d141490e0f9abef61b8f27e38867f17ec2f94709b98ae58e6d36fca1df"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 2128,
+      "sha256": "fd5af34058bfe8bce6616b4559f54f709f33298b694e47f57023baaf84177ef1"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "cb25194ec25d95818026832ec2913ad8a91d63f51f4f5488e7aea91e92b63e94"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "2f09a0eebf8d5765fd3e7918a0a1e25bdcf6d17e2ed1fc892662aa6f8cbbc1e3"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "74596b2764859be243b08849308b3ae44755501fb94bdf83884191860428ebc4"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part04",
+      "bytes": 3900000,
+      "sha256": "c27ced3a81fdfcc4af611204506409275d8221e7a9af08c8b83954e7018758f8"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part05",
+      "bytes": 3900000,
+      "sha256": "c572cc20fa3548e20bacd355a4ac2b95bd5700c11b3af1f32ca0d66c568a62cd"
+    },
+    {
+      "path": "native_parts/scene08.tar.zst.part06",
+      "bytes": 3481015,
+      "sha256": "38605a8d1da5e3126050df4a6bfe4e8a001b11f18655dbe6707c913a27febc0e"
+    },
+    {
+      "path": "payload/audit/S08_EXACT_NATIVE_CAPTIONS.json",
+      "bytes": 827,
+      "sha256": "5b6b1621db388acdca7aac9d86d74435e66e4c89e26ebad7f147b37166fda729"
+    },
+    {
+      "path": "payload/audit/S08_locked_stage_fast_adapter.py",
+      "bytes": 8276,
+      "sha256": "be2933fe5ca279f2e0d4b7f4a2595c58ff1a1cf13931170427a344ce8f8d9f87"
+    },
+    {
+      "path": "payload/audit/r6_sagittal_footplant.py",
+      "bytes": 4073,
+      "sha256": "d71471a25091ebd78d6856d641d6dec84fe3c214b5e77b3939f28ab8e1dbbc23"
+    },
+    {
+      "path": "payload/audit/scene08_portable_replay.py",
+      "bytes": 1242,
+      "sha256": "d151a8c3ae32b6caf4449a2a97e9efb0a19fd580b66228958d386568b41b8bbc"
+    },
+    {
+      "path": "payload/caption_s08_d.py",
+      "bytes": 1995,
+      "sha256": "f3b9f38a1899d3f8f0d64cab271e1dad602da2b2c2099ac90fd72fb9b29bac82"
+    },
+    {
+      "path": "payload/locked/SCENE08_APPROVAL.json",
+      "bytes": 2938,
+      "sha256": "29531397161725ec47acbec0092de3bb2f1eaf97b97d0789853d3e1c74107ebd"
+    },
+    {
+      "path": "payload/locked/SCENE08_OUTGOING_2754_2758.json",
+      "bytes": 47385,
+      "sha256": "326de8c36e3cfc3da21da1c20e565f40f9dc14ba5e99ebb7d13344a3e7093843"
+    },
+    {
+      "path": "payload/scene08_return_draft.py",
+      "bytes": 14407,
+      "sha256": "84ff22e14df4fd07198a8bc6a35a3bd9e029aa33e2068e33f8f6d49ce78d1420"
+    },
+    {
+      "path": "proof/ACTUAL_FRAME_RECEIPT_CHECK.json",
+      "bytes": 161,
+      "sha256": "2ccff2caa0c5e47c29a6b9cb693e6a2cc23316df46d5a5e66a070f11c9d37897"
+    },
+    {
+      "path": "proof/ACTUAL_NATIVE_STATE_RECEIPT.json",
+      "bytes": 863763,
+      "sha256": "6b26091e53595b837eddefe75cf9df5bcc15233293a89451f5a58a38ca98c876"
+    },
+    {
+      "path": "proof/APPROVED_COMPOSITE_FRAMES.json",
+      "bytes": 52712,
+      "sha256": "51ec7e4b8e363f4bf897cc06e39fc1c9a5b3be1ae66da85e70629e2153f0475c"
+    },
+    {
+      "path": "proof/APPROVED_GUARD_SUMMARY.json",
+      "bytes": 763,
+      "sha256": "32ae32cc758c9c215e00d11219375a52f11f087ae1abf550e46b91a1677878df"
+    },
+    {
+      "path": "proof/APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 21548,
+      "sha256": "4eb01c25b2c185498e5ed0d0878262a1869655860575a2dc6b007b11b8dbc8c8"
+    },
+    {
+      "path": "proof/APPROVED_RAW_FRAMES.json",
+      "bytes": 52712,
+      "sha256": "c8ab8f7ec486f741dccc2918d37f762f76e4364384812976fc7539685d3ae5bf"
+    },
+    {
+      "path": "proof/CURRENT_NON_CAMERA_EQUIVALENCE.json",
+      "bytes": 27092,
+      "sha256": "c1c7d838a0ef64baabbe88733e1fa938734b0961fbfc97c0bd2918b5ab666aa3"
+    },
+    {
+      "path": "proof/LENS_METADATA_SCHEMA_BRIDGE.json",
+      "bytes": 64088,
+      "sha256": "66cbdc6965cd9e20815b22e7d8a18340b62c11ee34965c7c97fda66fc36be398"
+    },
+    {
+      "path": "proof/NATIVE_PRIVACY_AUDIT.json",
+      "bytes": 1587,
+      "sha256": "883c5eaa837bdb3f16852497793c3149c9e4c6a77de3f41111f38d0f529757bc"
+    },
+    {
+      "path": "proof/PROVENANCE.md",
+      "bytes": 779,
+      "sha256": "073cd2a6f3ce3c088f5143220a197fe50f1f3c53ed0c82d0c6162e3818e18d67"
+    },
+    {
+      "path": "render_s08_d.py",
+      "bytes": 6179,
+      "sha256": "31076c0592e8e814cc46e9d144913256deadb66d1ddf84400d0fe1dc2fef1f97"
+    },
+    {
+      "path": "scripts/recompose_approved_actual.py",
+      "bytes": 1152,
+      "sha256": "ed2990c9cd34f3fdac5a077c2a4366d57ff3838d6fb8cadb81caf9e2cb8bbb0e"
+    },
+    {
+      "path": "scripts/relink_project_misc_hair.py",
+      "bytes": 3671,
+      "sha256": "a0ab106eb62db910cc79bba0825e6b2eff4cd489bbd22ebb15c59c2eb4f79d63"
+    },
+    {
+      "path": "scripts/restore_selected_pose.py",
+      "bytes": 2486,
+      "sha256": "64636eca6c9561f3692e5d7a5bbf78c8c1c1e01cb98a9a10163fb490c5cfa0ee"
+    }
+  ],
+  "file_count_excluding_manifest": 33,
+  "bytes_excluding_manifest": 24190534,
+  "max_file_bytes": 3900000,
+  "approved_actual_sha256": "f0a4b4c13a31f6d8669c798fdd4fc44a928cc0d2e17d062be50d1dd94be2dba8",
+  "transport_manifest_sha256": "fd5af34058bfe8bce6616b4559f54f709f33298b694e47f57023baaf84177ef1"
+}

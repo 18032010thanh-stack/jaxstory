@@ -1,0 +1,267 @@
+{
+  "source_native_count": 2759,
+  "native_fps": 60,
+  "final_even_count": 1380,
+  "final_fps": 30,
+  "final_exact_pcm_samples": 2208000,
+  "actual_scene_locks": [
+    {
+      "scene": 1,
+      "revision": "S01-corrected",
+      "source_native_range": [
+        0,
+        271
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "6481a90fb564431133a4a28ff7edca607331560923043cffab52dc696484cf19",
+      "accepted_lock_sha256": "2afc9971e27fa481566532aa621410c12b475aecc9986b4814e2e588ea153208"
+    },
+    {
+      "scene": 2,
+      "revision": "S02",
+      "source_native_range": [
+        272,
+        462
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "b654341810d70329cc26cff9f7a621ddc2e5ae22c3b2bae031aacd097dc251b5",
+      "accepted_lock_sha256": "bc3959b1019c41b6fcbf0d7781f2ccb1c0b08418084e7f8c536ab8a7dd1f8610"
+    },
+    {
+      "scene": 3,
+      "revision": "S03-E",
+      "source_native_range": [
+        463,
+        809
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "4f04f41394326e84b02a6870b421f92fdb9c5d7a2b11819336cfa891d9c4974c",
+      "accepted_lock_sha256": "4fc9c44e6b78c285f3b42b532c973db520ad3ec0d211f984cbadd94a6f77fc24"
+    },
+    {
+      "scene": 4,
+      "revision": "S04-Q",
+      "source_native_range": [
+        810,
+        1282
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "8bf26ca4eeb8ac69d0d0dcfd7e75c401a09d2f295ef34376e9377841aabff3ec",
+      "accepted_lock_sha256": "62da7fd6dace50e7a2e70592db065960a704e3d95d233f33972e7f99da998b5d"
+    },
+    {
+      "scene": 5,
+      "revision": "S05-I",
+      "source_native_range": [
+        1283,
+        1602
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "6c2663013cce02483ab085dc54d0f061cb7219d278d85d3db9ad5e91da7fc626",
+      "accepted_lock_sha256": "229c9201ce583833873da34f06b651d660f5cebf6390209366f1024f9b36aba4"
+    },
+    {
+      "scene": 6,
+      "revision": "S06-G",
+      "source_native_range": [
+        1603,
+        1935
+      ],
+      "independent_status": "INDEPENDENT_SCENE_PASS",
+      "actual_silent_picture_sha256": "f8384532d13eb6e22de63be5454e2425e5053873fa0c585c5ac167a7b9252150",
+      "accepted_lock_sha256": "10591aac241bfb508e614abeb5ad7a7e32d43c3e68513f36cb50e18955809dbc"
+    },
+    {
+      "scene": 7,
+      "revision": "S07-H",
+      "source_native_range": [
+        1936,
+        2550
+      ],
+      "independent_status": "INDEPENDENT_PROVISIONAL_SCENE_PICTURE_PHYSICS_PASS",
+      "actual_silent_picture_sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+      "accepted_lock_sha256": "16890e783c79a1300c4cf7bf0481a2b3a40cf8562502ff86f3715da1201cb2f8",
+      "actual_complete_guard_sha256": "a697c548041d430b93291de72e87a42a174c56e821c57ee86d3642229be8a7d3",
+      "asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+      "owner_approved": false
+    },
+    {
+      "scene": 8,
+      "revision": "S08-D",
+      "source_native_range": [
+        2551,
+        2758
+      ],
+      "independent_status": "INDEPENDENT_PROVISIONAL_SCENE_PICTURE_PHYSICS_PASS",
+      "actual_silent_picture_sha256": "f0a4b4c13a31f6d8669c798fdd4fc44a928cc0d2e17d062be50d1dd94be2dba8",
+      "accepted_lock_sha256": "64a141d49d9a0a08ea060744f7b3550437c77181110d2aa64cf20e3a0b282660",
+      "actual_complete_guard_sha256": "b8e292e09c7b149e750774426a4c883da4370a02d0d25e8897a7efbf775f4bf6",
+      "asset_mode": "PROVISIONAL_ORIGINAL_ONLY",
+      "owner_approved": false
+    }
+  ],
+  "actual_physical_artifact_fingerprints": {
+    "opening_true_ground": {
+      "project_relative_path": "render/S1-supportfix-B/grounded_sole_evidence.json",
+      "sha256": "7b1d25cd8fee9dc5fc19e85bc6f8ea4fcbb1c93f602b4ea554c797fe10577890"
+    },
+    "S02_actual_ground": {
+      "project_relative_path": "audit/scene_foot_support_door.json",
+      "sha256": "ad3e51547dea72c0d661d21b869275dcfbcd28fc4afa0b00e387221899ca5e27"
+    },
+    "S03_actual_prop_custody": {
+      "project_relative_path": "render/S03-full-E/physical_contact_evidence.json",
+      "sha256": "4a6b0fd29388a024c5f0575446d4125e804fa77cb4e840ce418d650bf0da0152"
+    },
+    "S04_Q_actual_physical": {
+      "project_relative_path": "render/S04-full-Q/physical_complete_evidence.json",
+      "sha256": "4bea2c2458d875fd6864c26331f16f49222c7621522996996bc010d4c25c37cd"
+    },
+    "S05_I_actual_physical": {
+      "project_relative_path": "render/S05-full-I/physical_complete_evidence.json",
+      "sha256": "1fe394ea9e69e59955439aca8c365f0868ca91740ee4dbe89cbbf195034f3909"
+    },
+    "S06_G_actual_full_guard": {
+      "project_relative_path": "audit/S06_G_full_guard.json",
+      "sha256": "1e4b0d168a7df39ff7fdf15aba6a4c4a29fdf9c37d4f56d0a973c0791211d4d2"
+    },
+    "S07_H_actual_full_guard": {
+      "project_relative_path": "audit/S07_H_full_guard.json",
+      "sha256": "a697c548041d430b93291de72e87a42a174c56e821c57ee86d3642229be8a7d3"
+    },
+    "S08_D_actual_full_guard": {
+      "project_relative_path": "audit/S08_D_full_guard.json",
+      "sha256": "b8e292e09c7b149e750774426a4c883da4370a02d0d25e8897a7efbf775f4bf6"
+    }
+  },
+  "actual_s01_grounded_supports": {
+    "Son": [
+      6,
+      15,
+      23,
+      30,
+      38
+    ],
+    "Mom": [
+      1,
+      15,
+      28,
+      41
+    ],
+    "real_unique_sole_pickup_contact": 77,
+    "real_lift": 78
+  },
+  "actual_s03_same_sole_first_free": 653,
+  "actual_s03_same_sole_cartoon_tap_visible_native": 718,
+  "actual_s03_same_sole_same_palm_catch": 794,
+  "actual_s04_Q_same_phone_first_palm": 1064,
+  "actual_s04_Q_same_sole_first_free": 1167,
+  "actual_s04_Q_three_desktop_contacts": [
+    1187,
+    1214,
+    1235
+  ],
+  "actual_s04_Q_cap_hit_and_detach": [
+    1260,
+    1261
+  ],
+  "actual_s05_Principal_plant_handoffs": [
+    1288,
+    1292,
+    1295,
+    1299,
+    1303,
+    1483,
+    1490,
+    1498,
+    1505,
+    1512,
+    1520,
+    1527,
+    1534,
+    1542,
+    1549,
+    1556,
+    1564,
+    1571,
+    1578,
+    1586,
+    1593,
+    1600
+  ],
+  "actual_s06_G_unique_sole_first_free": 1765,
+  "actual_s06_G_near_tangent_comic_taps": [
+    1825,
+    1844
+  ],
+  "actual_s06_G_distinct_bag_first_pavement_support": [
+    1833,
+    1851
+  ],
+  "actual_s06_G_distinct_actors_settled_support": [
+    1846,
+    1866
+  ],
+  "actual_s06_G_red_gold_award_transfer_linked_sole": 1906,
+  "actual_late_H_D_anchor_proof": {
+    "actual_S07_Tank_stance_phases": [
+      1954,
+      1962,
+      1971,
+      1981
+    ],
+    "actual_S07_unique_sole_first_free": 2249,
+    "actual_S07_near_tangent_comic_contact": 2265,
+    "actual_S07_visible_airborne": 2324,
+    "actual_S07_pink_scrub_frames": [
+      2425,
+      2437,
+      2449
+    ],
+    "actual_S07_single_cloth_fold": [
+      2474,
+      2481,
+      2485
+    ],
+    "actual_S08_real_Mom_stance_transfers": [
+      {
+        "f": 2551,
+        "stance_id": 0,
+        "stance": "Left Leg"
+      },
+      {
+        "f": 2559,
+        "stance_id": 1,
+        "stance": "Right Leg"
+      },
+      {
+        "f": 2567,
+        "stance_id": 2,
+        "stance": "Left Leg"
+      },
+      {
+        "f": 2575,
+        "stance_id": 3,
+        "stance": "Right Leg"
+      },
+      {
+        "f": 2583,
+        "stance_id": 4,
+        "stance": "Left Leg"
+      },
+      {
+        "f": 2591,
+        "stance_id": null,
+        "stance": null
+      }
+    ],
+    "actual_S08_same_single_sole_first_free": 2657,
+    "actual_S08_original_Son_restored": 2661,
+    "actual_S08_first_same_sole_Mom_grip": 2704,
+    "actual_S08_final_same_sole_Mom_grip": 2758,
+    "actual_S08_happy_hold_preserves_2747_2758_no_unrelated_stinger": true
+  },
+  "all_audio_events_locked_to_accepted_actual_visible_picture_and_agent2_physical_guard": true,
+  "source_audio_not_accessed_or_used": true,
+  "owner_picture_asset_status": "PROVISIONAL_ORIGINAL_ONLY S07-H specialty props; inherited by S08-D. not owner-approved; audio technical source does not change this status."
+}

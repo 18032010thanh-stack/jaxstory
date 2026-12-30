@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "package": "slipper-audio-original",
+  "scope": "original score and causal Foley technical source; full provisional picture only; no owner final/video/listening approval",
+  "native_count": 2759,
+  "native_rate": 60,
+  "final_even_picture_count": 1380,
+  "final_fps": 30,
+  "duration_s": 46.0,
+  "exact_pcm_samples_per_channel": 2208000,
+  "sample_rate": 48000,
+  "master_sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81",
+  "technical_loudness": {
+    "integrated_LUFS": -16.92,
+    "true_peak_dBTP": -1.94,
+    "LRA_LU": 6.5,
+    "threshold_LUFS": -27.12
+  },
+  "source_clock_exact_cues": 107,
+  "all_four_WAVs_full_decode_and_fresh_byte_exact": true,
+  "transport_restore_all_four_WAVs_SHA_exact": true,
+  "AAC_test_correlation": 0.9994933422377505,
+  "perceptual_audio_listening_verified": false,
+  "owner_picture_asset_status": "PROVISIONAL_ORIGINAL_ONLY S07-H inherited S08-D; not approved by owner",
+  "file_count_excluding_manifest": 17,
+  "bytes_excluding_manifest": 16893490,
+  "max_file_bytes": 3900000,
+  "transport_manifest_sha256": "af51088a497a858af0989ca78a593b9de3827315a46d79b6869e3c041e47e821",
+  "files": [
+    {
+      "path": "CREDITS.md",
+      "bytes": 606,
+      "sha256": "8287bbc34aea744ac9e9d69f12b433c5930bf8cbface4af15b03d80df8d299f2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3786,
+      "sha256": "7f5d86df4ebc2ca784caa0f1a7897cfdcb8af48255de3d285586db1a6b17155f"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 2491,
+      "sha256": "af51088a497a858af0989ca78a593b9de3827315a46d79b6869e3c041e47e821"
+    },
+    {
+      "path": "audio_original_manifest.json",
+      "bytes": 97053,
+      "sha256": "f206535af6de8290247224b1e052d492284ebb7dbcdd5236de088faab3550baf"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "55855ce6203c965a3056dd66a80fcc5ec438ca5852b590ad12e9aa0e81967670"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "ba0da89c64d8b1b81d2e7c75e72432a1f2cbb0db0af0f86c0aa01b5c0e4b578e"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "657426c0fd71791c1807ca941e29fc6688e662424fc934b02b2047f692c6e9c8"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part04",
+      "bytes": 3900000,
+      "sha256": "7115f424b044687a6e7d87ecb3ff4e0844d775c53369f723e79495f616ab1cc9"
+    },
+    {
+      "path": "parts/audio/audio.tar.zst.part05",
+      "bytes": 1049429,
+      "sha256": "83a9163284c7985b095cc1081c473096df1afa8a8805af2171ddb0b6f8e491b6"
+    },
+    {
+      "path": "proof/aac_exact_clock_QA.json",
+      "bytes": 761,
+      "sha256": "88be64c65bbe671902577a25296494da9fde11e6958715c1e90145f9ebeb5d74"
+    },
+    {
+      "path": "proof/audio_cue_picture_evidence.json",
+      "bytes": 8072,
+      "sha256": "c4f6bb64338a6e4afbabab3cdcfc5f0a6c788457a0619a6acadef8ee249ebe82"
+    },
+    {
+      "path": "proof/audio_master_signal_QA.json",
+      "bytes": 41684,
+      "sha256": "f322e93dded151b5e902a1c96f3e5037de6d142915020e57570921e305f1bb27"
+    },
+    {
+      "path": "proof/audio_reproducibility_receipt.json",
+      "bytes": 1895,
+      "sha256": "9cc74db749ab5c44e2cbc9ae411ab06283f09e749c5b5a12607f28496199811b"
+    },
+    {
+      "path": "scripts/create_slipper_score_foley.py",
+      "bytes": 17193,
+      "sha256": "08eeb87b4e7a70bcbd4cef68a7590b2a5ea86e33919e9a3e4b0089e15ed10c6c"
+    },
+    {
+      "path": "scripts/master_slipper_audio.py",
+      "bytes": 6438,
+      "sha256": "8f70e2778b03bb89c5c807c476d233dfa615ad32945fce7bbbd61b4aa788cfb2"
+    },
+    {
+      "path": "scripts/restore_transport.py",
+      "bytes": 3174,
+      "sha256": "7ba30f6a6304bcc4dfacf71f717373243b21898d276081f4bdaa298a9b0ccd2a"
+    },
+    {
+      "path": "slipper_cue_map_FINAL.json",
+      "bytes": 60908,
+      "sha256": "906bdd60b92d01d4689142f94642643037ed39f8b9f82db550367bc967a420f2"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "package": "slipper-s07-h",
+  "scope": "current S07-H independently passed provisional original-only picture/physical, not owner final",
+  "files": [
+    {
+      "path": "BASE_REQUIREMENTS.json",
+      "bytes": 1625,
+      "sha256": "9cf76a1a104b17b5d4c825117cc39e31d0f0dacf072e1650e52ac23bb9d324a1"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 2109,
+      "sha256": "9e79adcb98a9be4bf3b1dfe29d96fa0604418a50e22811cf9aafdca8d9fd35f1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6489,
+      "sha256": "c7d17752903158ffc488bebb6c33c7447e02012028ce1c161148d9c8587627c8"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 4874,
+      "sha256": "ea2c9bfd27f695f1a870c77a5cc543b1b9cfd094afefe126842ca56e6e8556eb"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 2128,
+      "sha256": "aa652ac6164d9b13fb0b3d934752a134c100d4d983dd5bb178c271b9ad468ca5"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "b18f48839904bdc231edca2cc5aaaddbfcce1c7bc9711fed6774e86ffbbdea4e"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "38783052f85e73d1b3d63cbad5ff3367c36b613262645b4d91e949cea12a5e6f"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "83970bf7a91d7c6e36b745182c2d19cabf9f31867d6f75bdcf754cf89acce857"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part04",
+      "bytes": 3900000,
+      "sha256": "8edd3013118a45944528c36f4dc530aa1a58d82bdd0330bef1c3ebaa4839ce84"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part05",
+      "bytes": 3900000,
+      "sha256": "32e38f7e766a5d34ff7185725fa13da7d4c6c6461b26304ec08281a0c46935b0"
+    },
+    {
+      "path": "native_parts/scene07.tar.zst.part06",
+      "bytes": 1954712,
+      "sha256": "7267dae2b183b75ed23d8d0a3b6036895341855732491266e2d8419ba18aa4f6"
+    },
+    {
+      "path": "payload/audit/S07_EXACT_NATIVE_CAPTIONS.json",
+      "bytes": 2229,
+      "sha256": "ecc1a3ecbdecfcb932849d66d9e85e10e2624ba3a94cfd12d88d0caa2093c03f"
+    },
+    {
+      "path": "payload/audit/S07_H_camera_config.json",
+      "bytes": 385,
+      "sha256": "ee776c703d7b5bc222f8d284aeb3c8c33fc77bf25727b6b45c6d30db9b03cb1a"
+    },
+    {
+      "path": "payload/audit/provisional_s07_special.py",
+      "bytes": 2376,
+      "sha256": "925c8cc60ab47c3157adc9092ced4b10eae4511a0a41b7d02fe524c1572c6afa"
+    },
+    {
+      "path": "payload/audit/scene07_portable_replay.py",
+      "bytes": 1357,
+      "sha256": "e388fda0827adf7dbbe1baf36c78ab37270a70907e402b8ae529bab3fa1df40d"
+    },
+    {
+      "path": "payload/audit/tank_plant_solver.py",
+      "bytes": 6220,
+      "sha256": "179c99d416e87275404e777719cdb90b0ad5b99b2afde413b7bb0542d4b5946a"
+    },
+    {
+      "path": "payload/caption_s07_h.py",
+      "bytes": 1995,
+      "sha256": "c0675f8fdcafc42c58a45b113aa95750c89b3108ff5caf2c2272ba142a7d594a"
+    },
+    {
+      "path": "payload/lighting/S07_balanced_daylight.sl",
+      "bytes": 1130,
+      "sha256": "7c252093e90144f19ed5562282ce66da201f734451bd6a2c2c3932bb1d8eaf52"
+    },
+    {
+      "path": "payload/locked/SCENE07_APPROVAL.json",
+      "bytes": 2898,
+      "sha256": "0e53ce7dad22eefdbfad68cc142c36d87524e3d283bb94a20b6270989b935ac6"
+    },
+    {
+      "path": "payload/locked/SCENE07_OUTGOING_2546_2550.json",
+      "bytes": 55405,
+      "sha256": "195a01d857877934bdbf75dcf0e346e9d44c3f22bce590711756474858e14ef1"
+    },
+    {
+      "path": "payload/scene07_dad.py",
+      "bytes": 46717,
+      "sha256": "371eab0a8b2ff61d2520bb0458eeb83b5620f5e9e202f4614ed5eb25de9bd7f5"
+    },
+    {
+      "path": "payload/scene07_dad_F.py",
+      "bytes": 1335,
+      "sha256": "e1a076c2bfb285d83dad16e3568a73b90f852c46fcae4b73c66db71bacde193f"
+    },
+    {
+      "path": "payload/scene07_dad_G.py",
+      "bytes": 1272,
+      "sha256": "8e52d1c522c6de38ea043f2ee426956d60ccf063d8624acfe3f1bbf49834cfa2"
+    },
+    {
+      "path": "payload/scene07_dad_H.py",
+      "bytes": 2264,
+      "sha256": "ce6d17fb91498e391ceadf62cd7643b19c11d7796fcdc1921e677ee086fe6b84"
+    },
+    {
+      "path": "proof/ACTUAL_FRAME_RECEIPT_CHECK.json",
+      "bytes": 255,
+      "sha256": "068e942030125f5070235a36b3190b5403cd0c877cc46a3106c48454823bf84e"
+    },
+    {
+      "path": "proof/ACTUAL_NATIVE_STATE_RECEIPT.json",
+      "bytes": 2551238,
+      "sha256": "6fb5cad2a667de89f18423ce06b3a95c521079cca32a20c50493c6c681e18f30"
+    },
+    {
+      "path": "proof/APPROVED_COMPOSITE_FRAMES.json",
+      "bytes": 155683,
+      "sha256": "0b37c5e1facbd130f79e3007f6d7fd3af2ce18043db97605a0a3b78aeb8c75f2"
+    },
+    {
+      "path": "proof/APPROVED_GUARD_SUMMARY.json",
+      "bytes": 1029,
+      "sha256": "5798433428e09eb8e34c6d7b00ae777baa8febff3710ebc646fea2151bcbf853"
+    },
+    {
+      "path": "proof/APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 41551,
+      "sha256": "32a630f668fc2f76d3f4a2fc745f90714d83ded2e643834535032c6875aafb87"
+    },
+    {
+      "path": "proof/APPROVED_RAW_FRAMES.json",
+      "bytes": 155683,
+      "sha256": "100e24841209b00f70d793b89f06a4217bf1aa106ac89377c2a59c7933d45335"
+    },
+    {
+      "path": "proof/H_OUTGOING_F2520_RUNTIME.json",
+      "bytes": 713,
+      "sha256": "638969f41059672bafe3afe14d8ecad71ef8bb1dd062491ad056fa14d5869f3b"
+    },
+    {
+      "path": "proof/NATIVE_PRIVACY_AUDIT.json",
+      "bytes": 1587,
+      "sha256": "178bdf804d03901d3f50227adfc878ab1ecf58b3cb35d6dab803720e41ff3d7e"
+    },
+    {
+      "path": "proof/PROVISIONAL_PROPS_PROVENANCE.md",
+      "bytes": 2406,
+      "sha256": "a061eb28fb62a2201029e0f46f4386deec1f2e8a4d06f4fedb97796fd80c8b1e"
+    },
+    {
+      "path": "render_s07_h.py",
+      "bytes": 4231,
+      "sha256": "68771e042c7f07635d24aab024bcacac2338c74a1cc1e5d1138e1b2294505eb5"
+    },
+    {
+      "path": "scripts/recompose_approved_actual.py",
+      "bytes": 2457,
+      "sha256": "d86ccdcb2600731eba99f211ed64d8bac27a96a128951bfd116f4521b029028b"
+    },
+    {
+      "path": "scripts/relink_project_misc_hair.py",
+      "bytes": 3671,
+      "sha256": "a0ab106eb62db910cc79bba0825e6b2eff4cd489bbd22ebb15c59c2eb4f79d63"
+    },
+    {
+      "path": "scripts/restore_selected_pose.py",
+      "bytes": 2486,
+      "sha256": "64636eca6c9561f3692e5d7a5bbf78c8c1c1e01cb98a9a10163fb490c5cfa0ee"
+    }
+  ],
+  "file_count_excluding_manifest": 37,
+  "bytes_excluding_manifest": 24520510,
+  "max_file_bytes": 3900000,
+  "approved_actual_sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+  "transport_manifest_sha256": "aa652ac6164d9b13fb0b3d934752a134c100d4d983dd5bb178c271b9ad468ca5"
+}

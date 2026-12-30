@@ -1,0 +1,127 @@
+{
+  "source_metadata_scope": "Five fresh sparse representative procedural replay samples from pinned exact merged source; actual original production all615 native physical/metadata and picture receipt verified separately. No second full portable rerender claimed.",
+  "actual_approved_native_count": 615,
+  "actual_raw_frame_receipts_verified": 615,
+  "actual_captioned_frame_receipts_verified": 615,
+  "fresh_portable_procedural_samples": [
+    {
+      "frame": 1970,
+      "actual_native_state_exact_max_delta": 0,
+      "raw": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "4ea9c22c47fa51f48a98a2271f89b957e4bd96cec4c8ce5f4a0b86bd6ef2e71f"
+      },
+      "captioned": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "b4faf355d583f0e435f9e7df87560135f372c34ef39d2c4a5be4db8c621b2c29"
+      }
+    },
+    {
+      "frame": 2076,
+      "actual_native_state_exact_max_delta": 0,
+      "raw": {
+        "exact_RGB": false,
+        "different_pixel_count": 59,
+        "max_RGB_delta": 35,
+        "mean_RGB_delta": 0.0006811824845679012,
+        "generated_RGB_sha256": "d1080abccb8f4de5819b298c5d89dfbe58a4e046c2836b07e444f82d2f44589c"
+      },
+      "captioned": {
+        "exact_RGB": false,
+        "different_pixel_count": 59,
+        "max_RGB_delta": 35,
+        "mean_RGB_delta": 0.0006811824845679012,
+        "generated_RGB_sha256": "bf1a1bdd764d2a08414cc7aa619d6a2789a5f2436d783db40b6c12b83ec3cc58"
+      }
+    },
+    {
+      "frame": 2265,
+      "actual_native_state_exact_max_delta": 0,
+      "raw": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "00c98a6b964abbcc4ca5ab84c0fdb5cac6930d7850317ddeb61c02463e1036b8"
+      },
+      "captioned": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "0ae5d3ffe3bd9e914e94058cfa90b30d09b36b561157e6a24ea071cf7b8fd00d"
+      }
+    },
+    {
+      "frame": 2485,
+      "actual_native_state_exact_max_delta": 0,
+      "raw": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "195efabf021ea2bbc18a16438504ef7d06c566ce1c488bb47bb3275f5b47450f"
+      },
+      "captioned": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "c02895579f0c49097859407d5d043d9013cd3530e16f91e3a7024711dd31578f"
+      }
+    },
+    {
+      "frame": 2520,
+      "actual_native_state_exact_max_delta": 0,
+      "raw": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "70528fd4a07185212e6b966c524d3b409f598174d01602cac3abf6be47feac47"
+      },
+      "captioned": {
+        "exact_RGB": true,
+        "different_pixel_count": 0,
+        "max_RGB_delta": 0,
+        "mean_RGB_delta": 0.0,
+        "generated_RGB_sha256": "6c945855feb2e7b3e4c63fe9c89e0d97cb0ba1fac23f9824774e2dd4e75354af"
+      }
+    }
+  ],
+  "raw_RGB_exact_samples": 4,
+  "captioned_RGB_exact_samples": 4,
+  "source_state_samples_equal": 5,
+  "sparse_sample_difference_disclosure": "F2076 59 pixels differ, max35/255 across floor anti-alias contour; original current pose re-open render exactly reproduces approved F2076; no pose/rig/source state discrepancy. Do not claim all sparse procedural RGB exact.",
+  "local_rehydrated_actual_sampled_native_pose_reopens": [
+    {
+      "frame": 2076,
+      "rehydrated_original_Misc_and_hair_native_pose_RGB_exact": true,
+      "actual_RGB_sha256": "ed3078a9135d5191a6c1d1bc5db2832cfb95916f1f249921168bb52a9d6a6a22"
+    },
+    {
+      "frame": 2485,
+      "rehydrated_original_Misc_and_hair_native_pose_RGB_exact": true,
+      "actual_RGB_sha256": "195efabf021ea2bbc18a16438504ef7d06c566ce1c488bb47bb3275f5b47450f"
+    },
+    {
+      "frame": 2520,
+      "rehydrated_original_Misc_and_hair_native_pose_RGB_exact": true,
+      "actual_RGB_sha256": "70528fd4a07185212e6b966c524d3b409f598174d01602cac3abf6be47feac47"
+    }
+  ],
+  "transport_all_three_raw_SHA_exact": true,
+  "transport_selective_F2520_raw_sha256": "97896e084d1af84528ef9218ad96797958d76c9fbfcd45a1b9ceb111e1ef1896",
+  "current_exact_H_recomposed_actual_MP4_sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+  "recomposed_actual_full_decode": true,
+  "actual_original_G_retained_native": 448,
+  "actual_current_H_changed_native": 167,
+  "owner_approved": false,
+  "asset_mode": "PROVISIONAL_ORIGINAL_ONLY"
+}
