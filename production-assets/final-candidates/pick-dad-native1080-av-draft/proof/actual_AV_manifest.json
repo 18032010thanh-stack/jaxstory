@@ -1,0 +1,55 @@
+{
+  "state": "actual true native 1080\u00d71920/30 completed and fully decoded technical AV draft; owner/perceptual audio approval not implied",
+  "actual": "Pick_Dad_native1080_30_silent_picture_internal_baseline.mp4 hash only, not duplicated in this package",
+  "actual_sha256": "b41f5d4930edfd4e3cc86c47a5bb4baf6a8ff3457d7b012ebfbcf766d948018a",
+  "actual_stream": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "time_base": "1/60000",
+        "duration": "37.800000",
+        "nb_frames": "1134"
+      }
+    ]
+  },
+  "exact_video_pts": true,
+  "raw_native_receipt_sha256": "37f6eea518175efdfd67f145a7f7ef7e2227959606dacd283c6a5062699d0b02",
+  "source_plan_sha256": "95f6d8fddb8193488edb25c97336ab39ce2969e144f73613beb1290174cd5bac",
+  "represented_source_native_frames": "0,2,...2266; no interpolation or preview upscale",
+  "native_count": 1134,
+  "draft_audio_actual": "Pick_Dad_native1080_30_original_audio_draft.mp4 reconstructed from transport",
+  "draft_audio_sha256": "94b99026216cdc62c7f07a508bd18d7e66d1faca5a35bc0eeda663d7370c6ad6",
+  "draft_audio_stream": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "time_base": "1/60000",
+        "duration": "37.800000",
+        "nb_frames": "1134"
+      },
+      {
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "duration": "37.800000",
+        "nb_frames": "1773"
+      }
+    ]
+  },
+  "draft_audio_master_sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+  "draft_audio_picture_exact_decoded_unchanged": true,
+  "draft_audio_perceptual_hearing": "UNVERIFIED, modality unavailable",
+  "draft_audio_note": "original procedural composition and Foley, no copied/externally sourced music or raw source audio, no narration/laugh"
+}

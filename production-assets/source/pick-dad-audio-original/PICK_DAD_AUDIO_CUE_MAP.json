@@ -1,0 +1,840 @@
+{
+  "status": "Original procedural audio picture anchors; no raw reference video/audio, soundtrack recording, or caption transcription included",
+  "source_video_native_60": 2268,
+  "expected_final_30fps_duration_s": 37.8,
+  "mix_guidance": "No environmental filler. Original new licensed Foley only, recorded or generated original, and optional original phonk-style score provided by Sound plugin if available; do not fetch protected music. Optional user-uploaded authorized local soundtrack can be mixed. No source clip audio. New original spoken performance may align to user-supplied visible caption words at actual PTS, do not clone any reference speaker. Voice dominant; physically timed foley clear over ducked music. Start no loudness peak; target tentative -14 LUFS integrated / -1 dBTP and adjust by actual listen, not technical metrics alone.",
+  "cue_count": 83,
+  "picture_anchors": [
+    {
+      "source_native_f": 0,
+      "time_seconds": 0.0,
+      "kind": "voice/optional",
+      "action": "Original newly performed narration, opens immediately",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "source caption timeline",
+      "note": "No sampled source narration or voice clone"
+    },
+    {
+      "source_native_f": 7,
+      "time_seconds": 0.116667,
+      "kind": "optional Foley",
+      "action": "Actual wooden invitation sign small grip movement",
+      "priority": "low",
+      "suggested_duration_ms": 90,
+      "anchor": "source visible prop",
+      "note": "Use only if actual grip movement audible"
+    },
+    {
+      "source_native_f": 60,
+      "time_seconds": 1.0,
+      "kind": "optional stylized",
+      "action": "Brief source whip sign\u2192judge, airy move",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual physical camera",
+      "note": "One whip, no environmental bed"
+    },
+    {
+      "source_native_f": 66,
+      "time_seconds": 1.1,
+      "kind": "Foley",
+      "action": "Juice straw sip, close mouth contact",
+      "priority": "medium",
+      "suggested_duration_ms": 160,
+      "anchor": "actual native straw/lip contact",
+      "note": "Use dry sip, gentle"
+    },
+    {
+      "source_native_f": 75,
+      "time_seconds": 1.25,
+      "kind": "comedy reaction",
+      "action": "Source genuine shocked face, brief inhale if new voice",
+      "priority": "high",
+      "suggested_duration_ms": 70,
+      "anchor": "actual authentic expression",
+      "note": "No copied reference laugh"
+    },
+    {
+      "source_native_f": 79,
+      "time_seconds": 1.316667,
+      "kind": "Foley",
+      "action": "Juice spit burst, short splash",
+      "priority": "high",
+      "suggested_duration_ms": 130,
+      "anchor": "actual source authored mouth-origin splash",
+      "note": "Do not cover horror/funny beat"
+    },
+    {
+      "source_native_f": 150,
+      "time_seconds": 2.5,
+      "kind": "Foley",
+      "action": "Actual chair swivel soft cloth/wood rotation",
+      "priority": "low",
+      "suggested_duration_ms": 180,
+      "anchor": "actual original physical seat swivel",
+      "note": "Only actual movement; no generic room noise"
+    },
+    {
+      "source_native_f": 206,
+      "time_seconds": 3.433333,
+      "kind": "Foley",
+      "action": "True gavel strike on wood",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "independent actual contact",
+      "note": "Distinct wooden tap, clear"
+    },
+    {
+      "source_native_f": 217,
+      "time_seconds": 3.616667,
+      "kind": "Foley",
+      "action": "True second gavel strike after rebound",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "independent actual contact",
+      "note": "Separate exact sound"
+    },
+    {
+      "source_native_f": 243,
+      "time_seconds": 4.05,
+      "kind": "Foley",
+      "action": "Applicant 1 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 249,
+      "time_seconds": 4.15,
+      "kind": "Foley",
+      "action": "Applicant 1 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.008056; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 383,
+      "time_seconds": 6.383333,
+      "kind": "optional stylized",
+      "action": "Clock insert: single subtle tick",
+      "priority": "medium",
+      "suggested_duration_ms": 60,
+      "anchor": "actual wall clock reveal",
+      "note": "10:20 visible, no fake ongoing alarm"
+    },
+    {
+      "source_native_f": 426,
+      "time_seconds": 7.1,
+      "kind": "Foley",
+      "action": "Actual gavel strike begins f426/427 contact",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "independent actual contact",
+      "note": "One sound across held contact"
+    },
+    {
+      "source_native_f": 435,
+      "time_seconds": 7.25,
+      "kind": "Foley",
+      "action": "Actual hatch opening hinge/wood release",
+      "priority": "high",
+      "suggested_duration_ms": 100,
+      "anchor": "actual floor opens",
+      "note": "Do not pre-empt strike"
+    },
+    {
+      "source_native_f": 439,
+      "time_seconds": 7.316667,
+      "kind": "comedy reaction",
+      "action": "Original short shocked reaction if appropriate",
+      "priority": "medium",
+      "suggested_duration_ms": 115,
+      "anchor": "authentic panic face and actual palms",
+      "note": "No copied Roblox sound; use licensed/original voice reaction"
+    },
+    {
+      "source_native_f": 445,
+      "time_seconds": 7.416667,
+      "kind": "Foley",
+      "action": "Applicant 2 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 447,
+      "time_seconds": 7.45,
+      "kind": "Foley",
+      "action": "Actual falling character quick swish",
+      "priority": "medium",
+      "suggested_duration_ms": 150,
+      "anchor": "actual vertical hatch fall",
+      "note": "No injury/weapon sound, comedic"
+    },
+    {
+      "source_native_f": 449,
+      "time_seconds": 7.483333,
+      "kind": "Foley",
+      "action": "Applicant 2 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 455,
+      "time_seconds": 7.583333,
+      "kind": "Foley",
+      "action": "Applicant 2 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 457,
+      "time_seconds": 7.616667,
+      "kind": "Foley",
+      "action": "Real hatch closes softly",
+      "priority": "medium",
+      "suggested_duration_ms": 90,
+      "anchor": "actual closed floor panel",
+      "note": "No environmental bed"
+    },
+    {
+      "source_native_f": 460,
+      "time_seconds": 7.666667,
+      "kind": "Foley",
+      "action": "Applicant 2 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.008056; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 468,
+      "time_seconds": 7.8,
+      "kind": "Foley",
+      "action": "Applicant 2 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 471,
+      "time_seconds": 7.85,
+      "kind": "Foley",
+      "action": "Applicant 2 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 476,
+      "time_seconds": 7.933333,
+      "kind": "Foley",
+      "action": "Applicant 2 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 479,
+      "time_seconds": 7.983333,
+      "kind": "Foley",
+      "action": "Applicant 2 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 506,
+      "time_seconds": 8.433333,
+      "kind": "optional voice",
+      "action": "New performer: invisible boast and nod",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "source caption timing",
+      "note": "Match visible words, no original source recording"
+    },
+    {
+      "source_native_f": 574,
+      "time_seconds": 9.566667,
+      "kind": "optional reaction",
+      "action": "Dry judge contradiction / nap joke",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "actual authentic source face and response",
+      "note": "Spacing over music"
+    },
+    {
+      "source_native_f": 729,
+      "time_seconds": 12.15,
+      "kind": "Foley",
+      "action": "Actual gavel contact",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "independent actual strike",
+      "note": "Real wood impact"
+    },
+    {
+      "source_native_f": 735,
+      "time_seconds": 12.25,
+      "kind": "Foley",
+      "action": "Second hatch opens, soft wooden release",
+      "priority": "medium",
+      "suggested_duration_ms": 110,
+      "anchor": "actual source floor phase",
+      "note": "No extra gavel"
+    },
+    {
+      "source_native_f": 741,
+      "time_seconds": 12.35,
+      "kind": "comedy reaction",
+      "action": "Short original startled gasp",
+      "priority": "medium",
+      "suggested_duration_ms": 110,
+      "anchor": "actual AP2 panic/fall",
+      "note": "Optional"
+    },
+    {
+      "source_native_f": 756,
+      "time_seconds": 12.6,
+      "kind": "Foley",
+      "action": "Settle/close stage panel",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual source closure",
+      "note": "Confirm exact visible mechanism timing before placement"
+    },
+    {
+      "source_native_f": 771,
+      "time_seconds": 12.85,
+      "kind": "Foley",
+      "action": "Applicant 3 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 775,
+      "time_seconds": 12.916667,
+      "kind": "Foley",
+      "action": "Applicant 3 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.003153; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 779,
+      "time_seconds": 12.983333,
+      "kind": "Foley",
+      "action": "Applicant 3 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 783,
+      "time_seconds": 13.05,
+      "kind": "Foley",
+      "action": "Applicant 3 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.003153; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 787,
+      "time_seconds": 13.116667,
+      "kind": "Foley",
+      "action": "Applicant 3 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 863,
+      "time_seconds": 14.383333,
+      "kind": "Foley",
+      "action": "Physical Polaroid paper enters actual grip/reveal",
+      "priority": "medium",
+      "suggested_duration_ms": 80,
+      "anchor": "source actual held card",
+      "note": "Paper swish, no fake shutter unless stylized"
+    },
+    {
+      "source_native_f": 906,
+      "time_seconds": 15.1,
+      "kind": "optional stylized",
+      "action": "Photo fantasy cut, very brief soft photo cue",
+      "priority": "medium",
+      "suggested_duration_ms": 70,
+      "anchor": "actual source cut",
+      "note": "No animal fight sound; teddy is a still photo gag"
+    },
+    {
+      "source_native_f": 943,
+      "time_seconds": 15.716667,
+      "kind": "optional stylized",
+      "action": "Source missing-eye closer insert, dry pause/click",
+      "priority": "low",
+      "suggested_duration_ms": 70,
+      "anchor": "actual source cut",
+      "note": "Do not overlayer"
+    },
+    {
+      "source_native_f": 1055,
+      "time_seconds": 17.583333,
+      "kind": "optional comedy",
+      "action": "Bear-wins wide photo gag: short original comic accent",
+      "priority": "high",
+      "suggested_duration_ms": 120,
+      "anchor": "actual source cut/reveal",
+      "note": "Original notes only, no protected hook"
+    },
+    {
+      "source_native_f": 1123,
+      "time_seconds": 18.716667,
+      "kind": "Foley",
+      "action": "True gavel strike",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "actual native gavel gap transition",
+      "note": "No gavel on earlier resting contact"
+    },
+    {
+      "source_native_f": 1131,
+      "time_seconds": 18.85,
+      "kind": "Foley",
+      "action": "Actual hatch opens and paper/character drops",
+      "priority": "high",
+      "suggested_duration_ms": 120,
+      "anchor": "actual source aperture phase",
+      "note": "Keep actual paper/prop sounds subtle"
+    },
+    {
+      "source_native_f": 1138,
+      "time_seconds": 18.966667,
+      "kind": "Foley",
+      "action": "Brief fall swish, then actual stage closes",
+      "priority": "medium",
+      "suggested_duration_ms": 150,
+      "anchor": "actual stock drop",
+      "note": "No injury realism"
+    },
+    {
+      "source_native_f": 1168,
+      "time_seconds": 19.466667,
+      "kind": "Foley",
+      "action": "Applicant 4 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1171,
+      "time_seconds": 19.516667,
+      "kind": "Foley",
+      "action": "Applicant 4 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.011494; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1179,
+      "time_seconds": 19.65,
+      "kind": "Foley",
+      "action": "Applicant 4 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1288,
+      "time_seconds": 21.466667,
+      "kind": "Foley",
+      "action": "Physical dimensional Nokia lifted by original palm",
+      "priority": "medium",
+      "suggested_duration_ms": 80,
+      "anchor": "actual phone ownership reveal",
+      "note": "Optional one phone keypad click only if actual press shown; no fake press"
+    },
+    {
+      "source_native_f": 1355,
+      "time_seconds": 22.583333,
+      "kind": "optional comedy",
+      "action": "Original futuristic reveal accent",
+      "priority": "medium",
+      "suggested_duration_ms": 120,
+      "anchor": "genuine source visor/Misc cue",
+      "note": "No imitation of any protected track"
+    },
+    {
+      "source_native_f": 1395,
+      "time_seconds": 23.25,
+      "kind": "optional stylized",
+      "action": "Actual authored expanding fan rays, short bright synthetic sparkle",
+      "priority": "medium",
+      "suggested_duration_ms": 200,
+      "anchor": "actual source ray progression",
+      "note": "Original procedural or Sound plugin original cue"
+    },
+    {
+      "source_native_f": 1451,
+      "time_seconds": 24.183333,
+      "kind": "Foley",
+      "action": "True gavel strike",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "actual gap transition",
+      "note": "Two distinct real strikes only"
+    },
+    {
+      "source_native_f": 1457,
+      "time_seconds": 24.283333,
+      "kind": "Foley",
+      "action": "Second true gavel strike",
+      "priority": "high",
+      "suggested_duration_ms": 90,
+      "anchor": "actual gap transition",
+      "note": "Correct rebound"
+    },
+    {
+      "source_native_f": 1460,
+      "time_seconds": 24.333333,
+      "kind": "Foley",
+      "action": "Actual trap opening and phone-holder fall",
+      "priority": "medium",
+      "suggested_duration_ms": 150,
+      "anchor": "source H4b physical coupled phase",
+      "note": "Exact sharp motion source after strike"
+    },
+    {
+      "source_native_f": 1499,
+      "time_seconds": 24.983333,
+      "kind": "Foley",
+      "action": "Applicant 5 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.007523; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1505,
+      "time_seconds": 25.083333,
+      "kind": "Foley",
+      "action": "Applicant 5 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002002; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1512,
+      "time_seconds": 25.2,
+      "kind": "Foley",
+      "action": "Applicant 5 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.007523; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1626,
+      "time_seconds": 27.1,
+      "kind": "optional stylized",
+      "action": "Football fantasy source edit, brief original reveal accent",
+      "priority": "medium",
+      "suggested_duration_ms": 100,
+      "anchor": "actual source field edit",
+      "note": "Ball is static: no fake kick, no crowd/ambient bed"
+    },
+    {
+      "source_native_f": 1674,
+      "time_seconds": 27.9,
+      "kind": "optional voice",
+      "action": "New narrator emphasizes protagonist and eleven-team punchline",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "actual source +YOU actor/profile cue",
+      "note": "Source-specific narration over music"
+    },
+    {
+      "source_native_f": 1756,
+      "time_seconds": 29.266667,
+      "kind": "optional reaction",
+      "action": "Mom stock raised palm: dry next rejection",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "actual original shoulder cue",
+      "note": "No gavel invented"
+    },
+    {
+      "source_native_f": 1778,
+      "time_seconds": 29.633333,
+      "kind": "Foley",
+      "action": "Real hatch opens",
+      "priority": "high",
+      "suggested_duration_ms": 110,
+      "anchor": "actual source physical trap phase",
+      "note": "Distinct wood"
+    },
+    {
+      "source_native_f": 1784,
+      "time_seconds": 29.733333,
+      "kind": "Foley",
+      "action": "Actual fall swish starts",
+      "priority": "medium",
+      "suggested_duration_ms": 110,
+      "anchor": "actual downward body motion",
+      "note": "No injury sound"
+    },
+    {
+      "source_native_f": 1807,
+      "time_seconds": 30.116667,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.007338; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1813,
+      "time_seconds": 30.216667,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002032; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1819,
+      "time_seconds": 30.316667,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.008716; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1826,
+      "time_seconds": 30.433333,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002138; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1833,
+      "time_seconds": 30.55,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.006624; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1837,
+      "time_seconds": 30.616667,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.009775; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1851,
+      "time_seconds": 30.85,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.006397; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1854,
+      "time_seconds": 30.9,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1859,
+      "time_seconds": 30.983333,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.006395; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1862,
+      "time_seconds": 31.033333,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002001; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1867,
+      "time_seconds": 31.116667,
+      "kind": "Foley",
+      "action": "Applicant 6 true left leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.006396; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1870,
+      "time_seconds": 31.166667,
+      "kind": "Foley",
+      "action": "Applicant 6 true right leg plant",
+      "priority": "low",
+      "suggested_duration_ms": 80,
+      "anchor": "actual evaluated sole ray / plant handoff",
+      "note": "Measured gap 0.002000; choose subtle real wood footstep, omit over-dense repeats"
+    },
+    {
+      "source_native_f": 1918,
+      "time_seconds": 31.966667,
+      "kind": "optional voice",
+      "action": "Both original palms reach chest on confident pick-me cue",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "actual source gesture arrival",
+      "note": "No extra body click unless visible contact"
+    },
+    {
+      "source_native_f": 1951,
+      "time_seconds": 32.516667,
+      "kind": "Foley",
+      "action": "Actual dimensional report card acquired at source hard edit",
+      "priority": "medium",
+      "suggested_duration_ms": 100,
+      "anchor": "source physical prop ownership",
+      "note": "No copied source paper sound"
+    },
+    {
+      "source_native_f": 2035,
+      "time_seconds": 33.916667,
+      "kind": "Foley",
+      "action": "A+ sheet real side\u2192workbook move begins, light paper brush",
+      "priority": "medium",
+      "suggested_duration_ms": 100,
+      "anchor": "R2 actual held paper trajectory",
+      "note": "Keep new voice clear"
+    },
+    {
+      "source_native_f": 2044,
+      "time_seconds": 34.066667,
+      "kind": "Foley",
+      "action": "Real paper settles on actual open workbook",
+      "priority": "medium",
+      "suggested_duration_ms": 80,
+      "anchor": "R2 physical workbook support",
+      "note": "No duplicated sheet/false impact"
+    },
+    {
+      "source_native_f": 2047,
+      "time_seconds": 34.116667,
+      "kind": "optional reaction",
+      "action": "Teacher original stock shoulder recovers/raises, knowing response",
+      "priority": "low",
+      "suggested_duration_ms": null,
+      "anchor": "R2 true visible hand recovery",
+      "note": "No independent sound if unnecessary"
+    },
+    {
+      "source_native_f": 2068,
+      "time_seconds": 34.466667,
+      "kind": "optional voice",
+      "action": "Judge angry reply, clean delivery",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "authentic Misc51",
+      "note": "No extra gavel"
+    },
+    {
+      "source_native_f": 2126,
+      "time_seconds": 35.433333,
+      "kind": "optional stylized",
+      "action": "Original bright scalp sparkle start",
+      "priority": "medium",
+      "suggested_duration_ms": 210,
+      "anchor": "actual authored ray growth",
+      "note": "New original short shimmer, no protected hook"
+    },
+    {
+      "source_native_f": 2177,
+      "time_seconds": 36.283333,
+      "kind": "Foley",
+      "action": "Actual physical lipstick soft contact and gentle makeup motion",
+      "priority": "medium",
+      "suggested_duration_ms": 120,
+      "anchor": "true surface/palm contact",
+      "note": "Do not emphasize hard impact or noisy bed"
+    },
+    {
+      "source_native_f": 2217,
+      "time_seconds": 36.95,
+      "kind": "Foley",
+      "action": "Lipstick lowers subtly as Mom dips head",
+      "priority": "low",
+      "suggested_duration_ms": 70,
+      "anchor": "actual source physical makeup settle",
+      "note": "Optional"
+    },
+    {
+      "source_native_f": 2221,
+      "time_seconds": 37.016667,
+      "kind": "optional voice/reaction",
+      "action": "Genuine source relaxed amused grin punchline",
+      "priority": "high",
+      "suggested_duration_ms": null,
+      "anchor": "source Misc35",
+      "note": "Original/permitted laugh only; Roblox likeness only if legitimately licensed off-platform"
+    },
+    {
+      "source_native_f": 2256,
+      "time_seconds": 37.6,
+      "kind": "optional stylized",
+      "action": "Neutral short comedic flash pulse, subtle warm haze whoosh",
+      "priority": "high",
+      "suggested_duration_ms": 180,
+      "anchor": "R2 authored abstract flash/dust",
+      "note": "No copied real event sound, no weapons/tactics or recognizable recording"
+    }
+  ],
+  "verification": "After chosen new audio rendered, decode actual final MP4 from start to end, perceptual actual listening and action/SFX alignment, no clipped peaks/no loud music over dialogue; if actual audio cannot be heard, explicitly report and do not claim audio final."
+}

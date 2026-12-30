@@ -37,3 +37,9 @@ Slipper S04 Q source handoff references the exact authoritative native render; i
 
 
 
+
+## Original audio and full-resolution technical candidates
+
+- [Pick Dad original score and action Foley](pick-dad-audio-original/README.md): original deterministic 146 BPM score/58 cues, no imported or source recordings. Raw WAVs are restored exactly from the transport (not duplicated). Listening remains unverified.
+- [Pick Dad V1 native 1080×1920/30 with original audio draft](../final-candidates/pick-dad-native1080-av-draft/README.md): technical picture/audio/encode gate passed; exact full AV MP4 parts with SHA, separate compact proxy, source-even recipes. Not owner/perceptual audio approval.
+

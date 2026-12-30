@@ -1,0 +1,37 @@
+{
+  "status": "all four original WAV files re-generated independently from sanitized actual picture action cues and exact mastering recipe; all byte SHA256 identical",
+  "files": [
+    {
+      "file": "PD_original_action_Foley_stem.wav",
+      "immutable_sha256": "daf1532b7afbf71f0c4a5f7b363da925529688da56070321dd8e5250a7acb58c",
+      "reproduced_sha256": "daf1532b7afbf71f0c4a5f7b363da925529688da56070321dd8e5250a7acb58c",
+      "bytes": 7257644,
+      "exact": true
+    },
+    {
+      "file": "PD_original_phonk_score_stem.wav",
+      "immutable_sha256": "548186581927f4519cd7c534860853540277bc7e781c658060e2400d1770a8fc",
+      "reproduced_sha256": "548186581927f4519cd7c534860853540277bc7e781c658060e2400d1770a8fc",
+      "bytes": 7257644,
+      "exact": true
+    },
+    {
+      "file": "PD_original_picture_sync_mix.wav",
+      "immutable_sha256": "31bc851de3aec26683deb26723096440c25ee16523d1658d9a2a16720b175b87",
+      "reproduced_sha256": "31bc851de3aec26683deb26723096440c25ee16523d1658d9a2a16720b175b87",
+      "bytes": 7257644,
+      "exact": true
+    },
+    {
+      "file": "PD_original_picture_sync_master.wav",
+      "immutable_sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+      "reproduced_sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+      "bytes": 7257678,
+      "exact": true
+    }
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}

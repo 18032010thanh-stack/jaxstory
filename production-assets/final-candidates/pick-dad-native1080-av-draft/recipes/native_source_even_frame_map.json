@@ -1,0 +1,7127 @@
+{
+  "status": "actual used source frame map; sanitized logical source locator; exact original private plan SHA256 recorded in actual AV receipt",
+  "source_native_60fps_total": 2268,
+  "target_native_30fps_total": 1134,
+  "duration_exact_s": 37.8,
+  "output_resolution": [
+    1080,
+    1920
+  ],
+  "mapping": "output frame k samples actual original source f=2k at exact PTS; never interpolate across a cut. Source odd cut uses first \u2265 cut sample on 30 fps grid, \u22641/60s difference. Original Blender scene fps remains60 during evaluation; output encoder30.",
+  "render_engine": "same current native source Workbench settings, projection, camera, source material and role rig; actual 2x resolution native render, no scaling existing 540x960 media",
+  "original_role_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "actual_component_jobs": [
+    {
+      "component": "S01_M_SON",
+      "packed_sha256": "56e6b7bee1d47a6b776d6d0e55d02ab93f2956cb12a4908070e72bc3a4705cb2",
+      "source_native_ranges": [
+        [
+          0,
+          92
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 47,
+      "frame_map": [
+        {
+          "source_native_f": 0,
+          "output_f": 0,
+          "source_time_s": 0.0,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 2,
+          "output_f": 1,
+          "source_time_s": 0.03333333333333333,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 4,
+          "output_f": 2,
+          "source_time_s": 0.06666666666666667,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 6,
+          "output_f": 3,
+          "source_time_s": 0.1,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 8,
+          "output_f": 4,
+          "source_time_s": 0.13333333333333333,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 10,
+          "output_f": 5,
+          "source_time_s": 0.16666666666666666,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 12,
+          "output_f": 6,
+          "source_time_s": 0.2,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 14,
+          "output_f": 7,
+          "source_time_s": 0.23333333333333334,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 16,
+          "output_f": 8,
+          "source_time_s": 0.26666666666666666,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 18,
+          "output_f": 9,
+          "source_time_s": 0.3,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 20,
+          "output_f": 10,
+          "source_time_s": 0.3333333333333333,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 22,
+          "output_f": 11,
+          "source_time_s": 0.36666666666666664,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 24,
+          "output_f": 12,
+          "source_time_s": 0.4,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 26,
+          "output_f": 13,
+          "source_time_s": 0.43333333333333335,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 28,
+          "output_f": 14,
+          "source_time_s": 0.4666666666666667,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 30,
+          "output_f": 15,
+          "source_time_s": 0.5,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 32,
+          "output_f": 16,
+          "source_time_s": 0.5333333333333333,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 34,
+          "output_f": 17,
+          "source_time_s": 0.5666666666666667,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 36,
+          "output_f": 18,
+          "source_time_s": 0.6,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 38,
+          "output_f": 19,
+          "source_time_s": 0.6333333333333333,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 40,
+          "output_f": 20,
+          "source_time_s": 0.6666666666666666,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 42,
+          "output_f": 21,
+          "source_time_s": 0.7,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 44,
+          "output_f": 22,
+          "source_time_s": 0.7333333333333333,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 46,
+          "output_f": 23,
+          "source_time_s": 0.7666666666666667,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 48,
+          "output_f": 24,
+          "source_time_s": 0.8,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 50,
+          "output_f": 25,
+          "source_time_s": 0.8333333333333334,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 52,
+          "output_f": 26,
+          "source_time_s": 0.8666666666666667,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 54,
+          "output_f": 27,
+          "source_time_s": 0.9,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 56,
+          "output_f": 28,
+          "source_time_s": 0.9333333333333333,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 58,
+          "output_f": 29,
+          "source_time_s": 0.9666666666666667,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 60,
+          "output_f": 30,
+          "source_time_s": 1.0,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 62,
+          "output_f": 31,
+          "source_time_s": 1.0333333333333334,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 64,
+          "output_f": 32,
+          "source_time_s": 1.0666666666666667,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 66,
+          "output_f": 33,
+          "source_time_s": 1.1,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 68,
+          "output_f": 34,
+          "source_time_s": 1.1333333333333333,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 70,
+          "output_f": 35,
+          "source_time_s": 1.1666666666666667,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 72,
+          "output_f": 36,
+          "source_time_s": 1.2,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 74,
+          "output_f": 37,
+          "source_time_s": 1.2333333333333334,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 76,
+          "output_f": 38,
+          "source_time_s": 1.2666666666666666,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 78,
+          "output_f": 39,
+          "source_time_s": 1.3,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 80,
+          "output_f": 40,
+          "source_time_s": 1.3333333333333333,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 82,
+          "output_f": 41,
+          "source_time_s": 1.3666666666666667,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 84,
+          "output_f": 42,
+          "source_time_s": 1.4,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 86,
+          "output_f": 43,
+          "source_time_s": 1.4333333333333333,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 88,
+          "output_f": 44,
+          "source_time_s": 1.4666666666666666,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 90,
+          "output_f": 45,
+          "source_time_s": 1.5,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 92,
+          "output_f": 46,
+          "source_time_s": 1.5333333333333334,
+          "blender_local_f": 93
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S01_I_queue",
+      "packed_sha256": "02cacf053440b1f0f3aa3249b117e96a38f4af4df8b31bc31ea3519df5776243",
+      "source_native_ranges": [
+        [
+          93,
+          141
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 24,
+      "frame_map": [
+        {
+          "source_native_f": 94,
+          "output_f": 47,
+          "source_time_s": 1.5666666666666667,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 96,
+          "output_f": 48,
+          "source_time_s": 1.6,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 98,
+          "output_f": 49,
+          "source_time_s": 1.6333333333333333,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 100,
+          "output_f": 50,
+          "source_time_s": 1.6666666666666667,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 102,
+          "output_f": 51,
+          "source_time_s": 1.7,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 104,
+          "output_f": 52,
+          "source_time_s": 1.7333333333333334,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 106,
+          "output_f": 53,
+          "source_time_s": 1.7666666666666666,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 108,
+          "output_f": 54,
+          "source_time_s": 1.8,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 110,
+          "output_f": 55,
+          "source_time_s": 1.8333333333333333,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 112,
+          "output_f": 56,
+          "source_time_s": 1.8666666666666667,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 114,
+          "output_f": 57,
+          "source_time_s": 1.9,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 116,
+          "output_f": 58,
+          "source_time_s": 1.9333333333333333,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 118,
+          "output_f": 59,
+          "source_time_s": 1.9666666666666666,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 120,
+          "output_f": 60,
+          "source_time_s": 2.0,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 122,
+          "output_f": 61,
+          "source_time_s": 2.033333333333333,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 124,
+          "output_f": 62,
+          "source_time_s": 2.066666666666667,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 126,
+          "output_f": 63,
+          "source_time_s": 2.1,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 128,
+          "output_f": 64,
+          "source_time_s": 2.1333333333333333,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 130,
+          "output_f": 65,
+          "source_time_s": 2.1666666666666665,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 132,
+          "output_f": 66,
+          "source_time_s": 2.2,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 134,
+          "output_f": 67,
+          "source_time_s": 2.2333333333333334,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 136,
+          "output_f": 68,
+          "source_time_s": 2.2666666666666666,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 138,
+          "output_f": 69,
+          "source_time_s": 2.3,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 140,
+          "output_f": 70,
+          "source_time_s": 2.3333333333333335,
+          "blender_local_f": 48
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S01_G_SON",
+      "packed_sha256": "d676e90cd450f5c8819873262fb2695bc7d85d5f2c37ea2ce0df7117ee782535",
+      "source_native_ranges": [
+        [
+          142,
+          226
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 43,
+      "frame_map": [
+        {
+          "source_native_f": 142,
+          "output_f": 71,
+          "source_time_s": 2.3666666666666667,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 144,
+          "output_f": 72,
+          "source_time_s": 2.4,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 146,
+          "output_f": 73,
+          "source_time_s": 2.433333333333333,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 148,
+          "output_f": 74,
+          "source_time_s": 2.466666666666667,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 150,
+          "output_f": 75,
+          "source_time_s": 2.5,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 152,
+          "output_f": 76,
+          "source_time_s": 2.533333333333333,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 154,
+          "output_f": 77,
+          "source_time_s": 2.566666666666667,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 156,
+          "output_f": 78,
+          "source_time_s": 2.6,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 158,
+          "output_f": 79,
+          "source_time_s": 2.6333333333333333,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 160,
+          "output_f": 80,
+          "source_time_s": 2.6666666666666665,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 162,
+          "output_f": 81,
+          "source_time_s": 2.7,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 164,
+          "output_f": 82,
+          "source_time_s": 2.7333333333333334,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 166,
+          "output_f": 83,
+          "source_time_s": 2.7666666666666666,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 168,
+          "output_f": 84,
+          "source_time_s": 2.8,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 170,
+          "output_f": 85,
+          "source_time_s": 2.8333333333333335,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 172,
+          "output_f": 86,
+          "source_time_s": 2.8666666666666667,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 174,
+          "output_f": 87,
+          "source_time_s": 2.9,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 176,
+          "output_f": 88,
+          "source_time_s": 2.933333333333333,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 178,
+          "output_f": 89,
+          "source_time_s": 2.966666666666667,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 180,
+          "output_f": 90,
+          "source_time_s": 3.0,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 182,
+          "output_f": 91,
+          "source_time_s": 3.033333333333333,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 184,
+          "output_f": 92,
+          "source_time_s": 3.066666666666667,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 186,
+          "output_f": 93,
+          "source_time_s": 3.1,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 188,
+          "output_f": 94,
+          "source_time_s": 3.1333333333333333,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 190,
+          "output_f": 95,
+          "source_time_s": 3.1666666666666665,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 192,
+          "output_f": 96,
+          "source_time_s": 3.2,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 194,
+          "output_f": 97,
+          "source_time_s": 3.2333333333333334,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 196,
+          "output_f": 98,
+          "source_time_s": 3.2666666666666666,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 198,
+          "output_f": 99,
+          "source_time_s": 3.3,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 200,
+          "output_f": 100,
+          "source_time_s": 3.3333333333333335,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 202,
+          "output_f": 101,
+          "source_time_s": 3.3666666666666667,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 204,
+          "output_f": 102,
+          "source_time_s": 3.4,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 206,
+          "output_f": 103,
+          "source_time_s": 3.433333333333333,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 208,
+          "output_f": 104,
+          "source_time_s": 3.466666666666667,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 210,
+          "output_f": 105,
+          "source_time_s": 3.5,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 212,
+          "output_f": 106,
+          "source_time_s": 3.533333333333333,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 214,
+          "output_f": 107,
+          "source_time_s": 3.566666666666667,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 216,
+          "output_f": 108,
+          "source_time_s": 3.6,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 218,
+          "output_f": 109,
+          "source_time_s": 3.6333333333333333,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 220,
+          "output_f": 110,
+          "source_time_s": 3.6666666666666665,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 222,
+          "output_f": 111,
+          "source_time_s": 3.7,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 224,
+          "output_f": 112,
+          "source_time_s": 3.7333333333333334,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 226,
+          "output_f": 113,
+          "source_time_s": 3.7666666666666666,
+          "blender_local_f": 85
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S02_G_walk",
+      "packed_sha256": "a8e4985a469dd4d925029073504eacfdf21dfc985f7e86ab5fce5d2e15261ea5",
+      "source_native_ranges": [
+        [
+          227,
+          337
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 55,
+      "frame_map": [
+        {
+          "source_native_f": 228,
+          "output_f": 114,
+          "source_time_s": 3.8,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 230,
+          "output_f": 115,
+          "source_time_s": 3.8333333333333335,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 232,
+          "output_f": 116,
+          "source_time_s": 3.8666666666666667,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 234,
+          "output_f": 117,
+          "source_time_s": 3.9,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 236,
+          "output_f": 118,
+          "source_time_s": 3.933333333333333,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 238,
+          "output_f": 119,
+          "source_time_s": 3.966666666666667,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 240,
+          "output_f": 120,
+          "source_time_s": 4.0,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 242,
+          "output_f": 121,
+          "source_time_s": 4.033333333333333,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 244,
+          "output_f": 122,
+          "source_time_s": 4.066666666666666,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 246,
+          "output_f": 123,
+          "source_time_s": 4.1,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 248,
+          "output_f": 124,
+          "source_time_s": 4.133333333333334,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 250,
+          "output_f": 125,
+          "source_time_s": 4.166666666666667,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 252,
+          "output_f": 126,
+          "source_time_s": 4.2,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 254,
+          "output_f": 127,
+          "source_time_s": 4.233333333333333,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 256,
+          "output_f": 128,
+          "source_time_s": 4.266666666666667,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 258,
+          "output_f": 129,
+          "source_time_s": 4.3,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 260,
+          "output_f": 130,
+          "source_time_s": 4.333333333333333,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 262,
+          "output_f": 131,
+          "source_time_s": 4.366666666666666,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 264,
+          "output_f": 132,
+          "source_time_s": 4.4,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 266,
+          "output_f": 133,
+          "source_time_s": 4.433333333333334,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 268,
+          "output_f": 134,
+          "source_time_s": 4.466666666666667,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 270,
+          "output_f": 135,
+          "source_time_s": 4.5,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 272,
+          "output_f": 136,
+          "source_time_s": 4.533333333333333,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 274,
+          "output_f": 137,
+          "source_time_s": 4.566666666666666,
+          "blender_local_f": 48
+        },
+        {
+          "source_native_f": 276,
+          "output_f": 138,
+          "source_time_s": 4.6,
+          "blender_local_f": 50
+        },
+        {
+          "source_native_f": 278,
+          "output_f": 139,
+          "source_time_s": 4.633333333333334,
+          "blender_local_f": 52
+        },
+        {
+          "source_native_f": 280,
+          "output_f": 140,
+          "source_time_s": 4.666666666666667,
+          "blender_local_f": 54
+        },
+        {
+          "source_native_f": 282,
+          "output_f": 141,
+          "source_time_s": 4.7,
+          "blender_local_f": 56
+        },
+        {
+          "source_native_f": 284,
+          "output_f": 142,
+          "source_time_s": 4.733333333333333,
+          "blender_local_f": 58
+        },
+        {
+          "source_native_f": 286,
+          "output_f": 143,
+          "source_time_s": 4.766666666666667,
+          "blender_local_f": 60
+        },
+        {
+          "source_native_f": 288,
+          "output_f": 144,
+          "source_time_s": 4.8,
+          "blender_local_f": 62
+        },
+        {
+          "source_native_f": 290,
+          "output_f": 145,
+          "source_time_s": 4.833333333333333,
+          "blender_local_f": 64
+        },
+        {
+          "source_native_f": 292,
+          "output_f": 146,
+          "source_time_s": 4.866666666666666,
+          "blender_local_f": 66
+        },
+        {
+          "source_native_f": 294,
+          "output_f": 147,
+          "source_time_s": 4.9,
+          "blender_local_f": 68
+        },
+        {
+          "source_native_f": 296,
+          "output_f": 148,
+          "source_time_s": 4.933333333333334,
+          "blender_local_f": 70
+        },
+        {
+          "source_native_f": 298,
+          "output_f": 149,
+          "source_time_s": 4.966666666666667,
+          "blender_local_f": 72
+        },
+        {
+          "source_native_f": 300,
+          "output_f": 150,
+          "source_time_s": 5.0,
+          "blender_local_f": 74
+        },
+        {
+          "source_native_f": 302,
+          "output_f": 151,
+          "source_time_s": 5.033333333333333,
+          "blender_local_f": 76
+        },
+        {
+          "source_native_f": 304,
+          "output_f": 152,
+          "source_time_s": 5.066666666666666,
+          "blender_local_f": 78
+        },
+        {
+          "source_native_f": 306,
+          "output_f": 153,
+          "source_time_s": 5.1,
+          "blender_local_f": 80
+        },
+        {
+          "source_native_f": 308,
+          "output_f": 154,
+          "source_time_s": 5.133333333333334,
+          "blender_local_f": 82
+        },
+        {
+          "source_native_f": 310,
+          "output_f": 155,
+          "source_time_s": 5.166666666666667,
+          "blender_local_f": 84
+        },
+        {
+          "source_native_f": 312,
+          "output_f": 156,
+          "source_time_s": 5.2,
+          "blender_local_f": 86
+        },
+        {
+          "source_native_f": 314,
+          "output_f": 157,
+          "source_time_s": 5.233333333333333,
+          "blender_local_f": 88
+        },
+        {
+          "source_native_f": 316,
+          "output_f": 158,
+          "source_time_s": 5.266666666666667,
+          "blender_local_f": 90
+        },
+        {
+          "source_native_f": 318,
+          "output_f": 159,
+          "source_time_s": 5.3,
+          "blender_local_f": 92
+        },
+        {
+          "source_native_f": 320,
+          "output_f": 160,
+          "source_time_s": 5.333333333333333,
+          "blender_local_f": 94
+        },
+        {
+          "source_native_f": 322,
+          "output_f": 161,
+          "source_time_s": 5.366666666666666,
+          "blender_local_f": 96
+        },
+        {
+          "source_native_f": 324,
+          "output_f": 162,
+          "source_time_s": 5.4,
+          "blender_local_f": 98
+        },
+        {
+          "source_native_f": 326,
+          "output_f": 163,
+          "source_time_s": 5.433333333333334,
+          "blender_local_f": 100
+        },
+        {
+          "source_native_f": 328,
+          "output_f": 164,
+          "source_time_s": 5.466666666666667,
+          "blender_local_f": 102
+        },
+        {
+          "source_native_f": 330,
+          "output_f": 165,
+          "source_time_s": 5.5,
+          "blender_local_f": 104
+        },
+        {
+          "source_native_f": 332,
+          "output_f": 166,
+          "source_time_s": 5.533333333333333,
+          "blender_local_f": 106
+        },
+        {
+          "source_native_f": 334,
+          "output_f": 167,
+          "source_time_s": 5.566666666666666,
+          "blender_local_f": 108
+        },
+        {
+          "source_native_f": 336,
+          "output_f": 168,
+          "source_time_s": 5.6,
+          "blender_local_f": 110
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S02_E_SON",
+      "packed_sha256": "7d9470394a0335a24dd00c215f32375cd3997c663ec907f46dcfc6d35eb0ff35",
+      "source_native_ranges": [
+        [
+          338,
+          382
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 23,
+      "frame_map": [
+        {
+          "source_native_f": 338,
+          "output_f": 169,
+          "source_time_s": 5.633333333333334,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 340,
+          "output_f": 170,
+          "source_time_s": 5.666666666666667,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 342,
+          "output_f": 171,
+          "source_time_s": 5.7,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 344,
+          "output_f": 172,
+          "source_time_s": 5.733333333333333,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 346,
+          "output_f": 173,
+          "source_time_s": 5.766666666666667,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 348,
+          "output_f": 174,
+          "source_time_s": 5.8,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 350,
+          "output_f": 175,
+          "source_time_s": 5.833333333333333,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 352,
+          "output_f": 176,
+          "source_time_s": 5.866666666666666,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 354,
+          "output_f": 177,
+          "source_time_s": 5.9,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 356,
+          "output_f": 178,
+          "source_time_s": 5.933333333333334,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 358,
+          "output_f": 179,
+          "source_time_s": 5.966666666666667,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 360,
+          "output_f": 180,
+          "source_time_s": 6.0,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 362,
+          "output_f": 181,
+          "source_time_s": 6.033333333333333,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 364,
+          "output_f": 182,
+          "source_time_s": 6.066666666666666,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 366,
+          "output_f": 183,
+          "source_time_s": 6.1,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 368,
+          "output_f": 184,
+          "source_time_s": 6.133333333333334,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 370,
+          "output_f": 185,
+          "source_time_s": 6.166666666666667,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 372,
+          "output_f": 186,
+          "source_time_s": 6.2,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 374,
+          "output_f": 187,
+          "source_time_s": 6.233333333333333,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 376,
+          "output_f": 188,
+          "source_time_s": 6.266666666666667,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 378,
+          "output_f": 189,
+          "source_time_s": 6.3,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 380,
+          "output_f": 190,
+          "source_time_s": 6.333333333333333,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 382,
+          "output_f": 191,
+          "source_time_s": 6.366666666666666,
+          "blender_local_f": 45
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S02_B_clock",
+      "packed_sha256": "6cb238c1798c16b884811a175c8ab47a3df0478e034928d539f7edeee80726cc",
+      "source_native_ranges": [
+        [
+          383,
+          422
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 20,
+      "frame_map": [
+        {
+          "source_native_f": 384,
+          "output_f": 192,
+          "source_time_s": 6.4,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 386,
+          "output_f": 193,
+          "source_time_s": 6.433333333333334,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 388,
+          "output_f": 194,
+          "source_time_s": 6.466666666666667,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 390,
+          "output_f": 195,
+          "source_time_s": 6.5,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 392,
+          "output_f": 196,
+          "source_time_s": 6.533333333333333,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 394,
+          "output_f": 197,
+          "source_time_s": 6.566666666666666,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 396,
+          "output_f": 198,
+          "source_time_s": 6.6,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 398,
+          "output_f": 199,
+          "source_time_s": 6.633333333333334,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 400,
+          "output_f": 200,
+          "source_time_s": 6.666666666666667,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 402,
+          "output_f": 201,
+          "source_time_s": 6.7,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 404,
+          "output_f": 202,
+          "source_time_s": 6.733333333333333,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 406,
+          "output_f": 203,
+          "source_time_s": 6.766666666666667,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 408,
+          "output_f": 204,
+          "source_time_s": 6.8,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 410,
+          "output_f": 205,
+          "source_time_s": 6.833333333333333,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 412,
+          "output_f": 206,
+          "source_time_s": 6.866666666666666,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 414,
+          "output_f": 207,
+          "source_time_s": 6.9,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 416,
+          "output_f": 208,
+          "source_time_s": 6.933333333333334,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 418,
+          "output_f": 209,
+          "source_time_s": 6.966666666666667,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 420,
+          "output_f": 210,
+          "source_time_s": 7.0,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 422,
+          "output_f": 211,
+          "source_time_s": 7.033333333333333,
+          "blender_local_f": 40
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S02_K_SON",
+      "packed_sha256": "6a9fcf388fa0e0bff31f4a4d9b98b576a5b78fafcc121685729d0bcf1ecda151",
+      "source_native_ranges": [
+        [
+          423,
+          461
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 19,
+      "frame_map": [
+        {
+          "source_native_f": 424,
+          "output_f": 212,
+          "source_time_s": 7.066666666666666,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 426,
+          "output_f": 213,
+          "source_time_s": 7.1,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 428,
+          "output_f": 214,
+          "source_time_s": 7.133333333333334,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 430,
+          "output_f": 215,
+          "source_time_s": 7.166666666666667,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 432,
+          "output_f": 216,
+          "source_time_s": 7.2,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 434,
+          "output_f": 217,
+          "source_time_s": 7.233333333333333,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 436,
+          "output_f": 218,
+          "source_time_s": 7.266666666666667,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 438,
+          "output_f": 219,
+          "source_time_s": 7.3,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 440,
+          "output_f": 220,
+          "source_time_s": 7.333333333333333,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 442,
+          "output_f": 221,
+          "source_time_s": 7.366666666666666,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 444,
+          "output_f": 222,
+          "source_time_s": 7.4,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 446,
+          "output_f": 223,
+          "source_time_s": 7.433333333333334,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 448,
+          "output_f": 224,
+          "source_time_s": 7.466666666666667,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 450,
+          "output_f": 225,
+          "source_time_s": 7.5,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 452,
+          "output_f": 226,
+          "source_time_s": 7.533333333333333,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 454,
+          "output_f": 227,
+          "source_time_s": 7.566666666666666,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 456,
+          "output_f": 228,
+          "source_time_s": 7.6,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 458,
+          "output_f": 229,
+          "source_time_s": 7.633333333333334,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 460,
+          "output_f": 230,
+          "source_time_s": 7.666666666666667,
+          "blender_local_f": 38
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S03_D2_walk",
+      "packed_sha256": "7c5afb7b39af56da975a9987e5b8e4eb005ee101284f272a23786b4985a32ba1",
+      "source_native_ranges": [
+        [
+          462,
+          505
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 22,
+      "frame_map": [
+        {
+          "source_native_f": 462,
+          "output_f": 231,
+          "source_time_s": 7.7,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 464,
+          "output_f": 232,
+          "source_time_s": 7.733333333333333,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 466,
+          "output_f": 233,
+          "source_time_s": 7.766666666666667,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 468,
+          "output_f": 234,
+          "source_time_s": 7.8,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 470,
+          "output_f": 235,
+          "source_time_s": 7.833333333333333,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 472,
+          "output_f": 236,
+          "source_time_s": 7.866666666666666,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 474,
+          "output_f": 237,
+          "source_time_s": 7.9,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 476,
+          "output_f": 238,
+          "source_time_s": 7.933333333333334,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 478,
+          "output_f": 239,
+          "source_time_s": 7.966666666666667,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 480,
+          "output_f": 240,
+          "source_time_s": 8.0,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 482,
+          "output_f": 241,
+          "source_time_s": 8.033333333333333,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 484,
+          "output_f": 242,
+          "source_time_s": 8.066666666666666,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 486,
+          "output_f": 243,
+          "source_time_s": 8.1,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 488,
+          "output_f": 244,
+          "source_time_s": 8.133333333333333,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 490,
+          "output_f": 245,
+          "source_time_s": 8.166666666666666,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 492,
+          "output_f": 246,
+          "source_time_s": 8.2,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 494,
+          "output_f": 247,
+          "source_time_s": 8.233333333333333,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 496,
+          "output_f": 248,
+          "source_time_s": 8.266666666666667,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 498,
+          "output_f": 249,
+          "source_time_s": 8.3,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 500,
+          "output_f": 250,
+          "source_time_s": 8.333333333333334,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 502,
+          "output_f": 251,
+          "source_time_s": 8.366666666666667,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 504,
+          "output_f": 252,
+          "source_time_s": 8.4,
+          "blender_local_f": 43
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S03_E_boast",
+      "packed_sha256": "2b1e7aa0874d2478b44cf752847eaf45bad2cf7d077f5f33262723e3be9662bc",
+      "source_native_ranges": [
+        [
+          506,
+          622
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 59,
+      "frame_map": [
+        {
+          "source_native_f": 506,
+          "output_f": 253,
+          "source_time_s": 8.433333333333334,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 508,
+          "output_f": 254,
+          "source_time_s": 8.466666666666667,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 510,
+          "output_f": 255,
+          "source_time_s": 8.5,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 512,
+          "output_f": 256,
+          "source_time_s": 8.533333333333333,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 514,
+          "output_f": 257,
+          "source_time_s": 8.566666666666666,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 516,
+          "output_f": 258,
+          "source_time_s": 8.6,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 518,
+          "output_f": 259,
+          "source_time_s": 8.633333333333333,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 520,
+          "output_f": 260,
+          "source_time_s": 8.666666666666666,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 522,
+          "output_f": 261,
+          "source_time_s": 8.7,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 524,
+          "output_f": 262,
+          "source_time_s": 8.733333333333333,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 526,
+          "output_f": 263,
+          "source_time_s": 8.766666666666667,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 528,
+          "output_f": 264,
+          "source_time_s": 8.8,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 530,
+          "output_f": 265,
+          "source_time_s": 8.833333333333334,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 532,
+          "output_f": 266,
+          "source_time_s": 8.866666666666667,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 534,
+          "output_f": 267,
+          "source_time_s": 8.9,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 536,
+          "output_f": 268,
+          "source_time_s": 8.933333333333334,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 538,
+          "output_f": 269,
+          "source_time_s": 8.966666666666667,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 540,
+          "output_f": 270,
+          "source_time_s": 9.0,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 542,
+          "output_f": 271,
+          "source_time_s": 9.033333333333333,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 544,
+          "output_f": 272,
+          "source_time_s": 9.066666666666666,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 546,
+          "output_f": 273,
+          "source_time_s": 9.1,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 548,
+          "output_f": 274,
+          "source_time_s": 9.133333333333333,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 550,
+          "output_f": 275,
+          "source_time_s": 9.166666666666666,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 552,
+          "output_f": 276,
+          "source_time_s": 9.2,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 554,
+          "output_f": 277,
+          "source_time_s": 9.233333333333333,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 556,
+          "output_f": 278,
+          "source_time_s": 9.266666666666667,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 558,
+          "output_f": 279,
+          "source_time_s": 9.3,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 560,
+          "output_f": 280,
+          "source_time_s": 9.333333333333334,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 562,
+          "output_f": 281,
+          "source_time_s": 9.366666666666667,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 564,
+          "output_f": 282,
+          "source_time_s": 9.4,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 566,
+          "output_f": 283,
+          "source_time_s": 9.433333333333334,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 568,
+          "output_f": 284,
+          "source_time_s": 9.466666666666667,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 570,
+          "output_f": 285,
+          "source_time_s": 9.5,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 572,
+          "output_f": 286,
+          "source_time_s": 9.533333333333333,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 574,
+          "output_f": 287,
+          "source_time_s": 9.566666666666666,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 576,
+          "output_f": 288,
+          "source_time_s": 9.6,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 578,
+          "output_f": 289,
+          "source_time_s": 9.633333333333333,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 580,
+          "output_f": 290,
+          "source_time_s": 9.666666666666666,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 582,
+          "output_f": 291,
+          "source_time_s": 9.7,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 584,
+          "output_f": 292,
+          "source_time_s": 9.733333333333333,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 586,
+          "output_f": 293,
+          "source_time_s": 9.766666666666667,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 588,
+          "output_f": 294,
+          "source_time_s": 9.8,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 590,
+          "output_f": 295,
+          "source_time_s": 9.833333333333334,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 592,
+          "output_f": 296,
+          "source_time_s": 9.866666666666667,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 594,
+          "output_f": 297,
+          "source_time_s": 9.9,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 596,
+          "output_f": 298,
+          "source_time_s": 9.933333333333334,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 598,
+          "output_f": 299,
+          "source_time_s": 9.966666666666667,
+          "blender_local_f": 93
+        },
+        {
+          "source_native_f": 600,
+          "output_f": 300,
+          "source_time_s": 10.0,
+          "blender_local_f": 95
+        },
+        {
+          "source_native_f": 602,
+          "output_f": 301,
+          "source_time_s": 10.033333333333333,
+          "blender_local_f": 97
+        },
+        {
+          "source_native_f": 604,
+          "output_f": 302,
+          "source_time_s": 10.066666666666666,
+          "blender_local_f": 99
+        },
+        {
+          "source_native_f": 606,
+          "output_f": 303,
+          "source_time_s": 10.1,
+          "blender_local_f": 101
+        },
+        {
+          "source_native_f": 608,
+          "output_f": 304,
+          "source_time_s": 10.133333333333333,
+          "blender_local_f": 103
+        },
+        {
+          "source_native_f": 610,
+          "output_f": 305,
+          "source_time_s": 10.166666666666666,
+          "blender_local_f": 105
+        },
+        {
+          "source_native_f": 612,
+          "output_f": 306,
+          "source_time_s": 10.2,
+          "blender_local_f": 107
+        },
+        {
+          "source_native_f": 614,
+          "output_f": 307,
+          "source_time_s": 10.233333333333333,
+          "blender_local_f": 109
+        },
+        {
+          "source_native_f": 616,
+          "output_f": 308,
+          "source_time_s": 10.266666666666667,
+          "blender_local_f": 111
+        },
+        {
+          "source_native_f": 618,
+          "output_f": 309,
+          "source_time_s": 10.3,
+          "blender_local_f": 113
+        },
+        {
+          "source_native_f": 620,
+          "output_f": 310,
+          "source_time_s": 10.333333333333334,
+          "blender_local_f": 115
+        },
+        {
+          "source_native_f": 622,
+          "output_f": 311,
+          "source_time_s": 10.366666666666667,
+          "blender_local_f": 117
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S03_remainder_SON",
+      "packed_sha256": "4b19ca7c8f16b524d29dc8587beaddc977e93278040d3d5e2057649610c58a1b",
+      "source_native_ranges": [
+        [
+          623,
+          763
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 70,
+      "frame_map": [
+        {
+          "source_native_f": 624,
+          "output_f": 312,
+          "source_time_s": 10.4,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 626,
+          "output_f": 313,
+          "source_time_s": 10.433333333333334,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 628,
+          "output_f": 314,
+          "source_time_s": 10.466666666666667,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 630,
+          "output_f": 315,
+          "source_time_s": 10.5,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 632,
+          "output_f": 316,
+          "source_time_s": 10.533333333333333,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 634,
+          "output_f": 317,
+          "source_time_s": 10.566666666666666,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 636,
+          "output_f": 318,
+          "source_time_s": 10.6,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 638,
+          "output_f": 319,
+          "source_time_s": 10.633333333333333,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 640,
+          "output_f": 320,
+          "source_time_s": 10.666666666666666,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 642,
+          "output_f": 321,
+          "source_time_s": 10.7,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 644,
+          "output_f": 322,
+          "source_time_s": 10.733333333333333,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 646,
+          "output_f": 323,
+          "source_time_s": 10.766666666666667,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 648,
+          "output_f": 324,
+          "source_time_s": 10.8,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 650,
+          "output_f": 325,
+          "source_time_s": 10.833333333333334,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 652,
+          "output_f": 326,
+          "source_time_s": 10.866666666666667,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 654,
+          "output_f": 327,
+          "source_time_s": 10.9,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 656,
+          "output_f": 328,
+          "source_time_s": 10.933333333333334,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 658,
+          "output_f": 329,
+          "source_time_s": 10.966666666666667,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 660,
+          "output_f": 330,
+          "source_time_s": 11.0,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 662,
+          "output_f": 331,
+          "source_time_s": 11.033333333333333,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 664,
+          "output_f": 332,
+          "source_time_s": 11.066666666666666,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 666,
+          "output_f": 333,
+          "source_time_s": 11.1,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 668,
+          "output_f": 334,
+          "source_time_s": 11.133333333333333,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 670,
+          "output_f": 335,
+          "source_time_s": 11.166666666666666,
+          "blender_local_f": 48
+        },
+        {
+          "source_native_f": 672,
+          "output_f": 336,
+          "source_time_s": 11.2,
+          "blender_local_f": 50
+        },
+        {
+          "source_native_f": 674,
+          "output_f": 337,
+          "source_time_s": 11.233333333333333,
+          "blender_local_f": 52
+        },
+        {
+          "source_native_f": 676,
+          "output_f": 338,
+          "source_time_s": 11.266666666666667,
+          "blender_local_f": 54
+        },
+        {
+          "source_native_f": 678,
+          "output_f": 339,
+          "source_time_s": 11.3,
+          "blender_local_f": 56
+        },
+        {
+          "source_native_f": 680,
+          "output_f": 340,
+          "source_time_s": 11.333333333333334,
+          "blender_local_f": 58
+        },
+        {
+          "source_native_f": 682,
+          "output_f": 341,
+          "source_time_s": 11.366666666666667,
+          "blender_local_f": 60
+        },
+        {
+          "source_native_f": 684,
+          "output_f": 342,
+          "source_time_s": 11.4,
+          "blender_local_f": 62
+        },
+        {
+          "source_native_f": 686,
+          "output_f": 343,
+          "source_time_s": 11.433333333333334,
+          "blender_local_f": 64
+        },
+        {
+          "source_native_f": 688,
+          "output_f": 344,
+          "source_time_s": 11.466666666666667,
+          "blender_local_f": 66
+        },
+        {
+          "source_native_f": 690,
+          "output_f": 345,
+          "source_time_s": 11.5,
+          "blender_local_f": 68
+        },
+        {
+          "source_native_f": 692,
+          "output_f": 346,
+          "source_time_s": 11.533333333333333,
+          "blender_local_f": 70
+        },
+        {
+          "source_native_f": 694,
+          "output_f": 347,
+          "source_time_s": 11.566666666666666,
+          "blender_local_f": 72
+        },
+        {
+          "source_native_f": 696,
+          "output_f": 348,
+          "source_time_s": 11.6,
+          "blender_local_f": 74
+        },
+        {
+          "source_native_f": 698,
+          "output_f": 349,
+          "source_time_s": 11.633333333333333,
+          "blender_local_f": 76
+        },
+        {
+          "source_native_f": 700,
+          "output_f": 350,
+          "source_time_s": 11.666666666666666,
+          "blender_local_f": 78
+        },
+        {
+          "source_native_f": 702,
+          "output_f": 351,
+          "source_time_s": 11.7,
+          "blender_local_f": 80
+        },
+        {
+          "source_native_f": 704,
+          "output_f": 352,
+          "source_time_s": 11.733333333333333,
+          "blender_local_f": 82
+        },
+        {
+          "source_native_f": 706,
+          "output_f": 353,
+          "source_time_s": 11.766666666666667,
+          "blender_local_f": 84
+        },
+        {
+          "source_native_f": 708,
+          "output_f": 354,
+          "source_time_s": 11.8,
+          "blender_local_f": 86
+        },
+        {
+          "source_native_f": 710,
+          "output_f": 355,
+          "source_time_s": 11.833333333333334,
+          "blender_local_f": 88
+        },
+        {
+          "source_native_f": 712,
+          "output_f": 356,
+          "source_time_s": 11.866666666666667,
+          "blender_local_f": 90
+        },
+        {
+          "source_native_f": 714,
+          "output_f": 357,
+          "source_time_s": 11.9,
+          "blender_local_f": 92
+        },
+        {
+          "source_native_f": 716,
+          "output_f": 358,
+          "source_time_s": 11.933333333333334,
+          "blender_local_f": 94
+        },
+        {
+          "source_native_f": 718,
+          "output_f": 359,
+          "source_time_s": 11.966666666666667,
+          "blender_local_f": 96
+        },
+        {
+          "source_native_f": 720,
+          "output_f": 360,
+          "source_time_s": 12.0,
+          "blender_local_f": 98
+        },
+        {
+          "source_native_f": 722,
+          "output_f": 361,
+          "source_time_s": 12.033333333333333,
+          "blender_local_f": 100
+        },
+        {
+          "source_native_f": 724,
+          "output_f": 362,
+          "source_time_s": 12.066666666666666,
+          "blender_local_f": 102
+        },
+        {
+          "source_native_f": 726,
+          "output_f": 363,
+          "source_time_s": 12.1,
+          "blender_local_f": 104
+        },
+        {
+          "source_native_f": 728,
+          "output_f": 364,
+          "source_time_s": 12.133333333333333,
+          "blender_local_f": 106
+        },
+        {
+          "source_native_f": 730,
+          "output_f": 365,
+          "source_time_s": 12.166666666666666,
+          "blender_local_f": 108
+        },
+        {
+          "source_native_f": 732,
+          "output_f": 366,
+          "source_time_s": 12.2,
+          "blender_local_f": 110
+        },
+        {
+          "source_native_f": 734,
+          "output_f": 367,
+          "source_time_s": 12.233333333333333,
+          "blender_local_f": 112
+        },
+        {
+          "source_native_f": 736,
+          "output_f": 368,
+          "source_time_s": 12.266666666666667,
+          "blender_local_f": 114
+        },
+        {
+          "source_native_f": 738,
+          "output_f": 369,
+          "source_time_s": 12.3,
+          "blender_local_f": 116
+        },
+        {
+          "source_native_f": 740,
+          "output_f": 370,
+          "source_time_s": 12.333333333333334,
+          "blender_local_f": 118
+        },
+        {
+          "source_native_f": 742,
+          "output_f": 371,
+          "source_time_s": 12.366666666666667,
+          "blender_local_f": 120
+        },
+        {
+          "source_native_f": 744,
+          "output_f": 372,
+          "source_time_s": 12.4,
+          "blender_local_f": 122
+        },
+        {
+          "source_native_f": 746,
+          "output_f": 373,
+          "source_time_s": 12.433333333333334,
+          "blender_local_f": 124
+        },
+        {
+          "source_native_f": 748,
+          "output_f": 374,
+          "source_time_s": 12.466666666666667,
+          "blender_local_f": 126
+        },
+        {
+          "source_native_f": 750,
+          "output_f": 375,
+          "source_time_s": 12.5,
+          "blender_local_f": 128
+        },
+        {
+          "source_native_f": 752,
+          "output_f": 376,
+          "source_time_s": 12.533333333333333,
+          "blender_local_f": 130
+        },
+        {
+          "source_native_f": 754,
+          "output_f": 377,
+          "source_time_s": 12.566666666666666,
+          "blender_local_f": 132
+        },
+        {
+          "source_native_f": 756,
+          "output_f": 378,
+          "source_time_s": 12.6,
+          "blender_local_f": 134
+        },
+        {
+          "source_native_f": 758,
+          "output_f": 379,
+          "source_time_s": 12.633333333333333,
+          "blender_local_f": 136
+        },
+        {
+          "source_native_f": 760,
+          "output_f": 380,
+          "source_time_s": 12.666666666666666,
+          "blender_local_f": 138
+        },
+        {
+          "source_native_f": 762,
+          "output_f": 381,
+          "source_time_s": 12.7,
+          "blender_local_f": 140
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S04_H2_court",
+      "packed_sha256": "2ec28ac1988dd616a3f39f4e2a9e5af44d5743a19f3151ef20b5aa180e0f0dd0",
+      "source_native_ranges": [
+        [
+          764,
+          905
+        ],
+        [
+          980,
+          1054
+        ],
+        [
+          1120,
+          1179
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 139,
+      "frame_map": [
+        {
+          "source_native_f": 764,
+          "output_f": 382,
+          "source_time_s": 12.733333333333333,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 766,
+          "output_f": 383,
+          "source_time_s": 12.766666666666667,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 768,
+          "output_f": 384,
+          "source_time_s": 12.8,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 770,
+          "output_f": 385,
+          "source_time_s": 12.833333333333334,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 772,
+          "output_f": 386,
+          "source_time_s": 12.866666666666667,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 774,
+          "output_f": 387,
+          "source_time_s": 12.9,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 776,
+          "output_f": 388,
+          "source_time_s": 12.933333333333334,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 778,
+          "output_f": 389,
+          "source_time_s": 12.966666666666667,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 780,
+          "output_f": 390,
+          "source_time_s": 13.0,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 782,
+          "output_f": 391,
+          "source_time_s": 13.033333333333333,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 784,
+          "output_f": 392,
+          "source_time_s": 13.066666666666666,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 786,
+          "output_f": 393,
+          "source_time_s": 13.1,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 788,
+          "output_f": 394,
+          "source_time_s": 13.133333333333333,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 790,
+          "output_f": 395,
+          "source_time_s": 13.166666666666666,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 792,
+          "output_f": 396,
+          "source_time_s": 13.2,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 794,
+          "output_f": 397,
+          "source_time_s": 13.233333333333333,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 796,
+          "output_f": 398,
+          "source_time_s": 13.266666666666667,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 798,
+          "output_f": 399,
+          "source_time_s": 13.3,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 800,
+          "output_f": 400,
+          "source_time_s": 13.333333333333334,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 802,
+          "output_f": 401,
+          "source_time_s": 13.366666666666667,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 804,
+          "output_f": 402,
+          "source_time_s": 13.4,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 806,
+          "output_f": 403,
+          "source_time_s": 13.433333333333334,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 808,
+          "output_f": 404,
+          "source_time_s": 13.466666666666667,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 810,
+          "output_f": 405,
+          "source_time_s": 13.5,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 812,
+          "output_f": 406,
+          "source_time_s": 13.533333333333333,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 814,
+          "output_f": 407,
+          "source_time_s": 13.566666666666666,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 816,
+          "output_f": 408,
+          "source_time_s": 13.6,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 818,
+          "output_f": 409,
+          "source_time_s": 13.633333333333333,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 820,
+          "output_f": 410,
+          "source_time_s": 13.666666666666666,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 822,
+          "output_f": 411,
+          "source_time_s": 13.7,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 824,
+          "output_f": 412,
+          "source_time_s": 13.733333333333333,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 826,
+          "output_f": 413,
+          "source_time_s": 13.766666666666667,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 828,
+          "output_f": 414,
+          "source_time_s": 13.8,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 830,
+          "output_f": 415,
+          "source_time_s": 13.833333333333334,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 832,
+          "output_f": 416,
+          "source_time_s": 13.866666666666667,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 834,
+          "output_f": 417,
+          "source_time_s": 13.9,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 836,
+          "output_f": 418,
+          "source_time_s": 13.933333333333334,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 838,
+          "output_f": 419,
+          "source_time_s": 13.966666666666667,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 840,
+          "output_f": 420,
+          "source_time_s": 14.0,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 842,
+          "output_f": 421,
+          "source_time_s": 14.033333333333333,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 844,
+          "output_f": 422,
+          "source_time_s": 14.066666666666666,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 846,
+          "output_f": 423,
+          "source_time_s": 14.1,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 848,
+          "output_f": 424,
+          "source_time_s": 14.133333333333333,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 850,
+          "output_f": 425,
+          "source_time_s": 14.166666666666666,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 852,
+          "output_f": 426,
+          "source_time_s": 14.2,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 854,
+          "output_f": 427,
+          "source_time_s": 14.233333333333333,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 856,
+          "output_f": 428,
+          "source_time_s": 14.266666666666667,
+          "blender_local_f": 93
+        },
+        {
+          "source_native_f": 858,
+          "output_f": 429,
+          "source_time_s": 14.3,
+          "blender_local_f": 95
+        },
+        {
+          "source_native_f": 860,
+          "output_f": 430,
+          "source_time_s": 14.333333333333334,
+          "blender_local_f": 97
+        },
+        {
+          "source_native_f": 862,
+          "output_f": 431,
+          "source_time_s": 14.366666666666667,
+          "blender_local_f": 99
+        },
+        {
+          "source_native_f": 864,
+          "output_f": 432,
+          "source_time_s": 14.4,
+          "blender_local_f": 101
+        },
+        {
+          "source_native_f": 866,
+          "output_f": 433,
+          "source_time_s": 14.433333333333334,
+          "blender_local_f": 103
+        },
+        {
+          "source_native_f": 868,
+          "output_f": 434,
+          "source_time_s": 14.466666666666667,
+          "blender_local_f": 105
+        },
+        {
+          "source_native_f": 870,
+          "output_f": 435,
+          "source_time_s": 14.5,
+          "blender_local_f": 107
+        },
+        {
+          "source_native_f": 872,
+          "output_f": 436,
+          "source_time_s": 14.533333333333333,
+          "blender_local_f": 109
+        },
+        {
+          "source_native_f": 874,
+          "output_f": 437,
+          "source_time_s": 14.566666666666666,
+          "blender_local_f": 111
+        },
+        {
+          "source_native_f": 876,
+          "output_f": 438,
+          "source_time_s": 14.6,
+          "blender_local_f": 113
+        },
+        {
+          "source_native_f": 878,
+          "output_f": 439,
+          "source_time_s": 14.633333333333333,
+          "blender_local_f": 115
+        },
+        {
+          "source_native_f": 880,
+          "output_f": 440,
+          "source_time_s": 14.666666666666666,
+          "blender_local_f": 117
+        },
+        {
+          "source_native_f": 882,
+          "output_f": 441,
+          "source_time_s": 14.7,
+          "blender_local_f": 119
+        },
+        {
+          "source_native_f": 884,
+          "output_f": 442,
+          "source_time_s": 14.733333333333333,
+          "blender_local_f": 121
+        },
+        {
+          "source_native_f": 886,
+          "output_f": 443,
+          "source_time_s": 14.766666666666667,
+          "blender_local_f": 123
+        },
+        {
+          "source_native_f": 888,
+          "output_f": 444,
+          "source_time_s": 14.8,
+          "blender_local_f": 125
+        },
+        {
+          "source_native_f": 890,
+          "output_f": 445,
+          "source_time_s": 14.833333333333334,
+          "blender_local_f": 127
+        },
+        {
+          "source_native_f": 892,
+          "output_f": 446,
+          "source_time_s": 14.866666666666667,
+          "blender_local_f": 129
+        },
+        {
+          "source_native_f": 894,
+          "output_f": 447,
+          "source_time_s": 14.9,
+          "blender_local_f": 131
+        },
+        {
+          "source_native_f": 896,
+          "output_f": 448,
+          "source_time_s": 14.933333333333334,
+          "blender_local_f": 133
+        },
+        {
+          "source_native_f": 898,
+          "output_f": 449,
+          "source_time_s": 14.966666666666667,
+          "blender_local_f": 135
+        },
+        {
+          "source_native_f": 900,
+          "output_f": 450,
+          "source_time_s": 15.0,
+          "blender_local_f": 137
+        },
+        {
+          "source_native_f": 902,
+          "output_f": 451,
+          "source_time_s": 15.033333333333333,
+          "blender_local_f": 139
+        },
+        {
+          "source_native_f": 904,
+          "output_f": 452,
+          "source_time_s": 15.066666666666666,
+          "blender_local_f": 141
+        },
+        {
+          "source_native_f": 980,
+          "output_f": 490,
+          "source_time_s": 16.333333333333332,
+          "blender_local_f": 217
+        },
+        {
+          "source_native_f": 982,
+          "output_f": 491,
+          "source_time_s": 16.366666666666667,
+          "blender_local_f": 219
+        },
+        {
+          "source_native_f": 984,
+          "output_f": 492,
+          "source_time_s": 16.4,
+          "blender_local_f": 221
+        },
+        {
+          "source_native_f": 986,
+          "output_f": 493,
+          "source_time_s": 16.433333333333334,
+          "blender_local_f": 223
+        },
+        {
+          "source_native_f": 988,
+          "output_f": 494,
+          "source_time_s": 16.466666666666665,
+          "blender_local_f": 225
+        },
+        {
+          "source_native_f": 990,
+          "output_f": 495,
+          "source_time_s": 16.5,
+          "blender_local_f": 227
+        },
+        {
+          "source_native_f": 992,
+          "output_f": 496,
+          "source_time_s": 16.533333333333335,
+          "blender_local_f": 229
+        },
+        {
+          "source_native_f": 994,
+          "output_f": 497,
+          "source_time_s": 16.566666666666666,
+          "blender_local_f": 231
+        },
+        {
+          "source_native_f": 996,
+          "output_f": 498,
+          "source_time_s": 16.6,
+          "blender_local_f": 233
+        },
+        {
+          "source_native_f": 998,
+          "output_f": 499,
+          "source_time_s": 16.633333333333333,
+          "blender_local_f": 235
+        },
+        {
+          "source_native_f": 1000,
+          "output_f": 500,
+          "source_time_s": 16.666666666666668,
+          "blender_local_f": 237
+        },
+        {
+          "source_native_f": 1002,
+          "output_f": 501,
+          "source_time_s": 16.7,
+          "blender_local_f": 239
+        },
+        {
+          "source_native_f": 1004,
+          "output_f": 502,
+          "source_time_s": 16.733333333333334,
+          "blender_local_f": 241
+        },
+        {
+          "source_native_f": 1006,
+          "output_f": 503,
+          "source_time_s": 16.766666666666666,
+          "blender_local_f": 243
+        },
+        {
+          "source_native_f": 1008,
+          "output_f": 504,
+          "source_time_s": 16.8,
+          "blender_local_f": 245
+        },
+        {
+          "source_native_f": 1010,
+          "output_f": 505,
+          "source_time_s": 16.833333333333332,
+          "blender_local_f": 247
+        },
+        {
+          "source_native_f": 1012,
+          "output_f": 506,
+          "source_time_s": 16.866666666666667,
+          "blender_local_f": 249
+        },
+        {
+          "source_native_f": 1014,
+          "output_f": 507,
+          "source_time_s": 16.9,
+          "blender_local_f": 251
+        },
+        {
+          "source_native_f": 1016,
+          "output_f": 508,
+          "source_time_s": 16.933333333333334,
+          "blender_local_f": 253
+        },
+        {
+          "source_native_f": 1018,
+          "output_f": 509,
+          "source_time_s": 16.966666666666665,
+          "blender_local_f": 255
+        },
+        {
+          "source_native_f": 1020,
+          "output_f": 510,
+          "source_time_s": 17.0,
+          "blender_local_f": 257
+        },
+        {
+          "source_native_f": 1022,
+          "output_f": 511,
+          "source_time_s": 17.033333333333335,
+          "blender_local_f": 259
+        },
+        {
+          "source_native_f": 1024,
+          "output_f": 512,
+          "source_time_s": 17.066666666666666,
+          "blender_local_f": 261
+        },
+        {
+          "source_native_f": 1026,
+          "output_f": 513,
+          "source_time_s": 17.1,
+          "blender_local_f": 263
+        },
+        {
+          "source_native_f": 1028,
+          "output_f": 514,
+          "source_time_s": 17.133333333333333,
+          "blender_local_f": 265
+        },
+        {
+          "source_native_f": 1030,
+          "output_f": 515,
+          "source_time_s": 17.166666666666668,
+          "blender_local_f": 267
+        },
+        {
+          "source_native_f": 1032,
+          "output_f": 516,
+          "source_time_s": 17.2,
+          "blender_local_f": 269
+        },
+        {
+          "source_native_f": 1034,
+          "output_f": 517,
+          "source_time_s": 17.233333333333334,
+          "blender_local_f": 271
+        },
+        {
+          "source_native_f": 1036,
+          "output_f": 518,
+          "source_time_s": 17.266666666666666,
+          "blender_local_f": 273
+        },
+        {
+          "source_native_f": 1038,
+          "output_f": 519,
+          "source_time_s": 17.3,
+          "blender_local_f": 275
+        },
+        {
+          "source_native_f": 1040,
+          "output_f": 520,
+          "source_time_s": 17.333333333333332,
+          "blender_local_f": 277
+        },
+        {
+          "source_native_f": 1042,
+          "output_f": 521,
+          "source_time_s": 17.366666666666667,
+          "blender_local_f": 279
+        },
+        {
+          "source_native_f": 1044,
+          "output_f": 522,
+          "source_time_s": 17.4,
+          "blender_local_f": 281
+        },
+        {
+          "source_native_f": 1046,
+          "output_f": 523,
+          "source_time_s": 17.433333333333334,
+          "blender_local_f": 283
+        },
+        {
+          "source_native_f": 1048,
+          "output_f": 524,
+          "source_time_s": 17.466666666666665,
+          "blender_local_f": 285
+        },
+        {
+          "source_native_f": 1050,
+          "output_f": 525,
+          "source_time_s": 17.5,
+          "blender_local_f": 287
+        },
+        {
+          "source_native_f": 1052,
+          "output_f": 526,
+          "source_time_s": 17.533333333333335,
+          "blender_local_f": 289
+        },
+        {
+          "source_native_f": 1054,
+          "output_f": 527,
+          "source_time_s": 17.566666666666666,
+          "blender_local_f": 291
+        },
+        {
+          "source_native_f": 1120,
+          "output_f": 560,
+          "source_time_s": 18.666666666666668,
+          "blender_local_f": 357
+        },
+        {
+          "source_native_f": 1122,
+          "output_f": 561,
+          "source_time_s": 18.7,
+          "blender_local_f": 359
+        },
+        {
+          "source_native_f": 1124,
+          "output_f": 562,
+          "source_time_s": 18.733333333333334,
+          "blender_local_f": 361
+        },
+        {
+          "source_native_f": 1126,
+          "output_f": 563,
+          "source_time_s": 18.766666666666666,
+          "blender_local_f": 363
+        },
+        {
+          "source_native_f": 1128,
+          "output_f": 564,
+          "source_time_s": 18.8,
+          "blender_local_f": 365
+        },
+        {
+          "source_native_f": 1130,
+          "output_f": 565,
+          "source_time_s": 18.833333333333332,
+          "blender_local_f": 367
+        },
+        {
+          "source_native_f": 1132,
+          "output_f": 566,
+          "source_time_s": 18.866666666666667,
+          "blender_local_f": 369
+        },
+        {
+          "source_native_f": 1134,
+          "output_f": 567,
+          "source_time_s": 18.9,
+          "blender_local_f": 371
+        },
+        {
+          "source_native_f": 1136,
+          "output_f": 568,
+          "source_time_s": 18.933333333333334,
+          "blender_local_f": 373
+        },
+        {
+          "source_native_f": 1138,
+          "output_f": 569,
+          "source_time_s": 18.966666666666665,
+          "blender_local_f": 375
+        },
+        {
+          "source_native_f": 1140,
+          "output_f": 570,
+          "source_time_s": 19.0,
+          "blender_local_f": 377
+        },
+        {
+          "source_native_f": 1142,
+          "output_f": 571,
+          "source_time_s": 19.033333333333335,
+          "blender_local_f": 379
+        },
+        {
+          "source_native_f": 1144,
+          "output_f": 572,
+          "source_time_s": 19.066666666666666,
+          "blender_local_f": 381
+        },
+        {
+          "source_native_f": 1146,
+          "output_f": 573,
+          "source_time_s": 19.1,
+          "blender_local_f": 383
+        },
+        {
+          "source_native_f": 1148,
+          "output_f": 574,
+          "source_time_s": 19.133333333333333,
+          "blender_local_f": 385
+        },
+        {
+          "source_native_f": 1150,
+          "output_f": 575,
+          "source_time_s": 19.166666666666668,
+          "blender_local_f": 387
+        },
+        {
+          "source_native_f": 1152,
+          "output_f": 576,
+          "source_time_s": 19.2,
+          "blender_local_f": 389
+        },
+        {
+          "source_native_f": 1154,
+          "output_f": 577,
+          "source_time_s": 19.233333333333334,
+          "blender_local_f": 391
+        },
+        {
+          "source_native_f": 1156,
+          "output_f": 578,
+          "source_time_s": 19.266666666666666,
+          "blender_local_f": 393
+        },
+        {
+          "source_native_f": 1158,
+          "output_f": 579,
+          "source_time_s": 19.3,
+          "blender_local_f": 395
+        },
+        {
+          "source_native_f": 1160,
+          "output_f": 580,
+          "source_time_s": 19.333333333333332,
+          "blender_local_f": 397
+        },
+        {
+          "source_native_f": 1162,
+          "output_f": 581,
+          "source_time_s": 19.366666666666667,
+          "blender_local_f": 399
+        },
+        {
+          "source_native_f": 1164,
+          "output_f": 582,
+          "source_time_s": 19.4,
+          "blender_local_f": 401
+        },
+        {
+          "source_native_f": 1166,
+          "output_f": 583,
+          "source_time_s": 19.433333333333334,
+          "blender_local_f": 403
+        },
+        {
+          "source_native_f": 1168,
+          "output_f": 584,
+          "source_time_s": 19.466666666666665,
+          "blender_local_f": 405
+        },
+        {
+          "source_native_f": 1170,
+          "output_f": 585,
+          "source_time_s": 19.5,
+          "blender_local_f": 407
+        },
+        {
+          "source_native_f": 1172,
+          "output_f": 586,
+          "source_time_s": 19.533333333333335,
+          "blender_local_f": 409
+        },
+        {
+          "source_native_f": 1174,
+          "output_f": 587,
+          "source_time_s": 19.566666666666666,
+          "blender_local_f": 411
+        },
+        {
+          "source_native_f": 1176,
+          "output_f": 588,
+          "source_time_s": 19.6,
+          "blender_local_f": 413
+        },
+        {
+          "source_native_f": 1178,
+          "output_f": 589,
+          "source_time_s": 19.633333333333333,
+          "blender_local_f": 415
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S04_forest_photo",
+      "packed_sha256": "342a155150a4f83ca01e74924bd8d53a2858ba70e01eaf5d0144e4a1decd1f21",
+      "source_native_ranges": [
+        [
+          906,
+          979
+        ],
+        [
+          1055,
+          1119
+        ]
+      ],
+      "render_mode": "true inner photo render 1000x1460 then original authored Polaroid recipe x2 onto 1080x1920",
+      "output_native_count": 69,
+      "frame_map": [
+        {
+          "source_native_f": 906,
+          "output_f": 453,
+          "source_time_s": 15.1,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 908,
+          "output_f": 454,
+          "source_time_s": 15.133333333333333,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 910,
+          "output_f": 455,
+          "source_time_s": 15.166666666666666,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 912,
+          "output_f": 456,
+          "source_time_s": 15.2,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 914,
+          "output_f": 457,
+          "source_time_s": 15.233333333333333,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 916,
+          "output_f": 458,
+          "source_time_s": 15.266666666666667,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 918,
+          "output_f": 459,
+          "source_time_s": 15.3,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 920,
+          "output_f": 460,
+          "source_time_s": 15.333333333333334,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 922,
+          "output_f": 461,
+          "source_time_s": 15.366666666666667,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 924,
+          "output_f": 462,
+          "source_time_s": 15.4,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 926,
+          "output_f": 463,
+          "source_time_s": 15.433333333333334,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 928,
+          "output_f": 464,
+          "source_time_s": 15.466666666666667,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 930,
+          "output_f": 465,
+          "source_time_s": 15.5,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 932,
+          "output_f": 466,
+          "source_time_s": 15.533333333333333,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 934,
+          "output_f": 467,
+          "source_time_s": 15.566666666666666,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 936,
+          "output_f": 468,
+          "source_time_s": 15.6,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 938,
+          "output_f": 469,
+          "source_time_s": 15.633333333333333,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 940,
+          "output_f": 470,
+          "source_time_s": 15.666666666666666,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 942,
+          "output_f": 471,
+          "source_time_s": 15.7,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 944,
+          "output_f": 472,
+          "source_time_s": 15.733333333333333,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 946,
+          "output_f": 473,
+          "source_time_s": 15.766666666666667,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 948,
+          "output_f": 474,
+          "source_time_s": 15.8,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 950,
+          "output_f": 475,
+          "source_time_s": 15.833333333333334,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 952,
+          "output_f": 476,
+          "source_time_s": 15.866666666666667,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 954,
+          "output_f": 477,
+          "source_time_s": 15.9,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 956,
+          "output_f": 478,
+          "source_time_s": 15.933333333333334,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 958,
+          "output_f": 479,
+          "source_time_s": 15.966666666666667,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 960,
+          "output_f": 480,
+          "source_time_s": 16.0,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 962,
+          "output_f": 481,
+          "source_time_s": 16.033333333333335,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 964,
+          "output_f": 482,
+          "source_time_s": 16.066666666666666,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 966,
+          "output_f": 483,
+          "source_time_s": 16.1,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 968,
+          "output_f": 484,
+          "source_time_s": 16.133333333333333,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 970,
+          "output_f": 485,
+          "source_time_s": 16.166666666666668,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 972,
+          "output_f": 486,
+          "source_time_s": 16.2,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 974,
+          "output_f": 487,
+          "source_time_s": 16.233333333333334,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 976,
+          "output_f": 488,
+          "source_time_s": 16.266666666666666,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 978,
+          "output_f": 489,
+          "source_time_s": 16.3,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 1056,
+          "output_f": 528,
+          "source_time_s": 17.6,
+          "blender_local_f": 76
+        },
+        {
+          "source_native_f": 1058,
+          "output_f": 529,
+          "source_time_s": 17.633333333333333,
+          "blender_local_f": 78
+        },
+        {
+          "source_native_f": 1060,
+          "output_f": 530,
+          "source_time_s": 17.666666666666668,
+          "blender_local_f": 80
+        },
+        {
+          "source_native_f": 1062,
+          "output_f": 531,
+          "source_time_s": 17.7,
+          "blender_local_f": 82
+        },
+        {
+          "source_native_f": 1064,
+          "output_f": 532,
+          "source_time_s": 17.733333333333334,
+          "blender_local_f": 84
+        },
+        {
+          "source_native_f": 1066,
+          "output_f": 533,
+          "source_time_s": 17.766666666666666,
+          "blender_local_f": 86
+        },
+        {
+          "source_native_f": 1068,
+          "output_f": 534,
+          "source_time_s": 17.8,
+          "blender_local_f": 88
+        },
+        {
+          "source_native_f": 1070,
+          "output_f": 535,
+          "source_time_s": 17.833333333333332,
+          "blender_local_f": 90
+        },
+        {
+          "source_native_f": 1072,
+          "output_f": 536,
+          "source_time_s": 17.866666666666667,
+          "blender_local_f": 92
+        },
+        {
+          "source_native_f": 1074,
+          "output_f": 537,
+          "source_time_s": 17.9,
+          "blender_local_f": 94
+        },
+        {
+          "source_native_f": 1076,
+          "output_f": 538,
+          "source_time_s": 17.933333333333334,
+          "blender_local_f": 96
+        },
+        {
+          "source_native_f": 1078,
+          "output_f": 539,
+          "source_time_s": 17.966666666666665,
+          "blender_local_f": 98
+        },
+        {
+          "source_native_f": 1080,
+          "output_f": 540,
+          "source_time_s": 18.0,
+          "blender_local_f": 100
+        },
+        {
+          "source_native_f": 1082,
+          "output_f": 541,
+          "source_time_s": 18.033333333333335,
+          "blender_local_f": 102
+        },
+        {
+          "source_native_f": 1084,
+          "output_f": 542,
+          "source_time_s": 18.066666666666666,
+          "blender_local_f": 104
+        },
+        {
+          "source_native_f": 1086,
+          "output_f": 543,
+          "source_time_s": 18.1,
+          "blender_local_f": 106
+        },
+        {
+          "source_native_f": 1088,
+          "output_f": 544,
+          "source_time_s": 18.133333333333333,
+          "blender_local_f": 108
+        },
+        {
+          "source_native_f": 1090,
+          "output_f": 545,
+          "source_time_s": 18.166666666666668,
+          "blender_local_f": 110
+        },
+        {
+          "source_native_f": 1092,
+          "output_f": 546,
+          "source_time_s": 18.2,
+          "blender_local_f": 112
+        },
+        {
+          "source_native_f": 1094,
+          "output_f": 547,
+          "source_time_s": 18.233333333333334,
+          "blender_local_f": 114
+        },
+        {
+          "source_native_f": 1096,
+          "output_f": 548,
+          "source_time_s": 18.266666666666666,
+          "blender_local_f": 116
+        },
+        {
+          "source_native_f": 1098,
+          "output_f": 549,
+          "source_time_s": 18.3,
+          "blender_local_f": 118
+        },
+        {
+          "source_native_f": 1100,
+          "output_f": 550,
+          "source_time_s": 18.333333333333332,
+          "blender_local_f": 120
+        },
+        {
+          "source_native_f": 1102,
+          "output_f": 551,
+          "source_time_s": 18.366666666666667,
+          "blender_local_f": 122
+        },
+        {
+          "source_native_f": 1104,
+          "output_f": 552,
+          "source_time_s": 18.4,
+          "blender_local_f": 124
+        },
+        {
+          "source_native_f": 1106,
+          "output_f": 553,
+          "source_time_s": 18.433333333333334,
+          "blender_local_f": 126
+        },
+        {
+          "source_native_f": 1108,
+          "output_f": 554,
+          "source_time_s": 18.466666666666665,
+          "blender_local_f": 128
+        },
+        {
+          "source_native_f": 1110,
+          "output_f": 555,
+          "source_time_s": 18.5,
+          "blender_local_f": 130
+        },
+        {
+          "source_native_f": 1112,
+          "output_f": 556,
+          "source_time_s": 18.533333333333335,
+          "blender_local_f": 132
+        },
+        {
+          "source_native_f": 1114,
+          "output_f": 557,
+          "source_time_s": 18.566666666666666,
+          "blender_local_f": 134
+        },
+        {
+          "source_native_f": 1116,
+          "output_f": 558,
+          "source_time_s": 18.6,
+          "blender_local_f": 136
+        },
+        {
+          "source_native_f": 1118,
+          "output_f": 559,
+          "source_time_s": 18.633333333333333,
+          "blender_local_f": 138
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S05_H4b",
+      "packed_sha256": "ba2da3f8abe4fd870e2e8f2973cea0d6658a03b79c3b03a7eac0f33900c9ae32",
+      "source_native_ranges": [
+        [
+          1180,
+          1486
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 154,
+      "frame_map": [
+        {
+          "source_native_f": 1180,
+          "output_f": 590,
+          "source_time_s": 19.666666666666668,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 1182,
+          "output_f": 591,
+          "source_time_s": 19.7,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 1184,
+          "output_f": 592,
+          "source_time_s": 19.733333333333334,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 1186,
+          "output_f": 593,
+          "source_time_s": 19.766666666666666,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 1188,
+          "output_f": 594,
+          "source_time_s": 19.8,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 1190,
+          "output_f": 595,
+          "source_time_s": 19.833333333333332,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 1192,
+          "output_f": 596,
+          "source_time_s": 19.866666666666667,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 1194,
+          "output_f": 597,
+          "source_time_s": 19.9,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 1196,
+          "output_f": 598,
+          "source_time_s": 19.933333333333334,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 1198,
+          "output_f": 599,
+          "source_time_s": 19.966666666666665,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 1200,
+          "output_f": 600,
+          "source_time_s": 20.0,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 1202,
+          "output_f": 601,
+          "source_time_s": 20.033333333333335,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 1204,
+          "output_f": 602,
+          "source_time_s": 20.066666666666666,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 1206,
+          "output_f": 603,
+          "source_time_s": 20.1,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 1208,
+          "output_f": 604,
+          "source_time_s": 20.133333333333333,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 1210,
+          "output_f": 605,
+          "source_time_s": 20.166666666666668,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 1212,
+          "output_f": 606,
+          "source_time_s": 20.2,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 1214,
+          "output_f": 607,
+          "source_time_s": 20.233333333333334,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 1216,
+          "output_f": 608,
+          "source_time_s": 20.266666666666666,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 1218,
+          "output_f": 609,
+          "source_time_s": 20.3,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 1220,
+          "output_f": 610,
+          "source_time_s": 20.333333333333332,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 1222,
+          "output_f": 611,
+          "source_time_s": 20.366666666666667,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 1224,
+          "output_f": 612,
+          "source_time_s": 20.4,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 1226,
+          "output_f": 613,
+          "source_time_s": 20.433333333333334,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 1228,
+          "output_f": 614,
+          "source_time_s": 20.466666666666665,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 1230,
+          "output_f": 615,
+          "source_time_s": 20.5,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 1232,
+          "output_f": 616,
+          "source_time_s": 20.533333333333335,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 1234,
+          "output_f": 617,
+          "source_time_s": 20.566666666666666,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 1236,
+          "output_f": 618,
+          "source_time_s": 20.6,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 1238,
+          "output_f": 619,
+          "source_time_s": 20.633333333333333,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 1240,
+          "output_f": 620,
+          "source_time_s": 20.666666666666668,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 1242,
+          "output_f": 621,
+          "source_time_s": 20.7,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 1244,
+          "output_f": 622,
+          "source_time_s": 20.733333333333334,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 1246,
+          "output_f": 623,
+          "source_time_s": 20.766666666666666,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 1248,
+          "output_f": 624,
+          "source_time_s": 20.8,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 1250,
+          "output_f": 625,
+          "source_time_s": 20.833333333333332,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 1252,
+          "output_f": 626,
+          "source_time_s": 20.866666666666667,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 1254,
+          "output_f": 627,
+          "source_time_s": 20.9,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 1256,
+          "output_f": 628,
+          "source_time_s": 20.933333333333334,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 1258,
+          "output_f": 629,
+          "source_time_s": 20.966666666666665,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 1260,
+          "output_f": 630,
+          "source_time_s": 21.0,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 1262,
+          "output_f": 631,
+          "source_time_s": 21.033333333333335,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 1264,
+          "output_f": 632,
+          "source_time_s": 21.066666666666666,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 1266,
+          "output_f": 633,
+          "source_time_s": 21.1,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 1268,
+          "output_f": 634,
+          "source_time_s": 21.133333333333333,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 1270,
+          "output_f": 635,
+          "source_time_s": 21.166666666666668,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 1272,
+          "output_f": 636,
+          "source_time_s": 21.2,
+          "blender_local_f": 93
+        },
+        {
+          "source_native_f": 1274,
+          "output_f": 637,
+          "source_time_s": 21.233333333333334,
+          "blender_local_f": 95
+        },
+        {
+          "source_native_f": 1276,
+          "output_f": 638,
+          "source_time_s": 21.266666666666666,
+          "blender_local_f": 97
+        },
+        {
+          "source_native_f": 1278,
+          "output_f": 639,
+          "source_time_s": 21.3,
+          "blender_local_f": 99
+        },
+        {
+          "source_native_f": 1280,
+          "output_f": 640,
+          "source_time_s": 21.333333333333332,
+          "blender_local_f": 101
+        },
+        {
+          "source_native_f": 1282,
+          "output_f": 641,
+          "source_time_s": 21.366666666666667,
+          "blender_local_f": 103
+        },
+        {
+          "source_native_f": 1284,
+          "output_f": 642,
+          "source_time_s": 21.4,
+          "blender_local_f": 105
+        },
+        {
+          "source_native_f": 1286,
+          "output_f": 643,
+          "source_time_s": 21.433333333333334,
+          "blender_local_f": 107
+        },
+        {
+          "source_native_f": 1288,
+          "output_f": 644,
+          "source_time_s": 21.466666666666665,
+          "blender_local_f": 109
+        },
+        {
+          "source_native_f": 1290,
+          "output_f": 645,
+          "source_time_s": 21.5,
+          "blender_local_f": 111
+        },
+        {
+          "source_native_f": 1292,
+          "output_f": 646,
+          "source_time_s": 21.533333333333335,
+          "blender_local_f": 113
+        },
+        {
+          "source_native_f": 1294,
+          "output_f": 647,
+          "source_time_s": 21.566666666666666,
+          "blender_local_f": 115
+        },
+        {
+          "source_native_f": 1296,
+          "output_f": 648,
+          "source_time_s": 21.6,
+          "blender_local_f": 117
+        },
+        {
+          "source_native_f": 1298,
+          "output_f": 649,
+          "source_time_s": 21.633333333333333,
+          "blender_local_f": 119
+        },
+        {
+          "source_native_f": 1300,
+          "output_f": 650,
+          "source_time_s": 21.666666666666668,
+          "blender_local_f": 121
+        },
+        {
+          "source_native_f": 1302,
+          "output_f": 651,
+          "source_time_s": 21.7,
+          "blender_local_f": 123
+        },
+        {
+          "source_native_f": 1304,
+          "output_f": 652,
+          "source_time_s": 21.733333333333334,
+          "blender_local_f": 125
+        },
+        {
+          "source_native_f": 1306,
+          "output_f": 653,
+          "source_time_s": 21.766666666666666,
+          "blender_local_f": 127
+        },
+        {
+          "source_native_f": 1308,
+          "output_f": 654,
+          "source_time_s": 21.8,
+          "blender_local_f": 129
+        },
+        {
+          "source_native_f": 1310,
+          "output_f": 655,
+          "source_time_s": 21.833333333333332,
+          "blender_local_f": 131
+        },
+        {
+          "source_native_f": 1312,
+          "output_f": 656,
+          "source_time_s": 21.866666666666667,
+          "blender_local_f": 133
+        },
+        {
+          "source_native_f": 1314,
+          "output_f": 657,
+          "source_time_s": 21.9,
+          "blender_local_f": 135
+        },
+        {
+          "source_native_f": 1316,
+          "output_f": 658,
+          "source_time_s": 21.933333333333334,
+          "blender_local_f": 137
+        },
+        {
+          "source_native_f": 1318,
+          "output_f": 659,
+          "source_time_s": 21.966666666666665,
+          "blender_local_f": 139
+        },
+        {
+          "source_native_f": 1320,
+          "output_f": 660,
+          "source_time_s": 22.0,
+          "blender_local_f": 141
+        },
+        {
+          "source_native_f": 1322,
+          "output_f": 661,
+          "source_time_s": 22.033333333333335,
+          "blender_local_f": 143
+        },
+        {
+          "source_native_f": 1324,
+          "output_f": 662,
+          "source_time_s": 22.066666666666666,
+          "blender_local_f": 145
+        },
+        {
+          "source_native_f": 1326,
+          "output_f": 663,
+          "source_time_s": 22.1,
+          "blender_local_f": 147
+        },
+        {
+          "source_native_f": 1328,
+          "output_f": 664,
+          "source_time_s": 22.133333333333333,
+          "blender_local_f": 149
+        },
+        {
+          "source_native_f": 1330,
+          "output_f": 665,
+          "source_time_s": 22.166666666666668,
+          "blender_local_f": 151
+        },
+        {
+          "source_native_f": 1332,
+          "output_f": 666,
+          "source_time_s": 22.2,
+          "blender_local_f": 153
+        },
+        {
+          "source_native_f": 1334,
+          "output_f": 667,
+          "source_time_s": 22.233333333333334,
+          "blender_local_f": 155
+        },
+        {
+          "source_native_f": 1336,
+          "output_f": 668,
+          "source_time_s": 22.266666666666666,
+          "blender_local_f": 157
+        },
+        {
+          "source_native_f": 1338,
+          "output_f": 669,
+          "source_time_s": 22.3,
+          "blender_local_f": 159
+        },
+        {
+          "source_native_f": 1340,
+          "output_f": 670,
+          "source_time_s": 22.333333333333332,
+          "blender_local_f": 161
+        },
+        {
+          "source_native_f": 1342,
+          "output_f": 671,
+          "source_time_s": 22.366666666666667,
+          "blender_local_f": 163
+        },
+        {
+          "source_native_f": 1344,
+          "output_f": 672,
+          "source_time_s": 22.4,
+          "blender_local_f": 165
+        },
+        {
+          "source_native_f": 1346,
+          "output_f": 673,
+          "source_time_s": 22.433333333333334,
+          "blender_local_f": 167
+        },
+        {
+          "source_native_f": 1348,
+          "output_f": 674,
+          "source_time_s": 22.466666666666665,
+          "blender_local_f": 169
+        },
+        {
+          "source_native_f": 1350,
+          "output_f": 675,
+          "source_time_s": 22.5,
+          "blender_local_f": 171
+        },
+        {
+          "source_native_f": 1352,
+          "output_f": 676,
+          "source_time_s": 22.533333333333335,
+          "blender_local_f": 173
+        },
+        {
+          "source_native_f": 1354,
+          "output_f": 677,
+          "source_time_s": 22.566666666666666,
+          "blender_local_f": 175
+        },
+        {
+          "source_native_f": 1356,
+          "output_f": 678,
+          "source_time_s": 22.6,
+          "blender_local_f": 177
+        },
+        {
+          "source_native_f": 1358,
+          "output_f": 679,
+          "source_time_s": 22.633333333333333,
+          "blender_local_f": 179
+        },
+        {
+          "source_native_f": 1360,
+          "output_f": 680,
+          "source_time_s": 22.666666666666668,
+          "blender_local_f": 181
+        },
+        {
+          "source_native_f": 1362,
+          "output_f": 681,
+          "source_time_s": 22.7,
+          "blender_local_f": 183
+        },
+        {
+          "source_native_f": 1364,
+          "output_f": 682,
+          "source_time_s": 22.733333333333334,
+          "blender_local_f": 185
+        },
+        {
+          "source_native_f": 1366,
+          "output_f": 683,
+          "source_time_s": 22.766666666666666,
+          "blender_local_f": 187
+        },
+        {
+          "source_native_f": 1368,
+          "output_f": 684,
+          "source_time_s": 22.8,
+          "blender_local_f": 189
+        },
+        {
+          "source_native_f": 1370,
+          "output_f": 685,
+          "source_time_s": 22.833333333333332,
+          "blender_local_f": 191
+        },
+        {
+          "source_native_f": 1372,
+          "output_f": 686,
+          "source_time_s": 22.866666666666667,
+          "blender_local_f": 193
+        },
+        {
+          "source_native_f": 1374,
+          "output_f": 687,
+          "source_time_s": 22.9,
+          "blender_local_f": 195
+        },
+        {
+          "source_native_f": 1376,
+          "output_f": 688,
+          "source_time_s": 22.933333333333334,
+          "blender_local_f": 197
+        },
+        {
+          "source_native_f": 1378,
+          "output_f": 689,
+          "source_time_s": 22.966666666666665,
+          "blender_local_f": 199
+        },
+        {
+          "source_native_f": 1380,
+          "output_f": 690,
+          "source_time_s": 23.0,
+          "blender_local_f": 201
+        },
+        {
+          "source_native_f": 1382,
+          "output_f": 691,
+          "source_time_s": 23.033333333333335,
+          "blender_local_f": 203
+        },
+        {
+          "source_native_f": 1384,
+          "output_f": 692,
+          "source_time_s": 23.066666666666666,
+          "blender_local_f": 205
+        },
+        {
+          "source_native_f": 1386,
+          "output_f": 693,
+          "source_time_s": 23.1,
+          "blender_local_f": 207
+        },
+        {
+          "source_native_f": 1388,
+          "output_f": 694,
+          "source_time_s": 23.133333333333333,
+          "blender_local_f": 209
+        },
+        {
+          "source_native_f": 1390,
+          "output_f": 695,
+          "source_time_s": 23.166666666666668,
+          "blender_local_f": 211
+        },
+        {
+          "source_native_f": 1392,
+          "output_f": 696,
+          "source_time_s": 23.2,
+          "blender_local_f": 213
+        },
+        {
+          "source_native_f": 1394,
+          "output_f": 697,
+          "source_time_s": 23.233333333333334,
+          "blender_local_f": 215
+        },
+        {
+          "source_native_f": 1396,
+          "output_f": 698,
+          "source_time_s": 23.266666666666666,
+          "blender_local_f": 217
+        },
+        {
+          "source_native_f": 1398,
+          "output_f": 699,
+          "source_time_s": 23.3,
+          "blender_local_f": 219
+        },
+        {
+          "source_native_f": 1400,
+          "output_f": 700,
+          "source_time_s": 23.333333333333332,
+          "blender_local_f": 221
+        },
+        {
+          "source_native_f": 1402,
+          "output_f": 701,
+          "source_time_s": 23.366666666666667,
+          "blender_local_f": 223
+        },
+        {
+          "source_native_f": 1404,
+          "output_f": 702,
+          "source_time_s": 23.4,
+          "blender_local_f": 225
+        },
+        {
+          "source_native_f": 1406,
+          "output_f": 703,
+          "source_time_s": 23.433333333333334,
+          "blender_local_f": 227
+        },
+        {
+          "source_native_f": 1408,
+          "output_f": 704,
+          "source_time_s": 23.466666666666665,
+          "blender_local_f": 229
+        },
+        {
+          "source_native_f": 1410,
+          "output_f": 705,
+          "source_time_s": 23.5,
+          "blender_local_f": 231
+        },
+        {
+          "source_native_f": 1412,
+          "output_f": 706,
+          "source_time_s": 23.533333333333335,
+          "blender_local_f": 233
+        },
+        {
+          "source_native_f": 1414,
+          "output_f": 707,
+          "source_time_s": 23.566666666666666,
+          "blender_local_f": 235
+        },
+        {
+          "source_native_f": 1416,
+          "output_f": 708,
+          "source_time_s": 23.6,
+          "blender_local_f": 237
+        },
+        {
+          "source_native_f": 1418,
+          "output_f": 709,
+          "source_time_s": 23.633333333333333,
+          "blender_local_f": 239
+        },
+        {
+          "source_native_f": 1420,
+          "output_f": 710,
+          "source_time_s": 23.666666666666668,
+          "blender_local_f": 241
+        },
+        {
+          "source_native_f": 1422,
+          "output_f": 711,
+          "source_time_s": 23.7,
+          "blender_local_f": 243
+        },
+        {
+          "source_native_f": 1424,
+          "output_f": 712,
+          "source_time_s": 23.733333333333334,
+          "blender_local_f": 245
+        },
+        {
+          "source_native_f": 1426,
+          "output_f": 713,
+          "source_time_s": 23.766666666666666,
+          "blender_local_f": 247
+        },
+        {
+          "source_native_f": 1428,
+          "output_f": 714,
+          "source_time_s": 23.8,
+          "blender_local_f": 249
+        },
+        {
+          "source_native_f": 1430,
+          "output_f": 715,
+          "source_time_s": 23.833333333333332,
+          "blender_local_f": 251
+        },
+        {
+          "source_native_f": 1432,
+          "output_f": 716,
+          "source_time_s": 23.866666666666667,
+          "blender_local_f": 253
+        },
+        {
+          "source_native_f": 1434,
+          "output_f": 717,
+          "source_time_s": 23.9,
+          "blender_local_f": 255
+        },
+        {
+          "source_native_f": 1436,
+          "output_f": 718,
+          "source_time_s": 23.933333333333334,
+          "blender_local_f": 257
+        },
+        {
+          "source_native_f": 1438,
+          "output_f": 719,
+          "source_time_s": 23.966666666666665,
+          "blender_local_f": 259
+        },
+        {
+          "source_native_f": 1440,
+          "output_f": 720,
+          "source_time_s": 24.0,
+          "blender_local_f": 261
+        },
+        {
+          "source_native_f": 1442,
+          "output_f": 721,
+          "source_time_s": 24.033333333333335,
+          "blender_local_f": 263
+        },
+        {
+          "source_native_f": 1444,
+          "output_f": 722,
+          "source_time_s": 24.066666666666666,
+          "blender_local_f": 265
+        },
+        {
+          "source_native_f": 1446,
+          "output_f": 723,
+          "source_time_s": 24.1,
+          "blender_local_f": 267
+        },
+        {
+          "source_native_f": 1448,
+          "output_f": 724,
+          "source_time_s": 24.133333333333333,
+          "blender_local_f": 269
+        },
+        {
+          "source_native_f": 1450,
+          "output_f": 725,
+          "source_time_s": 24.166666666666668,
+          "blender_local_f": 271
+        },
+        {
+          "source_native_f": 1452,
+          "output_f": 726,
+          "source_time_s": 24.2,
+          "blender_local_f": 273
+        },
+        {
+          "source_native_f": 1454,
+          "output_f": 727,
+          "source_time_s": 24.233333333333334,
+          "blender_local_f": 275
+        },
+        {
+          "source_native_f": 1456,
+          "output_f": 728,
+          "source_time_s": 24.266666666666666,
+          "blender_local_f": 277
+        },
+        {
+          "source_native_f": 1458,
+          "output_f": 729,
+          "source_time_s": 24.3,
+          "blender_local_f": 279
+        },
+        {
+          "source_native_f": 1460,
+          "output_f": 730,
+          "source_time_s": 24.333333333333332,
+          "blender_local_f": 281
+        },
+        {
+          "source_native_f": 1462,
+          "output_f": 731,
+          "source_time_s": 24.366666666666667,
+          "blender_local_f": 283
+        },
+        {
+          "source_native_f": 1464,
+          "output_f": 732,
+          "source_time_s": 24.4,
+          "blender_local_f": 285
+        },
+        {
+          "source_native_f": 1466,
+          "output_f": 733,
+          "source_time_s": 24.433333333333334,
+          "blender_local_f": 287
+        },
+        {
+          "source_native_f": 1468,
+          "output_f": 734,
+          "source_time_s": 24.466666666666665,
+          "blender_local_f": 289
+        },
+        {
+          "source_native_f": 1470,
+          "output_f": 735,
+          "source_time_s": 24.5,
+          "blender_local_f": 291
+        },
+        {
+          "source_native_f": 1472,
+          "output_f": 736,
+          "source_time_s": 24.533333333333335,
+          "blender_local_f": 293
+        },
+        {
+          "source_native_f": 1474,
+          "output_f": 737,
+          "source_time_s": 24.566666666666666,
+          "blender_local_f": 295
+        },
+        {
+          "source_native_f": 1476,
+          "output_f": 738,
+          "source_time_s": 24.6,
+          "blender_local_f": 297
+        },
+        {
+          "source_native_f": 1478,
+          "output_f": 739,
+          "source_time_s": 24.633333333333333,
+          "blender_local_f": 299
+        },
+        {
+          "source_native_f": 1480,
+          "output_f": 740,
+          "source_time_s": 24.666666666666668,
+          "blender_local_f": 301
+        },
+        {
+          "source_native_f": 1482,
+          "output_f": 741,
+          "source_time_s": 24.7,
+          "blender_local_f": 303
+        },
+        {
+          "source_native_f": 1484,
+          "output_f": 742,
+          "source_time_s": 24.733333333333334,
+          "blender_local_f": 305
+        },
+        {
+          "source_native_f": 1486,
+          "output_f": 743,
+          "source_time_s": 24.766666666666666,
+          "blender_local_f": 307
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S06_court_F",
+      "packed_sha256": "ad9141f2a517b3a0028e71a245ff67707f555aa3ea1a22e10f66767e6238c974",
+      "source_native_ranges": [
+        [
+          1487,
+          1625
+        ],
+        [
+          1742,
+          1789
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 93,
+      "frame_map": [
+        {
+          "source_native_f": 1488,
+          "output_f": 744,
+          "source_time_s": 24.8,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 1490,
+          "output_f": 745,
+          "source_time_s": 24.833333333333332,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 1492,
+          "output_f": 746,
+          "source_time_s": 24.866666666666667,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 1494,
+          "output_f": 747,
+          "source_time_s": 24.9,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 1496,
+          "output_f": 748,
+          "source_time_s": 24.933333333333334,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 1498,
+          "output_f": 749,
+          "source_time_s": 24.966666666666665,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 1500,
+          "output_f": 750,
+          "source_time_s": 25.0,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 1502,
+          "output_f": 751,
+          "source_time_s": 25.033333333333335,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 1504,
+          "output_f": 752,
+          "source_time_s": 25.066666666666666,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 1506,
+          "output_f": 753,
+          "source_time_s": 25.1,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 1508,
+          "output_f": 754,
+          "source_time_s": 25.133333333333333,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 1510,
+          "output_f": 755,
+          "source_time_s": 25.166666666666668,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 1512,
+          "output_f": 756,
+          "source_time_s": 25.2,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 1514,
+          "output_f": 757,
+          "source_time_s": 25.233333333333334,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 1516,
+          "output_f": 758,
+          "source_time_s": 25.266666666666666,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 1518,
+          "output_f": 759,
+          "source_time_s": 25.3,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 1520,
+          "output_f": 760,
+          "source_time_s": 25.333333333333332,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 1522,
+          "output_f": 761,
+          "source_time_s": 25.366666666666667,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 1524,
+          "output_f": 762,
+          "source_time_s": 25.4,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 1526,
+          "output_f": 763,
+          "source_time_s": 25.433333333333334,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 1528,
+          "output_f": 764,
+          "source_time_s": 25.466666666666665,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 1530,
+          "output_f": 765,
+          "source_time_s": 25.5,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 1532,
+          "output_f": 766,
+          "source_time_s": 25.533333333333335,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 1534,
+          "output_f": 767,
+          "source_time_s": 25.566666666666666,
+          "blender_local_f": 48
+        },
+        {
+          "source_native_f": 1536,
+          "output_f": 768,
+          "source_time_s": 25.6,
+          "blender_local_f": 50
+        },
+        {
+          "source_native_f": 1538,
+          "output_f": 769,
+          "source_time_s": 25.633333333333333,
+          "blender_local_f": 52
+        },
+        {
+          "source_native_f": 1540,
+          "output_f": 770,
+          "source_time_s": 25.666666666666668,
+          "blender_local_f": 54
+        },
+        {
+          "source_native_f": 1542,
+          "output_f": 771,
+          "source_time_s": 25.7,
+          "blender_local_f": 56
+        },
+        {
+          "source_native_f": 1544,
+          "output_f": 772,
+          "source_time_s": 25.733333333333334,
+          "blender_local_f": 58
+        },
+        {
+          "source_native_f": 1546,
+          "output_f": 773,
+          "source_time_s": 25.766666666666666,
+          "blender_local_f": 60
+        },
+        {
+          "source_native_f": 1548,
+          "output_f": 774,
+          "source_time_s": 25.8,
+          "blender_local_f": 62
+        },
+        {
+          "source_native_f": 1550,
+          "output_f": 775,
+          "source_time_s": 25.833333333333332,
+          "blender_local_f": 64
+        },
+        {
+          "source_native_f": 1552,
+          "output_f": 776,
+          "source_time_s": 25.866666666666667,
+          "blender_local_f": 66
+        },
+        {
+          "source_native_f": 1554,
+          "output_f": 777,
+          "source_time_s": 25.9,
+          "blender_local_f": 68
+        },
+        {
+          "source_native_f": 1556,
+          "output_f": 778,
+          "source_time_s": 25.933333333333334,
+          "blender_local_f": 70
+        },
+        {
+          "source_native_f": 1558,
+          "output_f": 779,
+          "source_time_s": 25.966666666666665,
+          "blender_local_f": 72
+        },
+        {
+          "source_native_f": 1560,
+          "output_f": 780,
+          "source_time_s": 26.0,
+          "blender_local_f": 74
+        },
+        {
+          "source_native_f": 1562,
+          "output_f": 781,
+          "source_time_s": 26.033333333333335,
+          "blender_local_f": 76
+        },
+        {
+          "source_native_f": 1564,
+          "output_f": 782,
+          "source_time_s": 26.066666666666666,
+          "blender_local_f": 78
+        },
+        {
+          "source_native_f": 1566,
+          "output_f": 783,
+          "source_time_s": 26.1,
+          "blender_local_f": 80
+        },
+        {
+          "source_native_f": 1568,
+          "output_f": 784,
+          "source_time_s": 26.133333333333333,
+          "blender_local_f": 82
+        },
+        {
+          "source_native_f": 1570,
+          "output_f": 785,
+          "source_time_s": 26.166666666666668,
+          "blender_local_f": 84
+        },
+        {
+          "source_native_f": 1572,
+          "output_f": 786,
+          "source_time_s": 26.2,
+          "blender_local_f": 86
+        },
+        {
+          "source_native_f": 1574,
+          "output_f": 787,
+          "source_time_s": 26.233333333333334,
+          "blender_local_f": 88
+        },
+        {
+          "source_native_f": 1576,
+          "output_f": 788,
+          "source_time_s": 26.266666666666666,
+          "blender_local_f": 90
+        },
+        {
+          "source_native_f": 1578,
+          "output_f": 789,
+          "source_time_s": 26.3,
+          "blender_local_f": 92
+        },
+        {
+          "source_native_f": 1580,
+          "output_f": 790,
+          "source_time_s": 26.333333333333332,
+          "blender_local_f": 94
+        },
+        {
+          "source_native_f": 1582,
+          "output_f": 791,
+          "source_time_s": 26.366666666666667,
+          "blender_local_f": 96
+        },
+        {
+          "source_native_f": 1584,
+          "output_f": 792,
+          "source_time_s": 26.4,
+          "blender_local_f": 98
+        },
+        {
+          "source_native_f": 1586,
+          "output_f": 793,
+          "source_time_s": 26.433333333333334,
+          "blender_local_f": 100
+        },
+        {
+          "source_native_f": 1588,
+          "output_f": 794,
+          "source_time_s": 26.466666666666665,
+          "blender_local_f": 102
+        },
+        {
+          "source_native_f": 1590,
+          "output_f": 795,
+          "source_time_s": 26.5,
+          "blender_local_f": 104
+        },
+        {
+          "source_native_f": 1592,
+          "output_f": 796,
+          "source_time_s": 26.533333333333335,
+          "blender_local_f": 106
+        },
+        {
+          "source_native_f": 1594,
+          "output_f": 797,
+          "source_time_s": 26.566666666666666,
+          "blender_local_f": 108
+        },
+        {
+          "source_native_f": 1596,
+          "output_f": 798,
+          "source_time_s": 26.6,
+          "blender_local_f": 110
+        },
+        {
+          "source_native_f": 1598,
+          "output_f": 799,
+          "source_time_s": 26.633333333333333,
+          "blender_local_f": 112
+        },
+        {
+          "source_native_f": 1600,
+          "output_f": 800,
+          "source_time_s": 26.666666666666668,
+          "blender_local_f": 114
+        },
+        {
+          "source_native_f": 1602,
+          "output_f": 801,
+          "source_time_s": 26.7,
+          "blender_local_f": 116
+        },
+        {
+          "source_native_f": 1604,
+          "output_f": 802,
+          "source_time_s": 26.733333333333334,
+          "blender_local_f": 118
+        },
+        {
+          "source_native_f": 1606,
+          "output_f": 803,
+          "source_time_s": 26.766666666666666,
+          "blender_local_f": 120
+        },
+        {
+          "source_native_f": 1608,
+          "output_f": 804,
+          "source_time_s": 26.8,
+          "blender_local_f": 122
+        },
+        {
+          "source_native_f": 1610,
+          "output_f": 805,
+          "source_time_s": 26.833333333333332,
+          "blender_local_f": 124
+        },
+        {
+          "source_native_f": 1612,
+          "output_f": 806,
+          "source_time_s": 26.866666666666667,
+          "blender_local_f": 126
+        },
+        {
+          "source_native_f": 1614,
+          "output_f": 807,
+          "source_time_s": 26.9,
+          "blender_local_f": 128
+        },
+        {
+          "source_native_f": 1616,
+          "output_f": 808,
+          "source_time_s": 26.933333333333334,
+          "blender_local_f": 130
+        },
+        {
+          "source_native_f": 1618,
+          "output_f": 809,
+          "source_time_s": 26.966666666666665,
+          "blender_local_f": 132
+        },
+        {
+          "source_native_f": 1620,
+          "output_f": 810,
+          "source_time_s": 27.0,
+          "blender_local_f": 134
+        },
+        {
+          "source_native_f": 1622,
+          "output_f": 811,
+          "source_time_s": 27.033333333333335,
+          "blender_local_f": 136
+        },
+        {
+          "source_native_f": 1624,
+          "output_f": 812,
+          "source_time_s": 27.066666666666666,
+          "blender_local_f": 138
+        },
+        {
+          "source_native_f": 1742,
+          "output_f": 871,
+          "source_time_s": 29.033333333333335,
+          "blender_local_f": 256
+        },
+        {
+          "source_native_f": 1744,
+          "output_f": 872,
+          "source_time_s": 29.066666666666666,
+          "blender_local_f": 258
+        },
+        {
+          "source_native_f": 1746,
+          "output_f": 873,
+          "source_time_s": 29.1,
+          "blender_local_f": 260
+        },
+        {
+          "source_native_f": 1748,
+          "output_f": 874,
+          "source_time_s": 29.133333333333333,
+          "blender_local_f": 262
+        },
+        {
+          "source_native_f": 1750,
+          "output_f": 875,
+          "source_time_s": 29.166666666666668,
+          "blender_local_f": 264
+        },
+        {
+          "source_native_f": 1752,
+          "output_f": 876,
+          "source_time_s": 29.2,
+          "blender_local_f": 266
+        },
+        {
+          "source_native_f": 1754,
+          "output_f": 877,
+          "source_time_s": 29.233333333333334,
+          "blender_local_f": 268
+        },
+        {
+          "source_native_f": 1756,
+          "output_f": 878,
+          "source_time_s": 29.266666666666666,
+          "blender_local_f": 270
+        },
+        {
+          "source_native_f": 1758,
+          "output_f": 879,
+          "source_time_s": 29.3,
+          "blender_local_f": 272
+        },
+        {
+          "source_native_f": 1760,
+          "output_f": 880,
+          "source_time_s": 29.333333333333332,
+          "blender_local_f": 274
+        },
+        {
+          "source_native_f": 1762,
+          "output_f": 881,
+          "source_time_s": 29.366666666666667,
+          "blender_local_f": 276
+        },
+        {
+          "source_native_f": 1764,
+          "output_f": 882,
+          "source_time_s": 29.4,
+          "blender_local_f": 278
+        },
+        {
+          "source_native_f": 1766,
+          "output_f": 883,
+          "source_time_s": 29.433333333333334,
+          "blender_local_f": 280
+        },
+        {
+          "source_native_f": 1768,
+          "output_f": 884,
+          "source_time_s": 29.466666666666665,
+          "blender_local_f": 282
+        },
+        {
+          "source_native_f": 1770,
+          "output_f": 885,
+          "source_time_s": 29.5,
+          "blender_local_f": 284
+        },
+        {
+          "source_native_f": 1772,
+          "output_f": 886,
+          "source_time_s": 29.533333333333335,
+          "blender_local_f": 286
+        },
+        {
+          "source_native_f": 1774,
+          "output_f": 887,
+          "source_time_s": 29.566666666666666,
+          "blender_local_f": 288
+        },
+        {
+          "source_native_f": 1776,
+          "output_f": 888,
+          "source_time_s": 29.6,
+          "blender_local_f": 290
+        },
+        {
+          "source_native_f": 1778,
+          "output_f": 889,
+          "source_time_s": 29.633333333333333,
+          "blender_local_f": 292
+        },
+        {
+          "source_native_f": 1780,
+          "output_f": 890,
+          "source_time_s": 29.666666666666668,
+          "blender_local_f": 294
+        },
+        {
+          "source_native_f": 1782,
+          "output_f": 891,
+          "source_time_s": 29.7,
+          "blender_local_f": 296
+        },
+        {
+          "source_native_f": 1784,
+          "output_f": 892,
+          "source_time_s": 29.733333333333334,
+          "blender_local_f": 298
+        },
+        {
+          "source_native_f": 1786,
+          "output_f": 893,
+          "source_time_s": 29.766666666666666,
+          "blender_local_f": 300
+        },
+        {
+          "source_native_f": 1788,
+          "output_f": 894,
+          "source_time_s": 29.8,
+          "blender_local_f": 302
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S06_field_G",
+      "packed_sha256": "c655e17aba71dd2dbfbc5f6d41c28b133dbad01de2ad1e36ad43a4b0bc1ef7d2",
+      "source_native_ranges": [
+        [
+          1626,
+          1741
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 58,
+      "frame_map": [
+        {
+          "source_native_f": 1626,
+          "output_f": 813,
+          "source_time_s": 27.1,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 1628,
+          "output_f": 814,
+          "source_time_s": 27.133333333333333,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 1630,
+          "output_f": 815,
+          "source_time_s": 27.166666666666668,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 1632,
+          "output_f": 816,
+          "source_time_s": 27.2,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 1634,
+          "output_f": 817,
+          "source_time_s": 27.233333333333334,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 1636,
+          "output_f": 818,
+          "source_time_s": 27.266666666666666,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 1638,
+          "output_f": 819,
+          "source_time_s": 27.3,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 1640,
+          "output_f": 820,
+          "source_time_s": 27.333333333333332,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 1642,
+          "output_f": 821,
+          "source_time_s": 27.366666666666667,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 1644,
+          "output_f": 822,
+          "source_time_s": 27.4,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 1646,
+          "output_f": 823,
+          "source_time_s": 27.433333333333334,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 1648,
+          "output_f": 824,
+          "source_time_s": 27.466666666666665,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 1650,
+          "output_f": 825,
+          "source_time_s": 27.5,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 1652,
+          "output_f": 826,
+          "source_time_s": 27.533333333333335,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 1654,
+          "output_f": 827,
+          "source_time_s": 27.566666666666666,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 1656,
+          "output_f": 828,
+          "source_time_s": 27.6,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 1658,
+          "output_f": 829,
+          "source_time_s": 27.633333333333333,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 1660,
+          "output_f": 830,
+          "source_time_s": 27.666666666666668,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 1662,
+          "output_f": 831,
+          "source_time_s": 27.7,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 1664,
+          "output_f": 832,
+          "source_time_s": 27.733333333333334,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 1666,
+          "output_f": 833,
+          "source_time_s": 27.766666666666666,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 1668,
+          "output_f": 834,
+          "source_time_s": 27.8,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 1670,
+          "output_f": 835,
+          "source_time_s": 27.833333333333332,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 1672,
+          "output_f": 836,
+          "source_time_s": 27.866666666666667,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 1674,
+          "output_f": 837,
+          "source_time_s": 27.9,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 1676,
+          "output_f": 838,
+          "source_time_s": 27.933333333333334,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 1678,
+          "output_f": 839,
+          "source_time_s": 27.966666666666665,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 1680,
+          "output_f": 840,
+          "source_time_s": 28.0,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 1682,
+          "output_f": 841,
+          "source_time_s": 28.033333333333335,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 1684,
+          "output_f": 842,
+          "source_time_s": 28.066666666666666,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 1686,
+          "output_f": 843,
+          "source_time_s": 28.1,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 1688,
+          "output_f": 844,
+          "source_time_s": 28.133333333333333,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 1690,
+          "output_f": 845,
+          "source_time_s": 28.166666666666668,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 1692,
+          "output_f": 846,
+          "source_time_s": 28.2,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 1694,
+          "output_f": 847,
+          "source_time_s": 28.233333333333334,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 1696,
+          "output_f": 848,
+          "source_time_s": 28.266666666666666,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 1698,
+          "output_f": 849,
+          "source_time_s": 28.3,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 1700,
+          "output_f": 850,
+          "source_time_s": 28.333333333333332,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 1702,
+          "output_f": 851,
+          "source_time_s": 28.366666666666667,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 1704,
+          "output_f": 852,
+          "source_time_s": 28.4,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 1706,
+          "output_f": 853,
+          "source_time_s": 28.433333333333334,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 1708,
+          "output_f": 854,
+          "source_time_s": 28.466666666666665,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 1710,
+          "output_f": 855,
+          "source_time_s": 28.5,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 1712,
+          "output_f": 856,
+          "source_time_s": 28.533333333333335,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 1714,
+          "output_f": 857,
+          "source_time_s": 28.566666666666666,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 1716,
+          "output_f": 858,
+          "source_time_s": 28.6,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 1718,
+          "output_f": 859,
+          "source_time_s": 28.633333333333333,
+          "blender_local_f": 93
+        },
+        {
+          "source_native_f": 1720,
+          "output_f": 860,
+          "source_time_s": 28.666666666666668,
+          "blender_local_f": 95
+        },
+        {
+          "source_native_f": 1722,
+          "output_f": 861,
+          "source_time_s": 28.7,
+          "blender_local_f": 97
+        },
+        {
+          "source_native_f": 1724,
+          "output_f": 862,
+          "source_time_s": 28.733333333333334,
+          "blender_local_f": 99
+        },
+        {
+          "source_native_f": 1726,
+          "output_f": 863,
+          "source_time_s": 28.766666666666666,
+          "blender_local_f": 101
+        },
+        {
+          "source_native_f": 1728,
+          "output_f": 864,
+          "source_time_s": 28.8,
+          "blender_local_f": 103
+        },
+        {
+          "source_native_f": 1730,
+          "output_f": 865,
+          "source_time_s": 28.833333333333332,
+          "blender_local_f": 105
+        },
+        {
+          "source_native_f": 1732,
+          "output_f": 866,
+          "source_time_s": 28.866666666666667,
+          "blender_local_f": 107
+        },
+        {
+          "source_native_f": 1734,
+          "output_f": 867,
+          "source_time_s": 28.9,
+          "blender_local_f": 109
+        },
+        {
+          "source_native_f": 1736,
+          "output_f": 868,
+          "source_time_s": 28.933333333333334,
+          "blender_local_f": 111
+        },
+        {
+          "source_native_f": 1738,
+          "output_f": 869,
+          "source_time_s": 28.966666666666665,
+          "blender_local_f": 113
+        },
+        {
+          "source_native_f": 1740,
+          "output_f": 870,
+          "source_time_s": 29.0,
+          "blender_local_f": 115
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S07_court_F",
+      "packed_sha256": "fd93db601f7f62b611ecbb4baf217f7334e26b55ad39fd6fab39dcd12f0ee483",
+      "source_native_ranges": [
+        [
+          1790,
+          2016
+        ],
+        [
+          2068,
+          2176
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 169,
+      "frame_map": [
+        {
+          "source_native_f": 1790,
+          "output_f": 895,
+          "source_time_s": 29.833333333333332,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 1792,
+          "output_f": 896,
+          "source_time_s": 29.866666666666667,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 1794,
+          "output_f": 897,
+          "source_time_s": 29.9,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 1796,
+          "output_f": 898,
+          "source_time_s": 29.933333333333334,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 1798,
+          "output_f": 899,
+          "source_time_s": 29.966666666666665,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 1800,
+          "output_f": 900,
+          "source_time_s": 30.0,
+          "blender_local_f": 11
+        },
+        {
+          "source_native_f": 1802,
+          "output_f": 901,
+          "source_time_s": 30.033333333333335,
+          "blender_local_f": 13
+        },
+        {
+          "source_native_f": 1804,
+          "output_f": 902,
+          "source_time_s": 30.066666666666666,
+          "blender_local_f": 15
+        },
+        {
+          "source_native_f": 1806,
+          "output_f": 903,
+          "source_time_s": 30.1,
+          "blender_local_f": 17
+        },
+        {
+          "source_native_f": 1808,
+          "output_f": 904,
+          "source_time_s": 30.133333333333333,
+          "blender_local_f": 19
+        },
+        {
+          "source_native_f": 1810,
+          "output_f": 905,
+          "source_time_s": 30.166666666666668,
+          "blender_local_f": 21
+        },
+        {
+          "source_native_f": 1812,
+          "output_f": 906,
+          "source_time_s": 30.2,
+          "blender_local_f": 23
+        },
+        {
+          "source_native_f": 1814,
+          "output_f": 907,
+          "source_time_s": 30.233333333333334,
+          "blender_local_f": 25
+        },
+        {
+          "source_native_f": 1816,
+          "output_f": 908,
+          "source_time_s": 30.266666666666666,
+          "blender_local_f": 27
+        },
+        {
+          "source_native_f": 1818,
+          "output_f": 909,
+          "source_time_s": 30.3,
+          "blender_local_f": 29
+        },
+        {
+          "source_native_f": 1820,
+          "output_f": 910,
+          "source_time_s": 30.333333333333332,
+          "blender_local_f": 31
+        },
+        {
+          "source_native_f": 1822,
+          "output_f": 911,
+          "source_time_s": 30.366666666666667,
+          "blender_local_f": 33
+        },
+        {
+          "source_native_f": 1824,
+          "output_f": 912,
+          "source_time_s": 30.4,
+          "blender_local_f": 35
+        },
+        {
+          "source_native_f": 1826,
+          "output_f": 913,
+          "source_time_s": 30.433333333333334,
+          "blender_local_f": 37
+        },
+        {
+          "source_native_f": 1828,
+          "output_f": 914,
+          "source_time_s": 30.466666666666665,
+          "blender_local_f": 39
+        },
+        {
+          "source_native_f": 1830,
+          "output_f": 915,
+          "source_time_s": 30.5,
+          "blender_local_f": 41
+        },
+        {
+          "source_native_f": 1832,
+          "output_f": 916,
+          "source_time_s": 30.533333333333335,
+          "blender_local_f": 43
+        },
+        {
+          "source_native_f": 1834,
+          "output_f": 917,
+          "source_time_s": 30.566666666666666,
+          "blender_local_f": 45
+        },
+        {
+          "source_native_f": 1836,
+          "output_f": 918,
+          "source_time_s": 30.6,
+          "blender_local_f": 47
+        },
+        {
+          "source_native_f": 1838,
+          "output_f": 919,
+          "source_time_s": 30.633333333333333,
+          "blender_local_f": 49
+        },
+        {
+          "source_native_f": 1840,
+          "output_f": 920,
+          "source_time_s": 30.666666666666668,
+          "blender_local_f": 51
+        },
+        {
+          "source_native_f": 1842,
+          "output_f": 921,
+          "source_time_s": 30.7,
+          "blender_local_f": 53
+        },
+        {
+          "source_native_f": 1844,
+          "output_f": 922,
+          "source_time_s": 30.733333333333334,
+          "blender_local_f": 55
+        },
+        {
+          "source_native_f": 1846,
+          "output_f": 923,
+          "source_time_s": 30.766666666666666,
+          "blender_local_f": 57
+        },
+        {
+          "source_native_f": 1848,
+          "output_f": 924,
+          "source_time_s": 30.8,
+          "blender_local_f": 59
+        },
+        {
+          "source_native_f": 1850,
+          "output_f": 925,
+          "source_time_s": 30.833333333333332,
+          "blender_local_f": 61
+        },
+        {
+          "source_native_f": 1852,
+          "output_f": 926,
+          "source_time_s": 30.866666666666667,
+          "blender_local_f": 63
+        },
+        {
+          "source_native_f": 1854,
+          "output_f": 927,
+          "source_time_s": 30.9,
+          "blender_local_f": 65
+        },
+        {
+          "source_native_f": 1856,
+          "output_f": 928,
+          "source_time_s": 30.933333333333334,
+          "blender_local_f": 67
+        },
+        {
+          "source_native_f": 1858,
+          "output_f": 929,
+          "source_time_s": 30.966666666666665,
+          "blender_local_f": 69
+        },
+        {
+          "source_native_f": 1860,
+          "output_f": 930,
+          "source_time_s": 31.0,
+          "blender_local_f": 71
+        },
+        {
+          "source_native_f": 1862,
+          "output_f": 931,
+          "source_time_s": 31.033333333333335,
+          "blender_local_f": 73
+        },
+        {
+          "source_native_f": 1864,
+          "output_f": 932,
+          "source_time_s": 31.066666666666666,
+          "blender_local_f": 75
+        },
+        {
+          "source_native_f": 1866,
+          "output_f": 933,
+          "source_time_s": 31.1,
+          "blender_local_f": 77
+        },
+        {
+          "source_native_f": 1868,
+          "output_f": 934,
+          "source_time_s": 31.133333333333333,
+          "blender_local_f": 79
+        },
+        {
+          "source_native_f": 1870,
+          "output_f": 935,
+          "source_time_s": 31.166666666666668,
+          "blender_local_f": 81
+        },
+        {
+          "source_native_f": 1872,
+          "output_f": 936,
+          "source_time_s": 31.2,
+          "blender_local_f": 83
+        },
+        {
+          "source_native_f": 1874,
+          "output_f": 937,
+          "source_time_s": 31.233333333333334,
+          "blender_local_f": 85
+        },
+        {
+          "source_native_f": 1876,
+          "output_f": 938,
+          "source_time_s": 31.266666666666666,
+          "blender_local_f": 87
+        },
+        {
+          "source_native_f": 1878,
+          "output_f": 939,
+          "source_time_s": 31.3,
+          "blender_local_f": 89
+        },
+        {
+          "source_native_f": 1880,
+          "output_f": 940,
+          "source_time_s": 31.333333333333332,
+          "blender_local_f": 91
+        },
+        {
+          "source_native_f": 1882,
+          "output_f": 941,
+          "source_time_s": 31.366666666666667,
+          "blender_local_f": 93
+        },
+        {
+          "source_native_f": 1884,
+          "output_f": 942,
+          "source_time_s": 31.4,
+          "blender_local_f": 95
+        },
+        {
+          "source_native_f": 1886,
+          "output_f": 943,
+          "source_time_s": 31.433333333333334,
+          "blender_local_f": 97
+        },
+        {
+          "source_native_f": 1888,
+          "output_f": 944,
+          "source_time_s": 31.466666666666665,
+          "blender_local_f": 99
+        },
+        {
+          "source_native_f": 1890,
+          "output_f": 945,
+          "source_time_s": 31.5,
+          "blender_local_f": 101
+        },
+        {
+          "source_native_f": 1892,
+          "output_f": 946,
+          "source_time_s": 31.533333333333335,
+          "blender_local_f": 103
+        },
+        {
+          "source_native_f": 1894,
+          "output_f": 947,
+          "source_time_s": 31.566666666666666,
+          "blender_local_f": 105
+        },
+        {
+          "source_native_f": 1896,
+          "output_f": 948,
+          "source_time_s": 31.6,
+          "blender_local_f": 107
+        },
+        {
+          "source_native_f": 1898,
+          "output_f": 949,
+          "source_time_s": 31.633333333333333,
+          "blender_local_f": 109
+        },
+        {
+          "source_native_f": 1900,
+          "output_f": 950,
+          "source_time_s": 31.666666666666668,
+          "blender_local_f": 111
+        },
+        {
+          "source_native_f": 1902,
+          "output_f": 951,
+          "source_time_s": 31.7,
+          "blender_local_f": 113
+        },
+        {
+          "source_native_f": 1904,
+          "output_f": 952,
+          "source_time_s": 31.733333333333334,
+          "blender_local_f": 115
+        },
+        {
+          "source_native_f": 1906,
+          "output_f": 953,
+          "source_time_s": 31.766666666666666,
+          "blender_local_f": 117
+        },
+        {
+          "source_native_f": 1908,
+          "output_f": 954,
+          "source_time_s": 31.8,
+          "blender_local_f": 119
+        },
+        {
+          "source_native_f": 1910,
+          "output_f": 955,
+          "source_time_s": 31.833333333333332,
+          "blender_local_f": 121
+        },
+        {
+          "source_native_f": 1912,
+          "output_f": 956,
+          "source_time_s": 31.866666666666667,
+          "blender_local_f": 123
+        },
+        {
+          "source_native_f": 1914,
+          "output_f": 957,
+          "source_time_s": 31.9,
+          "blender_local_f": 125
+        },
+        {
+          "source_native_f": 1916,
+          "output_f": 958,
+          "source_time_s": 31.933333333333334,
+          "blender_local_f": 127
+        },
+        {
+          "source_native_f": 1918,
+          "output_f": 959,
+          "source_time_s": 31.966666666666665,
+          "blender_local_f": 129
+        },
+        {
+          "source_native_f": 1920,
+          "output_f": 960,
+          "source_time_s": 32.0,
+          "blender_local_f": 131
+        },
+        {
+          "source_native_f": 1922,
+          "output_f": 961,
+          "source_time_s": 32.03333333333333,
+          "blender_local_f": 133
+        },
+        {
+          "source_native_f": 1924,
+          "output_f": 962,
+          "source_time_s": 32.06666666666667,
+          "blender_local_f": 135
+        },
+        {
+          "source_native_f": 1926,
+          "output_f": 963,
+          "source_time_s": 32.1,
+          "blender_local_f": 137
+        },
+        {
+          "source_native_f": 1928,
+          "output_f": 964,
+          "source_time_s": 32.13333333333333,
+          "blender_local_f": 139
+        },
+        {
+          "source_native_f": 1930,
+          "output_f": 965,
+          "source_time_s": 32.166666666666664,
+          "blender_local_f": 141
+        },
+        {
+          "source_native_f": 1932,
+          "output_f": 966,
+          "source_time_s": 32.2,
+          "blender_local_f": 143
+        },
+        {
+          "source_native_f": 1934,
+          "output_f": 967,
+          "source_time_s": 32.233333333333334,
+          "blender_local_f": 145
+        },
+        {
+          "source_native_f": 1936,
+          "output_f": 968,
+          "source_time_s": 32.266666666666666,
+          "blender_local_f": 147
+        },
+        {
+          "source_native_f": 1938,
+          "output_f": 969,
+          "source_time_s": 32.3,
+          "blender_local_f": 149
+        },
+        {
+          "source_native_f": 1940,
+          "output_f": 970,
+          "source_time_s": 32.333333333333336,
+          "blender_local_f": 151
+        },
+        {
+          "source_native_f": 1942,
+          "output_f": 971,
+          "source_time_s": 32.36666666666667,
+          "blender_local_f": 153
+        },
+        {
+          "source_native_f": 1944,
+          "output_f": 972,
+          "source_time_s": 32.4,
+          "blender_local_f": 155
+        },
+        {
+          "source_native_f": 1946,
+          "output_f": 973,
+          "source_time_s": 32.43333333333333,
+          "blender_local_f": 157
+        },
+        {
+          "source_native_f": 1948,
+          "output_f": 974,
+          "source_time_s": 32.46666666666667,
+          "blender_local_f": 159
+        },
+        {
+          "source_native_f": 1950,
+          "output_f": 975,
+          "source_time_s": 32.5,
+          "blender_local_f": 161
+        },
+        {
+          "source_native_f": 1952,
+          "output_f": 976,
+          "source_time_s": 32.53333333333333,
+          "blender_local_f": 163
+        },
+        {
+          "source_native_f": 1954,
+          "output_f": 977,
+          "source_time_s": 32.56666666666667,
+          "blender_local_f": 165
+        },
+        {
+          "source_native_f": 1956,
+          "output_f": 978,
+          "source_time_s": 32.6,
+          "blender_local_f": 167
+        },
+        {
+          "source_native_f": 1958,
+          "output_f": 979,
+          "source_time_s": 32.63333333333333,
+          "blender_local_f": 169
+        },
+        {
+          "source_native_f": 1960,
+          "output_f": 980,
+          "source_time_s": 32.666666666666664,
+          "blender_local_f": 171
+        },
+        {
+          "source_native_f": 1962,
+          "output_f": 981,
+          "source_time_s": 32.7,
+          "blender_local_f": 173
+        },
+        {
+          "source_native_f": 1964,
+          "output_f": 982,
+          "source_time_s": 32.733333333333334,
+          "blender_local_f": 175
+        },
+        {
+          "source_native_f": 1966,
+          "output_f": 983,
+          "source_time_s": 32.766666666666666,
+          "blender_local_f": 177
+        },
+        {
+          "source_native_f": 1968,
+          "output_f": 984,
+          "source_time_s": 32.8,
+          "blender_local_f": 179
+        },
+        {
+          "source_native_f": 1970,
+          "output_f": 985,
+          "source_time_s": 32.833333333333336,
+          "blender_local_f": 181
+        },
+        {
+          "source_native_f": 1972,
+          "output_f": 986,
+          "source_time_s": 32.86666666666667,
+          "blender_local_f": 183
+        },
+        {
+          "source_native_f": 1974,
+          "output_f": 987,
+          "source_time_s": 32.9,
+          "blender_local_f": 185
+        },
+        {
+          "source_native_f": 1976,
+          "output_f": 988,
+          "source_time_s": 32.93333333333333,
+          "blender_local_f": 187
+        },
+        {
+          "source_native_f": 1978,
+          "output_f": 989,
+          "source_time_s": 32.96666666666667,
+          "blender_local_f": 189
+        },
+        {
+          "source_native_f": 1980,
+          "output_f": 990,
+          "source_time_s": 33.0,
+          "blender_local_f": 191
+        },
+        {
+          "source_native_f": 1982,
+          "output_f": 991,
+          "source_time_s": 33.03333333333333,
+          "blender_local_f": 193
+        },
+        {
+          "source_native_f": 1984,
+          "output_f": 992,
+          "source_time_s": 33.06666666666667,
+          "blender_local_f": 195
+        },
+        {
+          "source_native_f": 1986,
+          "output_f": 993,
+          "source_time_s": 33.1,
+          "blender_local_f": 197
+        },
+        {
+          "source_native_f": 1988,
+          "output_f": 994,
+          "source_time_s": 33.13333333333333,
+          "blender_local_f": 199
+        },
+        {
+          "source_native_f": 1990,
+          "output_f": 995,
+          "source_time_s": 33.166666666666664,
+          "blender_local_f": 201
+        },
+        {
+          "source_native_f": 1992,
+          "output_f": 996,
+          "source_time_s": 33.2,
+          "blender_local_f": 203
+        },
+        {
+          "source_native_f": 1994,
+          "output_f": 997,
+          "source_time_s": 33.233333333333334,
+          "blender_local_f": 205
+        },
+        {
+          "source_native_f": 1996,
+          "output_f": 998,
+          "source_time_s": 33.266666666666666,
+          "blender_local_f": 207
+        },
+        {
+          "source_native_f": 1998,
+          "output_f": 999,
+          "source_time_s": 33.3,
+          "blender_local_f": 209
+        },
+        {
+          "source_native_f": 2000,
+          "output_f": 1000,
+          "source_time_s": 33.333333333333336,
+          "blender_local_f": 211
+        },
+        {
+          "source_native_f": 2002,
+          "output_f": 1001,
+          "source_time_s": 33.36666666666667,
+          "blender_local_f": 213
+        },
+        {
+          "source_native_f": 2004,
+          "output_f": 1002,
+          "source_time_s": 33.4,
+          "blender_local_f": 215
+        },
+        {
+          "source_native_f": 2006,
+          "output_f": 1003,
+          "source_time_s": 33.43333333333333,
+          "blender_local_f": 217
+        },
+        {
+          "source_native_f": 2008,
+          "output_f": 1004,
+          "source_time_s": 33.46666666666667,
+          "blender_local_f": 219
+        },
+        {
+          "source_native_f": 2010,
+          "output_f": 1005,
+          "source_time_s": 33.5,
+          "blender_local_f": 221
+        },
+        {
+          "source_native_f": 2012,
+          "output_f": 1006,
+          "source_time_s": 33.53333333333333,
+          "blender_local_f": 223
+        },
+        {
+          "source_native_f": 2014,
+          "output_f": 1007,
+          "source_time_s": 33.56666666666667,
+          "blender_local_f": 225
+        },
+        {
+          "source_native_f": 2016,
+          "output_f": 1008,
+          "source_time_s": 33.6,
+          "blender_local_f": 227
+        },
+        {
+          "source_native_f": 2068,
+          "output_f": 1034,
+          "source_time_s": 34.46666666666667,
+          "blender_local_f": 279
+        },
+        {
+          "source_native_f": 2070,
+          "output_f": 1035,
+          "source_time_s": 34.5,
+          "blender_local_f": 281
+        },
+        {
+          "source_native_f": 2072,
+          "output_f": 1036,
+          "source_time_s": 34.53333333333333,
+          "blender_local_f": 283
+        },
+        {
+          "source_native_f": 2074,
+          "output_f": 1037,
+          "source_time_s": 34.56666666666667,
+          "blender_local_f": 285
+        },
+        {
+          "source_native_f": 2076,
+          "output_f": 1038,
+          "source_time_s": 34.6,
+          "blender_local_f": 287
+        },
+        {
+          "source_native_f": 2078,
+          "output_f": 1039,
+          "source_time_s": 34.63333333333333,
+          "blender_local_f": 289
+        },
+        {
+          "source_native_f": 2080,
+          "output_f": 1040,
+          "source_time_s": 34.666666666666664,
+          "blender_local_f": 291
+        },
+        {
+          "source_native_f": 2082,
+          "output_f": 1041,
+          "source_time_s": 34.7,
+          "blender_local_f": 293
+        },
+        {
+          "source_native_f": 2084,
+          "output_f": 1042,
+          "source_time_s": 34.733333333333334,
+          "blender_local_f": 295
+        },
+        {
+          "source_native_f": 2086,
+          "output_f": 1043,
+          "source_time_s": 34.766666666666666,
+          "blender_local_f": 297
+        },
+        {
+          "source_native_f": 2088,
+          "output_f": 1044,
+          "source_time_s": 34.8,
+          "blender_local_f": 299
+        },
+        {
+          "source_native_f": 2090,
+          "output_f": 1045,
+          "source_time_s": 34.833333333333336,
+          "blender_local_f": 301
+        },
+        {
+          "source_native_f": 2092,
+          "output_f": 1046,
+          "source_time_s": 34.86666666666667,
+          "blender_local_f": 303
+        },
+        {
+          "source_native_f": 2094,
+          "output_f": 1047,
+          "source_time_s": 34.9,
+          "blender_local_f": 305
+        },
+        {
+          "source_native_f": 2096,
+          "output_f": 1048,
+          "source_time_s": 34.93333333333333,
+          "blender_local_f": 307
+        },
+        {
+          "source_native_f": 2098,
+          "output_f": 1049,
+          "source_time_s": 34.96666666666667,
+          "blender_local_f": 309
+        },
+        {
+          "source_native_f": 2100,
+          "output_f": 1050,
+          "source_time_s": 35.0,
+          "blender_local_f": 311
+        },
+        {
+          "source_native_f": 2102,
+          "output_f": 1051,
+          "source_time_s": 35.03333333333333,
+          "blender_local_f": 313
+        },
+        {
+          "source_native_f": 2104,
+          "output_f": 1052,
+          "source_time_s": 35.06666666666667,
+          "blender_local_f": 315
+        },
+        {
+          "source_native_f": 2106,
+          "output_f": 1053,
+          "source_time_s": 35.1,
+          "blender_local_f": 317
+        },
+        {
+          "source_native_f": 2108,
+          "output_f": 1054,
+          "source_time_s": 35.13333333333333,
+          "blender_local_f": 319
+        },
+        {
+          "source_native_f": 2110,
+          "output_f": 1055,
+          "source_time_s": 35.166666666666664,
+          "blender_local_f": 321
+        },
+        {
+          "source_native_f": 2112,
+          "output_f": 1056,
+          "source_time_s": 35.2,
+          "blender_local_f": 323
+        },
+        {
+          "source_native_f": 2114,
+          "output_f": 1057,
+          "source_time_s": 35.233333333333334,
+          "blender_local_f": 325
+        },
+        {
+          "source_native_f": 2116,
+          "output_f": 1058,
+          "source_time_s": 35.266666666666666,
+          "blender_local_f": 327
+        },
+        {
+          "source_native_f": 2118,
+          "output_f": 1059,
+          "source_time_s": 35.3,
+          "blender_local_f": 329
+        },
+        {
+          "source_native_f": 2120,
+          "output_f": 1060,
+          "source_time_s": 35.333333333333336,
+          "blender_local_f": 331
+        },
+        {
+          "source_native_f": 2122,
+          "output_f": 1061,
+          "source_time_s": 35.36666666666667,
+          "blender_local_f": 333
+        },
+        {
+          "source_native_f": 2124,
+          "output_f": 1062,
+          "source_time_s": 35.4,
+          "blender_local_f": 335
+        },
+        {
+          "source_native_f": 2126,
+          "output_f": 1063,
+          "source_time_s": 35.43333333333333,
+          "blender_local_f": 337
+        },
+        {
+          "source_native_f": 2128,
+          "output_f": 1064,
+          "source_time_s": 35.46666666666667,
+          "blender_local_f": 339
+        },
+        {
+          "source_native_f": 2130,
+          "output_f": 1065,
+          "source_time_s": 35.5,
+          "blender_local_f": 341
+        },
+        {
+          "source_native_f": 2132,
+          "output_f": 1066,
+          "source_time_s": 35.53333333333333,
+          "blender_local_f": 343
+        },
+        {
+          "source_native_f": 2134,
+          "output_f": 1067,
+          "source_time_s": 35.56666666666667,
+          "blender_local_f": 345
+        },
+        {
+          "source_native_f": 2136,
+          "output_f": 1068,
+          "source_time_s": 35.6,
+          "blender_local_f": 347
+        },
+        {
+          "source_native_f": 2138,
+          "output_f": 1069,
+          "source_time_s": 35.63333333333333,
+          "blender_local_f": 349
+        },
+        {
+          "source_native_f": 2140,
+          "output_f": 1070,
+          "source_time_s": 35.666666666666664,
+          "blender_local_f": 351
+        },
+        {
+          "source_native_f": 2142,
+          "output_f": 1071,
+          "source_time_s": 35.7,
+          "blender_local_f": 353
+        },
+        {
+          "source_native_f": 2144,
+          "output_f": 1072,
+          "source_time_s": 35.733333333333334,
+          "blender_local_f": 355
+        },
+        {
+          "source_native_f": 2146,
+          "output_f": 1073,
+          "source_time_s": 35.766666666666666,
+          "blender_local_f": 357
+        },
+        {
+          "source_native_f": 2148,
+          "output_f": 1074,
+          "source_time_s": 35.8,
+          "blender_local_f": 359
+        },
+        {
+          "source_native_f": 2150,
+          "output_f": 1075,
+          "source_time_s": 35.833333333333336,
+          "blender_local_f": 361
+        },
+        {
+          "source_native_f": 2152,
+          "output_f": 1076,
+          "source_time_s": 35.86666666666667,
+          "blender_local_f": 363
+        },
+        {
+          "source_native_f": 2154,
+          "output_f": 1077,
+          "source_time_s": 35.9,
+          "blender_local_f": 365
+        },
+        {
+          "source_native_f": 2156,
+          "output_f": 1078,
+          "source_time_s": 35.93333333333333,
+          "blender_local_f": 367
+        },
+        {
+          "source_native_f": 2158,
+          "output_f": 1079,
+          "source_time_s": 35.96666666666667,
+          "blender_local_f": 369
+        },
+        {
+          "source_native_f": 2160,
+          "output_f": 1080,
+          "source_time_s": 36.0,
+          "blender_local_f": 371
+        },
+        {
+          "source_native_f": 2162,
+          "output_f": 1081,
+          "source_time_s": 36.03333333333333,
+          "blender_local_f": 373
+        },
+        {
+          "source_native_f": 2164,
+          "output_f": 1082,
+          "source_time_s": 36.06666666666667,
+          "blender_local_f": 375
+        },
+        {
+          "source_native_f": 2166,
+          "output_f": 1083,
+          "source_time_s": 36.1,
+          "blender_local_f": 377
+        },
+        {
+          "source_native_f": 2168,
+          "output_f": 1084,
+          "source_time_s": 36.13333333333333,
+          "blender_local_f": 379
+        },
+        {
+          "source_native_f": 2170,
+          "output_f": 1085,
+          "source_time_s": 36.166666666666664,
+          "blender_local_f": 381
+        },
+        {
+          "source_native_f": 2172,
+          "output_f": 1086,
+          "source_time_s": 36.2,
+          "blender_local_f": 383
+        },
+        {
+          "source_native_f": 2174,
+          "output_f": 1087,
+          "source_time_s": 36.233333333333334,
+          "blender_local_f": 385
+        },
+        {
+          "source_native_f": 2176,
+          "output_f": 1088,
+          "source_time_s": 36.266666666666666,
+          "blender_local_f": 387
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S07_classroom_after_QA",
+      "packed_sha256": "707bd9099214b85c8a622c0c87fd6d84b99c0a6e57b233f224e90d28d41918a3",
+      "source_native_ranges": [
+        [
+          2017,
+          2067
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 25,
+      "frame_map": [
+        {
+          "source_native_f": 2018,
+          "output_f": 1009,
+          "source_time_s": 33.63333333333333,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 2020,
+          "output_f": 1010,
+          "source_time_s": 33.666666666666664,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 2022,
+          "output_f": 1011,
+          "source_time_s": 33.7,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 2024,
+          "output_f": 1012,
+          "source_time_s": 33.733333333333334,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 2026,
+          "output_f": 1013,
+          "source_time_s": 33.766666666666666,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 2028,
+          "output_f": 1014,
+          "source_time_s": 33.8,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 2030,
+          "output_f": 1015,
+          "source_time_s": 33.833333333333336,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 2032,
+          "output_f": 1016,
+          "source_time_s": 33.86666666666667,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 2034,
+          "output_f": 1017,
+          "source_time_s": 33.9,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 2036,
+          "output_f": 1018,
+          "source_time_s": 33.93333333333333,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 2038,
+          "output_f": 1019,
+          "source_time_s": 33.96666666666667,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 2040,
+          "output_f": 1020,
+          "source_time_s": 34.0,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 2042,
+          "output_f": 1021,
+          "source_time_s": 34.03333333333333,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 2044,
+          "output_f": 1022,
+          "source_time_s": 34.06666666666667,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 2046,
+          "output_f": 1023,
+          "source_time_s": 34.1,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 2048,
+          "output_f": 1024,
+          "source_time_s": 34.13333333333333,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 2050,
+          "output_f": 1025,
+          "source_time_s": 34.166666666666664,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 2052,
+          "output_f": 1026,
+          "source_time_s": 34.2,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 2054,
+          "output_f": 1027,
+          "source_time_s": 34.233333333333334,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 2056,
+          "output_f": 1028,
+          "source_time_s": 34.266666666666666,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 2058,
+          "output_f": 1029,
+          "source_time_s": 34.3,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 2060,
+          "output_f": 1030,
+          "source_time_s": 34.333333333333336,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 2062,
+          "output_f": 1031,
+          "source_time_s": 34.36666666666667,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 2064,
+          "output_f": 1032,
+          "source_time_s": 34.4,
+          "blender_local_f": 48
+        },
+        {
+          "source_native_f": 2066,
+          "output_f": 1033,
+          "source_time_s": 34.43333333333333,
+          "blender_local_f": 50
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S07_payoff_D",
+      "packed_sha256": "b24862b55f1c2818c95e51a02ccde5e767b0362e913d69a2ff731779d0f56cbe",
+      "source_native_ranges": [
+        [
+          2177,
+          2255
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 39,
+      "frame_map": [
+        {
+          "source_native_f": 2178,
+          "output_f": 1089,
+          "source_time_s": 36.3,
+          "blender_local_f": 2
+        },
+        {
+          "source_native_f": 2180,
+          "output_f": 1090,
+          "source_time_s": 36.333333333333336,
+          "blender_local_f": 4
+        },
+        {
+          "source_native_f": 2182,
+          "output_f": 1091,
+          "source_time_s": 36.36666666666667,
+          "blender_local_f": 6
+        },
+        {
+          "source_native_f": 2184,
+          "output_f": 1092,
+          "source_time_s": 36.4,
+          "blender_local_f": 8
+        },
+        {
+          "source_native_f": 2186,
+          "output_f": 1093,
+          "source_time_s": 36.43333333333333,
+          "blender_local_f": 10
+        },
+        {
+          "source_native_f": 2188,
+          "output_f": 1094,
+          "source_time_s": 36.46666666666667,
+          "blender_local_f": 12
+        },
+        {
+          "source_native_f": 2190,
+          "output_f": 1095,
+          "source_time_s": 36.5,
+          "blender_local_f": 14
+        },
+        {
+          "source_native_f": 2192,
+          "output_f": 1096,
+          "source_time_s": 36.53333333333333,
+          "blender_local_f": 16
+        },
+        {
+          "source_native_f": 2194,
+          "output_f": 1097,
+          "source_time_s": 36.56666666666667,
+          "blender_local_f": 18
+        },
+        {
+          "source_native_f": 2196,
+          "output_f": 1098,
+          "source_time_s": 36.6,
+          "blender_local_f": 20
+        },
+        {
+          "source_native_f": 2198,
+          "output_f": 1099,
+          "source_time_s": 36.63333333333333,
+          "blender_local_f": 22
+        },
+        {
+          "source_native_f": 2200,
+          "output_f": 1100,
+          "source_time_s": 36.666666666666664,
+          "blender_local_f": 24
+        },
+        {
+          "source_native_f": 2202,
+          "output_f": 1101,
+          "source_time_s": 36.7,
+          "blender_local_f": 26
+        },
+        {
+          "source_native_f": 2204,
+          "output_f": 1102,
+          "source_time_s": 36.733333333333334,
+          "blender_local_f": 28
+        },
+        {
+          "source_native_f": 2206,
+          "output_f": 1103,
+          "source_time_s": 36.766666666666666,
+          "blender_local_f": 30
+        },
+        {
+          "source_native_f": 2208,
+          "output_f": 1104,
+          "source_time_s": 36.8,
+          "blender_local_f": 32
+        },
+        {
+          "source_native_f": 2210,
+          "output_f": 1105,
+          "source_time_s": 36.833333333333336,
+          "blender_local_f": 34
+        },
+        {
+          "source_native_f": 2212,
+          "output_f": 1106,
+          "source_time_s": 36.86666666666667,
+          "blender_local_f": 36
+        },
+        {
+          "source_native_f": 2214,
+          "output_f": 1107,
+          "source_time_s": 36.9,
+          "blender_local_f": 38
+        },
+        {
+          "source_native_f": 2216,
+          "output_f": 1108,
+          "source_time_s": 36.93333333333333,
+          "blender_local_f": 40
+        },
+        {
+          "source_native_f": 2218,
+          "output_f": 1109,
+          "source_time_s": 36.96666666666667,
+          "blender_local_f": 42
+        },
+        {
+          "source_native_f": 2220,
+          "output_f": 1110,
+          "source_time_s": 37.0,
+          "blender_local_f": 44
+        },
+        {
+          "source_native_f": 2222,
+          "output_f": 1111,
+          "source_time_s": 37.03333333333333,
+          "blender_local_f": 46
+        },
+        {
+          "source_native_f": 2224,
+          "output_f": 1112,
+          "source_time_s": 37.06666666666667,
+          "blender_local_f": 48
+        },
+        {
+          "source_native_f": 2226,
+          "output_f": 1113,
+          "source_time_s": 37.1,
+          "blender_local_f": 50
+        },
+        {
+          "source_native_f": 2228,
+          "output_f": 1114,
+          "source_time_s": 37.13333333333333,
+          "blender_local_f": 52
+        },
+        {
+          "source_native_f": 2230,
+          "output_f": 1115,
+          "source_time_s": 37.166666666666664,
+          "blender_local_f": 54
+        },
+        {
+          "source_native_f": 2232,
+          "output_f": 1116,
+          "source_time_s": 37.2,
+          "blender_local_f": 56
+        },
+        {
+          "source_native_f": 2234,
+          "output_f": 1117,
+          "source_time_s": 37.233333333333334,
+          "blender_local_f": 58
+        },
+        {
+          "source_native_f": 2236,
+          "output_f": 1118,
+          "source_time_s": 37.266666666666666,
+          "blender_local_f": 60
+        },
+        {
+          "source_native_f": 2238,
+          "output_f": 1119,
+          "source_time_s": 37.3,
+          "blender_local_f": 62
+        },
+        {
+          "source_native_f": 2240,
+          "output_f": 1120,
+          "source_time_s": 37.333333333333336,
+          "blender_local_f": 64
+        },
+        {
+          "source_native_f": 2242,
+          "output_f": 1121,
+          "source_time_s": 37.36666666666667,
+          "blender_local_f": 66
+        },
+        {
+          "source_native_f": 2244,
+          "output_f": 1122,
+          "source_time_s": 37.4,
+          "blender_local_f": 68
+        },
+        {
+          "source_native_f": 2246,
+          "output_f": 1123,
+          "source_time_s": 37.43333333333333,
+          "blender_local_f": 70
+        },
+        {
+          "source_native_f": 2248,
+          "output_f": 1124,
+          "source_time_s": 37.46666666666667,
+          "blender_local_f": 72
+        },
+        {
+          "source_native_f": 2250,
+          "output_f": 1125,
+          "source_time_s": 37.5,
+          "blender_local_f": 74
+        },
+        {
+          "source_native_f": 2252,
+          "output_f": 1126,
+          "source_time_s": 37.53333333333333,
+          "blender_local_f": 76
+        },
+        {
+          "source_native_f": 2254,
+          "output_f": 1127,
+          "source_time_s": 37.56666666666667,
+          "blender_local_f": 78
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    },
+    {
+      "component": "S07_flash_after_QA",
+      "packed_sha256": "59db4d84ef7d9ea583557dfa797aa6aa04f1cd6dc509a070e66ceae8c3d101d4",
+      "source_native_ranges": [
+        [
+          2256,
+          2267
+        ]
+      ],
+      "render_mode": "true Blender native 1080x1920 preserve aspect, camera, source timeline fps60",
+      "output_native_count": 6,
+      "frame_map": [
+        {
+          "source_native_f": 2256,
+          "output_f": 1128,
+          "source_time_s": 37.6,
+          "blender_local_f": 1
+        },
+        {
+          "source_native_f": 2258,
+          "output_f": 1129,
+          "source_time_s": 37.63333333333333,
+          "blender_local_f": 3
+        },
+        {
+          "source_native_f": 2260,
+          "output_f": 1130,
+          "source_time_s": 37.666666666666664,
+          "blender_local_f": 5
+        },
+        {
+          "source_native_f": 2262,
+          "output_f": 1131,
+          "source_time_s": 37.7,
+          "blender_local_f": 7
+        },
+        {
+          "source_native_f": 2264,
+          "output_f": 1132,
+          "source_time_s": 37.733333333333334,
+          "blender_local_f": 9
+        },
+        {
+          "source_native_f": 2266,
+          "output_f": 1133,
+          "source_time_s": 37.766666666666666,
+          "blender_local_f": 11
+        }
+      ],
+      "source_binding": "owner-authorized current original packed source by SHA; public source packages elsewhere with face placeholders require authorized local rehydration and validation first"
+    }
+  ],
+  "caption_style": "actual own Poppins bold font; 76 px white black outline 6 px, y244 xcenter; one source word cue on each sampled original PTS",
+  "raw_final_manifest": "Actual 1134/1134 native final canvas raw receipt verified; no raw source video, frame, or original face maps bundled",
+  "audio": "Original authored procedural 48kHz stereo score and Foley only; see separate original audio project package and credit"
+}

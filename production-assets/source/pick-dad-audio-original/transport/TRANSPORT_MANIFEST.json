@@ -1,0 +1,80 @@
+{
+  "note": "Only authored original audio WAVs; concatenate parts in numerical order, then gunzip; exact raw WAV SHA verified",
+  "files": [
+    {
+      "file": "PD_original_action_Foley_stem.wav",
+      "bytes": 7257644,
+      "sha256": "daf1532b7afbf71f0c4a5f7b363da925529688da56070321dd8e5250a7acb58c",
+      "gzip_bytes": 931330,
+      "gzip_sha256": "9a0bb10e4f6d827756c5169aaf35fa18acfd59484193513efec9a494338071cf",
+      "parts": [
+        {
+          "path": "PD_original_action_Foley_stem.wav.gz.part00",
+          "bytes": 931330,
+          "sha256": "9a0bb10e4f6d827756c5169aaf35fa18acfd59484193513efec9a494338071cf"
+        }
+      ],
+      "roundtrip_byte_identical": true
+    },
+    {
+      "file": "PD_original_phonk_score_stem.wav",
+      "bytes": 7257644,
+      "sha256": "548186581927f4519cd7c534860853540277bc7e781c658060e2400d1770a8fc",
+      "gzip_bytes": 5262978,
+      "gzip_sha256": "ed04d385190c7e18fc54db35ea1f29888a3d12ee91345622095da4d85b01d24e",
+      "parts": [
+        {
+          "path": "PD_original_phonk_score_stem.wav.gz.part00",
+          "bytes": 3145728,
+          "sha256": "e7aa3e94b7c7dbe4a0566de7125f6f5c419d406a1cc8ff6b0193dc57e022ff6d"
+        },
+        {
+          "path": "PD_original_phonk_score_stem.wav.gz.part01",
+          "bytes": 2117250,
+          "sha256": "981e3671bfd4cf208d2746244b37af16a3302496d32a16c1e439ed007ebc92d5"
+        }
+      ],
+      "roundtrip_byte_identical": true
+    },
+    {
+      "file": "PD_original_picture_sync_master.wav",
+      "bytes": 7257678,
+      "sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+      "gzip_bytes": 6044089,
+      "gzip_sha256": "30882486f1406aa0e9dd33ad39b3a2527ff57b37e4cfe5b45b44519482f21185",
+      "parts": [
+        {
+          "path": "PD_original_picture_sync_master.wav.gz.part00",
+          "bytes": 3145728,
+          "sha256": "5a4a3587b7d766099795f70c5abd2324981fa66bf9268b29d19794c339593fb0"
+        },
+        {
+          "path": "PD_original_picture_sync_master.wav.gz.part01",
+          "bytes": 2898361,
+          "sha256": "cf1d3b9676e987910429a798a6bf879b6e30213ab0687d7a56df26d062cc70fc"
+        }
+      ],
+      "roundtrip_byte_identical": true
+    },
+    {
+      "file": "PD_original_picture_sync_mix.wav",
+      "bytes": 7257644,
+      "sha256": "31bc851de3aec26683deb26723096440c25ee16523d1658d9a2a16720b175b87",
+      "gzip_bytes": 5402560,
+      "gzip_sha256": "7cba1634b57a5b317b08782fff42002b640df99ebf4c26ee19c2b6aa17fa299e",
+      "parts": [
+        {
+          "path": "PD_original_picture_sync_mix.wav.gz.part00",
+          "bytes": 3145728,
+          "sha256": "36150547448ad281484c65a4e3303f3052ff7083e6e9ca507bd652709ffabcac"
+        },
+        {
+          "path": "PD_original_picture_sync_mix.wav.gz.part01",
+          "bytes": 2256832,
+          "sha256": "49962d371cf5b80e6cc139e1d776afd5ac1a8e886e25fce56d1769b7747655d2"
+        }
+      ],
+      "roundtrip_byte_identical": true
+    }
+  ]
+}

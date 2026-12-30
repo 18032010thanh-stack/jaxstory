@@ -1,0 +1,28 @@
+{
+  "status": "compact re-encoded playback proxy only not native final",
+  "bytes": 3207466,
+  "sha256": "fa8c812340c684c5c0dfb45dad05acd42544650d89fae383204453ea3824b5cb",
+  "full_decode": true,
+  "stream": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "30/1",
+        "duration": "37.800000",
+        "nb_frames": "1134"
+      },
+      {
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "37.802000",
+        "nb_frames": "1773"
+      }
+    ]
+  }
+}

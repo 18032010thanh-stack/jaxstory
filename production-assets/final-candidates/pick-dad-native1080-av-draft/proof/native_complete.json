@@ -1,0 +1,278 @@
+{
+  "status": "Actual all1134 new true native canvas samples generated/verified; no raw reference media included",
+  "plan_sha256": "95f6d8fddb8193488edb25c97336ab39ce2969e144f73613beb1290174cd5bac",
+  "raw_count": 1134,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_native_mapping": "even 60 fps",
+  "jobs": [
+    {
+      "component": "S05_H4b",
+      "frames": 154,
+      "source_sha256": "ba2da3f8abe4fd870e2e8f2973cea0d6658a03b79c3b03a7eac0f33900c9ae32",
+      "receipts": [
+        "0590-0613.json",
+        "0614-0637.json",
+        "0638-0661.json",
+        "0662-0685.json",
+        "0686-0709.json",
+        "0710-0733.json",
+        "0734-0743.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S07_court_F",
+      "frames": 169,
+      "source_sha256": "fd93db601f7f62b611ecbb4baf217f7334e26b55ad39fd6fab39dcd12f0ee483",
+      "receipts": [
+        "0895-0918.json",
+        "0919-0942.json",
+        "0943-0966.json",
+        "0967-0990.json",
+        "0991-1008.json",
+        "1034-1057.json",
+        "1058-1081.json",
+        "1082-1088.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S06_court_F",
+      "frames": 93,
+      "source_sha256": "ad9141f2a517b3a0028e71a245ff67707f555aa3ea1a22e10f66767e6238c974",
+      "receipts": [
+        "0744-0767.json",
+        "0768-0791.json",
+        "0792-0812.json",
+        "0871-0894.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S04_H2_court",
+      "frames": 139,
+      "source_sha256": "2ec28ac1988dd616a3f39f4e2a9e5af44d5743a19f3151ef20b5aa180e0f0dd0",
+      "receipts": [
+        "0382-0405.json",
+        "0406-0429.json",
+        "0430-0452.json",
+        "0490-0513.json",
+        "0514-0527.json",
+        "0560-0583.json",
+        "0584-0589.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S03_remainder_SON",
+      "frames": 70,
+      "source_sha256": "4b19ca7c8f16b524d29dc8587beaddc977e93278040d3d5e2057649610c58a1b",
+      "receipts": [
+        "0312-0335.json",
+        "0336-0359.json",
+        "0360-0381.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S04_forest_photo",
+      "frames": 69,
+      "source_sha256": "342a155150a4f83ca01e74924bd8d53a2858ba70e01eaf5d0144e4a1decd1f21",
+      "receipts": [
+        "0453-0476.json",
+        "0477-0489.json",
+        "0528-0551.json",
+        "0552-0559.json"
+      ],
+      "exact_resolution": [
+        1000,
+        1460
+      ]
+    },
+    {
+      "component": "S03_E_boast",
+      "frames": 59,
+      "source_sha256": "2b1e7aa0874d2478b44cf752847eaf45bad2cf7d077f5f33262723e3be9662bc",
+      "receipts": [
+        "0253-0276.json",
+        "0277-0300.json",
+        "0301-0311.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S06_field_G",
+      "frames": 58,
+      "source_sha256": "c655e17aba71dd2dbfbc5f6d41c28b133dbad01de2ad1e36ad43a4b0bc1ef7d2",
+      "receipts": [
+        "0813-0836.json",
+        "0837-0860.json",
+        "0861-0870.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S02_G_walk",
+      "frames": 55,
+      "source_sha256": "a8e4985a469dd4d925029073504eacfdf21dfc985f7e86ab5fce5d2e15261ea5",
+      "receipts": [
+        "0114-0137.json",
+        "0138-0161.json",
+        "0162-0168.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S01_M_SON",
+      "frames": 47,
+      "source_sha256": "56e6b7bee1d47a6b776d6d0e55d02ab93f2956cb12a4908070e72bc3a4705cb2",
+      "receipts": [
+        "0000-0023.json",
+        "0024-0046.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S01_G_SON",
+      "frames": 43,
+      "source_sha256": "d676e90cd450f5c8819873262fb2695bc7d85d5f2c37ea2ce0df7117ee782535",
+      "receipts": [
+        "0071-0094.json",
+        "0095-0113.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S07_classroom_after_QA",
+      "frames": 25,
+      "source_sha256": "707bd9099214b85c8a622c0c87fd6d84b99c0a6e57b233f224e90d28d41918a3",
+      "receipts": [
+        "1009-1032.json",
+        "1033-1033.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S07_payoff_D",
+      "frames": 39,
+      "source_sha256": "b24862b55f1c2818c95e51a02ccde5e767b0362e913d69a2ff731779d0f56cbe",
+      "receipts": [
+        "1089-1112.json",
+        "1113-1127.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S01_I_queue",
+      "frames": 24,
+      "source_sha256": "02cacf053440b1f0f3aa3249b117e96a38f4af4df8b31bc31ea3519df5776243",
+      "receipts": [
+        "0047-0070.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S02_E_SON",
+      "frames": 23,
+      "source_sha256": "7d9470394a0335a24dd00c215f32375cd3997c663ec907f46dcfc6d35eb0ff35",
+      "receipts": [
+        "0169-0191.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S03_D2_walk",
+      "frames": 22,
+      "source_sha256": "7c5afb7b39af56da975a9987e5b8e4eb005ee101284f272a23786b4985a32ba1",
+      "receipts": [
+        "0231-0252.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S02_B_clock",
+      "frames": 20,
+      "source_sha256": "6cb238c1798c16b884811a175c8ab47a3df0478e034928d539f7edeee80726cc",
+      "receipts": [
+        "0192-0211.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S07_flash_after_QA",
+      "frames": 6,
+      "source_sha256": "59db4d84ef7d9ea583557dfa797aa6aa04f1cd6dc509a070e66ceae8c3d101d4",
+      "receipts": [
+        "1128-1133.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "component": "S02_K_SON",
+      "frames": 19,
+      "source_sha256": "6a9fcf388fa0e0bff31f4a4d9b98b576a5b78fafcc121685729d0bcf1ecda151",
+      "receipts": [
+        "0212-0230.json"
+      ],
+      "exact_resolution": [
+        1080,
+        1920
+      ]
+    }
+  ],
+  "whole_receipt_sha256": "37f6eea518175efdfd67f145a7f7ef7e2227959606dacd283c6a5062699d0b02"
+}

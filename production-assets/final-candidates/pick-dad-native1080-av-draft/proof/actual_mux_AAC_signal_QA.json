@@ -1,0 +1,556 @@
+{
+  "status": "actual complete MP4 AAC technical decode/play timing and signal regression verified; listening modality still unavailable, owner audio approval not established",
+  "full_MP4_SHA256": "94b99026216cdc62c7f07a508bd18d7e66d1faca5a35bc0eeda663d7370c6ad6",
+  "master_SHA256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+  "actual_AAC_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "time_base": "1/48000",
+    "start_pts": 0,
+    "start_time": "0.000000",
+    "duration_ts": 1814400,
+    "duration": "37.800000"
+  },
+  "raw_decoded_samples": 1814528,
+  "container_presentation_samples": 1814400,
+  "decoder_trailing_codec_padding": 128,
+  "sample_alignment_lags": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_to_master_PCM_corr": 0.9996874511176725,
+  "actual_segment_count": 58,
+  "actual_AAC_signal_RMS_dBFS": -16.59626068953014,
+  "actual_AAC_sample_peak_dBFS": -1.368940729871111,
+  "actual_AAC_clip_count": 0,
+  "actual_residual_RMS_dBFS": -48.5761336634155,
+  "actual_cue_segment_alignment": [
+    {
+      "source_native_f": 60,
+      "cue_sample": 48000,
+      "source_time": 1.0,
+      "decoded_actual_segment_RMS_dBFS": -16.928375783727027,
+      "master_segment_RMS_dBFS": -16.897907966656007,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.03046781707102042,
+      "actual_correlation": 0.9990534121095976
+    },
+    {
+      "source_native_f": 66,
+      "cue_sample": 52800,
+      "source_time": 1.1,
+      "decoded_actual_segment_RMS_dBFS": -18.591960807807585,
+      "master_segment_RMS_dBFS": -18.550146944198943,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.04181386360864181,
+      "actual_correlation": 0.9996532157640369
+    },
+    {
+      "source_native_f": 79,
+      "cue_sample": 63200,
+      "source_time": 1.3166666666666667,
+      "decoded_actual_segment_RMS_dBFS": -18.008815307289094,
+      "master_segment_RMS_dBFS": -17.893753998546106,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.11506130874298748,
+      "actual_correlation": 0.997555578064458
+    },
+    {
+      "source_native_f": 150,
+      "cue_sample": 120000,
+      "source_time": 2.5,
+      "decoded_actual_segment_RMS_dBFS": -16.755559468944043,
+      "master_segment_RMS_dBFS": -16.754697402588967,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0008620663550757968,
+      "actual_correlation": 0.9999952650253953
+    },
+    {
+      "source_native_f": 206,
+      "cue_sample": 164800,
+      "source_time": 3.433333333333333,
+      "decoded_actual_segment_RMS_dBFS": -12.346209599649336,
+      "master_segment_RMS_dBFS": -12.305612591103326,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.040597008546010116,
+      "actual_correlation": 0.9998160900829443
+    },
+    {
+      "source_native_f": 217,
+      "cue_sample": 173600,
+      "source_time": 3.6166666666666667,
+      "decoded_actual_segment_RMS_dBFS": -12.964902475213654,
+      "master_segment_RMS_dBFS": -12.90763175823281,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.05727071698084352,
+      "actual_correlation": 0.9987740422037968
+    },
+    {
+      "source_native_f": 243,
+      "cue_sample": 194400,
+      "source_time": 4.05,
+      "decoded_actual_segment_RMS_dBFS": -13.013697778481049,
+      "master_segment_RMS_dBFS": -13.014144660815317,
+      "AAC_to_PCM_segment_RMS_delta_dB": 0.00044688233426803947,
+      "actual_correlation": 0.9998627576210797
+    },
+    {
+      "source_native_f": 249,
+      "cue_sample": 199200,
+      "source_time": 4.15,
+      "decoded_actual_segment_RMS_dBFS": -13.8056836000402,
+      "master_segment_RMS_dBFS": -13.803803471915764,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0018801281244371637,
+      "actual_correlation": 0.999995598733129
+    },
+    {
+      "source_native_f": 383,
+      "cue_sample": 306400,
+      "source_time": 6.383333333333334,
+      "decoded_actual_segment_RMS_dBFS": -29.846793727976582,
+      "master_segment_RMS_dBFS": -29.804422181526164,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.04237154645041841,
+      "actual_correlation": 0.9988124519939308
+    },
+    {
+      "source_native_f": 426,
+      "cue_sample": 340800,
+      "source_time": 7.1,
+      "decoded_actual_segment_RMS_dBFS": -14.306195987776162,
+      "master_segment_RMS_dBFS": -14.291790202074939,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.014405785701223195,
+      "actual_correlation": 0.9995712416946125
+    },
+    {
+      "source_native_f": 435,
+      "cue_sample": 348000,
+      "source_time": 7.25,
+      "decoded_actual_segment_RMS_dBFS": -11.187292060765294,
+      "master_segment_RMS_dBFS": -11.18405650590888,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.003235554856415135,
+      "actual_correlation": 0.9999986148052274
+    },
+    {
+      "source_native_f": 445,
+      "cue_sample": 356000,
+      "source_time": 7.416666666666667,
+      "decoded_actual_segment_RMS_dBFS": -14.708036176631268,
+      "master_segment_RMS_dBFS": -14.654720286064983,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.05331589056628516,
+      "actual_correlation": 0.9995452322397593
+    },
+    {
+      "source_native_f": 447,
+      "cue_sample": 357600,
+      "source_time": 7.45,
+      "decoded_actual_segment_RMS_dBFS": -17.119925747310752,
+      "master_segment_RMS_dBFS": -17.075357419081445,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.044568328229306786,
+      "actual_correlation": 0.9995186482708867
+    },
+    {
+      "source_native_f": 455,
+      "cue_sample": 364000,
+      "source_time": 7.583333333333333,
+      "decoded_actual_segment_RMS_dBFS": -12.954353962328213,
+      "master_segment_RMS_dBFS": -12.921646963345804,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.03270699898240892,
+      "actual_correlation": 0.9998068829702887
+    },
+    {
+      "source_native_f": 457,
+      "cue_sample": 365600,
+      "source_time": 7.616666666666666,
+      "decoded_actual_segment_RMS_dBFS": -13.593270306324674,
+      "master_segment_RMS_dBFS": -13.570979571053998,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.022290735270676265,
+      "actual_correlation": 0.9999469117950268
+    },
+    {
+      "source_native_f": 468,
+      "cue_sample": 374400,
+      "source_time": 7.8,
+      "decoded_actual_segment_RMS_dBFS": -18.060231956965623,
+      "master_segment_RMS_dBFS": -17.992906508745573,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.06732544822004982,
+      "actual_correlation": 0.999239302500662
+    },
+    {
+      "source_native_f": 476,
+      "cue_sample": 380800,
+      "source_time": 7.933333333333334,
+      "decoded_actual_segment_RMS_dBFS": -22.454046213776174,
+      "master_segment_RMS_dBFS": -22.44423526824984,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.00981094552633266,
+      "actual_correlation": 0.9992723006741647
+    },
+    {
+      "source_native_f": 735,
+      "cue_sample": 588000,
+      "source_time": 12.25,
+      "decoded_actual_segment_RMS_dBFS": -15.83371002037345,
+      "master_segment_RMS_dBFS": -15.797979054473267,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.035730965900183875,
+      "actual_correlation": 0.9999623081616332
+    },
+    {
+      "source_native_f": 756,
+      "cue_sample": 604800,
+      "source_time": 12.6,
+      "decoded_actual_segment_RMS_dBFS": -17.094843539718628,
+      "master_segment_RMS_dBFS": -17.048027117550106,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.04681642216852211,
+      "actual_correlation": 0.9997178520704154
+    },
+    {
+      "source_native_f": 771,
+      "cue_sample": 616800,
+      "source_time": 12.85,
+      "decoded_actual_segment_RMS_dBFS": -24.54905929465658,
+      "master_segment_RMS_dBFS": -24.490222474199463,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0588368204571168,
+      "actual_correlation": 0.9992205370440913
+    },
+    {
+      "source_native_f": 779,
+      "cue_sample": 623200,
+      "source_time": 12.983333333333333,
+      "decoded_actual_segment_RMS_dBFS": -24.512959077469013,
+      "master_segment_RMS_dBFS": -24.510947001768013,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.002012075700999816,
+      "actual_correlation": 0.9998238529367166
+    },
+    {
+      "source_native_f": 787,
+      "cue_sample": 629600,
+      "source_time": 13.116666666666667,
+      "decoded_actual_segment_RMS_dBFS": -13.21005687660451,
+      "master_segment_RMS_dBFS": -13.205124563415183,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0049323131893270755,
+      "actual_correlation": 0.999922909457465
+    },
+    {
+      "source_native_f": 863,
+      "cue_sample": 690400,
+      "source_time": 14.383333333333333,
+      "decoded_actual_segment_RMS_dBFS": -19.53454947113204,
+      "master_segment_RMS_dBFS": -19.51975770044332,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.014791770688717065,
+      "actual_correlation": 0.9972806000352743
+    },
+    {
+      "source_native_f": 906,
+      "cue_sample": 724800,
+      "source_time": 15.1,
+      "decoded_actual_segment_RMS_dBFS": -23.036962470492355,
+      "master_segment_RMS_dBFS": -22.945990367156366,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.09097210333598937,
+      "actual_correlation": 0.9995001030574634
+    },
+    {
+      "source_native_f": 943,
+      "cue_sample": 754400,
+      "source_time": 15.716666666666667,
+      "decoded_actual_segment_RMS_dBFS": -21.688053165284373,
+      "master_segment_RMS_dBFS": -21.68694842568014,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0011047396042336288,
+      "actual_correlation": 0.9997872533239492
+    },
+    {
+      "source_native_f": 1055,
+      "cue_sample": 844000,
+      "source_time": 17.583333333333332,
+      "decoded_actual_segment_RMS_dBFS": -18.78801080184747,
+      "master_segment_RMS_dBFS": -18.740168320010525,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.04784248183694473,
+      "actual_correlation": 0.9993931882648727
+    },
+    {
+      "source_native_f": 1123,
+      "cue_sample": 898400,
+      "source_time": 18.716666666666665,
+      "decoded_actual_segment_RMS_dBFS": -13.714149200150882,
+      "master_segment_RMS_dBFS": -13.711511495764112,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0026377043867693573,
+      "actual_correlation": 0.9998081963536702
+    },
+    {
+      "source_native_f": 1131,
+      "cue_sample": 904800,
+      "source_time": 18.85,
+      "decoded_actual_segment_RMS_dBFS": -13.418282363738019,
+      "master_segment_RMS_dBFS": -13.37698350560385,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.041298858134169336,
+      "actual_correlation": 0.9998358477797642
+    },
+    {
+      "source_native_f": 1138,
+      "cue_sample": 910400,
+      "source_time": 18.966666666666665,
+      "decoded_actual_segment_RMS_dBFS": -14.592326221519269,
+      "master_segment_RMS_dBFS": -14.575561489238794,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.016764732280474703,
+      "actual_correlation": 0.9998253896609635
+    },
+    {
+      "source_native_f": 1168,
+      "cue_sample": 934400,
+      "source_time": 19.466666666666665,
+      "decoded_actual_segment_RMS_dBFS": -24.414789844302405,
+      "master_segment_RMS_dBFS": -24.257537111533722,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.1572527327686828,
+      "actual_correlation": 0.998783660440234
+    },
+    {
+      "source_native_f": 1179,
+      "cue_sample": 943200,
+      "source_time": 19.65,
+      "decoded_actual_segment_RMS_dBFS": -16.011934628115068,
+      "master_segment_RMS_dBFS": -15.999762116901355,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.012172511213712767,
+      "actual_correlation": 0.9998608442149707
+    },
+    {
+      "source_native_f": 1288,
+      "cue_sample": 1030400,
+      "source_time": 21.466666666666665,
+      "decoded_actual_segment_RMS_dBFS": -13.33487910534799,
+      "master_segment_RMS_dBFS": -13.324001671235726,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.01087743411226505,
+      "actual_correlation": 0.999981189643313
+    },
+    {
+      "source_native_f": 1355,
+      "cue_sample": 1084000,
+      "source_time": 22.583333333333332,
+      "decoded_actual_segment_RMS_dBFS": -13.103240120480969,
+      "master_segment_RMS_dBFS": -13.082612776474377,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.020627344006591386,
+      "actual_correlation": 0.998082821913774
+    },
+    {
+      "source_native_f": 1395,
+      "cue_sample": 1116000,
+      "source_time": 23.25,
+      "decoded_actual_segment_RMS_dBFS": -16.020037091733474,
+      "master_segment_RMS_dBFS": -16.00990199368615,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.01013509804732493,
+      "actual_correlation": 0.9999789316765407
+    },
+    {
+      "source_native_f": 1451,
+      "cue_sample": 1160800,
+      "source_time": 24.183333333333334,
+      "decoded_actual_segment_RMS_dBFS": -13.685225348311558,
+      "master_segment_RMS_dBFS": -13.659564387515902,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.025660960795656607,
+      "actual_correlation": 0.9995091839121683
+    },
+    {
+      "source_native_f": 1457,
+      "cue_sample": 1165600,
+      "source_time": 24.283333333333335,
+      "decoded_actual_segment_RMS_dBFS": -11.58630879371614,
+      "master_segment_RMS_dBFS": -11.595123155118067,
+      "AAC_to_PCM_segment_RMS_delta_dB": 0.008814361401926263,
+      "actual_correlation": 0.9999681164534859
+    },
+    {
+      "source_native_f": 1460,
+      "cue_sample": 1168000,
+      "source_time": 24.333333333333332,
+      "decoded_actual_segment_RMS_dBFS": -12.304768862010347,
+      "master_segment_RMS_dBFS": -12.298494927765526,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.006273934244820367,
+      "actual_correlation": 0.999998038853312
+    },
+    {
+      "source_native_f": 1499,
+      "cue_sample": 1199200,
+      "source_time": 24.983333333333334,
+      "decoded_actual_segment_RMS_dBFS": -19.66026341631235,
+      "master_segment_RMS_dBFS": -19.670899954548123,
+      "AAC_to_PCM_segment_RMS_delta_dB": 0.010636538235772264,
+      "actual_correlation": 0.9994653982322089
+    },
+    {
+      "source_native_f": 1505,
+      "cue_sample": 1204000,
+      "source_time": 25.083333333333332,
+      "decoded_actual_segment_RMS_dBFS": -24.442029037127,
+      "master_segment_RMS_dBFS": -24.379571526430723,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.062457510696276586,
+      "actual_correlation": 0.9975188203832822
+    },
+    {
+      "source_native_f": 1512,
+      "cue_sample": 1209600,
+      "source_time": 25.2,
+      "decoded_actual_segment_RMS_dBFS": -21.78858043300626,
+      "master_segment_RMS_dBFS": -21.771053627147843,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.017526805858416594,
+      "actual_correlation": 0.9993638873505111
+    },
+    {
+      "source_native_f": 1626,
+      "cue_sample": 1300800,
+      "source_time": 27.1,
+      "decoded_actual_segment_RMS_dBFS": -11.325532526875236,
+      "master_segment_RMS_dBFS": -11.27773278927882,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.047799737596415426,
+      "actual_correlation": 0.9997817313254811
+    },
+    {
+      "source_native_f": 1778,
+      "cue_sample": 1422400,
+      "source_time": 29.633333333333333,
+      "decoded_actual_segment_RMS_dBFS": -14.205533041556748,
+      "master_segment_RMS_dBFS": -14.187833367936385,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.0176996736203634,
+      "actual_correlation": 0.9999845323784817
+    },
+    {
+      "source_native_f": 1784,
+      "cue_sample": 1427200,
+      "source_time": 29.733333333333334,
+      "decoded_actual_segment_RMS_dBFS": -16.387649740505267,
+      "master_segment_RMS_dBFS": -16.334477412633447,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.05317232787182036,
+      "actual_correlation": 0.9996517935099248
+    },
+    {
+      "source_native_f": 1807,
+      "cue_sample": 1445600,
+      "source_time": 30.116666666666667,
+      "decoded_actual_segment_RMS_dBFS": -25.2075869040738,
+      "master_segment_RMS_dBFS": -25.203114719065738,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.004472185008062013,
+      "actual_correlation": 0.9999536389236987
+    },
+    {
+      "source_native_f": 1813,
+      "cue_sample": 1450400,
+      "source_time": 30.216666666666665,
+      "decoded_actual_segment_RMS_dBFS": -24.071420764516716,
+      "master_segment_RMS_dBFS": -24.075674451148338,
+      "AAC_to_PCM_segment_RMS_delta_dB": 0.0042536866316211785,
+      "actual_correlation": 0.999758786252522
+    },
+    {
+      "source_native_f": 1819,
+      "cue_sample": 1455200,
+      "source_time": 30.316666666666666,
+      "decoded_actual_segment_RMS_dBFS": -22.560865153112836,
+      "master_segment_RMS_dBFS": -22.49649875204018,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.06436640107265745,
+      "actual_correlation": 0.9983818458354158
+    },
+    {
+      "source_native_f": 1826,
+      "cue_sample": 1460800,
+      "source_time": 30.433333333333334,
+      "decoded_actual_segment_RMS_dBFS": -14.709741183031959,
+      "master_segment_RMS_dBFS": -14.699780161538952,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.009961021493007038,
+      "actual_correlation": 0.999816076819994
+    },
+    {
+      "source_native_f": 1833,
+      "cue_sample": 1466400,
+      "source_time": 30.55,
+      "decoded_actual_segment_RMS_dBFS": -18.307718932736773,
+      "master_segment_RMS_dBFS": -18.243361041807912,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.06435789092886068,
+      "actual_correlation": 0.9995788749251838
+    },
+    {
+      "source_native_f": 1851,
+      "cue_sample": 1480800,
+      "source_time": 30.85,
+      "decoded_actual_segment_RMS_dBFS": -18.460453500612854,
+      "master_segment_RMS_dBFS": -18.450753465699815,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.00970003491303828,
+      "actual_correlation": 0.999851063954992
+    },
+    {
+      "source_native_f": 1859,
+      "cue_sample": 1487200,
+      "source_time": 30.983333333333334,
+      "decoded_actual_segment_RMS_dBFS": -17.751266838222556,
+      "master_segment_RMS_dBFS": -17.72079858917004,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.03046824905251455,
+      "actual_correlation": 0.9997237162228865
+    },
+    {
+      "source_native_f": 1867,
+      "cue_sample": 1493600,
+      "source_time": 31.116666666666667,
+      "decoded_actual_segment_RMS_dBFS": -20.426837790352298,
+      "master_segment_RMS_dBFS": -20.314567339445073,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.11227045090722498,
+      "actual_correlation": 0.9995672161175004
+    },
+    {
+      "source_native_f": 1951,
+      "cue_sample": 1560800,
+      "source_time": 32.516666666666666,
+      "decoded_actual_segment_RMS_dBFS": -21.35695337263403,
+      "master_segment_RMS_dBFS": -21.293390777490842,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.06356259514318907,
+      "actual_correlation": 0.9959138392867584
+    },
+    {
+      "source_native_f": 2035,
+      "cue_sample": 1628000,
+      "source_time": 33.916666666666664,
+      "decoded_actual_segment_RMS_dBFS": -14.337833419721704,
+      "master_segment_RMS_dBFS": -14.335351742295801,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.002481677425903328,
+      "actual_correlation": 0.9996720196805133
+    },
+    {
+      "source_native_f": 2044,
+      "cue_sample": 1635200,
+      "source_time": 34.06666666666667,
+      "decoded_actual_segment_RMS_dBFS": -19.887746181152906,
+      "master_segment_RMS_dBFS": -19.772327186678872,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.11541899447403381,
+      "actual_correlation": 0.9968278190844426
+    },
+    {
+      "source_native_f": 2126,
+      "cue_sample": 1700800,
+      "source_time": 35.43333333333333,
+      "decoded_actual_segment_RMS_dBFS": -15.879891019770941,
+      "master_segment_RMS_dBFS": -15.875415541838276,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.004475477932665228,
+      "actual_correlation": 0.9998935204067209
+    },
+    {
+      "source_native_f": 2177,
+      "cue_sample": 1741600,
+      "source_time": 36.28333333333333,
+      "decoded_actual_segment_RMS_dBFS": -21.991553667763,
+      "master_segment_RMS_dBFS": -21.950076806375023,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.04147686138797724,
+      "actual_correlation": 0.9991203200177893
+    },
+    {
+      "source_native_f": 2217,
+      "cue_sample": 1773600,
+      "source_time": 36.95,
+      "decoded_actual_segment_RMS_dBFS": -18.61030291358885,
+      "master_segment_RMS_dBFS": -18.620489368981264,
+      "AAC_to_PCM_segment_RMS_delta_dB": 0.010186455392414473,
+      "actual_correlation": 0.9995140799199972
+    },
+    {
+      "source_native_f": 2256,
+      "cue_sample": 1804800,
+      "source_time": 37.6,
+      "decoded_actual_segment_RMS_dBFS": -11.002272755337565,
+      "master_segment_RMS_dBFS": -10.930166842777089,
+      "AAC_to_PCM_segment_RMS_delta_dB": -0.07210591256047572,
+      "actual_correlation": 0.9997357208234152
+    }
+  ],
+  "perceptual_hearing": "UNVERIFIED; audio tool did not expose an audible modality",
+  "real_recorded_laugh_narration": "none, no authorized source; original score and original synthesized action Foley"
+}

@@ -145,6 +145,11 @@
       "sha": "614de4b4e24e489f4a99c0e194ce0ed700e84745",
       "sha256": "fcaaea5c85421008b0fc946d1c423f5d9fa5379acbf662e1568f2f9f88636ba7",
       "bytes": 2092713
+    },
+    "final-candidates/pick-dad-native1080-av-draft/Pick_Dad_PLAYBACK_PROXY_540x960_30.mp4": {
+      "sha": "eefc06a9f8892c1de8383b8bcdaa43c77ba1a36a",
+      "sha256": "fa8c812340c684c5c0dfb45dad05acd42544650d89fae383204453ea3824b5cb",
+      "bytes": 3207466
     }
   },
   "transported_render": {
@@ -177,6 +182,13 @@
       "bytes": 16821663,
       "parts_manifest": "renders/teacher/whole-V1-picture-review-native60-silent.mp4.parts/MANIFEST.json",
       "proxy": "renders/teacher/whole-V1-picture-review-proxy-silent.mp4"
+    },
+    "final-candidates/pick-dad-native1080-av-draft/Pick_Dad_native1080_30_original_audio_draft.mp4": {
+      "sha256": "94b99026216cdc62c7f07a508bd18d7e66d1faca5a35bc0eeda663d7370c6ad6",
+      "bytes": 41377818,
+      "parts_manifest": "final-candidates/pick-dad-native1080-av-draft/transport/TRANSPORT_MANIFEST.json",
+      "proxy": "final-candidates/pick-dad-native1080-av-draft/Pick_Dad_PLAYBACK_PROXY_540x960_30.mp4",
+      "status": "independent picture and objective AV candidate pass; listening and owner acceptance pending"
     }
   },
   "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final."

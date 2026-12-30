@@ -1,0 +1,482 @@
+{
+  "status": "Actual synthesized stereo PCM technically decoded/verified, perceptual hearing and owner approval not established",
+  "file": "PD_original_picture_sync_master.wav",
+  "sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a",
+  "sample_rate": 48000,
+  "samples": 1814400,
+  "channels": 2,
+  "duration": 37.8,
+  "max_peak_dbfs": -1.7033040773952384,
+  "RMS_dbfs": -16.5730561417902,
+  "clipped": 0,
+  "actual_foley_signal_verified": 58,
+  "actual_cue_grid": "800 samples per source native60 frame",
+  "cue_anchor_checks": [
+    {
+      "source_native_f": 60,
+      "sample": 48000,
+      "physical_op": "original short airy source movement",
+      "actual_stem_peak": 0.0919189453125,
+      "actual_first_detectable_sample_after_anchor": 344,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 66,
+      "sample": 52800,
+      "physical_op": "original soft sip",
+      "actual_stem_peak": 0.106048583984375,
+      "actual_first_detectable_sample_after_anchor": 2,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 79,
+      "sample": 63200,
+      "physical_op": "original short splash",
+      "actual_stem_peak": 0.205047607421875,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 150,
+      "sample": 120000,
+      "physical_op": "original short chair creak",
+      "actual_stem_peak": 0.056549072265625,
+      "actual_first_detectable_sample_after_anchor": 32,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 206,
+      "sample": 164800,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.296966552734375,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 217,
+      "sample": 173600,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.282257080078125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 243,
+      "sample": 194400,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.068206787109375,
+      "actual_first_detectable_sample_after_anchor": 5,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 249,
+      "sample": 199200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.05499267578125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 383,
+      "sample": 306400,
+      "physical_op": "one source-insert clock tick",
+      "actual_stem_peak": 0.053009033203125,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 426,
+      "sample": 340800,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.296966552734375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 435,
+      "sample": 348000,
+      "physical_op": "original physical hinge release",
+      "actual_stem_peak": 0.115234375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 445,
+      "sample": 356000,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.090850830078125,
+      "actual_first_detectable_sample_after_anchor": 3,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 447,
+      "sample": 357600,
+      "physical_op": "original short airy source movement",
+      "actual_stem_peak": 0.090850830078125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 455,
+      "sample": 364000,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.13995361328125,
+      "actual_first_detectable_sample_after_anchor": 2,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 457,
+      "sample": 365600,
+      "physical_op": "original light wood panel closure",
+      "actual_stem_peak": 0.13995361328125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 468,
+      "sample": 374400,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.076141357421875,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 476,
+      "sample": 380800,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.076141357421875,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 735,
+      "sample": 588000,
+      "physical_op": "original physical hinge release",
+      "actual_stem_peak": 0.106048583984375,
+      "actual_first_detectable_sample_after_anchor": 16,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 756,
+      "sample": 604800,
+      "physical_op": "original light wood panel closure",
+      "actual_stem_peak": 0.12017822265625,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 771,
+      "sample": 616800,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.071533203125,
+      "actual_first_detectable_sample_after_anchor": 2,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 779,
+      "sample": 623200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.064697265625,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 787,
+      "sample": 629600,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.064697265625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 863,
+      "sample": 690400,
+      "physical_op": "original paper rustle",
+      "actual_stem_peak": 0.070709228515625,
+      "actual_first_detectable_sample_after_anchor": 30,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 906,
+      "sample": 724800,
+      "physical_op": "original soft photo cue",
+      "actual_stem_peak": 0.070709228515625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 943,
+      "sample": 754400,
+      "physical_op": "original tiny comic click",
+      "actual_stem_peak": 0.053009033203125,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1055,
+      "sample": 844000,
+      "physical_op": "original simple comic hit",
+      "actual_stem_peak": 0.098968505859375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1123,
+      "sample": 898400,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.296966552734375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1131,
+      "sample": 904800,
+      "physical_op": "original physical hinge release",
+      "actual_stem_peak": 0.19281005859375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1138,
+      "sample": 910400,
+      "physical_op": "original light wood panel closure",
+      "actual_stem_peak": 0.19281005859375,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1168,
+      "sample": 934400,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.062835693359375,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1179,
+      "sample": 943200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.063873291015625,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1288,
+      "sample": 1030400,
+      "physical_op": "original small prop handling cue (no fake keypad press)",
+      "actual_stem_peak": 0.053009033203125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1355,
+      "sample": 1084000,
+      "physical_op": "original short abstract shimmer",
+      "actual_stem_peak": 0.070709228515625,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1395,
+      "sample": 1116000,
+      "physical_op": "original expanding-ray accent",
+      "actual_stem_peak": 0.098968505859375,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1451,
+      "sample": 1160800,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.296966552734375,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1457,
+      "sample": 1165600,
+      "physical_op": "original wood modal gavel",
+      "actual_stem_peak": 0.29364013671875,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1460,
+      "sample": 1168000,
+      "physical_op": "original physical hinge release",
+      "actual_stem_peak": 0.1470947265625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1499,
+      "sample": 1199200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.065887451171875,
+      "actual_first_detectable_sample_after_anchor": 2,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1505,
+      "sample": 1204000,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.07098388671875,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1512,
+      "sample": 1209600,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.07098388671875,
+      "actual_first_detectable_sample_after_anchor": 2,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1626,
+      "sample": 1300800,
+      "physical_op": "original brief source-edit comic reveal",
+      "actual_stem_peak": 0.067169189453125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1778,
+      "sample": 1422400,
+      "physical_op": "original physical hinge release",
+      "actual_stem_peak": 0.114288330078125,
+      "actual_first_detectable_sample_after_anchor": 28,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1784,
+      "sample": 1427200,
+      "physical_op": "original short airy source movement",
+      "actual_stem_peak": 0.114288330078125,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1807,
+      "sample": 1445600,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.06512451171875,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1813,
+      "sample": 1450400,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.06512451171875,
+      "actual_first_detectable_sample_after_anchor": 3,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1819,
+      "sample": 1455200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.061431884765625,
+      "actual_first_detectable_sample_after_anchor": 5,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1826,
+      "sample": 1460800,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.066650390625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1833,
+      "sample": 1466400,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.066650390625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1851,
+      "sample": 1480800,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.070098876953125,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1859,
+      "sample": 1487200,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.070098876953125,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1867,
+      "sample": 1493600,
+      "physical_op": "original synthesized real-world-like wood step",
+      "actual_stem_peak": 0.069976806640625,
+      "actual_first_detectable_sample_after_anchor": 0,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 1951,
+      "sample": 1560800,
+      "physical_op": "original paper rustle",
+      "actual_stem_peak": 0.070709228515625,
+      "actual_first_detectable_sample_after_anchor": 39,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2035,
+      "sample": 1628000,
+      "physical_op": "original paper rustle",
+      "actual_stem_peak": 0.0919189453125,
+      "actual_first_detectable_sample_after_anchor": 39,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2044,
+      "sample": 1635200,
+      "physical_op": "original paper rustle",
+      "actual_stem_peak": 0.091888427734375,
+      "actual_first_detectable_sample_after_anchor": 37,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2126,
+      "sample": 1700800,
+      "physical_op": "original shiny scalp cue",
+      "actual_stem_peak": 0.12725830078125,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2177,
+      "sample": 1741600,
+      "physical_op": "original extremely gentle makeup rustle",
+      "actual_stem_peak": 0.03887939453125,
+      "actual_first_detectable_sample_after_anchor": 27,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2217,
+      "sample": 1773600,
+      "physical_op": "original extremely gentle makeup rustle",
+      "actual_stem_peak": 0.03887939453125,
+      "actual_first_detectable_sample_after_anchor": 30,
+      "valid_signal": true
+    },
+    {
+      "source_native_f": 2256,
+      "sample": 1804800,
+      "physical_op": "original neutral optical-impact cue, not realistic attack sound",
+      "actual_stem_peak": 0.183837890625,
+      "actual_first_detectable_sample_after_anchor": 1,
+      "valid_signal": true
+    }
+  ],
+  "source_music": "original procedural composition/no protected sample, no voice/real-recorded laugh available",
+  "flat_note": "actual listening not available; no final audio claim"
+}

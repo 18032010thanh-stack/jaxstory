@@ -1,0 +1,558 @@
+{
+  "status": "original synthesized audio draft; actual perceptual hearing unavailable, not approved final",
+  "generated_original_score": "independently authored 146 BPM algorithmic modern phonk-style; no sampled/protected music, no recognizable protected hook or work, no external soundtrack",
+  "generated_original_foley": "modal wood/steps, filtered noise paper/splash, original neutral stylized cues; locally authorized real source SFX unavailable, actual recorded speech/laughter omitted",
+  "sample_rate": 48000,
+  "channels": 2,
+  "exact_native_duration": 37.8,
+  "applied_action_cues": [
+    {
+      "f": 60,
+      "time_s": 1.0,
+      "sample": 48000,
+      "kind": "original short airy source movement",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 130,
+      "gain": 0.13
+    },
+    {
+      "f": 66,
+      "time_s": 1.1,
+      "sample": 52800,
+      "kind": "original soft sip",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.15
+    },
+    {
+      "f": 79,
+      "time_s": 1.3166666666666667,
+      "sample": 63200,
+      "kind": "original short splash",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 210,
+      "gain": 0.29
+    },
+    {
+      "f": 150,
+      "time_s": 2.5,
+      "sample": 120000,
+      "kind": "original short chair creak",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 200,
+      "gain": 0.08
+    },
+    {
+      "f": 206,
+      "time_s": 3.433333333333333,
+      "sample": 164800,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 217,
+      "time_s": 3.6166666666666667,
+      "sample": 173600,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 243,
+      "time_s": 4.05,
+      "sample": 194400,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09249436928480284
+    },
+    {
+      "f": 249,
+      "time_s": 4.15,
+      "sample": 199200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.07464850484808229
+    },
+    {
+      "f": 383,
+      "time_s": 6.383333333333334,
+      "sample": 306400,
+      "kind": "one source-insert clock tick",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 75,
+      "gain": 0.075
+    },
+    {
+      "f": 426,
+      "time_s": 7.1,
+      "sample": 340800,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 435,
+      "time_s": 7.25,
+      "sample": 348000,
+      "kind": "original physical hinge release",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 160,
+      "gain": 0.15
+    },
+    {
+      "f": 445,
+      "time_s": 7.416666666666667,
+      "sample": 356000,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.10206107405960183
+    },
+    {
+      "f": 447,
+      "time_s": 7.45,
+      "sample": 357600,
+      "kind": "original short airy source movement",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 130,
+      "gain": 0.13
+    },
+    {
+      "f": 455,
+      "time_s": 7.583333333333333,
+      "sample": 364000,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09457761353920094
+    },
+    {
+      "f": 457,
+      "time_s": 7.616666666666666,
+      "sample": 365600,
+      "kind": "original light wood panel closure",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.17
+    },
+    {
+      "f": 468,
+      "time_s": 7.8,
+      "sample": 374400,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09811696180772886
+    },
+    {
+      "f": 476,
+      "time_s": 7.933333333333334,
+      "sample": 380800,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.10097204830770251
+    },
+    {
+      "f": 735,
+      "time_s": 12.25,
+      "sample": 588000,
+      "kind": "original physical hinge release",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 160,
+      "gain": 0.15
+    },
+    {
+      "f": 756,
+      "time_s": 12.6,
+      "sample": 604800,
+      "kind": "original light wood panel closure",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.17
+    },
+    {
+      "f": 771,
+      "time_s": 12.85,
+      "sample": 616800,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09479994752844598
+    },
+    {
+      "f": 779,
+      "time_s": 12.983333333333333,
+      "sample": 623200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.07896062017637968
+    },
+    {
+      "f": 787,
+      "time_s": 13.116666666666667,
+      "sample": 629600,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08602522668540798
+    },
+    {
+      "f": 863,
+      "time_s": 14.383333333333333,
+      "sample": 690400,
+      "kind": "original paper rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 140,
+      "gain": 0.1
+    },
+    {
+      "f": 906,
+      "time_s": 15.1,
+      "sample": 724800,
+      "kind": "original soft photo cue",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 75,
+      "gain": 0.1
+    },
+    {
+      "f": 943,
+      "time_s": 15.716666666666667,
+      "sample": 754400,
+      "kind": "original tiny comic click",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 75,
+      "gain": 0.075
+    },
+    {
+      "f": 1055,
+      "time_s": 17.583333333333332,
+      "sample": 844000,
+      "kind": "original simple comic hit",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 110,
+      "gain": 0.14
+    },
+    {
+      "f": 1123,
+      "time_s": 18.716666666666665,
+      "sample": 898400,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 1131,
+      "time_s": 18.85,
+      "sample": 904800,
+      "kind": "original physical hinge release",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 160,
+      "gain": 0.15
+    },
+    {
+      "f": 1138,
+      "time_s": 18.966666666666665,
+      "sample": 910400,
+      "kind": "original light wood panel closure",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.17
+    },
+    {
+      "f": 1168,
+      "time_s": 19.466666666666665,
+      "sample": 934400,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08307575139663419
+    },
+    {
+      "f": 1179,
+      "time_s": 19.65,
+      "sample": 943200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08922059370041234
+    },
+    {
+      "f": 1288,
+      "time_s": 21.466666666666665,
+      "sample": 1030400,
+      "kind": "original small prop handling cue (no fake keypad press)",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 75,
+      "gain": 0.075
+    },
+    {
+      "f": 1355,
+      "time_s": 22.583333333333332,
+      "sample": 1084000,
+      "kind": "original short abstract shimmer",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 230,
+      "gain": 0.1
+    },
+    {
+      "f": 1395,
+      "time_s": 23.25,
+      "sample": 1116000,
+      "kind": "original expanding-ray accent",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 270,
+      "gain": 0.14
+    },
+    {
+      "f": 1451,
+      "time_s": 24.183333333333334,
+      "sample": 1160800,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 1457,
+      "time_s": 24.283333333333335,
+      "sample": 1165600,
+      "kind": "original wood modal gavel",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 220,
+      "gain": 0.42
+    },
+    {
+      "f": 1460,
+      "time_s": 24.333333333333332,
+      "sample": 1168000,
+      "kind": "original physical hinge release",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 160,
+      "gain": 0.15
+    },
+    {
+      "f": 1499,
+      "time_s": 24.983333333333334,
+      "sample": 1199200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09028311704595703
+    },
+    {
+      "f": 1505,
+      "time_s": 25.083333333333332,
+      "sample": 1204000,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.07622031191979207
+    },
+    {
+      "f": 1512,
+      "time_s": 25.2,
+      "sample": 1209600,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09873272141169613
+    },
+    {
+      "f": 1626,
+      "time_s": 27.1,
+      "sample": 1300800,
+      "kind": "original brief source-edit comic reveal",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 110,
+      "gain": 0.095
+    },
+    {
+      "f": 1778,
+      "time_s": 29.633333333333333,
+      "sample": 1422400,
+      "kind": "original physical hinge release",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 160,
+      "gain": 0.15
+    },
+    {
+      "f": 1784,
+      "time_s": 29.733333333333334,
+      "sample": 1427200,
+      "kind": "original short airy source movement",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 130,
+      "gain": 0.13
+    },
+    {
+      "f": 1807,
+      "time_s": 30.116666666666667,
+      "sample": 1445600,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.07330459071664906
+    },
+    {
+      "f": 1813,
+      "time_s": 30.216666666666665,
+      "sample": 1450400,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09078162098337489
+    },
+    {
+      "f": 1819,
+      "time_s": 30.316666666666666,
+      "sample": 1455200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08868272883970973
+    },
+    {
+      "f": 1826,
+      "time_s": 30.433333333333334,
+      "sample": 1460800,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08127396082225835
+    },
+    {
+      "f": 1833,
+      "time_s": 30.55,
+      "sample": 1466400,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09009622703386862
+    },
+    {
+      "f": 1851,
+      "time_s": 30.85,
+      "sample": 1480800,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.08601304346399109
+    },
+    {
+      "f": 1859,
+      "time_s": 30.983333333333334,
+      "sample": 1487200,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09213679887224677
+    },
+    {
+      "f": 1867,
+      "time_s": 31.116666666666667,
+      "sample": 1493600,
+      "kind": "original synthesized real-world-like wood step",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 170,
+      "gain": 0.09498392248806237
+    },
+    {
+      "f": 1951,
+      "time_s": 32.516666666666666,
+      "sample": 1560800,
+      "kind": "original paper rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 140,
+      "gain": 0.1
+    },
+    {
+      "f": 2035,
+      "time_s": 33.916666666666664,
+      "sample": 1628000,
+      "kind": "original paper rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 140,
+      "gain": 0.13
+    },
+    {
+      "f": 2044,
+      "time_s": 34.06666666666667,
+      "sample": 1635200,
+      "kind": "original paper rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 140,
+      "gain": 0.13
+    },
+    {
+      "f": 2126,
+      "time_s": 35.43333333333333,
+      "sample": 1700800,
+      "kind": "original shiny scalp cue",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 270,
+      "gain": 0.18
+    },
+    {
+      "f": 2177,
+      "time_s": 36.28333333333333,
+      "sample": 1741600,
+      "kind": "original extremely gentle makeup rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 80,
+      "gain": 0.055
+    },
+    {
+      "f": 2217,
+      "time_s": 36.95,
+      "sample": 1773600,
+      "kind": "original extremely gentle makeup rustle",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 80,
+      "gain": 0.055
+    },
+    {
+      "f": 2256,
+      "time_s": 37.6,
+      "sample": 1804800,
+      "kind": "original neutral optical-impact cue, not realistic attack sound",
+      "source": "original procedural synthesis/no samples",
+      "duration_ms": 200,
+      "gain": 0.26
+    }
+  ],
+  "music": {
+    "peak": 0.21277952194213867,
+    "peak_dBFS": -13.441403423730991,
+    "RMS_dBFS": -27.780261566586645,
+    "samples": 1814400,
+    "duration": 37.8,
+    "clipped": 0
+  },
+  "foley": {
+    "peak": 0.29698485136032104,
+    "peak_dBFS": -10.545314053279222,
+    "RMS_dBFS": -36.758730388051674,
+    "samples": 1814400,
+    "duration": 37.8,
+    "clipped": 0
+  },
+  "mix": {
+    "peak": 0.3081086575984955,
+    "peak_dBFS": -10.22592196391585,
+    "RMS_dBFS": -27.249180909510372,
+    "samples": 1814400,
+    "duration": 37.8,
+    "clipped": 0
+  },
+  "audio_source": "original code synthesis, no copyrighted source samples or external track",
+  "voice": "none; visible captions carry story, no reference narrator cloned"
+}

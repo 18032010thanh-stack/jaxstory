@@ -1,0 +1,60 @@
+{
+  "status": "public-safe original audio draft, no raw reference recordings/caption transcription, no private paths",
+  "files": [
+    {
+      "file": "PD_original_action_Foley_stem.wav",
+      "bytes": 7257644,
+      "sha256": "daf1532b7afbf71f0c4a5f7b363da925529688da56070321dd8e5250a7acb58c"
+    },
+    {
+      "file": "PD_original_phonk_score_stem.wav",
+      "bytes": 7257644,
+      "sha256": "548186581927f4519cd7c534860853540277bc7e781c658060e2400d1770a8fc"
+    },
+    {
+      "file": "PD_original_picture_sync_master.wav",
+      "bytes": 7257678,
+      "sha256": "2c366861cea312a4d142b7f65e7d3ba2160517d42d7c6eaebc1d08463e55016a"
+    },
+    {
+      "file": "PD_original_picture_sync_mix.wav",
+      "bytes": 7257644,
+      "sha256": "31bc851de3aec26683deb26723096440c25ee16523d1658d9a2a16720b175b87"
+    },
+    {
+      "file": "PICK_DAD_AUDIO_CUE_MAP.json",
+      "bytes": 29447,
+      "sha256": "2c739f5811a1daf52c0e472468790b76d102786482efb31d95993d55ceca1473"
+    },
+    {
+      "file": "README.md",
+      "bytes": 2079,
+      "sha256": "dc0b727ec7306593d465c3924ab51f978bd68f542848ae1f4138d9f10ab213bc"
+    },
+    {
+      "file": "REPRODUCIBILITY.json",
+      "bytes": 1530,
+      "sha256": "81db878b2afd7a9a99e34a52fe3e6303e6d044e3dffd4ce63acbcd1b4380e093"
+    },
+    {
+      "file": "audio_master_signal_QA.json",
+      "bytes": 15616,
+      "sha256": "2b94b42225d2dd2aae95fa3423315e552fa764baf78f145c02395eff0e494a70"
+    },
+    {
+      "file": "audio_original_manifest.json",
+      "bytes": 15789,
+      "sha256": "cbc5b1ecc2b18ab3bc3acb2919c7349637f6f099bd86a295d41902ecf6ef0f65"
+    },
+    {
+      "file": "create_pick_dad_score_foley.py",
+      "bytes": 13702,
+      "sha256": "ca67a5a6b6da123faa84bf984c569b3721baf9bdf8fb5cdbe34371f7b5e3f6e0"
+    },
+    {
+      "file": "master_original_mix.sh",
+      "bytes": 385,
+      "sha256": "1d4be12691fbea1dbacf6fbd6aa014ee9a5de3fd785f5b2778bba75c424193e4"
+    }
+  ]
+}
