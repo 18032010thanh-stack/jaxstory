@@ -1,7 +1,7 @@
 {
   "approved_through": "EP08 V2 (EP07 V2 studio review only)",
   "next_episode": "EP09",
-  "review_cut": "EP09 V2",
+  "review_cut": "EP09 V3",
   "story_source": "Original stories from EP05 onward. Start with a premise and a motivated conflict. No reference upload required.",
   "language": "en",
   "profile": {
@@ -87,7 +87,8 @@
     "EP15": "The Visible Assistant V1",
     "EP16": "Off Hand V1",
     "EP08V2": "He's My Dad V2",
-    "EP09V2": "I Came to See You V2"
+    "EP09V2": "I Came to See You V2",
+    "EP09V3": "I Came to See You V3"
   },
   "owner_selection": {
     "EP05": {
@@ -140,6 +141,7 @@
     "EP15 V1",
     "EP16 V1"
   ],
-  "next_action": "Await owner review of EP09 V2. Preserve rejected V1 records and the EP17–22 hold. No automatic continuation.",
-  "interaction": "Show the cue, eye line, reaction, reply and a changed action. Check normal-speed motion and contact. A whole-body tilt or a synchronized pose loop fails."
+  "next_action": "Await owner review of EP09 V3. Preserve rejected V1 records and the EP17–22 hold. No automatic continuation.",
+  "interaction": "Show the cue, eye line, reaction, reply and a changed action. Check normal-speed motion and contact. A whole-body tilt or a synchronized pose loop fails.",
+  "performance_review": "Use fixed-length limbs, plant feet and turn hips and shoulders with the gaze. Show both partners changing action. Choose camera movement for the story, including side and reverse views. Inspect real-time motion and check BUG_053, BUG_054 and BUG_055 on every new run."
 }

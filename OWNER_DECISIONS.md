@@ -6,7 +6,9 @@ These decisions supersede earlier batch notes. They do not start production.
 
 The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude those cuts from delivery, templates and automatic continuation. Keep EP17–22 on hold. The owner approved the finished EP08 V2. Preserve the delivered cut. The archive is complete. See the [review record](studio/history/ep08_v2/).
 
-The owner selected idea 2 for [EP09 V2 · I Came to See You](studio/history/ep09_v2/) and requested public GitHub delivery. The studio completed all five gates. Await owner review of the film. No next episode is authorized.
+The owner selected idea 2 for [EP09 V2 · I Came to See You](studio/history/ep09_v2/) and requested public GitHub delivery. The owner identified stretching arms, weak body turns, frontal cameras and insufficient acting in the film. Preserve V2 for diagnosis.
+
+The owner commissioned [EP09 V3](studio/history/ep09_v3/) with the same selected screenplay and public GitHub delivery. The five gates now check rigid limbs, reciprocal acting, turns, footwork and motivated changes of viewpoint. Keep the EP02 fall and EP03 camera work as references. Apply [BUG_053 through BUG_055](studio/history/incidents/README.md) to future productions. V3 passed studio review and awaits owner review. No next episode is authorized.
 
 ## Cut selection
 

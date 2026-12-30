@@ -1,0 +1,17 @@
+{
+  "category": "motions",
+  "source": "studio/episodes/ep09v3.py",
+  "entry": "rigid_greeting",
+  "episode": "EP09",
+  "version": 3,
+  "frames": [
+    405,
+    735,
+    784,
+    795,
+    798,
+    804
+  ],
+  "license": "Original JAX STUDIO geometry and motion",
+  "notes": "Fixed 0.79 + 0.79 shoulder to fist links. Use hello() with j, n or k. Set root spacing and orientation for contact. See elbow_points() and the full pose report. Supersedes elbow_hello for new projects."
+}
