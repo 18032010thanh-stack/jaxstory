@@ -1,11 +1,11 @@
-# Work status (2026-12-30, 21:55 ICT)
+# Work status (2026-12-30, 22:06 ICT)
 Only complete narrative scene gates are reported as passes. No full V1 episode, audio perception check or V2 is yet complete.
 
 | Team | Video | Source frames @60 | Internal full-scene status | Next / corrections |
 | --- | --- | ---: | --- | --- |
-| Agent 1 | Teacher | 2359 | Scenes 1–9 (2000 frames) independently passed; S9 R2 actual original seated hand raise and anxious contradiction | Scene 10 in production. |
+| Agent 1 | Teacher | 2359 | Scenes 1–10 (2154 frames) independently passed; S10 real source-linked chorus, puffs and all nine graded pages | Last scene 11 in production. |
 | Agent 2 | Slipper | 2759 | Scenes 1–6 (1936 frames) independently passed, S6 G actual sole near-tangent physical hits and completed award | Scene 7 original muscular Dad grounded gait, source home, provisional procedural specialty props if donor access unavailable. |
-| Agent 3 | Pick Dad | 2268 | Scenes 1–6 (1790 frames) independently passed; S6 confirmed original SON in fantasy red kit and separate AP5 coach, corrected source acting/camera | Final scene 7 in production. |
+| Agent 3 | Pick Dad | 2268 | All 7 scenes (2268 frames) independently passed; S07 R2 actual stock paper handoff and authored rising flash corrected | Complete silent episode assembly and independent gate in progress; final resolution and audio separately pending. |
 | Agent 4 | independent QA | n/a | Reviews entire scene, physical/support, visual and narrative checks | Voice old defect diagnosis only, no new Voice production assigned. |
 
 ## Latest owner decisions
