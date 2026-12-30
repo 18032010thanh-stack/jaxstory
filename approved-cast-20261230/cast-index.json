@@ -1,0 +1,813 @@
+{
+  "approval": "Owner approved cast appearances 2026-12-30; not animation or full video approval",
+  "base_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "sets": {
+    "Teacher-C6": {
+      "entries": [
+        {
+          "id": "TCH-LEAD",
+          "alias": "Lead",
+          "identity": "black zip distressed dress and pointed black fringe; branch Jax accessory recolored and cosmetically dressed",
+          "wardrobe": "black",
+          "scale": 0.91,
+          "hair": "jax",
+          "misc": 133,
+          "uv": [
+            1.0,
+            0.935,
+            -0.025
+          ],
+          "render_group": 1,
+          "left_to_right_position": 1
+        },
+        {
+          "id": "TCH-DAVIS",
+          "alias": "Davis",
+          "identity": "teacher brown side sweep, green V knit, red tie, khaki, wearable LED and black headset; local source-matched look",
+          "wardrobe": "davis",
+          "scale": 1.0,
+          "hair": "davis",
+          "misc": 1,
+          "uv": [
+            1.0,
+            0.955,
+            0.012
+          ],
+          "render_group": 1,
+          "left_to_right_position": 2
+        },
+        {
+          "id": "TCH-PRINCIPAL",
+          "alias": "Principal",
+          "identity": "local original-R6 bald adult with clear black rounded-corner spectacle frame, gray fibred mustache accessory and navy suit/tie",
+          "wardrobe": "principal",
+          "scale": 1.045,
+          "hair": null,
+          "misc": 44,
+          "render_group": 1,
+          "left_to_right_position": 3
+        },
+        {
+          "id": "TCH-ORANGE",
+          "alias": "Orange",
+          "identity": "long central part orange hair and blue jacket over stripe; local source-matched hair",
+          "wardrobe": "orange",
+          "scale": 0.87,
+          "hair": "orange",
+          "misc": 18,
+          "render_group": 1,
+          "left_to_right_position": 4
+        },
+        {
+          "id": "TCH-REDHEAD",
+          "alias": "Redhead",
+          "identity": "red spiky hair and pale four-leaf graphic on black shirt",
+          "wardrobe": "redhead",
+          "scale": 0.87,
+          "hair": "jax",
+          "misc": 18,
+          "render_group": 1,
+          "left_to_right_position": 5
+        },
+        {
+          "id": "TCH-STRIPE",
+          "alias": "Brunette",
+          "identity": "warm skin, long dark hair, mint/white-sleeve loose striped shirt and pink bottom",
+          "wardrobe": "brunette",
+          "scale": 0.86,
+          "hair": "brunette",
+          "misc": 102,
+          "render_group": 1,
+          "left_to_right_position": 6
+        },
+        {
+          "id": "TCH-BLAZER",
+          "alias": "LeftStudent",
+          "identity": "straight brown hairstyle on branch Theo donor geometry; gray blazer and dark skirt blocks with source red detail",
+          "wardrobe": "leftstudent",
+          "scale": 0.87,
+          "hair": "theo",
+          "misc": 102,
+          "render_group": 1,
+          "left_to_right_position": 7
+        },
+        {
+          "id": "TCH-SPORT",
+          "alias": "Sport",
+          "identity": "warm tan school pupil, dark cafe swept-up style distinct from Davis, red sports shirt with white piping and chest crest, dark shorts",
+          "wardrobe": "sport",
+          "scale": 0.95,
+          "hair": "davis",
+          "misc": 102,
+          "render_group": 2,
+          "left_to_right_position": 1
+        },
+        {
+          "id": "TCH-BLOND-DARK",
+          "alias": "BlondDark",
+          "identity": "gold-blond branch donor hair, dark green jacket with chest gold accent, warm tan trousers",
+          "wardrobe": "primary_dark",
+          "scale": 0.88,
+          "hair": "jax",
+          "misc": 25,
+          "render_group": 2,
+          "left_to_right_position": 2
+        },
+        {
+          "id": "TCH-BLOND-WHITE",
+          "alias": "BlondWhite",
+          "identity": "hay-blond crown, pale closed jacket and neutral trousers, matching rear row",
+          "wardrobe": "primary_white",
+          "scale": 0.88,
+          "hair": "jax",
+          "misc": 25,
+          "render_group": 2,
+          "left_to_right_position": 3
+        },
+        {
+          "id": "TCH-NERD",
+          "alias": "Nerd",
+          "identity": "bumpy black hair and signature N3RD white bib, black straps and sleeveless",
+          "wardrobe": "nerd",
+          "scale": 0.95,
+          "hair": "jax",
+          "misc": 18,
+          "render_group": 2,
+          "left_to_right_position": 4
+        },
+        {
+          "id": "TCH-CAT",
+          "alias": "CatBlack",
+          "identity": "side-swept long black fringe and small cat accessory above crown, black top and check cuffs, light lower face",
+          "wardrobe": "catblack",
+          "scale": 0.91,
+          "hair": "theo",
+          "misc": 98,
+          "render_group": 2,
+          "left_to_right_position": 5
+        },
+        {
+          "id": "TCH-PLAID",
+          "alias": "AuburnPlaid",
+          "identity": "short auburn hair, purple plaid shirt and mottled sleeve, light skin",
+          "wardrobe": "auburnplaid",
+          "scale": 0.9,
+          "hair": "jax",
+          "misc": 25,
+          "render_group": 2,
+          "left_to_right_position": 6
+        },
+        {
+          "id": "TCH-SKY",
+          "alias": "SkyBlue",
+          "identity": "short black coarse swept hair and sky-blue shirt, distinct brown-tan skin",
+          "wardrobe": "skyblue",
+          "scale": 0.9,
+          "hair": "jax",
+          "misc": 25,
+          "render_group": 2,
+          "left_to_right_position": 7
+        }
+      ],
+      "groups": [
+        [
+          "Lead",
+          "Davis",
+          "Principal",
+          "Orange",
+          "Redhead",
+          "Brunette",
+          "LeftStudent"
+        ],
+        [
+          "Sport",
+          "BlondDark",
+          "BlondWhite",
+          "Nerd",
+          "CatBlack",
+          "AuburnPlaid",
+          "SkyBlue"
+        ]
+      ]
+    },
+    "Slipper-E": {
+      "entries": [
+        {
+          "actor_id": "SL.CH.SON",
+          "role": "Lead son (name unverified) / same person in Mom mode",
+          "immutable": "Fixed dark shag silhouette, black distressed zip/pants, .92 actor scale/rest measurements, skin; use same actor ID after magic",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            },
+            "geometry_verified": "locked/SL01/rig_check.json"
+          },
+          "look_provenance": {
+            "donor_not_story_identity": "branch donor Jax, not a confirmed name for the Son",
+            "approved_branch_hair_donor": {
+              "assets/cast/jax/acc_14603381296.png": "3d279ca32556626d8e84256744eddcc764fa54e4ae19ea17477449fb03d9562d"
+            },
+            "authored_black_atlas_static_crown_variant": {
+              "shared_cast.py": "168c37b94e959e3516f3d75ad7fe52e2f1a8c06d7abd698b4a1d4d9921499777",
+              "opening_v1k.py": "24529950f5e04962163e9f0cb3017e6cb400562566e6e0e1b4c126a3ae5c2e29",
+              "fabric/black_arm.png": "62f541653e3939f830d932200b5c9194661964d9becd4c221c965f5b48ddd9a7",
+              "fabric/black_torso.png": "741e7b02da4b6f3b106024298b896eaabdfc3379a824c9f479e9e9e33b079406",
+              "fabric/black_legs.png": "5d79c6e7ac74562c936c9f9424ba3e07532467e5fdec640b510fe037dffc1e9f"
+            },
+            "mom_mode": "Not built. Exact story platinum bangs, black glasses and pearl necklace on same head, preserve black wardrobe"
+          },
+          "allowed_story_state_changes": [
+            {
+              "range": [
+                213,
+                225
+              ],
+              "action": "puffs conceal one board-approved accessory state switch (modes SON_BASE↔SON_MOM once, no torso/leg/scale swap)"
+            },
+            {
+              "near_frame": 2672,
+              "action": "puffs restore the exact SON_BASE hair materials/accessories; prior black outfit continues"
+            }
+          ],
+          "render_prefix": "SON"
+        },
+        {
+          "actor_id": "SL.CH.MOM_REAL",
+          "role": "Real mother (not transformed Jax)",
+          "immutable": "Fixed platinum straight bangs + chest locks, mint knit, white round collar, pale short legs/white socks/light shoes, .95 actor scale; distinct immutable ID",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            },
+            "geometry_verified": "locked/SL01/rig_check.json"
+          },
+          "look_provenance": {
+            "authored_platinum_hair_fixed_accessory_and_mint_atlas": {
+              "shared_cast.py": "168c37b94e959e3516f3d75ad7fe52e2f1a8c06d7abd698b4a1d4d9921499777",
+              "opening_v1k.py": "24529950f5e04962163e9f0cb3017e6cb400562566e6e0e1b4c126a3ae5c2e29",
+              "fabric/mint_arm.png": "055e7aa4af0b08dfe29809fa72236cc824192c2e41666a2492a6c456501fe25a",
+              "fabric/mint_torso.png": "622c27b1e2441c118ec2b3720ae851d76a70b884ad77bd7cd8c283afd1865d24",
+              "fabric/mint_legs.png": "b9f320026ca9d9c43321b23cea9dc20a3b64310dea8e3e769fbd3d744ee4ad4d"
+            },
+            "third_party_model": "not taken from video; geometry built as one audited cosmetic anchor",
+            "sunglasses": "not built"
+          },
+          "allowed_story_state_changes": [
+            {
+              "near_frame": 404,
+              "action": "put on blue sunglasses, fitted once to same head, retain spa then raised over eyes by return; no hair/composition switch"
+            }
+          ],
+          "render_prefix": "MOM_REAL"
+        },
+        {
+          "actor_id": "SL.CH.BROTHER",
+          "role": "Brother / sofa toothbrushing gag",
+          "immutable": "Short black curled silhouette, same black tee with dog-image back and understated front mark; dark trousers; same apparent proportions/skin",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No verified exact hair/shirt art asset staged; preserve shape and create dog-print own artwork only if permitted; no screenshot ripping"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "BROTHER"
+        },
+        {
+          "actor_id": "SL.CH.BULLY",
+          "role": "Red cap bully",
+          "immutable": "Backward red cap, black varsity golden piping, white untucked undershirt, dark blue boots, fixed skin and proportions",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No verified specific cap or varsity materials staged; exact source appearance data absent; shoes verify against already-held asset/license or search; no reuse rejected approximations"
+          },
+          "allowed_story_state_changes": [
+            {
+              "near_frame": 1267,
+              "action": "same cap detaches into keyed rigid prop, continuous physical trajectory; cap never replaced by different mesh"
+            }
+          ],
+          "render_prefix": "BULLY"
+        },
+        {
+          "actor_id": "SL.CH.PRINCIPAL",
+          "role": "Principal",
+          "immutable": "Bald head, distinct gray mustache, black glasses, dark suited limbs, white shirt and blue tie/lanyard PRINCIPAL. Same ID inside and chase exterior",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "Specific mesh/wardrobe not verified or built, choose only once after source guide"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "PRINCIPAL"
+        },
+        {
+          "actor_id": "SL.CH.STUDENT_RED",
+          "role": "Red shirt classroom student",
+          "immutable": "Warm brown skin, black shag, plain red shirt, dark-blue jeans, orange chair anchor, unique desk reaction afterward",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No scene asset configured. Do not reuse JAX actor instance or his wardrobe; match distinct head/costume."
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "STUDENT_RED"
+        },
+        {
+          "actor_id": "SL.CH.STUDENT_GRAY",
+          "role": "Gray shirt classroom student",
+          "immutable": "Long straight dark brown hair, gray-and-black parallel sleeve trim, navy pants, blue chair; eye/head tracking starts after other student",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No scene asset configured"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "STUDENT_GRAY"
+        },
+        {
+          "actor_id": "SL.CH.STUDENT_BLOND",
+          "role": "Blond classroom student",
+          "immutable": "Sandy-blond swept short hair, navy blue jacket, white front and green chair; unique gaze path",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "Use stock jax blond donor only if direct multi-angle proof; actor ID distinct and outfit not lead black"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "STUDENT_BLOND"
+        },
+        {
+          "actor_id": "SL.CH.STUDENT_WHITE",
+          "role": "White-and-blue top classroom student",
+          "immutable": "Long warm brown hair, pale blue-white top and light clothing, pink chair; unique gaze path",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No scene asset configured"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "STUDENT_WHITE"
+        },
+        {
+          "actor_id": "SL.CH.ROBBER_A",
+          "role": "Lead robber near door / street",
+          "immutable": "Dark ridged knit cap, striped jersey and same striped leg pair, caramel skin and cloth cash sack; unique rig instance",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "Specific clothes/hat not built; cash sack is own attached prop, may audit already-held licensed pouch before use"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "ROBBER_A"
+        },
+        {
+          "actor_id": "SL.CH.ROBBER_B",
+          "role": "Rear robber / street",
+          "immutable": "Second individual with dark ridged knit cap and stripe layout, independent grounding and reaction arc, never reuse lead robber instance; exact distinguishing markers across reverse cuts pending close native track",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "No configured scene asset"
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "ROBBER_B"
+        },
+        {
+          "actor_id": "SL.CH.OFFICER",
+          "role": "Officer gives medal",
+          "immutable": "Deep navy peaked cap, yellow trim, bright blue uniform top with gold shoulder patch, dark trousers and one stable handoff pose",
+          "rig_provenance": {
+            "family": "original stage rigid six R6 pivots, hierarchy, mesh vertex coordinates/order and topology, no skeletal scaling/animation",
+            "branch_assets": {
+              "scripts/stage.py": "e78470329cce8b2b99aa213b6205066245a7495e7c1ccbb93bbd8c3bcc2e999c",
+              "assets/cast/jax/avatar.json": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+              "lab/v2/face.py": "1cb2a086a9da5d540cb1b9e146ef863c13db8f50d03cb9471c13d791f8afa2b1"
+            }
+          },
+          "look_provenance": {
+            "source_match": "Unbuilt. No exact uniform donor verified."
+          },
+          "allowed_story_state_changes": [],
+          "render_prefix": "OFFICER"
+        },
+        {
+          "actor_id": "SL.CH.DAD_TANK",
+          "role": "Dad",
+          "immutable": "Original Dad-Tank mesh, armature, rest transforms and proportions EXACT; original Pal Hair silhouette, fixed burnt-orange torso, paler arms, black legs. No new Dad or retargeted volume.",
+          "rig_provenance": {
+            "branch_files": {
+              "lab/Dad-Tank-V2.blend": "185881115e4cac44fa2794e9909e5bda55c524f5e305a97e29e34d4876a322b4",
+              "assets/cast/dad/acc_63690008.png": "a11b20985d20b156348ed6a86edeabca7e1d65f1951044e36867833b2852921c",
+              "assets/cast/dad/avatar.json": "5069e859d0df32685b2e3e6315d58f28dc56c5de23b7b45af9ef21a97db6d104"
+            },
+            "geometry_verified": "original Dad rest hash unchanged while loading the staged opening; later acting is not built"
+          },
+          "look_provenance": {
+            "original_asset_verified": "lab/Dad-Tank-V2.blend exact pin",
+            "allowed_persisted_look": "single non-destructive tint from original Pal Hair texture and orange torso look matched to source; no wrist or mesh edits"
+          },
+          "allowed_story_state_changes": [
+            {
+              "near_frame": 2248,
+              "action": "impact comic effect overlays head only; models proportions remain original"
+            },
+            {
+              "near_frame": 2365,
+              "action": "same pair of dark shoes removed to designated floor positions, white socks remain on actor; no leg scale"
+            }
+          ],
+          "render_prefix": "DAD_TANK"
+        }
+      ],
+      "variants": {
+        "SON_MOM": "Same SL.CH.SON; retains body and outfit, adds platinum hair/glasses/pearls",
+        "MOM_SUNGLASSES": "Same SL.CH.MOM_REAL, glasses state only"
+      }
+    },
+    "Pick-Dad-D": {
+      "entries": [
+        {
+          "id": "PD_MOM",
+          "role": "Mom",
+          "rig_sha256": "d1db9554eb57d617a1f99202b4b8aafbc143e52b86aa598a4876240931f6161f",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "platinum blunt/straight fringe with longer side locks, pale mint knit/white Peter Pan blouse, cream layer and socks with cyan outsole",
+          "images": [
+            "Pick-Dad-D/PD_MOM_B.jpg",
+            "Pick-Dad-D/PD_MOM_F.jpg",
+            "Pick-Dad-D/PD_MOM_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_SON_JUDGE",
+          "role": "Lead",
+          "rig_sha256": "39a984509d2e5c3dd0d738ad3d4e2eae15666dcf8effec9a0e3abb88f5550bdc",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "black parted shag, pale warm head, distressed matte zip with slim silver zipper; straw/carton or gavel are shots' props, never part of face",
+          "images": [
+            "Pick-Dad-D/PD_SON_JUDGE_B.jpg",
+            "Pick-Dad-D/PD_SON_JUDGE_F.jpg",
+            "Pick-Dad-D/PD_SON_JUDGE_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP01",
+          "role": "Applicant 1",
+          "rig_sha256": "7b73b47f9a5010bb76839bbc31f3c703224f61334fd349c2182b49657de94ac8",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "amber/medium tan skin, layered dark chestnut brown quiff, white athletic band beneath front fringe, dark crimson zip and trousers with white stripes, white shoes, bib 1",
+          "images": [
+            "Pick-Dad-D/PD_AP01_B.jpg",
+            "Pick-Dad-D/PD_AP01_F.jpg",
+            "Pick-Dad-D/PD_AP01_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP02",
+          "role": "Applicant 2",
+          "rig_sha256": "9135e90482bfa0167257632d7e7bc5d1d309bad62d38b4dd97927ab0651fabd3",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "lemon swept hair, pale head, black short-sleeved warm furry paw-print tee, distressed dark denim, low silver chains and belt, black shoes; bib 2",
+          "images": [
+            "Pick-Dad-D/PD_AP02_B.jpg",
+            "Pick-Dad-D/PD_AP02_F.jpg",
+            "Pick-Dad-D/PD_AP02_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP03",
+          "role": "Applicant 3",
+          "rig_sha256": "ba254b39dfe84ce82d4f29acbdb0b67b2b946c62081005c5a2dfdb18c488940a",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "bright windswept orange hair, white band, crossed cheek bandage, red-black plaid open shirt over black tee, washed light ripped denim, brown shoes; bib 3",
+          "images": [
+            "Pick-Dad-D/PD_AP03_B.jpg",
+            "Pick-Dad-D/PD_AP03_F.jpg",
+            "Pick-Dad-D/PD_AP03_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP04",
+          "role": "Applicant 4",
+          "rig_sha256": "0adba9e13492f50f36fb479c103f64b7dd1f02a5cca41fe1a3828c694efc69e8",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "ash-white swept hair, cyan segmented luminous horizontal visor, dark navy gray-green geometric suit and segmented knee armor, bib 4, no Nokia in permanent rig",
+          "images": [
+            "Pick-Dad-D/PD_AP04_B.jpg",
+            "Pick-Dad-D/PD_AP04_F.jpg",
+            "Pick-Dad-D/PD_AP04_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP05",
+          "role": "Applicant 5",
+          "rig_sha256": "3bb81aaa59f1a26ced58526a3702a0d54c28fdf867358788ccedd1eef721b419",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "ordinary canonical stock R6 (not Family Dad), medium messy black hair, pale cyan polo/white sash, black neck lanyard/whistle, charcoal trousers/white shoes, bib 5",
+          "images": [
+            "Pick-Dad-D/PD_AP05_B.jpg",
+            "Pick-Dad-D/PD_AP05_F.jpg",
+            "Pick-Dad-D/PD_AP05_FOOTBALL_B.jpg",
+            "Pick-Dad-D/PD_AP05_FOOTBALL_F.jpg",
+            "Pick-Dad-D/PD_AP05_FOOTBALL_S.jpg",
+            "Pick-Dad-D/PD_AP05_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP05_FOOTBALL",
+          "role": "Applicant 5 Game",
+          "rig_sha256": "4afb59015391347a6f6cfce93f4231ab2d657ce80f4112f6586a2376a4b23c5d",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "same ordinary original R6 and black hair; explicitly shown red football shirt and black shorts, pale socks and white shoes",
+          "images": [
+            "Pick-Dad-D/PD_AP05_FOOTBALL_B.jpg",
+            "Pick-Dad-D/PD_AP05_FOOTBALL_F.jpg",
+            "Pick-Dad-D/PD_AP05_FOOTBALL_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_AP06",
+          "role": "Applicant 6",
+          "rig_sha256": "b03f95a7251dffeef25400bf1eec2d9eec6b9648c47370a5330c62d813e8af10",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "pale bald head, rectangular clear black frames, gray squared moustache, deep gray jacket, white collar/blue tie, charcoals, bib 6",
+          "images": [
+            "Pick-Dad-D/PD_AP06_B.jpg",
+            "Pick-Dad-D/PD_AP06_F.jpg",
+            "Pick-Dad-D/PD_AP06_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_CLASSROOM_WOMAN",
+          "role": "Classroom Teacher",
+          "rig_sha256": "17cc32b8e42fd627ee8ae016c4e31c2ce145f9fc416cf6527206c77dcab88625",
+          "scale_fixed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "look": "auburn polished high bun with swept front tendrils, thin black lenses, red satin waistcoat/bow tie, pale gray short sleeves, cream socks and dark brown shoes",
+          "images": [
+            "Pick-Dad-D/PD_CLASSROOM_WOMAN_B.jpg",
+            "Pick-Dad-D/PD_CLASSROOM_WOMAN_F.jpg",
+            "Pick-Dad-D/PD_CLASSROOM_WOMAN_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_FAMILY_DAD_RESERVED",
+          "role": "DAD | R6",
+          "rig_sha256": "01b12952ed9c38b85489a794fb3b3275bf426e0a0bdc5d965274058e348cb583",
+          "scale_fixed": [
+            1.3899999856948853,
+            1.3899999856948853,
+            1.3899999856948853
+          ],
+          "look": "original pinned lab/Dad-Tank-V2.blend (whole original armature); held ready only for actual family Dad, not a for-sure on-screen Pick Dad applicant and not source runner",
+          "images": [
+            "Pick-Dad-D/PD_FAMILY_DAD_RESERVED_B.jpg",
+            "Pick-Dad-D/PD_FAMILY_DAD_RESERVED_F.jpg",
+            "Pick-Dad-D/PD_FAMILY_DAD_RESERVED_S.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_01",
+          "role": "Brother 01",
+          "rig_sha256": "b41d05f6519d8e48b1a725a179222c797b4337ddb82ef66c29f8537bf93906f4",
+          "scale_fixed": [
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_01_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_02",
+          "role": "Brother 02",
+          "rig_sha256": "14ba1931dbbb7cdf9265d8f7c55da077038819369d2381b41b4063ce01fa82dd",
+          "scale_fixed": [
+            0.7400000095367432,
+            0.7400000095367432,
+            0.7400000095367432
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_02_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_03",
+          "role": "Brother 03",
+          "rig_sha256": "f012b6cac923cdd892c434f5d61e0aed4be805af15c6045d68ffbbeca0e9060d",
+          "scale_fixed": [
+            0.6800000071525574,
+            0.6800000071525574,
+            0.6800000071525574
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_03_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_04",
+          "role": "Brother 04",
+          "rig_sha256": "14a31269e6f7f003d45442d55bcb49181708381b685c8ef50a12f6628eee9f41",
+          "scale_fixed": [
+            0.7599999904632568,
+            0.7599999904632568,
+            0.7599999904632568
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_04_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_05",
+          "role": "Brother 05",
+          "rig_sha256": "59e251575abab320ea7f8c82d004be1698c98def44ef0e14a9dd6a8ea3d27cf4",
+          "scale_fixed": [
+            0.7200000286102295,
+            0.7200000286102295,
+            0.7200000286102295
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_05_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_06",
+          "role": "Brother 06",
+          "rig_sha256": "3fc40acb50e6ef7810178b110cf1c93fbc655dacb995616fb9f4ee44a04cc0f3",
+          "scale_fixed": [
+            0.6700000166893005,
+            0.6700000166893005,
+            0.6700000166893005
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_06_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_07",
+          "role": "Brother 07",
+          "rig_sha256": "02bddff955efdfb9ef65611e23d9807291b94f173df6f3e6f606cab94dac4294",
+          "scale_fixed": [
+            0.7400000095367432,
+            0.7400000095367432,
+            0.7400000095367432
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_07_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_08",
+          "role": "Brother 08",
+          "rig_sha256": "b06321f522e2661b33c817a4f03e36d64cd76589fa1ac6b90b7f9f0351e6a682",
+          "scale_fixed": [
+            0.6899999976158142,
+            0.6899999976158142,
+            0.6899999976158142
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_08_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_09",
+          "role": "Brother 09",
+          "rig_sha256": "df28aa879e7042538e7c285eaad86b6d62ed5c32d2f552b205cf20542303030d",
+          "scale_fixed": [
+            0.7699999809265137,
+            0.7699999809265137,
+            0.7699999809265137
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_09_F.jpg"
+          ]
+        },
+        {
+          "id": "PD_BRO_10",
+          "role": "Brother 10",
+          "rig_sha256": "ae4efa1ea5c0899a12cb29c915777fc1e95fd55678146a91a4169564fcaac945",
+          "scale_fixed": [
+            0.7200000286102295,
+            0.7200000286102295,
+            0.7200000286102295
+          ],
+          "look": "Distinct football brother; only front view evidenced",
+          "images": [
+            "Pick-Dad-D/PD_BRO_10_F.jpg"
+          ]
+        }
+      ],
+      "notes": "PD_SON_JUDGE is the son and judge, not Dad. PD_AP05 is applicant five, not muscular Dad. PD_AP05_FOOTBALL is a costume state of the same actor. PD_FAMILY_DAD_RESERVED is the original muscular Dad rig reserved for later actual Dad stories, not present in Pick Dad."
+    }
+  }
+}
