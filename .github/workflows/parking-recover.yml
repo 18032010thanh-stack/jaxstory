@@ -1,0 +1,121 @@
+name: Parking | recover only missing native sections
+on:
+  push:
+    branches: ['episode/parking-v1-v2-20261231']
+    paths: ['episodes/parking/RECOVER_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.go.outputs.matrix }}
+      do_repair: ${{ steps.go.outputs.do_repair }}
+      join: ${{ steps.go.outputs.join }}
+      source: ${{ steps.go.outputs.source }}
+      mode: ${{ steps.go.outputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: controller
+          sparse-checkout: episodes/parking
+      - id: go
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/episodes/parking/recovery_ctl.py plan
+  replacement:
+    needs: plan
+    if: needs.plan.outputs.do_repair == '1'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 290
+    name: recover - ${{ matrix.v }} - ${{ matrix.id }}
+    env:
+      EP_TASK: ${{ toJSON(matrix) }}
+      JAX_THREADS: '4'
+      JAX_DENOISE: '1'
+      JAX_SPP: ${{ matrix.spp }}
+      JAX_W: ${{ matrix.w }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '4'
+      PICTURE_SHA: ${{ needs.plan.outputs.source }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: controller
+          sparse-checkout: episodes/parking
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: picture-source
+          ref: ${{ needs.plan.outputs.source }}
+          sparse-checkout: |
+            scripts
+            assets/cast
+            handoff/face
+            episodes/parking
+      - name: Same official Blender, approved mirror failover and checksum
+        run: bash controller/episodes/parking/blender_install.sh
+      - name: Restore canonical resources and build frozen picture revision
+        working-directory: picture-source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PICTURE_SHA"
+          python3 episodes/parking/hydrate_resources.py
+          ROOT="$RUNNER_TEMP/parking"
+          blender -b --disable-autoexec -t 4 --python-exit-code 73 -P episodes/parking/build_native.py -- "${{ matrix.v }}" "$ROOT/episode.blend" "$ROOT/common" "$ROOT/props"
+      - name: Render missing range using original source only
+        working-directory: picture-source
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$PICTURE_SHA" blender -b "$RUNNER_TEMP/parking/episode.blend" --disable-autoexec -t 4 --python-exit-code 74 -P episodes/parking/worker_render.py >/tmp/parking-blender.log 2>&1 || { tail -100 /tmp/parking-blender.log; exit 1; }
+          tail -10 /tmp/parking-blender.log
+      - name: Bind original picture recipe and actual repair run to receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 controller/episodes/parking/recovery_ctl.py provenance
+          cd picture-source && python3 episodes/parking/job.py package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pk-${{ matrix.mode }}-${{ matrix.v }}-${{ matrix.id }}
+          path: picture-source/delivery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 4
+  seal:
+    needs: [plan,replacement]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.join == '1' && (needs.replacement.result == 'success' || needs.replacement.result == 'skipped')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: controller
+          sparse-checkout: episodes/parking
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: picture-source
+          ref: ${{ needs.plan.outputs.source }}
+          sparse-checkout: episodes/parking
+      - name: Match all original and repaired sections; concatenate verified coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
+          python3 -m venv "$RUNNER_TEMP/check"; "$RUNNER_TEMP/check/bin/pip" -q install Pillow==11.3.0
+          "$RUNNER_TEMP/check/bin/python" controller/episodes/parking/recovery_ctl.py assemble
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-${{ needs.plan.outputs.mode }}-picture-masters
+          path: movies/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
