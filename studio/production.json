@@ -4311,6 +4311,32 @@
           "step": "prepare",
           "previous": "35461f59f85a00da650252900888b0dec11484965859224359c2dc3bb2d97562",
           "seal": "a3499bea7c5ea80b4e72cafa0380c1660b352ec60f0490debe4a33aa51d0489c"
+        },
+        {
+          "picture": "5b30b6421ab4704427deff0282dd235f7eda6efaa37210556a34883346030e65",
+          "runs": [
+            52734768804
+          ],
+          "shots": [
+            "groove",
+            "planet",
+            "release",
+            "test",
+            "wave",
+            "windup",
+            "wobble"
+          ],
+          "notes": "BUG_040 The sign and a moving pair establish freeze dance as Jax walks into the host position. BUG_048 After Jax cracks up Ziggy lowers the same shoe, then Mimi tries the kick on her own beat. BUG_050 A close eyebrow raise leads into Ziggy holding a much smaller kick. The first release resets the game before the second larger effect. BUG_053 The shoulder and elbow move together through the balance correction. The lifted shoe stays clear of the forearm and the supporting foot stays planted. BUG_054 Jax looks toward the dancer before turning his chest. He checks the shoe after the return, tries to stifle a laugh and loses it. BUG_055 The reverse climbs over Jax as the wave passes through successive rows. Back on stage the angle cuts close enough to see the same foot wobble.",
+          "acting": {
+            "samples": 87,
+            "turn": 59.0,
+            "camera_arc": 179.76,
+            "mutual": 15,
+            "max_error": 4e-07
+          },
+          "step": "preview",
+          "previous": "3e1a1d748e24213aef4f01d69737c062b118384d14b587623d591e8f994ba499",
+          "seal": "523bcb7e4ec901b01087a328b7a9b1dcb9b7f3e64549d5cb7bc45cc144a9ce0b"
         }
       ],
       "revision_of": "ep10v2",
