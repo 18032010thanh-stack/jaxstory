@@ -4073,6 +4073,33 @@
           "step": "prepare",
           "previous": "474ccdd469f64e37c2be396e6274a6c96a2da8c0b1bd3f7429e97de02f8f5bca",
           "seal": "90be2c46c9d030b2eb5faa4a045b3f173d176417807f19b61ad0fad4027c12e0"
+        },
+        {
+          "picture": "3b6be4bfcacabe4ef1b041688a8c192df413b3cf57caee3e25e909dce7420e88",
+          "runs": [
+            52733168958
+          ],
+          "shots": [
+            "after_you",
+            "arrival",
+            "bell",
+            "coronation",
+            "pride",
+            "procession",
+            "salute",
+            "threshold"
+          ],
+          "notes": "BUG_040 Jax walks between the desks under the Grade 6 sign. Theo moves aside and Jax checks over his shoulder before accepting. BUG_048 The low push follows the blue hoodie across the bright cut. The reverse looks over the crown down the red aisle. BUG_050 The classroom returns on the same face without the crown. He looks back to Theo, ducks and runs. BUG_053 Theo starts the invitation first, the two children behind him give space on different beats and Jax nods last. BUG_054 Jax shifts his gaze behind him while his chest is still turned towards Theo, then turns the body to walk ahead. BUG_055 The guards stay planted and successive rows bow away from the camera, leaving the carpet and sight line clear.",
+          "acting": {
+            "samples": 87,
+            "turn": 80.0,
+            "camera_arc": 20.97,
+            "mutual": 8,
+            "max_error": 2e-07
+          },
+          "step": "preview",
+          "previous": "7a50f4cfec31c5631b1a8eb49b537802ff7fec5d785d12c0f47991b5a5c85eed",
+          "seal": "8e22aee5a7fa529af53871c63afff9f0fa59df356c9ae547af4ca86d7bf3510c"
         }
       ],
       "revision_of": "ep11v2",
