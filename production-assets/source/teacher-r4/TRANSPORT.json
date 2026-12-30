@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene01-r4": {
+      "archive": {
+        "bytes": 13780687,
+        "sha256": "9e63117ae5df8fc7b7a4c95094a9ba7653e2866da67fe0133101a967087e3b51"
+      },
+      "files": [
+        {
+          "path": "native/S01_Interior_0000.blend",
+          "bytes": 44587068,
+          "sha256": "e963a614ae2270c1da0ec48d85369a10ce6bb5c46891924f556d6ceacd6ec148"
+        },
+        {
+          "path": "native/S01_Interior_0038.blend",
+          "bytes": 44587068,
+          "sha256": "f28fbc2bddde201a86d32b8471e7244570df18b67f04a43a9327fe9c0d10615f"
+        },
+        {
+          "path": "native/S01_Interior_0062.blend",
+          "bytes": 44587068,
+          "sha256": "18c71a5494c86a74ee625122bb7ceae7e6185b2a2dbfb51ce71107a19a80269b"
+        },
+        {
+          "path": "native/S01_Interior_0108.blend",
+          "bytes": 44587068,
+          "sha256": "04cb77175804b12d8b278015ab818823f603a4b1fe9ac437e5395e0519e7f04c"
+        },
+        {
+          "path": "native/S01_Yard_0109.blend",
+          "bytes": 55279852,
+          "sha256": "eee8249574af6fb215676a240b753a74abfbf8d8c96c80d68679bf9b2bd9276f"
+        },
+        {
+          "path": "native/S01_Yard_0152.blend",
+          "bytes": 55279852,
+          "sha256": "c4cc0715d1759cc1df32762166bea2c5fdc0b0b906cefecc65f335c7c07f7111"
+        },
+        {
+          "path": "native/S01_Yard_0179.blend",
+          "bytes": 55279852,
+          "sha256": "53723ea94e765ca0b8a25de4d3f05a164795790390e210421f9ebc3f579770a4"
+        },
+        {
+          "path": "native/S01_Yard_0239.blend",
+          "bytes": 55279852,
+          "sha256": "66ba838efe5845889a56cf10a55c464e1144f48d985a828d2011632cafb8e3e6"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene01-r4/scene01-r4.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "d8c85fc32bbb9eee154ce94aa05b7bd0047e874bb13553542d437fd862280110"
+        },
+        {
+          "path": "parts/scene01-r4/scene01-r4.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "d16a6f0fe1c45d91530b1c6dd18e7d81cf7ae8591e77d57d7628cae6ee3b9fa5"
+        },
+        {
+          "path": "parts/scene01-r4/scene01-r4.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "ea88adaf862159f77b8bb3cb8cb0e70554b572cb250e95ae55507e57bfe6cc11"
+        },
+        {
+          "path": "parts/scene01-r4/scene01-r4.tar.zst.part04",
+          "bytes": 1197775,
+          "sha256": "cd3946b3a5b7f3fc740f411cb1250a4b11ea236e63be9ad6c3b447763d692e07"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene01-R4-silent.mp4",
+      "bytes": 3078044,
+      "sha256": "5946edf64e80cb6f0abf4626569c8c94fc4b58cee0c3ce8c340402f99d514f55"
+    }
+  ]
+}
