@@ -1,0 +1,181 @@
+{
+  "episode": "ep11v2",
+  "renderer": "render11v2",
+  "mix": "mix11v2",
+  "checker": "check_ep11v2",
+  "routes": "check_routes11v2",
+  "contacts": [
+    0,
+    4,
+    10,
+    17,
+    21,
+    22,
+    23,
+    24,
+    29,
+    34,
+    37,
+    40,
+    42,
+    43,
+    44,
+    50,
+    53,
+    55,
+    58,
+    61,
+    64,
+    67,
+    69,
+    72,
+    73,
+    76,
+    79,
+    84,
+    89,
+    91,
+    95,
+    100,
+    106,
+    113,
+    123,
+    130,
+    137,
+    143,
+    150,
+    155,
+    162,
+    168,
+    173,
+    181,
+    188,
+    197,
+    211,
+    217,
+    225,
+    235,
+    241,
+    247,
+    255,
+    264,
+    272,
+    276,
+    278,
+    279,
+    280,
+    283,
+    286,
+    292,
+    298,
+    299,
+    313,
+    324,
+    332,
+    340,
+    344,
+    349,
+    354,
+    359,
+    366,
+    374,
+    381,
+    388
+  ],
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "mark": {
+      "frames": [
+        0,
+        32
+      ],
+      "set": "stage"
+    },
+    "flip": {
+      "frames": [
+        32,
+        48
+      ],
+      "set": "stage"
+    },
+    "salute": {
+      "frames": [
+        48,
+        75
+      ],
+      "set": "stage"
+    },
+    "turn": {
+      "frames": [
+        75,
+        93
+      ],
+      "set": "stage"
+    },
+    "portal": {
+      "frames": [
+        93,
+        141
+      ],
+      "set": "stage"
+    },
+    "court": {
+      "frames": [
+        141,
+        184
+      ],
+      "set": "stage"
+    },
+    "king": {
+      "frames": [
+        184,
+        231
+      ],
+      "set": "stage"
+    },
+    "retreat": {
+      "frames": [
+        231,
+        270
+      ],
+      "set": "stage"
+    },
+    "tap": {
+      "frames": [
+        270,
+        289
+      ],
+      "set": "stage"
+    },
+    "loading": {
+      "frames": [
+        289,
+        328
+      ],
+      "set": "stage",
+      "overlay": {
+        "subscribe": true
+      }
+    },
+    "total": {
+      "frames": [
+        328,
+        351
+      ],
+      "set": "stage"
+    },
+    "wide": {
+      "frames": [
+        351,
+        390
+      ],
+      "set": "stage"
+    }
+  },
+  "cast_profile": "jax20_ai1"
+}

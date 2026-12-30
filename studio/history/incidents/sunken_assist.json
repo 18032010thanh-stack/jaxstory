@@ -1,0 +1,22 @@
+{
+  "episode": "EP10",
+  "source": "studio/episodes/ep10v2.py",
+  "cause": "The original low kick put the supporting seated actor through the floor.",
+  "check": "See the supporting actor legs and seat above the deck, then align sleeve and boot.",
+  "frames": [
+    379,
+    389,
+    390,
+    393
+  ],
+  "assets": [],
+  "evidence": [
+    "ep10_v2/review.jpg"
+  ],
+  "version": 2,
+  "id": "BUG_057",
+  "status": "resolved",
+  "fix": "Raise the kick and seat the supporting actor at full seated height. Retest shoe contact and the wide shot.",
+  "opened": "2026-12-30T10:10:11+00:00",
+  "closed": "2026-12-30T10:10:11+00:00"
+}
