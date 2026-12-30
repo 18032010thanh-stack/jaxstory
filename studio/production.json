@@ -3548,7 +3548,39 @@
       },
       "library": "60c9070c28e68bca68b47136bf26152665316e5ffe6ad99dc272cc153e7c6877",
       "base": "729440567e6eea4d66e02d608678710fcc166ba1",
-      "events": [],
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner selected the eyebrow freeze game, option 2, for the first short.",
+          "step": "ideas",
+          "previous": "d88f4968052a33dd9d5bf9b568ca23500771efe286e73485aa8103ccdaa37ac1",
+          "seal": "607413e0ece0665eba9e045ca66bbb812202de2afd89cb5ce3335d9da2159c7f"
+        },
+        {
+          "plan": "438c0ab895a1b320dedec19296fc4621bff644bbeeee26c10b7dc2ea9422b331",
+          "critical": [
+            "spill",
+            "pin",
+            "mock",
+            "signal",
+            "claim",
+            "brow",
+            "shockwave",
+            "orbit",
+            "tap",
+            "loading",
+            "total",
+            "return",
+            "balance"
+          ],
+          "staging": "S08 center stage to orbital arena. Left brace, separate low shoe shot, Theo at right, counter-turn into a reverse crane. Freeze from front row back. Rigid hand under the kicked foot.",
+          "reuse": "Searched JAX20, classroom, S08, motion and incidents. Reuse S08 backdrop, AI1 outfits, Theo, measured rigid fall and phone glass, lower click. Model new paddle and planet.",
+          "step": "prepare",
+          "previous": "16fe3d22730d79671ca83512cdf6666419fceba837e13b6666ab83fb25fe1731",
+          "seal": "0f91b259ea6b0edf7a3bcf8d0b635cd1a7e4d8202bf0dd312984c407f6e3be9f"
+        }
+      ],
       "performance": 1
     }
   ]

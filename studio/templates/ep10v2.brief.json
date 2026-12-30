@@ -1,0 +1,392 @@
+{
+  "episode": "ep10v2",
+  "premise": "Locked out of hosting his freeze dance, Jax sees a friend following his face and turns one raised eyebrow into the most powerful pause button in school.",
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "shots": [
+    {
+      "name": "spill",
+      "duration_frames": 45,
+      "beat": "bullying",
+      "set": "stage",
+      "action": "Mimi knocks Jax off his mark. His ankle slips, palm catches the step, STOP spins free.",
+      "camera": "Drop with Jax, keep both shoulders visible",
+      "sound": "Impact, shoe, palm, wood",
+      "contacts": [
+        0,
+        3,
+        10,
+        18,
+        21,
+        22,
+        23,
+        24,
+        29,
+        35,
+        41
+      ],
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_set_s08",
+        "stop_paddle"
+      ]
+    },
+    {
+      "name": "pin",
+      "duration_frames": 22,
+      "beat": "action",
+      "set": "stage",
+      "action": "Ziggy stamps on STOP just as Jax reaches.",
+      "camera": "Low insert of shoe and sign",
+      "sound": "Stamp and squeal",
+      "contacts": [
+        2,
+        6,
+        9,
+        10,
+        11,
+        17
+      ],
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_set_s08",
+        "stop_paddle"
+      ]
+    },
+    {
+      "name": "mock",
+      "duration_frames": 23,
+      "beat": "action",
+      "set": "stage",
+      "action": "Mimi copies the palm and Ziggy dances. Jax lowers his hand.",
+      "camera": "Sweep to the slumped host",
+      "sound": "Laugh then hush",
+      "contacts": [
+        3,
+        13,
+        18
+      ],
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "jax20_set_s08",
+        "stop_paddle"
+      ]
+    },
+    {
+      "name": "signal",
+      "duration_frames": 45,
+      "beat": "action",
+      "set": "stage",
+      "action": "Theo holds still. Lifts a brow, dances on release. Jax returns the cue. Theo freezes then moves.",
+      "camera": "Cross two shot with alternating face inserts",
+      "sound": "Breath, spring, tick, scuff",
+      "contacts": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        31,
+        35,
+        39,
+        42
+      ],
+      "assets": [
+        "jax",
+        "theo",
+        "jax20_set_s08"
+      ]
+    },
+    {
+      "name": "claim",
+      "duration_frames": 25,
+      "beat": "action",
+      "set": "stage",
+      "action": "Jax turns away from Theo and takes two steps to center.",
+      "camera": "Dolly down to eye line",
+      "sound": "Two footfalls and inhale",
+      "contacts": [
+        2,
+        6,
+        12,
+        17,
+        21
+      ],
+      "assets": [
+        "jax",
+        "theo",
+        "jax20_set_s08"
+      ]
+    },
+    {
+      "name": "brow",
+      "duration_frames": 21,
+      "beat": "action",
+      "set": "stage",
+      "action": "Jax raises his right eyebrow.",
+      "camera": "Extreme close shot",
+      "sound": "Tension snaps",
+      "contacts": [
+        3,
+        8,
+        11,
+        14,
+        18
+      ],
+      "assets": [
+        "jax",
+        "jax20_set_s08"
+      ]
+    },
+    {
+      "name": "shockwave",
+      "duration_frames": 51,
+      "beat": "action",
+      "set": "stage",
+      "action": "Ring crosses dancers in waves then strands gold paper in midair.",
+      "camera": "Reverse from host into raked arena",
+      "sound": "Sub hit and freezing crackle",
+      "contacts": [
+        1,
+        6,
+        12,
+        19,
+        28,
+        35,
+        44
+      ],
+      "assets": [
+        "jax",
+        "theo",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "jax20_lead_m",
+        "jax20_lead_f",
+        "orbit_stage"
+      ]
+    },
+    {
+      "name": "orbit",
+      "duration_frames": 38,
+      "beat": "action",
+      "set": "stage",
+      "action": "Planet locks overhead. Jax allows a small smirk.",
+      "camera": "Dive under the ring into a low portrait",
+      "sound": "Planet brake",
+      "contacts": [
+        4,
+        10,
+        15,
+        25,
+        32
+      ],
+      "assets": [
+        "jax",
+        "orbit_stage"
+      ]
+    },
+    {
+      "name": "tap",
+      "duration_frames": 22,
+      "beat": "action",
+      "set": "stage",
+      "action": "Theo recognizes the posted game and selects Subscribe for the next round.",
+      "camera": "Device insert on his side",
+      "sound": "Glass and fingertip",
+      "contacts": [
+        4,
+        8,
+        10,
+        11,
+        12,
+        16,
+        19
+      ],
+      "assets": [
+        "jax",
+        "theo"
+      ],
+      "phone_taps": [
+        11
+      ]
+    },
+    {
+      "name": "loading",
+      "duration_frames": 42,
+      "beat": "loading",
+      "set": "stage",
+      "action": "Channel loads and the series pointer clicks.",
+      "camera": "Keep button below ring",
+      "sound": "Rapid click run",
+      "contacts": [
+        4,
+        12,
+        13,
+        28,
+        39
+      ],
+      "assets": [
+        "jax",
+        "rapid_subscribe"
+      ]
+    },
+    {
+      "name": "total",
+      "duration_frames": 22,
+      "beat": "reveal",
+      "set": "stage",
+      "action": "Channel passes one million as more rounds appear.",
+      "camera": "Push toward display",
+      "sound": "Rising pulse",
+      "contacts": [
+        3,
+        10,
+        15,
+        19
+      ],
+      "assets": [
+        "jax"
+      ]
+    },
+    {
+      "name": "return",
+      "duration_frames": 23,
+      "beat": "action",
+      "set": "stage",
+      "action": "Round two. Ziggy slides the sign back and kicks high as Jax raises his brow.",
+      "camera": "Stage wide to brow insert",
+      "sound": "Slide, zip",
+      "contacts": [
+        2,
+        5,
+        9,
+        15,
+        18,
+        21
+      ],
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_set_s08",
+        "stop_paddle"
+      ]
+    },
+    {
+      "name": "balance",
+      "duration_frames": 41,
+      "beat": "action",
+      "set": "stage",
+      "action": "Ziggy locks. Mimi slips under the shoe a beat late. Jax glances at the sign.",
+      "camera": "Unexpected side angle shows the supporting palm",
+      "sound": "Strained squeak and laugh",
+      "contacts": [
+        3,
+        7,
+        10,
+        11,
+        12,
+        14,
+        18,
+        24,
+        35
+      ],
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "jax20_set_s08",
+        "stop_paddle"
+      ]
+    }
+  ],
+  "interaction": {
+    "imbalance": [
+      "spill",
+      10
+    ],
+    "landing": [
+      "spill",
+      23
+    ],
+    "settle": [
+      "spill",
+      29
+    ],
+    "sabotage": [
+      "pin",
+      10
+    ],
+    "cue": [
+      "signal",
+      6
+    ],
+    "reply": [
+      "signal",
+      26
+    ],
+    "adjustment": [
+      "signal",
+      35
+    ]
+  },
+  "performance": {
+    "traveler": "j",
+    "partner": "n",
+    "walk": [
+      "claim"
+    ],
+    "turn": [
+      "claim"
+    ],
+    "pair": [
+      "signal"
+    ],
+    "camera": [
+      "shockwave"
+    ]
+  },
+  "prevention": {
+    "BUG_040": {
+      "shot": "spill",
+      "test": "Keep driving palm and shoulder in the same view before the failed step."
+    },
+    "BUG_048": {
+      "shot": "balance",
+      "test": "Ziggy locks. Mimi slips under the shoe a beat late. Jax glances at the sign."
+    },
+    "BUG_049": {
+      "shot": "pin",
+      "test": "Ziggy stamps on STOP just as Jax reaches."
+    },
+    "BUG_050": {
+      "shot": "signal",
+      "test": "Theo holds still. Lifts a brow, dances on release. Jax returns the cue. Theo freezes then moves."
+    },
+    "BUG_053": {
+      "shot": "spill",
+      "test": "Inspect arm length on landing, ground clearance and the first recovery."
+    },
+    "BUG_054": {
+      "shot": "claim",
+      "test": "Follow hips and foot swing through the pivot and steps."
+    },
+    "BUG_055": {
+      "shot": "shockwave",
+      "test": "Check changing azimuth, face clearance and near geometry across the move."
+    },
+    "BUG_046": {
+      "shot": "tap",
+      "test": "Measure the leading corner of the rigid hand and check button release."
+    }
+  }
+}
