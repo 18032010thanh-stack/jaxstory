@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "files": {
+    "APPROVED_R3_ACTUAL_RECEIPTS.json": {
+      "bytes": 89386,
+      "sha256": "d6158a752987923576bd33eb1f5d41b7284f980773e4e4b7237cfbc211a48bf5"
+    },
+    "DEPENDENCIES.json": {
+      "bytes": 3802,
+      "sha256": "12bdc119a89d5c74baffe3d4f4b36b5f2a1a99c0a97be453bca8f2e4b1df40e3"
+    },
+    "README.md": {
+      "bytes": 11043,
+      "sha256": "edf24395e5382a349bbc3be5db0ab26060e2465e131169a1a78fa66974739986"
+    },
+    "TRANSPORT.json": {
+      "bytes": 6941,
+      "sha256": "6489a3f122fdee171bf15faf41ff71ea182d18b8ca12592de46142d918cb9fd3"
+    },
+    "VERIFY_REPORT.json": {
+      "bytes": 9249,
+      "sha256": "e8106dd1ceb03ad072177d9892a240d8c846c1864b0316b37e06fb581f439816"
+    },
+    "licenses/DejaVu-fonts-copyright.txt": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "licenses/Town-Story-Engine-LICENSE.txt": {
+      "bytes": 1087,
+      "sha256": "6fe18c6451bb044a14bfa68a389c27aab22a2fe02db964953646f4c83f92cca5"
+    },
+    "parts/scene11/scene11.tar.zst.part01": {
+      "bytes": 4194304,
+      "sha256": "f0505588d8f6f6b5c4a7f76bd3087a4b72302422d471e9b4dda03a41c40c6491"
+    },
+    "parts/scene11/scene11.tar.zst.part02": {
+      "bytes": 4194304,
+      "sha256": "b2948378c9146a36ffbaef64d090b0b81dc5d4b422dbe6c47ee5b86ee7d3f90f"
+    },
+    "parts/scene11/scene11.tar.zst.part03": {
+      "bytes": 4194304,
+      "sha256": "5196dcfba3cd9d54dcebaf47151620e57bf90762fd5b66d8c0858351b3a9ec79"
+    },
+    "parts/scene11/scene11.tar.zst.part04": {
+      "bytes": 4194304,
+      "sha256": "62eb9a527bc18732a0a6e283a911ea91e02c5a715c6cb2ecf9d6818df14e90e5"
+    },
+    "parts/scene11/scene11.tar.zst.part05": {
+      "bytes": 4194304,
+      "sha256": "a8824731def3b1b60875d1e1ad895f22e00611901079de175d9c0321ec53f749"
+    },
+    "parts/scene11/scene11.tar.zst.part06": {
+      "bytes": 425448,
+      "sha256": "2e3cc6f923fe4e262a548f225ed9e79964e0bef6f961d1dcd366138328e493fa"
+    },
+    "replay/teacher/misc_preflight.py": {
+      "bytes": 3383,
+      "sha256": "f8840f7bce9a1963dd1fe5f3b6a7d4a0e30988713f3ccbb0f11b88cd3ce0506d"
+    },
+    "replay/teacher/scene11_work/APPROVED_R3_SOURCE_LOCK.json": {
+      "bytes": 2629,
+      "sha256": "9af17a44560f9626780f8851ea6b368ea550780aa74c856d3b4f70b3eea42756"
+    },
+    "replay/teacher/scene11_work/actual_s11_booth_packed_support.py": {
+      "bytes": 6872,
+      "sha256": "2d69b4785e20111d6c975fdb22c81ddd63c84484a474ad77c17f4d42a3923c7d"
+    },
+    "replay/teacher/scene11_work/actual_s11_classroom_packed_support.py": {
+      "bytes": 8551,
+      "sha256": "849f0a1dc5b03a2652acd70414f460fef5ce54b982168157f8d0eeff554b283e"
+    },
+    "replay/teacher/scene11_work/actual_s11_hall_packed_support.py": {
+      "bytes": 13089,
+      "sha256": "53fa158226ae55904a68d0ee0cf110987c04749da68c63c407b5d57495a575b2"
+    },
+    "replay/teacher/scene11_work/s11_actual_phone_release_solution_nearer.json": {
+      "bytes": 22245,
+      "sha256": "ac55cf4c1f138dc7832a6cb699e427910e5caf85c9e61256a543bf96985c0ae5"
+    },
+    "replay/teacher/scene11_work/s11_classroom_crackle_r2.py": {
+      "bytes": 10111,
+      "sha256": "3a6682da9965b45482edb9f4e304d9dd3e1e957a4171840bddb945756ccab6f0"
+    },
+    "replay/teacher/scene11_work/s11_hall_phone_drop_r2.py": {
+      "bytes": 13093,
+      "sha256": "bc1b7ac43c6bbb809974e0d42f86f4fad35575abfc9a100df0ebb78ca782ad6c"
+    },
+    "replay/teacher/scene11_work/s11_original_comic_stinger_r3.py": {
+      "bytes": 8188,
+      "sha256": "5bd239d6a3ca76692120a77eac7c2fde2d7e93382265f8d59ff9fe6ac23b0cd2"
+    },
+    "replay/teacher/scene11_work/s11_principal_actual_authorized_object_selection.json": {
+      "bytes": 2888,
+      "sha256": "926e5e8f72e5f49213519c65750c3465ed3d12b5c4d2271e4c0b7a65293be048"
+    },
+    "replay/teacher/scene11_work/s11_principal_booth_r2.py": {
+      "bytes": 8724,
+      "sha256": "f8c06286c4fe5198b401a5e48a6841adbe63c751626f945e42927a27ef2b97be"
+    },
+    "replay/teacher/scene11_work/scene11_post_actual.py": {
+      "bytes": 1629,
+      "sha256": "6a5d15f90eec9c0219d6eadba4830a5f657b2912549111b8e65b4b4d75a781a9"
+    },
+    "scripts/ClassScreenSoft.sl": {
+      "bytes": 1089,
+      "sha256": "279af98d2bf7e11076a7ec83e1bcd5fd2ab5c98605feb562050889f5fea5eefc"
+    },
+    "scripts/relink_project_misc.py": {
+      "bytes": 2994,
+      "sha256": "e65de357c0406cda4f3c49621031ed6920b6137923ef0e04ed7fd5107b31f9b4"
+    },
+    "scripts/render_s11_pose.py": {
+      "bytes": 1191,
+      "sha256": "b779187200ffdc317c5b3d51653a446e300a35f4322422ca8ff3805b01b0d376"
+    },
+    "scripts/restore_transport.py": {
+      "bytes": 3174,
+      "sha256": "7ba30f6a6304bcc4dfacf71f717373243b21898d276081f4bdaa298a9b0ccd2a"
+    },
+    "scripts/verify_actual_frames.py": {
+      "bytes": 966,
+      "sha256": "4bd082eca3a28be5d3135c02ca4e0a1e0aa06e932b19c9d20f7e296353d56ad5"
+    },
+    "scripts/verify_native_state.py": {
+      "bytes": 2047,
+      "sha256": "0b44cf2a95a3fdb74fd1efeeb746add30c0264f7875b3f46f961cdc11535158d"
+    }
+  }
+}

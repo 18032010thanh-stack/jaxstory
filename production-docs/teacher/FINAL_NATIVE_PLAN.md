@@ -1,0 +1,20 @@
+# Final-size V1 production and validation
+
+The 540×960/60fps native visual review passed all 2359 chronological decoded picture frames, the latest eleven verified story scenes, and all ten scene joints. It is not the final-size audiovisual export.
+
+## Exact timing and genuine output
+- The Source Frame Ordinal clock remains original 60 fps, Blender frame = ordinal + 1. Do not stretch, re-time, interpolate across cuts, or replace original role/rig geometry.
+- True Blender direct renderer resolution: 1080×1920. Render source ordinals 0,2,…,2358; final output timestamp = ordinal/60 and final frame index = ordinal/2. This yields 1180 frames at 30 fps, duration 39.333333 s, difference of one original native half-frame from 2359/60 source review duration.
+- The same frozen current scene generators and physical preflights preserve approved original roles, cameras, actual geometry, original textures, local animation, VFX and story. Workbench for cartoon scenes; same actual physical Cycles source stage and same-camera actual 3D Workbench guides for exterior lighting when needed. No upscaling a preview or source frame reuse.
+- Keep the genuine raw 1080 native frame and actual secondary guide if relevant. Record source ordinal, output ordinal, exact input dependency/source code hashes, actual raw PNG SHA256 and source-state identity. On a resume check all existing receipts, not only the existence of a filename.
+- Preserve all independently passed 540×960 source-clock raw/composite frames, native source project snapshots, and scene review MP4s. The original native baseline is never overwritten by final-size generation.
+
+## Picture post
+Use current source-intent caption timing, stroke/style and placement on a directly rendered full-size canvas; double layout coordinates by canvas size. Preserve the existing localized source-specific physical VFX grade or actual signed memory color grade. The original authored harmless final atmospheric stinger uses real 3D volumes and direct renderer output, not external footage. Corresponding higher-resolution filtered frames use only the actual 3D renderer outputs. Stream the genuine complete composite RGB to the video encoder to avoid duplicate huge PNG archives, retaining exact per-frame raw SHA and deterministic uncompressed composite RGB SHA. Recompute from locked inputs to verify. No arbitrary visual refit while increasing raster size.
+
+## Independent final checks and audio
+- Fresh clean folder representative high-resolution reopens of each original scene stage, verifying immutable original source paid attention to exact actor/texture and project studio shading settings. The local custom studio light must be explicitly loaded in a new Workbench process; Default fallback changes brightness substantially.
+- Initial F0 actual 1080 demonstrated lossless PNG compression60 vs independent clean compression4, decoded RGB maximum delta0 (2,516,716 bytes vs 8,310,162 bytes). PNG compression may change file bytes, never pixel values. Use recorded raw hashes and decoded RGB identity; pause if workspace space falls below safe threshold. No deletion of approved sources.
+- At final picture delivery, verify all 1180 direct actual native frames and original source-state ordinal mapping; fully decode every actual scene and complete mux, check all real narrative joins, exact dimensions, frame count, fps, and original approved picture continuity. No successful-render-only final approval.
+- Authored original music and causal Foley master has 48 kHz stereo PCM, exact 1,888,000 samples/channel; no copied source audio or protected recordings. Preserve exact audio master bytes. For AAC 192k stereo mux use movie timescale 48000 and video timescale 60000 to retain exact sample and frame clock. Codec padding may exist beyond the declared exact audio duration; verify source master-vs-AAC correlation/timing and no clipping rather than asserting natural audio perception from signal measures.
+- Perceptual listening is unavailable in the current environment. State this specifically; do not call technical verification an actual human listening pass, owner approval, or permission to start V2.

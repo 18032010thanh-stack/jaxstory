@@ -1,0 +1,41 @@
+{
+  "canonical_source_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "dimensions": [
+    540,
+    960
+  ],
+  "engine": "Blender 4.3.2 original Workbench FXAA class/booth/hall; independent physically authored Cycles6 no denoise seed857 stinger; original post blur radius1 and captions",
+  "episode": "Teacher",
+  "fps": 60,
+  "gate": "independent full native picture/physical/packed PASS and prior scene joint PASS; scene preview not final",
+  "input_sha256": {
+    "actual_approved_prior_booth": "88d09ef571516040ef4b071fc54be5cc3e2b56b6e108bd90d62df91c0d368296",
+    "actual_approved_prior_classroom": "2b5d1feb342c1bd72e8f32b8f1c65aef71606a4027bbd1d7ec1202ce132b8a89",
+    "actual_approved_prior_pale_hall": "bcae8aa31648cf317c98542613915f4e300c1af4e0dceb2405b105b17014fd64",
+    "actual_booth_preflight": "278891291f48c0a6c456f9c7e0d94d511a461be9b7c4afeed07f275453f9eded",
+    "actual_classroom_preflight": "cf198c5e2b6ed31756e530be8a79310bafca93b3c89cea89c4321624728fd6d5",
+    "actual_continuous_phone_solution": "ac55cf4c1f138dc7832a6cb699e427910e5caf85c9e61256a543bf96985c0ae5",
+    "actual_hall_preflight": "de7e80cb32938ea97f7521ec687fbcc0d9dddf5db36dcd8a21ec264039773f71",
+    "actual_independent_stinger_preflight": "83039338b39e345bb8f0923f902afb2b23f57f97f78b35dded64afa38b27bf13",
+    "approved_C6_look_manifest": "828c4a425cb597bf14961cc0e3298e29821e7d3af45b7c67730cbd8ddf89c18c",
+    "booth_generator": "24e2a7e63be3976986f847b6ae04bb821a61bea90904321746419940fcd1ff0a",
+    "classroom_generator": "6eea731e483ed9eba480e79ff1d45e41f0f2095470ad40cdaff67b2b2a445b0d",
+    "hall_generator": "e1ba6400c4509eac58d9c02c675a00a505b8798c6d48b39c4ecb93db42c984a8",
+    "original_Misc_preflight": "f8840f7bce9a1963dd1fe5f3b6a7d4a0e30988713f3ccbb0f11b88cd3ce0506d",
+    "original_principal_aftertaste": "ca96963c281c494df58b5733bd6fe50490bcb8ca044fde034ac5bdb9f6946044",
+    "original_stinger_generator": "0d4508c22bd8e291bcd30e0a08c5c52f29656d232b26c1ca2cdf3c99baeaa88c",
+    "principal_actual_role_selection": "926e5e8f72e5f49213519c65750c3465ed3d12b5c4d2271e4c0b7a65293be048",
+    "source_caption_and_original_stinger_post": "02016e247545a54629ec6e7268fb524742dc6a9725d57e88789450d156857c0c",
+    "studio_profile": "279af98d2bf7e11076a7ec83e1bcd5fd2ab5c98605feb562050889f5fea5eefc"
+  },
+  "narrative_scene": "S11",
+  "native_frame_count": 205,
+  "output_sha256": "5e06e84ed8a4745d696767aea694d742bf9e92fe7185feebcbc4717dcfda5985",
+  "raw_frame_pattern": "render_{frame:04d}.png",
+  "revision": "R3",
+  "source_clock": "exact native PTS f/60, actual Blender scene f+1",
+  "source_ordinals": [
+    2154,
+    2358
+  ]
+}

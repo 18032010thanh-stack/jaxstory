@@ -1,0 +1,102 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "native_frame_scope": [
+    2154,
+    2358
+  ],
+  "native_segments": {
+    "classroom": [
+      2154,
+      2209
+    ],
+    "booth": [
+      2210,
+      2284
+    ],
+    "hall": [
+      2285,
+      2345
+    ],
+    "stinger": [
+      2346,
+      2358
+    ]
+  },
+  "prior_original_booth": {
+    "repo_manifest_path": "production-assets/source/teacher-scene02/TRANSPORT.json",
+    "manifest_sha256": "8407ba91944f4ce9767179d27fa637412b6a56e14330db84b779253b1a606c2c",
+    "group": "scene02",
+    "native_member": {
+      "path": "native/S02_Booth_0240.blend",
+      "bytes": 10161532,
+      "sha256": "8e787eda63d94db663bf452aec4bd177ad797c130ca08bd36e14d3bebadcb106"
+    },
+    "role": "Same approved actual S02 booth original fixed stage"
+  },
+  "prior_original_principal": {
+    "repo_manifest_path": "production-assets/source/teacher-scene07/TRANSPORT.json",
+    "manifest_sha256": "4c39c14ec772f7b3cb0c6a4f8e9a17727282d51369c66cd2b78b6ebbeafbbb3c",
+    "group": "scene07",
+    "native_member": {
+      "path": "native/S07_Office_1517.blend",
+      "bytes": 21162472,
+      "sha256": "faf7bc962a303bb9355d19b5a6ebaacd55c9fb19f7e0559e69583d7d8cfc069e"
+    },
+    "role": "Same approved C6 Principal, true previously attached coffee stain and mouth drip"
+  },
+  "prior_original_classroom": {
+    "repo_manifest_path": "production-assets/source/teacher-scene09/TRANSPORT.json",
+    "manifest_sha256": "9348f14bb53293e57313dae213544339075938592eacf2ef3c3660782b73432c",
+    "group": "scene09",
+    "native_member": {
+      "path": "native/S09_Classroom_1682.blend",
+      "bytes": 89202740,
+      "sha256": "a3c2153fa0e4a80a49a2e1d6e11f2aba570a6c20cf27cc0724f32dacf24cef9a"
+    },
+    "role": "Original twelve pupils, desks, chair and identical offcamera moved lead desk"
+  },
+  "prior_pale_hall": {
+    "repo_manifest_path": "production-assets/source/teacher-scene10/TRANSPORT.json",
+    "manifest_sha256": "c7f14c1e2948c0e72a249f54992a4318f908fa33853271a3e4a23f69ccecdf12",
+    "group": "scene10",
+    "native_member": {
+      "path": "native/S10_Hall_2153.blend",
+      "bytes": 76120800,
+      "sha256": "23c47fb54cd8ba3b765f7df03a56d27cb9f07172e2059f3f5de200f62d3d9cbc"
+    },
+    "role": "Original stock Davis, all nine original landed graded papers, original phone, red live mic LED"
+  },
+  "prior_same_desk_physical_solution": {
+    "repo_path": "production-assets/source/teacher-scene09/replay/teacher/scene09_work/s09_seated_real_arm_solution.json",
+    "sha256": "ff7cb953ce47629253f32167565ae17887d180229ff5fcb3f8f5770429086ad5"
+  },
+  "prior_authored_arm_palette_proof": {
+    "repo_path": "production-assets/source/teacher-scene08/replay/teacher/scene08_work/art/actual_palette_mask_evidence.json",
+    "sha256": "04c2de9efe38f9c0d2bab86f4e353aa1a047dbf3f01b341160df5b567c975992"
+  },
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "approved_saved_preflights": [
+    "native/S11_Classroom_Stage_First.blend",
+    "native/S11_Principal_Booth_Stage_First.blend",
+    "native/S11_Pale_Hall_Stage_First.blend",
+    "native/S11_Stinger_Stage_First.blend"
+  ],
+  "approved_numeric_geometry": {
+    "replay/teacher/scene11_work/s11_actual_phone_release_solution_nearer.json": "ac55cf4c1f138dc7832a6cb699e427910e5caf85c9e61256a543bf96985c0ae5",
+    "replay/teacher/scene11_work/s11_principal_actual_authorized_object_selection.json": "926e5e8f72e5f49213519c65750c3465ed3d12b5c4d2271e4c0b7a65293be048"
+  },
+  "inherited_and_new_derived_local_authorized_face_states": 24,
+  "new_final_pale_face_ids": [
+    28,
+    75,
+    87
+  ],
+  "target_skin_linear": [
+    0.78,
+    0.88,
+    0.68
+  ]
+}

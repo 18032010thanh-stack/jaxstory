@@ -22,6 +22,7 @@ These sources are the current recoverable versions, not completed episodes.
 | [Teacher S08 R2](teacher-scene08/README.md) | 13 editable poses + saved stage, complete 164 source replay, skin-only palette recipe from authorized canonical alpha and unchanged facial ink. | All13 restored and 13 source-regenerated RGB exact; entire MP4 byte-exact, all original+derived facial raster payloads excluded. |
 | [Teacher S09 R2](teacher-scene09/README.md) | 21 editable native poses and two original saved stages; complete 318-frame procedural generation, same desk offscreen relocation and original authorized skin-only states. | All21 restored and 21 source-regenerated RGB exact; 318 physical rows clear, actual MP4 byte-identical; no original or derived facial raster payloads. |
 | [Teacher S10 R3](teacher-scene10/README.md) | 13 editable native poses and three exact stages, complete 154-frame procedural School/Class/Hall generation and all nine original supported graded pages. | All13 restored and 13 source-replayed RGB exact incl four native guides/actual Cycles grades; 154 guards, 9 support hulls and full actual MP4 exact. |
+| [Teacher S11 R3](teacher-scene11/README.md) | 23 editable native poses + four exact saved stages; 205-frame complete final scene native generation, physical original same-phone release and authored 3D atmosphere, current R3 caption. | All23 restored and 23 source-replayed RGB exact; all205 physical and composite checks exact; current MP4 byte-identical, no raw original or derived facial pixels. |
 | [Pick Dad S04 H2](pick-dad-scene04/README.md) | Two animated native components covering the 416-frame whole scene, original stock gait correction, CC0 teddy and authored photo recipe. | 17/17 native RGB and 7 photo-border samples exact, actual full H2 MP4 reconstructed byte-identically. |
 | [Pick Dad S05 H4b](pick-dad-scene05/README.md) | One exact full307 native editable timeline, licensed 3310 contour, actual native prop/actor/camera and recipe. | All14 restored RGB exact; all307 pose signatures and 170 sweep checks exact; complete actual MP4 re-encoded byte-identically. |
 | [Pick Dad S06 Court F / Field G](pick-dad-scene06/README.md) | Two complete original-rig keyed timelines, 419 stored native states covering actual 303-frame scene, same SON fantasy wardrobe and CC0 ball. | All26 fresh actual RGB exact, full419 stored states and animation keys exact, full303 generated MP4 byte-exact. |
@@ -33,5 +34,6 @@ Use the exact versioned canonical donor checkout and authorized MISC assets desc
 The root [production workflow](../../production-docs/SYNC.md) records scene-gate updates and periodic GitHub synchronization. New sources receive new versions rather than overwriting accepted checkpoints.
 
 Slipper S04 Q source handoff references the exact authoritative native render; it is restored from `../renders/slipper/scene04-Q-silent.mp4.parts/MANIFEST.json` and `restore.py`, not the smaller playable review proxy.
+
 
 

@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene11": {
+      "archive": {
+        "bytes": 21396968,
+        "sha256": "5194ad376f28ccb9f0e791e735d4c5bbc20f01f885b3e510742661ae22c77442"
+      },
+      "files": [
+        {
+          "path": "native/S11_Booth_2210.blend",
+          "bytes": 6676320,
+          "sha256": "69205314f539764b2a4f572c8c268cd3733acb964f5ebbf9c0ae444b1b90b414"
+        },
+        {
+          "path": "native/S11_Booth_2227.blend",
+          "bytes": 6676320,
+          "sha256": "96c89354b77ca7c33da789fd87dff8b5ff7c0495c8f518cdeefa1f9d9a55f619"
+        },
+        {
+          "path": "native/S11_Booth_2259.blend",
+          "bytes": 6676320,
+          "sha256": "9312100a41e25b04f78c5ef6f049dd6626f8eebbed86b46d3c1671a41c002506"
+        },
+        {
+          "path": "native/S11_Booth_2265.blend",
+          "bytes": 6676320,
+          "sha256": "3e1b6c5112e223b32af814e59a5b04b99ff0ef5fdd8bc4de5c72fcf58bc6b791"
+        },
+        {
+          "path": "native/S11_Booth_2277.blend",
+          "bytes": 6676320,
+          "sha256": "295228d72fe4f5e481c4c307062c21347f7bda422a1665473a60c6f65ee2df89"
+        },
+        {
+          "path": "native/S11_Booth_2284.blend",
+          "bytes": 6676320,
+          "sha256": "f5b7140a5dd9a04eb7223f52dcaf9be6e340ed9765d5550bd5888c98e8e91f4f"
+        },
+        {
+          "path": "native/S11_Classroom_2154.blend",
+          "bytes": 119005932,
+          "sha256": "edcddad72b53b0f94f6e23042297347467d51d12b2edffaf2d1c2d96dd602657"
+        },
+        {
+          "path": "native/S11_Classroom_2158.blend",
+          "bytes": 119005932,
+          "sha256": "02b5cc956514d81a258fea8615adaae5e4546ec191b93d616d7c49a7991d9359"
+        },
+        {
+          "path": "native/S11_Classroom_2183.blend",
+          "bytes": 119005932,
+          "sha256": "3630bc3ca262cfe7af849d9cd304b47aacb4eff54e32620ece1ef6e98c7e4e46"
+        },
+        {
+          "path": "native/S11_Classroom_2189.blend",
+          "bytes": 119005932,
+          "sha256": "a162b3b830d5c94599cfc2e8eb622dd86d97cd88791b77db76224df8e6ac3fad"
+        },
+        {
+          "path": "native/S11_Classroom_2193.blend",
+          "bytes": 119005932,
+          "sha256": "f9f730301b63410a2496d875adc4a96f255ef36cdfa14d9444631ea7193dbb21"
+        },
+        {
+          "path": "native/S11_Classroom_2195.blend",
+          "bytes": 119005932,
+          "sha256": "db567e3501f22bde8333eaf3aa475eec41fd8b2fb38377b05c917827b309332f"
+        },
+        {
+          "path": "native/S11_Classroom_2209.blend",
+          "bytes": 119005932,
+          "sha256": "379f122005086152f50a207c8512f6cdc268c5b22d05e41dc07f6e42b9935d9c"
+        },
+        {
+          "path": "native/S11_Classroom_Stage_First.blend",
+          "bytes": 119005932,
+          "sha256": "d556d48b944fa6637e4a64df4735ec62505c1349d7cafecb40a62b37c281380f"
+        },
+        {
+          "path": "native/S11_Hall_2285.blend",
+          "bytes": 83240152,
+          "sha256": "c42c17c3adfe70b3a861d8ca54c23624c1454ba41ace229ec6a79d2316adae5d"
+        },
+        {
+          "path": "native/S11_Hall_2306.blend",
+          "bytes": 83240152,
+          "sha256": "28ddb958e631ecf618245cea204b2d88478e357688e906fa6b3f5f3a3d9f9125"
+        },
+        {
+          "path": "native/S11_Hall_2313.blend",
+          "bytes": 83240152,
+          "sha256": "ac431a9b2ec48b6edf5094940030ffa9f8324dd0f839865b2db379b77525d55f"
+        },
+        {
+          "path": "native/S11_Hall_2314.blend",
+          "bytes": 83240156,
+          "sha256": "e826c0a048bbd259874ccf1a91d300ede344135016712452274bdfe7727a0030"
+        },
+        {
+          "path": "native/S11_Hall_2318.blend",
+          "bytes": 83240156,
+          "sha256": "b50b1dd590e6597541c748b2be4ae4683a4200a199f5a115cb7d323f47dff109"
+        },
+        {
+          "path": "native/S11_Hall_2324.blend",
+          "bytes": 83240152,
+          "sha256": "1ab949d8c8b185474d7ace7c8f118e952ae5a5bfd296efe31a9659288ca2892d"
+        },
+        {
+          "path": "native/S11_Hall_2345.blend",
+          "bytes": 83240152,
+          "sha256": "19f66f77b926790d681c5cec3e521da91f52c3e5545d2e3d590c33494101d53f"
+        },
+        {
+          "path": "native/S11_Pale_Hall_Stage_First.blend",
+          "bytes": 83240152,
+          "sha256": "135aaf5dd67f809a46cfba05aa776641e3922a2c09332ecffa530d0df1d222ce"
+        },
+        {
+          "path": "native/S11_Principal_Booth_Stage_First.blend",
+          "bytes": 9623908,
+          "sha256": "abaae99a7a5fd7401181d871917f4f7f47c0b92f62fb6965ee5ccf965cd0fc05"
+        },
+        {
+          "path": "native/S11_Stinger_2346.blend",
+          "bytes": 1089312,
+          "sha256": "ea211a3a2cd73e74e995bf8d7d088e1f32c35e3d776a6d580a2d21db0f3ee74c"
+        },
+        {
+          "path": "native/S11_Stinger_2352.blend",
+          "bytes": 1089312,
+          "sha256": "d599eb116f459980ef30d8eeb3612a384d7ba97b528696bbe1ab2638ffa1962d"
+        },
+        {
+          "path": "native/S11_Stinger_2358.blend",
+          "bytes": 1089312,
+          "sha256": "bea2d60759967f0119fc268e56975c3e81e6b846475a6c2570658e40b837444f"
+        },
+        {
+          "path": "native/S11_Stinger_Stage_First.blend",
+          "bytes": 1089312,
+          "sha256": "09de5998043a0a1a77dde409357fb20867b336ed96a310d16f0231bd92a88359"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene11/scene11.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "f0505588d8f6f6b5c4a7f76bd3087a4b72302422d471e9b4dda03a41c40c6491"
+        },
+        {
+          "path": "parts/scene11/scene11.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "b2948378c9146a36ffbaef64d090b0b81dc5d4b422dbe6c47ee5b86ee7d3f90f"
+        },
+        {
+          "path": "parts/scene11/scene11.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "5196dcfba3cd9d54dcebaf47151620e57bf90762fd5b66d8c0858351b3a9ec79"
+        },
+        {
+          "path": "parts/scene11/scene11.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "62eb9a527bc18732a0a6e283a911ea91e02c5a715c6cb2ecf9d6818df14e90e5"
+        },
+        {
+          "path": "parts/scene11/scene11.tar.zst.part05",
+          "bytes": 4194304,
+          "sha256": "a8824731def3b1b60875d1e1ad895f22e00611901079de175d9c0321ec53f749"
+        },
+        {
+          "path": "parts/scene11/scene11.tar.zst.part06",
+          "bytes": 425448,
+          "sha256": "2e3cc6f923fe4e262a548f225ed9e79964e0bef6f961d1dcd366138328e493fa"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene11-R3-silent.mp4",
+      "bytes": 1296203,
+      "sha256": "5e06e84ed8a4745d696767aea694d742bf9e92fe7185feebcbc4717dcfda5985"
+    }
+  ]
+}
