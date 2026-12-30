@@ -1,0 +1,27 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_classroom_base": {
+    "repo_manifest_path": "production-assets/source/teacher-scene03/TRANSPORT.json",
+    "manifest_sha256": "5eaad9e669bf37cf42e8cc61b7b44401b1697ae9d11320926780aa68c8fa6ac0",
+    "group": "scene03",
+    "native_member": {
+      "path": "native/S03_Classroom_0577.blend",
+      "bytes": 53753276,
+      "sha256": "f16317985bacd8d5665d8598b5c25e0bdc5d2fa45fc68a174f56179251ce0c70"
+    },
+    "role": "Original approved classroom S03R7 retained byte-identical in S03R9; required for same-stage and seated-actor geometric comparison."
+  },
+  "native_frame_scope": [
+    1103,
+    1242
+  ],
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "approved_trajectory": {
+    "path": "replay/teacher/scene06_work/scene06_r6/source_gesture_actual_clearance.json",
+    "sha256": "939bb9d69fc53070f9c067526aa9763e4e1ba639c890ce598e1f452916bd0577"
+  },
+  "approved_saved_preflight": "native/S06_Stage_First_Native_Preflight.blend"
+}

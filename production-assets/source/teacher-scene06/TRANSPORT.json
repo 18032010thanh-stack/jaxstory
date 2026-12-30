@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene06": {
+      "archive": {
+        "bytes": 9984520,
+        "sha256": "4842abd4eb59c667e145c1b5c568be398a4ad64ca2aceedb620d89e414b6db5e"
+      },
+      "files": [
+        {
+          "path": "native/S06_Protest_1103.blend",
+          "bytes": 51238112,
+          "sha256": "757973547e84d8b4a001355f3382b1f05eb84dc706057a91ebc338c22d940bbf"
+        },
+        {
+          "path": "native/S06_Protest_1140.blend",
+          "bytes": 51238112,
+          "sha256": "8f0edde78b4fb1a57c50d61f3edc72475ade9cf88078caa613ec03eb797d80c7"
+        },
+        {
+          "path": "native/S06_Protest_1191.blend",
+          "bytes": 51238112,
+          "sha256": "42f22a77cf6443e425471cae2564924dc7adcd4e58c51fe119f260b0b74de12e"
+        },
+        {
+          "path": "native/S06_Protest_1192.blend",
+          "bytes": 51238116,
+          "sha256": "e682da8a5b50bbf4c14a84c1f7e5aec7b9642b49b8f317863791767e1ed20daf"
+        },
+        {
+          "path": "native/S06_Protest_1215.blend",
+          "bytes": 51238116,
+          "sha256": "9aa9df47315ec6113688f56521243c04c72154e52a4906b496ac82563e7cfc79"
+        },
+        {
+          "path": "native/S06_Protest_1242.blend",
+          "bytes": 51238116,
+          "sha256": "db95ba40b1c5c14cfca53f8172397bf0c8d2e166aecf30eaa440b4cf13100eee"
+        },
+        {
+          "path": "native/S06_Stage_First_Native_Preflight.blend",
+          "bytes": 51238112,
+          "sha256": "2f34246e178a5b64042f7f599efe4830ac3da185503600c7d601351ffc12c387"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene06/scene06.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "2d5b913a5d5529e9bd6f93a5ecffba4ef06806e2dd8d928b9908a98762f6a419"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "e70f1d44a44bea6330d4900b2d76608aa158480c7d8a4300a6a9377a1906e5e3"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part03",
+          "bytes": 1595912,
+          "sha256": "7368a2fcbdb51d3b7bbb8bb696a3aa746af8c14a35bfaf4940a51443ba74d4a1"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene06-R6-silent.mp4",
+      "bytes": 919992,
+      "sha256": "1b82c5adc3f9b79336e97debc43d479a609b0b8ef33db10ff7daf8b81c402af0"
+    }
+  ]
+}
