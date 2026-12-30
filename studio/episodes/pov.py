@@ -75,7 +75,7 @@ def firmament():
 
 def space(f):
     firmament()
-    draw('starsphere',T(0,4,0)@Y(f*.027)@S(67),'ffffff','dusk',1,False)
+    draw('starsphere',T(0,5,1)@Y(f*.027)@S(26),'ffffff','dusk',1,False)
 
 def confetti(f,brake=1e4,count=105):
     for i in range(count):

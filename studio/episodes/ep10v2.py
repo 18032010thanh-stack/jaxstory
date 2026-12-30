@@ -16,7 +16,7 @@ def paddle(m):
 def floor_sign(f):
     v=u(f,3,36)
     x=.27+1.43*v-3.15*t(f,360,376)
-    y=4.2*(1-v)+3.9*v*(1-v)+.09+.24*sin(pi*u(f,36,44))
+    y=2.11*(1-v)+5.74*v*(1-v)+.09+.24*sin(pi*u(f,36,44))
     return T(x,y,1.65+.84*v)@X(-90*t(f,6,36))@Z(-350*t(f,4,36)+90*t(f,360,376))
 
 def push(f):
@@ -32,7 +32,7 @@ def push(f):
     if f<45:
         person('a',m,'cool' if f<16 else 'laugh',turn=-22,nod=13+6*sin(.32*f),arm_pose={0:h},arms=(10,27))
     else:
-        person('a',pose(3.55,-1.96,-42),'laugh',arms=(99-64*t(f,76,85),23),nod=14+9*sin(f*.43),turn=-9)
+        person('a',pose(5.56,-2.6,-42),'laugh',arms=(99-64*t(f,76,85),23),nod=14+9*sin(f*.43),turn=-9)
     paddle(floor_sign(f))
     if f<45:
         v=t(f,1,32)
@@ -46,11 +46,11 @@ def push(f):
         replace_part(k+1,leg)
         record_limb(leg)
         if f<67:lens(camera,(1.62,.48,2.65),3.65-.45*t(f,45,66),-16+16*v,47+13*v)
-        else:lens(camera,(.38-1.43*t(f,67,90),2.89,.47),11.7-2.1*t(f,67,90),-15+18*t(f,67,90),10)
+        else:lens(camera,(1.04-1.43*t(f,67,90),2.89,.47),13.9-3.2*t(f,67,90),19-15*t(f,67,90),10)
     if f<45:
-        box(T(-.6,1.19,3.7),.08,2.38,.11,INK)
-        box(T(-.6,2.73,3.7),.64,1.17,.1,INK)
-        lit(T(-.6,3.1,3.77),.14,.14,.05,'ff3356')
+        box(T(2.6,1.19,3.7),.08,2.38,.11,INK)
+        box(T(2.6,2.73,3.7),.64,1.17,.1,INK)
+        lit(T(2.6,3.1,3.77),.14,.14,.05,'ff3356')
 
 def exchange(f):
     v=t(f,135,158)
@@ -80,8 +80,8 @@ def orbit_stage(f):
         lit(m@T(0,5,.4),.21,10,.13,'ffc451')
         lit(m@T(0,8.4,0)@Z(45),.57,.57,.76,'fffad2')
     planet=T(1,11,-14)@Z(-18)
-    draw('gasgiant',planet@Y(4*min(f-181,61))@S(7.93),'ffffff','jasper',0,False)
-    for i in (9,9.3,10.3,10.48,12):
+    if f>=232:draw('gasgiant',planet@Y(4*min(f-181,61))@S(7.93),'ffffff','jasper',0,False)
+    for i in ((9,9.3,10.3,10.48,12) if f>=232 else ()):
         hoop(planet@X(77),i,.14 if i!=9 else .46,'ffcb72')
     h=person('j',pose(0,0,0),expression(1,t(f,243,261),.4),nod=-6+5*t(f,235,260),turn=-7+14*t(f,225,255),arms=(8,12),out=(11,14))
     if f<232:
@@ -103,25 +103,26 @@ def orbit_stage(f):
 
 def kick_pose(f):
     m=pose(-.4,0,57)
+    if f<370:m=pose(.94-1.34*t(f,356,370),.52*(1-t(f,356,370)),57*t(f,356,370))
     v=t(f,365,381)
-    leg=m@T(.5,-1,0)@X(-91*v)@T(0,-1,0)
+    leg=m@T(.5,-1,0)@Z(-32*pulse(f,357,363,364,371))@X(-129*v)@T(0,-1,0)
     return m,leg,pt(leg,0,-.75,0)
 
 def encore(f):
     v=t(f,356,376)
     m,leg,tip=kick_pose(f)
     k=len(engine.queue)
-    person('b',m,'happy' if f<378 else 'panic',arms=(48+79*v,51+43*v),out=(20,48),turn=-26-29*t(f,382,399),nod=16*t(f,385,403))
+    person('b',m,'happy' if f<378 else 'panic',arms=(30+11*v,51+72*v),out=(39,52),turn=-26-29*t(f,382,399),nod=16*t(f,385,403))
     replace_part(k+3,leg)
     record_limb(leg)
     j=pose(-4.87,.65,44)
     person('j',j,expression(t(f,369,375),1,1),turn=19,nod=23*t(f,396,411))
     paddle(floor_sign(f))
-    if f<370:lens(camera,(-1.16,2.16,1.24),8.95-.87*v,0,21)
+    if f<370:lens(camera,(-2,2.16,1.24),10.1-.56*v,0,21)
     elif f<379:lens(camera,(-4.87,4.54,.65),2.36-.22*v,42,-7)
     else:
         a=t(f,379,390)
-        root=T(tip[0]+1.58+1.25*(1-a),tip[1]-.99-.12*(1-a),tip[2])@Y(-90)
+        root=T(tip[0]+1.58+1.25*(1-a),2.14,tip[2])@Y(-90)
         q=root@X(-90+19*(1-a))@T(0,-.58,0)
         # Plant a crouched support with the outside hand directly under the raised foot.
         base=root@T(-1.5,-.58,0)
@@ -141,6 +142,8 @@ def frame(f):
         orbit_stage(f)
         return grade(render(),.8)
     backdrop('S08')
+    for side in (-1,1):box(T(17*side,7,0),.25,18,36,'432140')
+    label(T(0,7.5,-5.45),'FREEZE DANCE',13,1.85,'191735','ffce5d')
     if f<90:push(f)
     elif f<160:exchange(f)
     elif f<181:
