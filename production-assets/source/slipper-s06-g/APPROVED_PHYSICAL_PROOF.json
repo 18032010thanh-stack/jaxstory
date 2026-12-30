@@ -1,0 +1,100 @@
+{
+  "scene": "S06-G",
+  "actual_native_count": 333,
+  "new_actual_native": 132,
+  "exact_F_retained": 201,
+  "actual_scene_solids": 73,
+  "all_native_clear": true,
+  "actual_category_failures": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "prop_pair": 0,
+    "support_bad": 0,
+    "grip_bad": 0,
+    "lens": 0,
+    "legacy": 0
+  },
+  "actual_foot_plant": {
+    "max_drift": 4.266989484095801e-06,
+    "max_pin": 5.457395885765451e-06,
+    "min_gap": 0.001999255269765854,
+    "max_gap": 0.0020009498111903667,
+    "fixed_world_stance_keys": 60
+  },
+  "actual_sole_grip_max": 4.76837158203125e-07,
+  "actual_medal_palm_pin_max": 0,
+  "actual_linked_award_same_matrix_delta": 2.0265579223632812e-06,
+  "actual_same_sole_head_surface_gap": {
+    "1825": 0.00799976009875536,
+    "1844": 0.008000562898814678
+  },
+  "actual_contact_config": [
+    {
+      "frame": 1825,
+      "target_role": "Robber B",
+      "original_source_surface_gap": 0.10894300788640976,
+      "original_closest_pair": [
+        "Slipper sole",
+        "Robber B knitted beanie crown",
+        [
+          -31.1282958984375,
+          19.184167861938477,
+          4.663662433624268
+        ],
+        [
+          -31.227031707763672,
+          19.230209350585938,
+          4.663662433624268
+        ]
+      ],
+      "delta_world": [
+        -0.09148535877466202,
+        0.04266053065657616,
+        0.0
+      ],
+      "corrected_actual_vertex_surface_gap": 0.00799976009875536,
+      "actual_overlap_triangles": 0,
+      "exact_triangle_contact_boundary_bracket": null
+    },
+    {
+      "frame": 1844,
+      "target_role": "Robber A",
+      "original_source_surface_gap": 0.10927039384841919,
+      "original_closest_pair": [
+        "Slipper sole",
+        "Robber A knitted beanie fold band",
+        [
+          -26.340940475463867,
+          17.994979858398438,
+          4.726389408111572
+        ],
+        [
+          -26.24909019470215,
+          18.054170608520508,
+          4.726389408111572
+        ]
+      ],
+      "delta_world": [
+        0.08512566238641739,
+        0.054857224225997925,
+        0.0
+      ],
+      "corrected_actual_vertex_surface_gap": 0.008000562898814678,
+      "actual_overlap_triangles": 0,
+      "exact_triangle_contact_boundary_bracket": null
+    }
+  ],
+  "same_actual_sole_rebound_source_boundary_world_delta": {
+    "1848": 0.0,
+    "1849": 0.0,
+    "1876": 0.0
+  },
+  "actual_late_camera_to_same_sole_surface_min": 1.443340539932251,
+  "actual_live_props_included_in_camera_guard": true,
+  "whole_other_actor_poses_exact": true,
+  "source_approval_pending": false,
+  "actual_new_meta_max": 0,
+  "independent_scene_gate": "PASS G complete333, actual joint S05-I to S06-G F1598\u20131607 PASS; silent V1 picture only"
+}

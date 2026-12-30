@@ -1,0 +1,187 @@
+{
+  "contains": 36,
+  "bytes_without_manifest": 33599328,
+  "max_piece_bytes": 3900000,
+  "files": [
+    {
+      "path": "APPROVED_FRAME_RECEIPTS.json",
+      "bytes": 74415,
+      "sha256": "01cf8847c488f5aaee052aa7548cfbbcd07582255db5837fc5909d320c233d89"
+    },
+    {
+      "path": "APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 2767,
+      "sha256": "eb79d1507fbe0cb0fc87f2f77c850526df1049917f3c2e9d6520d62c67710f15"
+    },
+    {
+      "path": "BASE_REQUIREMENTS.json",
+      "bytes": 733,
+      "sha256": "d35d631505a95231a1b70a4574a6c160dcdfefed6c8bdd20cca8dc984fd659ca"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 2661,
+      "sha256": "8c057dc9f5852a8cd2808a55b6142d570c1c21374f4b13b15c98578572e38152"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10382,
+      "sha256": "3395953b3a9496c0919b329a37b7a82f9179fd825b971799686fc6fef7997a1d"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 2713,
+      "sha256": "3d394ec8076551c936f7e6c0581130a2a36eda66bfc9828b6929de4fa4fd19fa"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 3937,
+      "sha256": "b982b6354c0f16596360905682b8c12de249d850d7b16f76b1d0eb9340773093"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "f75c31230cce863e16a4fe5775f2172f8d4975405d6db46995a4834a2d86af20"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "fbe91951fc349b99e97eee9300c7a4923d17810f6cf0d29a205f06109028ffe6"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "cad32e768bfd55e91435bf3edeb33af64786a5d56813cefaac2946073a8cf234"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part04",
+      "bytes": 3900000,
+      "sha256": "26e5b478473cac7fb4668aba380c9e01dc8bf34361eef8b694e5a993e7570319"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part05",
+      "bytes": 3900000,
+      "sha256": "8dd94a679ca9c35f528e66f82420f1f70c65487d9225ee4473b1c1f1666daf95"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part06",
+      "bytes": 3900000,
+      "sha256": "c16df58433eee82ca8d95cfbf6a1ebfeaaea0287a04c44e36d3316124af181fb"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part07",
+      "bytes": 3900000,
+      "sha256": "c11ebdc00a6cf056481fa25af9cedd78ef1075cc756d0ffc059ff2fb30a81c1c"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part08",
+      "bytes": 3900000,
+      "sha256": "f3cca26140cdd1d94e37349ea115b9cc2fd9fd0a18e982408663f524e903160f"
+    },
+    {
+      "path": "native_parts/scene06.tar.zst.part09",
+      "bytes": 497896,
+      "sha256": "983b9ad0fab11047dabd13f720d83219b608a23e8ae33384e8f7ce19791c3c8d"
+    },
+    {
+      "path": "payload/S06_APPROVED_PICTURE_CAPTIONS.json",
+      "bytes": 1243,
+      "sha256": "10cfde37a626e8771e6653cd0ebe73161ad568bca22efe80f695f3f5bd8f251a"
+    },
+    {
+      "path": "payload/S06_E_award_withdrawal.json",
+      "bytes": 82,
+      "sha256": "26a920ebde6c26d819d7664d67a836902b055f481e64922823a16ec3caad6046"
+    },
+    {
+      "path": "payload/S06_G_camera_contact_config.json",
+      "bytes": 25977,
+      "sha256": "164e5111181e4232042e1e1fa79005b3790f609b213bc7cf0e6e59e0725d5c43"
+    },
+    {
+      "path": "payload/assets/special/medal/LICENSE_AND_SOURCE.json",
+      "bytes": 772,
+      "sha256": "a0e5ddd584a120c2df5d22577389ec228abf57d32d6f5a1cd06038f0b9134f11"
+    },
+    {
+      "path": "payload/assets/special/medal/cartoon-medal.glb",
+      "bytes": 1267952,
+      "sha256": "24dee4f66e5e4c16b23c3084c976ab539224fe5a0f0a68d79e8906d1b93851a0"
+    },
+    {
+      "path": "payload/assets/special/pouch/LICENSE_AND_SOURCE.json",
+      "bytes": 448,
+      "sha256": "48fa7e26fe922f42bdbc23d6fac997b49301cac8f18f0be814906101310ef986"
+    },
+    {
+      "path": "payload/assets/special/pouch/pouch.glb",
+      "bytes": 24804,
+      "sha256": "e6d3f12a63cfb7b2b505ae60dec7e174dd33c16933c5db9e2286a7b55863ff7b"
+    },
+    {
+      "path": "payload/audit/scene06_guard_current.py",
+      "bytes": 15140,
+      "sha256": "bd7ed1f49aec3da2ebffd02dc878449177cbefaaec9fc9c20948cf87e8c4860b"
+    },
+    {
+      "path": "payload/caption_s06_g.py",
+      "bytes": 1988,
+      "sha256": "7897f0ed0e5cc05f72af811a7d712bee10aa8544cea810191d5ad07436aae2bc"
+    },
+    {
+      "path": "payload/fabric/bank_burlap_sack.png",
+      "bytes": 74869,
+      "sha256": "f07a61cc14ed983e81f744eedc4b6fdeed2ed23aaab8248bd241b72aeb72e761"
+    },
+    {
+      "path": "payload/fabric/bank_stone_floor.png",
+      "bytes": 273271,
+      "sha256": "2ee47dec50ecc8240f2f79c9f32b17c42516c9914fc197917c9ec2cfe2e6b706"
+    },
+    {
+      "path": "payload/fabric/bank_tan_brick.png",
+      "bytes": 4178,
+      "sha256": "a107ef58ac4fa79df7d427bf475305eef9a4cdfbd214704f8e189cab2f7662dc"
+    },
+    {
+      "path": "payload/locked/SCENE06_APPROVAL.json",
+      "bytes": 2472,
+      "sha256": "47ca868c9ee0d4a177fdf7e95f46e024d3be5790cd63c8e7355c2381ce06879e"
+    },
+    {
+      "path": "payload/locked/SCENE06_OUTGOING_1931_1935.json",
+      "bytes": 60077,
+      "sha256": "738da0de4a1d6c17dbd029e2a706e0e8a7b9bbc1347ce32436dc9204584db8ef"
+    },
+    {
+      "path": "payload/scene06_bank_F.py",
+      "bytes": 31266,
+      "sha256": "27f5027bdd26dd35d4861a5f5a35fa2cefc378c39aba2c4e82eaa44d8ae6261c"
+    },
+    {
+      "path": "payload/scene06_bank_G.py",
+      "bytes": 5012,
+      "sha256": "1ef373b8bf643c88d8f158d071bb8d35ee2a3d294d7d7413f5cd9028e9c5392c"
+    },
+    {
+      "path": "render_s06_g.py",
+      "bytes": 6087,
+      "sha256": "20b1a289dcce9621be2adf6b2acdcbf56cacf30cf4997d129fc674225110dd40"
+    },
+    {
+      "path": "scripts/recompose_approved_actual.py",
+      "bytes": 2821,
+      "sha256": "44f0b95a4624bcdcfda840d92e72d03f780f7d10fd4065700c2e300eedb9b98b"
+    },
+    {
+      "path": "scripts/relink_project_misc.py",
+      "bytes": 2191,
+      "sha256": "3d09361ddea796f260599c4a0227b39aa328d6b2b2dbebf6f8a33f6b535625c0"
+    },
+    {
+      "path": "scripts/restore_transport.py",
+      "bytes": 3174,
+      "sha256": "7ba30f6a6304bcc4dfacf71f717373243b21898d276081f4bdaa298a9b0ccd2a"
+    }
+  ]
+}

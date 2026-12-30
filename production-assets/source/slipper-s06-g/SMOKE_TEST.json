@@ -1,0 +1,85 @@
+{
+  "blender": "4.3.2",
+  "scene": "S06-G",
+  "native_range": [
+    1603,
+    1935
+  ],
+  "scope": "Fresh clean layered current source whole333 physical/native metadata replay, 19 actual raw/captioned sample renders, 8 fresh locally restored native sample renders, actual approved raw/captioned receipts and exact actual video reassembly. No protected source raster or original user media included. Full secondary picture rerender/audio not performed.",
+  "prior_dependency_manifest_sha256": {
+    "base_manifest_sha256": "e250696fc10e71225ca1218d7268124e84dcdb538c61e77f3ca959855d9192eb",
+    "o_manifest_sha256": "c7b4bc1673fc03067c8f538ded7c0d5a529bc5aea8478520c7c4e0582fe62524",
+    "q_manifest_sha256": "885fdaf0c2416491f829397d657935c497f918b17514d438369970c7b4e9d604",
+    "s05_manifest_sha256": "5b776b9882a5ef55abf97a7f6df85f5ab5165623b55c204271a0ca510431bb28",
+    "canonical_repo_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+    "runtime_predecessor_scene": "S05-I exact outgoing approved source lock",
+    "current_visual_predecessor_actual_sha256": "6c2663013cce02483ab085dc54d0f061cb7219d278d85d3db9ad5e91da7fc626",
+    "prior_shared_footplant_sha256": "f734bc14f0ec0159205b93c242bf03432dc3c8db85ebe1daa8233abea36a0bc8"
+  },
+  "native_sample_frames": [
+    1603,
+    1630,
+    1682,
+    1683,
+    1703,
+    1753,
+    1754,
+    1770,
+    1815,
+    1816,
+    1825,
+    1826,
+    1844,
+    1849,
+    1868,
+    1876,
+    1877,
+    1906,
+    1935
+  ],
+  "raw_samples_exact": 19,
+  "captioned_samples_exact": 19,
+  "locally_rehydrated_pose_frames": [
+    1630,
+    1703,
+    1753,
+    1770,
+    1826,
+    1844,
+    1868,
+    1906
+  ],
+  "locally_rehydrated_pose_samples_exact": 8,
+  "strict_pose_sources": 8,
+  "all_original_complete_facial_payloads_absent_per_pose": 17,
+  "scalar_id_pinned_neutral_slots_per_pose": 17,
+  "canonical_original_hair_raw_bytes_absent": true,
+  "inactive_true_fake_user_mapping_verified": true,
+  "transport_manifest_sha256": "b982b6354c0f16596360905682b8c12de249d850d7b16f76b1d0eb9340773093",
+  "guard": {
+    "all_clear": true,
+    "native_count": 333,
+    "actual_scene_solids": 73,
+    "elapsed_seconds": 121.20730408799864,
+    "issue_counts": {
+      "structure": 0,
+      "head": 0,
+      "cross": 0,
+      "noncarrier": 0,
+      "prop_pair": 0,
+      "support_bad": 0,
+      "grip_bad": 0,
+      "lens": 0,
+      "legacy": 0
+    },
+    "complete_native_source_meta_max_delta": 0
+  },
+  "verified_current_actual_raw_and_captioned_receipts": 333,
+  "exact_current_actual_encoded_reassembly_sha256": "f8384532d13eb6e22de63be5454e2425e5053873fa0c585c5ac167a7b9252150",
+  "full_actual_picture_decode_pass": true,
+  "dimensions": [
+    432,
+    768
+  ],
+  "fps": 60
+}
