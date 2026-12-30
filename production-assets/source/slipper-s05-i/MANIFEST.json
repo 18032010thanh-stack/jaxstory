@@ -1,0 +1,147 @@
+{
+  "contains": 28,
+  "bytes_without_manifest": 27478127,
+  "max_piece_bytes": 3900000,
+  "files": [
+    {
+      "path": "APPROVED_FRAME_RECEIPTS.json",
+      "bytes": 71555,
+      "sha256": "7d3507d1bd2cace5464e313daa7bfd4c167325fb60b6a12b7b174cfbe9fd8366"
+    },
+    {
+      "path": "APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 1774,
+      "sha256": "578e7291ce98ef0ca27166dc0a854d5ba3c0018980078169c0f3fae53f483523"
+    },
+    {
+      "path": "BASE_REQUIREMENTS.json",
+      "bytes": 591,
+      "sha256": "5b97efc9c40cc914371af9e68c0cf7342be65dc8dcac700b31c6341892f491b2"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 3580,
+      "sha256": "b574dfeb5c9fd0f992269af39ab1c5b35c08b75a7aa24589a31bca7e92bfb14a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4051,
+      "sha256": "1d20d4320b79d6610c408d653a9518409d5c9f62204789ec357171fe635ef67e"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 11129,
+      "sha256": "3d12a44ab075d4754842a5f133968724445a710d6e6047bd41b14f1337c69f05"
+    },
+    {
+      "path": "payload/S05_I_motion_config.json",
+      "bytes": 530,
+      "sha256": "ebbcf20efcdcc4ddaa659b09c02a198bba92a9e78915fbdad7d7f9ebed9166c1"
+    },
+    {
+      "path": "payload/approved_picture_captions.json",
+      "bytes": 1087,
+      "sha256": "84ea4d65c45f2b9fd0078799667863e408c9178ef3850c7c6a0f82c93bce2277"
+    },
+    {
+      "path": "payload/assets/special/fonts/DejaVuSans-Bold.ttf",
+      "bytes": 708920,
+      "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+    },
+    {
+      "path": "payload/audit/rigid_footplant_path.py",
+      "bytes": 5422,
+      "sha256": "f734bc14f0ec0159205b93c242bf03432dc3c8db85ebe1daa8233abea36a0bc8"
+    },
+    {
+      "path": "payload/caption_s05_i.py",
+      "bytes": 1984,
+      "sha256": "e00d2fd166874fe84593b15d9714068f238013af439a9cb7815972ff6f29aade"
+    },
+    {
+      "path": "payload/fabric/school_corridor_tile.png",
+      "bytes": 125841,
+      "sha256": "b6dd63fa9dba312c9b45d2332cef09d537381610e74dc0fc61a413def4b03466"
+    },
+    {
+      "path": "payload/fabric/school_grass.png",
+      "bytes": 396366,
+      "sha256": "e1675a4502deaa2cd8a026405efca7bc5ec9a186ae60d0e328c190afb248bedc"
+    },
+    {
+      "path": "payload/fabric/school_red_brick.png",
+      "bytes": 262780,
+      "sha256": "3441764fe8dcff8194f4dbda061d23370049459cf42dde33f464351da25bf0b3"
+    },
+    {
+      "path": "payload/locked/SCENE05_APPROVAL.json",
+      "bytes": 1245,
+      "sha256": "805ecc548a1684d36bea1e197546255c41b35488c910815c3fd7788e7afe4fe8"
+    },
+    {
+      "path": "payload/locked/SCENE05_OUTGOING_1598_1602.json",
+      "bytes": 18619,
+      "sha256": "a28982f6f78d549a72588956b85739fc8aa8c5190f586570129783bd1ceb5abe"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1388.blend.json",
+      "bytes": 769,
+      "sha256": "08264111a72838f337fd4767b8f3c8f29d5a6ae6afba4a3481ce0a3fea7f70da"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1388.blend.part00",
+      "bytes": 3900000,
+      "sha256": "af5c8e8fec7c4e00b01d12227c490836b263303f27eb8aa1024e5216cfd341e3"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1388.blend.part01",
+      "bytes": 3900000,
+      "sha256": "b2ed89262196d806c76264e6f17cfa37e828c71098972d3de3832bea1687d81b"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1388.blend.part02",
+      "bytes": 3900000,
+      "sha256": "91679e68358696df142274fcd241ff900b310be4097a99cc52385223eaeefcc5"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1388.blend.part03",
+      "bytes": 1218000,
+      "sha256": "179e13552b82394475f6ea865cb6af225ae360f6997017f769e32ef350dc0019"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1580.blend.json",
+      "bytes": 769,
+      "sha256": "20a3de5052817c3bde04a70fb614d9aa10df7a6cbd2ad7f8989bd914af35acf3"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1580.blend.part00",
+      "bytes": 3900000,
+      "sha256": "1ad45dbe76958a17e9fa505ab22230507c168c76ec9df650db25437b7bb1a8ad"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1580.blend.part01",
+      "bytes": 3900000,
+      "sha256": "a5d75f220d5790b986f8217ce0895e7b1377a0a19b20a8c18966789b55a3c2c1"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1580.blend.part02",
+      "bytes": 3900000,
+      "sha256": "34196b8d6a6aa4b3c4b67746d80dfcb9653be067ba1a11f1def376328be453c8"
+    },
+    {
+      "path": "payload/pose_snapshots/S05_I_F1580.blend.part03",
+      "bytes": 1216159,
+      "sha256": "88cd7b46afbd48072e92f473e70e89cedbf96a06a8ec2516919c240bb001f836"
+    },
+    {
+      "path": "payload/scene05_principal_I.py",
+      "bytes": 22054,
+      "sha256": "5fa6aba05f899013f5139f86d2988a8dd27cac9c4951eeb51bedd3ef1546cf9a"
+    },
+    {
+      "path": "render_s05_i.py",
+      "bytes": 4902,
+      "sha256": "3258c1c0687dc184c570595a7020012592d0bc9b32d261a1ca336181bd099d61"
+    }
+  ]
+}

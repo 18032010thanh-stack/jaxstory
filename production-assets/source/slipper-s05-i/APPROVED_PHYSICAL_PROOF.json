@@ -1,0 +1,67 @@
+{
+  "scene": "S05-I",
+  "native_count": 320,
+  "native_range": [
+    1283,
+    1602
+  ],
+  "new_affected_actual_guard_count": 177,
+  "unchanged_actual_H_physical_count": 143,
+  "solid_count": 284,
+  "geometry_failures": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "lens": 0,
+    "prop_pairs": 0,
+    "legacy_visible": 0
+  },
+  "principal_support_failure_count": 0,
+  "principal_true_stance_points": 141,
+  "max_principal_stance_pin": 5.398659558017137e-06,
+  "max_principal_same_support_xy_drift": 5.3990567410875826e-06,
+  "actual_ground_gap_range": [
+    0.0019998415373265743,
+    0.002000457141548395
+  ],
+  "original_phone_pin_max": 3.5762786865234375e-07,
+  "original_sole_pin_max": 0,
+  "motion": {
+    "native_count": 177,
+    "root_gait_phone_cap_and_carrier_exact_native": true,
+    "actual_rig_metadata_mismatches": [],
+    "exterior_same_sole_world_center_max_delta": 0,
+    "challenge_exact_same_sole_pin_max": 0,
+    "challenge_projected_width_range": [
+      0.20398,
+      0.25754
+    ],
+    "challenge_visible_width_min": 0.20398,
+    "physical_guard_all_clear": true
+  },
+  "camera_depth": {
+    "checked_native": 122,
+    "actual_current_exterior_objects": 77,
+    "clip_end": 38,
+    "maximum_active_static_geometry_depth": 27.738900899887085,
+    "maximum_shoe_center_depth": 8.79675,
+    "maximum_principal_eye_depth": 7.95209,
+    "actual_previous_spa_object_retained_visible_state": true,
+    "prior_artifact_ray_distance": 41.737464074175946,
+    "all_relevant_exterior_inside": true
+  },
+  "changed_native_ranges": [
+    [
+      1384,
+      1438
+    ],
+    [
+      1481,
+      1602
+    ]
+  ],
+  "actual_patch_decoded_exact_count": 177,
+  "exact_unchanged_actual_decoded_count": 143,
+  "latest_Q_seam_pass": true
+}

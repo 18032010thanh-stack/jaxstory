@@ -1,0 +1,26 @@
+{
+  "status": "INDEPENDENT_SCENE_PASS",
+  "scene": "S05",
+  "revision": "I",
+  "native_range": [
+    1283,
+    1602
+  ],
+  "native_count": 320,
+  "actual_sha256": "6c2663013cce02483ab085dc54d0f061cb7219d278d85d3db9ad5e91da7fc626",
+  "file": "production-assets/renders/slipper/scene05-I-silent.mp4",
+  "source_code": "scene05_principal_I.py",
+  "source_code_sha256": "5fa6aba05f899013f5139f86d2988a8dd27cac9c4951eeb51bedd3ef1546cf9a",
+  "original_approved_source_code_sha256": "4ccb43c1b01286bff0253d052121873ad8921c0d94e5255206ed377806037a64",
+  "motion_config": "S05_I_motion_config.json",
+  "motion_config_sha256": "ebbcf20efcdcc4ddaa659b09c02a198bba92a9e78915fbdad7d7f9ebed9166c1",
+  "production_caption_cues": "approved_picture_captions.json",
+  "production_caption_renderer": "caption_s05_i.py",
+  "outgoing_state": "locked/SCENE05_OUTGOING_1598_1602.json",
+  "latest_Q_seam_pass": true,
+  "retained_historical_O_setup_lock": "locked/SCENE04_APPROVAL.json",
+  "width": 432,
+  "height": 768,
+  "fps": 60,
+  "scope": "Independent complete 320 native silent picture review and Q outgoing seam pass. 177 newly corrected source renders plus 143 retained previous decoded picture frames. No audio/final episode/V2 or new owner final approval."
+}
