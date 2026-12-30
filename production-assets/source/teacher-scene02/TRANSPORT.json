@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene02": {
+      "archive": {
+        "bytes": 4249270,
+        "sha256": "8f25253953da754d843ff8dc81aac3204f0d7994fd89ba357787db77b6be5abf"
+      },
+      "files": [
+        {
+          "path": "native/S02_Booth_0240.blend",
+          "bytes": 10161532,
+          "sha256": "8e787eda63d94db663bf452aec4bd177ad797c130ca08bd36e14d3bebadcb106"
+        },
+        {
+          "path": "native/S02_Booth_0284.blend",
+          "bytes": 10161532,
+          "sha256": "fbf536d0eaa58be13ff111be553b9ba32673af8bdb27563c790162de77a6e7eb"
+        },
+        {
+          "path": "native/S02_Booth_0328.blend",
+          "bytes": 10161532,
+          "sha256": "58b91f44cd8e88ce85e5a4b74ee5d8cca04075805cd5d8dbf5ee217a773aa734"
+        },
+        {
+          "path": "native/S02_Booth_0343.blend",
+          "bytes": 10161532,
+          "sha256": "8ecdfb15f7f20da29e8f14ab96784f59fecbe86382e6e3c8831be25a15c12ac4"
+        },
+        {
+          "path": "native/S02_Booth_0364.blend",
+          "bytes": 10161532,
+          "sha256": "be36998019f5cd6e952c44d155c970f6ebc83b7f049a828b1aa6845fa1a8ce3b"
+        },
+        {
+          "path": "native/S02_Booth_0399.blend",
+          "bytes": 10161532,
+          "sha256": "215960278937309c6ba88d4ab0057217d16261c966f4f2b17477f052522e29c1"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene02/scene02.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "5883d65ef6ba5e281c9331420c8ee40fdf22f523df79d6ce356f31913c694491"
+        },
+        {
+          "path": "parts/scene02/scene02.tar.zst.part02",
+          "bytes": 54966,
+          "sha256": "74fee1d422681a8f096de7ad7d30d61d7375fefa8061d7ff502a0a2e1a3cab66"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene02-R8-silent.mp4",
+      "bytes": 1186003,
+      "sha256": "c1c54f6a52dc9c32bfeea9541a192b04c994593d6a83131030be7b021bf4d632"
+    }
+  ]
+}

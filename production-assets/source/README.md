@@ -1,0 +1,14 @@
+# Editable production sources
+
+These sources are the current recoverable versions, not completed episodes.
+
+| Group | Contents | Reopen verification |
+|---|---|---|
+| [Slipper S01–S03](slipper/README.md) | Cast E, 3 editable pose snapshots, full procedural 810-frame replay source, licensed props and continuity checkpoints | 10/11 sampled actual RGB exact, one differs by 9 pixels (max 3/255). |
+| [Teacher C6 / S01 R3](teacher/README.md) | Original C6 cast, 2 editable scene 1 snapshots and replay code. R3 is the previous baseline reopened by owner. | 2 rehydrated samples exact; source rebuilt all 8 selected poses. |
+| [Teacher S02 R8](teacher-scene02/README.md) | 6 editable packed native poses, complete 160-frame procedural replay and captions. | All 6 rehydrated samples exact, procedural source rebuilt 6 poses. |
+| [Pick Dad E4+Son / S01–S03](pick-dad/README.md) | Original actors and layered authored wardrobe, 10 animated native Blender components covering all 764 frames, compositor and exact source manifest. | 10 rehydrated native samples exact; all 3 complete generated silent MP4s rebuilt byte-identically. |
+
+Use the exact versioned canonical donor checkout and authorized MISC assets described in each README. Public .blend files contain neutral placeholder materials for the original MISC image slots (Slipper also restores original hair rasters locally); they do not duplicate the original unverified image pixels. Transport parts are SHA-256 checked during reassembly. A Blender snapshot is an editable pose, not a keyed timeline; use the procedural replay for entire Teacher and Slipper scenes. Dad native components retain keyed local timelines. Public previews are silent; do not claim audio or complete episode final.
+
+The root [production workflow](../../production-docs/SYNC.md) records scene-gate updates and periodic GitHub synchronization. New sources receive new versions rather than overwriting accepted checkpoints.

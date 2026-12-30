@@ -9,3 +9,6 @@ Licensing from primary creator/model distributor descriptions. Only specialized 
 | Future classic phone | Candidate research only, not used/downloaded | Exact source-recognizable 3310 shape; require lawful accessible free compatible 3D source or own real dimensional model. [CC0 vector reference](https://commons.wikimedia.org/wiki/File:Nokia_3310.svg) may guide geometry if no accessible source. |
 
 Credit creator, source, license and modification for CC BY assets in final public handoff. No music sourced or added to the current silent retake.
+
+## Canonical assets and redistribution caveat
+Pinned Town Story Engine donor includes an MIT license file. The original RbxFacePanelRig_v0.1_MrXen0.zip is owner-provided in the pinned face handoff. Its exporter code has a GPL-3.0 license, but the handoff explicitly explains that this **does not establish an independent license for the Misc facial textures**. Do not claim public redistribution permission from the exporter license. Native packages/rendered work that include those genuine user-provided textures belong only in owner-authorized project access until the relevant texture rights/audience are established. The source reference footage and music are not redistributed.
