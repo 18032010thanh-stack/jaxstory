@@ -9,7 +9,7 @@ This is a scene-level **internal visual/physical QA** record, not an owner accep
 | Slipper | 1 | 0–271 | 4.533 s | Corrected B | PASS: alternate planted gait, discovery, pickup and transformation. |
 | Slipper | 2 | 272–462 | 3.183 s | Coherent scene | PASS: failed handoff, grounded recoil, Mom and spa payoff. |
 | Slipper | 3 | 463–809 | 5.783 s | E | PASS: scolding, unopened brush, unique flying shoe, hit/rebound/catch, optical clearance and clean replay. |
-| Slipper | 4 | 810–1282 | 7.883 s | in production | OPEN: full school narrative build, not yet independently passed. |
+| Slipper | 4 | 810–1282 | 7.883 s | K, correction pending | HOLD: complete scene rendered; mocking eyes, untucked shirt cue and prominent non-source staging prop require grouped correction. Preserve true prop/ricochet contacts and grounded support. |
 | Pick Dad | 1 | 0–226 | 3.783 s | E4 + Son cosmetic refinement | PASS: invitation/reaction/audition setup, actual stationary support, corrected chair and gavel, source-linked cast appearance. |
 | Pick Dad | 2 | 227–461 | 3.917 s | E4 + Son cosmetic refinement | PASS: planted first audition, clock contradiction, physical gavel/rejection and fall, source-linked outfit. |
 | Pick Dad | 3 | 462–763 | 5.033 s | E4 + Son cosmetic refinement | PASS: planted second audition, eye-closure joke, response, real strike/fall/next entrant and verified continuity. |

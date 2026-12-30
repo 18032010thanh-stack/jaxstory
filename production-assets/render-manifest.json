@@ -1,0 +1,41 @@
+{
+  "type": "generated actual-only silent native review scenes",
+  "verified_bytes": {
+    "renders/teacher/scene01-R3-reopened-baseline-silent.mp4": {
+      "sha": "da3111e461eb40be1bbcf2d628a0d4fa9abc6f10",
+      "sha256": "109848c6fbed7bb9d789cc1d3d202390f28365d68b4f96039c0197b2919f715f",
+      "bytes": 3552397
+    },
+    "renders/slipper/scene01-corrected-silent.mp4": {
+      "sha": "72a7a5947039765027711d1398c1075932df15bb",
+      "sha256": "6481a90fb564431133a4a28ff7edca607331560923043cffab52dc696484cf19",
+      "bytes": 1174898
+    },
+    "renders/slipper/scene02-silent.mp4": {
+      "sha": "9e6c494d7cf2d383b99d401313d9761b34dadb7b",
+      "sha256": "b654341810d70329cc26cff9f7a621ddc2e5ae22c3b2bae031aacd097dc251b5",
+      "bytes": 540803
+    },
+    "renders/slipper/scene03-E-silent.mp4": {
+      "sha": "ee4ff217dbf5a679927c68d54da083f52a25fd8b",
+      "sha256": "4f04f41394326e84b02a6870b421f92fdb9c5d7a2b11819336cfa891d9c4974c",
+      "bytes": 983533
+    },
+    "renders/pick-dad/scene01-E4-SON-silent.mp4": {
+      "sha": "d3b62ab03b98cd4e0cc58c8612122f67eb060059",
+      "sha256": "b35d8f7454613a8b76e4e48cb6d9bbbd17d48115dda6270d391930c67f445ef6",
+      "bytes": 1589511
+    },
+    "renders/pick-dad/scene02-E4-SON-silent.mp4": {
+      "sha": "83aad142b4aa39e9612c1652696500ad91731500",
+      "sha256": "5123a3bac16cc6e9076a0612d4e34002b97adc28ba259bb0bb9603568e97e522",
+      "bytes": 1710440
+    },
+    "renders/pick-dad/scene03-E4-SON-silent.mp4": {
+      "sha": "cf07b6245feb68840d5dd97a9f84d29645acf56b",
+      "sha256": "5e7e379475ad5c2fd1241e123418ecb861327c1be2b194079cc829ff10c37cf3",
+      "bytes": 2578613
+    }
+  },
+  "notes": "Teacher R3 is explicitly reopened baseline; Slipper and Pick Dad scenes 1–3 internal picture pass only, not owner/episode/audio/final."
+}
