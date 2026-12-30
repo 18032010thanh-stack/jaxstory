@@ -246,7 +246,7 @@ def interp(i,kn): # cubic smoothstep, explicit already-timed motion with no drif
 N=1393; s.frame_end=N
 scale={k:actors[k].scale[0] for k in actors}
 # Motion cues: world x/y, foot base, yaw, root pitch & roll; all rotations only at real native joint pivots.
-Hpath=[(0,(1.5,-9.2)),(42,(1.5,-5.38)),(90,(1.52,-5.32)),(145,(1.65,-4.72)),(248,(1.58,-4.23)),(633,(1.55,-4.20)),(762,(1.21,-3.94)),(822,(.61,-2.58)),(866,(-.25,-2.18)),(930,(-.4,-1.65)),(985,(-.22,-1.37)),(1012,(.04,-.54)),(1040,(.08,-.36)),(1130,(.13,-.45)),(1210,(.39,-.82)),(1260,(1.48,-3.83)),(1296,(1.37,-5.56)),(1345,(1.64,-7.65)),(1392,(2.0,-9.45))]
+Hpath=[(0,(1.5,-9.2)),(42,(1.5,-5.38)),(90,(1.50,-5.30)),(105,(1.50,-5.22)),(119,(1.14,-4.81)),(138,(-.42,-3.72)),(172,(-.49,-3.52)),(219,(.33,-3.67)),(248,(1.58,-4.23)),(633,(1.55,-4.20)),(762,(1.21,-3.94)),(822,(.61,-2.58)),(866,(-.25,-2.18)),(930,(-.4,-1.65)),(985,(-.22,-1.37)),(1012,(.04,-.54)),(1040,(.08,-.36)),(1130,(.13,-.45)),(1210,(.39,-.82)),(1260,(1.48,-3.83)),(1296,(1.37,-5.56)),(1345,(1.64,-7.65)),(1392,(2.0,-9.45))]
 Wpath=[(0,(-1.48,4.03)),(170,(-1.48,4.03)),(190,(-1.60,3.93)),(205,(-1.89,3.46)),(228,(-1.98,3.00)),(310,(-1.99,2.94)),(450,(-2.01,3.13)),(530,(-1.58,3.20)),(576,(-1.47,2.56)),(631,(-1.66,2.79)),(779,(-1.6,2.77)),(838,(-1.88,2.81)),(901,(-1.45,2.86)),(1000,(-1.37,2.82)),(1122,(-1.20,2.42)),(1191,(-1.21,2.42)),(1207,(-1.48,2.75)),(1392,(-1.46,2.83))]
 Bpath=[(0,(.67,4.33)),(190,(.67,4.33)),(205,(1.48,4.36)),(320,(1.61,4.29)),(347,(1.94,3.99)),(377,(2.17,3.16)),(485,(2.20,3.1)),(573,(2.24,3.03)),(850,(2.17,3.12)),(1040,(2.15,3.15)),(1185,(2.11,3.12)),(1230,(1.66,3.12)),(1305,(1.76,3.1)),(1392,(1.74,3.05))]
 hpitch=[(0,0),(98,0),(112,23),(128,5),(145,0),(233,0),(496,0),(510,7),(574,-3),(760,0),(830,-6),(879,0),(975,0),(1004,-13),(1014,-22),(1026,0),(1220,0),(1260,5),(1392,0)]
@@ -280,6 +280,9 @@ def motion(k,i):
   if k=='H':x+=interp(i,[(0,.05),(177,.25),(762,.29),(930,-.16),(986,0),(1040,0),(1210,.08),(1300,-.05)])
   if k=='W':x+=interp(i,[(0,0),(184,0),(240,-.12),(525,-.12),(575,.49),(630,.14),(1120,.04),(1392,-.05)])
   if k=='B':x+=interp(i,[(0,.02),(320,.11),(570,-.03),(1200,.13),(1260,.04)])
+ # People rise and step fully in front of the couch plinth, not into its lower frame.
+ if k=='W':y-=interp(i,[(0,0),(184,0),(205,.12),(229,.47),(1110,.32),(1392,.36)])
+ if k=='B':y-=interp(i,[(0,0),(311,0),(328,.23),(348,.51),(375,.49),(1392,.47)])
  z=3*scale0+.047; pitch=0;roll=0;sit=0;hop=0
  if k=='H':pitch=-interp(i,hpitch);roll=interp(i,[(0,0),(155,-1),(453,0),(476,3),(505,0),(782,-1),(843,2),(881,-1),(1018,1),(1392,0)])
  elif k=='W':
@@ -298,7 +301,10 @@ def motion(k,i):
   if k=='B' and not v2 and 1349<=i:a[0]*=.32
   if k=='H' and not v2 and 450<=i<481:a[1]*=.80
   a[0]+=.7*sin(i*.07+(.7 if sh=='l' else 1.3));joint=b.data.objects[dn+' '+side+' Arm'];keyrot(joint,i+1,tuple(R(q) for q in a))
-  leg=b.data.objects[dn+' '+side+' Leg'];sw=(stepangle if side=='Left' else -stepangle)-78*sit;keyrot(leg,i+1,(R(sw),0,0))
+  leg=b.data.objects[dn+' '+side+' Leg'];sw=(stepangle if side=='Left' else -stepangle)-78*sit
+  if k=='H' and 100<=i<=145:
+   sw+=interp(i,[(100,0),(108,-36 if side=='Left' else 0),(117,-15 if side=='Left' else -32),(126,0 if side=='Left' else -18),(139,0)])
+  keyrot(leg,i+1,(R(sw),0,0))
  qh=b.data.objects[dn+' Head'];headroll=0;hX=1.8*sin(i*.079+(k=='W'));hZ=1.7*sin(i*.041)
  if k=='H':
   hX+=interp(i,[(0,-1),(38,-4),(105,4),(119,19),(145,-5),(250,-2),(310,3),(448,-7),(505,-2),(570,4),(883,0),(996,11),(1017,16),(1040,0),(1135,-5),(1230,1),(1342,-3)]);hZ+=interp(i,[(0,-1),(43,10),(195,0),(300,9),(446,-12),(562,-9),(600,9),(850,12),(930,-4),(1145,7),(1270,-6),(1340,-11)])
@@ -312,11 +318,38 @@ def motion(k,i):
 samples=sorted(set([0,N-1,*range(0,N,4),*CUTS[:-1],*([1006,1011,1015,1018,1021,1026])]+[f for pts in gest.values() for f,_ in pts]+[f for line in (Hpath,Wpath,Bpath) for f,_ in line]))
 for i in samples:
  for role in actors:motion(role,i)
+# In the standing phases, put the lowest actual plantar vertex on the current support level.
+# Sitting and reaction hop expressly keep their source-learned arcs; no rig scaling or new joints.
+b.context.view_layer.update()
+footpts={(k,l):[v.co.copy() for v in meshes[k][l+' Leg'].data.vertices] for k in actors for l in ('Left','Right')}
+initial_z={k:[] for k in actors}
+lower_floor=0.009
+for i in range(0,N):
+ s.frame_set(i+1)
+ for k,root in actors.items():
+  # y -6.52 is the actual doorway; doormat (.0695), carpet (.0335) or wooden floor, sidewalk (−.010).
+  if (k=='W' and i<216) or (k=='B' and i<351):continue
+  offsets=[]
+  for side in ('Left','Right'):
+   ob=meshes[k][side+' Leg'];w=ob.matrix_world;floorpts=[w@v for v in footpts[k,side]];sole=min(floorpts,key=lambda v:v.z)
+   # Surface candidates tested by actual occupied map footprint, not guessed joint Z.
+   x,y,_=sole
+   sup=(.0695 if abs(x-1.45)<1.85 and abs(y+5.1)<.875 else .0335 if abs(x+.28)<5.0 and abs(y-2.36)<3.05 else -.010 if y< -6.46 else lower_floor)
+   offsets.append(sup-sole.z)
+  delta=max(offsets);initial_z[k].append((i,root.location.z+delta+.004))
+for k,vals in initial_z.items():
+ root=actors[k]
+ for i,z in vals:root.location.z=z;root.keyframe_insert('location',index=2,frame=i+1)
 def groundshoe(i,n,which):
  # World-space footstep from entrance. Before taking them off shoes follow his real footprint.
- x,y=interp(i,Hpath); fixed=(1.44+which*.84,-4.95+which*.14,.074);state=interp(i,[(0,0),(102+which*4,0),(125+which*8,1),(1392,1)])
- xy0=(x+which*.83,y+.06,.069+.10*max(0,sin(i*.25+which*pi/2))*max(0,1-i/100))
- keyloc(n,i+1,tuple(v*(1-state)+w*state for v,w in zip(xy0,fixed)));yaw=R(92-which*9);keyrot(n,i+1,(0,0,yaw))
+ x,y=interp(i,Hpath)
+ # The two shoes follow the actual separated footprint until each foot lifts out, then remain still.
+ # The husband steps off to his left instead of gliding with one boot hidden under each trouser.
+ rel=104 if which==-1 else 116;xx,yy=interp(rel,Hpath);fx=xx+which*.47;fy=yy+.075
+ if i>=rel:x,y=fx,fy
+ else:x,y=x+which*.47,y+.075
+ z=.068+(0.075*max(0,sin(i*.25+(pi if which<0 else 0))) if i<rel else 0)
+ keyloc(n,i+1,(x,y,z));yaw=R(92-which*8);keyrot(n,i+1,(0,0,yaw))
 for i in samples:
  groundshoe(i,shoe1,-1);groundshoe(i,shoe2,1)
  keyrot(hinge,i+1,(0,0,R(interp(i,[(0,-93),(76,-93),(147,-65),(250,-73),(1219,-73),(1268,-54),(1292,-104),(1392,-100)]))))
@@ -327,20 +360,38 @@ def palm(k,side,offset=(0,0,0)):
 grasp=1015;s.frame_set(grasp+1);gp=b.data.objects['Son Left Arm'].matrix_world@V((-.72,-.38,-1.54))
 # Real keys rest on the closest public table edge, gently slid to hand during the actual reach.
 kp=V((gp.x, max(-.70,min(1.4,gp.y)),1.935));key['rest_world']=list(kp);key['grip_ordinal']=grasp
+ # The local grip point is on the actual distal face of the original R6 hand; calibrate once at contact
+ # against the actual top surface, not through it. All subsequent keys stay rigid in wrist space.
+fullgrip=b.data.objects['Son Left Arm'].matrix_world.inverted()@kp;key['local_native_grip']=list(fullgrip)
+leasegrasp=1082;s.frame_set(leasegrasp+1);wref=palm('W','Right',(.12,-.15,-.11)); lrest2=wref.copy();lease['grip_ordinal']=leasegrasp
+if v2:
+  # Native mail rack keeps the pre-existing, face-down rental envelope supported until she takes it.
+  basez=1.90; upright_z=max(.08,wref.z-basez-.53)
+  box('In-tray walnut base',(wref.x,wref.y+.12,basez+.08),(1.20,.39,.14),'825d47',.04)
+  box('In-tray brass rail',(wref.x,wref.y+.18,basez+upright_z*.52),(1.14,.09,upright_z),'b79166',.02)
 for i in samples:
- s.frame_set(i+1);h=b.data.objects['Son Left Arm'].matrix_world@V((-.72,-.38,-1.54));u=interp(i,[(0,0),(1004,0),(1015,1),(1392,1)])
+ s.frame_set(i+1);h=b.data.objects['Son Left Arm'].matrix_world@fullgrip;u=interp(i,[(0,0),(1004,0),(1015,1),(1392,1)])
  p=kp.lerp(h,u);keyloc(key,i+1,p);keyrot(key,i+1,(R(-60*u),R(14*sin(i*.1)*u),R(-10+8*sin(i*.05)*u)))
  # Lease: paper lies on rear table, extends from wife's own palm at the moment financial responsibility is disclosed.
- w=palm('W','Right',(.015,-.075,0));lu=interp(i,[(0,0),(1049,0),(1098,1),(1392,1)]);lrest=V((-1.55,1.02,1.94));lp=lrest.lerp(w+V((.16,-.12,-.12)),lu)
- keyloc(lease,i+1,lp if v2 else V((0,0,-12)));keyrot(lease,i+1,(R(178*(1-lu)+65*lu),R(7*lu),R(-13+11*lu)))
+ w=palm('W','Right',(.12,-.15,-.11));lu=interp(i,[(0,0),(1082,0),(1110,1),(1392,1)]);lp=wref.copy() if i<leasegrasp else w
+ keyloc(lease,i+1,lp if v2 else V((0,0,-12)));keyrot(lease,i+1,(R(106*(1-lu)+65*lu),R(7*lu),R(155*(1-lu)-2*lu)))
  # The last wallet/coin are a visualized verbal punchline ONLY in V2, after suitor has turned to her.
  bpos=palm('B','Left',(-.15,-.15,.04));scalev=interp(i,[(0,.001),(1273,.001),(1300,1),(1392,1)]); keyloc(wallet,i+1,bpos if v2 else V((0,0,-11)));kvec(wallet,'scale',i+1,(scalev,)*3);keyrot(wallet,i+1,(R(-4),0,R(-16)));keyrot(panel,i+1,(0,0,R(interp(i,[(0,155),(1280,155),(1350,3),(1392,3)]))))
- coinlife=interp(i,[(0,.001),(1310,.001),(1316,1),(1392,1)])
+ coinlife=interp(i,[(0,.001),(1327,.001),(1332,1),(1392,1)])
  cx=interp(i,[(0,1.95),(1311,bpos.x-.2),(1348,1.30),(1380,.34),(1392,.18)]);cy=interp(i,[(0,2.62),(1310,2.64),(1340,2.37),(1389,1.63)]);cz=interp(i,[(0,2.1),(1312,2.1),(1328,.32),(1337,.46),(1349,.22),(1392,.20)]);
- keyloc(coin,i+1, (cx,cy,cz) if v2 else (0,0,-10));keyrot(coin,i+1,(R(80),R(sin(i*.41)*6),R(i*8)));kvec(coin,'scale',i+1,(coinlife,)*3)
+ fromwallet=wallet.location+V((-.28,-.12,-.1));drop=interp(i,[(0,0),(1330,0),(1342,1),(1392,1)])
+ cp=V((fromwallet.x-.42*drop,fromwallet.y-.21*drop,fromwallet.z*(1-drop)+.20*drop));cp.x-=interp(i,[(0,0),(1342,0),(1381,.66),(1392,.72)])
+ keyloc(coin,i+1, cp if v2 else (0,0,-10));keyrot(coin,i+1,(R(80),R(sin(i*.41)*6),R(i*8)));kvec(coin,'scale',i+1,(coinlife,)*3)
  # One sharp scalp flash, not a flashing screen. Final rebound in V2.
  crown=meshes['B']['Head'].matrix_world@V((.32,-.46,.43));keyloc(spark,i+1,crown)
  dur=max(interp(i,[(0,.001),(653,.001),(659,1.13),(668,.22),(674,.76),(684,.001),(1392,.001)]),interp(i,[(0,.001),(1361,.001),(1368,.89),(1379,.001),(1392,.001)]) if v2 else .001);kvec(spark,'scale',i+1,(dur,)*3)
+# Exact rigid grip once attached, without creating bones or changing native rig hierarchy.
+def rigid_lock(obj,joint,local,index):
+ anchor=empty(obj.name+' | original prop attachment',local,joint)
+ c=obj.constraints.new('COPY_LOCATION');c.name='At native distal contact';c.target=anchor;c.owner_space='WORLD';c.target_space='WORLD'
+ for frame,weight in [(1,0.0),(index,0.0),(index+1,1.0)]:
+  c.influence=weight;c.keyframe_insert('influence',frame=frame)
+rigid_lock(key,b.data.objects['Son Left Arm'],fullgrip,grasp)
 # Per-cut independent cameras: no interpolated camera whip across edits. Center on the correct native actor or prop.
 camlist=[]; actmap1=[
 ('H',6.2,6.7,-.3,2.6),('PAIR',7.65,6.1,3.95,2.68),('ENTRY',7.8,8.5,0,2.48),('HSHOE',6.95,5.7,.28,2.12),('W',6.25,5.9,-.35,2.9),('H',5.75,5.6,.3,2.9),('B',5.34,5.62,.38,3.0),('B',5.36,5.55,.3,3.0),('H',5.7,6.0,.17,2.86),('B',4.3,5.1,.60,3.33),('W',5.25,5.48,-.40,3.13),('H',5.58,5.65,.20,2.95),('B',4.45,5.3,.45,3.46),('B',5.77,5.8,.12,3.04),('H',5.72,6.0,.51,2.87),('H',6.12,6.0,.52,2.91),('HPROF',6.8,7.4,-3.1,2.7),('ENTRY',7.42,8.1,.9,2.58),('W',5.78,6.1,-.7,2.73),('W',5.25,5.8,-.2,3.01),('KEY',2.92,3.7,2.65,2.2),('H',5.85,5.61,.39,2.95),('H',5.27,5.35,.4,3.0),('W',4.95,4.95,-.1,3.14),('BPROFILE',6.95,6.5,-3.2,2.96),('HBACK',6.4,6.5,-1.9,2.76),('EXIT',7.1,7.4,.28,2.52),('B',4.59,5.01,.0,3.16),('B',4.35,4.6,.05,3.24)]
@@ -391,6 +442,15 @@ def camera_pos(shot,i,c0,c1,values,variant=0):
  if typ in ('H','W','B','EXIT','HBACK','HPROF','BPROFILE'):fs*=1.15
  angle,factor,lift=variants[variant]; ca,sa=cos(R(angle)),sin(R(angle));vec=V((ca*vec.x-sa*vec.y,sa*vec.x+ca*vec.y,vec.z+lift));eye=targ+vec*(basefactor*factor)
  lens=32*((eye-targ).length)/max(2.6,fs-push)
+ if typ=='HSHOE':
+  # 105..150: reveal both shoes in their own patch of floor as feet step forward/screen-right.
+  pp=p['H'];shoeMid=V(((shoe1.location.x+shoe2.location.x)/2,(shoe1.location.y+shoe2.location.y)/2,.25))
+  if i<151:
+   targ=V((shoeMid.x*.53+pp.x*.47,shoeMid.y*.6+pp.y*.4,1.13))
+   eye=targ+V((3.20,2.07,2.20)) if v2 else targ+V((2.55,3.12,2.06))
+   lens=32*(eye-targ).length/(4.8 if v2 else 5.35)
+  else:
+   targ=V((pp.x,pp.y,3.02));eye=targ+V((1.17,4.24,.40));lens=32*(eye-targ).length/5.81
  if typ=='KEY':
   # Locked reverse high insert: outside the HUSBAND silhouette, across the tabletop toward the wrist.
   # His head is upstage of the keys; graph scores of a point inside his hand could otherwise reward an occluded station.
@@ -450,6 +510,17 @@ for j,(a,z) in enumerate(zip(CUTS[:-1],CUTS[1:])):
  for i in sorted(set([a,z-1,*range(a,z,4)])):
   eye,target,lens=camera_pos(j,i,a,z,values,win);keyloc(cam,i+1,eye);keyrot(cam,i+1,point(eye,target));dat.lens=lens;dat.keyframe_insert('lens',frame=i+1)
 (out/('camera-'+version+'.json')).write_text(json.dumps(cam_receipt))
+# Extra deliberate hard cuts; no interpolation between setups.
+def cut_camera(name,frame,target,eye,span):
+ d=b.data.cameras.new(name+' Lens');d.sensor_fit='VERTICAL';d.sensor_height=32;d.clip_start=.06;d.clip_end=180;o=b.data.objects.new(name,d);s.collection.objects.link(o)
+ o.location=eye;o.rotation_euler=point(eye,target);d.lens=32*(V(eye)-V(target)).length/span;mk=s.timeline_markers.new(name,frame=frame+1);mk.camera=o;return o
+if not v2:cut_camera('C03B / doorway reaction',89,(1.48,-5.1,2.68),(.30,2.36,3.60),8.3)
+# Native shoes have exited and remain beside the threshold. The short upper-body reaction is its own hard cut.
+if v2 or not v2:cut_camera('C04B / gesture after leaving shoes',151,(-.28,-3.52,2.95),(1.22,.64,3.56),5.90)
+if v2:
+ s.frame_set(1330);wb=wallet.matrix_world.translation.copy();tar=V((wb.x,wb.y,1.93));eye=tar+V((-1.54,-2.42,.62))
+ cut_camera('V2 wallet opens / last coin falls',1323,tar,eye,3.9)
+ s.frame_set(1)
 # Add original hair/backbone/marker fingerprint metadata. Preserve all animation through clean reopen.
 s.camera=camlist[0];s.frame_set(1)
 # Deterministic diffuse lighting for the stylised R6 studio. Source texture/face color still drives the output;
@@ -475,6 +546,8 @@ for m in b.data.materials:
  diff=nt.nodes.new('ShaderNodeBsdfDiffuse');nt.links.new(bas,diff.inputs['Color'])
  ad=nt.nodes.new('ShaderNodeAddShader');nt.links.new(em.outputs[0],ad.inputs[0]);nt.links.new(diff.outputs[0],ad.inputs[1]);nt.links.new(ad.outputs[0],outnode.inputs['Surface'])
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=3;s.cycles.use_denoising=False;s.cycles.max_bounces=0;s.cycles.diffuse_bounces=0;s.cycles.glossy_bounces=1;s.cycles.transparent_max_bounces=2;s.cycles.use_adaptive_sampling=False;s.cycles.seed=0;s.render.use_persistent_data=True
+from mat_tune import apply_deterministic_mix
+apply_deterministic_mix(s)
 s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.compression=15
 s['edition']=version;s['film_rate']='30/1';s['caseline']='18 exact native R6 body meshes, 18 original rigid pivots; source-specific clothing on 2 donors; native Misc, no new facial features.'
 s['source_clock']='0..1392 inclusive';s['audio_policy']='User-supplied mixed audio remains private; no music retrieved externally.';s['stage_donors']='Original ece78659 T1 H01/H02/H03 + EN04 Kenney furniture / 80a4d152 original stage. Isolated episode layout.'

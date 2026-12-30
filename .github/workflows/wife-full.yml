@@ -1,0 +1,83 @@
+name: WIFE • native full scene picture
+on:
+  push:
+    branches: [episode/wife-v1-v2-20261231]
+    paths: ['episodes/wife/full-control.txt']
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        version: [V1,V2]
+        segment: ['0-190','191-447','448-761','762-990','991-1273','1274-1392']
+    env:
+      WIFE_VERSION: ${{ matrix.version }}
+      SEGMENT: ${{ matrix.segment }}
+      JAX_COMMON: /tmp/wife-common
+      JAX_OUT: /tmp/wife-native
+      FRAMES: /tmp/wife-frames
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: episodes/wife
+      - name: Provision identical Blender 4.3.2 release (SHA verified)
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  /tmp/bl.tar.xz' | sha256sum -c -
+          tar -xf /tmp/bl.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil ffmpeg libegl1 libgl1-mesa-dri
+      - name: Verify pinned cast and map; build packed shot program transiently
+        working-directory: episodes/wife
+        run: |
+          python3 ci_deps.py; /usr/bin/python3 assets_prepare.py
+          blender -b --factory-startup --disable-autoexec -t 2 --python-exit-code 1 -P scene.py > /tmp/native-build.log
+          grep 'WIFE_BUILT' /tmp/native-build.log
+      - name: Render one complete logical scene (every frame; no source or original sound)
+        working-directory: episodes/wife
+        run: |
+          set -euo pipefail
+          LO="${SEGMENT%-*}"; HI="${SEGMENT#*-}"; export LO HI; n=$((HI-LO+1))
+          start=$(date +%s)
+          SIZE=1080x1920 SAMPLES=3 blender -b "$JAX_OUT/WIFE_${WIFE_VERSION}.blend" --disable-autoexec -t 4 --python-exit-code 1 -P render.py > /tmp/scene.log
+          end=$(date +%s); count=$(ls "$FRAMES"/*.png | wc -l)
+          test "$count" -eq "$n"; printf '%s %s %s %s\n' "$WIFE_VERSION" "$SEGMENT" "$count" "$((end-start))" > continuation.txt
+          sha256sum "$FRAMES"/*.png > png-hashes.txt
+          ffmpeg -v error -threads 2 -framerate 30 -start_number $((LO+1)) -i "$FRAMES/%04d.png" -frames:v "$n" -an -c:v libx264rgb -crf 0 -preset veryfast -threads 3 -pix_fmt rgb24 -video_track_timescale 30000 -movflags +faststart /tmp/audit.mp4
+          ffmpeg -v error -threads 2 -i /tmp/audit.mp4 -an -vf 'hqdn3d=0.8:0.7:1.4:1.1,scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p' -c:v libx264 -crf 17 -preset veryfast -threads 3 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -video_track_timescale 30000 -movflags +faststart /tmp/review.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames,r_frame_rate -of json /tmp/review.mp4 > probe.json
+          sha256sum /tmp/audit.mp4 /tmp/review.mp4 > mp4-hashes.txt
+          for kind in review audit; do openssl cms -encrypt -binary -stream -aes-256-cbc -in "/tmp/$kind.mp4" -outform DER -out "$kind.cms" review-public.crt; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wife-${{ matrix.version }}-${{ matrix.segment }}-review
+          path: |
+            episodes/wife/review.cms
+            episodes/wife/probe.json
+            episodes/wife/continuation.txt
+            episodes/wife/mp4-hashes.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wife-${{ matrix.version }}-${{ matrix.segment }}-audit
+          path: |
+            episodes/wife/audit.cms
+            episodes/wife/png-hashes.txt
+            episodes/wife/continuation.txt
+            episodes/wife/mp4-hashes.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
