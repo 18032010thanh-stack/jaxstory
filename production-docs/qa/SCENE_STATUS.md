@@ -6,6 +6,7 @@ This is a scene-level **internal visual/physical QA** record, not an owner accep
 |---|---|---:|---:|---|---|
 | Teacher | 1 | 0–239 | 4.000 s | R4 | PASS: owner-directed naturally shaded character lighting, true animated procedural 3D effect, clearly wrapped physical cord with no stock-body penetration; earlier empty palm, school framing, seated and standing support preserved. |
 | Teacher | 2 | 240–399 | 2.667 s | R8 | PASS: school announcement, true console switch turns the PA off while wearable mic stays on, original actor/face, actual sole and desk support, clean replay. Corrected Scene 1 to Scene 2 hard-cut joint verified. |
+| Teacher | 3 | 400–577 | 2.967 s | R7 | PASS: bathroom singing with same active wearable mic, original decorative effect and public PA/class reaction, corrected actual support for all 12 seated pupils, no pose changes, clean replay and Scene 2 hard-cut joint. |
 | Slipper | 1 | 0–271 | 4.533 s | Corrected B | PASS: alternate planted gait, discovery, pickup and transformation. |
 | Slipper | 2 | 272–462 | 3.183 s | Coherent scene | PASS: failed handoff, grounded recoil, Mom and spa payoff. |
 | Slipper | 3 | 463–809 | 5.783 s | E | PASS: scolding, unopened brush, unique flying shoe, hit/rebound/catch, optical clearance and clean replay. |

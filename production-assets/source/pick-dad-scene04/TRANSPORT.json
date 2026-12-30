@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene04": {
+      "archive": {
+        "bytes": 23009785,
+        "sha256": "1e53b6bdf3fe77b5ef6fde534c16352bceb183fda0c96ac107f67625e51e9baa"
+      },
+      "files": [
+        {
+          "path": "native/S04_COURT_H2.blend",
+          "bytes": 87892160,
+          "sha256": "57787b96d0b6754e57e1e7c7ddc8ebd41c32b5bc068dbbe26dea7023ea29b53f"
+        },
+        {
+          "path": "native/S04_FOREST.blend",
+          "bytes": 67988984,
+          "sha256": "e5309f09153af077924a0a12b488fbbd353798f2cb154b5e7c236ee5c672b37f"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene04/scene04.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "909032a694fb262701386ae0768e7e15788bda874f864e97a765bf05ca98eda0"
+        },
+        {
+          "path": "parts/scene04/scene04.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "1f939f637fe05bc073e8a5e130e89bd35bf75953a159bf95e734ab0703ab5895"
+        },
+        {
+          "path": "parts/scene04/scene04.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "2592640e52c86a1d28a32c35961a46d42d832f88df1beea267be49a8ef1a318a"
+        },
+        {
+          "path": "parts/scene04/scene04.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "0c14b2eedb792423bd6dfeb5af8fb7b70b22cd5f6763faa5c9a6f6edba115291"
+        },
+        {
+          "path": "parts/scene04/scene04.tar.zst.part05",
+          "bytes": 4194304,
+          "sha256": "5fefc0d191db1605887bd1a20353757c1a7cd28112f3ba05448d8e2f7265245c"
+        },
+        {
+          "path": "parts/scene04/scene04.tar.zst.part06",
+          "bytes": 2038265,
+          "sha256": "64d747358a635055c03561a2df83442aa09ecd8bbc8d10f428594bfc85b63d6a"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/pick-dad/scene04-H2-silent.mp4",
+      "bytes": 2756547,
+      "sha256": "64805ae19adee04d37f43491445fdc4028e729ce50e94cdd12fec6129220e5ed"
+    }
+  ]
+}

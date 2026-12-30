@@ -8,7 +8,7 @@ Current renders are actual generated Blender picture previews of complete narrat
 - [Production knowledge and QA status](../production-docs/README.md)
 
 ## Render previews
-- Teacher: Scene 1 R3 is a preserved superseded baseline. Scene 1 R4 independently passed whole-scene animated 3D fire, visible exterior cord, natural local light and body-clearance QA; S2 R8 independently passed and revised S1→S2 seam checked.
+- Teacher: Scene 1 R3 is a preserved superseded baseline. Scene 1 R4 independently passed whole-scene animated 3D fire, visible exterior cord, natural local light and body-clearance QA; S2 R8 and S3 R7 independently passed; both revised scene seams checked.
 - Slipper: scenes 1–4, corrected original-rig support, same held prop, cap eyes and impact recoil, independently passed whole-scene picture QA.
 - Pick Dad: scenes 1–4, latest E4 + Son wardrobe/hair refinement and corrected actual native stock gait, independently passed whole-scene picture QA.
 
