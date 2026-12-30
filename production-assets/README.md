@@ -9,9 +9,11 @@ Current renders are actual generated Blender picture previews of complete narrat
 
 ## Render previews
 - Teacher: Scene 1 R3 is a preserved superseded baseline. Scene 1 R4 independently passed whole-scene animated 3D fire, visible exterior cord, natural local light and body-clearance QA; S2 R8, S3 R9, S4 R4 and S5 R5 independently passed, including both S3 corrected seams and S4→S5. S3 R7 superseded bathroom baseline.
-- Slipper: scenes 1–4 independently passed, current S4 Q includes owner-directed acting correction. S4 O retained as superseded baseline.
-- Pick Dad: scenes 1–4, latest E4 + Son wardrobe/hair refinement and corrected actual native stock gait, independently passed whole-scene picture QA.
+- Slipper: scenes 1–5 independently passed, current S4 Q and S5 I include owner-directed acting and chase corrections. S4 O retained as superseded baseline.
+- Pick Dad: scenes 1–5, E4 + Son wardrobe refinement and exact native grounded gait, independently passed whole-scene picture QA. S5 H4b current.
 
 All public source packages retain the exact canonical role/rig dependencies, authored assets and reproducible recipes; original MISC texture bytes and other raw private source material are not duplicated. Restore locally using authorized canonical dependencies. See [sync workflow](../production-docs/SYNC.md). No Google Drive synchronization.
 
 Slipper S04 Q exact native master (21.96 MB) is preserved as ordered SHA-verified transport parts at `renders/slipper/scene04-Q-silent.mp4.parts/`; run `restore.py` to reconstruct the exact named file. The separate `scene04-Q-review-proxy-silent.mp4` is a smaller playable H.264 review derivative of the same 473-frame silent scene, not a byte-identical master.
+
+Slipper S05 I exact native master similarly reconstructs from `renders/slipper/scene05-I-silent.mp4.parts/`; separate playable `scene05-I-review-proxy-silent.mp4` preserves scene length/frame count but is not byte-identical.

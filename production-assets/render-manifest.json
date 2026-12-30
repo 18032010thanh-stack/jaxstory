@@ -80,6 +80,16 @@
       "sha": "228f914b15a6ff800454de71950b3b9e101c4fe6",
       "sha256": "b34620bd28f39bdfc1fdd74e98fd788b955017c1a78a5fc4c5a27b5552756520",
       "bytes": 1873045
+    },
+    "renders/pick-dad/scene05-H4b-silent.mp4": {
+      "sha": "39966a897f46436409ccc620768d0e63a6c52626",
+      "sha256": "ae8fdf04b90575104d10602739f7bf0c955c0bcf7b5c3ba0c2e52f7bd257387c",
+      "bytes": 2254274
+    },
+    "renders/slipper/scene05-I-review-proxy-silent.mp4": {
+      "sha": "cedc885535d84c1a5606a49946abbda684f44d1e",
+      "sha256": "8455f3c0c0769aae7d1074dee9e039d6d2484458afd4e8a559daaddd30285ae0",
+      "bytes": 1630745
     }
   },
   "transported_render": {
@@ -88,7 +98,13 @@
       "bytes": 21957336,
       "parts_manifest": "renders/slipper/scene04-Q-silent.mp4.parts/MANIFEST.json",
       "proxy": "renders/slipper/scene04-Q-review-proxy-silent.mp4"
+    },
+    "renders/slipper/scene05-I-silent.mp4": {
+      "sha256": "6c2663013cce02483ab085dc54d0f061cb7219d278d85d3db9ad5e91da7fc626",
+      "bytes": 18178678,
+      "parts_manifest": "renders/slipper/scene05-I-silent.mp4.parts/MANIFEST.json",
+      "proxy": "renders/slipper/scene05-I-review-proxy-silent.mp4"
     }
   },
-  "notes": "Teacher R3 and S03 R7 superseded baselines; R4 current, S2 R8, S3 R9, S4 R4, S5 R5 internally passed. Slipper S04 O superseded; Q current. Pick Dad S1–4 internal QA. Not owner/episode/audio/final."
+  "notes": "Teacher R3 and S03 R7 superseded baselines; R4 current, S2 R8, S3 R9, S4 R4, S5 R5 internally passed. Slipper S04 O superseded; Q and I current. Pick Dad S1–5 internal QA. Not owner/episode/audio/final."
 }

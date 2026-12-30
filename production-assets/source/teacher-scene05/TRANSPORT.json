@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene05": {
+      "archive": {
+        "bytes": 3077008,
+        "sha256": "3aba3969ab6dc3bf8e8dc46537ec50548654f00e95b1d8c7e75cc7d3c80ea91c"
+      },
+      "files": [
+        {
+          "path": "native/S05_Paper_0781.blend",
+          "bytes": 9137108,
+          "sha256": "1c8231c1111aafe192a3229fc350bfc8a18b015c47b4b5f228a215dce69e8cdf"
+        },
+        {
+          "path": "native/S05_Paper_0847.blend",
+          "bytes": 9137108,
+          "sha256": "3e4d9e878645563bfe73038a1d6f051f69ff76d1eeb15fe9565742fe382c26d3"
+        },
+        {
+          "path": "native/S05_Paper_0901.blend",
+          "bytes": 9137108,
+          "sha256": "61d9871729412a6ade8184f8b7a7da3394ca1428332eb883a7b802ac98e91103"
+        },
+        {
+          "path": "native/S05_Paper_0968.blend",
+          "bytes": 9137108,
+          "sha256": "4b9449f98a2ae47ac7a5bea5e52e743d0cb36ead029815b7038f9781ab5526da"
+        },
+        {
+          "path": "native/S05_Paper_0981.blend",
+          "bytes": 9137112,
+          "sha256": "807f3ca4639fc00ae6b7a710a1fe2c1b20f2307f480ea254877c33b74f6c72c5"
+        },
+        {
+          "path": "native/S05_Paper_0982.blend",
+          "bytes": 9137112,
+          "sha256": "325019cceded012c9c6f984a9d178096546bf17a46d39d11018b69b9cb4f77ee"
+        },
+        {
+          "path": "native/S05_Paper_1005.blend",
+          "bytes": 9137144,
+          "sha256": "b023858c5a83cbce9246c76aed19ce043b36697d5de22a13764b16c5829b7441"
+        },
+        {
+          "path": "native/S05_Paper_1008.blend",
+          "bytes": 9137144,
+          "sha256": "837d488f7838f308486e4021fcf472102834935a6ed99316cba5ef757be6869e"
+        },
+        {
+          "path": "native/S05_Paper_1027.blend",
+          "bytes": 9137144,
+          "sha256": "c7f0e1fe4435f021f8ee3b8f328a58532e0f0dd476a93ac634ab50cb77f1aaf6"
+        },
+        {
+          "path": "native/S05_Paper_1038.blend",
+          "bytes": 9137140,
+          "sha256": "2f604f946fbbe6328df6c82559243e7508803bf26e6e1005d0017d5944d31752"
+        },
+        {
+          "path": "native/S05_Paper_1066.blend",
+          "bytes": 9137124,
+          "sha256": "4d7a788cbf6349f4da3b82e040fba559909189bbda0da2a48c1532af507aa84e"
+        },
+        {
+          "path": "native/S05_Paper_1102.blend",
+          "bytes": 9137108,
+          "sha256": "118d10217201a90ce6ff8ca6994a8f321a6fd6c8003af51319888e6bde65169c"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene05/scene05.tar.zst.part01",
+          "bytes": 3077008,
+          "sha256": "3aba3969ab6dc3bf8e8dc46537ec50548654f00e95b1d8c7e75cc7d3c80ea91c"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene05-R5-silent.mp4",
+      "bytes": 1838236,
+      "sha256": "9c72e1a32dde402a21831792bde331df4e98fe7a98a51e6f7d75d25ef72e2ac1"
+    }
+  ]
+}

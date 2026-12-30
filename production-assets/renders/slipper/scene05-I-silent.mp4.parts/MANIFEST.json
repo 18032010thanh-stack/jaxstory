@@ -1,0 +1,33 @@
+{
+  "format": "ordered concatenation; exact original verified native render",
+  "output": "scene05-I-silent.mp4",
+  "bytes": 18178678,
+  "sha256": "6c2663013cce02483ab085dc54d0f061cb7219d278d85d3db9ad5e91da7fc626",
+  "parts": [
+    {
+      "path": "part01",
+      "bytes": 3900000,
+      "sha256": "55b4e968664d6eb1b419959723bbae05b055680127d8955220b03acc25388d3e"
+    },
+    {
+      "path": "part02",
+      "bytes": 3900000,
+      "sha256": "7267352d70b13a7135d33d34a06a9ad5a67099265f884fc20e6151b6a6bac41c"
+    },
+    {
+      "path": "part03",
+      "bytes": 3900000,
+      "sha256": "02affbf47665a4c2501b8bf8d047d135a362a1bb335a267dfe16d753aa1ef954"
+    },
+    {
+      "path": "part04",
+      "bytes": 3900000,
+      "sha256": "a7234a3c3813a833f698334df8ff02c89d95bce0ed96ed5b1a2fbbfd4409f8d9"
+    },
+    {
+      "path": "part05",
+      "bytes": 2578678,
+      "sha256": "eb0558cc508c2091da478e5947da5e469692e704891e7b7e5e79f3870b118197"
+    }
+  ]
+}

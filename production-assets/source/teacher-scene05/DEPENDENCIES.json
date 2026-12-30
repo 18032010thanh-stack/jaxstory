@@ -1,0 +1,22 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_scene_base": {
+    "repo_manifest_path": "production-assets/source/teacher-scene04/TRANSPORT.json",
+    "manifest_sha256": "fcf0291c86296cdce4ea154c7c90212f63e54f58b6e89c12515b8250369dbf72",
+    "group": "scene04",
+    "native_member": {
+      "path": "native/S04_Hall_0671.blend",
+      "bytes": 11277520,
+      "sha256": "9ff59c62bca1b748c22e417d68d6e5efbf6e30200ed50beecc64c360e0c433d4"
+    },
+    "role": "Exact same approved S04 physical stair landing, stock Davis, phone and nine attached original pages"
+  },
+  "native_frame_scope": [
+    781,
+    1102
+  ],
+  "production_authoritative_current_trajectory": {
+    "path": "replay/teacher/scene05_work/scene05_r5/paper_native_collision_solved.json",
+    "sha256": "5ba802b6ec87009382667e79e6e065de3420890d9d5248528ffde3833b5595fe"
+  }
+}
