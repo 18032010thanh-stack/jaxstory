@@ -1,6 +1,6 @@
 # Slipper — scene-first Blender production handbook
 
-This is the live technical handover for the Slipper episode. The approved creative approach is a coherent scene-level reproduction of the reference's comic storytelling, not a sequence of independently approved camera shots. Camera cuts are internal to each narrative scene. All current picture proofs are silent work-in-progress V1; no audio, final episode or V2 delivery is implied.
+This is the live technical handover for the Slipper episode. The approved creative approach is a coherent scene-level reproduction of the reference's comic storytelling, not a sequence of independently approved camera shots. Camera cuts are internal to each narrative scene. The full V1 technical picture and original-music/FX candidate is provisional because S07 specialty props await owner resolution. Picture and audio transport are technically verified, independent actual final picture gate and human listening/owner approval remain separate. No V2 or final owner acceptance implied.
 
 ## Contents
 - [Narrative scene map](SCENE_MAP.md): source-native frame ranges, story intent, owner-visible quality status and scene dependencies.
