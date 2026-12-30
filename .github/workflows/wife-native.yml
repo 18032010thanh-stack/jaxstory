@@ -1,0 +1,60 @@
+name: WIFE • native scene witness
+on:
+  push:
+    branches: [episode/wife-v1-v2-20261231]
+    paths: ['episodes/wife/run-control.txt']
+permissions:
+  contents: read
+jobs:
+  witness:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        version: [V1,V2]
+    env:
+      WIFE_VERSION: ${{ matrix.version }}
+      JAX_COMMON: /tmp/wife-common
+      JAX_OUT: /tmp/wife-native
+      FRAMES: /tmp/wife-frames
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            episodes/wife
+      - name: Provision official Blender 4.3.2
+        run: |
+          set -eu
+          curl -fsSL --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          tar -xf /tmp/bl.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil ffmpeg libegl1 libgl1-mesa-dri
+      - name: Verify locks and rehydrate transient canonical donors
+        working-directory: episodes/wife
+        run: |
+          python3 ci_deps.py && /usr/bin/python3 assets_prepare.py
+          blender -b --factory-startup --disable-autoexec -t 2 --python-exit-code 1 -P scene.py > /tmp/native-build.log
+          grep 'WIFE_BUILT' /tmp/native-build.log
+      - name: Render actual native witness at Full HD
+        working-directory: episodes/wife
+        run: |
+          SIZE=1080x1920 SAMPLES=3 FR=64,1016,1194,1369 blender -b "$JAX_OUT/WIFE_${WIFE_VERSION}.blend" --disable-autoexec -t 4 --python-exit-code 1 -P render.py > /tmp/witness.log
+          grep -E 'Saved:|Time:.*Saving' /tmp/witness.log | tail -8
+          wc -c "$FRAMES"/*.png
+          sha256sum "$FRAMES"/*.png > receipt.txt
+          tar -C "$FRAMES" -cf /tmp/private.tar . && openssl cms -encrypt -binary -stream -aes-256-cbc -in /tmp/private.tar -outform DER -out witness.cms review-public.crt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wife-${{ matrix.version }}-witness
+          path: |
+            episodes/wife/witness.cms
+            episodes/wife/receipt.txt
+          if-no-files-found: error
+          retention-days: 3
