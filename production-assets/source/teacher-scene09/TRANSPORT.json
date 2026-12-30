@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene09": {
+      "archive": {
+        "bytes": 18898849,
+        "sha256": "e7f56619656e7b394bba4c49702d2c44636efe9fb48feff69a3e826d3abbe627"
+      },
+      "files": [
+        {
+          "path": "native/S09_Classroom_1682.blend",
+          "bytes": 89202740,
+          "sha256": "a3c2153fa0e4a80a49a2e1d6e11f2aba570a6c20cf27cc0724f32dacf24cef9a"
+        },
+        {
+          "path": "native/S09_Classroom_1700.blend",
+          "bytes": 89202740,
+          "sha256": "d2101407083d6a216334a56c76169cfbeb7ba603f90e8e784551fe2f1e843c1a"
+        },
+        {
+          "path": "native/S09_Classroom_1727.blend",
+          "bytes": 89202740,
+          "sha256": "b7c192eb27fc2c9e22a97c8ef9d6036c19231a8d847060506d202c2c1db31be7"
+        },
+        {
+          "path": "native/S09_Classroom_1771.blend",
+          "bytes": 89202748,
+          "sha256": "b6cf92483d61d43d787a98c2571b634d2acddfa61ec46b432c2e99c6f7669837"
+        },
+        {
+          "path": "native/S09_Classroom_1776.blend",
+          "bytes": 89202748,
+          "sha256": "b00c40ed356edd2087dbbeb7d8488cbcf81f4e1f8a539d71870b4c62de32f033"
+        },
+        {
+          "path": "native/S09_Classroom_1781.blend",
+          "bytes": 89202748,
+          "sha256": "ccbc7097e620d17d5fb063544e3446d308b6e70589e6a1d1c7a6614b2129dae6"
+        },
+        {
+          "path": "native/S09_Classroom_1786.blend",
+          "bytes": 89202748,
+          "sha256": "60df38d1005ac04d3a40f6cc608499b6ec468f37d033bb60930d89d4f327c303"
+        },
+        {
+          "path": "native/S09_Classroom_1811.blend",
+          "bytes": 89202748,
+          "sha256": "773d2f025ad39114fecc0e48027b4ea620d3982f2dd320e16ed307dcbe6ae838"
+        },
+        {
+          "path": "native/S09_Classroom_1812.blend",
+          "bytes": 89202752,
+          "sha256": "12d5942e67064cf54a219dc706c00da21d7f977f0d1437147ea5a4dbf8ccec9e"
+        },
+        {
+          "path": "native/S09_Classroom_1850.blend",
+          "bytes": 89202752,
+          "sha256": "df2621e3a96597f748c2275e54ff13846bd71725757c225d778582e25c34793d"
+        },
+        {
+          "path": "native/S09_Classroom_1902.blend",
+          "bytes": 89202752,
+          "sha256": "7b4123ec8651edcbaae96998226e647ba9e918dad39231747cdf22e207ae716e"
+        },
+        {
+          "path": "native/S09_Classroom_Stage_First.blend",
+          "bytes": 89202740,
+          "sha256": "eae93a9595e5252dc2fe8c30a4f3ad0a01a5d50a55250122dcf822dceb777807"
+        },
+        {
+          "path": "native/S09_Hall_1728.blend",
+          "bytes": 73587752,
+          "sha256": "d13293a80c73d4d36195f22b6c91378bb4077b5ec1105df6d2a2e4d2a7b6f99b"
+        },
+        {
+          "path": "native/S09_Hall_1738.blend",
+          "bytes": 73587752,
+          "sha256": "07ce94e90daf84b20b435c66d989ff78aa84bca2da0b0b7a30bf47decf734966"
+        },
+        {
+          "path": "native/S09_Hall_1765.blend",
+          "bytes": 73587752,
+          "sha256": "b0e76ba553de73a09f405b9712c736802b76d53c4377dd28874fd4e40df90fca"
+        },
+        {
+          "path": "native/S09_Hall_1770.blend",
+          "bytes": 73587752,
+          "sha256": "f274d46fff07f436706ca1e2501015c7951b5de1bab97a1acb22560943358b78"
+        },
+        {
+          "path": "native/S09_Hall_1903.blend",
+          "bytes": 73587756,
+          "sha256": "a4f2929e8a863e271a1cbd54f28173864640c2f94fa9dfc9f0ea3a687bbc6952"
+        },
+        {
+          "path": "native/S09_Hall_1910.blend",
+          "bytes": 73587756,
+          "sha256": "08d09b5a66e5c751a7595a2254c888448932396676a94d9c0815afd52a8ceea5"
+        },
+        {
+          "path": "native/S09_Hall_1949.blend",
+          "bytes": 73587756,
+          "sha256": "242d379bc6c5d9d74bbb87ec597aa273e964b5c83a623e6db4aa05adc4ed3873"
+        },
+        {
+          "path": "native/S09_Hall_1950.blend",
+          "bytes": 73587752,
+          "sha256": "4df437fab5bbd0b9baccef8f36763443c452343c83a71f2e059769466241784a"
+        },
+        {
+          "path": "native/S09_Hall_1988.blend",
+          "bytes": 73587752,
+          "sha256": "a734b86392261074739b456de9d5e6873cccd799a3c7ef206fbac9f843783502"
+        },
+        {
+          "path": "native/S09_Hall_1999.blend",
+          "bytes": 73587752,
+          "sha256": "59b42544f3c124c3e60ff4b0400f71c6ac58d1aed24f1e6c0984143815abb0ee"
+        },
+        {
+          "path": "native/S09_Pale_Hall_Stage_First.blend",
+          "bytes": 73587752,
+          "sha256": "2e5805f8e34c91550bb34d15046e21b42fd40b8a38738b6dac4dd91b41644cac"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene09/scene09.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "10c4806f8cbe0992436c8edc637cbdefb3655cfac13c4ea96c4b6146034bfae5"
+        },
+        {
+          "path": "parts/scene09/scene09.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "838849b5740ae58d135c411b3450477a1a2d3f8e22ef04f5e45592fb141129ed"
+        },
+        {
+          "path": "parts/scene09/scene09.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "e1cb2ce8a0cb750636fe6d2d201edc4be501a8451a5e2c5042a19138aad0aa45"
+        },
+        {
+          "path": "parts/scene09/scene09.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "d6527bf0a0e8d2fc8b36b0327cd0ba006929c4897894e3c8039673e4e29fecfd"
+        },
+        {
+          "path": "parts/scene09/scene09.tar.zst.part05",
+          "bytes": 2121633,
+          "sha256": "2eb4a19390c334f5dcdb006597893f4c16cea2975f4f39a38229440c760ca98f"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene09-R2-silent.mp4",
+      "bytes": 2365389,
+      "sha256": "65a64f2cc5275ea09f6d7a9ce80182446e585b8a617fb20171ceced9db0d68b0"
+    }
+  ]
+}

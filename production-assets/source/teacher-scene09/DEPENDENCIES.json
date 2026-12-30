@@ -1,0 +1,93 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_classroom_stage": {
+    "repo_manifest_path": "production-assets/source/teacher-scene06/TRANSPORT.json",
+    "manifest_sha256": "d914b731fb921e015a7dca291601559b1f452ca0477a560ffd923266d82a5134",
+    "group": "scene06",
+    "native_member": {
+      "path": "native/S06_Protest_1242.blend",
+      "bytes": 51238116,
+      "sha256": "db95ba40b1c5c14cfca53f8172397bf0c8d2e166aecf30eaa440b4cf13100eee"
+    },
+    "role": "Prior S06 R6 original classroom, actual architecture and all eleven other seated actors."
+  },
+  "earlier_exact_seated_baseline": {
+    "repo_manifest_path": "production-assets/source/teacher-scene03/TRANSPORT.json",
+    "manifest_sha256": "5eaad9e669bf37cf42e8cc61b7b44401b1697ae9d11320926780aa68c8fa6ac0",
+    "group": "scene03",
+    "native_member": {
+      "path": "native/S03_Classroom_0577.blend",
+      "bytes": 53753276,
+      "sha256": "f16317985bacd8d5665d8598b5c25e0bdc5d2fa45fc68a174f56179251ce0c70"
+    },
+    "role": "Classroom pose F577 retained byte-identical from R7 into current S03R9; original Lead seated support for true return, not fabricated new body."
+  },
+  "prior_pale_hall_stage": {
+    "repo_manifest_path": "production-assets/source/teacher-scene08/TRANSPORT.json",
+    "manifest_sha256": "e084c8d1be44fd82144835f8b90ea9f90b5e7bec151a2909d6b1accf65bd97f1",
+    "group": "scene08",
+    "native_member": {
+      "path": "native/S08_Realization_1681.blend",
+      "bytes": 66468656,
+      "sha256": "017aa860c031ee27a30490ab97b2f49e5791c3c24323e1ba83f184ac3c4e8ef9"
+    },
+    "role": "Prior current S08 R2 fixed skin-only pale state, all same original Davis/phone/nine pages/red LED."
+  },
+  "native_frame_scope": [
+    1682,
+    1999
+  ],
+  "native_segments": {
+    "classroom": [
+      [
+        1682,
+        1727
+      ],
+      [
+        1771,
+        1902
+      ]
+    ],
+    "hall": [
+      [
+        1728,
+        1770
+      ],
+      [
+        1903,
+        1999
+      ]
+    ]
+  },
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "original_numeric_seated_preplan": {
+    "path": "replay/teacher/scene06_work/same_classroom_actual_geometry_preplanning.json",
+    "sha256": "f21a955751777c786f4ae2af7882f8e19fe328281fff9d8953a0796c67975aea"
+  },
+  "current_desk_and_shoulder_solution": {
+    "path": "replay/teacher/scene09_work/s09_seated_real_arm_solution.json",
+    "sha256": "ff7cb953ce47629253f32167565ae17887d180229ff5fcb3f8f5770429086ad5"
+  },
+  "inherited_authored_arm_palette_proof": {
+    "repo_path": "production-assets/source/teacher-scene08/replay/teacher/scene08_work/art/actual_palette_mask_evidence.json",
+    "sha256": "04c2de9efe38f9c0d2bab86f4e353aa1a047dbf3f01b341160df5b567c975992"
+  },
+  "approved_saved_preflights": [
+    "native/S09_Classroom_Stage_First.blend",
+    "native/S09_Pale_Hall_Stage_First.blend"
+  ],
+  "inherited_derived_local_authorized_face_states": 20,
+  "new_final_pale_face_ids": [
+    22,
+    118,
+    76
+  ],
+  "target_skin_linear": [
+    0.78,
+    0.88,
+    0.68
+  ]
+}
