@@ -1,0 +1,56 @@
+name: Dad Strength - isolated native Blender
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['episodes/dad-strength-20261231/run-gate.json']
+permissions:
+  contents: read
+jobs:
+  gate:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: episodes/dad-strength-20261231
+      - id: plan
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os
+          g=json.load(open('episodes/dad-strength-20261231/run-gate.json'))
+          rows=g['include'];assert 1<=len(rows)<=16
+          for x in rows:assert x['v'] in ['V1','V2'] and 0<=x['first']<=x['last']<2916 and x['pc'] in [25,50,100] and x['samples'] in [2,3,4,6]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':rows},separators=(',',':'))+'\n')
+          PY
+  picture:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: episodes/dad-strength-20261231
+      - name: Render exact native frames on standard runner
+        env:
+          DAD_VER: ${{ matrix.v }}
+          DAD_START: ${{ matrix.first }}
+          DAD_END: ${{ matrix.last }}
+          DAD_PERCENT: ${{ matrix.pc }}
+          DAD_SAMPLES: ${{ matrix.samples }}
+        run: bash episodes/dad-strength-20261231/run.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dad-${{ matrix.v }}-${{ matrix.first }}-${{ matrix.last }}-rendered
+          path: ${{ runner.temp }}/approved_output
+          if-no-files-found: error
+          retention-days: 4
+          compression-level: 0
