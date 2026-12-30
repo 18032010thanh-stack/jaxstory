@@ -1,0 +1,28 @@
+{
+  "format": "ordered concatenation; exact original verified native render",
+  "output": "scene06-G-silent.mp4",
+  "bytes": 11924050,
+  "sha256": "f8384532d13eb6e22de63be5454e2425e5053873fa0c585c5ac167a7b9252150",
+  "parts": [
+    {
+      "path": "part01",
+      "bytes": 3900000,
+      "sha256": "9159deba39e456ae7b4400e3a207560339233ff892665b91f3ad3874cf736a84"
+    },
+    {
+      "path": "part02",
+      "bytes": 3900000,
+      "sha256": "87d545d786b15405520342c149ab8317b75333c3563d7b44a3271b5a0362190c"
+    },
+    {
+      "path": "part03",
+      "bytes": 3900000,
+      "sha256": "69098502b8d3131261349fa1eeea1038182a65a435c34def5d00e28ce561e342"
+    },
+    {
+      "path": "part04",
+      "bytes": 224050,
+      "sha256": "e56507304372472804b55be03485ac90f6d948df08ee5640833d7c63ed88fcba"
+    }
+  ]
+}
