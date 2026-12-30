@@ -56,3 +56,12 @@ jobs:
           if-no-files-found: error
           retention-days: 4
           compression-level: 0
+      - name: Save RGB separately from compact downloadable MP4
+        if: matrix.lossless == 1
+        uses: actions/upload-artifact@v4
+        with:
+          name: dad-${{ matrix.v }}-${{ matrix.first }}-${{ matrix.last }}-RGB-archive
+          path: ${{ runner.temp }}/rgb_master
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
