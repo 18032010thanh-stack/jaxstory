@@ -1,0 +1,41 @@
+{
+  "format": "ordered concatenation; exact original verified generated native picture-only render",
+  "output": "scene07-H-provisional-silent.mp4",
+  "bytes": 17695193,
+  "sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+  "ordered_restoration_sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+  "parts": [
+    {
+      "path": "part01",
+      "bytes": 3900000,
+      "sha256": "053f57d08d0c56372e8b89d6bcc2351519b96419f45f4d55020c797fe75140b5",
+      "git_blob": "380e8924b8bf5e830a0814cc39829a052b4907c2"
+    },
+    {
+      "path": "part02",
+      "bytes": 3900000,
+      "sha256": "c414ff7507b5244af982c8aa41b2d22302dd49f7a8741cb80db6dec4e5f2c454",
+      "git_blob": "16b1b131625375dcaa08515ca80966dc7b8ae144"
+    },
+    {
+      "path": "part03",
+      "bytes": 3900000,
+      "sha256": "ef30312f9c6ad5e4fa9346691d741628ab3163016fd2c13321439dab417e94fc",
+      "git_blob": "ad43826509d7b7f4e68235be1b286b85593d8a82"
+    },
+    {
+      "path": "part04",
+      "bytes": 3900000,
+      "sha256": "92356717a221d7eef32b6d247e3a2dfdffaa5224fb04c0d806f16c22e3b67177",
+      "git_blob": "7855ca1191c11ed11aac43731f54831410686842"
+    },
+    {
+      "path": "part05",
+      "bytes": 2095193,
+      "sha256": "013f6814cc783f80fed3d9ba073e97d1419a1ca7112f22b2c4bb94ba8ed525cd",
+      "git_blob": "98dddd9f010419876b7424e5d176cf9c281a8b07"
+    }
+  ],
+  "status": "Independent scene picture/physics PASS; three specialty props original-only provisional",
+  "restoration": "Concatenate the numbered parts in listed order without modification; verify each byte count and SHA-256, then final size and SHA-256. A separate review proxy is not the native render."
+}

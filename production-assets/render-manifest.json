@@ -150,6 +150,24 @@
       "sha": "eefc06a9f8892c1de8383b8bcdaa43c77ba1a36a",
       "sha256": "fa8c812340c684c5c0dfb45dad05acd42544650d89fae383204453ea3824b5cb",
       "bytes": 3207466
+    },
+    "renders/slipper/scene07-H-provisional-review-proxy-silent.mp4": {
+      "sha": "a0a0aae11d891b2d24a08f183f650db6204cca3e",
+      "sha256": "13f4a97a943c99e8973e592531cad05e73384502e95020634ec01482d9c8655e",
+      "bytes": 791170,
+      "status": "Compact transcoded silent review proxy, 615@60, not native master"
+    },
+    "renders/slipper/whole-V1-provisional-picture-review-proxy-silent.mp4": {
+      "sha": "37a0760c6a3ab616155cd502a907b2f20379ca0b",
+      "sha256": "f2bd8bb6c5a80a902c3303bad9c0ddb16c9646b81f65c570b6bd459b5b17bd45",
+      "bytes": 2844915,
+      "status": "Compact source-even transcoded silent 1380@30 review proxy, not native master"
+    },
+    "renders/slipper/scene08-D-silent.mp4": {
+      "sha": "3c9fe3bd7ed8a3f213dc9a52e28fabb7335131f7",
+      "sha256": "f0a4b4c13a31f6d8669c798fdd4fc44a928cc0d2e17d062be50d1dd94be2dba8",
+      "bytes": 1525660,
+      "status": "Independent S08 picture/physical pass, 208@60, no owner/final/audio approval"
     }
   },
   "transported_render": {
@@ -205,7 +223,23 @@
       "parts_manifest": "final-candidates/teacher-v1-native1080-av/TRANSPORT.json",
       "transport_kind": "compact_review_AV",
       "status": "transport-only complete AV review proxy; restore exact parts, not a direct playable file"
+    },
+    "renders/slipper/scene07-H-provisional-silent.mp4": {
+      "sha256": "3d0ea23c278966032b38b88b7b59db7eb201b5610249dae42fa4c3f6e9979b48",
+      "bytes": 17695193,
+      "parts_manifest": "renders/slipper/scene07-H-provisional-silent.mp4.parts/MANIFEST.json",
+      "proxy": "renders/slipper/scene07-H-provisional-review-proxy-silent.mp4",
+      "transport_kind": "exact_generated_actual_native_silent",
+      "status": "Independent scene picture/physics pass, provisional original-only three specialty props; no owner/final/audio approval"
+    },
+    "renders/slipper/whole-V1-provisional-picture-review-native60-silent.mp4": {
+      "sha256": "98a67a8cc76ec7c0f1b72360a32ab40e95afb872771e2ee96189d42611716e2e",
+      "bytes": 105029441,
+      "parts_manifest": "renders/slipper/whole-V1-provisional-picture-review-native60-silent.mp4.parts/MANIFEST.json",
+      "proxy": "renders/slipper/whole-V1-provisional-picture-review-proxy-silent.mp4",
+      "transport_kind": "exact_generated_actual_native_silent",
+      "status": "Independent whole native picture assembly pass, 2759@60 45.983333 s; earlier original-only three specialty props provisional; no owner/final/audio approval"
     }
   },
-  "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final."
+  "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final. Slipper S07 H and S08 D independently passed picture/physics; complete provisional whole native picture assembly all 2759 exact locked decoded frames and seven joins independently passed. Original-only three specialty props remain provisional. Actual-only silent native renders, compact proxies labeled separately; no private references or audio, owner/final approval not established."
 }
