@@ -179,11 +179,24 @@ def torus(n,p,R,minor,ma,pa,rx=0):
  b.ops.mesh.primitive_torus_add(major_segments=28,minor_segments=8,major_radius=R,minor_radius=minor);o=b.context.object;o.name=n;o.parent=pa;o.location=p;o.rotation_euler.x=rx;o.data.materials.append(ma);return o
 torus('Tiny steering wheel',(.10,-.50,1.67),.37,.065,rubber,toybody,r(68))
 horn=ball('Small red horn button',(.109,-.56,1.690),(.27,.15,.28),red,toybody)
-tag=E('License • flips toward us',pa=toybody);tag.location=(0,-1.99,1.1)
-box('License rose border',(0,0,0),(1.63,.07,.79),pink,.04,tag);box('License stock',(0,-.048,0),(1.53,.035,.67),ivory,.02,tag)
-font('Driver license','BABY SIS',(0,-.08,.09),.24,ink,tag);font('License seal','DRIVER  01',(0,-.083,-.17),.115,burg,tag)
+# Real DRIVER credential held by the baby, not a vehicle registration plate.
+grip=E('Existing right palm / ID contact',(.53,-.31,-1.39),b.data.objects['Baby Sister Right Arm'])
+tag=E('ID card • wrist-held origin',pa=toybody)
+con=tag.constraints.new('COPY_LOCATION');con.target=grip;con.target_space='WORLD';con.owner_space='WORLD'
+cx=-.43;cz=.25
+box('License rose border',(cx,-.07,cz),(1.36,.065,.79),pink,.037,tag);box('License card stock',(cx,-.110,cz),(1.30,.027,.725),ivory,.02,tag)
+box('ID • magenta issuer band',(cx,-.139,cz+.25),(1.295,.014,.17),burg,.015,tag)
+font('ID issuer','DRIVER LICENSE',(cx,-.151,cz+.25),.112,ivory,tag)
+# Source-authorized Misc expression as the smiling passport portrait on the card.
+portrait=mat('ID photo backing','f2d08e');box('ID passport picture backing',(cx-.39,-.134,cz-.04),(.37,.025,.39),portrait,.023,tag)
+im=b.data.images.load(str(next((common/'native_cast'/'face').rglob('texture.0047.png'))),check_existing=True);im.pack();im.use_fake_user=True
+cardm=b.data.materials.new('ID portrait / actual Misc 47');cardm.use_nodes=True;nn=cardm.node_tree;tex=nn.nodes.new('ShaderNodeTexImage');tex.image=im
+mx=nn.nodes.new('ShaderNodeMixRGB');mx.inputs[1].default_value=(.91,.71,.38,1);nn.links.new(tex.outputs['Alpha'],mx.inputs[0]);nn.links.new(tex.outputs[0],mx.inputs[2]);nn.links.new(mx.outputs[0],nn.nodes.get('Principled BSDF').inputs[0])
+bb=st.mesh('ID genuine portrait on printed card',[(-.16,0,-.16),(.16,0,-.16),(.16,0,.16),(-.16,0,.16)],[(0,1,2,3)]);bb.parent=tag;bb.location=(cx-.39,-.157,cz-.035);bb.data.materials.append(cardm);uu=bb.data.uv_layers.new()
+for ii,uv in enumerate([(0,0),(1,0),(1,1),(0,1)]):uu.data[ii].uv=uv
+font('Credential holder','BABY SIS',(cx+.18,-.155,cz+.01),.167,ink,tag);font('Permit number','CLASS T  /  01',(cx+.16,-.155,cz-.157),.074,recess if 'recess' in globals() else ink,tag)
 for ob in (tag,*tag.children_recursive):
- for t,v in [(0,True),(43.1,False)]:ob.hide_render=v;ob.keyframe_insert(data_path='hide_render',frame=frame(t))
+ for t,v in [(0,True),(42.85,False)]:ob.hide_render=v;ob.keyframe_insert(data_path='hide_render',frame=frame(t))
 baby.parent=toybody;baby.location=(0,.08,1.49);baby.rotation_euler.z=0
 for n in ('Left Leg','Right Leg'):b.data.objects['Baby Sister '+n].rotation_euler.x=r(-70)
 for n in ('Left Arm','Right Arm'):b.data.objects['Baby Sister '+n].rotation_euler.x=r(-62)
@@ -354,7 +367,7 @@ tilt(b.data.objects['Son Head'],[(0,2,0,-13),(1.5,-4,0,5),(4.5,3,0,6),(6,8,0,-13
 for t,ang in [(0,0),(5,6),(8.8,10),(11.7,16),(15.0,-8),(21.7,9),(27.8,-7),(31.6,-16),(33.0,10),(34.6,17),(40.1,12),(46.2,0)]:dadrot('Head',t,4 if t<31.5 else -5,0,ang)
 # Baby looks first; actual shoulder rotation carries the hand above the little horn.
 tilt(b.data.objects['Baby Sister Head'],[(0,2,0,4),(6.5,3,0,-5),(8.6,-4,0,16),(11.4,-14,-5,18),(13.6,3,0,12),(14.2,-9,0,9),(19.4,-6,0,18),(21.2,13,-3,2),(21.9,7,0,0),(23,-8,0,3),(26.25,-4,0,-28),(27.2,4,0,-4),(30.8,5,0,0),(31.3,-12,0,0),(32.25,-20,-3,6),(38.1,2,0,0),(40.8,-13,0,3),(41.4,3,0,0),(43.1,-5,0,-13),(46.2,-2,0,5)])
-tilt(b.data.objects['Baby Sister Right Arm'],[(0,-58,-7,2),(13.5,-61,-6,0),(21.34,-58,-5,0),(21.57,-79,-12,-22),(21.73,-72,-14,-32),(21.91,-54,-7,-15),(22.17,-73,-12,-31),(22.42,-58,-6,0),(30.51,-71,-9,-6),(31.39,-59,-6,0),(40.5,-58,-6,0),(40.91,-76,-14,-31),(41.18,-58,-6,0),(46.1,-60,-6,0)])
+tilt(b.data.objects['Baby Sister Right Arm'],[(0,-58,-7,2),(13.5,-61,-6,0),(21.34,-58,-5,0),(21.57,-79,-12,-22),(21.73,-72,-14,-32),(21.91,-54,-7,-15),(22.17,-73,-12,-31),(22.42,-58,-6,0),(30.51,-71,-9,-6),(31.39,-59,-6,0),(40.5,-58,-6,0),(40.91,-76,-14,-31),(41.18,-58,-6,0),(42.63,-30,-4,0),(42.86,-47,-5,-12),(43.20,-86,-8,-15),(43.47,-81,-7,-18),(44.7,-80,-7,-17),(45.40,-68,-5,-8),(46.1,-63,-5,-6)])
 tilt(b.data.objects['Driver Head'],[(t,x,y,-zz) for t,x,y,zz in [(0,2,0,-3),(11.5,2,0,-4),(12.2,-9,-4,37),(13.7,-4,-1,33),(15.5,5,0,22),(17.45,-12,-5,37),(18.2,-18,-7,44),(19.35,-4,-6,29),(20.2,4,0,7),(22.65,-9,0,18),(23.30,-19,1,10),(23.65,-10,-4,13),(24.00,-23,5,16),(24.36,7,-2,11),(24.75,25,0,0),(25.13,24,1,0),(25.55,4,-3,15),(26.2,-4,-1,21),(31.5,-3,-2,25),(33.4,-12,-5,19),(34.4,-19,3,9),(35.7,8,-1,3),(39,-1,0,22),(42,3,0,32),(46.2,3,0,25)]])
 for t,x,y,z,rx in [(0,-1.13,-.42,3.52,0),(11.65,-1.13,-.42,3.52,0),(12.4,-1.38,-.48,3.48,-3),(17.35,-1.36,-.45,3.50,0),(18.2,-1.5,-.58,3.44,-1),(19.4,-1.18,-.48,3.51,0),(22.6,-1.14,-.42,3.52,0),(23.6,-1.1,-.30,3.57,-12),(24.09,-1.14,-.43,3.52,0),(24.6,-1.15,-.78,3.54,21),(24.91,-1.16,-1.01,3.46,53),(25.15,-1.16,-.94,3.46,48),(25.52,-1.13,-.5,3.49,6),(26.3,-1.13,-.42,3.52,0),(33.7,-1.15,-.40,3.56,-9),(34.2,-1.13,-.34,3.56,-14),(34.65,-1.1,-.49,3.48,10),(35.4,-1.13,-.45,3.52,3),(45.8,-1.13,-.42,3.52,0)]:
  K(karen,t,'location',(x,y,z));K(karen,t,'rotation_euler',(r(rx),0,0))
@@ -367,6 +380,45 @@ for who,pt,pa,col,times in [('toy',(0,-2.02,1.65),toybody,pinklight,[21.72,22.16
    for tt,sc0 in [(k,.55),(k+.28,2.60 if who=='toy' else 3.65)]:
     K(ob,tt,'scale',(sc0,)*3);K(ob,tt,'location',(pt[0],pt[1]-(tt-k)*2.0,pt[2]))
 for obj in [son,dad,toy,truck,truckrock,bay,karen,*son.children,*baby.children,*karen.children]:linears(obj)
+# Fit the actual evaluated R6 support geometry, rather than sliding a translated
+# root through generic cycling legs. Plant XY of a foot patch, support Z on the
+# real lot and keep the existing pivots and six rigid body sections unchanged.
+# Calibrate on the native rest pose then sample every opening frame.
+def plantar(foot,dep,indices=None):
+ o=foot.evaluated_get(dep);me=o.to_mesh();v=[o.matrix_world@z.co for z in me.vertices];o.to_mesh_clear()
+ zmin=min(z.z for z in v)
+ if indices is None:indices=[j for j,u in enumerate(v) if u.z-zmin<.045]
+ cc=sum((v[j] for j in indices),V())/len(indices)
+ return zmin,cc,indices
+ground=-.020+ .010
+s.frame_set(frame(5.6))
+pd={}
+for rootrole,bb,names,amp,x0,y0,tt in [(son,'SON',('Son | Left Leg','Son | Right Leg'),1.84,sx0,sy0,16.25),(dad,'DAD',('Left Leg | sculpt','Right Leg | sculpt'),2.72,dx0,dy0,16.15)]:
+ dd=b.context.evaluated_depsgraph_get();fe=[b.data.objects[n] for n in names];ids=[plantar(o,dd)[2] for o in fe]
+ pd[bb]={'root':rootrole,'feet':fe,'ids':ids,'lever':amp,'start':(x0,y0),'travel':tt,'prevstep':None,'anchor':None,'bias':V((0,0,0))}
+steps=10
+for fr in range(1,frame(5.2)+1):
+ tm=(fr-1)/60; u0=min(tm/5.2,1-1.e-8);step=int(u0*steps);u=u0*steps-step;fc=(1-cos(pi*u))/2
+ # Faster transfer through midstance; foot velocity vanishes at contact swaps.
+ for key,data in pd.items():
+  obj=data['root'];dist=data['travel']/steps;angle=math.asin(max(-.94,min(.94,(fc-.5)*dist/data['lever'])));side0=(step+(1 if key=='DAD' else 0))%2
+  for j,side in enumerate(['Left','Right']):
+   th=angle if j==side0 else -angle + r(3.0)*sin(2*pi*u)
+   if key=='SON':K(b.data.objects['Son '+side+' Leg'],tm,'rotation_euler',(th,0.,0.))
+   else:dadrot(side+' Leg',tm,math.degrees(th))
+  dxy=.23 if key=='SON' else .08;xx=data['start'][0]+(step+fc)*dist;yy=data['start'][1]+dxy*(step+fc)/steps
+  basez=2.76 if key=='SON' else .72;K(obj,tm,'location',(xx+data['bias'].x,yy+data['bias'].y,basez))
+  K(obj,tm,'rotation_euler',(0,0,math.atan2(data['travel'],-dxy)))
+ s.frame_set(fr);dg=b.context.evaluated_depsgraph_get()
+ for key,data in pd.items():
+  obj=data['root'];side0=(step+(1 if key=='DAD' else 0))%2
+  pz,center,_=plantar(data['feet'][side0],dg,data['ids'][side0]);vv=obj.location.copy()
+  if data['prevstep']!=step:data['anchor']=center.copy();data['prevstep']=step
+  delta=data['anchor']-center;vv.x+=delta.x;vv.y+=delta.y;vv.z+=ground-pz
+  if u>.998:data['bias'].x+=delta.x;data['bias'].y+=delta.y
+  K(obj,tm,'location',vv)
+for ob in [son,dad,*son.children]:linears(ob)
+
 # The camera reads world positions. Shots share the one world, vehicles and actors.
 # Aim tuples: shot start, and story landmarks (weighted point products defined below),
 # stable world direction from subject, and requested vertical framing span in unit lengths.
@@ -395,7 +447,7 @@ def target(nm):
  if nm=='endcart':return wp(CARTS[-1],(0,0,.83))
  if nm=='air':return wp(CARTS[45],(0,0,.90))
  if nm=='pile':return wp(CARTS[167],(0,0,1.02))
- if nm=='plate':return wp(tag)
+ if nm=='plate':return wp(tag,(-.43,-.15,.25))
  raise KeyError(nm)
 # Offset may be given relative to an actor; avoid windshield glass in cab shots.
 def resolve_dir(key):
@@ -464,7 +516,7 @@ v1=[
 (30.01,'toynose+startcart',(-.06,-1.4,.28),7.2),(31.34,'midcart+air*.55',(.13,-1.7,.35),18.5),(32.69,'air+rear*.52',(-1.28,-1.75,.67),23.5),
 (33.90,'rear+pile*.50','pickup:.71,1.41,.57',19.0),(35.10,'truck+spot*.37',(1.20,-1.5,1.19),25.2),(36.66,'spot+kid*.45+truck*.30',(1.05,-1.25,2.42),30.4),
 (38.10,'kid','toy:-.68,-1.37,.60',8.8),(39.36,'kid+spot*.15',(.55,-1,2.6),12.3),(40.57,'baby+horn*.40','toy:-.61,-1.37,.36',4.54),
-(41.88,'driver+pile*.16','pickup:-1.80,-.47,.32',5.38),(43.13,'plate+kid*.24','toy:.17,-1.42,.17',5.2),(44.70,'boyface','boy:.10,-1.45,.11',6.22)]
+(41.88,'driver+pile*.16','pickup:-1.80,-.47,.32',5.38),(43.13,'plate+kid*.24','toy:.10,-1.48,.68',3.40),(44.70,'boyface','boy:.10,-1.45,.11',6.22)]
 v2=[
 (0,'eyes','toy:.24,-1.5,.12',3.64,.14,1.34),(1.48,'kid+boy+dad*.58',(-1.20,-1.65,.53),13.2,.25,.94),
 (4.35,'kid+spot+sedan*.5',(0.05,1.10,2.33),27.2,.18,1.0),(6.24,'signal+baby*.48','toy:1.40,-.88,.21',4.73,-.16,.96),
@@ -478,7 +530,7 @@ v2=[
 (32.70,'air+rear*.54',(1.07,-.58,1.44),22,.28,1.05),(34.03,'pile+driver*.60','pickup:-1.77,-1.31,.92',14.5,.3,1.10),
 (35.65,'truck+spot*.55',(-1.46,-1.19,.88),25.25,-.25,.98),(37.50,'kid+spot*.42',(.34,1.12,1.65),18.7,.28,.92),
 (39.32,'kid','toy:-.7,-1.57,.22',7.7,.24,.90),(40.78,'baby+horn*.26','toy:.9,-1.15,.30',4.02,-.2,1.12),
-(41.80,'driver','pickup:-1.51,-.68,.36',4.94,.24,1),(43.08,'plate+boyface*.12','toy:.35,-1.57,.21',5.56,.16,.97),
+(41.80,'driver','pickup:-1.51,-.68,.36',4.94,.24,1),(43.08,'plate+boyface*.12','toy:.49,-1.52,.66',3.90,.16,.97),
 (44.79,'boyface+kid*.16','boy:-.55,-1.55,.27',6.9,-.25,.95)]
 rows=v2 if TWO else v1
 for i,row in enumerate(rows):camfor(row[0],rows[i+1][0] if i+1<len(rows) else N/fps,*row[1:])

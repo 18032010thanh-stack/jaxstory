@@ -22,7 +22,7 @@ jobs:
     needs: plan
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.mode }} - ${{ matrix.v }} - ${{ matrix.id }}
     runs-on: ubuntu-24.04
@@ -30,7 +30,7 @@ jobs:
     env:
       JAX_THREADS: '4'
       JAX_DENOISE: '1'
-      JAX_SPP: '4'
+      JAX_SPP: ${{ matrix.spp || 4 }}
       JAX_W: ${{ matrix.w }}
       EP_TASK: ${{ toJSON(matrix) }}
       OPENBLAS_NUM_THREADS: '1'
