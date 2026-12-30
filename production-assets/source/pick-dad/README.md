@@ -32,3 +32,6 @@ The exact E4 and Son-only cosmetics, authored atlases, and original contact/arm-
 
 ## Verified handoff
 All ten scene components reopened in Blender 4.3.2, with one raw sample per component rendered after locally rehydrating the exact canonical MISC states. All ten samples matched the original production raw RGB exactly (maximum channel difference 0). All three review recompositions from the production native frames also reproduced their published MP4 SHA-256 exactly. This verification does not assert audio or a whole-episode final.
+
+## Revised portable asset integrity
+This corrected backup includes all four archive groups and replaces the earlier native transport; use the matching current TRANSPORT.json and its parts. Every canonical facial image slot, including older alternate naming conventions, is neutral until locally rehydrated. Every original packed facial image payload from all eleven input files was checked absent from the corresponding complete decompressed portable Blender file. All ten native timeline samples rerendered after authorized face reconstruction matched production raw RGB exactly. All four archive groups were checksum-restored. No episode/audio-final approval is implied.
