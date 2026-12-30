@@ -65,7 +65,30 @@
       "sha": "89bfa51439fae8db1f678bfa8ddbbf56f0adc08c",
       "sha256": "991f27e9827efcf62a6f1a8c2afc3371bdb6d6bc28f9d0f25b51f2d0c5bcdf3c",
       "bytes": 1340938
+    },
+    "renders/teacher/scene03-R9-silent.mp4": {
+      "sha": "f61b4de1583fd8039c0e4175e460cebc0122e691",
+      "sha256": "7b90e533cd41bd685e497081988d31c4bec0fccb8ca3e9d62588e767bc846de8",
+      "bytes": 1437687
+    },
+    "renders/teacher/scene05-R5-silent.mp4": {
+      "sha": "29dc21f5be127e4a4123ee5a57804e22d73303a1",
+      "sha256": "9c72e1a32dde402a21831792bde331df4e98fe7a98a51e6f7d75d25ef72e2ac1",
+      "bytes": 1838236
+    },
+    "renders/slipper/scene04-Q-review-proxy-silent.mp4": {
+      "sha": "228f914b15a6ff800454de71950b3b9e101c4fe6",
+      "sha256": "b34620bd28f39bdfc1fdd74e98fd788b955017c1a78a5fc4c5a27b5552756520",
+      "bytes": 1873045
     }
   },
-  "notes": "Teacher R3 superseded baseline, R4 S1/S2 R8/S4 R4 independently passed; S3 R7 reopened by owner for bathroom fit/acting. Slipper S4 O reopened for opening acting; S1–3 passed. Pick Dad S1–4 internal QA. Retain previous previews as versioned baselines; not owner/episode/audio/final."
+  "transported_render": {
+    "renders/slipper/scene04-Q-silent.mp4": {
+      "sha256": "8bf26ca4eeb8ac69d0d0dcfd7e75c401a09d2f295ef34376e9377841aabff3ec",
+      "bytes": 21957336,
+      "parts_manifest": "renders/slipper/scene04-Q-silent.mp4.parts/MANIFEST.json",
+      "proxy": "renders/slipper/scene04-Q-review-proxy-silent.mp4"
+    }
+  },
+  "notes": "Teacher R3 and S03 R7 superseded baselines; R4 current, S2 R8, S3 R9, S4 R4, S5 R5 internally passed. Slipper S04 O superseded; Q current. Pick Dad S1–4 internal QA. Not owner/episode/audio/final."
 }

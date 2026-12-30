@@ -1,0 +1,93 @@
+{
+  "source_file": "scene04_school.py",
+  "output_file": "scene04_school_Q.py",
+  "prior_approved_original_sha256": "063b86506e9e6a0cf124ffa770b15d09dcb49ad753d251d8259727729150592a",
+  "current_approved_original_sha256": "8fed1ca48344cb3c395d75f1138985fefaba8b5b28ad88848520dfd8d291e6c9",
+  "portable_previous_sha256": "714d243c18efb48d9dd21a141ad235cb466b7dc6a7d3bbe8e10edb081b48d7b0",
+  "portable_current_sha256": "5d857d1ca6ec0de4db0111947b57a13891378454c42e53840ea7f344d8ffbe1b",
+  "edits": [
+    {
+      "start_line_0based": 5,
+      "end_line_exclusive": 6,
+      "old": [
+        "BASE=Path(__file__).resolve().parent;args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [];MODE=args[0] if args else 'keys';FARGS=[int(x) for x in args[1:] if x.isdigit()];OUT=BASE/os.environ.get('SCENE04_OUT','render/S04-full-O');OUT.mkdir(exist_ok=True,parents=True)\n"
+      ],
+      "new": [
+        "BASE=Path(__file__).resolve().parent;args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [];MODE=args[0] if args else 'keys';FARGS=[int(x) for x in args[1:] if x.isdigit()];OUT=BASE/os.environ.get('SCENE04_OUT','render/S04-full-Q');OUT.mkdir(exist_ok=True,parents=True)\n"
+      ]
+    },
+    {
+      "start_line_0based": 204,
+      "end_line_exclusive": 204,
+      "old": [],
+      "new": [
+        "def laugh_bump(f,a,m,z):return e(f,a,m)*(1-e(f,m,z))\n"
+      ]
+    },
+    {
+      "start_line_0based": 205,
+      "end_line_exclusive": 206,
+      "old": [
+        " if f<880:return Q((0,0,1),rad(3+5*e(f,810,830)))@Q((1,0,0),rad(-2*e(f,837,855)))\n"
+      ],
+      "new": [
+        " if f<880:\n",
+        "  lead=laugh_bump(f,824,844,854);p1=laugh_bump(f,847,855,864);p2=laugh_bump(f,860,868,879)\n",
+        "  return Q((0,0,1),rad(3+5*e(f,810,830)-6*lead+4*p1-3*p2))@Q((1,0,0),rad(-2*e(f,837,855)-8*p1-6*p2))@Q((0,1,0),rad(4*p1-3*p2))\n",
+        " if f<949:\n",
+        "  # Sly look precedes a deliberate mocking palm emphasis, then returns to\n",
+        "  # the exact original state before the next source camera view.\n",
+        "  lead=laugh_bump(f,880,890,900);gesture=e(f,886,905)*(1-e(f,924,948));return Q((0,0,1),rad(5+7*e(f,880,910)+9*gesture-4*lead))@Q((1,0,0),rad(5*gesture-3*lead))@Q((0,1,0),rad(-5*gesture))\n"
+      ]
+    },
+    {
+      "start_line_0based": 211,
+      "end_line_exclusive": 211,
+      "old": [],
+      "new": [
+        "def bully_act(f):\n",
+        " # Actual stock R6 shoulder arcs only; no actor-root or seated-leg motion.\n",
+        " # Two asymmetric chuckle pulses follow the head anticipation. Arms stay\n",
+        " # clear of the actual open book/desk; no arbitrary repetitive idle sway.\n",
+        " if f>=949:return\n",
+        " if f<880:\n",
+        "  a=laugh_bump(f,851,859,867);b0=laugh_bump(f,864,872,879);lead=laugh_bump(f,839,850,855)\n",
+        "  amR=12*a+8*b0+2*lead;amL=6*a+11*b0;yr=6*a+3*b0;yl=-(2*a+5*b0)\n",
+        " else:\n",
+        "  emph=e(f,890,905)*(1-e(f,926,948));follow=laugh_bump(f,910,920,939);amR=14*emph;amL=5*follow;yr=10*emph;yl=-3*follow\n",
+        " arm(JT['Right Arm'],Q((0,0,1),rad(yr))@Q((1,0,0),rad(-88-amR)))\n",
+        " arm(JT['Left Arm'],Q((0,0,1),rad(yl))@Q((1,0,0),rad(-88-amL)))\n"
+      ]
+    },
+    {
+      "start_line_0based": 296,
+      "end_line_exclusive": 297,
+      "old": [
+        " arm(JT['Head'],bully_head(f));pose_son_head(f);phone_pose(f)\n"
+      ],
+      "new": [
+        " arm(JT['Head'],bully_head(f));bully_act(f);pose_son_head(f);phone_pose(f)\n"
+      ]
+    },
+    {
+      "start_line_0based": 314,
+      "end_line_exclusive": 315,
+      "old": [
+        "  t=e(f,810,824);setcam(ws((1.60,-2.75,4.73-.12*t)),ws((4.64,-1.73,3.40)),12.8+1.0*t);fit_eye(JT['Head'].matrix_world@V((0,-.54,.44)),.51,.43)\n"
+      ],
+      "new": [
+        "  t=e(f,810,824);setcam(ws((1.60,-2.75,4.51-.12*t)),ws((4.64,-1.73,3.40)),12.8+1.0*t);fit_eye(JT['Head'].matrix_world@V((0,-.54,.44)),.51,.43)\n"
+      ]
+    },
+    {
+      "start_line_0based": 316,
+      "end_line_exclusive": 317,
+      "old": [
+        "  t=e(f,880,897);setcam(ws((1.90,-2.65,4.48)),ws((4.65,-1.76,3.35)),15.5+1.05*t);fit_eye(JT['Head'].matrix_world@V((0,-.54,.44)),.51,.42)\n"
+      ],
+      "new": [
+        "  t=e(f,880,897);setcam(ws((1.90,-2.65,4.28)),ws((4.65,-1.76,3.35)),13.64+.924*t);fit_eye(JT['Head'].matrix_world@V((0,-.54,.44)),.51,.42)\n"
+      ]
+    }
+  ]
+}

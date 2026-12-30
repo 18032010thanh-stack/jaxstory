@@ -1,0 +1,38 @@
+{
+  "format": "ordered concatenation; exact original verified native render",
+  "output": "scene04-Q-silent.mp4",
+  "bytes": 21957336,
+  "sha256": "8bf26ca4eeb8ac69d0d0dcfd7e75c401a09d2f295ef34376e9377841aabff3ec",
+  "parts": [
+    {
+      "path": "part01",
+      "bytes": 3900000,
+      "sha256": "3d4118869d1079883ec7911c23fd2d329c3d6d4ea08f1abe94891b90dda0526f"
+    },
+    {
+      "path": "part02",
+      "bytes": 3900000,
+      "sha256": "0e9ce8ddc3ac7078a5b41e91d69edf4dca53936105d58bdd59943bc6b4f07025"
+    },
+    {
+      "path": "part03",
+      "bytes": 3900000,
+      "sha256": "b6e9e2bfac92706f815c596073530eb0132e0301dfef6118d52b0abf76ed3cfa"
+    },
+    {
+      "path": "part04",
+      "bytes": 3900000,
+      "sha256": "dfcf537d73c08ef6430c57df0e90cbce1e6bbbb70332fa06267cddb5f4653f9b"
+    },
+    {
+      "path": "part05",
+      "bytes": 3900000,
+      "sha256": "e080100d18c87c39c2af068e979574f7b99133486aef06cfa2dc36c5331d3939"
+    },
+    {
+      "path": "part06",
+      "bytes": 2457336,
+      "sha256": "c1dc2389144f6452c7ce7a1fd63ae89fcce3d7e373f3ad790e7cdc978b033c76"
+    }
+  ]
+}

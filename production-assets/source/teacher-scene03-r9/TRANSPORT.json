@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "bathroom-r9": {
+      "archive": {
+        "bytes": 3704597,
+        "sha256": "83e9e8968b441c9a9d57c7a5c41f7b732b9920d62713b8178db1b0660a904035"
+      },
+      "files": [
+        {
+          "path": "native/S03_Bathroom_0400.blend",
+          "bytes": 9639388,
+          "sha256": "a2017090ae5c0c681ae45892ddb39cdd6b0927a4c28e12a74b4ee18b85170d85"
+        },
+        {
+          "path": "native/S03_Bathroom_0437.blend",
+          "bytes": 9639388,
+          "sha256": "90bca5f4439e32b7403201695b11abfce68fbc0d1553f384f532b3c3048d2849"
+        },
+        {
+          "path": "native/S03_Bathroom_0462.blend",
+          "bytes": 9639388,
+          "sha256": "637e4dfc42a63a212bd44ffc1ceb47b9f1aa3d374659dd9b4383ad7206e50a6b"
+        },
+        {
+          "path": "native/S03_Bathroom_0511.blend",
+          "bytes": 9639388,
+          "sha256": "33ffe7bfba3363c49630f7cdff970f928d8d71d94f66e6fed0626e3e819feb34"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/bathroom-r9/bathroom-r9.tar.zst.part01",
+          "bytes": 3704597,
+          "sha256": "83e9e8968b441c9a9d57c7a5c41f7b732b9920d62713b8178db1b0660a904035"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene03-R9-silent.mp4",
+      "bytes": 1437687,
+      "sha256": "7b90e533cd41bd685e497081988d31c4bec0fccb8ca3e9d62588e767bc846de8"
+    }
+  ]
+}

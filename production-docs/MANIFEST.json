@@ -3,9 +3,9 @@
   "sync_scope": "public production documentation",
   "documents": {
     "EFFICIENCY.md": {
-      "sha256": "227ffc41f3b0c766b7be5153274eadfb0ee3d7d551094693bba9bcabef14afc7",
-      "git_blob": "135891c024e5cd5f8cad20158658d1e581d927c3",
-      "bytes": 6352
+      "sha256": "184d29b2316bafedb6b836bbf232ea42d31f6ce486d6f8af3fe27dc8683e80b9",
+      "git_blob": "81da2ebe3f2f88d7c4b4c15969f1dc60b968f188",
+      "bytes": 10952
     },
     "PRODUCTION_STANDARD.md": {
       "sha256": "5df6a2ec45e7eb10d12a6786145da6f6f7ce2bef9ccaada42cb9bcab3c122fbc",
@@ -18,9 +18,9 @@
       "bytes": 1857
     },
     "STATUS.md": {
-      "sha256": "372319f7e85cc425a784e4c92e6b802d568eb6e85de157b91ba0fda5c6c4a6e0",
-      "git_blob": "427806cdced2eb5782feeff67ae48c31d6b0e308",
-      "bytes": 2235
+      "sha256": "3e8f354b2849977a36c9c20d43f014c17ce33d797edbcb0b0c60e4f322d7e41e",
+      "git_blob": "6be6a86e031688918948aea887e133e282145fc2",
+      "bytes": 2351
     },
     "SYNC.md": {
       "sha256": "d2a2f7b3d3e8db3196272b43c4dad5c7c10aebbe6902994c385970d131d1b866",
@@ -58,19 +58,19 @@
       "bytes": 9170
     },
     "qa/RECOVERED_LESSONS.md": {
-      "sha256": "1ef8efafd547efa013db913ca0ae6eebaff9855f43674017e06b40a0c1984bd4",
-      "git_blob": "98a338acfa6dc8f23e03956855e7cdffe34ee9d7",
-      "bytes": 7297
+      "sha256": "63a314322f2c55e240d089c8553280d8c8a88270a913250f01a6ae9ebbd18ddc",
+      "git_blob": "f24386ea866e21edda550ed8a64c592608a07169",
+      "bytes": 7836
     },
     "qa/SCENE_QA_SOP.md": {
-      "sha256": "c32d2e30a7cfeb6442ce0dc8ed3a02099979925edb6f73b24b974cf6c865f4c3",
-      "git_blob": "558b38c3385f91eb993bfe3fa9f3055eac021a9c",
-      "bytes": 10613
+      "sha256": "ed7faa7982b40a51bb8b3a8a92737a4350bd93fdf788d5d8d2474956adef7823",
+      "git_blob": "1fd326aa7ad935b9a3abd367167dcb01857339ec",
+      "bytes": 11144
     },
     "qa/SCENE_STATUS.md": {
-      "sha256": "c633dc885692fd4609474b916a3d3f8b8271f518890f74e6ab8b8ba89008b197",
-      "git_blob": "eccf5583ee67a37d9c5e9efa82e062ebb66c5f86",
-      "bytes": 3746
+      "sha256": "c6df845ae56e2ce840487a89e888726dcd8c858d6d0b4dbeac873c8a926afa1d",
+      "git_blob": "64ac1331ceaa64f8bfa54b1faf331a6ff409d892",
+      "bytes": 4395
     },
     "qa/VOICE_SCENE_STRATEGY.md": {
       "sha256": "581dada22bb99372bdf7b16b2ca5e6ded1934d3dc0d02de8549fd6006d866d08",
@@ -83,9 +83,9 @@
       "bytes": 5631
     },
     "slipper/PROGRESS.md": {
-      "sha256": "2ebc5569dd3dfdd06db7bed39296326f5dce125a141b8f820d5f8846904bc2a2",
-      "git_blob": "42d936382edae5d5160700f788f5949d242080e7",
-      "bytes": 5242
+      "sha256": "b4bfb17aa341cd6cac340928210636e89122421d3bb76bc77551ed6e678ca63b",
+      "git_blob": "8df65d89262db06a90a3d333dc49141ef13dc537",
+      "bytes": 7075
     },
     "slipper/README.md": {
       "sha256": "0212d32bb954b3da64816b8440484622236270b7dbd412a2032c27f6432f18f6",
@@ -93,14 +93,14 @@
       "bytes": 1660
     },
     "slipper/SCENE_MAP.md": {
-      "sha256": "e6c46c90c3cfbb261f00f70367d9fb180d3473fa2222f36afd7b46b15e5f550b",
-      "git_blob": "c65b79c98a84102dca3108d6ad397026da8e7a25",
-      "bytes": 4445
+      "sha256": "ebd4b561a57abd8a4c44273d06d03dd3f0a53c391fca25790fa846d76cd62962",
+      "git_blob": "1c664d788bcaf955cfed95c588cf4b8156ad2eb3",
+      "bytes": 4567
     },
     "slipper/TECHNIQUES.md": {
-      "sha256": "5f6272c252c6498cc07edc62e438244aec73ccd6030e0cb2fbbae252b16f8fa3",
-      "git_blob": "262c7483bbbf2580f0a93297243a0f6ef3912d80",
-      "bytes": 11632
+      "sha256": "dfde460115f3d4f093e79b3092b972896267393601d0ecf702681d1f37b3d7d9",
+      "git_blob": "766f34640331cf99a4051a539747a710692d2311",
+      "bytes": 14190
     },
     "teacher/CAST_RIG.md": {
       "sha256": "c9b00113c99d72ff135594064932e18911438e6367d1f9c3fba3ee271654a687",
@@ -118,14 +118,14 @@
       "bytes": 5387
     },
     "teacher/README.md": {
-      "sha256": "7c84d24fe75e931d2a51f4ce390cca707c452aa53bd91296a75b4f817342b1b7",
-      "git_blob": "b23f6462f20ced2763e8be040a7aa4f91c4079a5",
-      "bytes": 2373
+      "sha256": "cb7410b41c4da3a4541ebde2e7e583bad069f65933e5937a4e9771ed87eb9968",
+      "git_blob": "5bb7f29d2d76d7faff66f3853c501cd1daa48be5",
+      "bytes": 2573
     },
     "teacher/STATUS.md": {
-      "sha256": "4ecb73567c0c7cbfedd02f4270b4c5f73a11ebd639bc59fd6145b0926048351d",
-      "git_blob": "473f367b90ddb558e4def05a936b1d3880204422",
-      "bytes": 10674
+      "sha256": "f0ba3abb14750bbe54081b86134e93d4f5411877ff586c5f3b3cf4a806436a85",
+      "git_blob": "3d1b702261ccb883402dd5c955d76c4e74a27031",
+      "bytes": 16431
     }
   }
 }

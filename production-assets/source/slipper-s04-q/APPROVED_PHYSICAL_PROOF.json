@@ -1,0 +1,34 @@
+{
+  "native_count": 473,
+  "native_range": [
+    810,
+    1282
+  ],
+  "new_Q_actual_guard_count": 69,
+  "prior_P_O_unchanged_actual_guard_count": 404,
+  "actual_native_solid_count": 180,
+  "geometry_failures": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "lens": 0
+  },
+  "full_actual_actor_seat_support": true,
+  "source_equivalence": true,
+  "changed_opening_frames": 139,
+  "new_optics_frames": 69,
+  "retained_P_opening_frames": 70,
+  "retained_O_tail_frames": 334,
+  "new_actual_pose_original_hashes": [
+    {
+      "frame": 850,
+      "packed_sha256": "9282c188e132195cbdba55f81a52a474041becf40742ba31e939e972080d7bf2"
+    },
+    {
+      "frame": 914,
+      "packed_sha256": "991298e6f88f580864e7a264075fe8db7cb379a54eb423729a10e32b6004b301"
+    }
+  ],
+  "original_scene_review": "Independent complete native 473-frame silent picture review; current Q actual SHA is stored in approval."
+}

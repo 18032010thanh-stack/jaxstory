@@ -1,0 +1,47 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "retained_previous_release": {
+    "repo_manifest_path": "production-assets/source/teacher-scene03/TRANSPORT.json",
+    "manifest_sha256": "5eaad9e669bf37cf42e8cc61b7b44401b1697ae9d11320926780aa68c8fa6ac0",
+    "group": "scene03",
+    "retained_poses": [
+      {
+        "path": "native/S03_Classroom_0512.blend",
+        "bytes": 53753276,
+        "sha256": "873982024f12777fbca5be2407de67359c240c52c1e125ecc96ce1db14874eb7"
+      },
+      {
+        "path": "native/S03_Classroom_0544.blend",
+        "bytes": 53753276,
+        "sha256": "0a9a80e12a28727211705fc3eae9c6a183af770fd6f67aed775efd1eb9a33ebe"
+      },
+      {
+        "path": "native/S03_Classroom_0549.blend",
+        "bytes": 53753276,
+        "sha256": "d97956d3973d23c1c6f826a5b0669106424deab04552205451adec707ce08965"
+      },
+      {
+        "path": "native/S03_Classroom_0552.blend",
+        "bytes": 53753276,
+        "sha256": "c4d6ec93ea02d989ade53379d5228ff0e28bececbaf13893d2d4794dc42a143d"
+      },
+      {
+        "path": "native/S03_Classroom_0577.blend",
+        "bytes": 53753276,
+        "sha256": "f16317985bacd8d5665d8598b5c25e0bdc5d2fa45fc68a174f56179251ce0c70"
+      }
+    ],
+    "native_frames": [
+      512,
+      577
+    ],
+    "count": 66,
+    "native_and_captioned_frames_byte_identical": true
+  },
+  "current_replacement_native_frames": [
+    400,
+    511
+  ],
+  "replacement_count": 112,
+  "new_group": "bathroom-r9"
+}

@@ -1,0 +1,111 @@
+{
+  "blender": "4.3.2",
+  "scene": "S04-Q",
+  "native_range": [
+    810,
+    1282
+  ],
+  "scope": "Clean portable Q procedural replay at changed opening, internal cut and stable tail anchors, plus direct renders from the two rehydrated native pose files. Original full 473-frame production independent picture review retained. Full portable replay and perceptual audio not performed.",
+  "native_sample_count": 9,
+  "native_pixels_exact": 9,
+  "native_comparisons": [
+    {
+      "frame": 810,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 850,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 879,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 880,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 914,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 948,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 949,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1100,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1282,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ],
+  "rehydrated_poses": [
+    {
+      "frame": 850,
+      "bytes": 11296224,
+      "portable_pose_sha256": "7555e147a5b3527a12e682252602c169c31f9de1f78cd662ddb7f521fb2b2402",
+      "locally_rehydrated_and_rendered": true,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 914,
+      "bytes": 11302755,
+      "portable_pose_sha256": "4d47f690979940ce69ea4609c80e28a509a661d5954f39e2125ea8de0297024f",
+      "locally_rehydrated_and_rendered": true,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ],
+  "autoexec_enabled": false,
+  "canonical_texture_policy": "Original MISC/hair rasters not duplicated; restored locally by the exact pinned prior base helper. Both portable binary copies underwent strict path and inactive directory tail scrub."
+}

@@ -1,0 +1,92 @@
+{
+  "contains": 17,
+  "bytes_without_manifest": 22620222,
+  "max_piece_bytes": 3900000,
+  "files": [
+    {
+      "path": "APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 928,
+      "sha256": "f68181df297bea14b7ca951675320ff6ab393fb48619353d51528381d6c7fad0"
+    },
+    {
+      "path": "BASE_REQUIREMENTS.json",
+      "bytes": 347,
+      "sha256": "053ecdc3c3b5423bf5c2f9db8fedee31b927c3a3f3cd42706f80689b74b7694b"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 1742,
+      "sha256": "21c1cfb42722e55260e07b8dcbc91c2d62635ab17c7f3e14e3de2ccb5bb2d09a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3260,
+      "sha256": "51e2d80e4842be9dcbd0e8297a839d32f413525d31059aed911a371bb4718eb6"
+    },
+    {
+      "path": "SCENE04_Q_PATCH.json",
+      "bytes": 4369,
+      "sha256": "bf62759ba7b06d51979f16a8a47e95a84e5a528707e7f29a9fc99f6c42d0b8db"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 2838,
+      "sha256": "337831aebbf7b33e5b832d342dc2ab92f7e92a645f13914ef3e1bd8335ce66ca"
+    },
+    {
+      "path": "payload/locked/SCENE04_CURRENT.json",
+      "bytes": 298,
+      "sha256": "d96e916f7e5c7b301faa3406148922f01fdc6d6296a14d6654b5a7670328271a"
+    },
+    {
+      "path": "payload/locked/SCENE04_Q_APPROVAL.json",
+      "bytes": 1184,
+      "sha256": "864e079a8d2e5385da962c2482e267f26705b52204b95077c9ecc4a32125464b"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F850.blend.json",
+      "bytes": 604,
+      "sha256": "c7171841148b9edafa74cb762be72dc1ba1879b30e920e4630d07be46d936ecd"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F850.blend.part00",
+      "bytes": 3900000,
+      "sha256": "fe7424d5eaa0fb8f8f05bd6efda0469ce60d035b865fa681d7c0aa26d6ddb69c"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F850.blend.part01",
+      "bytes": 3900000,
+      "sha256": "64810da91bba431d2cdb4b446763868a0938c316d4019398e4862fdcdbbef055"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F850.blend.part02",
+      "bytes": 3496224,
+      "sha256": "609662811eb86cdd13bef716f8b8a7a04f2482d87a21b214d8068225f2ef41c8"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F914.blend.json",
+      "bytes": 604,
+      "sha256": "353100f1895cb7ed6e5873106730bd7b996f00c3635da707c7a3f8c9914d67f2"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F914.blend.part00",
+      "bytes": 3900000,
+      "sha256": "a0994418ece7486f9e0880d870f464acb72cf8a27413b3e0b2c17157cd1e11f7"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F914.blend.part01",
+      "bytes": 3900000,
+      "sha256": "af00505004db47698517391e36fdda4e0f8533cbb7d617d8728179efdad9888a"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_Q_F914.blend.part02",
+      "bytes": 3502755,
+      "sha256": "e79ffc27f493251c64e514f6cf7f76110a01dcb9ef6d4394a803eff29806e786"
+    },
+    {
+      "path": "render_s04_q.py",
+      "bytes": 5069,
+      "sha256": "85aa6a3222363f8eb4786d3ab0b9055b30721eddbbdbd606bfa7f4852c990509"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "INDEPENDENT_SCENE_PASS",
+  "scene": "S04",
+  "revision": "Q",
+  "native_range": [
+    810,
+    1282
+  ],
+  "native_count": 473,
+  "actual_sha256": "8bf26ca4eeb8ac69d0d0dcfd7e75c401a09d2f295ef34376e9377841aabff3ec",
+  "outgoing_state": "locked/SCENE04_OUTGOING_1278_1282.json",
+  "outgoing_identical_to_O_decoded": true,
+  "file": "production-assets/renders/slipper/scene04-Q-silent.mp4",
+  "source_code": "scene04_school_Q.py",
+  "source_code_sha256": "5d857d1ca6ec0de4db0111947b57a13891378454c42e53840ea7f344d8ffbe1b",
+  "original_approved_source_code_sha256": "8fed1ca48344cb3c395d75f1138985fefaba8b5b28ad88848520dfd8d291e6c9",
+  "source_patch": "SCENE04_Q_PATCH.json",
+  "previous_O_source_sha256": "714d243c18efb48d9dd21a141ad235cb466b7dc6a7d3bbe8e10edb081b48d7b0",
+  "retained_original_O_dependency": "locked/SCENE04_APPROVAL.json",
+  "changed_opening": [
+    810,
+    948
+  ],
+  "Q_new_lens_range": [
+    880,
+    948
+  ],
+  "retained_O_native_tail": [
+    949,
+    1282
+  ],
+  "width": 432,
+  "height": 768,
+  "fps": 60,
+  "scope": "Independent full native silent picture gate. Owner directed opening acting and framing correction. No final episode/audio/V2."
+}
