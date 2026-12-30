@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene03": {
+      "archive": {
+        "bytes": 12593487,
+        "sha256": "bdac7235d95132afe68502560bcc75503129af0197ae8ab93d20471ffd256723"
+      },
+      "files": [
+        {
+          "path": "native/S03_Bathroom_0400.blend",
+          "bytes": 9457660,
+          "sha256": "332a14973826724d85cea4d96584b3b4a9d21812935a9331d96e0aed48597f97"
+        },
+        {
+          "path": "native/S03_Bathroom_0437.blend",
+          "bytes": 9457660,
+          "sha256": "c704fe1c4c353345cb5399ef2900eb45c671d88e83e476260d837419ad52835f"
+        },
+        {
+          "path": "native/S03_Bathroom_0462.blend",
+          "bytes": 9457660,
+          "sha256": "296a5e27bd728cd2ccddbe8395d27f146b47f1a60469d54f075145fa6258d12a"
+        },
+        {
+          "path": "native/S03_Bathroom_0511.blend",
+          "bytes": 9457660,
+          "sha256": "9db7c356ab41ace28b1939355ed664411534c9b38769f32f1a02e15ebdad3ab5"
+        },
+        {
+          "path": "native/S03_Classroom_0512.blend",
+          "bytes": 53753276,
+          "sha256": "873982024f12777fbca5be2407de67359c240c52c1e125ecc96ce1db14874eb7"
+        },
+        {
+          "path": "native/S03_Classroom_0544.blend",
+          "bytes": 53753276,
+          "sha256": "0a9a80e12a28727211705fc3eae9c6a183af770fd6f67aed775efd1eb9a33ebe"
+        },
+        {
+          "path": "native/S03_Classroom_0549.blend",
+          "bytes": 53753276,
+          "sha256": "d97956d3973d23c1c6f826a5b0669106424deab04552205451adec707ce08965"
+        },
+        {
+          "path": "native/S03_Classroom_0552.blend",
+          "bytes": 53753276,
+          "sha256": "c4d6ec93ea02d989ade53379d5228ff0e28bececbaf13893d2d4794dc42a143d"
+        },
+        {
+          "path": "native/S03_Classroom_0577.blend",
+          "bytes": 53753276,
+          "sha256": "f16317985bacd8d5665d8598b5c25e0bdc5d2fa45fc68a174f56179251ce0c70"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene03/scene03.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "4052c5621ce02d8b33bff21520b2016ff013b391bff840af1f7072c59ed84ef3"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "b7ff37b4b55c89cbe1935d99aaab6d180fec8e3664d8266f89913ca643dc3400"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "5c268adb80dc279f4467697dadab7b5a8cbad0bd9fea6f75f3dc4084be4013d6"
+        },
+        {
+          "path": "parts/scene03/scene03.tar.zst.part04",
+          "bytes": 10575,
+          "sha256": "37b458247bec5436f4ff2fa169d61371378169d2f2fae2068a1ff13323d12fce"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene03-R7-silent.mp4",
+      "bytes": 1393075,
+      "sha256": "67444d4dc012bc6180a08bbc7e5768fbdc3801835958a6fdae94262b9ba0af97"
+    }
+  ]
+}
