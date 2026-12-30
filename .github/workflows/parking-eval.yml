@@ -1,0 +1,99 @@
+name: Parking | native V1 and V2
+on:
+  push:
+    branches: ['episode/parking-v1-v2-20261231']
+    paths: ['episodes/parking/RENDER_REQUEST.txt']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: episodes/parking
+      - id: plan
+        run: python3 episodes/parking/job.py plan
+  picture:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.mode }} - ${{ matrix.v }} - ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 290
+    env:
+      JAX_THREADS: '4'
+      JAX_DENOISE: '1'
+      JAX_SPP: '4'
+      JAX_W: ${{ matrix.w }}
+      EP_TASK: ${{ toJSON(matrix) }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            assets/cast
+            handoff/face
+            episodes/parking
+      - name: Pinned official Blender (with OIDN)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fsSLo portable.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  portable.tar.xz' | sha256sum -c -
+          tar -xJf portable.tar.xz
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
+      - name: Ephemeral canonical inputs and cast hydration
+        run: python3 episodes/parking/hydrate_resources.py
+      - name: Build actual source-specific native
+        run: |
+          ROOT="$RUNNER_TEMP/parking"
+          blender -b --disable-autoexec -t 4 --python-exit-code 73 -P episodes/parking/build_native.py -- "${{ matrix.v }}" "$ROOT/episode.blend" "$ROOT/common" "$ROOT/props"
+      - name: Reopen native and render selected actual frame ordinals
+        run: |
+          blender -b "$RUNNER_TEMP/parking/episode.blend" --disable-autoexec -t 4 --python-exit-code 74 -P episodes/parking/worker_render.py >/tmp/parking-blender.log 2>&1 || { tail -100 /tmp/parking-blender.log; exit 1; }
+          tail -10 /tmp/parking-blender.log
+          python3 episodes/parking/job.py package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pk-${{ matrix.mode }}-${{ matrix.v }}-${{ matrix.id }}
+          path: delivery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 4
+  finish:
+    needs: [plan,picture]
+    if: needs.plan.outputs.mode != 'canary'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: episodes/parking
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pk-${{ needs.plan.outputs.mode }}-*
+          path: results
+      - name: Match per-worker source/settings/overlap then deliver MP4
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
+          python3 -m venv "$RUNNER_TEMP/check"; "$RUNNER_TEMP/check/bin/pip" -q install Pillow==11.3.0
+          "$RUNNER_TEMP/check/bin/python" episodes/parking/stitch.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-${{ needs.plan.outputs.mode }}-picture-masters
+          path: movies/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
