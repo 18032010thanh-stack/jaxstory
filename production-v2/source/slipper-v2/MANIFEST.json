@@ -1,0 +1,71 @@
+{
+  "scope": "Portable Slipper V2 authored source/build checkpoint. Not an accepted native or whole AV release.",
+  "V1_commit": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310",
+  "canonical_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "verified_source_package_manifest_sha256": {
+    "base": "e250696fc10e71225ca1218d7268124e84dcdb538c61e77f3ca959855d9192eb",
+    "o": "c7b4bc1673fc03067c8f538ded7c0d5a529bc5aea8478520c7c4e0582fe62524",
+    "q": "885fdaf0c2416491f829397d657935c497f918b17514d438369970c7b4e9d604",
+    "s05": "5b776b9882a5ef55abf97a7f6df85f5ab5165623b55c204271a0ca510431bb28",
+    "s06": "0c3f9579ce04cef199214d8026d452bbade304c677f8b2c7bfebd0672026c760",
+    "s07": "d56b71097d1478dccc8d114f11853a800e3c3793ca3b89f2776bef27cd52b16f",
+    "s08": "4174d7d43d5e14ef399c16f8f05cfe2802f2e3aa1709b02396677921de443b0c"
+  },
+  "source_preview": {
+    "scene": "S01",
+    "frames": 178,
+    "size": [
+      432,
+      768
+    ],
+    "fps": 30,
+    "actual_picture_story_and_physics_independent_PASS": true,
+    "perceptual_audio_checked": false,
+    "sha256": "ac5daf77eb63d85593d354341fc00cc29f8482fd1b258a43993c2a65701b695b"
+  },
+  "slipper_provisional_specialty_props": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4333,
+      "sha256": "368ffc3079b0a3c8ffbb2164113adc6f3ed5961f377c13d0f57b8e38fca2e6cc"
+    },
+    {
+      "path": "assemble_v2.py",
+      "bytes": 6488,
+      "sha256": "3d2dfbdb8e9ec6f9d69ac28217013a617722e6d248c8f95fa0fd3ae306a7d35a"
+    },
+    {
+      "path": "audio_v2.py",
+      "bytes": 5725,
+      "sha256": "7441601c5be3d78a1118afbb40ab7e606a3a51dfdc5b50eb37006afe04215449"
+    },
+    {
+      "path": "guard_opening.py",
+      "bytes": 2816,
+      "sha256": "2a7cf405bcb0fe5b820eebf7e04d6ac0b0e0f1250be673367165010dd0381d03"
+    },
+    {
+      "path": "prepare_slipper_v2.py",
+      "bytes": 5625,
+      "sha256": "a0d975ef2a67e61986668eb3a4b91ac8e62e19cb9fa4f6552356b2b573f03ef3"
+    },
+    {
+      "path": "render_v2.py",
+      "bytes": 13678,
+      "sha256": "681bfe44a6109f455fb8bf1f35ecf102bc75d112e9c661d9a730810d0af334f6"
+    },
+    {
+      "path": "timeline_v2.py",
+      "bytes": 677,
+      "sha256": "6508a4b13c86e0cf9fb930fe54c4ce3faaa99f6d8b194691f485710e6d3810ba"
+    }
+  ],
+  "audio_cue_receipt": {
+    "metadata_rows": 111,
+    "V1_and_V2_clocks_separated": true,
+    "same_pcm_as_preceding_internal_candidate": true,
+    "master_sha256": "3a20ba850c67ffa5644a31f157ea34a33d4f43fb71aeb1bbcd3e34f8c098ba98",
+    "perceptual_audio_checked": false
+  }
+}
