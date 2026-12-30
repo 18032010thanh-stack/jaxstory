@@ -31,7 +31,8 @@ jobs:
       - name: Provision official Blender 4.3.2
         run: |
           set -eu
-          curl -fsSL --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          curl -fsSL --retry 3 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  /tmp/bl.tar.xz' | sha256sum -c -
           tar -xf /tmp/bl.tar.xz -C /tmp
           echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
           sudo apt-get update -qq

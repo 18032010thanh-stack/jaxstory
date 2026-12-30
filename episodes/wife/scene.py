@@ -148,6 +148,7 @@ for j in range(3):
  par=empty(pref+' display',((-10+9*j),-16-(j%2)*2,0))
  for ob in obs:
   ob.location=ob.location-mid;ob.parent=par
+box('Actual plaster ceiling', (0,.58,7.83),(16.64,14.62,.21),'d5c9b5');box('Ceiling lamp trim', (.4,1.9,7.64),(1.38,.98,.11),'f5dfbc',.04);box('Ceiling diffuser',(.4,1.9,7.57),(1.21,.84,.04),'fff4d8',.035)
 # Source street broad practical windows. Room front y=-6.45, couch at rear, coffee table reachable from door.
 box('Sidewalk outside',(0,-13,-.2),(68,12,.38),'8799a8');box('Grass verge',(0,-19,-.13),(68,2,.24),'709764');box('Street beyond',(0,-23,-.22),(68,7,.36),'78818e');box('Yard beyond',(0,-36,-.2),(100,22,.32),'769d64')
 box('Oat wall | rear',(0,7.7,4.0),(18,.22,8.0),'e8d7b6');box('Cornice back',(0,7.54,7.72),(18,.21,.23),'f9eed6')
@@ -173,7 +174,7 @@ for side in (-1,1):
  box('White baseboard',(xx,7.47,.23),(6,.14,.42),'f9f0dd',.025)
 # Kenney exact licensed ordinary furniture from project library, source scale/finish.
 sofa=glb('Burgundy two-seat couch','furniture/loungeSofaLong.glb',(7.55,2.38,2.25),(-.48,4.56,.03),'9a4659',pi)
-table=glb('Coffee table','furniture/tableCoffee.glb',(5.92,2.13,1.88),(-.10,.75,.02),'714a3b')
+table=glb('Coffee table','furniture/tableCoffee.glb',(5.92,2.50,1.86),(-.10,.36,.02),'714a3b')
 tvunit=glb('Low media console','furniture/cabinetTelevision.glb',(6.29,1.22,1.78),(1.43,6.62,.025),'dbc5a5')
 tv=glb('Modern flat screen','furniture/televisionModern.glb',(5.45,.42,3.30),(1.4,6.55,1.79),'242b38')
 box('Dark blue glass screen',(1.4,6.27,3.57),(5.07,.035,2.67),'314b62',.055)
@@ -203,12 +204,12 @@ def pad(n,p,c):
  for rx,ry,tone in [(0,.088,'689bba'),(.079,0,'d8a45f'),(-.079,0,'98b7aa'),(0,-.088,'c66371')]:cyl('ABXY button',(.32+rx,.059+ry,.107),.031,.045,tone,root)
  box('Dpad',(-.33,-.16,.118),(.17,.061,.04),'373743',.009,root);box('Dpad',(-.33,-.16,.118),(.061,.17,.04),'373743',.009,root)
  return root
-pad('Graphite gamepad',(-1.76,.92,2.04),'353845').rotation_euler.z=-.17;pad('Red gamepad',(1.49,1.0,2.04),'ad394c').rotation_euler.z=.19
+pad('Graphite gamepad',(-.20,-.12,2.00),'353845').rotation_euler.z=-.17;pad('Red gamepad',(2.35,.11,2.00),'ad394c').rotation_euler.z=.19
 # Shoe pair (Shopify CC BY 4.0) and real Kenney key: rights notice in package.
-shoe1=glb('Left shoe','shoe.glb',(.78,1.19,.62),(1.4,-5.3,.075),None);shoe2=duplicate(shoe1,'Right shoe')
+shoe1=glb('Left shoe','shoe.glb',(1.2,.67,.57),(1.4,-5.3,.075),None);shoe2=duplicate(shoe1,'Right shoe')
 key=empty('Keys / ring root');ring('Brass ring',(0,0,0),.20,.048,'dbaf5d',key)
-ko=glb('Actual brass key bit','key.glb',(.36,.52,.13),(0,0,0),'deb152');ko.parent=key;ko.location=(.21,-.24,0)
-k2=duplicate(ko,'Spare key');k2.parent=key;k2.location=(-.15,-.31,-.024);k2.rotation_euler.z=-.41
+ko=glb('Actual brass key bit','key.glb',(.70,.072,.34),(0,0,0),'c79e4f');ko.parent=key;ko.location=(.31,-.14,.035);ko.rotation_euler=(pi/2,0,-.28)
+k2=duplicate(ko,'Spare key');k2.parent=key;k2.location=(.18,-.38,.018);k2.rotation_euler=(pi/2,0,-.89)
 tag=box('Mint house-key fob',(-.23,.04,-.01),(.23,.4,.095),'579793',.035,key)
 # Lease, a real object with visual calendar/money symbols; on V2 it is physically brought into the conflict.
 lease=empty('Tenancy evidence envelope')
@@ -315,7 +316,7 @@ def groundshoe(i,n,which):
  # World-space footstep from entrance. Before taking them off shoes follow his real footprint.
  x,y=interp(i,Hpath); fixed=(1.44+which*.84,-4.95+which*.14,.074);state=interp(i,[(0,0),(102+which*4,0),(125+which*8,1),(1392,1)])
  xy0=(x+which*.83,y+.06,.069+.10*max(0,sin(i*.25+which*pi/2))*max(0,1-i/100))
- keyloc(n,i+1,tuple(v*(1-state)+w*state for v,w in zip(xy0,fixed)));yaw=R(177-which*9);keyrot(n,i+1,(0,0,yaw))
+ keyloc(n,i+1,tuple(v*(1-state)+w*state for v,w in zip(xy0,fixed)));yaw=R(92-which*9);keyrot(n,i+1,(0,0,yaw))
 for i in samples:
  groundshoe(i,shoe1,-1);groundshoe(i,shoe2,1)
  keyrot(hinge,i+1,(0,0,R(interp(i,[(0,-93),(76,-93),(147,-65),(250,-73),(1219,-73),(1268,-54),(1292,-104),(1392,-100)]))))
@@ -323,14 +324,14 @@ for i in samples:
 def palm(k,side,offset=(0,0,0)):
  sc=1 if side=='Right' else -1
  return b.data.objects[roles[k]+' '+side+' Arm'].matrix_world@V((sc*.50,-.04,-1.52))+V(offset)
-grasp=1015;s.frame_set(grasp+1);gp=palm('H','Left')
+grasp=1015;s.frame_set(grasp+1);gp=b.data.objects['Son Left Arm'].matrix_world@V((-.72,-.38,-1.54))
 # Real keys rest on the closest public table edge, gently slid to hand during the actual reach.
-kp=V((gp.x,max(-.25,min(1.63,gp.y)),1.99));key['rest_world']=list(kp);key['grip_ordinal']=grasp
+kp=V((gp.x, max(-.70,min(1.4,gp.y)),1.935));key['rest_world']=list(kp);key['grip_ordinal']=grasp
 for i in samples:
- s.frame_set(i+1);h=palm('H','Left');u=interp(i,[(0,0),(1004,0),(1015,1),(1392,1)])
+ s.frame_set(i+1);h=b.data.objects['Son Left Arm'].matrix_world@V((-.72,-.38,-1.54));u=interp(i,[(0,0),(1004,0),(1015,1),(1392,1)])
  p=kp.lerp(h,u);keyloc(key,i+1,p);keyrot(key,i+1,(R(-60*u),R(14*sin(i*.1)*u),R(-10+8*sin(i*.05)*u)))
  # Lease: paper lies on rear table, extends from wife's own palm at the moment financial responsibility is disclosed.
- w=palm('W','Right',(.015,-.075,0));lu=interp(i,[(0,0),(1049,0),(1098,1),(1392,1)]);lrest=V((-.68,.30,1.95));lp=lrest.lerp(w+V((.16,-.12,-.12)),lu)
+ w=palm('W','Right',(.015,-.075,0));lu=interp(i,[(0,0),(1049,0),(1098,1),(1392,1)]);lrest=V((-1.55,1.02,1.94));lp=lrest.lerp(w+V((.16,-.12,-.12)),lu)
  keyloc(lease,i+1,lp if v2 else V((0,0,-12)));keyrot(lease,i+1,(R(178*(1-lu)+65*lu),R(7*lu),R(-13+11*lu)))
  # The last wallet/coin are a visualized verbal punchline ONLY in V2, after suitor has turned to her.
  bpos=palm('B','Left',(-.15,-.15,.04));scalev=interp(i,[(0,.001),(1273,.001),(1300,1),(1392,1)]); keyloc(wallet,i+1,bpos if v2 else V((0,0,-11)));kvec(wallet,'scale',i+1,(scalev,)*3);keyrot(wallet,i+1,(R(-4),0,R(-16)));keyrot(panel,i+1,(0,0,R(interp(i,[(0,155),(1280,155),(1350,3),(1392,3)]))))
@@ -383,13 +384,18 @@ def camera_pos(shot,i,c0,c1,values,variant=0):
  vec=eye-targ; basefactor=.72 if typ not in ('ENTRY','GROUP','REVEAL','PAIR','TW','CROWN') else .88
  if typ=='KEY':basefactor=.92; vec.z+=1.6
  if typ=='LEASE':basefactor=.76;vec.z+=.3
- if typ=='TW':fs=max(fs,8.9);vec.x+=1.1
+ if typ=='TW':fs=max(fs,10.50);vec.x+=2.6
  if typ=='PAIR':fs=max(fs,7.7)
  if typ=='ENTRY':fs=max(fs,9.2)
  if typ=='HSHOE':fs=max(fs,8.4)
  if typ in ('H','W','B','EXIT','HBACK','HPROF','BPROFILE'):fs*=1.15
  angle,factor,lift=variants[variant]; ca,sa=cos(R(angle)),sin(R(angle));vec=V((ca*vec.x-sa*vec.y,sa*vec.x+ca*vec.y,vec.z+lift));eye=targ+vec*(basefactor*factor)
  lens=32*((eye-targ).length)/max(2.6,fs-push)
+ if typ=='KEY':
+  # Locked reverse high insert: outside the HUSBAND silhouette, across the tabletop toward the wrist.
+  # His head is upstage of the keys; graph scores of a point inside his hand could otherwise reward an occluded station.
+  targ=V((1.12,-.27,2.00+.12*u));eye=V((3.86,2.55,6.55)) if not v2 else V((4.66,1.55,5.51))
+  lens=32*(eye-targ).length/(4.15 if not v2 else 3.85)
  return eye,targ,lens
 variants=[(0,1,0),(13,.77,.22),(-15,.77,.22),(28,.68,.35),(-31,.7,.38),(43,.73,.50),(-48,.7,.60),(80,.77,1.25),(-83,.79,1.0),(0,.49,1.1),(135,.77,1.2),(-130,.76,1.25),(165,.8,1.2)]
 def caller(ob):
@@ -451,7 +457,11 @@ s.camera=camlist[0];s.frame_set(1)
 wnt=s.world.node_tree;wb=wnt.nodes.get('Background'); wp=wnt.nodes.new('ShaderNodeLightPath'); mul=wnt.nodes.new('ShaderNodeMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=1.15;wnt.links.new(wp.outputs['Is Camera Ray'],mul.inputs[0]);wnt.links.new(mul.outputs[0],wb.inputs['Strength']);wb.inputs[0].default_value=(.39,.64,.84,1)
 for o in s.objects:
  if o.type=='LIGHT' and o.data.type=='SUN':o.data.angle=0;o.data.energy*=.46
+s.world.cycles.sampling_method='NONE';s.render.dither_intensity=0
+for o in s.objects:
+ if o.type=='LIGHT' and 'bounce' in o.name.lower():o.data.energy=0
 for m in b.data.materials:
+ m.cycles.emission_sampling='NONE'
  if not m.use_nodes:continue
  nt=m.node_tree;pin=nt.nodes.get('Principled BSDF');outnode=next((n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'),None)
  if not pin or not outnode:continue
