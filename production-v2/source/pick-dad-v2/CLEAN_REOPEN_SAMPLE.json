@@ -1,0 +1,15 @@
+{
+  "source": "pinned neutral S01_01 Blender file reopened in an independent clean workspace, with original MISC inputs authorized and re-linked locally by exact hash",
+  "output_frame": 0,
+  "native_dimensions": [1080, 1920],
+  "absolute_RGB_mean_difference": 0.0,
+  "maximum_RGB_channel_difference": 0,
+  "changed_RGB_pixels": 0,
+  "original_render_png_sha256": "61a225495e10b339560cecb33bb12555f9d6393420af815a42545760da8bdc79",
+  "clean_reopened_png_sha256": "60c1f5bc36be744c76795bac6b2110c412c698b05ba5fb0e06ab448b598e0dcb",
+  "qualification": "Raw RGB exact for actual opening sample; differing PNG transport metadata is not a picture mismatch. Not a claim of complete playback or full candidate approval.",
+  "portable_setup_verified": {
+    "SHA256_checked_V1_transport_dependencies": 67,
+    "SHA256_restored_V1_Blender_native_components": 19
+  }
+}

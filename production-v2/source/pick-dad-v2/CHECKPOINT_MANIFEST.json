@@ -1,0 +1,68 @@
+{
+  "revision": "Dad V2 editable source checkpoint R2",
+  "classification": "public-safe source and edit receipts; no completed episode QA or perceptual audio claim",
+  "render_specs": "1444 genuine planned output frames, 1080x1920, 30fps, 48.133333s, +10.333333s vs V1",
+  "verified_input_scope": "67 pinned V1 transport dependencies, 19 exact reconstructed neutral native Blender components, one exact clean reopening of actual native opener RGB",
+  "forbidden_absent": [
+    "raw reference video/audio or captured soundtrack",
+    "protected raw/derived MISC/hair binaries",
+    "private paths or credentials"
+  ],
+  "files": [
+    {
+      "file": "CLEAN_REOPEN_SAMPLE.json",
+      "bytes": 859,
+      "sha256": "702047b956b0581a08a4806d51760f8bf3dd32aa741749c15887fa30d0bc229c"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4891,
+      "sha256": "05031963aa29737e4f311b29e183c3dffe606321adbf71fb943d51a918c28e50"
+    },
+    {
+      "file": "SOURCE_BINDINGS.json",
+      "bytes": 12971,
+      "sha256": "bedf549f8d3fa6b0596c54f3ffad5661939cf2bfd0820ebb396e9ff7ab2ddf21"
+    },
+    {
+      "file": "compose.py",
+      "bytes": 3177,
+      "sha256": "eb779bb3008e75da4be23b9727ebc177cf764319f76b8c010562ecc0d7f4ebb0"
+    },
+    {
+      "file": "edit_plan.json",
+      "bytes": 119069,
+      "sha256": "b8b6c57c3a1aec9057f1b81286420332e625d7daf936bd64a8bf1f39fdae6449"
+    },
+    {
+      "file": "make_plan.py",
+      "bytes": 4845,
+      "sha256": "1fe8b2354151af5f7c797a8150fd8ef7d85375b3a6deeb75f21d2f5adddb608a"
+    },
+    {
+      "file": "render_v2.py",
+      "bytes": 12891,
+      "sha256": "32fa5ce701133832adbf4cc00dcea437cd460d317f04264fcc059e99054f0be2"
+    },
+    {
+      "file": "setup_v2.py",
+      "bytes": 1879,
+      "sha256": "b39599b958630b40e615f8ad67290e8d51b0719eb301d06535c0b1e4e9bdf54a"
+    },
+    {
+      "file": "two_pass_master.sh",
+      "bytes": 976,
+      "sha256": "df4b53eff34671de82faf6d09c42ecd522cf9463eb9dc9c4bef5fd0669153d5d"
+    },
+    {
+      "file": "v2_audio.py",
+      "bytes": 4434,
+      "sha256": "25e00e4193f37fef46a22cf8719a69a89d9a41a7aa54547944af6a0cdead924c"
+    },
+    {
+      "file": "verify_delivery.py",
+      "bytes": 3959,
+      "sha256": "864625df1bae4401d50196500f59d6ff009310f04eb029ff258a67b36fa0906f"
+    }
+  ]
+}
