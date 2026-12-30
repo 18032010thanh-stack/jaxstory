@@ -119,7 +119,7 @@ def encore(f):
     person('j',j,expression(t(f,369,375),1,1),turn=19,nod=23*t(f,396,411))
     paddle(floor_sign(f))
     if f<370:lens(camera,(-2,2.16,1.24),10.1-.56*v,0,21)
-    elif f<379:lens(camera,(-4.87,4.54,.65),2.36-.22*v,42,-7)
+    elif f<379:lens(camera,(-4.87,4.54,.65),2.36-.32*u(f,370,379),42-8*u(f,370,379),-7)
     else:
         a=t(f,379,390)
         root=T(tip[0]+1.58+1.25*(1-a),2.14,tip[2])@Y(-90)
