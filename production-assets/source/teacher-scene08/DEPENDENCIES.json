@@ -1,0 +1,71 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_hall_base": {
+    "repo_manifest_path": "production-assets/source/teacher-scene07/TRANSPORT.json",
+    "manifest_sha256": "4c39c14ec772f7b3cb0c6a4f8e9a17727282d51369c66cd2b78b6ebbeafbbb3c",
+    "group": "scene07",
+    "native_member": {
+      "path": "native/S07_Hall_1305.blend",
+      "bytes": 11510624,
+      "sha256": "b4b0f251a498300c153cf49b5ec7b8e5ea7b356a1bc0bb95029ebd055d7fcd74"
+    },
+    "role": "Exact S07 original hallway F1305, same Davis original stock role/root, phone, live wearable LED, prior nine landed pages, same actual geometry; required for current same-stage and original prop/wardrobe continuity audit"
+  },
+  "native_frame_scope": [
+    1518,
+    1681
+  ],
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "original_authorized_own_arm_atlas": {
+    "repo_path": "production-assets/source/teacher/replay/teacher/wardrobe/davis_arm.png",
+    "sha256": "1b68607766405e51a4da81f72a8d496686c796ed10ba79c0f4a6efa5778cfd94"
+  },
+  "current_palette_proof": {
+    "path": "replay/teacher/scene08_work/art/actual_palette_mask_evidence.json",
+    "sha256": "04c2de9efe38f9c0d2bab86f4e353aa1a047dbf3f01b341160df5b567c975992"
+  },
+  "exact_sweat_surface_anchor": {
+    "path": "replay/teacher/scene08_work/sweat_real_approved_mesh_surface_anchor.json",
+    "sha256": "c3c691da841836c9c63d689f3d0df2aa90590b6e56ae90af15c91a8edaea9cb1"
+  },
+  "approved_saved_preflight": "native/S08_Hall_Stage_First.blend",
+  "required_face_ids": [
+    82,
+    76,
+    118,
+    102,
+    20
+  ],
+  "derived_local_authorized_face_states": {
+    "Misc102": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "Misc20": [
+      16
+    ],
+    "target_skin_linear": [
+      0.78,
+      0.88,
+      0.68
+    ],
+    "formula": "exact float32 original skin to target skin interpolation by step/16; official source alpha and fully opaque expression ink unchanged. No raw or derivative face image bytes in package."
+  }
+}

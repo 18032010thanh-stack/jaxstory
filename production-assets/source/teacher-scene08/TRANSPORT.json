@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene08": {
+      "archive": {
+        "bytes": 7493010,
+        "sha256": "ca98e4da4f4d8876504cb9eda09da554b29f8fe7044c4e90047a8ad5fd5f6955"
+      },
+      "files": [
+        {
+          "path": "native/S08_Hall_Stage_First.blend",
+          "bytes": 66468628,
+          "sha256": "e51bb363cf4c822411422488fe9494109f422c2494fee06dc0dcc98c9f535313"
+        },
+        {
+          "path": "native/S08_Realization_1518.blend",
+          "bytes": 66468628,
+          "sha256": "18291c5619c88302b37e11e80d78c941a4991da9bf16fbf662d4c344f328c333"
+        },
+        {
+          "path": "native/S08_Realization_1545.blend",
+          "bytes": 66468628,
+          "sha256": "e80b9400f5665f0ec29fb113e39a305411611090cf34915d6ffbf4b4d01c8fce"
+        },
+        {
+          "path": "native/S08_Realization_1559.blend",
+          "bytes": 66468628,
+          "sha256": "a2d94b58881f7f4a6e2671a7628ab6b11166218ae00ee3f412d0c772ee52f096"
+        },
+        {
+          "path": "native/S08_Realization_1560.blend",
+          "bytes": 66468628,
+          "sha256": "9dd19d02e2e465385b942db77f816dd26ebe60f450d36d66d79ce799938a15be"
+        },
+        {
+          "path": "native/S08_Realization_1586.blend",
+          "bytes": 66468628,
+          "sha256": "9449ffd4f30205615ef028f863406e6453e3b0630464b05c3a6e3d17d8aded92"
+        },
+        {
+          "path": "native/S08_Realization_1608.blend",
+          "bytes": 66468628,
+          "sha256": "c00387c029881f5826aeb72fba225d835304bc17d1585432e3dcf85669746148"
+        },
+        {
+          "path": "native/S08_Realization_1609.blend",
+          "bytes": 66468628,
+          "sha256": "335d041b3734f2ecaee80e0889f6169b20b3af6df96dfed8ddae9a7c35a3eae1"
+        },
+        {
+          "path": "native/S08_Realization_1616.blend",
+          "bytes": 66468628,
+          "sha256": "c6ac4eb80bcb6efe37bbaf93daa71b69c0e182fb72229cd06a4e7b9d9bf52797"
+        },
+        {
+          "path": "native/S08_Realization_1624.blend",
+          "bytes": 66468660,
+          "sha256": "ddf8591dd2e8a019788a1c52b159d327280eade946d133237e8794a410b676a3"
+        },
+        {
+          "path": "native/S08_Realization_1632.blend",
+          "bytes": 66468660,
+          "sha256": "d69beb76f5b9ee4f0ad55d7a3385baa2414723011406be553306b715370c0841"
+        },
+        {
+          "path": "native/S08_Realization_1642.blend",
+          "bytes": 66468656,
+          "sha256": "c050f824d41e37d2e489160dd6429c0680bc33d4887a8b3dfc0aac91a9889515"
+        },
+        {
+          "path": "native/S08_Realization_1653.blend",
+          "bytes": 66468656,
+          "sha256": "2ce40737efd2176f9c0c9677e3d480a2cb498916d680589a0d525b5e14ad4db2"
+        },
+        {
+          "path": "native/S08_Realization_1681.blend",
+          "bytes": 66468656,
+          "sha256": "017aa860c031ee27a30490ab97b2f49e5791c3c24323e1ba83f184ac3c4e8ef9"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene08/scene08.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "7c1e8949adecfd04fcac35ed448c81e82e00647ab4cc5e2a2e3b7ee28b54a442"
+        },
+        {
+          "path": "parts/scene08/scene08.tar.zst.part02",
+          "bytes": 3298706,
+          "sha256": "085c0469831f4ce5d7cfd1979c925e522de0a65ab75b4764073dbc007b4b77cf"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene08-R2-silent.mp4",
+      "bytes": 823368,
+      "sha256": "0793ec473a1c55dda0d44d7467f4af61b6a17765ab53c189608d4407619db816"
+    }
+  ]
+}
