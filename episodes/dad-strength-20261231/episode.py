@@ -113,6 +113,22 @@ kx,bx,lx,px=0,40,80,180
 # stock torso and original head, rather than growing the muscle layer before the banana.
 neck=cyl('neutral neck*',(0,0,0),.44,.76,mat('warm neck','D99B62'))
 neck.parent=Dad;neck.parent_type='BONE';neck.parent_bone='Torso';neck.matrix_parent_inverse=(Dad.data.bones['Torso'].matrix_local @ M.Translation((0,Dad.data.bones['Torso'].length,0))).inverted();neck.location=(0,0,4.65)
+for sign_side,side_bone in [(-1,'Left Arm'),(1,'Right Arm')]:
+ # Sleeve cap occupies the donor's shoulder hinge in the explicitly weak costume state.
+ cp=orb('weak cloth shoulder '+side_bone,(0,0,0),(.64,.38,.48),mat('weak tank bronze','A1512F'))
+ cp.parent=Dad;cp.parent_type='BONE';cp.parent_bone=side_bone
+ cp.matrix_parent_inverse=(Dad.data.bones[side_bone].matrix_local @ M.Translation((0,Dad.data.bones[side_bone].length,0))).inverted()
+ cp.location=(sign_side*1.19,0,4.39)
+ cp.hide_render=False;cp.keyframe_insert(data_path='hide_render',frame=1)
+ cp.hide_render=True;cp.keyframe_insert(data_path='hide_render',frame=1740)
+# Source-specific antagonist clothing on original R6 topology. This is not the canonical mother's role in this story.
+for mesh in Woman.children_recursive:
+ if mesh.type!='MESH':continue
+ if any(k in mesh.name for k in ['| Torso','| Left Arm','| Right Arm']):
+  mesh.data.materials.clear();mesh.data.materials.append(mat('neighbor cornflower knit','76A7DD'))
+ elif '| Left Leg' in mesh.name or '| Right Leg' in mesh.name:
+  mesh.data.materials.clear();mesh.data.materials.append(mat('neighbor light jeans','E4E7DF'))
+if 'Woman' in locals():Woman['episode_role']='Park visitor; licensed canonical R6 body, episode knit color'
 room(kx,ivory,tile,'tile');room(bx,mint,tile,'tile');room(lx,mat('sage plaster','A7CDBC'),wood,'wood')
 # This JAX/CC0 refrigerator is retained as a modeled kitchen landmark while the episode's hinged door is animated.
 fridge=fit('kitchenFridge.glb','fridge body',(3.35,2.4,0),(4.35,3.16,8.5));fridge.rotation_euler[2]=pi
@@ -305,7 +321,7 @@ def animate(si,f0,f1,index):
    P(help_sign,lx+3.25+.30*fall,-.38,6.75-.5*fall,-5-34*fall,14*fall,0);view((lx+.35,.36,5.34),(0,-1,.15),14.5+1.1*fall)
    if V2:view((lx+.42,.28,5.1-.16*e),(-.35,-1,.07+.24*e),13.6+1.6*fall,3*w)
   else:
-   door.rotation_euler[2]=-deg(14+83*ease(u/.65));k(door,'rotation_euler',f)
+   door.rotation_euler[2]=deg(9+96*ease(u/.60));k(door,'rotation_euler',f)
    A(Son,-.85,-.17,0,49-61*e,0,0,ar=(3,29+53*e),sp=(5,10+20*e),head=(1,3,-15*e),face=133 if u>.37 else 23)
    view((.83,.53,4.10),(.36,-1,.07),10.1-.4*e)
    if V2:view((.8+.65*(1-e),.45,4.1),(.12,-1,.165),7.9+1.35*e)
@@ -325,12 +341,12 @@ def animate(si,f0,f1,index):
    if si==7:
     P(Ball,X-4.5+9.5*e,4.05,7.1-3.3*e+1.2*w,170*u,0,440*u);view((D[0],D[1],6.1),(.29,-1,.09),8.7+.5*hit)
   elif si==8:
-   v=ease4(u/.72);A(Dad,X+2.0+9*v,4.66-2.9*v,.7+4.2*sin(v*pi)+1.1*v,8+15*v,-12-150*v,10+18*w,ar=(111,138),sp=(17,13),lg=(40,-37),head=(12,0,3),face=102)
+   v=ease4(u/.72);A(Dad,X+2.0+9*v,4.66-2.9*v,.45+3.8*sin(v*pi)+9.05*v,8+15*v,-12-150*v,10+18*w,ar=(111,138),sp=(17,13),lg=(40,-37),head=(12,0,3),face=102)
    A(Baby,*ba,yaw=51,ar=(33,50));P(back_sign,ba[0]+.9,ba[1]-.15,.75,0,-9,0)
    view((X+4.75+1.4*v,4.2,4.8),(-.1,-1,.18),16.8+1*w)
   elif si<=13:
    if si in (9,):
-    A(Dad,X+10.4,2.25,1.18,19,-150,10,ar=(82,76),lg=(37,-31),face=102)
+    A(Dad,X+10.4,2.25,9.50,19,-150,10,ar=(82,76),lg=(37,-31),face=102)
     A(Bro,X-2.9+4*e,2.75,0,52-57*e,3*w,0,ar=(48+43*e,24+57*e),sp=(18*e,32*e),lg=(35*tw,-35*tw),face=18)
     A(Baby,*ba,yaw=-15,ar=(40,52));P(back_sign,ba[0]+.87,ba[1]-.24,.7,0,-12,-8)
     view((X+1.75,3.06,3.18),(.23,-1,.22),9.7)
@@ -343,7 +359,7 @@ def animate(si,f0,f1,index):
     elif si==11:
      P(Ball,X-2.1+3.5*e,2.4,3.1+5.3*w,153*e,64*e,130*e);view((X-.65,3,3.45),(.5,-1,.16),8.5)
     elif si==12:
-     if u<.57:P(Ball,X-.6,2.32,6.55-2.13*ease(u/.52),0,97*u,80*u)
+     P(Ball,X-.68,2.34,6.55-2.13*ease(u/.52),0,97*min(u,.57),80*min(u,.57))
      view((X-.8,2.7,4.18),(-.28,-1,.11),6.5-.48*w)
     else:view((gx+.6,gy-.3,3.0),(-.2,-1,.13),12.8)
   elif si<=25:
@@ -458,6 +474,9 @@ def animate(si,f0,f1,index):
  for o,(p,angles) in props.items():objpose(o,f,p,angles)
  if si!=4:door.rotation_euler[2]=0;k(door,'rotation_euler',f)
  cam(f,target,eye,height,dutch)
+for shell in Ball.children_recursive:
+ if shell.type!='MESH':continue
+ for ff,hide in [(1,False),(766,False),(767,True)]:shell.hide_render=hide;shell.keyframe_insert(data_path='hide_render',frame=ff)
 # Native two-state muscular Dad on SAME armature. Approved meshes unchanged; no scaling limbs to camera.
 for f,strong in [(1,False),(1718,False),(1740,True)]:
  for name,o in DadD.items():
@@ -469,12 +488,38 @@ for f,strong in [(1,False),(1718,False),(1740,True)]:
 for si,(start,end) in enumerate(zip(cuts,cuts[1:])):
  last=end-1;xx=set([start,last,*range(start,last+1,7),*[round(start+(last-start)*u) for u in (.22,.34,.42,.52,.61,.73,.84)]])
  for g in sorted(xx):animate(si,start,last,g)
+# Resolve interactions against evaluated native landmarks, preserving all body geometry/rest scales.
+# Dominant hand endpoint; for ordinary R6 hand-as-arm use canonical actual end row, not actor root.
+from mathutils import Matrix as MAT
+deps=B.context.evaluated_depsgraph_get()
+def palm(person,side):
+ if person==Dad:
+  g=Dad.evaluated_get(B.context.evaluated_depsgraph_get());pb=g.pose.bones[side+' Arm'];return g.matrix_world @ (pb.head.lerp(pb.tail,.94))
+ q=next((o for o in person.children_recursive if o.type=='MESH' and o.name.split('.')[0]==person.name+' | '+side+' Arm'),None)
+ if q is None:return person.matrix_world.translation.copy()
+ ev=q.evaluated_get(B.context.evaluated_depsgraph_get());vv=[ev.matrix_world@v.co for v in ev.data.vertices]
+ coords=[v.co.z for v in ev.data.vertices];mn,mx=min(coords),max(coords)
+ v=[a for a,z in zip(vv,coords) if z<mn+.25*(mx-mn)];return sum(v,V((0,0,0)))/max(1,len(v))
+def headfront(person):
+ hd=next(o for o in person.children_recursive if o.type=='MESH' and (o.name=='R6 | Head' if person==Dad else o.name==person.name+' | Head'))
+ ev=hd.evaluated_get(B.context.evaluated_depsgraph_get());pts=[ev.matrix_world@V(v) for v in ev.bound_box];cen=sum(pts,V((0,0,0)))/len(pts);front=(person.matrix_world.to_quaternion()@V((0,-1,0))).normalized();return cen+front*.72+V((0,0,-.20))
+contacts=[]
+for g in list(range(168,236,3))+[235]+list(range(1227,1406,5))+[1405]+list(range(1624,1718,4))+[1717]:
+ S.frame_set(g+1)
+ if g<236:
+  # First part of shaft stays grasped, and sign can roll as the failing arm gives way.
+  o=help_sign;pt=palm(Dad,'Right');q=o.rotation_euler.to_quaternion();o.location=pt-q@V((0,0,.42));k(o,'location',g+1);contacts.append([g,'help',list(pt)])
+ elif g<1406:
+  o=back_sign;pt=palm(Baby,'Right');q=o.rotation_euler.to_quaternion();o.location=pt-q@V((0,0,.34));k(o,'location',g+1);contacts.append([g,'back',list(pt)])
+ else:
+  u=clamp((g-1624)/51.);pt=palm(Dad,'Right').lerp(headfront(Dad),ease((u-.21)/.54));banana.location=pt+V((0,-.08,-.26));k(banana,'location',g+1);contacts.append([g,'banana',list(pt)])
+Path(OUT/'qa'/('hand-target-'+VER+'.json')).write_text(json.dumps(contacts))
 # Actual evaluated per-shot frustum fit on storytelling landmarks. Bounds are used for view
 # sizing only; narrative interaction is checked separately on pose/vertices.
 all_shapes={z:([z] if z.type=='MESH' else [])+[o for o in z.children_recursive if o.type in ('MESH','FONT')] for z in [*roots,help_sign,back_sign,Ball,Truck,banana,door,fridge]}
 Ffull=[(Dad,'all'),(fridge,'all')]
 focus={
-0:Ffull,1:Ffull,2:[(Dad,'all')],3:[(Dad,'all'),(help_sign,'all')],4:[(Son,'all'),(door,'all')],
+0:Ffull,1:Ffull,2:[(Dad,'all')],3:[(Dad,'all'),(help_sign,'all')],4:[(Son,'all'),(fridge,'all')],
 5:[(Dad,'all'),(Son,'all'),(Bro,'all'),(Baby,'all')],6:[(Dad,'all'),(Son,'all'),(Baby,'all'),(Ball,'all')],7:[(Dad,'upper'),(Ball,'all')],8:[(Dad,'all')],9:[(Bro,'all'),(Baby,'all'),(back_sign,'all')],
 10:[(Kicker,'all'),(Ball,'all')],11:[(Bro,'upper'),(Ball,'all')],12:[(Bro,'upper'),(Ball,'all')],13:[(Kicker,'all')],
 14:[(Woman,'all'),(Son,'upper')],15:[(Woman,'all'),(Dad,'all')],16:[(Woman,'all'),(Dad,'all')],17:[(Dad,'all')],18:[(Son,'upper')],19:[(Son,'all'),(Woman,'all'),(Dad,'all')],20:[(Dad,'all')],21:[(Son,'upper')],22:[(Baby,'all'),(back_sign,'all')],23:[(Baby,'all'),(back_sign,'all')],24:[(Woman,'all'),(Baby,'all'),(back_sign,'all')],25:[(Woman,'all')],
@@ -487,7 +532,7 @@ for si,(start,end) in enumerate(zip(cuts,cuts[1:])):
  for g in ks:
   S.frame_set(g+1);dep=B.context.evaluated_depsgraph_get();old=C.matrix_world.copy();q=old.to_quaternion();ri=q@V((1,0,0));up=q@V((0,1,0));fw=q@V((0,0,-1));bounds=[]
   for obj,how in focus[si]:
-   if obj.location.z < -22:continue
+   if obj.location.z < -22 or (obj==Ball and si==12 and g>=766):continue
    pts=[]
    for o in all_shapes[obj]:
     eo=o.evaluated_get(dep)
