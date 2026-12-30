@@ -1,0 +1,13 @@
+# Teacher V2 — source replay
+Use Blender 4.3.2, FFmpeg, Python 3, NumPy, SciPy, and Pillow. V1 inputs and original canonical cast are pinned; this package contains derivative scene and editorial code, not the original face panels, reference media, output renders, or owner-only data. Use the package's existing exact project source only; cannot run without authorization to hydrate same canonical MISC assets.
+
+To begin from an empty local folder, run bash bootstrap.sh. To resume a verified prepared workspace, skip to step 4. The bootstrap does not render, fetch reference clips, or write GitHub. Steps 1–3 describe the same preparation manually.
+
+1. Clone the current project source branch transport at the exact reviewed commit 528cd2dfec61b8ef20bd9cd8731ceacacb4be310 into repo/. The required transport folders are production-assets/source/teacher*, production-assets/final-candidates/teacher-v1-native1080-av/scripts, plus handoff/face. Use a separate sibling canonical checkout at exact 80a4d152e7f34c38513b5b0d8279552b41dc468f with same dependencies as its V1 source README.
+2. Run bash hydrate.sh for checksum-locked transport members and overlay portable generator source; ensure local private/canonical contains canonical authorized MISC textures extracted from repo handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip. Link replay/repo to exact sibling canonical checkout rather than V1 transport branch.
+3. Run pinned V1 relink_project_misc helper on restore/teacher/cast/Teacher_C6_EDITABLE.blend to replay/teacher/cast_c1/Teacher_Cast_C6_candidate.blend using original authorized Misc dir. Run prepare_inputs.py for scene preflight copies and protected local relinks. Private rehydrated snapshots must not be published.
+4. Run batch_render.py (22 generator indexes 0 through 21), each using Blender directly 1080×1920. They write independent uncompressed state + PNG SHA receipt lines, and do not alter V1 repo. Use v2_timeline.py to see source/native ordinal mapping and the 1480-frame schedule. Review all actual scene output and seams after rendering.
+5. Run build_audio_v2.py for original separated sounds and mix, then compose_v2.py. For scene-local review compose_v2.py --scene N. Revisions can be tagged with --revision _rN. Exact publish codec clocks are 30fps and 48 kHz stereo.
+6. Independently check displayed original causality, mute comprehension, continuity, physical added pivot transforms, and full mux decode/audio technical metrics. No perceptual listening pass is claimed by automatic tests.
+
+Files containing project-specific PNG facial pixels, reference audio or picture, derived owner-safe native data containing face nodes, private clips/archives and local paths remain private.

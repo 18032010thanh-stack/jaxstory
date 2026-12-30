@@ -1,0 +1,83 @@
+{
+  "project": "Teacher V2 source-only checkpoint",
+  "v1_transport_commit": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310",
+  "canonical_donor_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "status": "source checkpoint; S02 r2 passed standalone; whole episode not final",
+  "script_and_receipt_audit": {
+    "no_private_paths": true,
+    "no_library_reference_ids": true,
+    "no_source_media_or_face_rasters": true,
+    "all_python_parses": true,
+    "json_and_rows_parse": true
+  },
+  "members": {
+    "EDITORIAL.md": {
+      "bytes": 2437,
+      "sha256": "c2e2217e1b282dd932aeb3b37dd8fe3c5a2d9ba537d66ac646b3fa21f9aba08e"
+    },
+    "README.md": {
+      "bytes": 2715,
+      "sha256": "e10efef359466788bfbd42cb98cd744af2e496663a0afdd7ecd61bbf2859c590"
+    },
+    "batch_render.py": {
+      "bytes": 501,
+      "sha256": "39208ddba451c7abd514df45e8a188ebfe62b1cb0961cdac98305bff84787704"
+    },
+    "bootstrap.sh": {
+      "bytes": 2096,
+      "sha256": "fb9dcdbc3e32dfd0976b737dd618c0ed8070f0a7629f379df3403c0e8d530d3c"
+    },
+    "build_audio_v2.py": {
+      "bytes": 5068,
+      "sha256": "065e46d071ca4c0cbaa2325bde7e7f712ab8c6c7b587036fbe521b15c649fdfd"
+    },
+    "compose_v2.py": {
+      "bytes": 6899,
+      "sha256": "3def4dc6fa1aa0794538b0431df4257bacb7768ed86b86688232cb3acd18017e"
+    },
+    "hydrate.sh": {
+      "bytes": 1065,
+      "sha256": "57bb4679f292bf4780fb08034250ad4cdf7f521f128636868759fef967374b3e"
+    },
+    "prepare_inputs.py": {
+      "bytes": 1910,
+      "sha256": "a05ca281297ee00b48991425dc265020da37980f1af665fc54ca84ac95723344"
+    },
+    "public_source_hashes.json": {
+      "bytes": 2486,
+      "sha256": "e48295f7ba066e851045beb5739b612d7c1c50722a03beb27f96eaca1fb7d03a"
+    },
+    "render_v2.py": {
+      "bytes": 12017,
+      "sha256": "b8c5ce0532ed802a9d1acad8a1d5addfeba4317332f6e8f921bd70e6cb6819e3"
+    },
+    "v2_motion_guard.py": {
+      "bytes": 4945,
+      "sha256": "cea2d252889271388e83442268468130f747f20249ee0dfdc7423e3af5f0e314"
+    },
+    "v2_timeline.py": {
+      "bytes": 1422,
+      "sha256": "8890107d2ce5c0626b84474bdc5104ac2a54aeb65541f07c10bea9a54c3e02fb"
+    },
+    "verification/STATUS.md": {
+      "bytes": 856,
+      "sha256": "ec18538844c3b201981059db20b3f3ff348621f4e87b482b9e71df177b06c88c"
+    },
+    "verification/scene02_r2_native_av.json": {
+      "bytes": 36448,
+      "sha256": "ab236cd25cefee552fb70eab720767bebd4c3a836d3722a9a13e7a12e80957e9"
+    },
+    "verification/scene02_r2_raw_native_receipts.jsonl": {
+      "bytes": 107321,
+      "sha256": "a18f2fba494b9a37c2d582499df90d799c2a9e838e65c553a96fb8b83767a5f1"
+    },
+    "verification/teacher_v2_original_audio_cue_manifest.json": {
+      "bytes": 49243,
+      "sha256": "2e0be75b600f99e36d4223e3c2c742b2845daeced58455922244c881eb293883"
+    },
+    "verification/teacher_v2_original_audio_signal.json": {
+      "bytes": 25636,
+      "sha256": "2b717e505274c76f7517a6c2d71b61bc321690b282789f812b8725f427d15895"
+    }
+  }
+}
