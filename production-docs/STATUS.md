@@ -1,12 +1,12 @@
-# Work status (2026-12-30, 22:53 ICT)
-Only complete narrative scene gates are reported as passes. Teacher and Pick Dad complete native silent picture reviews independently passed. Pick Dad actual full-resolution AV technical candidate passed; perceptual audio, owner acceptance and V2 not complete.
+# Work status (2026-12-31, 00:04 ICT)
+Only complete narrative scene gates are reported as passes. Teacher and Pick Dad whole native picture reviews and full-size original-audio objective technical candidates have independently passed and have been delivered for owner review. **Perceptual audio listening, owner acceptance and final release remain unverified; no V2 approved.** Slipper is 7/8 complete provisional picture/physical scene passes; its final scene is in production.
 
 | Team | Video | Source frames @60 | Internal full-scene status | Next / corrections |
 | --- | --- | ---: | --- | --- |
-| Agent 1 | Teacher | 2359 | All 11 scenes (2359 frames) independently passed; S11 R3 real same-phone drop and authored atmosphere with readable ON AIR sign | Complete silent native picture equality and ten joins passed. True native 1080×1920 / 30 fps rendering and original audio draft ready for later mux. |
-| Agent 2 | Slipper | 2759 | Scenes 1–6 (1936 frames) independently passed, S6 G actual sole near-tangent physical hits and completed award | Scene 7 original muscular Dad grounded gait, source home, provisional procedural specialty props if donor access unavailable. |
-| Agent 3 | Pick Dad | 2268 | All 7 scenes (2268 frames) independently passed; S07 R2 actual stock paper handoff and authored rising flash corrected | Complete silent 2268-frame picture review passed independent all-frame equality and six joins. True native 1080×1920 / 30 fps full MP4 with original audio technical QA passed, 1134 frames/37.8s. Listening and owner acceptance pending; no V2. |
-| Agent 4 | independent QA | n/a | Reviews entire scene, physical/support, visual and narrative checks | Voice old defect diagnosis only, no new Voice production assigned. |
+| Agent 1 | Teacher | 2359 | All 11 scenes independently passed, exact complete native picture assembly and ten joins. Full-size direct native 1080×1920/30 candidate with original music and Foley passed picture and objective AV QA (1180 frames, 39.333 s). | Delivered review candidate; perceptual listening and owner acceptance pending. No V2. |
+| Agent 2 | Slipper | 2759 | Scenes 1–7 (2551 frames) independently passed picture/physical QA, including S07 H original muscular Dad grounded gait, real reach/withdrawal and dirty-footprint gag, genuine two-handed cloth fold. Three specialty props remain original-only provisional, not external donor approvals. | S08 production: same unique award-linked sole returns to real Mom through grounded, source-causal action. Current candidate must pass whole scene and assembly; no full-size or audio gate yet. |
+| Agent 3 | Pick Dad | 2268 | All 7 scenes independently passed, exact complete native picture assembly and six joins. Full-size direct native 1080×1920/30 candidate with original music and Foley passed picture and objective AV QA (1134 frames, 37.800 s). | Delivered review candidate; perceptual listening and owner acceptance pending. No V2. |
+| Agent 4 | Independent QA | n/a | Reviews entire scene, real evaluated physical/support, visual/narrative and full-output technical checks. | Voice old defect diagnosis only; no new Voice production assigned. |
 
 ## Latest owner decisions
 - Build and review whole narrative scenes, **not individual shots**. Native frames are diagnostic.
