@@ -6,8 +6,8 @@ from math import radians
 
 def hallway():
     room(False,True)
-    box(T(0,12,-5.55),28,9,.26,'ffeacb')
-    box(T(0,10,5),25,.22,25,'fff5e5')
+    box(T(0,12,-5.55),28,9,.26,'ffeacb','',0,False)
+    box(T(0,10,5),25,.22,25,'fff5e5','',0,False)
     box(T(0,3.68,-5.17),7.85,7.36,.44,'1b324a')
     for s in (-1,1):
         box(T(s*1.84,3.58,-4.92),3.56,7.16,.22,'388191')
@@ -40,9 +40,9 @@ def school_cast(f):
     if after:
         dist=5.6*u(f,303,342)**1.3
         m,feet,swing=walk(-.07+.28*off,3.29+dist,-7+32*pulse(f,284,296,299,313),
-                          4*pi*u(f,301,341),t(f,303,311),11*t(f,304,317))
+                          4*pi*u(f,301,341),t(f,303,311),15*t(f,304,317))
     nod=7*t(f,22,37)+9*sin(pi*u(f,67,77))-14*t(f,78,100)
-    turn=31*pulse(f,10,21,24,36)-68*pulse(f,44,53,55,64)-24*pulse(f,72,81,89,99)
+    turn=31*pulse(f,10,21,24,36)-82*pulse(f,42,51,54,64)-24*pulse(f,72,81,89,99)
     gaze=t(f,6,14)-2*pulse(f,41,48,54,61)-t(f,73,81)
     smile=.32+.57*t(f,62,76)
     surprise=pulse(f,34,40,56,65)
@@ -58,14 +58,14 @@ def school_cast(f):
     # Theo is holding a lane open. He keeps looking at Jax until Jax actually goes.
     b=pulse(f,24,42,292,313)
     z=1.17+4.19*off
-    yaw=-57-42*a+115*t(f,81,102)+6*off
-    n,nfeet,leg=walk(1.87+1.64*a-1.94*off,z,yaw,pi*u(f,12,38)+2*pi*off,
+    yaw=-47-22*a+54*t(f,81,102)+10*off
+    n,nfeet,leg=walk(2.02+1.95*a-1.63*off,z,yaw,pi*u(f,12,38)+2*pi*off,
                      pulse(f,11,17,29,39)+off,0)
     target=degrees(atan2(m[0,3]-n[0,3],m[2,3]-n[2,3]))
     headturn=np.clip((target-yaw+180)%360-180,-58,58)
     student('n',n,face(-.48,.48,.72,blink(f,15,61,294),.25),turn=headturn,
             nod=13*sin(pi*u(f,58,72))-5*t(f,16,31)+6*t(f,283,307),
-            roll=4*b,feet=nfeet,leg=leg,bends={1:(9+58*b,28*b+10,8+18*b),0:(12+leg,17,7)})
+            roll=4*b,feet=nfeet,leg=leg,bends={0:(10+50*b,23*b+10,7+15*b),1:(12+leg,17,7)})
     for i,(s,w) in enumerate([(-1,'a'),(1,'b')]):
         k=t(f,18+9*i,39+8*i)
         v=t(f,305+6*i,340+4*i)
@@ -81,11 +81,11 @@ def ordinary(f):
         a=t(f,0,40)
         lens(camera,(.36,3.9,.3),12.9-3.54*a,8-15*a,6-3*a,-1.85+2*a)
     elif f<49:
-        lens(camera,(1.28,3.62,.65),8.61-.58*u(f,40,49),-5,7)
+        lens(camera,(1.28,3.62,.65),9.65-.58*u(f,40,49),-5,7)
     elif f<61:
-        lens(camera,(-.46,4.38,.25),3.48-.27*u(f,49,61),20+8*u(f,49,61),1)
+        lens(camera,(-.46,4.38,.25),3.3-.27*u(f,49,61),20+8*u(f,49,61),1)
     elif f<78:
-        lens(camera,(1.48,3.66,.62),8.46-.38*u(f,61,78),-6+11*u(f,61,78),6)
+        lens(camera,(1.48,3.66,.62),9.49-.38*u(f,61,78),-6+11*u(f,61,78),6)
     elif f<103:
         a=t(f,78,103)
         lens(camera,(0,3.47,.61+2.63*a),7.36-2.45*a,28-36*a,5-12*a,3-6*a)
@@ -93,12 +93,15 @@ def ordinary(f):
         lens(camera,(0,4.35,3.31),3.4+.73*t(f,279,296),3-11*t(f,278,296),-3+7*t(f,279,296))
     else:
         a=t(f,296,340)
-        lens(camera,(.49,3.26,2.68+4.38*a),10.64+1.36*a,-6+16*a,10-5*a)
+        lens(camera,(.49,3.26,2.68+3.5*a),10.64-1.57*a,-6+16*a,10-5*a)
 
 def dream(f):
     # Keep the doorway axis through the match cut, then grant Jax a look down the aisle.
     c=f-10 if f<148 else 141+(f-148)*42/46 if f<194 else 184+f-194 if f<239 else 231+f-239
     court(c)
+    if 141<=c<184:
+        # The rear star panel fills the reverse. Remove the sky sphere on that angle.
+        engine.queue[:]=[q for q in engine.queue if q[3]!='dusk' or q[0] is not engine.meshes['starsphere']]
     confetti(c,1e4,169)
     a=t(f,103,135)
     b=t(f,195,231)
@@ -107,6 +110,7 @@ def dream(f):
     h=student('j',j,face(.7-1.55*t(f,194,207)+.81*b,.92*b,.22+.78*b,blink(f,134,208),.68*(1-a)),
               leg=l,feet=feet,nod=-4-6*b+3*sin(f*.13),turn=-12+24*t(f,115,137)-26*t(f,195,214)+14*b,
               roll=-4*b,bends={0:(14+l,10,10),1:(8-l,22+15*b,9)})
+    crown(h)
     if not 194<=f<239:
         for s,w in [(-1,'a'),(1,'b')]:
             r=t(f,236+(s+1)*5,250+(s+1)*5)
@@ -148,6 +152,7 @@ def frame(f):
     else:ordinary(f)
     im=render()
     if fantasy:im=grade(im,.47)
+    else:im=cv2.convertScaleAbs(im,alpha=1.09,beta=2)
     if abs(f-103)<4:
         a=.73-.18*abs(f-103)
         im=cv2.convertScaleAbs(im,alpha=1-a,beta=255*a)
