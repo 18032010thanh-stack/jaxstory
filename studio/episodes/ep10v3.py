@@ -44,6 +44,8 @@ def stage(f):
     backdrop('S08')
     for side in (-1,1):box(T(17*side,7,0),.25,18,36,'432140')
     box(T(0,13,1),36,.17,27,'24253d','',0,False)
+    # Cover the older show title on the reusable S08 curtain.
+    box(T(0,7.5,-5.89),11.93,1.79,.2,'711931')
     if not 305<=f<322:
         label(T(0,9.22,-5.45),'FREEZE DANCE',12.8,1.83,'191735','ffce5d')
     # Show the freeze over the player. Let the audience see it before the next kick.
@@ -69,10 +71,11 @@ def stage(f):
         laugh=t(f,269+11*(1-i),295+10*(1-i))
         e=face(-look+2*i*pulse(f,228,234,242,251),.53*stop,.74-.6*stop+.23*laugh,
                blink(f,17+8*i,82+i*3,111+i*4,250+6*i,295+i*10),stop*(1-i),.6*(1-stop)+.4*laugh)
+        open_arm=i*pulse(f,297,304,322,329)
         clear=(1-i)*(pulse(f,51,63,86,101)+pulse(f,120,136,281,297))
         student(w,m,e,turn=(-23+7*sin(k*.19))*look-54*i*t(f,241,254)+18*i*t(f,295,315),
                 nod=7*move+14*pulse(f,232,240,244,253),roll=7*move-6*wobble,feet=steps,leg=leg,
-                bends={0:(34+49*move+88*clear,32+24*move+15*clear,29+17*move+10*wobble+23*clear),
+                bends={0:((34+49*move+88*clear)*(1-open_arm)-52*open_arm,32+24*move+15*clear,29+17*move+10*wobble+23*clear),
                        1:(31-55*move-65*clear,37-18*move,27-18*move-13*wobble+32*clear)})
     if f<51:
         q=t(f,0,55)
@@ -99,7 +102,7 @@ def stage(f):
         lens(camera,(-2.78,4.41,2.41),2.46+.48*t(f,257,276),51+5*u(f,257,283),2,-4)
     elif 305<=f<322:
         q=t(f,305,322)
-        lens(camera,(.04,3.15,-2.44),6.87-.25*q,-29+6*q,3+3*q,4-6*q,1.83)
+        lens(camera,(.04,3.15,-2.44),7.06-.25*q,-22+6*q,3+3*q,4-6*q,1.65)
     else:
         q=t(f,276,330)
         lens(camera,(0,3.17,1.63),10.57+1.7*q,7-18*q,6+8*q,-2+4*q)
