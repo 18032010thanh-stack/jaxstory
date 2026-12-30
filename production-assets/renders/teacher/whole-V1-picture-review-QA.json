@@ -1,0 +1,197 @@
+{
+  "status": "whole V1 picture-only review; not audio or owner acceptance/final",
+  "actual_native_count": 2359,
+  "actual_fps": 60,
+  "source_duration": "2359/60",
+  "actual_sha256": "11dbb83d5187e4de849bd2b0114d80994fa1887101b77d9d0c81574997664af4",
+  "source_components": [
+    {
+      "file": "Teacher_S01_F000-239_C6_scene_mute_60fps.mp4",
+      "frames": 240,
+      "range": [
+        0,
+        239
+      ],
+      "sha256": "5946edf64e80cb6f0abf4626569c8c94fc4b58cee0c3ce8c340402f99d514f55",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "240"
+      }
+    },
+    {
+      "file": "Teacher_S02_F240-399_C6_scene_mute_60fps.mp4",
+      "frames": 160,
+      "range": [
+        240,
+        399
+      ],
+      "sha256": "c1c54f6a52dc9c32bfeea9541a192b04c994593d6a83131030be7b021bf4d632",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "160"
+      }
+    },
+    {
+      "file": "Teacher_S03_F400-577_C6_scene_mute_60fps.mp4",
+      "frames": 178,
+      "range": [
+        400,
+        577
+      ],
+      "sha256": "7b90e533cd41bd685e497081988d31c4bec0fccb8ca3e9d62588e767bc846de8",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "178"
+      }
+    },
+    {
+      "file": "Teacher_S04_F578-780_C6_scene_mute_60fps.mp4",
+      "frames": 203,
+      "range": [
+        578,
+        780
+      ],
+      "sha256": "991f27e9827efcf62a6f1a8c2afc3371bdb6d6bc28f9d0f25b51f2d0c5bcdf3c",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "203"
+      }
+    },
+    {
+      "file": "Teacher_S05_F781-1102_C6_scene_mute_60fps.mp4",
+      "frames": 322,
+      "range": [
+        781,
+        1102
+      ],
+      "sha256": "9c72e1a32dde402a21831792bde331df4e98fe7a98a51e6f7d75d25ef72e2ac1",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "322"
+      }
+    },
+    {
+      "file": "Teacher_S06_F1103-1242_C6_scene_mute_60fps.mp4",
+      "frames": 140,
+      "range": [
+        1103,
+        1242
+      ],
+      "sha256": "1b82c5adc3f9b79336e97debc43d479a609b0b8ef33db10ff7daf8b81c402af0",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "140"
+      }
+    },
+    {
+      "file": "Teacher_S07_F1243-1517_C6_scene_mute_60fps.mp4",
+      "frames": 275,
+      "range": [
+        1243,
+        1517
+      ],
+      "sha256": "e103a8da32a3caf4658c215c3ed04c9a6b79ec15ace8b20b4199165a1044ef4f",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "275"
+      }
+    },
+    {
+      "file": "Teacher_S08_F1518-1681_C6_scene_mute_60fps.mp4",
+      "frames": 164,
+      "range": [
+        1518,
+        1681
+      ],
+      "sha256": "0793ec473a1c55dda0d44d7467f4af61b6a17765ab53c189608d4407619db816",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "164"
+      }
+    },
+    {
+      "file": "Teacher_S09_F1682-1999_C6_scene_mute_60fps.mp4",
+      "frames": 318,
+      "range": [
+        1682,
+        1999
+      ],
+      "sha256": "65a64f2cc5275ea09f6d7a9ce80182446e585b8a617fb20171ceced9db0d68b0",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "318"
+      }
+    },
+    {
+      "file": "Teacher_S10_F2000-2153_C6_scene_mute_60fps.mp4",
+      "frames": 154,
+      "range": [
+        2000,
+        2153
+      ],
+      "sha256": "f263773fb7c2c622fc29b13492c2bbc590cb77829913a5880a6dd8e60de01036",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "154"
+      }
+    },
+    {
+      "file": "Teacher_S11_F2154-2358_C6_scene_mute_60fps.mp4",
+      "frames": 205,
+      "range": [
+        2154,
+        2358
+      ],
+      "sha256": "5e06e84ed8a4745d696767aea694d742bf9e92fe7185feebcbc4717dcfda5985",
+      "probe": {
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "60/1",
+        "time_base": "1/15360",
+        "nb_frames": "205"
+      }
+    }
+  ],
+  "independent_native_picture_check": "All 2359 decoded frame MD5s exactly equal ordered approved eleven scene pixels; exact PTS native grid and independent ten 5+5 joints, no audio. No resolution final claim."
+}
