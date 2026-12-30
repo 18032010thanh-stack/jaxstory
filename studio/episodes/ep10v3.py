@@ -44,12 +44,14 @@ def stage(f):
     backdrop('S08')
     for side in (-1,1):box(T(17*side,7,0),.25,18,36,'432140')
     box(T(0,13,1),36,.17,27,'24253d','',0,False)
-    label(T(0,7.5,-5.45),'FREEZE DANCE',12.8,1.83,'191735','ffce5d')
+    if not 305<=f<322:
+        label(T(0,9.22,-5.45),'FREEZE DANCE',12.8,1.83,'191735','ffce5d')
     # Show the freeze over the player. Let the audience see it before the next kick.
     pause=pulse(f,64,68,85,89)+pulse(f,137,141,277,281)
     if pause>.03:
+        ball(T(2.79,6.27,2.70),1.41*pause,1.41*pause,.10,"342147")
         for s in (-1,1):
-            lit(T(2.79+s*.24*pause,6.13,2.76),.30*pause,.91*pause,.06,'ffdf50')
+            lit(T(2.79+s*.24*pause,6.27,2.81),.30*pause,.91*pause,.06,'ffdf50')
     j,feet,swing=host(f)
     laugh=t(f,269,283)
     lift=brow(f)
@@ -97,7 +99,7 @@ def stage(f):
         lens(camera,(-2.78,4.41,2.41),2.46+.48*t(f,257,276),51+5*u(f,257,283),2,-4)
     elif 305<=f<322:
         q=t(f,305,322)
-        lens(camera,(.04,3.15,-2.44),6.52-.72*q,2+9*q,8-6*q,5-9*q,.82)
+        lens(camera,(.04,3.15,-2.44),6.87-.25*q,-29+6*q,3+3*q,4-6*q,1.83)
     else:
         q=t(f,276,330)
         lens(camera,(0,3.17,1.63),10.57+1.7*q,7-18*q,6+8*q,-2+4*q)
