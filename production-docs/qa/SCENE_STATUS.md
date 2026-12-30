@@ -14,7 +14,8 @@ This is a scene-level **internal visual/physical QA** record, not an owner accep
 | Pick Dad | 1 | 0–226 | 3.783 s | E4 + Son cosmetic refinement | PASS: invitation/reaction/audition setup, actual stationary support, corrected chair and gavel, source-linked cast appearance. |
 | Pick Dad | 2 | 227–461 | 3.917 s | E4 + Son cosmetic refinement | PASS: planted first audition, clock contradiction, physical gavel/rejection and fall, source-linked outfit. |
 | Pick Dad | 3 | 462–763 | 5.033 s | E4 + Son cosmetic refinement | PASS: planted second audition, eye-closure joke, response, real strike/fall/next entrant and verified continuity. |
-| Pick Dad | 4 | 764–1179 | 6.933 s | G, correction pending | HOLD: actual loaded gait review found both soles above the real floor on 26 native frames. Correct evaluated stock joints/true stance and rerender the complete scene; earlier geometric preflight is not a pass. |
+| Pick Dad | 4 | 764–1179 | 6.933 s | H2 | PASS: actual alternate planted walk corrected after saved-pose support failure, photo/teddy bear visual punchline, real gavel/held photo/rejection and next entrant; full geometry and clean replay verified. |
+| Pick Dad | 5 | 1180–1486 | 5.117 s | source-planned / next scene | OPEN: complete narrative build not yet independently passed. |
 | Voice | 1–6 | 0–2280 | 38.017 s | source analysis only | NOT IN CURRENT PRODUCTION: no new render or scene pass. |
 
 Later scenes beyond the currently listed opening/active range remain source-planned or unverified. A completed scene revision may be reopened for a concrete defect or owner-directed correction. Silence in these review videos is intentional; audio performance and final episode exports remain separate unverified tasks.

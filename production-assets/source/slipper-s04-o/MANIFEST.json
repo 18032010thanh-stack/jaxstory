@@ -1,0 +1,122 @@
+{
+  "contains": 23,
+  "bytes_without_manifest": 23172726,
+  "max_piece_bytes": 3900000,
+  "files": [
+    {
+      "path": "APPROVED_PHYSICAL_PROOF.json",
+      "bytes": 2261,
+      "sha256": "7833da2400d09b73d33883ca13bf24e798a88ff51bdc03af9c3f3c4caa15f0ca"
+    },
+    {
+      "path": "BASE_REQUIREMENT.json",
+      "bytes": 227,
+      "sha256": "c891017f2f9fabcd2ec9482f376a36d789faf02a7a86862711519b8a5c65fe59"
+    },
+    {
+      "path": "LICENSES_AND_CREDITS.md",
+      "bytes": 1663,
+      "sha256": "f133ee501634a29a2d834cf35ec966f2c7b61d632f25e880ae13bdfc3547b496"
+    },
+    {
+      "path": "PAYLOAD_MANIFEST.json",
+      "bytes": 2750,
+      "sha256": "956450a69d604f39ca46b6e176d344a55c17162cc0f4dc915440cada2f853439"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2576,
+      "sha256": "0b80f73d1f2e0b0a4a6561a63913a64218c8f5e795b9dc4976177122365921ee"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 2295,
+      "sha256": "325f1552824871036d4b75ae199604aeca1e38583105d3264a9cdb6d4982eb5b"
+    },
+    {
+      "path": "payload/assets/special/phone/incoming_call_ui.png",
+      "bytes": 7293,
+      "sha256": "fd5fcb2ff5c8df24e37de6822d5a7cbe6fac90eaaec1f6ee2a2f569560f43b9e"
+    },
+    {
+      "path": "payload/assets/special/phone/smallbigsquare-phone.glb",
+      "bytes": 19104,
+      "sha256": "868e2d7b191defae7b7c8e2908d3cd41d1c7be1a940945737010590e89b35e90"
+    },
+    {
+      "path": "payload/assets/special/sneakers/sneakers.glb",
+      "bytes": 462004,
+      "sha256": "301886165f4de69be5895c8957c16c1cc6bf2fd2a6911e2f562cc30742c93604"
+    },
+    {
+      "path": "payload/fabric/bully_shirt_hem.png",
+      "bytes": 29985,
+      "sha256": "ec3ab2013234a71c42568f4f57e7f0168d1de728de99f0722b941ad0b5e94d3c"
+    },
+    {
+      "path": "payload/locked/SCENE03_APPROVAL.json",
+      "bytes": 402,
+      "sha256": "2ae80077e32c8f361d4ff53883a1e257127d68ed4e73faac4bf6fbdd4237aaca"
+    },
+    {
+      "path": "payload/locked/SCENE04_APPROVAL.json",
+      "bytes": 759,
+      "sha256": "e4d44b741c4d1fd5518ef9526e2b2334e6d9c2d63511376307fdd212faccac6e"
+    },
+    {
+      "path": "payload/locked/SCENE04_OUTGOING_1278_1282.json",
+      "bytes": 8546,
+      "sha256": "161eff239781b5d8a54cdcacecc009adf62757a75744d6d947efc12baecbf13b"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1100.blend.json",
+      "bytes": 601,
+      "sha256": "a71588d895ab7bf272128e2f616559c64e11fdfa76f5a38615bd74d470914dac"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1100.blend.part00",
+      "bytes": 3900000,
+      "sha256": "853b021a55378e04e965e127918fd06d00ec030970cc6fa21d655b4276e45536"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1100.blend.part01",
+      "bytes": 3900000,
+      "sha256": "f472c0e1c499031379ba60ee7a51c092acfaa93c05fc2626f0a0e7f11943367c"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1100.blend.part02",
+      "bytes": 3501591,
+      "sha256": "b111d8db5fb32b83c98bbdd4f74fedfaf41e480659d12c9fa3a97f9c5704c61a"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1265.blend.json",
+      "bytes": 601,
+      "sha256": "3f55babcccf812fd166e2611e3cd8a690ac2e3b9fa02fdd19281780acac96cf8"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1265.blend.part00",
+      "bytes": 3900000,
+      "sha256": "6998287726c6ac8d3f605744f324abe1ab182213e7a36a730d202033ca4af3a1"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1265.blend.part01",
+      "bytes": 3900000,
+      "sha256": "4257484bda8257e6972d5ead964bc0e6c0a266141aee3c7253321e2804d4c46f"
+    },
+    {
+      "path": "payload/pose_snapshots/S04_F1265.blend.part02",
+      "bytes": 3495512,
+      "sha256": "d3bf84d2c8d2ea5baf624ba14ef695048e12d2356fce064675c32e0eaaccb243"
+    },
+    {
+      "path": "payload/scene04_school.py",
+      "bytes": 31075,
+      "sha256": "714d243c18efb48d9dd21a141ad235cb466b7dc6a7d3bbe8e10edb081b48d7b0"
+    },
+    {
+      "path": "render_s04.py",
+      "bytes": 3481,
+      "sha256": "d8719feba885c37138bb8ea250d0c8b7602ae80373f331521c47702ae8ee29a6"
+    }
+  ]
+}

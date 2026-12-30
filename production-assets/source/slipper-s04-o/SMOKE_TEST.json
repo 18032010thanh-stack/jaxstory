@@ -1,0 +1,87 @@
+{
+  "blender": "4.3.2",
+  "scene": "S04-O",
+  "native_range": [
+    810,
+    1282
+  ],
+  "scope": "Portable procedural representative sample verification plus direct rehydrated pose renders only; full 473-frame portable replay and audio not performed. Original approved production independent gate checked all 473 frames separately.",
+  "native_sample_count": 6,
+  "native_pixels_exact": 6,
+  "native_comparisons": [
+    {
+      "frame": 850,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 963,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1045,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1100,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1214,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1265,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ],
+  "rehydrated_poses": [
+    {
+      "frame": 1100,
+      "bytes": 11301591,
+      "portable_pose_sha256": "a195c4835e07ef3421d5bc3feb37106fa7c9faca543f33e4a6cd312d1411b128",
+      "locally_rehydrated_and_rendered": true,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "frame": 1265,
+      "bytes": 11295512,
+      "portable_pose_sha256": "59103c8c57d6db9273f1c02f876d9cb750500e0a53a3a2c22d911a6070370efd",
+      "locally_rehydrated_and_rendered": true,
+      "width": 432,
+      "height": 768,
+      "changed_pixels": 0,
+      "max_rgb_delta": 0,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ],
+  "autoexec_enabled": false,
+  "canonical_texture_policy": "Original MISC and hair rasters excluded from distributable source copies; restored locally using exact base-authorized input revision and existing restoration code."
+}

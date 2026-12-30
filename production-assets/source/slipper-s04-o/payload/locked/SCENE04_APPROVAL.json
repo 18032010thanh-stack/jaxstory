@@ -1,0 +1,20 @@
+{
+  "scene": "S04",
+  "status": "INDEPENDENT_SCENE_PASS",
+  "revision": "O",
+  "native_range": [
+    810,
+    1282
+  ],
+  "native_count": 473,
+  "original_approved_source_code_sha256": "063b86506e9e6a0cf124ffa770b15d09dcb49ad753d251d8259727729150592a",
+  "source_code_sha256": "714d243c18efb48d9dd21a141ad235cb466b7dc6a7d3bbe8e10edb081b48d7b0",
+  "source_code": "scene04_school.py",
+  "actual_sha256": "2e5b7118d846fcfc0f96c0f8253a7399307a155d2d23d7668e4d480ae656e825",
+  "file": "production-assets/renders/slipper/scene04-O-silent.mp4",
+  "width": 432,
+  "height": 768,
+  "fps": 60,
+  "outgoing_state": "locked/SCENE04_OUTGOING_1278_1282.json",
+  "scope": "Independent complete silent actual picture pass; no audio/V2/final episode or new owner approval."
+}

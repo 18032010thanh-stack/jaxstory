@@ -1,0 +1,86 @@
+{
+  "candidate": "S04 O",
+  "source_native_range": [
+    810,
+    1282
+  ],
+  "native_checked": 473,
+  "solid_count": 180,
+  "actual_geometry_failures": {
+    "structure": 0,
+    "head": 0,
+    "cross": 0,
+    "noncarrier": 0,
+    "lens": 0
+  },
+  "sole_pin_max": 0,
+  "phone_pin_max": 5.331201499700045e-07,
+  "phone_source_state": "F810\u20131063 actual physical dock support; F1064\u20131282 single exact original right palm; F1132\u20131148 continuous lowering/edge-on carry, no release/disappear",
+  "support": {
+    "Son": {
+      "frames": 473,
+      "rays_per_frame_min": 12,
+      "minimum_gap": 0.002000093460083008,
+      "maximum_gap": 0.0020000971853733063
+    },
+    "Bully": {
+      "frames": 473,
+      "rays_per_frame_min": 2,
+      "minimum_gap": 0.001999974250793457,
+      "maximum_gap": 0.001999974250793457
+    },
+    "Student Red": {
+      "frames": 473,
+      "rays_per_frame_min": 2,
+      "minimum_gap": 0.0019998550415039062,
+      "maximum_gap": 0.0019998550415039062
+    },
+    "Student Gray": {
+      "frames": 473,
+      "rays_per_frame_min": 2,
+      "minimum_gap": 0.001999974250793457,
+      "maximum_gap": 0.001999974250793457
+    },
+    "Student Blond": {
+      "frames": 473,
+      "rays_per_frame_min": 2,
+      "minimum_gap": 0.001999974250793457,
+      "maximum_gap": 0.001999974250793457
+    },
+    "Student White": {
+      "frames": 473,
+      "rays_per_frame_min": 2,
+      "minimum_gap": 0.0019998550415039062,
+      "maximum_gap": 0.0019998550415039062
+    },
+    "phone_rest": {
+      "frames": 254,
+      "rays_per_frame_min": 1,
+      "minimum_gap": 0.0019998550415039062,
+      "maximum_gap": 0.0019998550415039062
+    },
+    "actual_desk_bounce": {
+      "frames": 3,
+      "rays_per_frame_min": 33,
+      "minimum_gap": 0.0029981136322021484,
+      "maximum_gap": 0.017873525619506836,
+      "physical_contact_frames": [
+        1187,
+        1214,
+        1235
+      ]
+    },
+    "sneaker_0": {
+      "frames": 473,
+      "rays_per_frame_min": 507,
+      "minimum_gap": 0.001999995205551386,
+      "maximum_gap": 0.01696130819618702
+    },
+    "sneaker_1": {
+      "frames": 473,
+      "rays_per_frame_min": 501,
+      "minimum_gap": 0.001999995205551386,
+      "maximum_gap": 0.01696130819618702
+    }
+  }
+}

@@ -5,6 +5,7 @@ These sources are the current recoverable versions, not completed episodes.
 | Group | Contents | Reopen verification |
 |---|---|---|
 | [Slipper S01–S03](slipper/README.md) | Cast E, 3 editable pose snapshots, full procedural 810-frame replay source, licensed props and continuity checkpoints | 10/11 sampled actual RGB exact, one differs by 9 pixels (max 3/255). |
+| [Slipper S04 O](slipper-s04-o/README.md) | 473-frame replay source, 2 editable native pose snapshots, original cast dependency pinned, new licensed props and exact outgoing continuity. | 6/6 procedural and 2/2 reopened pose RGB exact. |
 | [Teacher C6 / S01 R3](teacher/README.md) | Original C6 cast, 2 editable scene 1 snapshots and replay code. R3 is the previous baseline reopened by owner. | 2 rehydrated samples exact; source rebuilt all 8 selected poses. |
 | [Teacher S02 R8](teacher-scene02/README.md) | 6 editable packed native poses, complete 160-frame procedural replay and captions. | All 6 rehydrated samples exact, procedural source rebuilt 6 poses. |
 | [Pick Dad E4+Son / S01–S03](pick-dad/README.md) | Original actors and layered authored wardrobe, 10 animated native Blender components covering all 764 frames, compositor and exact source manifest. | 10 rehydrated native samples exact; all 3 complete generated silent MP4s rebuilt byte-identically. |
