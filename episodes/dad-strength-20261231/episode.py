@@ -40,13 +40,16 @@ for b in Dad.pose.bones:b.matrix_basis=M.Identity(4)
 babyf=OUT/'docs/jax/scenes/cast0.blend'
 with B.data.libraries.load(str(babyf),link=False) as (avail,load):load.objects=avail.objects
 babyobjs=[o for o in load.objects if o]
-Baby=next((o for o in babyobjs if o.name.split('.')[0]=='Baby' and o.parent is None),None)
+Baby=next((o for o in babyobjs if o.name.split('.')[0]=='Baby' and o.type=='EMPTY' and o.parent is None and sum(c.type=='EMPTY' and any(v in c.name for v in ['Head','Arm','Leg','Torso']) for c in o.children)>=6),None)
 if Baby is None:raise ValueError('native Baby not resolved')
 use={Baby,*Baby.children_recursive}
 for o in list(babyobjs):
  if o in use:
   S.collection.objects.link(o);o.hide_render=False;o.hide_viewport=False
  elif o in B.data.objects.values():B.data.objects.remove(o,do_unlink=True)
+assert len([c for c in Baby.children_recursive if c.type=='MESH'])>=6 and .40 < Baby.scale.x < .46, (Baby.name,Baby.type,len(Baby.children_recursive),tuple(Baby.scale))
+for ob in Baby.children_recursive:
+ if ob.type=='MESH' and ob.parent and ob.parent.name.startswith('Face') and 'hair' not in ob.name.lower():ob.hide_render=True
 roots.append(Baby);aliases={Dad:'Dad',Son:'Son',Bro:'Brother',Woman:'Neighbor',Baby:'Baby',Vendor:'Driver',Kicker:'Player'}
 for o in [*roots]:o.rotation_mode='XYZ'
 B.context.preferences.filepaths.save_version=0
@@ -94,7 +97,11 @@ def area(n,loc,aim,energy,size,color):
 paper=mat('porcelain','F5F1E2');ivory=mat('vanilla plaster','FFE4A5');mint=mat('glass green','A5D9CC');tile=mat('oat porcelain','F1E9D9');edge=mat('nickel','A8B4B6',.34,0,.45);ink=mat('deep teal','133F48');blue=mat('glacier cabinet','72AEC0');gold=mat('honey','FEC933');wood=mat('honey maple','B16E43');walnut=mat('walnut','663522');red=mat('coral','E95443');black=mat('charcoal','202430');green=mat('leaf','40A45F');sky=mat('sunny glass','8CDCE9',.45,.2);orange=mat('tangerine','F39C56')
 # Spatially separated stages; near planes do not cross other rooms/cameras.
 def room(x,w,floor,extras):
- box('floor',(x,1,-.2),(23,19,.38),floor,.025);box('rear wall',(x,6,6.3),(23,.32,12.8),w,0);box('left wall',(x-11.35,.6,6.3),(.35,11.1,12.8),w,0)
+ box('floor',(x,-2,-.2),(27,32,.38),floor,.025);box('rear wall',(x,6,6.3),(23,.32,12.8),w,0);box('left wall',(x-11.35,.6,6.3),(.35,11.1,12.8),w,0)
+ box('right room wall',(x+11.35,.7,6.3),(.34,11.4,12.8),w,0)
+ # Continuous plaster return and actual ceiling; wall crown is decorative instead of a skyline.
+ for label,loc,ds in [('rear high plaster',(x,6,16.6),(23,.33,8.05)),('left high plaster',(x-11.35,.6,16.6),(.35,11.1,8.05)),('right high plaster',(x+11.35,.6,16.6),(.35,11.1,8.05)),('flat ceiling',(x,1.2,20.54),(23.1,10.4,.54))]:
+  slab=box(label,loc,ds,paper if label=='flat ceiling' else w,.0);slab.visible_shadow=False
  box('skirting',(x,5.73,.32),(22.8,.17,.62),paper,.035);box('crown rail',(x,5.65,12.3),(23,.43,.38),paper,.06)
  if extras=='tile':
   for i in range(-5,6): box('tile joint x',(x+i*2.1,1,.006),(.025,18,.015),edge,.0)
@@ -128,17 +135,29 @@ for mesh in Woman.children_recursive:
   mesh.data.materials.clear();mesh.data.materials.append(mat('neighbor cornflower knit','76A7DD'))
  elif '| Left Leg' in mesh.name or '| Right Leg' in mesh.name:
   mesh.data.materials.clear();mesh.data.materials.append(mat('neighbor light jeans','E4E7DF'))
+for mesh in Baby.children_recursive:
+ if mesh.type!='MESH':continue
+ if 'hair' in mesh.name.lower():mesh.data.materials.clear();mesh.data.materials.append(mat('sister icy crop','E9F2F3'))
+ elif 'Torso' in mesh.name or 'Leg' in mesh.name:mesh.data.materials.clear();mesh.data.materials.append(mat('sister black playsuit','293139'))
+Baby['episode_role']='Baby sister; exact existing native Baby pivot hierarchy'
 if 'Woman' in locals():Woman['episode_role']='Park visitor; licensed canonical R6 body, episode knit color'
 room(kx,ivory,tile,'tile');room(bx,mint,tile,'tile');room(lx,mat('sage plaster','A7CDBC'),wood,'wood')
 # This JAX/CC0 refrigerator is retained as a modeled kitchen landmark while the episode's hinged door is animated.
-fridge=fit('kitchenFridge.glb','fridge body',(3.35,2.4,0),(4.35,3.16,8.5));fridge.rotation_euler[2]=pi
+fridge=fit('kitchenFridge.glb','fridge body',(3.35,2.4,0),(4.35,3.16,8.5));fridge.rotation_euler[2]=0 # donor front originally faces -Y; rear face must not mask the cavity
 for donor in fridge.children_recursive:
  if 'door' in donor.name.lower():donor.hide_render=True
 door=empty('opening fridge door');door.location=(5.47,.65,.0)
 box('lower fridge swinging',(-2.10,0,3.20),(4.18,.32,6.0),paper,.14,door);box('freezer front',(3.35,.49,7.32),(4.2,.41,1.86),paper,.13)
 bar('fridge grip',(-3.79,-.37,4.35),(-3.79,-.37,5.78),.09,edge,door);orb('magnet',(-2.2,-.225,4.85),(.23,.065,.23),red,door)
-for zz in (1.55,3.15,4.75,6.3):box('obviously empty shelf',(3.35,1.57,zz),(3.3,1.4,.12),edge,.08)
+lining=mat('icebox inlet','8DBAC4');rim=mat('shelf seafoam rim','488694');box('empty cool rear',(3.35,2.55,3.6),(3.65,.11,5.7),lining,.07)
+for zz in (1.30,3.08,4.95):
+ box('empty glass shelf',(3.35,1.52,zz),(3.63,1.45,.11),paper,.035);box('empty shelf edge',(3.35,.73,zz-.035),(3.66,.14,.15),rim,.025)
 for x in (-6.3,-2.8):fit('kitchenCabinet.glb','kitchen cabinet',(x,3.8,0),(3.55,2.75,3.45))
+for i in [-1,0]:
+ box('wall mounted kitchen cabinet',(kx-4.3+i*3.3,5.48,7.13),(3.15,.72,2.45),blue,.15)
+ box('cabinet pull',(kx-3.3+i*3.3,5.02,6.7),(.11,.1,.50),edge,.035)
+box('island',(kx+7.45,-2.2,1.4),(4.3,3.2,2.8),blue,.12)
+box('island top',(kx+7.45,-2.2,2.89),(4.49,3.40,.27),mat('slate counter','8DAEB5'),.13)
 box('counter',(kx-4.7,3.7,3.5),(7.24,3.1,.33),paper,.11)
 for i in range(3): orb('counter fruit',(-5.5+i*.52,3.1,4),(.32,.33,.3),[red,orange,green][i])
 clock=cyl('clock red trim',(4.1,5.68,10.35),1.03,.22,red,axis=(0,-1,0));clock=cyl('clock dial',(4.1,5.52,10.35),.91,.17,paper,axis=(0,-1,0));bar('clock hand',(4.1,5.39,10.35),(4.1,5.39,10.96),.048,ink);bar('clock hand h',(4.10,5.37,10.35),(3.62,5.37,10.55),.064,ink)
@@ -236,19 +255,24 @@ area('park key',(px-11,-16,18),(px,2,3),3000,12,'FFF9EB')
 S.world=B.data.worlds.new('DS.pastel skylight');S.world.use_nodes=True;S.world.node_tree.nodes['Background'].inputs['Color'].default_value=col('C5E7F3');S.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.45
 # Render engine uses actual native geometry, surface materials, shadows and color. No prior render is a guide image.
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=int(os.getenv('DAD_SAMPLES','3'));S.cycles.use_denoising=True;S.cycles.max_bounces=2;S.cycles.diffuse_bounces=1;S.cycles.glossy_bounces=1;S.cycles.transparent_max_bounces=2
-S.view_settings.view_transform='AgX';S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=int(os.getenv('DAD_PERCENT','25'));S.render.fps=60;S.render.fps_base=1;S.render.use_file_extension=True;S.render.use_persistent_data=True;S.frame_start=1;S.frame_end=2916
+S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=-.35;S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=int(os.getenv('DAD_PERCENT','25'));S.render.fps=60;S.render.fps_base=1;S.render.use_file_extension=True;S.render.use_persistent_data=True;S.frame_start=1;S.frame_end=2916
 S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGB';S.render.image_settings.compression=5
 C=link(B.data.objects.new('DS.cut camera',B.data.cameras.new('Cut lens')));C.data.lens=38;C.data.sensor_fit='VERTICAL';C.data.sensor_height=36;C.data.clip_start=.06;C.data.clip_end=1300;S.camera=C
 import bisect
 ids=[1,5,8,14,16,17,18,20,23,25,39,44,47,52,59,88,98,99,102,121,133,137,116,95]
 atlas=B.data.images.load(str(OUT/'private/authentic-Misc-ep.png'));atlas.pack();face_ctl={}
-for a in [Dad,Son,Bro,Woman,Vendor,Kicker]:
- hd=next(x for x in a.children_recursive if x.type=='MESH' and (x.name=='R6 | Head' if a==Dad else x.name==a.name+' | Head'))
+for a in [Dad,Son,Bro,Woman,Vendor,Kicker,Baby]:
+ hd=next(x for x in a.children_recursive if x.type=='MESH' and (x.name=='R6 | Head' if a==Dad else x.name.split('.')[0]==a.name.split('.')[0]+' | Head'))
+ if a==Baby:
+  _d=hd.data;uv=_d.uv_layers.active or _d.uv_layers.new()
+  for poly in _d.polygons:
+   for ii in poly.loop_indices:
+    x,y,z=_d.vertices[_d.loops[ii].vertex_index].co;uv.data[ii].uv=(.5+.77*x,.50+.83*(z+.087)) if poly.center.y<-.20 else (.001,.001)
  m=hd.active_material.copy();m.name='DS.Native Misc '+aliases[a];hd.active_material=m;m.use_nodes=True;nt=m.node_tree
  uv=nt.nodes.new('ShaderNodeTexCoord');mp=nt.nodes.new('ShaderNodeMapping');mult=nt.nodes.new('ShaderNodeVectorMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=(.1666667,.25,1)
  nt.links.new(uv.outputs['UV'],mult.inputs[0]);nt.links.new(mult.outputs[0],mp.inputs[0]);tx=nt.nodes.new('ShaderNodeTexImage');tx.image=atlas;tx.extension='CLIP';nt.links.new(mp.outputs[0],tx.inputs[0]);mix=nt.nodes.new('ShaderNodeMixRGB');mix.inputs[1].default_value=m.diffuse_color;nt.links.new(tx.outputs['Alpha'],mix.inputs[0]);nt.links.new(tx.outputs['Color'],mix.inputs[2]);nt.links.new(mix.outputs[0],nt.nodes.get('Principled BSDF').inputs['Base Color']);face_ctl[a]=mp.inputs['Location']
 Rest={a:tuple(a.location) for a in roots}
-J={a:{c.name[len(a.name)+1:]:c for c in a.children if c.type=='EMPTY'} for a in roots if a!=Dad}
+J={a:{c.name.split('.')[0][len(a.name.split('.')[0])+1:]:c for c in a.children if c.type=='EMPTY'} for a in roots if a!=Dad}
 # Native Baby has older skinned children and preset face/r6, not the full-grown Son made small.
 for a,d in J.items():
  for k,o in d.items():o.rotation_mode='QUATERNION'
@@ -495,7 +519,7 @@ deps=B.context.evaluated_depsgraph_get()
 def palm(person,side):
  if person==Dad:
   g=Dad.evaluated_get(B.context.evaluated_depsgraph_get());pb=g.pose.bones[side+' Arm'];return g.matrix_world @ (pb.head.lerp(pb.tail,.94))
- q=next((o for o in person.children_recursive if o.type=='MESH' and o.name.split('.')[0]==person.name+' | '+side+' Arm'),None)
+ q=next((o for o in person.children_recursive if o.type=='MESH' and o.name.split('.')[0]==person.name.split('.')[0]+' | '+side+' Arm'),None)
  if q is None:return person.matrix_world.translation.copy()
  ev=q.evaluated_get(B.context.evaluated_depsgraph_get());vv=[ev.matrix_world@v.co for v in ev.data.vertices]
  coords=[v.co.z for v in ev.data.vertices];mn,mx=min(coords),max(coords)
@@ -504,6 +528,32 @@ def headfront(person):
  hd=next(o for o in person.children_recursive if o.type=='MESH' and (o.name=='R6 | Head' if person==Dad else o.name==person.name+' | Head'))
  ev=hd.evaluated_get(B.context.evaluated_depsgraph_get());pts=[ev.matrix_world@V(v) for v in ev.bound_box];cen=sum(pts,V((0,0,0)))/len(pts);front=(person.matrix_world.to_quaternion()@V((0,-1,0))).normalized();return cen+front*.72+V((0,0,-.20))
 contacts=[]
+def clearpath(ob,datap,start,end):
+ path=ob.path_from_id(datap)
+ owner=ob.id_data if hasattr(ob,'id_data') else ob
+ anim=owner.animation_data
+ if anim and anim.action:
+  for fc in anim.action.fcurves:
+   if fc.data_path==path:
+    for pt in list(fc.keyframe_points)[::-1]:
+     if start<=pt.co.x<=end:fc.keyframe_points.remove(pt)
+def robust_grip(n,gg,prop,allow_root,dx=0):
+ S.frame_set(gg+1);dg=B.context.evaluated_depsgraph_get();person=Dad;D=Dad.evaluated_get(dg);pb=D.pose.bones[n+' Arm'];bo=pb.bone;R=person.matrix_world
+ po=prop.evaluated_get(dg);tgt=po.matrix_world.translation+V((dx, -.015,0))
+ tipobj=B.data.objects['R6 | '+n+' Arm'].evaluated_get(dg);verts=[v.co for v in tipobj.data.vertices]
+ # End is the +Y extremity in native bone space, irrespective of body world yaw.
+ inv=(D.matrix_world@pb.matrix).inverted();rel=[inv@(tipobj.matrix_world@v) for v in verts];mx=max(v.y for v in rel);sel=[v for v in rel if v.y>mx-.22];restgrip=sum(sel,V((0,0,0)))/len(sel)
+ base=pb.parent.matrix@pb.parent.bone.matrix_local.inverted()@bo.matrix_local if pb.parent else bo.matrix_local.copy()
+ start=R@base.translation;amt=(R@base@restgrip-start).length;Dxy=V((tgt.x-start.x,tgt.y-start.y,0));z=tgt.z-start.z
+ if allow_root and Dxy.length>.02 and abs(z)<amt*.99:
+  extra=Dxy.length-max(.10,amt*amt-z*z)**.5;pan=Dxy.normalized()*max(-1.5,min(1.5,extra))
+  person.location.x+=pan.x;person.location.y+=pan.y;k(person,'location',gg+1);B.context.view_layer.update();R=person.matrix_world.copy()
+ localtarget=base.inverted()@(R.inverted()@tgt);Qq=restgrip.normalized().rotation_difference(localtarget.normalized())
+ dst=person.pose.bones[n+' Arm'];dst.rotation_quaternion=Qq;k(dst,'rotation_quaternion',gg+1)
+for g in [*range(0,78,3),77,*range(106,168,3),167]:
+ if g<78:robust_grip('Right',g,B.data.objects['DS.fridge grip'],True)
+ else:robust_grip('Left',g,B.data.objects['DS.brush handle'],True,.34)
+for prop,g0,g1 in [(help_sign,168,235),(back_sign,1227,1405),(banana,1624,1717)]:clearpath(prop,'location',g0+1,g1+1)
 for g in list(range(168,236,3))+[235]+list(range(1227,1406,5))+[1405]+list(range(1624,1718,4))+[1717]:
  S.frame_set(g+1)
  if g<236:
@@ -579,7 +629,7 @@ for ff,dv in [(1,(.5,.45,-1.0)),(2654,(.5,.45,-1)),(2655,(-.48,-.69,-.94))]:
  su.rotation_euler=V(dv).to_track_quat('-Z','Y').to_euler();su.keyframe_insert(data_path='rotation_euler',frame=ff)
 for fc in su.animation_data.action.fcurves:
  for key in fc.keyframe_points:key.interpolation='CONSTANT'
-S.world.node_tree.nodes['Background'].inputs['Color'].default_value=col('91CFE8')
+S.world.node_tree.nodes['Background'].inputs['Color'].default_value=col('76C3EC')
 lpt=S.world.node_tree.nodes.new('ShaderNodeLightPath');S.world.node_tree.links.new(lpt.outputs['Is Camera Ray'],S.world.node_tree.nodes['Background'].inputs['Strength'])
 S.cycles.max_bounces=1;S.cycles.diffuse_bounces=0;S.cycles.glossy_bounces=0;S.cycles.use_denoising=False
 for m in list(B.data.materials):
