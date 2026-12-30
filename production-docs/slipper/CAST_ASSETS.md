@@ -8,7 +8,7 @@ The canonical source is `18032010thanh-stack/jaxstory`, branch `studio/jax-story
 | SL.CH.SON | Main boy; dark shag hair and black zip outfit. Pinned original R6 donor. Transformed state has platinum hair, glasses and pearls, while the same actor retains the black outfit and identity. |
 | SL.CH.MOM_REAL | Real mother, distinct from transformed Son; approved silver hair, mint clothing, optional plot sunglasses. |
 | SL.CH.BROTHER | Brother, approved short dark hair and distinct cat-back garment. |
-| SL.CH.BULLY | School bully, original approved backward red cap and black jacket. Cap is a real separable accessory only when plot calls for detachment. |
+| SL.CH.BULLY | School bully, original approved backward red cap and black jacket. Same cap is a real separable accessory only when plot calls for detachment. Source-correct tiny local seated mount restores genuine visible eye cues without changing cap, head, body or rig mesh; physically fitted contact is verified, cap later uses actual parent-to-free-flight transition. The existing shirt has a reversible source-visible untucked cotton hem in the school scene. |
 | SL.CH.PRINCIPAL | Bald, moustached principal with approved glasses, navy uniform and name card. |
 | SL.CH.STUDENT_RED | Distinct red-classmate identity. |
 | SL.CH.STUDENT_GRAY | Distinct gray-classmate identity. |
