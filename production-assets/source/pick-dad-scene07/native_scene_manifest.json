@@ -1,0 +1,332 @@
+{
+  "scene": "S07 R2",
+  "global_range": [
+    1790,
+    2267
+  ],
+  "native_frames": 478,
+  "raw_resolution": [
+    540,
+    960
+  ],
+  "fps": 60,
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "production_status": "independent complete visual PASS and exact S06 seam; not owner/audio/final format approval",
+  "components": {
+    "court": {
+      "file": "native/S07_COURT_F.blend",
+      "timeline_global": [
+        1790,
+        2176
+      ],
+      "local_range": [
+        1,
+        387
+      ],
+      "visible_spans": [
+        [
+          1790,
+          2016
+        ],
+        [
+          2068,
+          2176
+        ]
+      ],
+      "original_packed_source_sha256": "fd93db601f7f62b611ecbb4baf217f7334e26b55ad39fd6fab39dcd12f0ee483"
+    },
+    "classroom": {
+      "file": "native/S07_CLASSROOM_R2.blend",
+      "timeline_global": [
+        2017,
+        2067
+      ],
+      "local_range": [
+        1,
+        51
+      ],
+      "visible_spans": [
+        [
+          2017,
+          2067
+        ]
+      ],
+      "original_packed_source_sha256": "707bd9099214b85c8a622c0c87fd6d84b99c0a6e57b233f224e90d28d41918a3"
+    },
+    "payoff": {
+      "file": "native/S07_PAYOFF_D.blend",
+      "timeline_global": [
+        2177,
+        2255
+      ],
+      "local_range": [
+        1,
+        79
+      ],
+      "visible_spans": [
+        [
+          2177,
+          2255
+        ]
+      ],
+      "original_packed_source_sha256": "b24862b55f1c2818c95e51a02ccde5e767b0362e913d69a2ff731779d0f56cbe"
+    },
+    "flash": {
+      "file": "native/S07_FLASH_R2.blend",
+      "timeline_global": [
+        2256,
+        2267
+      ],
+      "local_range": [
+        1,
+        12
+      ],
+      "visible_spans": [
+        [
+          2256,
+          2267
+        ]
+      ],
+      "original_packed_source_sha256": "59db4d84ef7d9ea583557dfa797aa6aa04f1cd6dc509a070e66ceae8c3d101d4"
+    }
+  },
+  "scene_captions": {
+    "S07": [
+      [
+        1790,
+        1801,
+        "NEXT"
+      ],
+      [
+        1802,
+        1813,
+        "THEN"
+      ],
+      [
+        1814,
+        1823,
+        "GUY"
+      ],
+      [
+        1824,
+        1835,
+        "NO."
+      ],
+      [
+        1836,
+        1849,
+        "6"
+      ],
+      [
+        1850,
+        1859,
+        "WALKED"
+      ],
+      [
+        1860,
+        1871,
+        "IN"
+      ],
+      [
+        1872,
+        1881,
+        "MY"
+      ],
+      [
+        1882,
+        1904,
+        "PRINCIPAL"
+      ],
+      [
+        1905,
+        1914,
+        "PICK"
+      ],
+      [
+        1915,
+        1931,
+        "ME"
+      ],
+      [
+        1932,
+        1938,
+        "AND"
+      ],
+      [
+        1939,
+        1945,
+        "YOU'LL"
+      ],
+      [
+        1946,
+        1955,
+        "GET"
+      ],
+      [
+        1956,
+        1976,
+        "STRAIGHT"
+      ],
+      [
+        1977,
+        1991,
+        "A'S"
+      ],
+      [
+        1992,
+        2017,
+        "FOREVER"
+      ],
+      [
+        2018,
+        2027,
+        "EVEN"
+      ],
+      [
+        2028,
+        2034,
+        "IN"
+      ],
+      [
+        2035,
+        2053,
+        "CLASSES"
+      ],
+      [
+        2054,
+        2063,
+        "YOU"
+      ],
+      [
+        2064,
+        2075,
+        "SKIP"
+      ],
+      [
+        2076,
+        2082,
+        "I"
+      ],
+      [
+        2083,
+        2097,
+        "SAID"
+      ],
+      [
+        2098,
+        2113,
+        "SIR"
+      ],
+      [
+        2114,
+        2125,
+        "YOUR"
+      ],
+      [
+        2126,
+        2133,
+        "HEAD"
+      ],
+      [
+        2134,
+        2140,
+        "IS"
+      ],
+      [
+        2141,
+        2152,
+        "SO"
+      ],
+      [
+        2153,
+        2176,
+        "SHINY"
+      ],
+      [
+        2177,
+        2185,
+        "MY"
+      ],
+      [
+        2186,
+        2195,
+        "MOM"
+      ],
+      [
+        2196,
+        2205,
+        "WON'T"
+      ],
+      [
+        2206,
+        2209,
+        "NEED"
+      ],
+      [
+        2210,
+        2214,
+        "A"
+      ],
+      [
+        2215,
+        2231,
+        "MIRROR"
+      ],
+      [
+        2232,
+        2255,
+        "ANYMORE"
+      ]
+    ]
+  },
+  "original_actual_sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa",
+  "original_independent_lock_sha256": "61c4e5eee430d599f8ab2ded5eaee5cd879bb34122bda10b14ca23ecfd53e994",
+  "original_accepted_raw_sha256": "b99cec370a1c01dab2bcf56cc088d639be6d6b7c6dab62780c0a65b4536ccf1e",
+  "prior_source_manifests": {
+    "pick-dad": {
+      "manifest_sha256": "cb3b4eb771f18b30b1b275dfea18b75439ab5cebb642deb1766dfb63b72effa6",
+      "path": "production-assets/source/pick-dad/TRANSPORT.json"
+    },
+    "pick-dad-corrected": {
+      "manifest_sha256": "f3f08597351d68daf6adbb7f24f2645e6dd537a96a5e7bc859d6519d230d17b9",
+      "path": "production-assets/source/pick-dad-corrected/TRANSPORT.json"
+    },
+    "pick-dad-scene04": {
+      "manifest_sha256": "59183b8869c61ddd869a17596261ca65153bd9473009444afdb0dc3901627927",
+      "path": "production-assets/source/pick-dad-scene04/TRANSPORT.json"
+    },
+    "pick-dad-scene05": {
+      "manifest_sha256": "52de6f4713d6eead192420ffe0c280fb678acd2c2262e7eb9292325603893379",
+      "path": "production-assets/source/pick-dad-scene05/TRANSPORT.json"
+    },
+    "pick-dad-scene06": {
+      "manifest_sha256": "3b040220770a14a83f62d5da6c2a1ec5ad755838274b0b04101d332753d50a29",
+      "path": "production-assets/source/pick-dad-scene06/TRANSPORT.json"
+    }
+  },
+  "original_audio_included": false,
+  "licensed_new_asset": "Mint Modeler Red Lipstick CC0 1.0 Universal",
+  "caption_font": {
+    "name": "Poppins Bold",
+    "license": "SIL Open Font License 1.1",
+    "sha256": "7219547ee25334cbac0fe4b3acf0bf631e48ebb622c71af038edaaa652c60875"
+  },
+  "helper_recipe_rebase": {
+    "original_classroom_source_sha256": "f7584c65d0dd2179bc2c321ace88339149658bfa763892a3943e7a12df220f91",
+    "current_portable_classroom_recipe_sha256": "fceade1b924d4c6b6d61d9505320e0d10ef5510afeaba7885bbdc0946d7f8c67",
+    "original_flash_source_sha256": "132202d2bdfb9349fc2e88c4321ca468658ba51cdda70e9bab294567860f7fcc",
+    "current_portable_flash_recipe_sha256": "7738f5f8685fff7cd673e07e0a06c0ac72791dfab0540d453bce847a97c43aea",
+    "scope": "Only path/runtime/output adaptation; authoritative public native timeline is exact current sanitized, not rebuilt from prior revisions."
+  },
+  "portable_verification": {
+    "native_keyed_states_exact": 529,
+    "native_visible_RGB_exact": 478,
+    "recomposed_decoded_YUV_exact": 478,
+    "recomposed_MP4_byte_identical": true,
+    "transport_smoke_RGB_exact": 4,
+    "strict_public_path_marker_count": 0,
+    "protected_face_slots_rehydrate": 57,
+    "public_protected_raster_payloads": 0,
+    "no_audio": true
+  }
+}

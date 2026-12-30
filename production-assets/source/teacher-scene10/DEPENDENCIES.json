@@ -1,0 +1,93 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_school_stage": {
+    "repo_manifest_path": "production-assets/source/teacher-scene04/TRANSPORT.json",
+    "manifest_sha256": "fcf0291c86296cdce4ea154c7c90212f63e54f58b6e89c12515b8250369dbf72",
+    "group": "scene04",
+    "native_member": {
+      "path": "native/S04_School_0672.blend",
+      "bytes": 40952836,
+      "sha256": "eb862da52aead9a235cc05ab02d2a0074ffcd5ceef93bb2ceb9d4731c9616698"
+    },
+    "role": "Exact approved S04 R4 original empty school, actual architecture/real roof birds and puffs."
+  },
+  "prior_exact_classroom_stage": {
+    "repo_manifest_path": "production-assets/source/teacher-scene09/TRANSPORT.json",
+    "manifest_sha256": "9348f14bb53293e57313dae213544339075938592eacf2ef3c3660782b73432c",
+    "group": "scene09",
+    "native_member": {
+      "path": "native/S09_Classroom_1902.blend",
+      "bytes": 89202752,
+      "sha256": "7b4123ec8651edcbaae96998226e647ba9e918dad39231747cdf22e207ae716e"
+    },
+    "role": "Exact approved current S09 R2 class, all twelve same original pupils and moved desk, chair/book/worksheet geometry."
+  },
+  "prior_pale_hall_stage": {
+    "repo_manifest_path": "production-assets/source/teacher-scene09/TRANSPORT.json",
+    "manifest_sha256": "9348f14bb53293e57313dae213544339075938592eacf2ef3c3660782b73432c",
+    "group": "scene09",
+    "native_member": {
+      "path": "native/S09_Hall_1999.blend",
+      "bytes": 73587752,
+      "sha256": "59b42544f3c124c3e60ff4b0400f71c6ac58d1aed24f1e6c0984143815abb0ee"
+    },
+    "role": "Prior approved S09 R2 fixed skin-only pale state, same original Davis/phone/nine actual pages/red LED and original A stroke."
+  },
+  "native_frame_scope": [
+    2000,
+    2153
+  ],
+  "native_segments": {
+    "school": [
+      2000,
+      2058
+    ],
+    "classroom": [
+      2059,
+      2101
+    ],
+    "hall": [
+      2102,
+      2153
+    ]
+  },
+  "school_physical_fit": {
+    "repo_path": "production-assets/source/teacher/replay/teacher/scene01_work/yard_fit_solution_level.json",
+    "sha256": "bb3302438808fe90de5c2fc74213776a390120037cd32e55ba51009226f5f4e3"
+  },
+  "same_geometry_guided_denoise": {
+    "repo_path": "production-assets/source/teacher-r4/replay/teacher/scene01_work/guided_denoise.py",
+    "sha256": "acc72b1e315817b85b53179f9143b14b862c93f1cca0e3fa0e58312696e2c161"
+  },
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "prior_current_desk_and_shoulder_solution": {
+    "repo_path": "production-assets/source/teacher-scene09/replay/teacher/scene09_work/s09_seated_real_arm_solution.json",
+    "sha256": "ff7cb953ce47629253f32167565ae17887d180229ff5fcb3f8f5770429086ad5"
+  },
+  "inherited_authored_arm_palette_proof": {
+    "repo_path": "production-assets/source/teacher-scene08/replay/teacher/scene08_work/art/actual_palette_mask_evidence.json",
+    "sha256": "04c2de9efe38f9c0d2bab86f4e353aa1a047dbf3f01b341160df5b567c975992"
+  },
+  "approved_numeric_geometry": {
+    "replay/teacher/scene10_work/s10_chorus_actual_stock_pose_solution.json": "480fbeebcef3631292e6aa4d7d3ad260340411f54b5632e854875dcf833414de",
+    "replay/teacher/scene10_work/s10_chorus_source_visibility_fit.json": "fb149f5270d11bb98ffcefb7572cada85818fcab18c89e6c91f178d6c7bb71d4",
+    "replay/teacher/scene10_work/s10_hall_all9_camera_fit.json": "04cd2747b2d4cd28cac1fc969a4f38a83b74e9c41e5023d902b68852b981650e"
+  },
+  "approved_saved_preflights": [
+    "native/S10_School_Stage_First.blend",
+    "native/S10_Classroom_Stage_First.blend",
+    "native/S10_Pale_Hall_Stage_First.blend"
+  ],
+  "inherited_and_new_derived_local_authorized_face_states": 21,
+  "new_final_pale_face_ids": [
+    88
+  ],
+  "target_skin_linear": [
+    0.78,
+    0.88,
+    0.68
+  ]
+}

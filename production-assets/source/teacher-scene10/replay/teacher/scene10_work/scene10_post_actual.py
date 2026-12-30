@@ -1,0 +1,16 @@
+"""Complete S10 narrative caption and native-source visual QA. Muted scene proof only."""
+from pathlib import Path
+from PIL import Image, ImageFont, ImageDraw
+import sys,hashlib,json,subprocess,os
+D=Path(__file__).resolve().parent;T=D.parent;R=T.parent
+sys.path.insert(0,str(T))
+P=D/(sys.argv[1] if len(sys.argv)>1 else 'scene10_r3');N=P/'native';O=P/'composite';O.mkdir(exist_ok=True)
+FONT=Path(os.environ.get('STORYTIME_DEJAVU_BOLD','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
+font=ImageFont.truetype(str(FONT),34)
+keys=[(2000,'WIFE'),(2004,'THE'),(2012,'WHOLE'),(2026,'SCHOOL'),(2048,'YELLED'),(2065,'POOKIE'),(2085,'BEAR'),(2106,'EVERYONE'),(2130,'GETS'),(2138,'AN'),(2143,'A')]
+for f in range(2000,2154):
+ im=Image.open((N if f>=2059 else P/'school_graded')/f'render_{f:04d}.png').convert('RGB');d=ImageDraw.Draw(im);word=next(t for n,t in reversed(keys) if n<=f)
+ d.text((270,146),word,font=font,fill='#fffdfa',stroke_width=3,stroke_fill='#201813',anchor='mm');im.save(O/f'render_{f:04d}.png',compress_level=4)
+actual=P/'Teacher_S10_F2000-2153_C6_scene_mute_60fps.mp4'
+subprocess.run(['ffmpeg','-v','error','-nostdin','-n','-framerate','60','-start_number','2000','-i',str(O/'render_%04d.png'),'-c:v','libx264','-threads','2','-crf','17','-pix_fmt','yuv420p','-an','-r','60','-frames:v','154',str(actual)],check=True)
+print('Actual-only silent scene SHA256',hashlib.sha256(actual.read_bytes()).hexdigest())

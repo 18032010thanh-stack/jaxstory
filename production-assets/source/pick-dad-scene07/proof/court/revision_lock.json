@@ -1,0 +1,39 @@
+{
+  "source_clock": "exact original source-native 60 fps ordinal timeline; 540x960 RGB PNG",
+  "engine": "Blender 4.3.2 Workbench source native, no music/audio",
+  "caption_manifest": "a931b4bde39b21c2e761ab8f67044b6f5ab504650d95aef6d4c6d263a3162236",
+  "render_recipe": "15659c53a2afe1accf4dc2e57c39564f4b5da1f0b4476f13425bc5488500154b",
+  "original_rig_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "scope": "current final S07 Court F 387 native logical, changed80 actual source/camera/stock arm states guard zero + retained proven D rest; render only changed80 before exact reuse",
+  "native_clock": [
+    1790,
+    2176,
+    60
+  ],
+  "visible_ranges": [
+    [
+      1790,
+      2016
+    ],
+    [
+      2068,
+      2176
+    ]
+  ],
+  "changed_range": [
+    1871,
+    1950
+  ],
+  "packed": "fd93db601f7f62b611ecbb4baf217f7334e26b55ad39fd6fab39dcd12f0ee483",
+  "phase_manifest": "883b2c9525a495ee003a18e173b38f2984cdccfebf3116f10d82887ea8bd2526",
+  "actual_F_changed_physical": "96c37ba477f02a59052ab8e2d3a443c181564dd8e2248d352d8a8b9710ebec27",
+  "all387_D_native_guard": "ec53bfeb2cb91517a1d99d88198254caf9edda964cf333fcc0708b92d070337b",
+  "D_prior_exact_packed": "1e469aa95e686290e6e857ef56c9fc121d69cfc253ac9a7dcaa123c60fd4ed3f",
+  "D_raw_256_receipts": {
+    "raw_receipt_1790-1870.json": "d8f880c643e1a5b8285baf6a78179d8074f27ddb8f6e610a8ccb5352be7f563e",
+    "raw_receipt_2068-2176.json": "69d399fa8b3c5ca1e719a314a1f8995d08b4b5524c0e81d1463d85b99fc5f4f1",
+    "raw_receipt_1951-2016.json": "2cb92423134bde8a36af585c7ff3e95e554b614b928957b860193e1fcc8ec0ce"
+  },
+  "recipe": "adec98a85a2d70f2324985b088d1094404df33eca7c02ceabcafb33034480014",
+  "other_native_reuse": "only after exact loaded all-object signatures D/F (to verify separately)"
+}

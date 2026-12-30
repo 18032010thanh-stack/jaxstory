@@ -1,0 +1,29 @@
+{
+  "state": "independent whole-scene R2 internal PASS + exact S06\u2192S07 joint PASS (not owner/audio/native final)",
+  "range": [
+    1790,
+    2267
+  ],
+  "native_count": 478,
+  "fps": 60,
+  "actual_sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa",
+  "court_packed_sha256": "fd93db601f7f62b611ecbb4baf217f7334e26b55ad39fd6fab39dcd12f0ee483",
+  "payoff_packed_sha256": "b24862b55f1c2818c95e51a02ccde5e767b0362e913d69a2ff731779d0f56cbe",
+  "classroom_packed_sha256": "707bd9099214b85c8a622c0c87fd6d84b99c0a6e57b233f224e90d28d41918a3",
+  "flash_packed_sha256": "59db4d84ef7d9ea583557dfa797aa6aa04f1cd6dc509a070e66ceae8c3d101d4",
+  "classroom_source_relative": "S07-classroom-component-R2/classroom_component.blend",
+  "flash_source_relative": "S07-flash-component-R2/flash_component.blend",
+  "whole_raw_receipt_sha256": "b99cec370a1c01dab2bcf56cc088d639be6d6b7c6dab62780c0a65b4536ccf1e",
+  "whole_revision_lock_sha256": "e08836f5e826704329d7c84015671c734c171b24a498d2510e55dd5b2f9e37c5",
+  "joint": [
+    1785,
+    1794
+  ],
+  "actual_joint_sha256": "c6754fb40d99c8d623bc9511717ae78b6cc7c124c15dbed7eb95939d2fad6683",
+  "fresh_current_clean_RGB0": 46,
+  "exact_prior_R1_raw_reused": 415,
+  "current_R2_helper_new_actual_native": 63,
+  "current_main_prior_D_exact_raw_reused": 256,
+  "current_main_F_new_actual": 80,
+  "remaining_source_variance": "source accepted near-frontal camera with broader door, palms more frontal than source diagonal (no safe stronger pitch), same real report card opens left rather than brief partial face cover, same source gold/red lipstick more horizontal, source helper intentionally original generic flash/dust; source causal action legible."
+}

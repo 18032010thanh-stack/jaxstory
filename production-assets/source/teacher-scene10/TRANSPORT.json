@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene10": {
+      "archive": {
+        "bytes": 14267688,
+        "sha256": "598575010c6903ac63c39687d4b63d6dfeeab3195e6647c772155bf8da4b4b9c"
+      },
+      "files": [
+        {
+          "path": "native/S10_Classroom_2059.blend",
+          "bytes": 117675812,
+          "sha256": "366f58a7680ff7a909cc1f25021b4787c2c7aa5444e16ede4a2b1651178153e2"
+        },
+        {
+          "path": "native/S10_Classroom_2067.blend",
+          "bytes": 117675812,
+          "sha256": "0d1563eaa453ba8ca567a7b606e6a2e9a5468e96a3083d2e7e4995f23d8e7130"
+        },
+        {
+          "path": "native/S10_Classroom_2085.blend",
+          "bytes": 117675812,
+          "sha256": "8d3fa17fb7bfa6192df74ce3337aa2acaacaf47e1f670cb5e3b589fa4265e00f"
+        },
+        {
+          "path": "native/S10_Classroom_2101.blend",
+          "bytes": 117675812,
+          "sha256": "87b7a5bf88e6ebf40ef59299093fed8c1f5429e4726361712d96472fb3812714"
+        },
+        {
+          "path": "native/S10_Classroom_Stage_First.blend",
+          "bytes": 117675812,
+          "sha256": "a2e0c7b36ddb79ca98d2d8352d6033ca2829ce76edac375d7187c95879151087"
+        },
+        {
+          "path": "native/S10_Hall_2102.blend",
+          "bytes": 76120800,
+          "sha256": "393c87f1d5641e6204247abdde003327e3cfddc317c4d40561b4ead73f0ff8f9"
+        },
+        {
+          "path": "native/S10_Hall_2109.blend",
+          "bytes": 76120800,
+          "sha256": "2937d0217f34d46afd8723230082d5575986dfa74f9772435c5fced8b2b1ddb3"
+        },
+        {
+          "path": "native/S10_Hall_2123.blend",
+          "bytes": 76120800,
+          "sha256": "923992a466dca459b14e03d720fe96e575efee596dd1b6ef78f77049da44a668"
+        },
+        {
+          "path": "native/S10_Hall_2138.blend",
+          "bytes": 76120800,
+          "sha256": "b9c7c9bf67c9ff017fd2a9103526af2e76f9d0d1884093c84f910f9cce934579"
+        },
+        {
+          "path": "native/S10_Hall_2153.blend",
+          "bytes": 76120800,
+          "sha256": "23c47fb54cd8ba3b765f7df03a56d27cb9f07172e2059f3f5de200f62d3d9cbc"
+        },
+        {
+          "path": "native/S10_Pale_Hall_Stage_First.blend",
+          "bytes": 76120800,
+          "sha256": "bdc049ea30d88aa7358bd4686094e4e415d8ffe87767879260bf330201d558f0"
+        },
+        {
+          "path": "native/S10_School_2000.blend",
+          "bytes": 4352420,
+          "sha256": "33ce8940590ee91bd2482d6e891a825754529f0f451f508f28089ca9817e4002"
+        },
+        {
+          "path": "native/S10_School_2038.blend",
+          "bytes": 4352420,
+          "sha256": "04dccc6083a2fcc564f85495bd73a067c1e72fe6fb4892078aed58cf75ec2947"
+        },
+        {
+          "path": "native/S10_School_2048.blend",
+          "bytes": 4352420,
+          "sha256": "c44610dcd11b33adcaca38a7a0678d1dfd97d0879b3230fc12f3fe66b755c83f"
+        },
+        {
+          "path": "native/S10_School_2058.blend",
+          "bytes": 4352420,
+          "sha256": "f8cca71f28f5b9d3a5660f7eccdd5b69a843408a21b65d31da0856d29e837393"
+        },
+        {
+          "path": "native/S10_School_Stage_First.blend",
+          "bytes": 4352420,
+          "sha256": "e93df013e0a6a02ea1227c32a56552b0157b743e74b93cbfa88668ed788abde5"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene10/scene10.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "d2a6a29980a3f4366d912599deb8de1c79ae380f07a8ccc43ae78df441332fc2"
+        },
+        {
+          "path": "parts/scene10/scene10.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "55e82b8113ac386d387077495b2c842518bbbb543584147f30069f2d16179abf"
+        },
+        {
+          "path": "parts/scene10/scene10.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "a976695b28f7b3b0b99adf32fc2f0e41d1ad6ae6ec3c9225e8d7ba612e62fd85"
+        },
+        {
+          "path": "parts/scene10/scene10.tar.zst.part04",
+          "bytes": 1684776,
+          "sha256": "a2d95b1527ef44dbe6a229d995cec5c7b675733c8ef555cb7c402e765590cdfc"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/teacher/scene10-R3-silent.mp4",
+      "bytes": 1156031,
+      "sha256": "f263773fb7c2c622fc29b13492c2bbc590cb77829913a5880a6dd8e60de01036"
+    }
+  ]
+}

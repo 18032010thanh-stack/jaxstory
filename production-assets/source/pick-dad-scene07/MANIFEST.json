@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "package": "pick-dad-scene07",
+  "status": "current S07 R2 independent complete visual PASS; portable full native exact replay",
+  "source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "file_count_excluding_manifest": 72,
+  "bytes_excluding_manifest": 28338899,
+  "max_file_bytes": 3900000,
+  "transport_manifest_sha256": "0db4217f8d8bbb7167313cae5eb9330b89aacc53f8f7ed44b8890dae5543aba9",
+  "actual_preview_sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa",
+  "visible_native_RGB_exact": 478,
+  "native_keyed_state_exact": 529,
+  "recomposed_MP4_byte_exact": true,
+  "final_transport_restored_samples_RGB_exact": 4,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7716,
+      "sha256": "9e37dc39f755f8feede0401ca48956dfd37e7de31289fa064530a9dd621adbb9"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 2586,
+      "sha256": "0db4217f8d8bbb7167313cae5eb9330b89aacc53f8f7ed44b8890dae5543aba9"
+    },
+    {
+      "path": "cast/registry.json",
+      "bytes": 30881,
+      "sha256": "c3cef01de313ae045131da4246e26e35f39bd80f0790870408509f3663c84830"
+    },
+    {
+      "path": "licenses/DejaVu-fonts-copyright.txt",
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    {
+      "path": "licenses/Poppins-OFL.txt",
+      "bytes": 4385,
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "path": "licenses/Town-Story-Engine-LICENSE.txt",
+      "bytes": 1087,
+      "sha256": "6fe18c6451bb044a14bfa68a389c27aab22a2fe02db964953646f4c83f92cca5"
+    },
+    {
+      "path": "native_scene_manifest.json",
+      "bytes": 6781,
+      "sha256": "9c388ae3f8c68a74c25b35dc4e9f490b8889240100fcbcd2761431fa96cb0f1b"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part01",
+      "bytes": 3900000,
+      "sha256": "aff541ae10129dbf5cb29fdefabef283733668918da0d8ff8ab5d243fbc33a22"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part02",
+      "bytes": 3900000,
+      "sha256": "12d30f8b04f757babb52b61eec9dbf74c0dd6d717497f47e5dec69b268e3847d"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part03",
+      "bytes": 3900000,
+      "sha256": "aa25bbd85813193b107e20dae81470264b846450eb785f4287a87c237783001a"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part04",
+      "bytes": 3900000,
+      "sha256": "7e9ce2056f54f633e9dac9dec06573bd4f9ec303f928f8e2dfd8b011ce38d77c"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part05",
+      "bytes": 3900000,
+      "sha256": "45a0e00a7ac694824d339105fd8e695a83552adce72e6df752606078c7201818"
+    },
+    {
+      "path": "parts/scene07/scene07.tar.zst.part06",
+      "bytes": 760877,
+      "sha256": "57a49ca5bec33e28093f6676ab2f08353381bcfe934fcff963a86873f105cd14"
+    },
+    {
+      "path": "proof/accepted_native_raw_rgb.json",
+      "bytes": 142310,
+      "sha256": "b99cec370a1c01dab2bcf56cc088d639be6d6b7c6dab62780c0a65b4536ccf1e"
+    },
+    {
+      "path": "proof/accepted_scene_lock.json",
+      "bytes": 1706,
+      "sha256": "0fe3a4874c22082942e465a03eb2385437a050acc2a635ec87a2671a3f2f179c"
+    },
+    {
+      "path": "proof/classroom/IMMUTABLE_RECEIPT.json",
+      "bytes": 15055,
+      "sha256": "1b1478f35d7d652af73b5b3faa53107f4b5980df79a6a14b9ab8846db3f1deb4"
+    },
+    {
+      "path": "proof/classroom/loaded_native.json",
+      "bytes": 51417,
+      "sha256": "febb0b1a0181e7e44a6a4672c9e2b236976ea516e2d61792424345f5ecaed898"
+    },
+    {
+      "path": "proof/classroom/physical_native.json",
+      "bytes": 73819,
+      "sha256": "2afb0583af2d924e0df015b8d64b670cad00aa6b904c1ddea47c2599da4a2d19"
+    },
+    {
+      "path": "proof/classroom/portable_geometry.json",
+      "bytes": 254,
+      "sha256": "2d0fac57eeb01de7a9a2ccdc0f899693ea3f19c226ad3a54bcad64424b90ec9e"
+    },
+    {
+      "path": "proof/court/F_scope_signature.json",
+      "bytes": 111459,
+      "sha256": "58fed1adc0738081f5e6081b7cdef91daa8f529452501eb66efefca78d3ce796"
+    },
+    {
+      "path": "proof/court/changed_loaded_physical.json",
+      "bytes": 430063,
+      "sha256": "96c37ba477f02a59052ab8e2d3a443c181564dd8e2248d352d8a8b9710ebec27"
+    },
+    {
+      "path": "proof/court/clean_replay.json",
+      "bytes": 1333,
+      "sha256": "602e0611abfdb3b4224c9a186615781c0d279fb59b429b9a52c48f46a558122c"
+    },
+    {
+      "path": "proof/court/exact_scope_reuse.json",
+      "bytes": 1342,
+      "sha256": "c3ae3b577f85580c3db447bd49614b018324015d27e66d2872f54d99a95c843a"
+    },
+    {
+      "path": "proof/court/phase_manifest.json",
+      "bytes": 956990,
+      "sha256": "883b2c9525a495ee003a18e173b38f2984cdccfebf3116f10d82887ea8bd2526"
+    },
+    {
+      "path": "proof/court/portable_geometry.json",
+      "bytes": 253,
+      "sha256": "0f8d2dbcabf17305abf6e74c91b25d518de85ccb0d900219e53ee5553f373b31"
+    },
+    {
+      "path": "proof/court/retained_prior_exact_physical.json",
+      "bytes": 2069909,
+      "sha256": "ec53bfeb2cb91517a1d99d88198254caf9edda964cf333fcc0708b92d070337b"
+    },
+    {
+      "path": "proof/court/revision_lock.json",
+      "bytes": 1759,
+      "sha256": "5d5a235b8bcb97fa440f1ff18f0f18d530f6562ac2df25ca9b22088980c4a4c0"
+    },
+    {
+      "path": "proof/current_revision_lock.json",
+      "bytes": 3459,
+      "sha256": "aad66c6d5b4384e0cfe807eebb50e65ce4113ff9955499a238f7cf3aad5f44e6"
+    },
+    {
+      "path": "proof/final_transport_smoke.json",
+      "bytes": 1803,
+      "sha256": "c7f72b517dc38236aedf8744c58774d3e4db2063fc7f03f0fb8fc71c57b9c3f3"
+    },
+    {
+      "path": "proof/flash/IMMUTABLE_RECEIPT.json",
+      "bytes": 3932,
+      "sha256": "dadad55ff5e88aff8622e57d5cd91cbd95f29a3afc8d4c719c4e569dbfa3781c"
+    },
+    {
+      "path": "proof/flash/motion.json",
+      "bytes": 2617,
+      "sha256": "7caf165ec53ba0f813d204d78ca2f6162a9b9ea8a16bf410f8ecb276c2d04400"
+    },
+    {
+      "path": "proof/flash/portable_geometry.json",
+      "bytes": 247,
+      "sha256": "f276d4af7c9edc4ef7465517256f38002e11c0551b8c6774e6e2bb18ed2872af"
+    },
+    {
+      "path": "proof/payoff/clean_replay.json",
+      "bytes": 493,
+      "sha256": "3cae7996224b0827109f68e6f14a91c969f1bfeaef7fa6cf55f2249601f36cb3"
+    },
+    {
+      "path": "proof/payoff/loaded_physical.json",
+      "bytes": 402128,
+      "sha256": "2fe64c60e2926887285142e738b3f5a45e793bb5d684c88cbd4595019a580536"
+    },
+    {
+      "path": "proof/payoff/phase_manifest.json",
+      "bytes": 98949,
+      "sha256": "e7b2fd851c974e778002c9a6a87b3caf5ad0ec210283cd3faa8b30a6676995a4"
+    },
+    {
+      "path": "proof/payoff/portable_geometry.json",
+      "bytes": 252,
+      "sha256": "ccaf4982b388d5cae079b5e0120d80c70529fce1507a00679180441709938d92"
+    },
+    {
+      "path": "proof/payoff/revision_lock.json",
+      "bytes": 1167,
+      "sha256": "43868688287bb5ed9e360b1ce8b53790cdc729cd789f2317a0d9e66dc86429dc"
+    },
+    {
+      "path": "proof/portable_composed_replay.json",
+      "bytes": 19696,
+      "sha256": "9216f1db7ea5e0333d76eae3ce1fbbe8eb5535d4e6b8a552f542757c977c74b9"
+    },
+    {
+      "path": "proof/portable_full_raw_replay.json",
+      "bytes": 122643,
+      "sha256": "10d0e83d4e45d0589ec3b38090081fee2b91f3a53e951a253804ea4075fd37a2"
+    },
+    {
+      "path": "proof/privacy_audit.json",
+      "bytes": 983,
+      "sha256": "863698c8f2188fa0365169ed45d590c66b6563e9b5dee0b567135bb003925093"
+    },
+    {
+      "path": "proof/ui_path_tail_scrub.json",
+      "bytes": 2054,
+      "sha256": "b0a57947f02a3cbd3e13d2e0d098963e356bcce2f96c4ab766deed42413884d9"
+    },
+    {
+      "path": "recipes/authored_current_materials/PD_AP06_arm_X.png",
+      "bytes": 225975,
+      "sha256": "080bb08bba72cab448afee872188b3e30c8dbc3603ed91de4c848363f23badba"
+    },
+    {
+      "path": "recipes/authored_current_materials/PD_AP06_legs_L.png",
+      "bytes": 279820,
+      "sha256": "4503b4f9e3109905c5a060957fed4e1234247699e3ed563112620d7e0780fc5f"
+    },
+    {
+      "path": "recipes/authored_current_materials/PD_AP06_legs_R.png",
+      "bytes": 277433,
+      "sha256": "c3b69fa2fdc74a4fb9a5441bb35c4914149b2fc286322228109eb580da6577c3"
+    },
+    {
+      "path": "recipes/authored_current_materials/PD_AP06_torso_X.png",
+      "bytes": 325848,
+      "sha256": "18ce931f983ed7f4e87baa8c5a43513ec11af8016429d87f8fa6b37732cf509d"
+    },
+    {
+      "path": "recipes/authored_current_materials/PD_own_report_card.png",
+      "bytes": 28207,
+      "sha256": "b29f345d0a322ec35ba4af8f77f37880522e87db78084365fa42c80342218f21"
+    },
+    {
+      "path": "recipes/authored_current_materials/create_AP06_tailored.py",
+      "bytes": 3986,
+      "sha256": "b206212c4099aade8efbb466249e8e5abeace9782effe20272fbef3de6f28be3"
+    },
+    {
+      "path": "recipes/authored_current_materials/oak_floor.png",
+      "bytes": 84792,
+      "sha256": "b989f501d01a7fa34ae8aa9f398bb236f28536608d4cf86713017be2c8eab1a1"
+    },
+    {
+      "path": "recipes/helpers/build_classroom.py",
+      "bytes": 22436,
+      "sha256": "fceade1b924d4c6b6d61d9505320e0d10ef5510afeaba7885bbdc0946d7f8c67"
+    },
+    {
+      "path": "recipes/helpers/build_flash.py",
+      "bytes": 6242,
+      "sha256": "7738f5f8685fff7cd673e07e0a06c0ac72791dfab0540d453bce847a97c43aea"
+    },
+    {
+      "path": "recipes/helpers/render_loaded.py",
+      "bytes": 663,
+      "sha256": "a125f9151dabc658476ce33d8dcc30c674eebe6249af07eeef9e4c8febfebf8b"
+    },
+    {
+      "path": "recipes/helpers/verify_flash.py",
+      "bytes": 694,
+      "sha256": "5610d26616e0bd9f12cc84ec9a16e84814e5e7aea502a5bf3abeef77b5e88002"
+    },
+    {
+      "path": "recipes/helpers/verify_loaded.py",
+      "bytes": 5545,
+      "sha256": "3a8ee5fb08f6b4ef5a6521e270008100b448fde4af621b5f97cdf846d1d9c9d9"
+    },
+    {
+      "path": "recipes/props/lipstick/CREDIT.txt",
+      "bytes": 151,
+      "sha256": "37e8537a27b6986c931e38287f246eaca0d642aa45caafff6256f7b62329889b"
+    },
+    {
+      "path": "recipes/props/lipstick/PD_source_gold_red_diffuse.png",
+      "bytes": 570663,
+      "sha256": "5c64a1a02b85f684afb8e4f8bf24519c123196a7d61b182fe5e118fa4bde8882"
+    },
+    {
+      "path": "recipes/props/lipstick/build_prop.py",
+      "bytes": 2898,
+      "sha256": "aca9ba9e28f126009cc0e1428f0882dc8863f632ab79e298a8eb4d419652060e"
+    },
+    {
+      "path": "recipes/props/lipstick/embedded_diffuse.jpg",
+      "bytes": 139830,
+      "sha256": "748f2c9411919d3e1e6f4824c6dce000947bf92e00616cf65ca5e38aa685fdf2"
+    },
+    {
+      "path": "recipes/props/lipstick/embedded_normal.jpg",
+      "bytes": 177657,
+      "sha256": "c1cddd5004c039a661730a04c164877f8bedf18f48b796d4bcb911b095110638"
+    },
+    {
+      "path": "recipes/props/lipstick/embedded_orm.jpg",
+      "bytes": 193045,
+      "sha256": "32c0ce6f0024dd146ac401fc974b5046f86a93b1f62c9590098c82aa13ab62fa"
+    },
+    {
+      "path": "recipes/props/lipstick/red-lipstick.glb",
+      "bytes": 1103224,
+      "sha256": "3a3600a89284c40fc0936cf0741d74ac14b618861f969acc8e2836464082678a"
+    },
+    {
+      "path": "recipes/props/lipstick/source_manifest.json",
+      "bytes": 638,
+      "sha256": "aeeaad56f51dcedb086e003537ea9644bfa2947e095d2cb5bb2969ffe96d5d50"
+    },
+    {
+      "path": "scripts/compose_scene.py",
+      "bytes": 1834,
+      "sha256": "3a8a6805c4b0c5b265716ee834c8351db33d7d38dc701acf447311c1e5f07b69"
+    },
+    {
+      "path": "scripts/exact_exr.py",
+      "bytes": 1241,
+      "sha256": "80dad536956d346c85d7ea8daa8185649e09a7d55c0e4352317609184afe33e1"
+    },
+    {
+      "path": "scripts/guard.py",
+      "bytes": 3227,
+      "sha256": "73a65373137182ec566ead75e8b5ea93660d9ec7d000521b6296270a9356fc6f"
+    },
+    {
+      "path": "scripts/relink_project_misc.py",
+      "bytes": 2191,
+      "sha256": "3d09361ddea796f260599c4a0227b39aa328d6b2b2dbebf6f8a33f6b535625c0"
+    },
+    {
+      "path": "scripts/render_packed_native.py",
+      "bytes": 1628,
+      "sha256": "d2722547bfb730abac573e3c4edeb0576eeb1138bd62b156cb6ca242f38795d5"
+    },
+    {
+      "path": "scripts/restore_transport.py",
+      "bytes": 3174,
+      "sha256": "7ba30f6a6304bcc4dfacf71f717373243b21898d276081f4bdaa298a9b0ccd2a"
+    },
+    {
+      "path": "scripts/s05_cached_guard.py",
+      "bytes": 4977,
+      "sha256": "8b17e0b194e98237abd083152695414fa0c39a173c098d77ef05c8aa6723f0e7"
+    },
+    {
+      "path": "scripts/s07_court_loaded.py",
+      "bytes": 15491,
+      "sha256": "80155b37a9c59071cdde621d3c8e10c41eedbc0ba97765e8a6dc042e1b641624"
+    },
+    {
+      "path": "scripts/s07_payoff_loaded.py",
+      "bytes": 13381,
+      "sha256": "5ccb5cd1d59ff53e478f70d7329a14a53a2b4fc630e3317de08355763e5af8a0"
+    },
+    {
+      "path": "scripts/verify_current_geometry.py",
+      "bytes": 4992,
+      "sha256": "6b370fc477b4eab135bf1464d75538f6850b9e9acc43a724e913982789ee05c8"
+    },
+    {
+      "path": "scripts/verify_native_identity.py",
+      "bytes": 752,
+      "sha256": "285396ef352ae67cf5dbce6080ff197cd1f4c10addce08e7410cb63ca12b8805"
+    }
+  ]
+}

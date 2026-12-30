@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 3900000,
+  "groups": {
+    "scene07": {
+      "archive": {
+        "bytes": 20260877,
+        "sha256": "8cf8a8805c9cc17c594d30553728c57859b094608cf8ad882d743275d1e3981c"
+      },
+      "files": [
+        {
+          "path": "native/S07_CLASSROOM_R2.blend",
+          "bytes": 8020112,
+          "sha256": "1245025812d48b32df3a70b4a2347d8ab9f517ba637f23f679fa47cf20a16ed7"
+        },
+        {
+          "path": "native/S07_COURT_F.blend",
+          "bytes": 112539716,
+          "sha256": "eaf488d2eff022d160141b75f7191fd3e1ee9ef698fb698b94ff1dcc119f5163"
+        },
+        {
+          "path": "native/S07_FLASH_R2.blend",
+          "bytes": 567980,
+          "sha256": "18b52f0060a55f00192dac9785218d017238e653b4cf0f9be71fad3cc673c624"
+        },
+        {
+          "path": "native/S07_PAYOFF_D.blend",
+          "bytes": 112927149,
+          "sha256": "f1aa8ea066e2a6f0b6c8e046e684734930b3cf62dacf1b84f3d961028e9a1a58"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene07/scene07.tar.zst.part01",
+          "bytes": 3900000,
+          "sha256": "aff541ae10129dbf5cb29fdefabef283733668918da0d8ff8ab5d243fbc33a22"
+        },
+        {
+          "path": "parts/scene07/scene07.tar.zst.part02",
+          "bytes": 3900000,
+          "sha256": "12d30f8b04f757babb52b61eec9dbf74c0dd6d717497f47e5dec69b268e3847d"
+        },
+        {
+          "path": "parts/scene07/scene07.tar.zst.part03",
+          "bytes": 3900000,
+          "sha256": "aa25bbd85813193b107e20dae81470264b846450eb785f4287a87c237783001a"
+        },
+        {
+          "path": "parts/scene07/scene07.tar.zst.part04",
+          "bytes": 3900000,
+          "sha256": "7e9ce2056f54f633e9dac9dec06573bd4f9ec303f928f8e2dfd8b011ce38d77c"
+        },
+        {
+          "path": "parts/scene07/scene07.tar.zst.part05",
+          "bytes": 3900000,
+          "sha256": "45a0e00a7ac694824d339105fd8e695a83552adce72e6df752606078c7201818"
+        },
+        {
+          "path": "parts/scene07/scene07.tar.zst.part06",
+          "bytes": 760877,
+          "sha256": "57a49ca5bec33e28093f6676ab2f08353381bcfe934fcff963a86873f105cd14"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/pick-dad/scene07-R2-silent.mp4",
+      "bytes": 2804617,
+      "sha256": "de9145b13bb0f7f15f086533a619b0d498c241e3f6e4200b3ad2149f967ee0fa"
+    }
+  ]
+}

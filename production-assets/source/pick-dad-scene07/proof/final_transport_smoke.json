@@ -1,0 +1,53 @@
+{
+  "restored_exact_four_native_files": [
+    {
+      "file": "native/S07_CLASSROOM_R2.blend",
+      "bytes": 8020112,
+      "sha256": "1245025812d48b32df3a70b4a2347d8ab9f517ba637f23f679fa47cf20a16ed7",
+      "all_final_short_private_path_markers_absent": true
+    },
+    {
+      "file": "native/S07_COURT_F.blend",
+      "bytes": 112539716,
+      "sha256": "eaf488d2eff022d160141b75f7191fd3e1ee9ef698fb698b94ff1dcc119f5163",
+      "all_final_short_private_path_markers_absent": true
+    },
+    {
+      "file": "native/S07_FLASH_R2.blend",
+      "bytes": 567980,
+      "sha256": "18b52f0060a55f00192dac9785218d017238e653b4cf0f9be71fad3cc673c624",
+      "all_final_short_private_path_markers_absent": true
+    },
+    {
+      "file": "native/S07_PAYOFF_D.blend",
+      "bytes": 112927149,
+      "sha256": "f1aa8ea066e2a6f0b6c8e046e684734930b3cf62dacf1b84f3d961028e9a1a58",
+      "all_final_short_private_path_markers_absent": true
+    }
+  ],
+  "sample_fresh_RGB_exact": [
+    {
+      "frame": 1790,
+      "RGB_exact": true,
+      "decoded_RGB_sha256": "969cf77b99cec39672679f43267977c59a1bd90e0f88a28fa5f6a9b038e05d45"
+    },
+    {
+      "frame": 2042,
+      "RGB_exact": true,
+      "decoded_RGB_sha256": "7d30e81011efaa389e9e2d312521bca6a9c0b3f4d28196d542b89a2dbd378876"
+    },
+    {
+      "frame": 2177,
+      "RGB_exact": true,
+      "decoded_RGB_sha256": "ca901dee308d7209d8131639d121dc0b5d83bf334e8cdc93ae1ade3c92e5db74"
+    },
+    {
+      "frame": 2267,
+      "RGB_exact": true,
+      "decoded_RGB_sha256": "5a00a74799a738d1fc3d56f464119f84d83cec752de718c74abeaf617d31f363"
+    }
+  ],
+  "all_visible_478_pre_UI_scrub_replay_identical": true,
+  "UI_scrub_scope": "only Blender non-rendering FileSelectParams fixed browser fields; all other bytes exact",
+  "complete_native_key_pose_identity": 529
+}
