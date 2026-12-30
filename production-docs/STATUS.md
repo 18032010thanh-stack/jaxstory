@@ -1,9 +1,9 @@
-# Work status (2026-12-30, 19:46 ICT)
+# Work status (2026-12-30, 19:50 ICT)
 Only complete narrative scene gates are reported as passes. No full V1 episode, audio perception check or V2 is yet complete.
 
 | Team | Video | Source frames @60 | Internal full-scene status | Next / corrections |
 | --- | --- | ---: | --- | --- |
-| Agent 1 | Teacher | 2359 | Scenes 1–2 (400 frames) independently passed; scene 3 R7 (178) baseline passed, reopened due to owner bathroom correction | Correct real stall/camera/tiles, held roll and singing motion. Preserve S4 render and hold next scene progression. |
+| Agent 1 | Teacher | 2359 | Scenes 1–2 (400 frames) and S4 R4 (203) independently passed; S3 R7 (178) earlier pass reopened | Correct real bathroom stall/camera/tiles, held roll and singing motion. S4 current seam will be rechecked; hold S5 production. |
 | Agent 2 | Slipper | 2759 | Scenes 1–3 (810 frames) independently passed; scene 4 O (473) baseline passed, reopened due to owner stiffness critique | Correct opening F810–948 laugh/mock acting and actual gaze/palms, keep seated support. Preserve S5 H in-progress render. |
 | Agent 3 | Pick Dad | 2268 | Scenes 1–4 (1180 frames) independently passed picture QA with E4/Son wardrobe refinement | Scene 4 H2 repaired actual loaded stock joint rotation mode and true grounded gait; scene 5 in production. |
 | Agent 4 | independent QA | n/a | Reviews entire scene, physical/support, visual and narrative checks | Voice old defect diagnosis only, no new Voice production assigned. |
