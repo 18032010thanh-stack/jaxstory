@@ -1,0 +1,25 @@
+{
+  "episode": "EP11",
+  "source": "studio/episodes/ep11v2.py",
+  "cause": "The Grade 6 marker disappeared before the reaction. Keeping it visible then obstructed the walk. A distant clipping seam was visible in the reverse.",
+  "check": "Check placard continuity, walk rays and the star field edge on the full reverse.",
+  "frames": [
+    58,
+    69,
+    80,
+    89,
+    141,
+    162
+  ],
+  "assets": [],
+  "evidence": [
+    "ep11_v2/review.jpg",
+    "ep11_v2/README.md"
+  ],
+  "version": 2,
+  "id": "BUG_059",
+  "status": "resolved",
+  "fix": "Retain the marker across the reaction cut. Walk past it on a left-side lens and use a distant star panel to close the view.",
+  "opened": "2026-12-30T10:24:35+00:00",
+  "closed": "2026-12-30T10:24:35+00:00"
+}
