@@ -174,7 +174,7 @@
       "sha256": "088ff3907a583f63e01eb66962f8db3b4b20a58967e4e2473770b83d0ee5da71",
       "bytes": 3850744,
       "status": "Actual-only full 432x768 30fps original-audio GitHub review proxy, 1380 frames / 46 s, downsampled from exact genuine native1080 V1 PROVISIONAL candidate; not native master",
-      "transport_only": true
+      "transport_only": false
     }
   },
   "transported_render": {
@@ -253,7 +253,7 @@
       "parts_manifest": "final-candidates/slipper-v1-native1080-av/TRANSPORT.json",
       "transport_kind": "native1080_actual_AV",
       "proxy": "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_full_AV_proxy_432x768.mp4",
-      "proxy_transport_only": true,
+      "proxy_transport_only": false,
       "status": "Independent whole actual picture and objective AV V1 PROVISIONAL candidate pass; S07 three original-only specialty props pending owner resolution; three harmless HD packed-clean micro-raster exceptions disclosed, actual source/archives/decoded video exact; perceptual listening and owner final acceptance pending"
     },
     "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_compact_full_AV_720x1280.mp4": {
