@@ -9,4 +9,4 @@ def screens(f):
         q=max(0,min(1,(f-LOAD)/(CLICK-LOAD-1)))
         return 26,round(99*q*q*(3-2*q))
     k=f-REVEAL
-    return 3280+k*62547+1574*k*k,None
+    return 600+k*44732+2718*k*k,None

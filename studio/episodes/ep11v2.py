@@ -20,11 +20,13 @@ def crown(h,gold=True):
 def board(f):
     a=180*pulse(f,33,43,48,56)
     m=T(0,3.57,1.6)@Y(a)@Z(2*sin(f*.58))
+    box(T(0,1.54,1.6),.13,3.08,.15,INK)
+    cyl(T(0,.055,1.6),1.03,.11,1.03,INK)
     for b,txt,c in [(0,'GRADE 6','106160'),(180,'GRADE 1','db3846')]:
         label(m@Y(b)@T(0,0,.065),txt,3.06,1.03,c,'fff2ca')
 
 def classroom(f):
-    school(True)
+    school(True,overhead=True)
     label(T(0,5.65,-4.68),'WELCOME',9.1,1.95,'135354','fff5c9')
     if f<32:
         j,m,h=fall(f)
@@ -37,9 +39,9 @@ def classroom(f):
             replace_part(s+i,q)
         crown(head,False)
         person('a',m,'cool' if f<13 else 'laugh',turn=-23,nod=12+5*sin(.43*f),arm_pose={0:h})
-        label(T(-.36,3.18,1.2)@Y(6),'6',.77,.75,'105769')
+        label(T(0,3.52,-4.8),'GRADE 6',4.13,1.21,'106160')
         a=t(f,1,26)
-        lens(camera,(.7-2.46*a,3.62-1.05*a,.4),10.35-3.71*a,7-17*a,7+9*a,3*sin(f*.59)*exp(-f/9))
+        lens(camera,(.71-3.15*a,3.67-1.17*a,.4),10.91-4.55*a,28-12*a,10+7*a,-5+6*a+3*sin(f*.59)*exp(-f/9))
     elif f<48:
         board(f)
         m=pose(2.38,.19,-29)
@@ -75,7 +77,8 @@ def classroom(f):
 
 def court(f):
     firmament()
-    draw("starsphere",T(0,5,10)@Y(.043*f)@S(32),"ffffff","dusk",1,False)
+    draw("starsphere",T(0,5,9)@Y(.043*f)@S(28),"ffffff","dusk",1,False)
+    lit(T(0,9,35),69,46,.05,"090827")
     # Axial dais and runner, staggered inset gold trim, open roof for the last crane.
     box(T(0,-.55,10),36,.7,48,'16112c')
     for k in range(6):
@@ -97,7 +100,9 @@ def court(f):
             if i%2==0:
                 box(m@T(-s*1.88,6.32,0),2.13,6.6,.14,'831640')
                 label(m@T(-s*1.88,6.48,.11),'VI',1.6,1.55,'831640','ffcd59')
-    if 141<=f<184:return
+    if 141<=f<184:
+        for i in range(92):lit(T(18*sin(i*51.03),13+11*sin(i*32.73),33),.077,.077,.077,"ffeabe")
+        return
     # Behind the dais, framed sunrise and rotating clockwork spokes.
     m=T(0,6.88,-4.3)
     for i in range(36):
@@ -106,6 +111,16 @@ def court(f):
     for r in (5.6,6.05,8.41,8.62):hoop(m,r,.105,'ffde78')
     for j in range(5):
         lit(T(0,8.44,-3.11+j*.09),10.7-.9*j,14.6-.48*j,.07,('bf592a','ff921d','ffbe41','ffe985','fffbe0')[j])
+    if 'gold_ray' not in texs:
+        x=np.linspace(-1,1,512)[None,:]
+        y=np.linspace(-1,1,768)[:,None]
+        q=np.minimum(1,.23+.42*abs(x)+.29*y*y+.08*np.cos(21*x+4*y)+.11*np.sin(8*x-3*y))
+        col=np.array([152,48,16])+np.array([111,150,52])*q[:,:,None]
+        texture('gold_ray',Image.fromarray(np.clip(col,0,255).astype('uint8')))
+    flat(T(0,8.44,-2.58),7.29,12.21,'gold_ray')
+    for r in [2.86,3.07]:hoop(T(0,6.98,-2.45),r,.048,'ffe984')
+    for k in range(24):
+        lit(T(0,6.98,-2.36)@Z(k*15+f*.42)@T(0,3.4,0),.04,.41,.06,'ffdf87')
     for s in [-1,1]:
         for k in range(3):
             x=5.44+.6*k
@@ -116,7 +131,7 @@ def court(f):
             box(T(s*(2.65+5.22*a),8.33,-1.46),5.2,14.86,.33,'291935')
             lit(T(s*(.13+5.22*a),8.33,-1.25),.13,14.86,.18,'ffcc50')
     box(T(0,16.07,-2.3),14.48,.89,1.03,'ad5626')
-    label(T(0,16.3,-1.7),'VI',4.5,3.2,'672042','ffde75')
+    label(T(0,16.0,-1.7),'VI',4.5,3.2,'672042','ffde75')
 
 def royal(f):
     v=t(f,187,216)
@@ -164,10 +179,10 @@ def procession(f):
     confetti(f,1e4,146)
     if f<141:
         a=t(f,93,143)
-        lens(camera,(0,5.93-.85*a,.6),11.7+5.7*a,-7+13*a,2+4*a,-11+10*a,.84)
+        lens(camera,(0,5.93-.85*a,.6),13.5+5.7*a,-7+13*a,2+4*a,-11+10*a,.75)
     elif f<184:
         a=t(f,141,184)
-        lens(camera,(0,4.73,5.32+4.82*a),11.8+4.1*a,167+27*a,11+17*a,3-5*a,.78)
+        lens(camera,(0,4.1,7.02+4.27*a),13.2+3.5*a,171+21*a,12+17*a,3-5*a,.78)
     elif f<231:
         a=t(f,184,231)
         lens(camera,(0,6.51+.29*a,.12),5.97-3.38*a,-16+28*a,-21+13*a,-5+7*a,.63)
@@ -204,7 +219,7 @@ def frame(f):
         return render()
     else:procession(f)
     im=render()
-    if f>=93:im=grade(im,.68)
+    if f>=93:im=grade(im,.49)
     if 91<=f<=96:
         v=.78-.21*abs(f-93)
         im=cv2.convertScaleAbs(im,alpha=1-v,beta=255*v)
