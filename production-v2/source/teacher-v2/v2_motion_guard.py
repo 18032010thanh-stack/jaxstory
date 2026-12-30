@@ -68,7 +68,10 @@ def ground_shift(s,role,delta):
  """
  root=next((o for o in s.objects if o.get('cast_id')=='TCH-'+role.upper()),None)
  if not root:return None
- orig=root.matrix_basis.copy(); dg=b.context.evaluated_depsgraph_get()
+ orig=root.matrix_basis.copy()
+ floor=next((o for o in s.objects if 'Office deep red real carpet floor' in o.name and o.type=='MESH'),None)
+ if floor is None:return None
+ ftree=tree(floor)
  moving=[o for o in root.children_recursive if o.type=='MESH' and visible(o)]
  if not moving:return None
  def feet():
@@ -77,11 +80,11 @@ def ground_shift(s,role,delta):
    q=b.data.objects.get(role+' | '+part)
    if not q:return []
    bb=bounds(q);x,y=(bb[0][0]+bb[0][1])/2,(bb[1][0]+bb[1][1])/2;z=bb[2][0]
-   ok,p,n,ind,o,m=s.ray_cast(dg,V((x,y,z-.008)),V((0,0,-1)),.20)
-   hits.append((o.name if ok else None,z-float(p.z) if ok else None))
+   p,n,ind,dist=ftree.ray_cast(V((x,y,z+.12)),V((0,0,-1)),.30)
+   hits.append((floor.name if p is not None else None,z-float(p.z) if p is not None else None))
   return hits
  fs=feet()
- if not len(fs)==2 or any(name is None or gap is None or not .0<=gap<=.05 for name,gap in fs):return None
+ if not len(fs)==2 or any(name is None or gap is None or not -.010<=gap<=.050 for name,gap in fs):return None
  bo=[bounds(x) for x in moving];e=tuple((min(a[i][0] for a in bo)-1.6,max(a[i][1] for a in bo)+1.6) for i in range(3)); cand=[]
  keep={x.name for x in moving}
  for o in s.objects:

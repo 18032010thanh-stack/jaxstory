@@ -8,7 +8,16 @@
     "no_library_reference_ids": true,
     "no_source_media_or_face_rasters": true,
     "all_python_parses": true,
-    "json_and_rows_parse": true
+    "json_and_rows_parse": true,
+    "memory_blocking_observed_source_f1400": {
+      "grounded_static_delta": [
+        -0.62,
+        0.15,
+        0.0
+      ],
+      "both_actual_carpet_gaps_abs_max": 8e-09,
+      "new_mesh_intersections": 0
+    }
   },
   "members": {
     "EDITORIAL.md": {
@@ -52,8 +61,8 @@
       "sha256": "b8c5ce0532ed802a9d1acad8a1d5addfeba4317332f6e8f921bd70e6cb6819e3"
     },
     "v2_motion_guard.py": {
-      "bytes": 4945,
-      "sha256": "cea2d252889271388e83442268468130f747f20249ee0dfdc7423e3af5f0e314"
+      "bytes": 5091,
+      "sha256": "dee105a49df608a3edf8237aa00c9a50baa40b35daabc60e8e188cb1819db016"
     },
     "v2_timeline.py": {
       "bytes": 1422,
