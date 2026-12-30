@@ -1,0 +1,19 @@
+# Verified scene status
+
+This is a scene-level **internal visual/physical QA** record, not an owner acceptance or final-production report. The sequence is native 60 fps review timing; 1080×1920 at 30 fps final exports and audio are not yet approved. Scene frame ranges refer to the authorized reference timeline. No private media or links are included.
+
+| Production group | Scene | Native inclusive frames | Duration | Reviewed revision | Independent scene status |
+|---|---|---:|---:|---|---|
+| Teacher | 1 | 0–239 | 4.000 s | R3 | REOPENED for owner-directed local lighting, animated VFX and physical rope readability/clearance. R3 previously passed empty-hand, exterior composition, actual seat/standing support and clean replay; preserve as baseline. |
+| Teacher | 2 | 240–399 | 2.667 s | in production | OPEN: authorized full-scene build, not yet independently passed. |
+| Slipper | 1 | 0–271 | 4.533 s | Corrected B | PASS: alternate planted gait, discovery, pickup and transformation. |
+| Slipper | 2 | 272–462 | 3.183 s | Coherent scene | PASS: failed handoff, grounded recoil, Mom and spa payoff. |
+| Slipper | 3 | 463–809 | 5.783 s | E | PASS: scolding, unopened brush, unique flying shoe, hit/rebound/catch, optical clearance and clean replay. |
+| Slipper | 4 | 810–1282 | 7.883 s | in production | OPEN: full school narrative build, not yet independently passed. |
+| Pick Dad | 1 | 0–226 | 3.783 s | E4 + Son cosmetic refinement | PASS: invitation/reaction/audition setup, actual stationary support, corrected chair and gavel, source-linked cast appearance. |
+| Pick Dad | 2 | 227–461 | 3.917 s | E4 + Son cosmetic refinement | PASS: planted first audition, clock contradiction, physical gavel/rejection and fall, source-linked outfit. |
+| Pick Dad | 3 | 462–763 | 5.033 s | E4 + Son cosmetic refinement | PASS: planted second audition, eye-closure joke, response, real strike/fall/next entrant and verified continuity. |
+| Pick Dad | 4 | 764–1179 | 6.933 s | in production | OPEN: complete third applicant/linked narrative scene, not yet independently passed. |
+| Voice | 1–6 | 0–2280 | 38.017 s | source analysis only | NOT IN CURRENT PRODUCTION: no new render or scene pass. |
+
+Later scenes beyond the currently listed opening/active range remain source-planned or unverified. A completed scene revision may be reopened for a concrete defect or owner-directed correction. Silence in these review videos is intentional; audio performance and final episode exports remain separate unverified tasks.

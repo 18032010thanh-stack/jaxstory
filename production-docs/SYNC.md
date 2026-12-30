@@ -1,0 +1,10 @@
+# Documentation synchronization & recovery
+Repository: `18032010thanh-stack/jaxstory`, documentation branch `studio/storytime-approved-cast-20261230`, folder `production-docs/`. Existing primary source branch and base commit remain intact.
+
+1. Each production group maintains its own public-safe documentation: narrative scene map, cast/rig and material provenance, reusable techniques, scene QA/fixes, asset licensing and status. Independent QA maintains the QA method and verified scene pass table.
+2. At each meaningful complete scene gate or source/asset/technique change, update the corresponding documents before considering the task handed off. Include evidence type, real native frame range, exact status (candidate/independent scene pass/owner visual approval/final), and known differences. Never delete still-useful earlier decisions; preserve version history, label rejected or superseded revisions.
+3. Send changed document paths and hashes to the coordinator, who inspects content for secrets, identifiers, private sources and raw media. Commit changes atomically to the documentation branch and read them back; only advance the branch if the expected head is current. If the remote changed, read it and reconcile without overwriting unrelated work. Do not force push.
+4. Sync on real progress and periodically while the project remains active. Identical files require no new commit. A failed sync remains pending, not “complete”; retry when available.
+5. Private native Blender/checkpoint archives are separate from this public documentation repository. Maintain a recovery package with approved native scenes, source scripts, license provenance, registers and hashes without raw private source footage or audio. Do not publish credentials, private storage URLs or source-media files on this public branch.
+
+The documentation index provides durable handoff for another AI: read the current branch and the exact asset source pin, load the authorized packed cast (not a lookalike inferred from a reference picture), render an ID/Misc validation in a clean folder, then follow the latest scene-based SOP.

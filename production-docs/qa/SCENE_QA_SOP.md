@@ -1,0 +1,51 @@
+# Scene-first cinematic production and QA
+
+This review contract applies to V1 of the three-dimensional narrative series. It replaces isolated-shot production signoff. Individual cuts, keyframes, and camera tests are useful diagnostic evidence, but **the release unit is the complete narrative scene**. V2 improves visual presentation only after the V1 acting and story have been accepted.
+
+## 1. Understand the source before building
+
+- Review the entire reference video, then break it into narrative scenes with real beginnings, developments, and payoffs. A scene may span multiple internal camera cuts.
+- Record native source frame rate, actual presentation timestamps (PTS), the inclusive source frame range, scene start/end time, and source edit points. Preserve intended continuous action and deliberate hard cuts; never treat reference screenshots as independent scenes.
+- For each scene, describe the character's intention, what the audience must notice, anticipation/gesture/response/settle, the timing of comic contrast, and the outcome. Verify the same action is understandable with sound muted.
+- Mark roles, identity, wardrobe/hair, hand-held props, source state changes, environment and contact continuity. Source-specific visual evidence stays in the project's private review materials.
+
+## 2. Establish the cast and world
+
+- Assign persistent actor IDs and source-linked visual recipes before production. Maintain approved front, side, and back character views, including plot-specific changes. Use the original authorized rig, head/body mesh, joint hierarchy, pivots and rest proportions. Do not resize the character or environment as a shortcut for camera or contact fitting.
+- Use genuine approved expression assets (Misc). Inspect expression timing, gaze, eye visibility and the face surface's attachment to the actual head. Avoid duplicate/legacy face geometry or detached facial textures. A sleeve/empty hand must not look like a separate held object.
+- Author compatible costumes and hair as reversible source-linked cosmetic layers. Retain recognizable features and natural skin. Match material detail, folds/knit/trim, coherent hair highlights, and prop readability; avoid blanket saturation, invented styles, and gratuitous graphics changes. Preserve cast identity when cosmetics improve.
+- Build ordinary architecture, rooms, backgrounds, and furnishings in the project; use documented, free-license sources only for needed specialty props when suitable and otherwise author them. Pack dependencies and retain provenance. Do not disclose private source media in public project documentation.
+
+## 3. Block the entire scene coherently
+
+- Build all internal cuts from one coherent world/state plan and source comedy map. Track eyes/head orientation, the actor's intended gestures, torso/root position, approach, contact, hold, reaction and recovery throughout the scene.
+- Measure actor-relative pose landmarks (e.g. shoulder-to-palm, eye-to-prop, head angle) and camera-space references, not just image pixels. A camera zoom is not proof of actual acting; verify real joint motion relative to the body. Match source framing, visible roles/objects and action intent at the same PTS without chasing pixel-perfect identity.
+- Never move an entire actor root solely to make a hand reach. Solve the original stock shoulder/hand pivots within their intended structure; intentional root movement needs separately authored, story-appropriate locomotion or supported body motion. Keep the same unique prop through pickup, carry, release, flight, rebound, catch or stow; verify material and carrier state, actual touch points, trajectory and state continuity.
+- State changes off-camera must follow coherent physical action or an explicit source-sanctioned elapsed edit. Do not hide arbitrary teleportation or body's physical consequences behind a camera cut. Check previously discarded actors and the actual environment when they remain in the scene world.
+
+## 4. Evaluate real geometry and support before full rendering
+
+At every native time in the current scene, evaluate transformed actual geometry using suitable broad-phase and precise surface/containment tests. Evaluate all required contacts in the same revision being rendered. Ground, seat and contact tests are different from ordinary mesh intersection tests.
+
+- **Feet:** Find support from the actual floor/tread mesh at the foot's world-space position. Verify stationary stance anchor/sole vertex XY drift, alternating support, swing clearance and continuous physically motivated root trajectory. A minimum-Z value alone cannot prove a grounded step; feet can still slide across a floor while their lowest point is at zero. Evaluate both actors in a reach and distinguish source-authorized jumps/falls or small heel-toe rolls from levitation. Document phase-based contact measurements and thresholds in scene units relative to actor scale.
+- **Seat:** Check real seat/cushion overlap beneath the pelvis/thigh/body footprint using actual vertical rays or nearest geometry contacts; a low foot outside the pad does not prove the actor is seated. Verify the chair's own floor support and any intentional footrest/rung. Correct the real seat surface if required without moving an actor root merely to fake contact.
+- **Prop:** Check actual hand-to-grip and world transform, separate support surface for stowed items, and release/recontact timing. A strike must touch its actual target at the source cue (e.g. a gavel/block); a visible after-effect must follow contact. For a flying prop, confirm a single object and source-appropriate bounce trajectory with correct physical collision targets.
+- **Body and architecture:** Unknown or unintended body penetration into walls, ceilings, stairs, furniture, other actors, or own head/arms is a blocker. Check head/hair/optic accessory separation and camera occlusion. Small deliberate held-prop overlaps are allowed where source intent/readability requires them and no architecture/body/face defect is created. Distinguish incidental soft hair touching, real zero-depth support contact and numeric tolerances from structural penetration; do not silently suppress true collisions.
+- Check lighting, material color, face contrast, silhouettes, natural shadows and phone-size text/object readability. No glossy upgrade should hide an actual scene problem.
+- **Effects:** Author genuine animated/procedural VFX in the 3D scene or with a documented depth-aware effect pass. The effect may differ from a reference in shape or texture while preserving the cue, scale, cause, timing and readability. Never extract or paste reference frames/effects as production pixels. For illustrated restraints, cords or straps, create clearly defined external physical loops with real surface clearance rather than flat lines appearing to pass through the actor; verify across the full animated motion. Use balanced local lighting and contact shadows so bright VFX or highlights do not wash out faces, cloth or important props.
+
+## 5. Render, review, repair and lock the complete scene
+
+1. Before render, verify code/timeline/cameras/rigs/assets/paths/dependencies, real contacts and the full scene loading correctly. Keep the approved prior version recoverable.
+2. Render the **whole scene** at native review timing. Produce a playable actual video and a private, synchronized source-versus-actual picture comparison at exact matching PTS. Check full frame count/duration/decode and coherent scene assembly; review the complete chronological video/decoded picture throughout. Compare actor relative movement, all narrative beats, camera/lighting/materials, readable face and props, and mute comprehension at normal phone size.
+3. Compare 3–5 native neighbors across genuine internal cuts and between scenes to check gaze, hands/feet, props, wardrobe and world state. Avoid interpolation across deliberate hard cuts. Source close crops/stills are diagnostics, never substitutes for the scene video.
+4. Record all material defects in one grouped scene correction; maintain examples of before/after evidence and the reason for changes. Fix only meaningful action, composition, readability, support or integrity failures without endless tiny cosmetic retakes. Render the affected scene components, reassemble the full scene and review the corrected full scene again. Reuse exact prior components only when their identity, state, poses and full decode or raw-image equivalence are verified.
+5. Open an isolated clean packed scene with scripts disabled and no linked/missing dependencies, rerender representative actual points (including important action/cut states), and compare with the scene's own output. Exact same-revision reproducibility is desirable; this does **not** mean pixel identity to the reference.
+6. Independent QA marks the complete scene either PASS or HOLD, naming material remaining blockers, precise source times/frames and proposed correction. Lock the scene revision, wardrobe, movement and state only after signoff. Review the next coherent scene, not another isolated shot. Keep a motion library and a corrective error ledger so accepted behavior is reused consistently. Reopen the scene when a concrete later issue warrants it.
+
+## 6. Scope and honesty of verdicts
+
+- An **internal scene pass** confirms the scene-level visual/action and technical authority reviewed that revision. It is not owner acceptance, whole-episode completion, audio approval or a final export.
+- Owner creative feedback remains separate; a current scene may be re-opened for concrete requested changes. Preserve prior verified baselines and avoid mixing revisions.
+- Visual-only comparisons and muted proofs do not establish audible quality. Review the actual episode sound separately when available, including source-authorized music/SFX, cue sync, clarity and mix. If perceptual listening is unavailable, state that limitation. Do not copy or fetch protected music from outside sources.
+- V1 locks acting/story and source-aligned identity. V2 may improve graphics naturally without changing accepted V1 timing, pose, performance or narrative. Whole episode final requires actual full picture/audio review, grouped repair/retest, file playback verification, 1080×1920 vertical 30 fps export and credits/provenance.
