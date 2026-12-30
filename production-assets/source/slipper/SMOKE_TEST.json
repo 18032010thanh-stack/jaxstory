@@ -1,0 +1,144 @@
+{
+  "blender": "4.3.2",
+  "scope": "Representative native frame renders from an isolated new writable copy, across all 11 build segments. Compare against approved production actual PNGs only. Full 810-frame portable replay and audio not performed.",
+  "native_sample_count": 11,
+  "pixel_exact": 10,
+  "native_comparisons": [
+    {
+      "scene": "S01",
+      "frame": 92,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S01",
+      "frame": 113,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S01",
+      "frame": 169,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 3,
+      "changed_pixels": 9,
+      "mean_abs_rgb_delta": 1.6075102880658438e-05
+    },
+    {
+      "scene": "S01",
+      "frame": 250,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S02",
+      "frame": 317,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S02",
+      "frame": 360,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S02",
+      "frame": 404,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S02",
+      "frame": 445,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S03",
+      "frame": 519,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S03",
+      "frame": 579,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "scene": "S03",
+      "frame": 647,
+      "width": 432,
+      "height": 768,
+      "max_rgb_delta": 0,
+      "changed_pixels": 0,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ],
+  "chunked_transport_spa_recheck": {
+    "frame": 445,
+    "width": 432,
+    "height": 768,
+    "max_rgb_delta": 0,
+    "changed_pixels": 0,
+    "mean_abs_rgb_delta": 0.0
+  },
+  "blender_handoff_files": [
+    {
+      "file": "render/cast-pack-E/Slipper_Cast_Authoring.blend",
+      "sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+      "bytes": 13894379,
+      "locally_rehydrated_and_saved": true
+    },
+    {
+      "file": "pose_snapshots/S01_F092.blend",
+      "sha256": "c5cddf4089f751a5b0c6638aeecf1ba5ff2897845ca980a38502e6a9f7093182",
+      "bytes": 3952310,
+      "locally_rehydrated_and_saved": true
+    },
+    {
+      "file": "pose_snapshots/S02_F445.blend",
+      "sha256": "f6b05d97f8fe65164bc2e9140a3131e8a678ebd6ece87c8e5ad748b629ee551f",
+      "bytes": 6540803,
+      "locally_rehydrated_and_saved": true
+    },
+    {
+      "file": "pose_snapshots/S03_F647.blend",
+      "sha256": "158734ec13525ede387c15cf96b5a0f43e75ab2313175028449b3eb4c50749fd",
+      "bytes": 6823213,
+      "locally_rehydrated_and_saved": true
+    }
+  ],
+  "autoexec_enabled": false,
+  "canonical_panel_note": "Blender 4.3.2 warns about the externally supplied 4.4 MISC panel and blocks its legacy driver with autoexec disabled. The renderer reads the original MISC texture channel directly, and the render continues.",
+  "prior_original_media": "Separate approved silent MP4s remain authoritative; replay encoding can differ."
+}

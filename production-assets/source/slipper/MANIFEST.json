@@ -1,0 +1,447 @@
+{
+  "contains": 88,
+  "bytes_without_manifest": 37196898,
+  "max_piece_bytes": 3952310,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 51,
+      "sha256": "e9eb3374791d08803917cc3a9495d668fbb6a396fc01eaaa609e3d9c7cab161a"
+    },
+    {
+      "path": "LICENSES_AND_CREDITS.md",
+      "bytes": 2510,
+      "sha256": "096cda6a08a034f88ca87147e34192edfc37cbbb0316202da52bdb6a7fa9926e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3408,
+      "sha256": "0a5098593e2a0ceefb45521b8f29aa9bce7ebe02b5f18d9d87117fa71fe97b6a"
+    },
+    {
+      "path": "SMOKE_TEST.json",
+      "bytes": 3786,
+      "sha256": "bdfdfe00a6d623a5f62c895093d2ab903e1a84c08c632a60df100c7c4b6cb03a"
+    },
+    {
+      "path": "assets/special/flip-flops.glb",
+      "bytes": 108644,
+      "sha256": "a2a7e6d59d6aba30ebff334d26b2a3628e05b3661f514af633f342b83d426e6f"
+    },
+    {
+      "path": "assets/special/fonts/DejaVuSerif.ttf",
+      "bytes": 380660,
+      "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7"
+    },
+    {
+      "path": "assets/special/fonts/LICENSE.txt",
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    {
+      "path": "assets/special/juice/juice-carton.glb",
+      "bytes": 668036,
+      "sha256": "e2ad42568cb82693568c45eb34bcd8310e2f643a1038fa504c9403626503c715"
+    },
+    {
+      "path": "assets/special/toothbrush/3toothbrushes.fbx",
+      "bytes": 28156,
+      "sha256": "c22e451586808d8462aff6f5e933bb54f57fc23a16cb0cc27fd31329d4f569fd"
+    },
+    {
+      "path": "assets/special/toothbrush/Gradient.png",
+      "bytes": 17354,
+      "sha256": "3bdbafd2949d845a1830cb699140c28ae1566a3cb843cb27c2827118d608c943"
+    },
+    {
+      "path": "audit/approved_all_role_names.json",
+      "bytes": 22467,
+      "sha256": "c67f37067e4389cdb2d63b75947b7cd973d1ce94b9e73a175217b19a65271299"
+    },
+    {
+      "path": "audit/approved_role_names.json",
+      "bytes": 2946,
+      "sha256": "6fd3e88471cc9540864c9ab8c3bfd6577de434304d97eb813bd63b6a5efb241d"
+    },
+    {
+      "path": "audit/calib_c.json",
+      "bytes": 39147,
+      "sha256": "cafb553ae0384ed8a0aa5d62f09f22682a07b47ef12860ff589421051680fa80"
+    },
+    {
+      "path": "audit/composite_spa_g.py",
+      "bytes": 1441,
+      "sha256": "24a2d40653fef566af56f6484e9c22d110cf0ac2e768e86ae50ebc40b1a73985"
+    },
+    {
+      "path": "audit/fluid_passes.py",
+      "bytes": 1591,
+      "sha256": "86049604a4308dfdd7686e0ebd884aeb88c0bbe12fe56a7532c080f57dfa0e90"
+    },
+    {
+      "path": "audit/palmfit_J_selected.json",
+      "bytes": 651,
+      "sha256": "91257070e92cdffd888328958a72ae1a4ef2f4826f7aa5352022d2d9a1867844"
+    },
+    {
+      "path": "audit/rigid_footplant.py",
+      "bytes": 5360,
+      "sha256": "682f6ee3ac759cad961927f5e258ea53a0116aceb2d15221387c74cfe815c506"
+    },
+    {
+      "path": "audit/sl07_arm_route_cap2.json",
+      "bytes": 1169,
+      "sha256": "b95ebdc823909bbc7b3650db619f62f35d2db1b5f8747fd291d45e9c96aa44e0"
+    },
+    {
+      "path": "audit/sl09_handfit.json",
+      "bytes": 6401,
+      "sha256": "75e9d69081e514d0f5224fd1b86811105d087f35fcca5d42506c8fe15773baed"
+    },
+    {
+      "path": "audit/sl09_toe_fit.json",
+      "bytes": 1481,
+      "sha256": "266adc777e46d4f110b3c66d5a5be2106a759a34a92685a9f3109d83ae316598"
+    },
+    {
+      "path": "audit/sl10_camera_fit.json",
+      "bytes": 16057,
+      "sha256": "5ac78fe1ca0e5a4e2c40c92af679389826bd70131223973a155189b59ef70ea4"
+    },
+    {
+      "path": "audit/sl11_camera_fit_b.json",
+      "bytes": 28347,
+      "sha256": "e7f489d28e6707b44d8d1bb1cb03d57200201f86a1628bfa9601a02d8ce2f7cf"
+    },
+    {
+      "path": "fabric/black_arm.png",
+      "bytes": 137486,
+      "sha256": "62f541653e3939f830d932200b5c9194661964d9becd4c221c965f5b48ddd9a7"
+    },
+    {
+      "path": "fabric/black_legs.png",
+      "bytes": 140540,
+      "sha256": "5d79c6e7ac74562c936c9f9424ba3e07532467e5fdec640b510fe037dffc1e9f"
+    },
+    {
+      "path": "fabric/black_torso.png",
+      "bytes": 156656,
+      "sha256": "741e7b02da4b6f3b106024298b896eaabdfc3379a824c9f479e9e9e33b079406"
+    },
+    {
+      "path": "fabric/brother_arm.png",
+      "bytes": 157341,
+      "sha256": "b23b159613aed6293617d40c799b19c84e01ac1babf896c53def07c7adf0e2dc"
+    },
+    {
+      "path": "fabric/brother_legs.png",
+      "bytes": 260888,
+      "sha256": "2d912281d05b18861631e02753cfb0c681df4e296964cb38d85808017ae905e0"
+    },
+    {
+      "path": "fabric/brother_torso.png",
+      "bytes": 239272,
+      "sha256": "ced7c3488942d941fcd570088176a157e9c9d596f176e2484e55b51e70021496"
+    },
+    {
+      "path": "fabric/mint_arm.png",
+      "bytes": 253945,
+      "sha256": "055e7aa4af0b08dfe29809fa72236cc824192c2e41666a2492a6c456501fe25a"
+    },
+    {
+      "path": "fabric/mint_legs.png",
+      "bytes": 34552,
+      "sha256": "b9f320026ca9d9c43321b23cea9dc20a3b64310dea8e3e769fbd3d744ee4ad4d"
+    },
+    {
+      "path": "fabric/mint_torso.png",
+      "bytes": 301813,
+      "sha256": "622c27b1e2441c118ec2b3720ae851d76a70b884ad77bd7cd8c283afd1865d24"
+    },
+    {
+      "path": "fabric/oak.jpg",
+      "bytes": 379824,
+      "sha256": "a17b8bb1250ad7d18dccdb56a2c30a3196cea47609799b8fa0bc6e4a69fe688a"
+    },
+    {
+      "path": "fabric/red_wood.jpg",
+      "bytes": 392050,
+      "sha256": "9d03ea115cdf6a59ce93f00f1e217531b23aa1f6319a25e29c234becc799a0ee"
+    },
+    {
+      "path": "fabric/sofa_weave_soft.png",
+      "bytes": 293389,
+      "sha256": "3eca289f0f5a3ee873e021d75d0d753e7bcf3f504499ac4d41c422947e151505"
+    },
+    {
+      "path": "fabric/spa_water.png",
+      "bytes": 893439,
+      "sha256": "311ed76369f4b8e34788954c5ee7bffb4135bafd532ccefe8bbdc1018fc5a1cb"
+    },
+    {
+      "path": "hydrate_blend.py",
+      "bytes": 3101,
+      "sha256": "d0718dec7e1a23fbe4d9025249324dddd59b2e503d46ec9129d5734afc29c735"
+    },
+    {
+      "path": "locked/CAST_E/APPROVAL.json",
+      "bytes": 1237,
+      "sha256": "6997f80bcb4234b9a7e27a42f18b26c5a00c1e10252b77b1c8642d86c95a0485"
+    },
+    {
+      "path": "locked/S01.json",
+      "bytes": 496,
+      "sha256": "6f0b7a781d01b7f95407594a653dfa69ee0d6631b8a000aa6c5ef908adadc00b"
+    },
+    {
+      "path": "locked/S02.json",
+      "bytes": 488,
+      "sha256": "93b50bd41402f05600c2e611af097b9d2eca2abb92c8ae3ced1aca84a7ddcfe3"
+    },
+    {
+      "path": "locked/S03.json",
+      "bytes": 490,
+      "sha256": "f4007ad55c6a5d2300a01207a5b6b8fa6785ee2c78c8b526802872500b622316"
+    },
+    {
+      "path": "locked/SL01-RETAKE-R/APPROVAL.json",
+      "bytes": 571,
+      "sha256": "d1fe011dec650566d5776e08b20883add48cb7f22fb9da4228bc81ae26870961"
+    },
+    {
+      "path": "locked/SL01-RETAKE-R/outgoing_93_97.json",
+      "bytes": 51351,
+      "sha256": "f42a50196632d7a1c1eb210f8220e57bba4d6c668c225e83135ab3f321a3aa49"
+    },
+    {
+      "path": "locked/SL02-RETAKE-C/APPROVAL.json",
+      "bytes": 573,
+      "sha256": "15896915954e53c67b88d746a5bdb5926dc00aa774ba79b973d3d4321784f7cc"
+    },
+    {
+      "path": "locked/SL02-RETAKE-C/outgoing_148_152.json",
+      "bytes": 49555,
+      "sha256": "c2c1cfc09573d6939f85deb57fd4b59328c3167211308f10bfea78a03be0f040"
+    },
+    {
+      "path": "locked/SL03-RETAKE-A/APPROVAL.json",
+      "bytes": 574,
+      "sha256": "fc6b843d1427c13bf8be7d321cd0b467953150c8091ca6589fe7cd182b715088"
+    },
+    {
+      "path": "locked/SL03-RETAKE-A/outgoing_205_209.json",
+      "bytes": 50169,
+      "sha256": "12daf4b0f8a030bd4cfa8af1cf10665e54da12bd5e637a6bcf0c48637421c19f"
+    },
+    {
+      "path": "locked/SL04-RETAKE-C/APPROVAL.json",
+      "bytes": 574,
+      "sha256": "aa9b2c1afe6c337056fa5501907c61795347939f7f2b0e1937ed4bec007a9d2a"
+    },
+    {
+      "path": "locked/SL04-RETAKE-C/outgoing_267_271.json",
+      "bytes": 50289,
+      "sha256": "7451acff019b9263adee4fd08648443f7f89d41c366389bb029fb1e6e1b697eb"
+    },
+    {
+      "path": "locked/SL05-RETAKE-I/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "a483d27a857eea804fa739a848042545a9879d0daf14a4894379f9796aed66ef"
+    },
+    {
+      "path": "locked/SL05-RETAKE-I/outgoing_338_342.json",
+      "bytes": 90196,
+      "sha256": "a5ab2b278e45c442956402474e383572ea664cf795c122fa3af130f259d72db9"
+    },
+    {
+      "path": "locked/SL06-RETAKE-D/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "baf59d1dbb3c3aa166673cfb7e156b67471fe146b611db18e24730418a2b1250"
+    },
+    {
+      "path": "locked/SL06-RETAKE-D/outgoing_377_381.json",
+      "bytes": 87079,
+      "sha256": "e1f91990e840c12a145caf1cd5d79aa243de9b8503be14e50dfb13899112db67"
+    },
+    {
+      "path": "locked/SL07-RETAKE-E/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "9ed3418f809702eb01251848fd3557dee8fef2de5ae04e737c0a59bb742dfd6e"
+    },
+    {
+      "path": "locked/SL07-RETAKE-E/outgoing_419_423.json",
+      "bytes": 87934,
+      "sha256": "f138e54e08f206849a16db7c7113f936c0b9af111471147d7a371294982d0d25"
+    },
+    {
+      "path": "locked/SL08-RETAKE-H/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "c20aa834d655ea7e6f8474d95334611e42d75ee1deb23960a7e224420d602192"
+    },
+    {
+      "path": "locked/SL08-RETAKE-H/outgoing_458_462.json",
+      "bytes": 93054,
+      "sha256": "85ef8e9bbab7a34d213ed0911a08f128ac45f420cd94104efb295be0c510a6a4"
+    },
+    {
+      "path": "locked/SL09-RETAKE-H/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "ac56fadc57d266c7d88ffbb092e47507641cceaedf2f91610d15679761fe6799"
+    },
+    {
+      "path": "locked/SL09-RETAKE-H/outgoing_547_551.json",
+      "bytes": 123735,
+      "sha256": "7002c79fa0add3f89a079b75f38607222e948ca112a85223ddf50b1b13d524bd"
+    },
+    {
+      "path": "locked/SL10-RETAKE-F/APPROVAL.json",
+      "bytes": 595,
+      "sha256": "828a0f4314c7fcb00a49db3833d9dfa0c58cb80e449bfa53c0e8901b05c03bf2"
+    },
+    {
+      "path": "locked/SL10-RETAKE-F/outgoing_577_581.json",
+      "bytes": 125968,
+      "sha256": "d20ca44b35d0bf39389f40f880b91df87520b1dfced8cedb416b4d0bfb591367"
+    },
+    {
+      "path": "opening_retake_r.py",
+      "bytes": 14138,
+      "sha256": "ad89bace258550022aba93364d15b380f9154d72039738d2a575763427df5ed4"
+    },
+    {
+      "path": "opening_scene1_supportfix.py",
+      "bytes": 15310,
+      "sha256": "565e1e3fb460c529b1fbb693bebe675af54807669d3f2d07aea6a030d04f1147"
+    },
+    {
+      "path": "opening_v1k.py",
+      "bytes": 22213,
+      "sha256": "2b7a2c57d8e37762463003a153c778941d843ab611404e9b6706cc5d4c5d6618"
+    },
+    {
+      "path": "pose_snapshots/S01_F092.blend",
+      "bytes": 3952310,
+      "sha256": "c5cddf4089f751a5b0c6638aeecf1ba5ff2897845ca980a38502e6a9f7093182"
+    },
+    {
+      "path": "pose_snapshots/S02_F445.blend.json",
+      "bytes": 438,
+      "sha256": "1d606132f47476d936f054cb3600902e16171e2ad80d202b770b1d89bac3a321"
+    },
+    {
+      "path": "pose_snapshots/S02_F445.blend.part00",
+      "bytes": 3900000,
+      "sha256": "5f271743cb8f671bfc378e0ce308eced2b1bd8593a4d1e721e1a61445cdf29e9"
+    },
+    {
+      "path": "pose_snapshots/S02_F445.blend.part01",
+      "bytes": 2640803,
+      "sha256": "bb6f07828c0000770f335cabeb1dff4860b426677c4632505b778adff4d3be6d"
+    },
+    {
+      "path": "pose_snapshots/S03_F647.blend.json",
+      "bytes": 438,
+      "sha256": "8511edb951aaf3876c95bc4b7a14cee43c272178e23c7b83aecebcc46c370a61"
+    },
+    {
+      "path": "pose_snapshots/S03_F647.blend.part00",
+      "bytes": 3900000,
+      "sha256": "863482f1ebc383328fa3c3a1007a135725a12329feec4aa105e73a4a3ca10815"
+    },
+    {
+      "path": "pose_snapshots/S03_F647.blend.part01",
+      "bytes": 2923213,
+      "sha256": "1cb8afa484ed3c59e4cab9e223873c45d0d8affc51f75d602714651eea59323c"
+    },
+    {
+      "path": "render/cast-pack-E/Slipper_Cast_Authoring.blend.part00",
+      "bytes": 3900000,
+      "sha256": "bb5aa6f3287ca61f5e656571bc24c85ba5fe89c19fb5b6a55ecd50e6bec12b13"
+    },
+    {
+      "path": "render/cast-pack-E/Slipper_Cast_Authoring.blend.part01",
+      "bytes": 3900000,
+      "sha256": "edf3ae8b13cbff32e7b6389bbdfb5f4235dfc33ce2984677861107b09d9fa79a"
+    },
+    {
+      "path": "render/cast-pack-E/Slipper_Cast_Authoring.blend.part02",
+      "bytes": 3900000,
+      "sha256": "db702ca8f29331e5cac6d202c0e7415fb335500f34ca15b26c501a3a7c729d96"
+    },
+    {
+      "path": "render/cast-pack-E/Slipper_Cast_Authoring.blend.part03",
+      "bytes": 2194379,
+      "sha256": "e6c7edde3d5b5f86bd502f70386d0bbd1f5a8bfa3c5d1a083e71aae8c19ce8ea"
+    },
+    {
+      "path": "render/cast-pack-E/cast_signature.json",
+      "bytes": 12854,
+      "sha256": "0b4aba9d5118cde8c16c46c0c22dd9820de8b95c25efa5a8ebe9983270be794c"
+    },
+    {
+      "path": "render_scene.py",
+      "bytes": 7268,
+      "sha256": "67cb94e97a2b9d86ee57ef9d8a35d40e64e52e9899d8cc9c31f4c33b8ecee95d"
+    },
+    {
+      "path": "scene03_full.py",
+      "bytes": 12102,
+      "sha256": "7d943ada61c2288e92df009831fcf3c763598a231cb1d996a23afa506e10d9e3"
+    },
+    {
+      "path": "shared_cast.py",
+      "bytes": 8100,
+      "sha256": "9875b573084a6bbb7edb8f44096ebbcf5aab3a19e1f5cd028ccf63a8047a6136"
+    },
+    {
+      "path": "sl02_retake_c.py",
+      "bytes": 9901,
+      "sha256": "e7293cbdd1a95b9eb3806e705e60e7a5140a94b66d5cebfa459ca7d535b95d22"
+    },
+    {
+      "path": "sl03_retake_a.py",
+      "bytes": 6958,
+      "sha256": "7c1218da2efb147d2980a90277c6e47c1ff2ae3ae6185c46907db0c335d45e94"
+    },
+    {
+      "path": "sl04_retake_c.py",
+      "bytes": 8566,
+      "sha256": "4321dc4869ca1484f5a8dda124590f7058f5a5691ed218bf4c47621c1409f45e"
+    },
+    {
+      "path": "sl05_retake_i.py",
+      "bytes": 11765,
+      "sha256": "753ed3189b8109ab032a819c2ba2be55b28d2699e8dd55893413b9b5420b513a"
+    },
+    {
+      "path": "sl06_retake_d.py",
+      "bytes": 5980,
+      "sha256": "4378b840c4a81084708b8e3b445fbc2280aca11d902853ab5903e422db91ec3b"
+    },
+    {
+      "path": "sl07_retake_e.py",
+      "bytes": 5438,
+      "sha256": "d6e1e038d98d495b2dc13657c1d37bf905df8c304f783c4ae20abaeda1eb776e"
+    },
+    {
+      "path": "sl08_retake_h.py",
+      "bytes": 11908,
+      "sha256": "b4d35987c161048d774e73a5cfba407ddcd606eb0748cbb3b0f622b7e6d7e000"
+    },
+    {
+      "path": "sl09_retake_hfinalcheck.py",
+      "bytes": 12355,
+      "sha256": "2250310cac1d7ebbf2ab4032cf0004c5a59433c5d0201df9f5be26abba14226e"
+    },
+    {
+      "path": "sl10_retake_f.py",
+      "bytes": 6934,
+      "sha256": "97029c38a693debe8e0bf5276e05457488b4a4e8c165032214f93dc8068a59ed"
+    },
+    {
+      "path": "sl11_retake_g.py",
+      "bytes": 7806,
+      "sha256": "6813a3b7b9441b7c0125659187dc588679a63329cd2a183cc06f53bdbd1794ad"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "shot": "SL09",
+  "status": "SHOT_INTERNAL_PASS",
+  "source_frame_range": [
+    463,
+    551
+  ],
+  "frame_count": 89,
+  "fps": 60,
+  "actual_sha256": "0fdfa43bd0a07f7bbc95bd77867bd6a1c0ceb3ed2553af608ad15bfa970dd6f2",
+  "same_actor_ids": [
+    "SL.CH.SON",
+    "SL.CH.MOM_REAL",
+    "SL.CH.BROTHER"
+  ],
+  "approved_production_script_sha256": "2250310cac1d7ebbf2ab4032cf0004c5a59433c5d0201df9f5be26abba14226e",
+  "code_sha256": "2250310cac1d7ebbf2ab4032cf0004c5a59433c5d0201df9f5be26abba14226e",
+  "export_note": "Dependency integrity lock for portable replay, not a new footage review."
+}

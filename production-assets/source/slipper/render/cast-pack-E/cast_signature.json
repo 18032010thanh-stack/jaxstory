@@ -1,0 +1,287 @@
+{
+  "verified_models": {
+    "Son": {
+      "actor_id": "SL.CH.SON",
+      "blender_root": "Son",
+      "signature": "50eda493f2102b250ce2bde0858e83175e883fe3cc5e99161e0262a2af098f15",
+      "body_objects": {
+        "Torso": "df90c205b40cb421b6534383dd81575de9aa320290aadd66c77ee99d317a1e43",
+        "Head": "f8db71de55ee5defc468b9efd5cfc7ac5a93cf143ac62e85dfe9362d92e2b1cb",
+        "Left Arm": "aac802f6bdfaacbdcbab126d3f889d0db72a682da47851aa52dd8d7f2b124b3d",
+        "Right Arm": "25d2440ecf63f9399f30b8c7d958c0b1a5c1a1c38f34c52f4f82885aa50b682f",
+        "Left Leg": "98d036bce10aea23f203dcfcf358b306a6c542ab0e4de1aefc8fc26e1a37278f",
+        "Right Leg": "ec07d186c9cc765e4e32c2caa18de98242d178d545fb9572b698f9a1d22623b6"
+      },
+      "scale": [
+        0.9200000166893005,
+        0.9200000166893005,
+        0.9200000166893005
+      ],
+      "face_material": "eac48c.001",
+      "face_asset": "Son Misc 17"
+    },
+    "Mom": {
+      "actor_id": "SL.CH.MOM_REAL",
+      "blender_root": "Mom",
+      "signature": "d5a0f46ab8b4fb8670d727997f8ea4bcf4e33c561741f5c277716627b5afeec4",
+      "body_objects": {
+        "Torso": "79252a58c237c582388ce2eb937b9a828221938b436fcecf0803b4c6aeaa3c1d",
+        "Head": "835266ce569862b9ed6dc2e1cc6c739e9a7a167f39cac1a886b550367b5b2c46",
+        "Left Arm": "4134c50eb14f8227f4fe52861afb4ccdcccd1c33167db7849508e38ede6a3162",
+        "Right Arm": "3855e6b5c17e8ea80829c1070929fa10c5dfa49d0f93e39964297d78f43d126f",
+        "Left Leg": "e16a6ddb0187aa70714ad9ff61707e9561e5b6c8194265a9f4dd834c260834b3",
+        "Right Leg": "c94d23544824d831e36167ad60ac05cea18487181faf5a6173d772f0e85aebf9"
+      },
+      "scale": [
+        0.949999988079071,
+        0.949999988079071,
+        0.949999988079071
+      ],
+      "face_material": "f0d7ab.001",
+      "face_asset": "Mom Misc 59"
+    },
+    "Brother": {
+      "actor_id": "SL.CH.BROTHER",
+      "blender_root": "Brother",
+      "signature": "00c6efc87a6f7d9110b6ab942fb902015913a94294ee48797df92d7b1af82d96",
+      "body_objects": {
+        "Torso": "a80a25a2d67f2a9b734f98c6053d2c822aca1328311b4499489d2eb1b57a5a33",
+        "Head": "ff2f9939f43c59565c12fdfc9d25a4d7f44f97edd81395b840d87af4c3ec30d0",
+        "Left Arm": "563783ffca0b4aaba5c673ab49e3feeef0dd7c77664d1d13672d5d4539f3e5b4",
+        "Right Arm": "57be148eb1abecd38b29ab2177f061d9fa7a9bef27f5efa1e402709b33dcfdf6",
+        "Left Leg": "406bb6dfd5907ecedaa19f016a09bd8b012a9d2ed34fb123ab42b2bbdf83a5b2",
+        "Right Leg": "1ae854c364757e600f3c044d0c0c4ec8d8257bd966e13dda0ccd20ca34203946"
+      },
+      "scale": [
+        0.9200000166893005,
+        0.9200000166893005,
+        0.9200000166893005
+      ],
+      "face_material": "e6bf82.001",
+      "face_asset": "Brother Misc 88"
+    },
+    "Bully": {
+      "actor_id": "SL.CH.BULLY",
+      "blender_root": "Bully",
+      "signature": "de98ca5a09fb6f082ee0ffb83b6d977bb0b4bbf9dcbceb0fb5077acfa186d7d6",
+      "body_objects": {
+        "Torso": "ac186f7e03f8e6da350e3130204d34b5ebae17cf99a568c751cd64a3ef913c84",
+        "Head": "ddc9bf8c0628257b21a0c1838c446f6e67e4e812742f22eb232bd42469d717e6",
+        "Left Arm": "a4ecd61d82dda0d0bc4c5c0c0591627d07804db972f711bc65928fb7debe2df7",
+        "Right Arm": "aed5b46cc0149f0db98e734a9bee8cfe784934a463df1ce56a9b1631ba8c733f",
+        "Left Leg": "aa9a9094f319f1b1a045e842ce583b3941cb07558a63b1163598bf8cd2977651",
+        "Right Leg": "1327b862b5c3e0d00611b0c301cff24f84600ed1a55d82073a013380316ec84b"
+      },
+      "scale": [
+        0.9300000071525574,
+        0.9300000071525574,
+        0.9300000071525574
+      ],
+      "face_material": "d8a974.001",
+      "face_asset": "Bully Misc 121"
+    },
+    "Principal": {
+      "actor_id": "SL.CH.PRINCIPAL",
+      "blender_root": "Principal",
+      "signature": "40f5ca1a30e8d43c5cd9ca804bf3b18eec897bf1bd3b8825348df89a109a3988",
+      "body_objects": {
+        "Torso": "22eb6957e587786289746fe48b1fd23816c92d204b2c80942abcac2922230749",
+        "Head": "b33e93f0554714ea0f5486dd6489996ea7430c3139a25a6f9d6712afdb93d111",
+        "Left Arm": "3852a4c1bae11cef3a7465fac9f5448c999d64743cf46d0701164b910fcedd8b",
+        "Right Arm": "abbabacc0860485117e3addc7d677e6e674b260835481b194b6db4062f19f09c",
+        "Left Leg": "d357c03d4c5db5a414caf7c8565e10917965f81c4d30146613047d92377e23de",
+        "Right Leg": "9b66b7b4688f1573f4d1fba9105601eae5ff915cdb500bcd7ac449e15d57968d"
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "face_material": "e1c8a2.001",
+      "face_asset": "Principal Misc 17"
+    },
+    "Student Red": {
+      "actor_id": "SL.CH.STUDENT_RED",
+      "blender_root": "Student Red",
+      "signature": "9f274881a622dde826e4ef93b7fca335a1a93073ae58613f169b4f6eba830e8d",
+      "body_objects": {
+        "Torso": "f5518782023eee1be7f5d18e173e36eccc718fefab0fb8c6463ca8643949d552",
+        "Head": "1f5014d4674238f09334450af536a333242caf3e371ed6b28cafa0dde237901c",
+        "Left Arm": "515649e7147de9ba9f717b932a6d6b12799f978a6770c06ee38d5598c0355f69",
+        "Right Arm": "74448769c85f8496f7a43a9943fe0c0e312b2079c08a02d57ccca6459a745c12",
+        "Left Leg": "b86b3cbdc4330703f3e01c10e97f0abcdfac6976ba9a4844401849883102e4f5",
+        "Right Leg": "facce4cbef3ba4c4f2b2b86d1f101dca8e00b93b4080f2abc45be6714c81e098"
+      },
+      "scale": [
+        0.8899999856948853,
+        0.8899999856948853,
+        0.8899999856948853
+      ],
+      "face_material": "a76740.001",
+      "face_asset": "Student Red Misc 102"
+    },
+    "Student Gray": {
+      "actor_id": "SL.CH.STUDENT_GRAY",
+      "blender_root": "Student Gray",
+      "signature": "9f50047c305b2d0348b54d8643628afeeeefaa38aca6b7f035e04a2725729099",
+      "body_objects": {
+        "Torso": "7a1b3cc7412f43f84095b7ff0ca0c0582d22b3e029a881c02a1a3ef2b53bee96",
+        "Head": "a642e7fedecd5677d3e2ecc8f3b5f1731e84a2bc9f9a313477a00ec7a27c911e",
+        "Left Arm": "4dc69894ec0be78ca8be19603efc826fa76e0ceb3b05d96d77b71ee0d7230f54",
+        "Right Arm": "485cfe0ff9040499d1d3a15c1ac1cbf589c3a1785f20d764a1f5c09bbad9562b",
+        "Left Leg": "97fe41fd66cb758ae822e93ff4086d3e6fb1506146ded2562e1d83457210d18a",
+        "Right Leg": "9346096c3dde071163b9df0f88d4ed060bbdeeb23389b921c558a7ffacc1c95f"
+      },
+      "scale": [
+        0.8999999761581421,
+        0.8999999761581421,
+        0.8999999761581421
+      ],
+      "face_material": "d6a87b.001",
+      "face_asset": "Student Gray Misc 137"
+    },
+    "Student Blond": {
+      "actor_id": "SL.CH.STUDENT_BLOND",
+      "blender_root": "Student Blond",
+      "signature": "030b602ae8263220189603aa18ff53d5aa418a20f7d5a3cc1cb46259cdd7b583",
+      "body_objects": {
+        "Torso": "52ab8fe20bb5cfedb7e9042f736e448ecf269dcb770802f63c015401cefb6d1d",
+        "Head": "c973dc6b52c4d307b0ba53e9df08bf51828f69bef9edf78e1b7510acf2533d35",
+        "Left Arm": "425a6e469c2b379845e13556aba088e4d2c6fc959c019e66f71190cd6e8f7c12",
+        "Right Arm": "495819cf6bdfd777c59819635482057d8404d662549fdc2bdba1c8cd1b5a69f9",
+        "Left Leg": "419dd56d5a5aceeecb5c4d709e6569fce8b6e90be79b06fcebe1383f2f00b2b6",
+        "Right Leg": "3860af3ac79ad36723ce677c6e164e76d7b51b0d070fa485c53c0d65ebd60379"
+      },
+      "scale": [
+        0.8999999761581421,
+        0.8999999761581421,
+        0.8999999761581421
+      ],
+      "face_material": "e4bf8b.001",
+      "face_asset": "Student Blond Misc 118"
+    },
+    "Student White": {
+      "actor_id": "SL.CH.STUDENT_WHITE",
+      "blender_root": "Student White",
+      "signature": "440b0a39bff1ab7e69a5f12c719a3a856c0243ab6a78cb0298ec50eeaf93a289",
+      "body_objects": {
+        "Torso": "31b36877e89cd5e86f156650b8629a26608b828722ad8822e9f56d1875736f0b",
+        "Head": "4d25145319b56a8ee4b27a0a8c81566b7734b94229f700d98e3363095dfe34f6",
+        "Left Arm": "b2569547db4203d0c223cc035b73e8480eb4d51172ee48324511add1c449cdf5",
+        "Right Arm": "74a3032f7870426e4c4ec9b31efa608051e7bc6b9135471877e335468c4e18ef",
+        "Left Leg": "7ada87d855d2746e7378a1b10b5f67d711ca628f809e54ba697371c974aa7a59",
+        "Right Leg": "4acb55f04d97e847acd7e00f4e1522628f306e29a0dbfde26b0c0ddddd5d390f"
+      },
+      "scale": [
+        0.8899999856948853,
+        0.8899999856948853,
+        0.8899999856948853
+      ],
+      "face_material": "e8bf97.001",
+      "face_asset": "Student White Misc 98"
+    },
+    "Robber A": {
+      "actor_id": "SL.CH.ROBBER_A",
+      "blender_root": "Robber A",
+      "signature": "8b0658f25f450f791a22afa6b3b8ba84b12f46caeb91ef6ec2df001249c68a8b",
+      "body_objects": {
+        "Torso": "1e87a50fe65d0a2c5ce339c28c46fb17daa42b5cf4b911a52292dd312648a2c7",
+        "Head": "78f3e160c562ce8f7636df26064f797c0dff64d2cf00a5480bfc0b7b4d026b82",
+        "Left Arm": "72881161bcebede3d20e709f0cca947d69428c87c87a1015453b2bf90dde156c",
+        "Right Arm": "90ea1262595ae94248ae92766e0ece3dfb5452547f2ec3744295dbb4cde2a861",
+        "Left Leg": "8dbf59e4a27bc47cf276d6d48802ff49f2a6ea5a9ea51d8260984ecf625d1e86",
+        "Right Leg": "83ef1fbd2b60eec975b646496fe33a04f45d7fd53bb9b2aca3c139b1dde2b5ea"
+      },
+      "scale": [
+        0.9800000190734863,
+        0.9800000190734863,
+        0.9800000190734863
+      ],
+      "face_material": "d7924f.001",
+      "face_asset": "Robber A Misc 112"
+    },
+    "Robber B": {
+      "actor_id": "SL.CH.ROBBER_B",
+      "blender_root": "Robber B",
+      "signature": "35624bbd0df2d8baf3712c3cb306d4612b51f9ccb253ba1a96bae76f09cc2a69",
+      "body_objects": {
+        "Torso": "f937f3539e24092e82b3aace92ca60984e3d5121df96bb86c23f7f6c382ff9cb",
+        "Head": "bc39480f2b2a22bfa9c0be765987f33dbe23e44ad817ce6e276a452bdb0e6cbb",
+        "Left Arm": "ed88fd47084205eddae1e2b38acd18b9f46f548e0cefddba614fec2f96a019ec",
+        "Right Arm": "ded421269525d038b4957c5b65e037809cbf0671717d0a0069ddf8a12f198dcd",
+        "Left Leg": "d7cabbfb025e3e421d031333d9999385e2e4368b0fe36c970e0c20a7de9854ef",
+        "Right Leg": "b308a81a137f7459ab1a7e3c2e2c36b56a537efc437ec9ed962aeac25855bdf5"
+      },
+      "scale": [
+        0.9800000190734863,
+        0.9800000190734863,
+        0.9800000190734863
+      ],
+      "face_material": "e7ab68.001",
+      "face_asset": "Robber B Misc 24"
+    },
+    "Officer": {
+      "actor_id": "SL.CH.OFFICER",
+      "blender_root": "Officer",
+      "signature": "455055ba589916c2b80cb0c327ca2bdd6052e35e9d1d3aa9703bd04e711a95f9",
+      "body_objects": {
+        "Torso": "41458ff7324f23410eec943a7e938be03b1948cbe903125321cdfd7b70ca5945",
+        "Head": "7f7ba21d4f14221bb8198c95820ccf6a9b7221a3a4e00d68ea116cec5e7547fe",
+        "Left Arm": "19b5e3243133dffb2ffd785372ab2ed545e9b450dc362ffe1b39a3e7b0ddc2fb",
+        "Right Arm": "6bda0376be2f42066581a2d903583cbc65fc5885643ec9659b5981c15bad98d7",
+        "Left Leg": "109fc721bcf64e9dc7edb4a58afb8c652f9755f51b09d1f58a1120ea2a6ec0a2",
+        "Right Leg": "92fd51a0acd8ba8888d2a0b0e4df1db4cfebedb7cbe30007bb03ecda8bacabd4"
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "face_material": "e4bd82.001",
+      "face_asset": "Officer Misc 59"
+    },
+    "Dad": {
+      "actor_id": "SL.CH.DAD_TANK",
+      "blender_root": "DAD | R6",
+      "signature": "5b1f2055bacfd8128b725e858363a4efaaf0c89bb7032d226ee884ce73771a4a",
+      "original_mesh_part_signature": {
+        "Dad | charcoal stringer": "67c709e2a05e49ab70a518e0c9ac40e74d86d7ab95761fb018d87a8f0aa29f9b",
+        "Left Arm | sculpt": "0bd9f6683b9ed5104d6d45960f3307ab808e1320476817416b8388d3e789c768",
+        "Left Hand | sculpt": "099eafe3803a7aa8583e0df29e69dc9ba7907d9eea44abfec76e4dcc3c6ead29",
+        "Left Leg | sculpt": "6941e2593982602cd31b194374dea6f4b3bd42b898e55d3b17663f2d9cfa74a8",
+        "Pal Hair | 63690008": "269673e850aa9738ab6ac65f33db4c630483b1658f7877d927282fa972ff3631",
+        "R6 | Head": "856f48f3fd7d8ea8d324147187cb05d2374723746df6c49c376b5ac518026717",
+        "Right Arm | sculpt": "2e00622949272f6ec3058a0eddacb594d7e45fb7e11d5485f07285d5f965a271",
+        "Right Hand | sculpt": "59e5e03b3c567a690c53984fa57f02b1cdc52c8fe21a6d388b624cb5f7982173",
+        "Right Leg | sculpt": "2d2cf7a547ff9ad23dafdb47b8e01c967cf136e890a6491a41419ecb0baeb638",
+        "Torso | sculpt": "71f9f2d7c300a51220ba83769397fabd8242410407c4cf6eeb508e5a13da291f"
+      },
+      "original_rig_rest_signature": "b2cd3f53a14ead89c6d7efb5fbc8bfbcef7ef7b7260e03a6f99e4199aec8a4bc",
+      "scale": [
+        1.3899999856948853,
+        1.3899999856948853,
+        1.3899999856948853
+      ],
+      "face_asset": "Dad Misc 5"
+    }
+  },
+  "review_status": "pending independent and owner visual review",
+  "built_variant_ids": [
+    "SON",
+    "MOM_REAL",
+    "BROTHER",
+    "BULLY",
+    "PRINCIPAL",
+    "STUDENT_RED",
+    "STUDENT_GRAY",
+    "STUDENT_BLOND",
+    "STUDENT_WHITE",
+    "ROBBER_A",
+    "ROBBER_B",
+    "OFFICER",
+    "DAD_TANK",
+    "SON_MOM",
+    "MOM_SUNGLASSES"
+  ],
+  "Dad_original_rest_preserved": true
+}
