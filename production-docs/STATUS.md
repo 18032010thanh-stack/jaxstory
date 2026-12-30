@@ -1,9 +1,9 @@
-# Work status (2026-12-30, 19:06 ICT)
+# Work status (2026-12-30, 19:08 ICT)
 Only complete narrative scene gates are reported as passes. No full V1 episode, audio perception check or V2 is yet complete.
 
 | Team | Video | Source frames @60 | Internal full-scene status | Next / corrections |
 | --- | --- | ---: | --- | --- |
-| Agent 1 | Teacher | 2359 | Scene 1 R3 (240 frames) reopened for VFX/rope/light; Scene 2 R8 (160 frames) independently passed picture/physical QA | R4 exterior genuine animated flame rendering; verify S1→S2 seam; prepare scene 3. |
+| Agent 1 | Teacher | 2359 | Scenes 1–2 (400 frames) independently passed picture and physical QA, R4 animated fire and cord correction and R4→R8 seam verified | Scene 3 complete render in QA. |
 | Agent 2 | Slipper | 2759 | Scenes 1–4 (1283 frames) independently passed picture QA | Scene 4 O corrected eye visibility, draped shirt, phone lowering and impact recoil; scene 5 in production. |
 | Agent 3 | Pick Dad | 2268 | Scenes 1–4 (1180 frames) independently passed picture QA with E4/Son wardrobe refinement | Scene 4 H2 repaired actual loaded stock joint rotation mode and true grounded gait; scene 5 in production. |
 | Agent 4 | independent QA | n/a | Reviews entire scene, physical/support, visual and narrative checks | Voice old defect diagnosis only, no new Voice production assigned. |

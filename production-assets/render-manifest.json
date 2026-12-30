@@ -50,7 +50,12 @@
       "sha": "3a7f90b466d1d171317e2864796dd0dfa85da88e",
       "sha256": "64805ae19adee04d37f43491445fdc4028e729ce50e94cdd12fec6129220e5ed",
       "bytes": 2756547
+    },
+    "renders/teacher/scene01-R4-silent.mp4": {
+      "sha": "53c09dfd4d0d002041056fda9bf41bd6cd0c2644",
+      "sha256": "5946edf64e80cb6f0abf4626569c8c94fc4b58cee0c3ce8c340402f99d514f55",
+      "bytes": 3078044
     }
   },
-  "notes": "Teacher R3 reopened baseline, S2 R8 internal pass with revised S1 seam pending; Slipper and Pick Dad scenes 1–4 independently passed picture/physical QA. Not owner/episode/audio/final."
+  "notes": "Teacher R3 superseded baseline, R4 current and S2 R8 independently passed with seam verified; Slipper and Pick Dad scenes 1–4 independently passed picture/physical QA. Not owner/episode/audio/final."
 }
