@@ -6,11 +6,11 @@ This is a scene-level **internal visual/physical QA** record, not an owner accep
 |---|---|---:|---:|---|---|
 | Teacher | 1 | 0–239 | 4.000 s | R4 | PASS: owner-directed naturally shaded character lighting, true animated procedural 3D effect, clearly wrapped physical cord with no stock-body penetration; earlier empty palm, school framing, seated and standing support preserved. |
 | Teacher | 2 | 240–399 | 2.667 s | R8 | PASS: school announcement, true console switch turns the PA off while wearable mic stays on, original actor/face, actual sole and desk support, clean replay. Corrected Scene 1 to Scene 2 hard-cut joint verified. |
-| Teacher | 3 | 400–577 | 2.967 s | R7 | PASS: bathroom singing with same active wearable mic, original decorative effect and public PA/class reaction, corrected actual support for all 12 seated pupils, no pose changes, clean replay and Scene 2 hard-cut joint. |
+| Teacher | 3 | 400–577 | 2.967 s | R7 | REOPENED for owner-directed bathroom visual/source-camera fit. Prior complete narrative, original actor/held roll/mic, corrected 12 seated supports, clean replay and Scene 2 joint internally passed. Preserve baseline. |
 | Slipper | 1 | 0–271 | 4.533 s | Corrected B | PASS: alternate planted gait, discovery, pickup and transformation. |
 | Slipper | 2 | 272–462 | 3.183 s | Coherent scene | PASS: failed handoff, grounded recoil, Mom and spa payoff. |
 | Slipper | 3 | 463–809 | 5.783 s | E | PASS: scolding, unopened brush, unique flying shoe, hit/rebound/catch, optical clearance and clean replay. |
-| Slipper | 4 | 810–1282 | 7.883 s | O | PASS: clear mocking eyes, physical untucked hem, readable incoming call and single continuing phone carry, grounded supports, three true desk ricochets, source-timed impact recoil and same fitted cap detachment. |
+| Slipper | 4 | 810–1282 | 7.883 s | O | REOPENED for owner-directed acting stiffness in opening laugh/mock. Prior eyes, untucked hem, call/carry, grounded support, three true desk ricochets and pain/cap reaction internally passed; preserve unaffected state. |
 | Slipper | 5 | 1283–1602 | 5.333 s | source-planned / next scene | OPEN: scene-level build not yet independently passed. |
 | Pick Dad | 1 | 0–226 | 3.783 s | E4 + Son cosmetic refinement | PASS: invitation/reaction/audition setup, actual stationary support, corrected chair and gavel, source-linked cast appearance. |
 | Pick Dad | 2 | 227–461 | 3.917 s | E4 + Son cosmetic refinement | PASS: planted first audition, clock contradiction, physical gavel/rejection and fall, source-linked outfit. |
