@@ -1,11 +1,11 @@
-# Work status (2026-12-30, 21:08 ICT)
+# Work status (2026-12-30, 21:18 ICT)
 Only complete narrative scene gates are reported as passes. No full V1 episode, audio perception check or V2 is yet complete.
 
 | Team | Video | Source frames @60 | Internal full-scene status | Next / corrections |
 | --- | --- | ---: | --- | --- |
 | Agent 1 | Teacher | 2359 | Scenes 1–7 (1518 frames) independently passed; S7 R4 office/flashback/cup and original animated coffee VFX pass | Scene 8 source planned and in production. |
 | Agent 2 | Slipper | 2759 | Scenes 1–5 (1603 frames) independently passed including S4 Q and S5 I acting/chase corrections | Scene 6 source causal map complete and production started. |
-| Agent 3 | Pick Dad | 2268 | Scenes 1–5 (1487 frames) independently passed picture QA with E4/Son wardrobe refinement and H4b actual S5 | Scene 6 source identifies SON in fantasy red kit, separate AP5 cyan coach; build same original SON rig and explicit plot wardrobe, no new character. |
+| Agent 3 | Pick Dad | 2268 | Scenes 1–6 (1790 frames) independently passed; S6 confirmed original SON in fantasy red kit and separate AP5 coach, corrected source acting/camera | Final scene 7 in production. |
 | Agent 4 | independent QA | n/a | Reviews entire scene, physical/support, visual and narrative checks | Voice old defect diagnosis only, no new Voice production assigned. |
 
 ## Latest owner decisions

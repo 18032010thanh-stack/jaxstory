@@ -12,3 +12,7 @@ Credit creator, source, license and modification for CC BY assets in final publi
 
 ## Canonical assets and redistribution caveat
 Pinned Town Story Engine donor includes an MIT license file. The original RbxFacePanelRig_v0.1_MrXen0.zip is owner-provided in the pinned face handoff. Its exporter code has a GPL-3.0 license, but the handoff explicitly explains that this **does not establish an independent license for the Misc facial textures**. Do not claim public redistribution permission from the exporter license. Native packages/rendered work that include those genuine user-provided textures belong only in owner-authorized project access until the relevant texture rights/audience are established. The source reference footage and music are not redistributed.
+
+
+## S06 specialty football
+- Mint, [Classic Soccer Ball](https://mint.gg/free-3d-models/classic-soccer-ball), CC0 1.0 Universal, public official no-account GLB; 1,461,728 bytes, SHA-256 `c3b98ceb397772fac8a8ad66a6f7bded7bb45d0160d2b6fd3fcee41dffda7622`, one actual mesh/material, three embedded images, published 19,732 triangles. True 3D shell and black/white panels, source-proportional uniform prop scale and measured actual ground ray. No imported field, goal, trees, scenery, actor or furniture. Own authored grass texture, skyline, field/circle/goal/net and nonbranded source-linked kit.

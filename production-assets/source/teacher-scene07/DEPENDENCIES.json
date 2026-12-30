@@ -1,0 +1,45 @@
+{
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "prior_hall_base": {
+    "repo_manifest_path": "production-assets/source/teacher-scene05/TRANSPORT.json",
+    "manifest_sha256": "e35d23bf117e28d75812268c66eeab64288910af5fe854ea0daf67d265a1381a",
+    "group": "scene05",
+    "native_member": {
+      "path": "native/S05_Paper_1102.blend",
+      "bytes": 9137108,
+      "sha256": "118d10217201a90ce6ff8ca6994a8f321a6fd6c8003af51319888e6bde65169c"
+    },
+    "role": "Approved original S05 R5 landing F1102, identical nine landed pages and original phone mount; required for S07 current physical continuity audit."
+  },
+  "native_frame_scope": [
+    1243,
+    1517
+  ],
+  "native_parts": {
+    "Hall": [
+      1243,
+      1305
+    ],
+    "Office": [
+      1306,
+      1517
+    ],
+    "Office_memory": [
+      1355,
+      1441
+    ]
+  },
+  "pinned_original_stock_donor": {
+    "repo_relative_path": "assets/cast/jax/avatar.json",
+    "sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf"
+  },
+  "approved_saved_preflights": [
+    "native/S07_Hall_Stage_First.blend",
+    "native/S07_Office_Stage_First.blend"
+  ],
+  "original_wood": {
+    "path": "replay/teacher/scene07_work/art/original_warm_walnut_r2.png",
+    "sha256": "322b30b1c081a49ca4b512ba2e9a3c14f380da3a7c46d9f144ff3d9173d621d5",
+    "provenance": "Original authored deterministic procedural walnut. No source photographs."
+  }
+}
