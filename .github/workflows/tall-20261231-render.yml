@@ -1,0 +1,70 @@
+name: Tall — opening-scene Blender review
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/review-sequence.txt', '.github/workflows/tall-20261231-render.yml']
+permissions:
+  contents: read
+jobs:
+  picture:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [1, 2]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      EP_THREADS: '4'
+      EP_VER: ${{ matrix.variant }}
+      EP_SEG: A
+      EP_PERCENT: '25'
+      EP_ENGINE: BLENDER_EEVEE_NEXT
+      EP_SAMPLES: '2'
+      EP_STEP: '2'
+      EP_LOCK: none
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Standard Blender 4.3.2, Mesa and encoder
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/bl.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  /tmp/bl.tar.xz' | sha256sum -c -
+          tar xf /tmp/bl.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 python3-pil ffmpeg zstd xvfb xauth
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          echo "EP_OUTPUT=$RUNNER_TEMP/original-image-review" >> "$GITHUB_ENV"
+      - name: Verify independently pinned project inputs and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$EP_ROOT/ci/materialize.py"
+          blender -b -t 4 --disable-autoexec --python-exit-code 1 -P "$EP_ROOT/code/episode.py"
+      - name: Reopen and render original silent motion review
+        shell: bash
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b -t 4 --disable-autoexec "$EP_ROOT/native/TALL_A_V${EP_VER}.blend" --python-exit-code 1 -P "$EP_ROOT/code/motion_review.py"
+          mkdir -p "$RUNNER_TEMP/deliver"
+          ffmpeg -hide_banner -loglevel error -framerate 30 -i "$EP_OUTPUT/%05d.png" -c:v libx264 -threads 4 -pix_fmt yuv420p -crf 16 -movflags +faststart "$RUNNER_TEMP/deliver/TALL_A_V${EP_VER}_REVIEW_30.mp4"
+          cp "$EP_OUTPUT/hashes.json" "$RUNNER_TEMP/deliver/frames.json"
+          cd "$RUNNER_TEMP/deliver"
+          sha256sum *.mp4 > review.sha256
+          ffprobe -v error -show_entries stream=width,height,avg_frame_rate,nb_frames,duration -of json *.mp4 > clock.json
+      - name: Original rendered review only, not source or native intermediates
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-A-V${{ matrix.variant }}-scene-motion-review
+          path: ${{ runner.temp }}/deliver/
+          if-no-files-found: error
+          retention-days: 3
