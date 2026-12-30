@@ -27,9 +27,9 @@ def dancer(f,i):
     high=pulse(g,115,137,281,295)
     echo=pulse(g,295,310,314,327)*i
     teeter=pulse(g,231,245,278,294)*sin(.53*g)
-    a=(1-v-high-echo)*29*wave+v*62+high*(102-68*i+teeter*5)+echo*94
+    a=(1-v-high-echo)*29*wave+v*62+high*(83-49*i+teeter*5)+echo*94
     side=(1-i)*t(g,30,49)
-    yaw=-21-27*side+50*i+6*wave-15*echo
+    yaw=-21-31*side+50*i+6*wave-16*high*(1-i)+20*echo
     x,z=(2.79,2.36) if not i else (.03,-2.44)
     root=T(x,3.025,z)@Y(yaw)
     lean=Z(s*(6*wave+8*teeter+5*high))@X(-high*9+8*sin(pi*u(g,290,304)))
@@ -43,7 +43,13 @@ def dancer(f,i):
 def stage(f):
     backdrop('S08')
     for side in (-1,1):box(T(17*side,7,0),.25,18,36,'432140')
+    box(T(0,13,1),36,.17,27,'24253d','',0,False)
     label(T(0,7.5,-5.45),'FREEZE DANCE',12.8,1.83,'191735','ffce5d')
+    # Show the freeze over the player. Let the audience see it before the next kick.
+    pause=pulse(f,64,68,85,89)+pulse(f,137,141,277,281)
+    if pause>.03:
+        for s in (-1,1):
+            lit(T(2.79+s*.24*pause,6.13,2.76),.30*pause,.91*pause,.06,'ffdf50')
     j,feet,swing=host(f)
     laugh=t(f,269,283)
     lift=brow(f)
@@ -61,15 +67,16 @@ def stage(f):
         laugh=t(f,269+11*(1-i),295+10*(1-i))
         e=face(-look+2*i*pulse(f,228,234,242,251),.53*stop,.74-.6*stop+.23*laugh,
                blink(f,17+8*i,82+i*3,111+i*4,250+6*i,295+i*10),stop*(1-i),.6*(1-stop)+.4*laugh)
+        clear=(1-i)*(pulse(f,51,63,86,101)+pulse(f,120,136,281,297))
         student(w,m,e,turn=(-23+7*sin(k*.19))*look-54*i*t(f,241,254)+18*i*t(f,295,315),
                 nod=7*move+14*pulse(f,232,240,244,253),roll=7*move-6*wobble,feet=steps,leg=leg,
-                bends={0:(34+49*move,32+24*move,29+17*move+10*wobble),
-                       1:(31-55*move,37-18*move,27-18*move-13*wobble)})
+                bends={0:(34+49*move+88*clear,32+24*move+15*clear,29+17*move+10*wobble+23*clear),
+                       1:(31-55*move-65*clear,37-18*move,27-18*move-13*wobble+32*clear)})
     if f<51:
         q=t(f,0,55)
         lens(camera,(-.44+.52*q,3.8,.59+1.27*q),13.48-2.2*q,-14+19*q,11-5*q,4-6*q)
     elif f<65:
-        lens(camera,(-2.78,4.57,2.41),3.08-.91*t(f,51,65),64+9*u(f,51,65),-2,-6*lift)
+        lens(camera,(-2.78,4.57,2.41),2.72-.62*t(f,51,65),57+10*u(f,51,65),-2,-6*lift)
     elif f<105:
         q=u(f,65,105)
         lens(camera,(.06,3.08,2.31),10.99-.7*sin(pi*q),-6+13*q,4+5*q,-3+4*q)
@@ -81,11 +88,16 @@ def stage(f):
     elif f<149:
         lens(camera,(.02,3.15,2.34),10.7-.5*u(f,137,149),-4-5*u(f,137,149),5)
         hoop(T(-2.78,.26,2.41)@X(90),.6+.56*(f-137),.16,"fff5b0")
+    elif 231<=f<241:
+        lens(camera,(1.65,1.09,2.71),4.69+.63*u(f,231,241),-2,5,3)
     elif f<257:
         q=u(f,231,257)
         lens(camera,(.19,3,2.34),10.52-.43*q,-7+17*q,6+5*q,-3+5*q)
-    elif f<276:
-        lens(camera,(-2.78,4.41,2.41),2.46+.48*t(f,257,276),51+5*u(f,257,276),2,-4)
+    elif f<283:
+        lens(camera,(-2.78,4.41,2.41),2.46+.48*t(f,257,276),51+5*u(f,257,283),2,-4)
+    elif 305<=f<322:
+        q=t(f,305,322)
+        lens(camera,(.04,3.15,-2.44),6.52-.72*q,2+9*q,8-6*q,5-9*q,.82)
     else:
         q=t(f,276,330)
         lens(camera,(0,3.17,1.63),10.57+1.7*q,7-18*q,6+8*q,-2+4*q)
