@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene05": {
+      "archive": {
+        "bytes": 17272799,
+        "sha256": "4a520b89aa3382880ab4cc75b501c2e55c0b029a551ab2edef58f6f0e7cc7f5d"
+      },
+      "files": [
+        {
+          "path": "native/S05_H4b.blend",
+          "bytes": 103057652,
+          "sha256": "29dfdec62a35be50fc4225661f4beccef6bde604d6eb6b3e2d1a5db519c52c52"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene05/scene05.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "1d25fcd92b6c95a1f4a786597fe38173404f888484be1323881cd81a6382690c"
+        },
+        {
+          "path": "parts/scene05/scene05.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "fea9678c14cef8b1a0eb22d32bc0d0f2c59708273b41d5a381da333da7cc235e"
+        },
+        {
+          "path": "parts/scene05/scene05.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "8db711d482253847220fa0365dfed8f3e05ecc879133b26a05cca68fe869600f"
+        },
+        {
+          "path": "parts/scene05/scene05.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "a99866ad51b190aead5e0e72a3a16a2ec4dd60a1cc679ee5b5d4cef12a3d36ac"
+        },
+        {
+          "path": "parts/scene05/scene05.tar.zst.part05",
+          "bytes": 495583,
+          "sha256": "63416a100469d44e387f7dba2b49442ef00542f58c6c2a18b834a43f58837f09"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/pick-dad/scene05-H4b-silent.mp4",
+      "bytes": 2254274,
+      "sha256": "ae8fdf04b90575104d10602739f7bf0c955c0bcf7b5c3ba0c2e52f7bd257387c"
+    }
+  ]
+}
