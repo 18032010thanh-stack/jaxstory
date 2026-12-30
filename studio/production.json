@@ -3825,6 +3825,37 @@
           "step": "prepare",
           "previous": "571c1af9567f1c87c87e39b2bf5cc6202ffd0d05f0a11a911010740419d204fe",
           "seal": "7f0a2c410c8c8dfa1996062122718885fff71f58261bb64f268e1d3947760ab1"
+        },
+        {
+          "picture": "0925b17cc27290a3001eb74fc8b05885323dcd556c7df8a6145538eb11cb6974",
+          "runs": [
+            52729528468
+          ],
+          "shots": [
+            "court",
+            "flip",
+            "king",
+            "loading",
+            "mark",
+            "portal",
+            "retreat",
+            "salute",
+            "tap",
+            "total",
+            "turn",
+            "wide"
+          ],
+          "notes": "BUG_040 The unobstructed left palm meets the classroom floor after the green shoulder push. BUG_049 Ziggy turns the green Grade 6 marker to a red Grade 1 as Jax loses his entrance. BUG_050 Theo flips it back and raises an arm. Jax nods and turns for the doorway as Theo follows him. BUG_046 Theo's hand crosses the button edge at 279 and clears the green state. BUG_048 The two troublemakers now stand guard as the ranks bow around the red runner. BUG_053 The palm holds through landing, the crown follows the head and sleeves retain length through the salute. BUG_054 Head leads shoulders on the walking turn, alternating legs carry Jax toward the gate. BUG_055 The reverse clears the flanking guards and reveals the bow in depth. The amber portrait preserves the crown silhouette and the last crane opens the full aisle.\nRechecked the persistent sign through the salute, left camera clearance during the turn and the uninterrupted star field behind the bow.",
+          "acting": {
+            "samples": 106,
+            "turn": 101.0,
+            "camera_arc": 20.97,
+            "mutual": 12,
+            "max_error": 2e-07
+          },
+          "step": "preview",
+          "previous": "d1a7e5c78ed84498f0df1d5833014774446932d6c850c5cc675081ac364e4845",
+          "seal": "03cfa0227bd907692a62484164b6cb0ee06fc0f807a18c23bab32707b0512ef4"
         }
       ],
       "performance": 1,
