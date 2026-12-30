@@ -1,0 +1,265 @@
+{
+  "episode": "ep10v3",
+  "format": "school_pov",
+  "premise": "During freeze dance, Jax discovers that raising his eyebrow can stop a dancer mid-kick. In his imagination even the planet stops. He cannot keep a straight face long enough to hold the pose.",
+  "shots": [
+    {
+      "name": "groove",
+      "duration_frames": 51,
+      "action": "Jax steps up to the dancing pair. Ziggy looks at the game host as he winds up for a kick.",
+      "camera": "Follow Jax from the wing into the three shot.",
+      "sound": "Footwork and a shoe scuff",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_set_s08"
+      ],
+      "set": "stage",
+      "contacts": [
+        0,
+        4,
+        10,
+        15,
+        20,
+        26,
+        33,
+        39,
+        44,
+        48
+      ],
+      "beat": "hook"
+    },
+    {
+      "name": "test",
+      "duration_frames": 54,
+      "action": "Jax arches a brow. Ziggy stops on one leg and checks Jax. Jax relaxes it and Ziggy starts up again.",
+      "camera": "Two shot then brow and foot with matched eyelines.",
+      "sound": "Sharp stop, hush, release and returning beat",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_set_s08"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        6,
+        10,
+        14,
+        19,
+        24,
+        30,
+        34,
+        37,
+        42,
+        47,
+        51
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "windup",
+      "duration_frames": 36,
+      "action": "Ziggy takes another swing. Jax spots his chance, turns to the whole stage and slowly raises his brow.",
+      "camera": "Drive into the eyebrow on anticipation.",
+      "sound": "Breath, zip and brief music dip",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_set_s08"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        8,
+        13,
+        18,
+        21,
+        26,
+        31,
+        34
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "wave",
+      "duration_frames": 47,
+      "action": "A ring stops the whole dance floor one row at a time. Gold streamers hang in the air.",
+      "camera": "Swing behind Jax to follow the ring outward.",
+      "sound": "Pressure wave and three ice cracks",
+      "assets": [
+        "jax",
+        "jax20_mimi",
+        "jax20_ziggy",
+        "theo",
+        "jax20_lead_m",
+        "jax20_lead_f",
+        "orbit_stage"
+      ],
+      "set": "stage",
+      "contacts": [
+        1,
+        6,
+        10,
+        15,
+        21,
+        27,
+        34,
+        40,
+        45
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "planet",
+      "duration_frames": 43,
+      "action": "The spinning planet brakes. Jax glances back at the dancer, struggling to hold his smile.",
+      "camera": "Sink under the orbit and track to his face.",
+      "sound": "Low brake, held breath",
+      "assets": [
+        "jax",
+        "orbit_stage"
+      ],
+      "set": "stage",
+      "contacts": [
+        3,
+        8,
+        14,
+        18,
+        22,
+        28,
+        34,
+        39
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "wobble",
+      "duration_frames": 45,
+      "action": "Back on stage, the same foot is still up. Ziggy teeters. Mimi looks from the shoe to Jax.",
+      "camera": "Side view with a quick cut to a slipping smile.",
+      "sound": "Sole squeaks, two muffled snickers",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_set_s08"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        7,
+        13,
+        18,
+        24,
+        29,
+        35,
+        41
+      ],
+      "beat": "action"
+    },
+    {
+      "name": "release",
+      "duration_frames": 54,
+      "action": "Jax cracks up. The brow drops, Ziggy lands, catches his weight then dances again. Mimi copies his kick.",
+      "camera": "Stay wide through the landing and the reply.",
+      "sound": "Laugh releases the beat. A shoe lands before the group joins.",
+      "assets": [
+        "jax",
+        "jax20_ziggy",
+        "jax20_mimi",
+        "jax20_set_s08"
+      ],
+      "set": "stage",
+      "contacts": [
+        2,
+        6,
+        10,
+        13,
+        16,
+        18,
+        19,
+        20,
+        23,
+        29,
+        36,
+        45,
+        50
+      ],
+      "beat": "action"
+    }
+  ],
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "interaction": {
+    "setup": [
+      "groove",
+      0
+    ],
+    "cue": [
+      "test",
+      6
+    ],
+    "reply": [
+      "test",
+      14
+    ],
+    "adjustment": [
+      "test",
+      34
+    ],
+    "payoff": [
+      "release",
+      23
+    ]
+  },
+  "performance": {
+    "traveler": "j",
+    "partner": "b",
+    "walk": [
+      "groove"
+    ],
+    "turn": [
+      "groove"
+    ],
+    "pair": [
+      "test"
+    ],
+    "camera": [
+      "wave"
+    ]
+  },
+  "prevention": {
+    "BUG_040": {
+      "shot": "groove",
+      "test": "Read the setting and the direction of attention in the first beat."
+    },
+    "BUG_048": {
+      "shot": "release",
+      "test": "Jax cracks up. The brow drops, Ziggy lands, catches his weight then dances again. Mimi copies his kick."
+    },
+    "BUG_050": {
+      "shot": "test",
+      "test": "Jax arches a brow. Ziggy stops on one leg and checks Jax. Jax relaxes it and Ziggy starts up again."
+    },
+    "BUG_053": {
+      "shot": "groove",
+      "test": "Track shoulder connections and foot contacts through each transfer."
+    },
+    "BUG_054": {
+      "shot": "groove",
+      "test": "Check planted weight, eye lead and changing torso direction."
+    },
+    "BUG_055": {
+      "shot": "wave",
+      "test": "Inspect the reverse path and foreground clearance."
+    }
+  }
+}
