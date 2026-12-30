@@ -90,6 +90,11 @@
       "sha": "cedc885535d84c1a5606a49946abbda684f44d1e",
       "sha256": "8455f3c0c0769aae7d1074dee9e039d6d2484458afd4e8a559daaddd30285ae0",
       "bytes": 1630745
+    },
+    "renders/teacher/scene06-R6-silent.mp4": {
+      "sha": "512a6b032528a0c079e8093fe852795f0c388099",
+      "sha256": "1b82c5adc3f9b79336e97debc43d479a609b0b8ef33db10ff7daf8b81c402af0",
+      "bytes": 919992
     }
   },
   "transported_render": {
@@ -106,5 +111,5 @@
       "proxy": "renders/slipper/scene05-I-review-proxy-silent.mp4"
     }
   },
-  "notes": "Teacher R3 and S03 R7 superseded baselines; R4 current, S2 R8, S3 R9, S4 R4, S5 R5 internally passed. Slipper S04 O superseded; Q and I current. Pick Dad S1–5 internal QA. Not owner/episode/audio/final."
+  "notes": "Teacher S1 R4 through S6 R6 internally passed, superseded R3 and S3 R7 retained. Slipper S1–5, Q/I current; Pick Dad S1–5. Not owner/episode/audio/final."
 }
