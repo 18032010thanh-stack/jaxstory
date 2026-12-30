@@ -90,7 +90,8 @@
     "EP09V2": "I Came to See You V2",
     "EP09V3": "I Came to See You V3",
     "EP10V2": "The Final Boss V2",
-    "EP11V2": "POV - You Just Made It to Sixth Grade V2"
+    "EP11V2": "POV - You Just Made It to Sixth Grade V2",
+    "EP11V3": "First Day of Sixth Grade V3"
   },
   "owner_selection": {
     "EP05": {
@@ -143,7 +144,13 @@
     "EP15 V1",
     "EP16 V1"
   ],
-  "next_action": "Await owner feedback on EP09 V3, EP10 V2 and EP11 V2. Preserve rejected V1 records and the EP17–22 hold. No automatic continuation.",
+  "next_action": "Await owner feedback on EP09 V3 and the commissioned school shorts. Keep EP17–22 on hold.",
   "interaction": "Show the cue, eye line, reaction, reply and a changed action. Check normal-speed motion and contact. A whole-body tilt or a synchronized pose loop fails.",
-  "performance_review": "Use fixed-length limbs, plant feet and turn hips and shoulders with the gaze. Show both partners changing action. Choose camera movement for the story, including side and reverse views. Inspect real-time motion and check BUG_053, BUG_054 and BUG_055 on every new run."
+  "performance_review": "Use fixed-length limbs, plant feet and turn hips and shoulders with the gaze. Show both partners changing action. Choose camera movement for the story, including side and reverse views. Inspect real-time motion and check BUG_053, BUG_054 and BUG_055 on every new run.",
+  "school_pov": {
+    "scope": "EP10 V3 and EP11 V3. Overrides subscriber-series opening, story and ending rules.",
+    "setup": "Show an ordinary goal, a cue and a reaction before exaggerating the moment. No forced bullying.",
+    "acting": "Use gaze, weight transfer and delayed responses. Pay off the same situation.",
+    "promotion": "No phone prompt, counters, subscribe calls or click track."
+  }
 }

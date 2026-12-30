@@ -1,5 +1,7 @@
 # JAX Studio · Five production gates
 
+**School POV exception (EP10 V3 and EP11 V3).** The latest owner decision takes priority over the subscriber rules below. Show what prompts the action, give the partner a visible response and end on its consequence. Bullying is optional. Leave out all channel promotion, phone prompts and count reveals. Keep the acting, camera, sound and review gates. For a commissioned POV revision use `propose` with `--revision-of` and `--pov-treatment` and the original selection. The `school_pov` brief tracks setup, cue, reply, adjustment and payoff. Inspect both cuts around the fantasy and confirm that the return resolves the opening.
+
 Use Python 3.10+, Git, GitHub CLI and OpenSSL 3 from the repository root. No background service or dashboard. `python studio/pipeline.py status` shows the next step. With no active commission, production is locked. The historical build.json alone cannot authorize a build. Run `python studio/check_pipeline.py` for offline tests. No tests publish or produce video.
 
 State travels with [production.json](../production.json). Commit it with the corresponding source before a preview or master. Keep the two candidate summaries in English and present them to the owner in Vietnamese. Only include project-safe notes and decision references in this public repo. Keep transcripts, personal data, secret keys and private materials out of Git.

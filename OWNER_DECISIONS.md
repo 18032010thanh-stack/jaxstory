@@ -8,9 +8,15 @@ The owner rejected **EP08–16 V1**. Preserve the technical history. Exclude tho
 
 The owner selected idea 2 for [EP09 V2 · I Came to See You](studio/history/ep09_v2/) and requested public GitHub delivery. The owner identified stretching arms, weak body turns, frontal cameras and insufficient acting in the film. Preserve V2 for diagnosis.
 
-The owner commissioned [EP09 V3](studio/history/ep09_v3/) with the same selected screenplay and public GitHub delivery. The five gates now check rigid limbs, reciprocal acting, turns, footwork and motivated changes of viewpoint. Keep the EP02 fall and EP03 camera work as references. Apply [BUG_053 through BUG_055](studio/history/incidents/README.md) to future productions. V3 passed studio review and awaits owner review. EP09 V3 is still awaiting owner feedback.
+The owner commissioned [EP09 V3](studio/history/ep09_v3/) with the same selected screenplay and public GitHub delivery. The five gates now check rigid limbs, reciprocal acting, turns, footwork and motivated changes of viewpoint. Keep the EP02 fall and EP03 camera work as references. Apply [BUG_053 through BUG_055](studio/history/incidents/README.md) to future productions. V3 passed studio review and awaits owner review.
 
-The owner selected [The Final Boss](studio/history/ep10_v2/) and directly requested [the sixth grade POV](studio/history/ep11_v2/) based on a supplied school meme. Both V2 films are delivered for review. This commission does not select the paper plane proposal or authorize a follow-up.
+The owner selected [The Final Boss](studio/history/ep10_v2/) and directly requested [the sixth grade POV](studio/history/ep11_v2/) based on a supplied school meme. Keep both V2 films for diagnosis. The owner requested clearer staging and natural movement. The V3 school POV revisions remove the shove, phone, loading, counter and subscription prompt. This commission does not select the paper plane proposal or authorize a follow-up.
+
+## School POV
+
+Start by showing what Jax is doing and who notices. Give the other person time to react before Jax changes course. Orient the eyes before the head, plant the supporting foot and separate each reaction. Earn the exaggeration with a visible cause. Return to the same place and finish on the characters.
+
+Bullying is optional. Do not add it to meet a template. Leave out subscriber calls, counts, click audio and channel promotion. The older rules below about bullying, the phone and subscriptions belong to the subscriber storyline. This direction does not reopen any previous cut.
 
 ## Cut selection
 

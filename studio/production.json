@@ -4100,11 +4100,222 @@
           "step": "preview",
           "previous": "7a50f4cfec31c5631b1a8eb49b537802ff7fec5d785d12c0f47991b5a5c85eed",
           "seal": "8e22aee5a7fa529af53871c63afff9f0fa59df356c9ae547af4ca86d7bf3510c"
+        },
+        {
+          "run": 52733446002,
+          "notes": "BUG_040 Jax walks between the desks under the Grade 6 sign. Theo moves aside and Jax checks over his shoulder before accepting. BUG_048 The low push follows the blue hoodie across the bright cut. The reverse looks over the crown down the red aisle. BUG_050 The classroom returns on the same face without the crown. He looks back to Theo, ducks and runs. BUG_053 Theo starts the invitation first, the two children behind him give space on different beats and Jax nods last. BUG_054 Jax shifts his gaze behind him while his chest is still turned towards Theo, then turns the body to walk ahead. BUG_055 The guards stay planted and successive rows bow away from the camera, leaving the carpet and sight line clear. Checked the full 11.33 seconds with sound. The arch accent follows the footfall. Two guard hits lead into a ringing school bell just before the return. The bed drops and the hurried footfalls are audible through the last chuckle. No mouse or channel insert.",
+          "watched": true,
+          "listened": true,
+          "cues": "1dd29267747fafdd18e9a7ef2b9a607b3679741bab1babdf06701fa1139228d6",
+          "source": "9d12c6854535eb645465c584f017dc17de90013f1ab583eda52d64c00127a357",
+          "master": "a83784841d9dec04926f0a1bfe213d066c5d07354f7ae5ce51d9d7548ba97ede",
+          "audio": "abb0344e85d1c7f85b6a0f2bb39002f7e204c0816b150f9741f7c1ceb1454e23",
+          "acting": {
+            "samples": 340,
+            "turn": 80.0,
+            "camera_arc": 20.97,
+            "mutual": 24,
+            "max_error": 2e-07
+          },
+          "step": "finish",
+          "previous": "4f77a34622e3cfc89edf110d803a1756f8526d8fd745ecd14b8c95d4018e8d4d",
+          "seal": "efce07efc032822412504b22381dce558fc16aefc482891b8f0c5afe491a3a82"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/2c7e738179953313b91d103b636e15d8c4d91873/JAX-EP11-V3-Sixth-Grade-1080p.mp4",
+          "notes": "BUG_040 Jax walks between the desks under the Grade 6 sign. Theo moves aside and Jax checks over his shoulder before accepting. BUG_048 The low push follows the blue hoodie across the bright cut. The reverse looks over the crown down the red aisle. BUG_050 The classroom returns on the same face without the crown. He looks back to Theo, ducks and runs. BUG_053 Theo starts the invitation first, the two children behind him give space on different beats and Jax nods last. BUG_054 Jax shifts his gaze behind him while his chest is still turned towards Theo, then turns the body to walk ahead. BUG_055 The guards stay planted and successive rows bow away from the camera, leaving the carpet and sight line clear. Checked the full 11.33 seconds with sound. The arch accent follows the footfall. Two guard hits lead into a ringing school bell just before the return. The bed drops and the hurried footfalls are audible through the last chuckle. No mouse or channel insert.",
+          "usage": "fc00b8359093ec7b17916eac4d3556ab11272735ac28beffa2a0e0a6f8e09f5a",
+          "assets": 10,
+          "step": "archive",
+          "previous": "97cd2d415460fb71a6b9c4c04a14864ad6a85918cdff3cc453ad848f17bc9f5c",
+          "seal": "170fe9df19606cab0070ac2bd63321311a3d67db418d028a6a86c7458cb5565c"
         }
       ],
       "revision_of": "ep11v2",
       "performance": 1,
       "pov_treatment": "On his first day of sixth grade, Jax mistakes a friendly after-you gesture for royal treatment. The school bell brings him back to the doorway."
+    },
+    {
+      "episode": "ep10v3",
+      "id": "38abdcfc79ddb89158e6d9dcac331bf7",
+      "proposal": {
+        "ideas": [
+          {
+            "title": "When the Class Plays Your Video",
+            "premise": "A classmate brings back Jax's skipped paper plane tutorial to fix a nose dive. One successful flight gives Jax an imaginary royal flypast.",
+            "seconds": 16,
+            "hook": "At frame zero Ziggy pushes Jax away from the classroom computer as his bent-wing fix comes up. Jax misses a step and lands on the low bench, shielding his plane.",
+            "beats": [
+              "0\u20131.5 Ziggy pushes Jax off the controls to take the class plane challenge. His hand drives Jax's shoulder. A shoe misses, knees fold and Jax braces on the bench as his model lands in his lap. Ben, whose avatar is on the class computer, watches with a drooping plane.",
+              "1.5\u20133 Mimi skips Jax's wing fix to show Ziggy's distance record. She imitates a crash over Jax's lap. Ziggy laughs. Jax lowers his model. Ben's own plane dives straight into his desk.",
+              "3\u20136 Ben compares the crumpled plane nose with the skipped thumbnail, clicks back to Jax and looks over. Jax catches his eye, tilts his own wing tips up and waits. Ben copies the fold shown on the class screen, then launches.",
+              "6\u20138 The plane clears Ziggy's record marker. Ben grins, sees the next loop tutorial on Jax's channel and clicks Subscribe. Lower cursor and rings cut to the rising channel count. Jax follows the glider with his eyes.",
+              "8\u201313 The paper wing wipes across the lens. Its crease becomes a formation of gold jets flanking Jax above a red runway in space. Desk rows peel apart. Reverse past Jax's shoulder to the cheering class, cut low to his slow smirk, then race backwards under the flypast.",
+              "13\u201316 A paper tap on Jax's shoe cuts to class. Ziggy pulls down his own record marker and offers a fresh sheet. Mimi already has an entire ream ready. Jax looks from the stack to her face. His smirk vanishes."
+            ],
+            "ending": "The kid whose lesson was skipped now has a line of students. A ridiculous stack of homework breaks his royal composure.",
+            "difference": "Closest to EP06 in its paper craft spectacle. A student's repeatable success earns instruction requests. No perspective trick, family rescue, target count, celebrity choice, admission test, revised movie or parent portrait.",
+            "cost": "Moderate. Reuse classroom, channel UI and original cast. Match a clear wing silhouette across two scales and instance a small formation.",
+            "risk": "The successful flight might look like Jax's own throw.",
+            "test": "Read the failed flight, raised tips and second release from Ben's side of the same desk, with his sleeves visible and Jax still holding his plane.",
+            "fallback": "Hold both boys in profile through the launch. Move the wing wipe to after the result.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "His tutorial is playing at the class challenge.",
+                  "goal": "Show the fold that stops a dive.",
+                  "cue": "Ziggy drives him off the controls.",
+                  "seen": 1,
+                  "response": "He protects the model and later demonstrates again when Ben looks back.",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Holds the class distance record.",
+                  "goal": "Keep challengers watching his record.",
+                  "cue": "Jax's fix appears at the controls.",
+                  "seen": 1,
+                  "response": "He shoves Jax to claim the computer.",
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "Beside Ziggy at the class playlist.",
+                  "goal": "Keep Ziggy's record on display.",
+                  "cue": "Ziggy clears the controls.",
+                  "seen": 1,
+                  "response": "She skips the lesson and pantomimes its failure.",
+                  "acts": 2
+                },
+                "Ben": {
+                  "presence": "Testing a plane at his desk.",
+                  "goal": "Get his plane past the first desk.",
+                  "cue": "His plane nose dives after the fix is skipped.",
+                  "seen": 2,
+                  "response": "He replays the lesson, checks the fold with Jax and tries again.",
+                  "acts": 3
+                }
+              },
+              "relationship": "A fellow entrant needs Jax's help even though the record holder wants the lesson gone.",
+              "cause": "Ben restores the lesson. Jax models the fold for him and Ben beats the mark.",
+              "subscription": "Ben finds the next trick on the class computer after proving the first one works and subscribes from his own signed-in session. The moving tally starts with his tap and accelerates into the fantasy.",
+              "without_ending": "Ben wants a working plane and Jax can help him immediately.",
+              "push_by": "Ziggy",
+              "bullying": {
+                "target": "Jax's chance to teach the wing fix during the challenge",
+                "intent": "Keep the record safe by withholding the useful step",
+                "escalator": "Mimi",
+                "tactic": "skips Jax's wing fix to show Ziggy's distance record",
+                "beat": 2,
+                "loss": "His classmates miss the key step and see a mock crash instead.",
+                "exchange": "Ben reopens the video and seeks eye contact. Jax raises the tips. Ben adjusts his own plane only after seeing the angle."
+              }
+            }
+          },
+          {
+            "title": "When You Control the Freeze Game",
+            "premise": "Locked out of hosting his freeze dance, Jax sees a friend following his face and turns one raised eyebrow into the most powerful pause button in school.",
+            "seconds": 14,
+            "hook": "Mimi pushes Jax sideways off the host mark at frame zero to take over his school freeze dance. He lands on the stage step and loses his STOP paddle.",
+            "beats": [
+              "0\u20131.5 Mimi pushes Jax off the host mark in front of the dancers and his recording phone. His ankle slips off the riser, both knees give and a hand catches the step. The STOP paddle clatters flat.",
+              "1.5\u20133 Ziggy pins the STOP paddle under his shoe and dances in Jax's face. Mimi copies Jax's failed stop signal with a sneer. Jax's open palm droops.",
+              "3\u20135 Theo in the front row holds the stop anyway. He catches Jax's gaze, lifts one brow and resumes dancing as Jax lowers his hand. Jax tests a brow lift of his own. Theo locks mid-step, then dances when Jax relaxes. Jax stands and turns to face the group.",
+              "5\u20139 Jax raises one eyebrow again. A bass hit on his cue turns the stage into a black and gold arena. A ring of light freezes dancers row by row, then the confetti and finally a giant spinning planet. Low close-up on Jax. One corner of his mouth lifts.",
+              "9\u201311.5 Cut to the posted round on Theo's phone after class. He spots the next round thumbnail and taps Subscribe for another game. Lower click rings cut to the channel total climbing on the phone as successive round thumbnails mark time.",
+              "11.5\u201314 Back on stage for round two, Ziggy slides the paddle back to Jax and tries a high kick. Jax raises his brow. Ziggy freezes on one foot. Mimi freezes a beat late, holding his shoe up to stop him falling."
+            ],
+            "ending": "The boy who trapped the paddle now needs help keeping that very foot up. Jax glances at the unused paddle.",
+            "difference": "Closest to EP05 in putting Jax back in charge. A player invents a cue with him in real time. No recut or casting, family intervention, count target, star, gate, chalk illusion or portrait.",
+            "cost": "Moderate. Use S08 theater, phone, a few posed rows and one ring. The critical work is staggered full-body stops and the supported foot.",
+            "risk": "A synchronized freeze could look like playback stopped.",
+            "test": "Check that Jax's brow leads Theo's held step, that Theo restarts on release, and that the camera keeps moving past frozen confetti.",
+            "fallback": "Use two foreground dancers and a single drifting streamer. Hold a side angle on the raised shoe.",
+            "logic": {
+              "actors": {
+                "Jax": {
+                  "presence": "Hosting a freeze round for his channel.",
+                  "goal": "Lead a playable round.",
+                  "cue": "Mimi pushes him off the host mark.",
+                  "seen": 1,
+                  "response": "He braces on the step and tries to stop the dancers by hand.",
+                  "acts": 1
+                },
+                "Mimi": {
+                  "presence": "A dancer next to the host position.",
+                  "goal": "Take the lead in the recording.",
+                  "cue": "Jax is centered in front of the recording phone.",
+                  "seen": 1,
+                  "response": "She shoulders him off the mark, then mocks his attempt to signal.",
+                  "acts": 1
+                },
+                "Ziggy": {
+                  "presence": "Dancing beside the stage step.",
+                  "goal": "Keep dancing past Jax's stop for a laugh.",
+                  "cue": "The paddle falls at his feet.",
+                  "seen": 1,
+                  "response": "He traps it and dances over Jax.",
+                  "acts": 2
+                },
+                "Theo": {
+                  "presence": "Front row player facing Jax.",
+                  "goal": "Play the freeze challenge fairly.",
+                  "cue": "Jax signals with his palm but gives up when mocked.",
+                  "seen": 2,
+                  "response": "He holds still and offers a tiny facial cue to keep the game going.",
+                  "acts": 3
+                }
+              },
+              "relationship": "A willing player can follow Jax without the rivals' cooperation.",
+              "cause": "Theo answers the hand signal. Jax tests a smaller cue twice and wins the entire floor back.",
+              "subscription": "Theo recognizes his own round in Jax's posted video and subscribes for the next challenge.",
+              "without_ending": "Theo wants to finish the game. Jax wants to run it even if only one person plays.",
+              "push_by": "Mimi",
+              "bullying": {
+                "target": "The host position and the ability to stop the dancers",
+                "intent": "Take the camera spot while Jax is directing the round",
+                "escalator": "Ziggy",
+                "tactic": "pins the STOP paddle under his shoe",
+                "beat": 2,
+                "loss": "Jax loses his place and his signal while the pair mocks his raised palm.",
+                "exchange": "Theo holds the pose and raises a brow. Jax tries it. Theo stops and resumes, so Jax turns to cue the whole group."
+              }
+            }
+          }
+        ],
+        "recommend": 2,
+        "why": "The tiny eyebrow movement can stop an entire planet. The held shoe returns the same joke to classroom scale within one short cut."
+      },
+      "library": "4b6d24a2684bf42256b072aee1ee241bf44727aee42fc634edcebae89659aa29",
+      "base": "ebf9da9b3bb52fbc04f102b596099bcb6475c57c",
+      "events": [
+        {
+          "choice": 2,
+          "owner_approved": true,
+          "reference": "Owner requested a natural, immediately understandable POV revision of the selected concept. Omit forced bullying and the entire channel promotion.",
+          "step": "ideas",
+          "previous": "15be7501ec7fa9131186e0efb916afc399d2735c62ddf6e7628ef4660dcf0e95",
+          "seal": "fbc7acde82090611f07fe7777cbea0e0ff8dce1bad9da9ce07008d5833428ac2"
+        },
+        {
+          "plan": "6d892280fde905e868aa3ff611aaeff015f1eaa7e763e88ccad7fa9dd3318405",
+          "critical": [
+            "groove",
+            "test",
+            "windup",
+            "wave",
+            "planet",
+            "wobble",
+            "release"
+          ],
+          "staging": "Jax comes up from the left and watches Ziggy. Mark one short freeze on a small kick and release it before the much larger second stop. Use a reverse to explain what the lead sees. Back on the stage keep the same shoe high until Jax laughs. Mimi catches on last and copies it.",
+          "reuse": "Use S08 and the approved Jax, Ziggy and Mimi, the orbital stage geometry and the shared eye and elbow controls. Check the supporting shoe, gaze and pause timing against the bed. Remove all channel prompts.",
+          "step": "prepare",
+          "previous": "35461f59f85a00da650252900888b0dec11484965859224359c2dc3bb2d97562",
+          "seal": "a3499bea7c5ea80b4e72cafa0380c1660b352ec60f0490debe4a33aa51d0489c"
+        }
+      ],
+      "revision_of": "ep10v2",
+      "performance": 1,
+      "pov_treatment": "During freeze dance, Jax discovers that raising his eyebrow can stop a dancer mid-kick. In his imagination even the planet stops. He cannot keep a straight face long enough to hold the pose."
     }
   ]
 }

@@ -1,0 +1,135 @@
+{
+  "episode": "ep10v3",
+  "renderer": "render10v3",
+  "mix": "mix10v3",
+  "checker": "check_ep10v3",
+  "routes": "check_routes10v3",
+  "contacts": [
+    0,
+    4,
+    10,
+    15,
+    20,
+    26,
+    33,
+    39,
+    44,
+    48,
+    53,
+    57,
+    61,
+    65,
+    70,
+    75,
+    81,
+    85,
+    88,
+    93,
+    98,
+    102,
+    107,
+    113,
+    118,
+    123,
+    126,
+    131,
+    136,
+    139,
+    142,
+    147,
+    151,
+    156,
+    162,
+    168,
+    175,
+    181,
+    186,
+    191,
+    196,
+    202,
+    206,
+    210,
+    216,
+    222,
+    227,
+    233,
+    238,
+    244,
+    249,
+    255,
+    260,
+    266,
+    272,
+    278,
+    282,
+    286,
+    289,
+    292,
+    294,
+    295,
+    296,
+    299,
+    305,
+    312,
+    321,
+    326
+  ],
+  "sets": {
+    "stage": [
+      "studio/library/jax20/AI1/cast/",
+      "studio/library/characters/"
+    ]
+  },
+  "scenes": {
+    "groove": {
+      "frames": [
+        0,
+        51
+      ],
+      "set": "stage"
+    },
+    "test": {
+      "frames": [
+        51,
+        105
+      ],
+      "set": "stage"
+    },
+    "windup": {
+      "frames": [
+        105,
+        141
+      ],
+      "set": "stage"
+    },
+    "wave": {
+      "frames": [
+        141,
+        188
+      ],
+      "set": "stage"
+    },
+    "planet": {
+      "frames": [
+        188,
+        231
+      ],
+      "set": "stage"
+    },
+    "wobble": {
+      "frames": [
+        231,
+        276
+      ],
+      "set": "stage"
+    },
+    "release": {
+      "frames": [
+        276,
+        330
+      ],
+      "set": "stage"
+    }
+  },
+  "cast_profile": "jax20_ai1"
+}

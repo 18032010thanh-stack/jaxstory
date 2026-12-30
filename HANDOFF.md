@@ -6,7 +6,9 @@
 
 ## Current state
 
-[EP11 V2 · POV - You Just Made It to Sixth Grade](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89dcc5983170d1a722c6276b2538e2060c8740b8/JAX-EP11-V2-Sixth-Grade-1080p.mp4) · [Review](studio/history/ep11_v2/). Studio checks complete. Awaiting owner feedback.
+[EP11 V3 · First Day of Sixth Grade](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/2c7e738179953313b91d103b636e15d8c4d91873/JAX-EP11-V3-Sixth-Grade-1080p.mp4) · [Review](studio/history/ep11_v3/). Studio checks complete. Awaiting owner feedback.
+
+[EP11 V2 · POV - You Just Made It to Sixth Grade](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/89dcc5983170d1a722c6276b2538e2060c8740b8/JAX-EP11-V2-Sixth-Grade-1080p.mp4) · [Review](studio/history/ep11_v2/). Superseded by V3. Retained for diagnosis.
 
 [EP10 V2 · The Final Boss](https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/f95b6e45b96d50e4400f7c8371e11b285600a7a6/JAX-EP10-V2-The-Final-Boss-1080p.mp4) · [Review](studio/history/ep10_v2/). Studio checks complete. Awaiting owner feedback.
 
