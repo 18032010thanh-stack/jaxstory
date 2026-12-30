@@ -11,20 +11,32 @@ if [ ! -x "$B" ]; then
 fi
 PY="$RUNNER_TEMP/dad-python/bin/python"
 if [ ! -x "$PY" ]; then python3 -m venv "$RUNNER_TEMP/dad-python"; "$PY" -m pip install --disable-pip-version-check -q 'Pillow==11.2.1'; fi
-"$PY" "$SRC/bootstrap.py"
+echo "Bootstrap canonical scene inputs UTC $(date -u +%T)"; "$PY" "$SRC/bootstrap.py"
 "$PY" "$SRC/atlas.py"
 "$B" --disable-autoexec -b ../common/native_cast/orig/Slipper-Cast-E.blend -t 2 --python-exit-code 1 -P hydrate_blend.py -- ../common/base ../common/native_cast/face ../common/native_cast/Slipper-E-Hydrated-private.blend > hydration.log 2>&1 || { tail -18 hydration.log;exit 1; }
 export DAD_VER DAD_THREADS=4 DAD_DIR="$WORK" JAX_ROOT="$WORK/../common" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 "$B" --disable-autoexec -b ../common/native_cast/Slipper-E-Hydrated-private.blend -t 4 --python-exit-code 1 -P "$SRC/episode.py" > native.log 2>&1 || { tail -18 native.log;exit 1; }
+echo "Native base built; applying scoped motion correction UTC $(date -u +%T)"
+"$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/contact_patch.py" > contact.log 2>&1 || { tail -16 contact.log;exit 1; }
 "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/clean.py" > clean.log 2>&1 || { tail -12 clean.log;exit 1; }
 "$PY" -c "import json,os;assert not json.load(open('qa/'+os.environ['DAD_VER']+'-reopen.json'))['images_error']"
-export DAD_START DAD_END DAD_SAMPLES DAD_PERCENT DAD_TASK=picture DAD_DENOISE=0
-"$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/render.py" > picture.log 2>&1 || { tail -18 picture.log;exit 1; }
+export DAD_START DAD_END DAD_SAMPLES DAD_PERCENT DAD_TASK=picture
+export DAD_DENOISE="${DAD_DENOISE:-0}" DAD_LOSSLESS="${DAD_LOSSLESS:-0}"
+echo "CPUs=$DAD_THREADS native percentage=$DAD_PERCENT OIDN=$DAD_DENOISE source ordinals $DAD_START..$DAD_END UTC $(date -u +%T)"
+"$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/render.py" 2>&1 | tee picture.log | awk '/^FRAME-REAL/{n++;if(n==1 || n%25==0){print;fflush()}} /Traceback|Error: Python/{print;fflush()}' || { tail -18 picture.log;exit 1; }
 if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; fi
 DI="out/picture-$DAD_VER"
 mkdir -p "$RUNNER_TEMP/approved_output"; O="$RUNNER_TEMP/approved_output/DAD-${DAD_VER}-${DAD_START}-${DAD_END}"
 count=$((DAD_END-DAD_START+1))
 ffmpeg -hide_banner -loglevel error -y -framerate 60 -start_number "$DAD_START" -i "$DI/%05d.png" -frames:v "$count" -c:v libx264 -pix_fmt yuv420p -crf 15 -preset fast -an -movflags +faststart "$O.mp4"
 actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$O.mp4");[ "$actual" = "$count" ]
+if [ "$DAD_LOSSLESS" = 1 ]; then
+  # Preserve actual lossless decoded RGB values for final editorial, including independent per-frame hashes.
+  ffmpeg -hide_banner -loglevel error -y -framerate 60 -start_number "$DAD_START" -i "$DI/%05d.png" -frames:v "$count" -threads 2 -c:v ffv1 -level 3 -coder 1 -g 1 -pix_fmt bgr0 -an "$O-rgb.mkv"
+  ffmpeg -hide_banner -loglevel error -threads 2 -i "$O-rgb.mkv" -pix_fmt rgb24 -f framemd5 "$O-ffv1-rgb-framemd5.txt"
+  ffmpeg -hide_banner -loglevel error -threads 2 -framerate 60 -start_number "$DAD_START" -i "$DI/%05d.png" -frames:v "$count" -pix_fmt rgb24 -f framemd5 "$RUNNER_TEMP/original-rgb.txt"
+  # Compare only decoded 128-bit checksums, not container-dependent timebase/header values.
+  diff -u <(grep -v '^#' "$O-ffv1-rgb-framemd5.txt" | awk -F, '{gsub(/ /,"",$NF);print $NF}') <(grep -v '^#' "$RUNNER_TEMP/original-rgb.txt" | awk -F, '{gsub(/ /,"",$NF);print $NF}')
+fi
 cp "$DI/receipt.jsonl" "$O-frames.jsonl";sha256sum "$O.mp4" | awk '{print $1}' > "$O-sha256.txt"
 echo "Rendered $count genuine new frames on standard runner. No raw inputs in artifact."

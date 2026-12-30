@@ -23,7 +23,7 @@ jobs:
           import json,os
           g=json.load(open('episodes/dad-strength-20261231/run-gate.json'))
           rows=g['include'];assert 1<=len(rows)<=16
-          for x in rows:assert x['v'] in ['V1','V2'] and 0<=x['first']<=x['last']<2916 and x['pc'] in [25,50,100] and x['samples'] in [2,3,4,6]
+          for x in rows:assert x['v'] in ['V1','V2'] and 0<=x['first']<=x['last']<2916 and x['pc'] in [25,50,100] and x['samples'] in [2,3,4,6] and x.get('denoise',0) in [0,1] and x.get('lossless',0) in [0,1]
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':rows},separators=(',',':'))+'\n')
           PY
   picture:
@@ -41,6 +41,8 @@ jobs:
           sparse-checkout: episodes/dad-strength-20261231
       - name: Render exact native frames on standard runner
         env:
+          DAD_DENOISE: ${{ matrix.denoise || 0 }}
+          DAD_LOSSLESS: ${{ matrix.lossless || 0 }}
           DAD_VER: ${{ matrix.v }}
           DAD_START: ${{ matrix.first }}
           DAD_END: ${{ matrix.last }}
