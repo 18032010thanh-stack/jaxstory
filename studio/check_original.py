@@ -20,6 +20,22 @@ plan=compile_plan(brief)
 assert plan['spec']['cast_profile']=='jax20_ai1'
 assert 'cast_profile' not in compile_plan(brief,archived=True)['spec']
 from prevention import interaction
+# School POV preserves acting checks and excludes the subscriber sequence.
+for episode,frames in [('ep10v3',330),('ep11v3',340)]:
+    school=build.read(Path('studio/templates/'+episode+'.brief.json'))
+    result=compile_plan(school)
+    assert result['clock']['END']==frames and set(result['clock'])=={'CUTS','END'}
+    assert all('overlay' not in shot for shot in result['spec']['scenes'].values())
+    assert interaction(school)
+    for cue in ({'goal':1000000},{'click_frames':29}):
+        rejects(compile_plan,{**school,**cue})
+    for cue in ({'beat':'loading'},{'beat':'reveal'},{'phone_taps':[5]},{'assets':['subscribe']}):
+        bad=copy.deepcopy(school)
+        bad['shots'][-1].update(cue)
+        rejects(compile_plan,bad)
+    bad=copy.deepcopy(school)
+    bad['interaction']['adjustment']=bad['interaction']['cue']
+    rejects(interaction,bad)
 for old in ('mimi','ziggy'):
     for key in (old,catalog.lookup(old)[1]['id']):
         stale=copy.deepcopy(brief)

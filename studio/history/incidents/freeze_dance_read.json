@@ -1,0 +1,29 @@
+{
+  "episode": "EP10",
+  "source": "studio/episodes/ep10v3.py",
+  "cause": "The first pass let the forearm overlap the high shoe and the last kick was easy to miss behind the two foreground dancers.",
+  "check": "At phone size check the lifted shoe, support foot, pause cue, laugh and the rear dancer's response.",
+  "frames": [
+    65,
+    75,
+    140,
+    231,
+    249,
+    295,
+    312
+  ],
+  "assets": [
+    "jax20_ziggy",
+    "jax20_mimi"
+  ],
+  "evidence": [
+    "ep10_v3/review.jpg",
+    "ep10_v3/README.md"
+  ],
+  "version": 3,
+  "id": "BUG_061",
+  "status": "resolved",
+  "fix": "Lift the forearm, turn the kick into profile, hold the pause mark over Ziggy and cut closer to the shoe and Mimi's answer.",
+  "opened": "2026-12-30T10:57:32+00:00",
+  "closed": "2026-12-30T10:57:32+00:00"
+}

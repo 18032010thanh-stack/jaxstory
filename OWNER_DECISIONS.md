@@ -14,6 +14,8 @@ The owner selected [The Final Boss](studio/history/ep10_v2/) and directly reques
 
 ## School POV
 
+[EP10 V3](studio/history/ep10_v3/) and [EP11 V3](studio/history/ep11_v3/) supersede the V2 exports for review. Both await owner feedback.
+
 Start by showing what Jax is doing and who notices. Give the other person time to react before Jax changes course. Orient the eyes before the head, plant the supporting foot and separate each reaction. Earn the exaggeration with a visible cause. Return to the same place and finish on the characters.
 
 Bullying is optional. Do not add it to meet a template. Leave out subscriber calls, counts, click audio and channel promotion. The older rules below about bullying, the phone and subscriptions belong to the subscriber storyline. This direction does not reopen any previous cut.
