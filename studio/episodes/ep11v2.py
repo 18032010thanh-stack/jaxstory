@@ -59,7 +59,7 @@ def classroom(f):
         person('n',n,'smile' if f<64 else 'happy',turn=-21,nod=16*(1-a),arm_pose={1:arm1,0:sleeve})
         box(sleeve@T(0,-1.15,0)@X(81)@Y(18*t(f,66,74)),.64,1.06,.1,INK)
         lit(sleeve@T(0,-1.23,.33),.13,.12,.1,'fe393e')
-        if f<59:board(f)
+        if f<61 or f>=69:board(f)
         if f<61:lens(camera,(1.02,3.76,.62),6.6-1.11*t(f,48,60),-20,4)
         elif f<69:lens(camera,(-2.54,4.62-1.5*(1-a),.4),3.46-.6*t(f,61,69),53,-4)
         else:lens(camera,(0,3.76,.4),8.94+.4*t(f,69,75),-3,5)
@@ -73,12 +73,14 @@ def classroom(f):
             lit(T(s*(2.08+.62*a),4,-3.87),4.1,8,.45,'17213e')
             lit(T(s*(.06+.62*a),4,-3.53),.12,8,.08,'fff3ad')
         lit(T(0,4,-4.31),5.5,8,.25,'fff2b8')
+        board(f)
         lens(camera,(-2.54+1.94*a,3.8,.4-2.6*a),6.6-2.11*a,23-21*a,2,-5+6*a)
 
 def court(f):
     firmament()
     draw("starsphere",T(0,5,9)@Y(.043*f)@S(28),"ffffff","dusk",1,False)
-    lit(T(0,9,35),69,46,.05,"090827")
+    if 141<=f<184:
+        flat(T(0,10,29.8)@Y(180),68,44,"dusk")
     # Axial dais and runner, staggered inset gold trim, open roof for the last crane.
     box(T(0,-.55,10),36,.7,48,'16112c')
     for k in range(6):
