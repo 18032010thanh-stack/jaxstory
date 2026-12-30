@@ -1,0 +1,37 @@
+{
+  "source_packages": {
+    "slipper": {
+      "branch_relative_directory": "production-assets/source/slipper",
+      "manifest_sha256": "e250696fc10e71225ca1218d7268124e84dcdb538c61e77f3ca959855d9192eb"
+    },
+    "slipper-s04-o": {
+      "branch_relative_directory": "production-assets/source/slipper-s04-o",
+      "manifest_sha256": "c7b4bc1673fc03067c8f538ded7c0d5a529bc5aea8478520c7c4e0582fe62524"
+    },
+    "slipper-s04-q": {
+      "branch_relative_directory": "production-assets/source/slipper-s04-q",
+      "manifest_sha256": "885fdaf0c2416491f829397d657935c497f918b17514d438369970c7b4e9d604"
+    },
+    "slipper-s05-i": {
+      "branch_relative_directory": "production-assets/source/slipper-s05-i",
+      "manifest_sha256": "5b776b9882a5ef55abf97a7f6df85f5ab5165623b55c204271a0ca510431bb28"
+    },
+    "slipper-s06-g": {
+      "branch_relative_directory": "production-assets/source/slipper-s06-g",
+      "manifest_sha256": "0c3f9579ce04cef199214d8026d452bbade304c677f8b2c7bfebd0672026c760"
+    },
+    "slipper-s07-h": {
+      "branch_relative_directory": "production-assets/source/slipper-s07-h",
+      "manifest_sha256": "d56b71097d1478dccc8d114f11853a800e3c3793ca3b89f2776bef27cd52b16f"
+    },
+    "slipper-s08-d": {
+      "branch_relative_directory": "production-assets/source/slipper-scene08-d",
+      "manifest_sha256": "4174d7d43d5e14ef399c16f8f05cfe2802f2e3aa1709b02396677921de443b0c"
+    }
+  },
+  "original_audio": {
+    "branch_relative_directory": "production-assets/source/slipper-audio-original",
+    "manifest_sha256": "dfbe23e17b58d891dc0de0561a0b8cfeaac08852093b5625bd2d329b9ac3a25b"
+  },
+  "canonical_authorized_local_checkout_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f"
+}

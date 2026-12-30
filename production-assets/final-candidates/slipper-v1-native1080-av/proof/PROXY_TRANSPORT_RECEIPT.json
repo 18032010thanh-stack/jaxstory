@@ -1,0 +1,23 @@
+{
+  "scope": "Full actual-only 46-second PROVISIONAL V1 GitHub lightweight review transport. Native Blender deliverable remains 1080\u00d71920/30; this proxy is downsampled from that exact verified complete AV, not a source reconstruction. Original AAC stream copied intact, no protected reference pictures/audio.",
+  "source_native_HD_candidate_SHA256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+  "actual_only_proxy_SHA256": "088ff3907a583f63e01eb66962f8db3b4b20a58967e4e2473770b83d0ee5da71",
+  "actual_only_proxy_bytes": 3850744,
+  "video_target_kbps": 460,
+  "frame_count": 1380,
+  "output_fps": 30,
+  "proxy_resolution": [
+    432,
+    768
+  ],
+  "duration_exact_seconds": 46.0,
+  "max_PTS_error_seconds": 3.3333333604446125e-07,
+  "original_audio_decoded_PCM_SHA256": "67cf427c0861dec2606948c2701a244357f9485c5477ce672d412ae7631f4fe9",
+  "original_audio_exact_copy_from_HD": true,
+  "all_proxy_decoded_frames_compared_to_HD_downsample": 1380,
+  "proxy_RGB_MAE_mean": 2.377228290282344,
+  "proxy_RGB_MAE_p95": 3.426797045797968,
+  "proxy_RGB_MAE_max": 4.501541200488683,
+  "owner_approved": false,
+  "perceptual_audio_listening_verified": false
+}

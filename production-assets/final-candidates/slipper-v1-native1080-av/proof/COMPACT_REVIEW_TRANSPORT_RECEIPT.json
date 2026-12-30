@@ -1,0 +1,72 @@
+{
+  "scope": "Full 46s compact phone review transport from actual native 1080 V1 PROVISIONAL, downsample only for chat transfer (not source engineering output). Actual original sound AAC copied exactly, no source audio, no owner/perceptual listening approval.",
+  "source_HD_actual_AV_SHA256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+  "compact_full_AV_SHA256": "6a29893a8e31d750eab898530648a633332cfec07d1f6222aabff2c28a4c9124",
+  "compact_bytes": 10912811,
+  "crf": 22,
+  "actual_all_decoded_picture_frames": 1380,
+  "video": {
+    "stream": {
+      "width": 720,
+      "height": 1280,
+      "avg_frame_rate": "30/1",
+      "duration": "46.000000",
+      "nb_read_frames": "1380"
+    },
+    "max_pts_error_seconds": 3.3333333604446125e-07
+  },
+  "audio_exact_decoded_PCM_SHA256": "67cf427c0861dec2606948c2701a244357f9485c5477ce672d412ae7631f4fe9",
+  "audio": {
+    "index": 1,
+    "codec_name": "aac",
+    "codec_long_name": "AAC (Advanced Audio Coding)",
+    "profile": "LC",
+    "codec_type": "audio",
+    "codec_tag_string": "mp4a",
+    "codec_tag": "0x6134706d",
+    "sample_fmt": "fltp",
+    "sample_rate": "48000",
+    "channels": 2,
+    "channel_layout": "stereo",
+    "bits_per_sample": 0,
+    "initial_padding": 0,
+    "id": "0x2",
+    "r_frame_rate": "0/0",
+    "avg_frame_rate": "0/0",
+    "time_base": "1/48000",
+    "start_pts": 0,
+    "start_time": "0.000000",
+    "duration_ts": 2208000,
+    "duration": "46.000000",
+    "bit_rate": "197340",
+    "nb_frames": "2158",
+    "extradata_size": 5,
+    "disposition": {
+      "default": 1,
+      "dub": 0,
+      "original": 0,
+      "comment": 0,
+      "lyrics": 0,
+      "karaoke": 0,
+      "forced": 0,
+      "hearing_impaired": 0,
+      "visual_impaired": 0,
+      "clean_effects": 0,
+      "attached_pic": 0,
+      "timed_thumbnails": 0,
+      "non_diegetic": 0,
+      "captions": 0,
+      "descriptions": 0,
+      "metadata": 0,
+      "dependent": 0,
+      "still_image": 0,
+      "multilayer": 0
+    },
+    "tags": {
+      "language": "und",
+      "handler_name": "SoundHandler",
+      "vendor_id": "[0][0][0][0]"
+    }
+  },
+  "owner_approved": false
+}

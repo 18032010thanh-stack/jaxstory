@@ -1,0 +1,146 @@
+{
+  "scope": "Exact actual-only current PROVISIONAL V1 full native1080 AV and separately exact compact full AV split into ordered <=4MiB binary parts. No source reference/audio/MISC/hair files; video and original AAC only. Standalone small playable proxy from exact verified actual native AV. No owner final approval/V2 or perceptual listening verification.",
+  "maximum_transport_part_bytes": 4000000,
+  "files": [
+    {
+      "logical_filename": "Slipper_EP01_V1_PROVISIONAL_native1080x1920_30fps_original_audio.mp4",
+      "transport_kind": "native1080_actual_AV",
+      "bytes": 42209000,
+      "sha256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+      "parts": [
+        {
+          "index": 1,
+          "path": "transport/native1080_actual_AV/part-001.bin",
+          "bytes": 4000000,
+          "sha256": "bf43e27608b269af5c68b8353a0e91b95b103ce180596cd517d54260813f1673",
+          "git_blob_sha1": "10db49adc3f77aa36f409ae473c9a4652e692ebd"
+        },
+        {
+          "index": 2,
+          "path": "transport/native1080_actual_AV/part-002.bin",
+          "bytes": 4000000,
+          "sha256": "9ce6f5897dd1d9c4fdaca78efd245633dd7f5567e41b50c52da26eab43f7bddd",
+          "git_blob_sha1": "6410b7ad1b413014769d095b54b065ae3f2d5def"
+        },
+        {
+          "index": 3,
+          "path": "transport/native1080_actual_AV/part-003.bin",
+          "bytes": 4000000,
+          "sha256": "b0c5658001157f56df6617e4d021886b3d42b5cd307e770662e3deb584f71d64",
+          "git_blob_sha1": "eeab24b4a9bb426240fbbb4f12aecc28e0207941"
+        },
+        {
+          "index": 4,
+          "path": "transport/native1080_actual_AV/part-004.bin",
+          "bytes": 4000000,
+          "sha256": "7074d5e5b5049265b4d9e2cc4bce463a3201b98db6cd818f735e25a010aa8f91",
+          "git_blob_sha1": "4afc4fe93a5a94cddaee8ed6fcd30a0b21480617"
+        },
+        {
+          "index": 5,
+          "path": "transport/native1080_actual_AV/part-005.bin",
+          "bytes": 4000000,
+          "sha256": "9aca94a18c9d7b4a144bd65889a92bcaaa99caedd2b6fb0a7f010df9b4d8e715",
+          "git_blob_sha1": "e10bb6f4bef6cbabb74a042b1c4b638ef77e2b63"
+        },
+        {
+          "index": 6,
+          "path": "transport/native1080_actual_AV/part-006.bin",
+          "bytes": 4000000,
+          "sha256": "c996e01d9548d55252e39a7cba09be4b01c01d3a6b5c0bf573e10a08cf1ed79e",
+          "git_blob_sha1": "12725b123d84588c6605478e0b759fd47a03273a"
+        },
+        {
+          "index": 7,
+          "path": "transport/native1080_actual_AV/part-007.bin",
+          "bytes": 4000000,
+          "sha256": "8c96d525cc383a6763d8237ed1f3a68bae2b0b259ab49ef7b4afb1157136f426",
+          "git_blob_sha1": "a64e122626278e1715a31d80e0e846de90d8f874"
+        },
+        {
+          "index": 8,
+          "path": "transport/native1080_actual_AV/part-008.bin",
+          "bytes": 4000000,
+          "sha256": "3b27b0e6099cb8915b0dfacfcc500a0a2bfecc5020b98d0d7369d5bb325007a5",
+          "git_blob_sha1": "fa9dcba4210b1478335b92438d728058c3b0470c"
+        },
+        {
+          "index": 9,
+          "path": "transport/native1080_actual_AV/part-009.bin",
+          "bytes": 4000000,
+          "sha256": "5ddc0e01fc5abea67de575ba50ec94bb299988d8d224d1740a3d4dfed6fc1616",
+          "git_blob_sha1": "294929747cdf9eef1282918a7d84c9f020c7de5f"
+        },
+        {
+          "index": 10,
+          "path": "transport/native1080_actual_AV/part-010.bin",
+          "bytes": 4000000,
+          "sha256": "a78bbac12ad23849b81d582b4687c395b564b9ef598d88363b8f174f3ed63dd0",
+          "git_blob_sha1": "d9d7e206779fe1a285dbdcfa2a1de23111f8b909"
+        },
+        {
+          "index": 11,
+          "path": "transport/native1080_actual_AV/part-011.bin",
+          "bytes": 2209000,
+          "sha256": "484f5b2de506833fb84e677895792f33a271a1be6f12c111ada7f999120fbada",
+          "git_blob_sha1": "2839d0fd11e50884f25a72e1ec41b9f62dd0c581"
+        }
+      ],
+      "part_count": 11,
+      "duration_seconds": 46.0,
+      "picture_frames": 1380,
+      "picture_fps": 30,
+      "audio": "original AAC stereo 48k; perceptual listening not verified",
+      "owner_approved": false
+    },
+    {
+      "logical_filename": "Slipper_EP01_V1_PROVISIONAL_compact_full_AV_720x1280.mp4",
+      "transport_kind": "compact_full_AV_review_transport",
+      "bytes": 10912811,
+      "sha256": "6a29893a8e31d750eab898530648a633332cfec07d1f6222aabff2c28a4c9124",
+      "parts": [
+        {
+          "index": 1,
+          "path": "transport/compact_full_AV_review_transport/part-001.bin",
+          "bytes": 4000000,
+          "sha256": "e75436c8da8e2aba9fd380c7b36c9b4a78d47a11b3e986a0c919e3b120dc0056",
+          "git_blob_sha1": "e331dada6c77c390ea1c319394a53aa429b7ed10"
+        },
+        {
+          "index": 2,
+          "path": "transport/compact_full_AV_review_transport/part-002.bin",
+          "bytes": 4000000,
+          "sha256": "3dede97cfa5318648305e6ca058948832f17347aa6a63d366e6fc0f042797ea0",
+          "git_blob_sha1": "a440184f7a773a6ba7d53093a723c9b33ebcd588"
+        },
+        {
+          "index": 3,
+          "path": "transport/compact_full_AV_review_transport/part-003.bin",
+          "bytes": 2912811,
+          "sha256": "cc05c626fb0ce04639856f1de62ad0b12290d046ec2f7a55d44dc17017a3109a",
+          "git_blob_sha1": "d7316c8aa16f040988812bfb16fab8946a747a4b"
+        }
+      ],
+      "part_count": 3,
+      "duration_seconds": 46.0,
+      "picture_frames": 1380,
+      "picture_fps": 30,
+      "audio": "original AAC stereo 48k; perceptual listening not verified",
+      "owner_approved": false
+    }
+  ],
+  "playable_light_review_proxy": {
+    "filename": "Slipper_EP01_V1_PROVISIONAL_full_AV_proxy_432x768.mp4",
+    "bytes": 3850744,
+    "sha256": "088ff3907a583f63e01eb66962f8db3b4b20a58967e4e2473770b83d0ee5da71",
+    "git_blob_sha1": "4defbe63ba621a550d2468adac18f7fa70728422",
+    "resolution": [
+      432,
+      768
+    ],
+    "fps": 30,
+    "picture_frames": 1380,
+    "duration_seconds": 46.0,
+    "transport_only": true
+  }
+}

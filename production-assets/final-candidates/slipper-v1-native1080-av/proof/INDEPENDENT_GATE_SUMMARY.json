@@ -1,0 +1,73 @@
+{
+  "status": "INDEPENDENT_PROVISIONAL_V1_OBJECTIVE_AV_AND_PICTURE_PASS",
+  "scope": "Complete actual 1080x1920 source-even V1 candidate independently technically/picture verified; original-only provisional specialty props from S07, owner final acceptance and human perceptual listening NOT verified. Source footage/reference media/source audio/face rasters are not distributed here.",
+  "final_native_HD_actual_AV_SHA256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+  "actual_full_native_H264_AV_bytes": 42209000,
+  "native_picture_source_count": 2759,
+  "source_fps": 60,
+  "target_global_source_even_count": 1380,
+  "output_resolution": [
+    1080,
+    1920
+  ],
+  "output_fps": 30,
+  "output_duration_seconds": 46.0,
+  "all_source_native_original_metadata_discrete_equal": true,
+  "all_source_native_numeric_max_delta": 0,
+  "actual_individual_Blender_HD_output_renders": 1286,
+  "exact_HD_RGB_verified_holds": 94,
+  "actual_spa_three_HD_pass_frames": 20,
+  "all16_actual_working_archive_RGB_restore_exact": true,
+  "whole_actual_final_video_decoded_all1380_YUV_MD5_equal_silent_mux": true,
+  "all7_actual_final_narrative_joins_reviewed": true,
+  "complete_whole_actual_native_even_decode_picture_review": true,
+  "actual_final_all_native_image_diagnostic_vs_approved_lower_resolution_RGB_MAE_mean": 3.0209067771876588,
+  "actual_final_all_native_image_diagnostic_vs_approved_lower_resolution_RGB_MAE_max": 4.783003190907922,
+  "independent_final_encoded_resolution_regression_RGB_MAE_mean": 1.8853,
+  "independent_final_encoded_resolution_regression_RGB_MAE_p95": 2.9954,
+  "independent_final_encoded_resolution_regression_RGB_MAE_max": 3.4229,
+  "clean_HD_original_source_RGB_exact_representatives": 8,
+  "S07_three_original_Tank_HD_clean_raster_exceptions": [
+    {
+      "native": 2076,
+      "pixel_count": 16,
+      "total_pixels": 2073600,
+      "RGB_MAE": 5.851337448559671e-05,
+      "max_channel_delta": 34,
+      "bit_exact": false,
+      "independently_visual_immaterial_accepted": true
+    },
+    {
+      "native": 2160,
+      "pixel_count": 13,
+      "total_pixels": 2073600,
+      "RGB_MAE": 1.8164866255144033e-05,
+      "max_channel_delta": 19,
+      "bit_exact": false,
+      "independently_visual_immaterial_accepted": true
+    },
+    {
+      "native": 2520,
+      "pixel_count": 12,
+      "total_pixels": 2073600,
+      "RGB_MAE": 0.00011397247942386831,
+      "max_channel_delta": 72,
+      "bit_exact": false,
+      "independently_visual_immaterial_accepted": true
+    }
+  ],
+  "source_previous_all_S07_clean_low_resolution_RGB_exact": true,
+  "original_audio_technical_pass": true,
+  "original_audio_master_sha256": "4581eb795d37449bb96dce0d0ed4877bf38039f8f6c6646ad2b92ef2709cca81",
+  "audio_actual_exact_samples_per_channel": 2208000,
+  "audio_actual_decoder_padding_samples": 768,
+  "audio_actual_independent_best_offset_samples": 0,
+  "audio_actual_independent_correlation": 0.99949335,
+  "audio_actual_independent_integrated_LUFS": -16.97,
+  "audio_actual_independent_true_peak_dBTP": -1.73,
+  "actual_audio_original_source_clock_cues": 107,
+  "perceptual_audio_listening_verified": false,
+  "owner_final_approval": false,
+  "specialty_props": "S07 original procedural fallback vivid pink wash bar, removed dark shoe pair, white open lattice basket; no unavailable external donor download or donor license claim.",
+  "no_V2": true
+}

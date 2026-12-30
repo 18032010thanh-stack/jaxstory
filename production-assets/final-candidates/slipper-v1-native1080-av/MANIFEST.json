@@ -1,0 +1,206 @@
+{
+  "scope": "Public-safe actual-only V1 PROVISIONAL review proxy and exact separately split full native1080 AV + compact full AV transport, current exact renderer/source plan, original actual picture and objective AV proof, no private source video/reference audio/face/hair raster or protected source data. Each binary transport part <=4MiB and member/whole SHA exact; no duplicated original WAV. Actual full native AV owner-private delivered; no owner final/V2/human listening approval.",
+  "file_count": 33,
+  "total_bytes": 57279878,
+  "binary_parts_count": 14,
+  "files": [
+    {
+      "path": "CREDITS.md",
+      "bytes": 2874,
+      "sha256": "70a4087748749d60b4b7d5598ef2983c45312c2adc56b7fbbbfe9e8f5ffb664e",
+      "git_blob_sha1": "65b5ad612bd3c4c527e5ebd2affce19eb0ddd8c3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9232,
+      "sha256": "f8fb2f01f8941384c2106e6e641e43e050dd64954e5ddd18ca578486071b89e7",
+      "git_blob_sha1": "a91a25175646c669be40cb5c6358e6b564b9388c"
+    },
+    {
+      "path": "SOURCE_DEPENDENCY_PATHS.json",
+      "bytes": 1708,
+      "sha256": "6f5906ee511203df26775cfe15dc47a1f09ac6a0f04c49150a7bdf4740e2dc4a",
+      "git_blob_sha1": "5025d854a7b6ec2556850122205dc307ac0056f3"
+    },
+    {
+      "path": "SOURCE_EVEN_PLAN.json",
+      "bytes": 85419,
+      "sha256": "e8d03c4acf1dfe6b9da386745915ea19b23a5448347cf9aa75a8f5c6091d093e",
+      "git_blob_sha1": "dd417cd8580cb35f94261fe4a2567b88a2ff4aff"
+    },
+    {
+      "path": "Slipper_EP01_V1_PROVISIONAL_full_AV_proxy_432x768.mp4",
+      "bytes": 3850744,
+      "sha256": "088ff3907a583f63e01eb66962f8db3b4b20a58967e4e2473770b83d0ee5da71",
+      "git_blob_sha1": "4defbe63ba621a550d2468adac18f7fa70728422"
+    },
+    {
+      "path": "TRANSPORT.json",
+      "bytes": 6026,
+      "sha256": "09240c553c033400fe5febdd2aff0828dea0b76d51eeb0a6cd44fc2846a0b422",
+      "git_blob_sha1": "46d084a14a868957c23a67c49f6d337c3e0e602c"
+    },
+    {
+      "path": "proof/COMPACT_REVIEW_TRANSPORT_RECEIPT.json",
+      "bytes": 2148,
+      "sha256": "62711d7cdfaeff4a0d0c667b8387c6eac3e1bd148efa11f8b30dca8fc9849b81",
+      "git_blob_sha1": "bdfafa431df7ad5614567d7600a59eb0f79e1e43"
+    },
+    {
+      "path": "proof/EXACT_TRANSPORT_RESTORE.json",
+      "bytes": 843,
+      "sha256": "c4abef1bd6bfca7bdf39c410484f80910bd5dfd2d7a7cce320305e851fb27037",
+      "git_blob_sha1": "71524bcba9040111ff613dc4eb1b7bd8bfee33f5"
+    },
+    {
+      "path": "proof/FINAL_HD_TECHNICAL_PROOF.json",
+      "bytes": 69608,
+      "sha256": "4bc3adc6453b2e3b1ec5b2cb06e7d90603fb9d353ef24dc4b5944fc9e66e518b",
+      "git_blob_sha1": "a3c11178756d3d8076a90ee385dce08cf2cf041d"
+    },
+    {
+      "path": "proof/HD_CLEAN_REOPENS.json",
+      "bytes": 7461,
+      "sha256": "0e8a41121bfaa6459fc47ca94a2b8ce4b25b17ba3c85f49243f76640f4485bc1",
+      "git_blob_sha1": "8a22d465c06ff06f7e68d1edbd59f6c0037bb8e4"
+    },
+    {
+      "path": "proof/HD_RAW_ARCHIVE_RECEIPT.json",
+      "bytes": 77248,
+      "sha256": "b5659b782ac948473f89bed6f3121199608718964d14016e1e83aea6d0e6276d",
+      "git_blob_sha1": "bff4245a3081527c6aca586e15184d5adb6cea07"
+    },
+    {
+      "path": "proof/HD_SOURCE_RENDER_RECEIPT.json",
+      "bytes": 25746,
+      "sha256": "1a148d056cf9e888e328373b544136a0aefcbdfda112916ed909396ea96366f6",
+      "git_blob_sha1": "a32c9ab0675b047a0b500267e42551399a6ca698"
+    },
+    {
+      "path": "proof/INDEPENDENT_GATE_SUMMARY.json",
+      "bytes": 3390,
+      "sha256": "3039a1a2a412bba28c1455f51c65f6f1a1d368123822061c411f19907679fc9b",
+      "git_blob_sha1": "6c98386ccbe880fed947c66cf0f86a717bf17016"
+    },
+    {
+      "path": "proof/PROXY_TRANSPORT_RECEIPT.json",
+      "bytes": 1178,
+      "sha256": "34e3d44154719d38d03594b61eea72ad09f8771e33a9537b4e6e695e1908cff6",
+      "git_blob_sha1": "169354a5d64b34c0b2e74b593b8ccfbe6519f4e6"
+    },
+    {
+      "path": "proof/RENDER_ADAPTER_SMOKE.json",
+      "bytes": 945,
+      "sha256": "3150169a6bda555b9af74b1a0ea3ba55ea26698941710d042b1a04d38c1bac97",
+      "git_blob_sha1": "e2f8a0ab71b0a55a67e0de722ecf9645eec82b61"
+    },
+    {
+      "path": "scripts/composite_native_spa_HD.py",
+      "bytes": 639,
+      "sha256": "74a312aad78df0ee09ac2c5321a55d9e137d972ad8aaedba1ea5b66cdb7cc706",
+      "git_blob_sha1": "ba2aa8a60c51a54921e6fa3397755206613af3e4"
+    },
+    {
+      "path": "scripts/mux_native_even_local.py",
+      "bytes": 4900,
+      "sha256": "f5374d96b1a41a48a7b7a660f61580509b9e6c95f3bc4639cbe17ecd05ee030b",
+      "git_blob_sha1": "003ecdf281d435b2a9daf197a88ab2c78f181366"
+    },
+    {
+      "path": "scripts/render_native_even_blender.py",
+      "bytes": 5408,
+      "sha256": "533c25c68020676461c2142fa4b3c12e1fefff4b80a24d6494b3fb5f5af57ca7",
+      "git_blob_sha1": "e96823e1845a2c95ae6abb176fcb6f27c35973de"
+    },
+    {
+      "path": "scripts/restore_exact_AV.py",
+      "bytes": 2550,
+      "sha256": "8567e14c99207d08816e61bb02854d3476b6bafcbb28a37198e641d0be203a8e",
+      "git_blob_sha1": "654f0dbbc7b5ed2b3e14bb3c7c5b4d69a6772a96"
+    },
+    {
+      "path": "transport/compact_full_AV_review_transport/part-001.bin",
+      "bytes": 4000000,
+      "sha256": "e75436c8da8e2aba9fd380c7b36c9b4a78d47a11b3e986a0c919e3b120dc0056",
+      "git_blob_sha1": "e331dada6c77c390ea1c319394a53aa429b7ed10"
+    },
+    {
+      "path": "transport/compact_full_AV_review_transport/part-002.bin",
+      "bytes": 4000000,
+      "sha256": "3dede97cfa5318648305e6ca058948832f17347aa6a63d366e6fc0f042797ea0",
+      "git_blob_sha1": "a440184f7a773a6ba7d53093a723c9b33ebcd588"
+    },
+    {
+      "path": "transport/compact_full_AV_review_transport/part-003.bin",
+      "bytes": 2912811,
+      "sha256": "cc05c626fb0ce04639856f1de62ad0b12290d046ec2f7a55d44dc17017a3109a",
+      "git_blob_sha1": "d7316c8aa16f040988812bfb16fab8946a747a4b"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-001.bin",
+      "bytes": 4000000,
+      "sha256": "bf43e27608b269af5c68b8353a0e91b95b103ce180596cd517d54260813f1673",
+      "git_blob_sha1": "10db49adc3f77aa36f409ae473c9a4652e692ebd"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-002.bin",
+      "bytes": 4000000,
+      "sha256": "9ce6f5897dd1d9c4fdaca78efd245633dd7f5567e41b50c52da26eab43f7bddd",
+      "git_blob_sha1": "6410b7ad1b413014769d095b54b065ae3f2d5def"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-003.bin",
+      "bytes": 4000000,
+      "sha256": "b0c5658001157f56df6617e4d021886b3d42b5cd307e770662e3deb584f71d64",
+      "git_blob_sha1": "eeab24b4a9bb426240fbbb4f12aecc28e0207941"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-004.bin",
+      "bytes": 4000000,
+      "sha256": "7074d5e5b5049265b4d9e2cc4bce463a3201b98db6cd818f735e25a010aa8f91",
+      "git_blob_sha1": "4afc4fe93a5a94cddaee8ed6fcd30a0b21480617"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-005.bin",
+      "bytes": 4000000,
+      "sha256": "9aca94a18c9d7b4a144bd65889a92bcaaa99caedd2b6fb0a7f010df9b4d8e715",
+      "git_blob_sha1": "e10bb6f4bef6cbabb74a042b1c4b638ef77e2b63"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-006.bin",
+      "bytes": 4000000,
+      "sha256": "c996e01d9548d55252e39a7cba09be4b01c01d3a6b5c0bf573e10a08cf1ed79e",
+      "git_blob_sha1": "12725b123d84588c6605478e0b759fd47a03273a"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-007.bin",
+      "bytes": 4000000,
+      "sha256": "8c96d525cc383a6763d8237ed1f3a68bae2b0b259ab49ef7b4afb1157136f426",
+      "git_blob_sha1": "a64e122626278e1715a31d80e0e846de90d8f874"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-008.bin",
+      "bytes": 4000000,
+      "sha256": "3b27b0e6099cb8915b0dfacfcc500a0a2bfecc5020b98d0d7369d5bb325007a5",
+      "git_blob_sha1": "fa9dcba4210b1478335b92438d728058c3b0470c"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-009.bin",
+      "bytes": 4000000,
+      "sha256": "5ddc0e01fc5abea67de575ba50ec94bb299988d8d224d1740a3d4dfed6fc1616",
+      "git_blob_sha1": "294929747cdf9eef1282918a7d84c9f020c7de5f"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-010.bin",
+      "bytes": 4000000,
+      "sha256": "a78bbac12ad23849b81d582b4687c395b564b9ef598d88363b8f174f3ed63dd0",
+      "git_blob_sha1": "d9d7e206779fe1a285dbdcfa2a1de23111f8b909"
+    },
+    {
+      "path": "transport/native1080_actual_AV/part-011.bin",
+      "bytes": 2209000,
+      "sha256": "484f5b2de506833fb84e677895792f33a271a1be6f12c111ada7f999120fbada",
+      "git_blob_sha1": "2839d0fd11e50884f25a72e1ec41b9f62dd0c581"
+    }
+  ]
+}

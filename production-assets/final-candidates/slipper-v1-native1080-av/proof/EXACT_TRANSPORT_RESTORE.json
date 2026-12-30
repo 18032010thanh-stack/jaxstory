@@ -1,0 +1,32 @@
+[
+  {
+    "logical_filename": "Slipper_EP01_V1_PROVISIONAL_native1080x1920_30fps_original_audio.mp4",
+    "bytes": 42209000,
+    "sha256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+    "part_count": 11,
+    "decoded_video_frames": 1380,
+    "frame_rate": "30/1",
+    "duration_seconds": 46.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "audio_decoded": true,
+    "owner_approved": false
+  },
+  {
+    "logical_filename": "Slipper_EP01_V1_PROVISIONAL_compact_full_AV_720x1280.mp4",
+    "bytes": 10912811,
+    "sha256": "6a29893a8e31d750eab898530648a633332cfec07d1f6222aabff2c28a4c9124",
+    "part_count": 3,
+    "decoded_video_frames": 1380,
+    "frame_rate": "30/1",
+    "duration_seconds": 46.0,
+    "resolution": [
+      720,
+      1280
+    ],
+    "audio_decoded": true,
+    "owner_approved": false
+  }
+]

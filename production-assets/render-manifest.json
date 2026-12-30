@@ -168,6 +168,13 @@
       "sha256": "f0a4b4c13a31f6d8669c798fdd4fc44a928cc0d2e17d062be50d1dd94be2dba8",
       "bytes": 1525660,
       "status": "Independent S08 picture/physical pass, 208@60, no owner/final/audio approval"
+    },
+    "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_full_AV_proxy_432x768.mp4": {
+      "sha": "4defbe63ba621a550d2468adac18f7fa70728422",
+      "sha256": "088ff3907a583f63e01eb66962f8db3b4b20a58967e4e2473770b83d0ee5da71",
+      "bytes": 3850744,
+      "status": "Actual-only full 432x768 30fps original-audio GitHub review proxy, 1380 frames / 46 s, downsampled from exact genuine native1080 V1 PROVISIONAL candidate; not native master",
+      "transport_only": true
     }
   },
   "transported_render": {
@@ -239,6 +246,22 @@
       "proxy": "renders/slipper/whole-V1-provisional-picture-review-proxy-silent.mp4",
       "transport_kind": "exact_generated_actual_native_silent",
       "status": "Independent whole native picture assembly pass, 2759@60 45.983333 s; earlier original-only three specialty props provisional; no owner/final/audio approval"
+    },
+    "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_native1080x1920_30fps_original_audio.mp4": {
+      "sha256": "8fda584a87fb3d43ceaf9b86efae1c3a6ddc39e74989d45bdd295861117e2887",
+      "bytes": 42209000,
+      "parts_manifest": "final-candidates/slipper-v1-native1080-av/TRANSPORT.json",
+      "transport_kind": "native1080_actual_AV",
+      "proxy": "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_full_AV_proxy_432x768.mp4",
+      "proxy_transport_only": true,
+      "status": "Independent whole actual picture and objective AV V1 PROVISIONAL candidate pass; S07 three original-only specialty props pending owner resolution; three harmless HD packed-clean micro-raster exceptions disclosed, actual source/archives/decoded video exact; perceptual listening and owner final acceptance pending"
+    },
+    "final-candidates/slipper-v1-native1080-av/Slipper_EP01_V1_PROVISIONAL_compact_full_AV_720x1280.mp4": {
+      "sha256": "6a29893a8e31d750eab898530648a633332cfec07d1f6222aabff2c28a4c9124",
+      "bytes": 10912811,
+      "parts_manifest": "final-candidates/slipper-v1-native1080-av/TRANSPORT.json",
+      "transport_kind": "compact_review_AV",
+      "status": "Exact full 720x1280 30fps 1380-frame 46s compact AV transport only, original AAC stream retained, restore exact parts; not native master or owner acceptance"
     }
   },
   "notes": "Teacher S1 R4 through S9 R2 independently passed; superseded R3 and S3 R7 retained. Slipper S1–6 Q/I/G current; Pick Dad S1–6 F/G current. Not owner/episode/audio/final. Slipper S07 H and S08 D independently passed picture/physics; complete provisional whole native picture assembly all 2759 exact locked decoded frames and seven joins independently passed. Original-only three specialty props remain provisional. Actual-only silent native renders, compact proxies labeled separately; no private references or audio, owner/final approval not established."
