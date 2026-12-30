@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "format": "ordered parts of deterministic tar.ustar.zstd; raw native Blender binaries; decode window 128 MiB",
+  "max_part_bytes": 4194304,
+  "groups": {
+    "scene06": {
+      "archive": {
+        "bytes": 22022053,
+        "sha256": "031f2e1429dca87c0a2d7226442d3647ca782d25e1a311e65436c6b3443b71a7"
+      },
+      "files": [
+        {
+          "path": "native/S06_COURT_F.blend",
+          "bytes": 106561360,
+          "sha256": "caf206b8144ede654389d7064d721dd20c48844294296dd2fffdb310200ef6aa"
+        },
+        {
+          "path": "native/S06_FIELD_G.blend",
+          "bytes": 88611453,
+          "sha256": "8e4e3c67f5939028d56ce00c0b7bd5b0e6fc2be6619e1e1104f9233f67f9a39a"
+        }
+      ],
+      "parts": [
+        {
+          "path": "parts/scene06/scene06.tar.zst.part01",
+          "bytes": 4194304,
+          "sha256": "6cd34336c055aac16de342c3e4c7ec57d3bf52ceee3cda6f9bca6dc2603b6c5c"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part02",
+          "bytes": 4194304,
+          "sha256": "b1f4d889de6e0f86a80db12a05091a3611e4a39dad7d2be52d7c730547bff964"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part03",
+          "bytes": 4194304,
+          "sha256": "ae01532e6c438377fccb9cff9bcab7b1f22d4312d70af2d4322e000ff5e92c2f"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part04",
+          "bytes": 4194304,
+          "sha256": "41b4c217546147a42cc85c4655a28fa717e4943eba1c5979ded65f79d542d6f4"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part05",
+          "bytes": 4194304,
+          "sha256": "a66d16d7c78a228f3f970bc41814ca9e2fa487d28e761507c005451750481df3"
+        },
+        {
+          "path": "parts/scene06/scene06.tar.zst.part06",
+          "bytes": 1050533,
+          "sha256": "c2c69e5ccc6d06bc23de8e4a049ccef91c9380968f6f8ac4511b292339d2c068"
+        }
+      ]
+    }
+  },
+  "canonical_source_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "visual_previews": [
+    {
+      "path": "production-assets/renders/pick-dad/scene06-FG-silent.mp4",
+      "bytes": 5228864,
+      "sha256": "b1efc0981dc180da0ce567ef7815c47db83fe96443117cabc6d857b2f2d4fca8"
+    }
+  ]
+}

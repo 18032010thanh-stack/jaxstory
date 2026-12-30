@@ -1,0 +1,231 @@
+{
+  "scene": "S06",
+  "source_frame_range": [
+    1487,
+    1789
+  ],
+  "native_frames": 303,
+  "fps": 60,
+  "production_status": "independent complete Court F / Field G whole-scene visual PASS and exact S05 seam; not final audio/episode",
+  "components": {
+    "court": {
+      "file": "native/S06_COURT_F.blend",
+      "local_frame_range": [
+        1,
+        303
+      ],
+      "raw_resolution": [
+        540,
+        960
+      ],
+      "spans": [
+        [
+          1487,
+          1625,
+          1
+        ],
+        [
+          1742,
+          1789,
+          256
+        ]
+      ],
+      "offscreen_physical_timeline": [
+        1626,
+        1741
+      ],
+      "original_packed_source_sha256": "ad9141f2a517b3a0028e71a245ff67707f555aa3ea1a22e10f66767e6238c974"
+    },
+    "field": {
+      "file": "native/S06_FIELD_G.blend",
+      "local_frame_range": [
+        1,
+        116
+      ],
+      "raw_resolution": [
+        540,
+        960
+      ],
+      "spans": [
+        [
+          1626,
+          1741,
+          1
+        ]
+      ],
+      "original_packed_source_sha256": "c655e17aba71dd2dbfbc5f6d41c28b133dbad01de2ad1e36ad43a4b0bc1ef7d2"
+    }
+  },
+  "scene_captions": {
+    "S06": [
+      [
+        1487,
+        1492,
+        "GUY"
+      ],
+      [
+        1493,
+        1504,
+        "NO!"
+      ],
+      [
+        1505,
+        1518,
+        "5"
+      ],
+      [
+        1519,
+        1525,
+        "I"
+      ],
+      [
+        1526,
+        1537,
+        "SAID"
+      ],
+      [
+        1538,
+        1542,
+        "WHAT"
+      ],
+      [
+        1543,
+        1549,
+        "CAN"
+      ],
+      [
+        1550,
+        1554,
+        "YOU"
+      ],
+      [
+        1555,
+        1561,
+        "DO"
+      ],
+      [
+        1562,
+        1569,
+        "FOR"
+      ],
+      [
+        1570,
+        1576,
+        "ME"
+      ],
+      [
+        1577,
+        1581,
+        "HE"
+      ],
+      [
+        1582,
+        1601,
+        "SMILED"
+      ],
+      [
+        1602,
+        1611,
+        "I'LL"
+      ],
+      [
+        1612,
+        1618,
+        "GIVE"
+      ],
+      [
+        1619,
+        1625,
+        "YOU"
+      ],
+      [
+        1626,
+        1640,
+        "10"
+      ],
+      [
+        1641,
+        1659,
+        "BROTHERS"
+      ],
+      [
+        1660,
+        1673,
+        "PLUS"
+      ],
+      [
+        1674,
+        1685,
+        "YOU"
+      ],
+      [
+        1686,
+        1695,
+        "THAT'S"
+      ],
+      [
+        1696,
+        1700,
+        "A"
+      ],
+      [
+        1701,
+        1712,
+        "FULL"
+      ],
+      [
+        1713,
+        1731,
+        "FOOTBALL"
+      ],
+      [
+        1732,
+        1743,
+        "TEAM"
+      ],
+      [
+        1744,
+        1755,
+        "MOM"
+      ],
+      [
+        1756,
+        1778,
+        "SAID"
+      ],
+      [
+        1779,
+        1789,
+        "NEXT"
+      ]
+    ]
+  },
+  "canonical_project_commit": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "actual_only_video": {
+    "path": "production-assets/renders/pick-dad/scene06-FG-silent.mp4",
+    "sha256": "b1efc0981dc180da0ce567ef7815c47db83fe96443117cabc6d857b2f2d4fca8"
+  },
+  "current_materials": {
+    "recipes/authored_current_materials/coach_authored_input/applicant_5_arm.png": "72d332fd000ace100601f4e7ffe0dd7fd2ce4ed48906402088e309485c7e0d81",
+    "recipes/authored_current_materials/coach_authored_input/applicant_5_torso.png": "f9e07b73f41c067086f30e9b1ba60e2d8ae96fa119c54a3c033938d9679c3f92",
+    "recipes/authored_current_materials/fine_grass.png": "a706109b9032998cdffef2cfa6c4109b29cfc713ed4b240f46cfe61be9fe7d9e",
+    "recipes/authored_current_materials/polo_arm.png": "c041a87e584d345860ce7a7d02d7e054c3ef32e6831832a8d760f71a6c744674",
+    "recipes/authored_current_materials/polo_torso.png": "0f7c78e0b64d8f47d3d9bad0d045a6f4663026c40a4f4639d8d65c3ea8ccc65c",
+    "recipes/authored_current_materials/sky_final.png": "1169bfc9b9f791a21065e22255bd86e51ca0ea056b92a033ed0aaaf8f84de29a",
+    "recipes/authored_current_materials/son_arm_clean.png": "518ecae8887bac668ebc87b8795ab26f0533c62b5e6e7b807c4d65c3559b36b4",
+    "recipes/authored_current_materials/son_legs.png": "88e5e1f2b792af42f1aa3ba10d7349c2fb8cbaf1c2f9c2a03cc92d07b7ebe64e",
+    "recipes/authored_current_materials/son_torso_clean.png": "7f1224190c310fde2d579bb94d5f0d7e814cd42edf09c3638d2385840ec356dc",
+    "recipes/authored_current_materials/team_arm_clean.png": "6e64f3d806d08e1e2c7c6ad80bfbea1d78c097d329c34d95664a40d707c4fe75",
+    "recipes/authored_current_materials/team_legs.png": "12fc7c423f62375434d0d2283b1c6ff3d2db9ce1891c862e71cdbf24956fc23d",
+    "recipes/authored_current_materials/team_torso_clean.png": "c1c5652f53ad148cb1881705ee05e70bec4ddd2b43a5b86619fff88cba30fd47"
+  },
+  "football_source": "recipes/props/football/source_manifest.json",
+  "field_wardrobe": {
+    "original_Lead_role": "PD_SON_JUDGE",
+    "red_team_shirt_and_legs": "son_torso_clean.png / son_arm_clean.png / son_legs.png",
+    "cyan_coach_role": "PD_AP05",
+    "cyan_coach_polo": "polo_torso.png / polo_arm.png",
+    "original_brothers": "PD_BRO_01 \u2026 PD_BRO_10",
+    "do_not_substitute": "PD_AP05_FOOTBALL or PD_FAMILY_DAD_RESERVED"
+  }
+}

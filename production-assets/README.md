@@ -8,7 +8,7 @@ Current renders are actual generated Blender picture previews of complete narrat
 - [Production knowledge and QA status](../production-docs/README.md)
 
 ## Render previews
-- Teacher: Scene 1 R3 is a preserved superseded baseline. Scene 1 R4 independently passed whole-scene animated 3D fire, visible exterior cord, natural local light and body-clearance QA; S2 R8, S3 R9, S4 R4, S5 R5, S6 R6 and S7 R4 independently passed, including both S3 corrected seams and later joints. S3 R7 superseded bathroom baseline.
+- Teacher: Scene 1 R3 is a preserved superseded baseline. Scene 1 R4 independently passed whole-scene animated 3D fire, visible exterior cord, natural local light and body-clearance QA; S2 R8, S3 R9, S4 R4, S5 R5, S6 R6, S7 R4 and S8 R2 independently passed, including both S3 corrected seams and later joints. S3 R7 superseded bathroom baseline.
 - Slipper: scenes 1–5 independently passed, current S4 Q and S5 I include owner-directed acting and chase corrections. S4 O retained as superseded baseline.
 - Pick Dad: scenes 1–6, E4 + Son wardrobe refinement and exact native grounded gait, independently passed whole-scene picture QA. S5 H4b and S6 Court F/Field G current.
 
