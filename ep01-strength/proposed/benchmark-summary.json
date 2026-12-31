@@ -1,0 +1,25 @@
+{
+  "status": "ISOLATED_PROPOSAL_ONLY_NO_LIVE_SYSTEM_CHANGED",
+  "upstream_blender_style_collector_sha256": "93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1",
+  "proposed_full_candidate_sha256": "1c4ecfba626aa1d596b3e5643b189c44e0b7c69871ed46ead4ff942dfe025ca2",
+  "cache_equivalence": {
+    "evaluated_geometry": "SHA256 over actual float positions, active UV coordinates, loop indices, polygon material-index and loop starts/counts, with shape/field lengths. Existing geometry serializer runs on every miss. Role-by-material taxonomy included in identity key. Materials computed by original code unchanged.",
+    "bvh": "Per-object last evaluated geometry footprint and exact world matrix. Changed mesh, UV, shape-key result/mesh modifier output or transform invalidates. No collisions, rays, actor material/rig properties, camera path or support diagnostics omitted."
+  },
+  "exact_benchmarks": [
+    {
+      "frames": 5,
+      "stock_wall_s": 34.468,
+      "candidate_wall_s": 16.089,
+      "byte_identical_output_sha256": "102579e35d69e00fe992a6439190cafae87f38a1178032031a4a66248f9acc2c"
+    },
+    {
+      "frames": 29,
+      "stock_wall_s": 202.529,
+      "candidate_wall_s": 40.265,
+      "byte_identical_output_sha256": "bf174966a82c8f76b4be602eb89f104f368c84605cbb9528de53001c20b52837",
+      "scope": "Whole EP01 selected ordinals covering all acts, active face/wardrobe state, weak-to-muscular shapes, camera changes, props and collision cases. Not a production stage receipt."
+    }
+  ],
+  "full_S01": "R7 all-frame output still in flight; do not use candidate to claim scene/visual approval or replace declared locked upstream tool until ordered by Root"
+}

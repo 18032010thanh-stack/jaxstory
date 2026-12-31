@@ -192,7 +192,7 @@ fade_at(D,1,False)
 for s0,x,y,lean,arm,emotion in [(0,-3.4,-.80,-10,-20,135),(.19,-3.38,-.8,-13,-31,135),(.42,-3.31,-.8,-12,-32,18),(.76,-3.19,-.8,-11,-31,18),(1.03,-3.15,-.8,-8,-28,18)]:
     d(frame(s0),K,(x,y),90,lean,left=-13,right=arm,legs=(4,-7),head=(8,0,-8),ex=emotion)
     if s0==.42:
-        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-3.75))
+        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-4.09))
         FH.location.y=float(gr.y-(FR.location.y+FD.location.y))
         FH.location.z=float(gr.z)
         S['fridge_contact_target_at_0_42']=tuple(gr)
@@ -574,6 +574,8 @@ index={"asset":"EP01 Strength", "stage":arg.stage,"status":"AUTHORING_NOT_QA_APP
                                      "mapping":"ordinal out n → source presentation ordinal 2n"},
        "shot_cameras":[{"native_frame":f,"camera":name,"set":g.name} for f,name,o,g in SHOTS],
        "literal_actor_roles":[o['family_actor_id'] for o in ACTORS],
+       "actual_start_misc_selector_by_actor":{o['family_actor_id']:int(o["canonical_misc"]) for o in ACTORS},
+       "morph_is_locked_to_authored_weakened_arm_shape_only":True,
        "technical_gates_unclaimed":["actual evaluated physical review", "current GitHub provider lease", "independent stage QA"],
        "cast_source_references":{"lead":"TCH-REDHEAD canonical replacement","father":"Owner-approved Slipper-E canonical Tank rig and restored original auburn Pal; temporary weak arm shape is the explicit story beat, no bone modifications."},
        "never_upload_raw_native_or_original":True}

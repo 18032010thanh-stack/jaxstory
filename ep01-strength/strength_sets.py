@@ -51,7 +51,9 @@ def kitchen():
     B('Fridge real divider at freezer floor',(-.39,0,5.22),(3.81,4.20,.18),'e3edf1',f)
     dr=E('Fridge lower authentic hinge',(-2.79,2.20,0),f)
     B('Fridge lower heavy steel door',(0,-2.19,2.65),(.46,4.43,4.88),'fffbed',dr,.12)
-    h=B('Fridge lower functional pull',(-.96,-3.70,3.16),(.57,.29,1.25),'83969b',dr,.14)
+    h=B('Fridge lower functional pull',(-1.30,-3.70,3.16),(.53,.25,1.25),'83969b',dr,.14)
+    for z in (2.64,3.69):
+        B('Fridge projecting grip attachment',(-.82,-3.70,z),(.55,.18,.17),'83969b',dr,.055)
     B('Fridge top freezer',(-2.80,0,6.75),(.45,4.45,3.19),'f9fbec',f,.12)
     B('Freezer brushed pull',(-3.51,-1.49,6.55),(.33,.28,1.03),'83969b',f,.13)
     t=text('Tiny family fridge magnet','♥',(-3.06,.5,4.17),.33,'b84544',f,rot=(pi/2,0,-pi/2))

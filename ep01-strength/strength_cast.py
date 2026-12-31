@@ -88,6 +88,7 @@ def expressions(r,head,ids,skin,misc,preserve_first=False):
     targets=[a.to_socket for a in t.links if a.from_node==t0 and a.from_socket==t0.outputs['Color']]
     assert targets
     r['canonical_misc']=base
+    r['canonical_misc_states']=list(ids)
     node=t0
     for mid in ids[1:]:
         tx=nodes.new('ShaderNodeTexImage')
