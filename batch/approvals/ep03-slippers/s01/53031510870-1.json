@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "episode": "ep03-slippers",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "9f835f612af97e20016184ec6f8fbc068f7bacb1",
+  "run_id": 53031510870,
+  "run_attempt": 1,
+  "job_id": 164208821487,
+  "native_sha256": "ebff786778bb4c02660298cd0643b0e81a26dd7af7d96819a91b2fbe3e28e961",
+  "snapshot_sha256": "507ad75d68df9875a8b014a7933c5cc7e3c6547e3d959e3cfd7b1d3a0c1a4aa7",
+  "authorized_output_ordinals": [
+    0
+  ],
+  "producer": "a3-family-wife",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Exact current provider native, source, physical, canonical donors and independent scoped review were verified. Six controlled opening light adjustments warrant one actual ordinal 0 shade witness only; no motion or stage approval.",
+  "evidence_commit": "1ccf99439c2b4caaeba6f71167229633a204e9dc",
+  "evidence_files": {
+    "donor.json": "73541feb9746ebaf57d3623433e29f8b2117dc8dbfd98a5513a9b03643c395b8",
+    "contract.json": "51182ac437167ba685de9df21d2181f45147efac1c95b92319d1a34f3c4e81fc",
+    "camera-source-intents.json": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff",
+    "canonical-outfit-evidence.json": "0eec81dcd7296a6225bb791863a0c1e3523546265553fea8d39897bc9b071725",
+    "cinematic.json": "8ec94b41934be134f98ab39dc4ffce7d2afd51acf72d438465dfada9b3477b00",
+    "canonical-donor-evidence.json": "9a73ae9e9f63fab1b4c76b6de5b1d3392fcaa48ec062660275e504535afb488e",
+    "physical.json": "982db0285f07af264c3b62b4178461cf75568ac1c46a13d619cb7534ebac9517",
+    "role-source-evidence.json": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+  }
+}
