@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: jax-family-ep02-native-evidence
   cancel-in-progress: false
@@ -11,11 +12,18 @@ jobs:
   ep02-native:
     if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: |
+            production-episodes/ep02-parking
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
       - name: Install known successful Blender runtime
         run: |
           set -euo pipefail
