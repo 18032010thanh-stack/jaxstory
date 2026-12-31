@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "${GITHUB_ACTIONS:-}" = true
+export XDG_CACHE_HOME="$PWD/.cache"
+mkdir -p scene-out
+trap 'tail -30 build.log || true' ERR
+echo 'Prepare the original V1 3D sets and the V2 scene motion'
+sed -i 's# "$T/teacher-audio-original"##' bootstrap.sh
+sed -i 's/teacher-scene11 teacher-audio-original; do/teacher-scene11; do/' hydrate.sh
+timeout 480 bash bootstrap.sh >build.log 2>&1
+cp camera/{lens.py,path.json,dialogue_lock.py,exterior.py,encode.py} .
+sed -i '/^from v2_motion_guard/a from lens import compose' render_v2.py
+sed -i '/^  ca0,ln0,delta,dep=stage_camera/a\  compose(s,camera,n,f,k,idx);delta=tuple(camera.location-ca0.translation)' render_v2.py
+render() {
+  local script="$1" job="$2"
+  shift 2
+  echo "Render native Blender job $job"
+  blender -t 3 --disable-autoexec -b --python-exit-code 97 -P "$script" -- "$job" full "$@" >>build.log 2>&1
+}
+case "$1" in
+ 1) render render_v2.py 0; render render_v2.py 1 110; render exterior.py 1 ;;
+ 5) render render_v2.py 8 ;;
+ 8) render render_v2.py 12 ;;
+ *) exit 2 ;;
+esac
+JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out" python3 encode.py "$1"
+cat receipts/*_full.jsonl > "scene-out/scene-$1.jsonl"
