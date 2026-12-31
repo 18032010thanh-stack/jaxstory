@@ -1,4 +1,4 @@
-# EP04 Entry R19: one bounded GitHub-only runner
+# EP04 Entry R20 facial path over preserved R19 physics: one bounded GitHub-only runner
 
 This YAML is **inert** under `batch/ep04-toys`. Only Root may install/activate it after free-runner readiness, current local physical evidence, and active revision review. No local or cloud image generation/render is authorized.
 
@@ -12,3 +12,5 @@ This YAML is **inert** under `batch/ep04-toys`. Only Root may install/activate i
 The runner ledger has no cloud render fallback, no external audio fetch, and no queue/lease shortcut. Preserve the original background/effects only against authentic owner-supplied audio and localized dialogue as separately authorized.
 
 An optional exact verified-cache reader can be requested only for the fresh R19 run. In R19 local cross-case, 26 sampled exact source ordinals covering different cuts and previous major failures gave identical complete JSON bytes at SHA 5fba9f92bfaa3d390ece3c00ab7b8c1b610fbc413fe5e3871ac6a5510a62b8cb from stock and A1 verified cache (156.086s versus 22.898s observed). A1 had also tested all 150 in its own scope; this does not replace full EP04 provider collection or establish stage approval. Stock remains the fail-closed fallback on unavailable/mismatched code or incomplete output. Both selected actual reader byte hashes and real complete snapshot hashes are exported.
+
+R20 adds a fail-closed source face preflight before official provider numeric and a same-job independent neutral face output read. Each actual 219-frame role reads one expected real packed Misc texture matching the active node path and authorized archive bytes, not just a requested ID. It preserves Redhead's original active Hue/Saturation, AO/facing and Emission; only the real old image feed is replaced by genuine selected drawing. Exact R19 baseline fails this test before any pixels; R20 local repaired native passes 219/219 plus the original fixed physical graph unchanged. Two exact face proof SHA values are added to the same physical decision envelope. This remains an inert workflow and not clip QA.

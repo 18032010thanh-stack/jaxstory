@@ -21,6 +21,7 @@ case "${1:?phase}" in
     install -D -m 600 "$repo/batch/language-policy-approval.json" "$JOB/language-policy-approval.json"
     cp "$here/source-beats.json" "$JOB/source-beats.json"; cp "$here/prop_sources.json" "$JOB/prop_sources.json"
     cp "$here/stage-spec-template.json" "$JOB/spec.json"
+    install -D -m 600 "$here/face-expression-plan.json" "$JOB/face-expression-plan.json"
     blender -b "$NATIVE_DIR/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/slice_opening.py" -- "$JOB/opening-slice.blend"
     blender -b "$JOB/opening-slice.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/native.blend" "$JOB/rebased-deps.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/inventory.json"
@@ -29,6 +30,10 @@ case "${1:?phase}" in
     "$py" -c 'import json,sys; assert not json.load(open(sys.argv[1]))["absent_required_role_shots"]' "$JOB/visibility-preflight.json"
     blender -b "$NATIVE_DIR/neutral-cast-private.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/donor.native.blend" "$JOB/rebased-donor-deps.json"
     blender -b "$JOB/donor.native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/donor-inventory.json"
+    MISC_INPUT="$JOB/deps/build/private-redhead/Misc"
+    test -d "$MISC_INPUT"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/face_source_preflight.py" -- opening "$JOB/face-expression-plan.json" "$MISC_INPUT" "$JOB/live-face-witness.json"
+    blender -b "$JOB/donor.native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/face_source_preflight.py" -- neutral "$JOB/face-expression-plan.json" "$MISC_INPUT" "$JOB/neutral-face-witness.json"
     "$py" "$here/spec_entries.py" "$JOB" bind
     ;;
   collect)

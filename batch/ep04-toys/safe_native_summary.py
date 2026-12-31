@@ -16,6 +16,11 @@ diff={k:[x for x,v in d['actor_identities'][k].items() if nd['actor_identities']
 motion=(p/'opening-motion-numeric.json').read_bytes();md=json.loads(motion)
 assert md['native_sha256']==d['native_sha256'] and md['official_output_ordinals']==[0,218]
 assert md['active_prop_pairs']['frames']==219 and md['architecture']['frames']==219
+liveface=(p/'live-face-witness.json').read_bytes();lf=json.loads(liveface)
+neutralface=(p/'neutral-face-witness.json').read_bytes();nf=json.loads(neutralface)
+assert lf['mode']=='opening' and lf['total_verified_native_frames']==219 and lf['native_sha256']==d['native_sha256']
+assert nf['mode']=='neutral' and nf['total_verified_native_frames']==1 and nf['native_sha256']==nd['native_sha256']
+assert lf['plan_sha256']==nf['plan_sha256']==hashlib.sha256((p/'face-expression-plan.json').read_bytes()).hexdigest()
 prov=provider_gate.provider(provider_gate.env());evidence=provider_gate.gate_expected(provider_gate.env(),p,prov,d)
 hits=collections.defaultdict(list)
 for f,row in d['diagnostics'].items():
@@ -37,4 +42,6 @@ for name,expected in [('native-evidence.json',n),('donor.json',neutral)]:
  reader=json.loads((p/(name+'.reader.json')).read_text())
  assert reader['actual_full_snapshot_sha256']==hashlib.sha256(expected).hexdigest()
  (out/(name+'.reader.json')).write_text(json.dumps(reader,indent=2)+'\n')
+(out/'same-run-live-face-witness.json').write_bytes(liveface)
+(out/'same-run-neutral-face-witness.json').write_bytes(neutralface)
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')

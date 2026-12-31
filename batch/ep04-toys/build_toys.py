@@ -118,22 +118,47 @@ def minor(n,hair,head,skin,cloth,scale,faceids):
  expressions(h,faceids,(*color(skin),1))
  return r
 def expressions(h,states,skin=None):
- ma=h.data.materials[0].copy();ma.use_nodes=True; h.data.materials[0]=ma
- n=ma.node_tree;sh=next(x for x in n.nodes if x.type=='BSDF_PRINCIPLED');i=sh.inputs['Base Color']
- if skin is None:skin=tuple(i.default_value)
- for lk in list(i.links):n.links.remove(lk)
+ # Preserve the canonical *active* lighting stack and only replace the genuine
+ # facial texture feed. Redhead renders with Emission/AO/HueSat, unlike Dad and Baby.
+ original=h.data.materials[0];ma=original.copy();ma.use_nodes=True;h.data.materials[0]=ma
+ n=ma.node_tree;pr=next(x for x in n.nodes if x.type=='BSDF_PRINCIPLED')
+ output=[x for x in n.nodes if x.type=='OUTPUT_MATERIAL' and x.is_active_output and x.target in {'ALL','CYCLES'}]
+ assert len(output)==1 and len(output[0].inputs['Surface'].links)==1,h.name
+ surface=output[0].inputs['Surface'].links[0].from_node
+ previous=None
+ if surface.type=='EMISSION':
+  assert h.name=='Redhead | Head'
+  previous=next(x for x in n.nodes if x.type=='TEX_IMAGE' and x.image and x.image.name=='Redhead Misc 18')
+  legacy=[k for k in previous.outputs['Color'].links if k.to_node.type=='HUE_SAT' and k.to_socket.name=='Color']
+  assert len(legacy)==1,h.name
+  sink=legacy[0].to_socket
+  image=previous.image;p,q=tuple(image.size)
+  corners=[tuple(image.pixels[(x+y*p)*4:(x+y*p)*4+4]) for x,y in ((0,0),(p-1,0),(0,q-1),(p-1,q-1))]
+  assert all(c==corners[0] for c in corners) and corners[0]==tuple(original.diffuse_color),(h.name,corners)
+  skin=corners[0]
+ else:
+  assert surface==pr,(h.name,surface.type)
+  sink=pr.inputs['Base Color']
+  if skin is None:skin=tuple(sink.default_value)
+ for lk in list(sink.links):n.links.remove(lk)
  root=n.nodes.new('ShaderNodeRGB');root.outputs[0].default_value=skin;pix=root.outputs[0]
  for mid in sorted(set(x for _,x in states)):
   im=b.data.images.load(str(FACES/('texture.%04d.png'%mid)),check_existing=True)
   if not im.packed_file:im.pack()
   tx=n.nodes.new('ShaderNodeTexImage');tx.image=im;tx.label='Verified original Misc '+str(mid);tx.extension='EXTEND'
+  if previous is not None:
+   tx.interpolation=previous.interpolation;tx.projection=previous.projection;tx.extension=previous.extension
+   for l in previous.inputs['Vector'].links:n.links.new(l.from_socket,tx.inputs['Vector'])
   layer=n.nodes.new('ShaderNodeMixRGB');n.links.new(tx.outputs['Alpha'],layer.inputs[0]);n.links.new(tx.outputs['Color'],layer.inputs[2]);layer.inputs[1].default_value=skin
   sel=n.nodes.new('ShaderNodeMixRGB');sel.name='Misc%04d'%mid;n.links.new(pix,sel.inputs[1]);n.links.new(layer.outputs[0],sel.inputs[2]);pix=sel.outputs[0]
   for t,q in states:
    sel.inputs[0].default_value=float(mid==q);sel.inputs[0].keyframe_insert('default_value',frame=f(t))
  for fc in n.animation_data.action.fcurves:
   for k in fc.keyframe_points:k.interpolation='CONSTANT'
- n.links.new(pix,i);ma['authorized_misc_ids']=sorted(set(x for _,x in states))
+ n.links.new(pix,sink);ma['authorized_misc_ids']=sorted(set(x for _,x in states))
+ ma['actual_misc_source_path']='active canonical shader via same legacy texture socket'
+ if previous is not None:ma.diffuse_color=skin
+
 expressions(b.data.objects['Redhead | Head'],[(0,18),(1.59,20),(3.26,17),(4.35,99),(5.85,20),(7.51,18),(10.9,20),(12.46,17),(14.05,39),(15.68,98),(18.5,20),(21.82,18),(23.5,47),(26.25,52),(27.6,113),(29.65,102),(35.3,20),(38.22,18),(39.26,102)],(*color('ffe0b2'),1))
 expressions(b.data.objects['R6 | Head'],[(0,18),(1.51,5),(3.19,24),(4.16,31),(5.75,32),(7.34,18),(9.18,24),(10.05,18),(12.55,5),(17.65,31),(20.99,135),(22.10,102),(31.07,32),(33.0,18),(36.87,31),(38.67,5)])
 baby=minor('BabySister','rosa','e6eff7','9cbfda','262337',.403,[(0,18),(1.66,47),(3.03,1),(3.77,20),(5.3,17),(7.4,18),(12.59,23),(16.53,17),(17.75,102),(19.55,99),(21.1,18),(35.31,18),(36.95,17),(38.3,18)])
