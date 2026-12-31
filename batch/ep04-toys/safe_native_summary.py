@@ -33,4 +33,8 @@ with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
 with gzip.open(out/'independent-neutral-donor-numeric.json.gz','wb') as z:z.write(neutral)
 with gzip.open(out/'same-run-candidate-visibility.json.gz','wb') as z:z.write(visibility)
 with gzip.open(out/'same-run-opening-motion-numeric.json.gz','wb') as z:z.write(motion)
+for name,expected in [('native-evidence.json',n),('donor.json',neutral)]:
+ reader=json.loads((p/(name+'.reader.json')).read_text())
+ assert reader['actual_full_snapshot_sha256']==hashlib.sha256(expected).hexdigest()
+ (out/(name+'.reader.json')).write_text(json.dumps(reader,indent=2)+'\n')
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')

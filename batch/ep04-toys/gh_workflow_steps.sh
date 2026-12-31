@@ -34,12 +34,12 @@ case "${1:?phase}" in
   collect)
     : "${JOB:?Job scope and complete spec required}"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/opening_motion_numeric.py" -- "$JOB"
-    "$py" "$v" style-collect "$JOB" "$JOB/native-evidence.json" --threads 2
+    bash "$here/collect_style_reader.sh" "$JOB" "$JOB/native-evidence.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/provider_candidate_visibility.py" -- "$JOB"
     "$py" "$here/spec_entries.py" "$JOB" donor
     restore_spec() { mv "$JOB/scene-spec.actual.json" "$JOB/spec.json"; }
     trap restore_spec EXIT
-    "$py" "$v" style-collect "$JOB" "$JOB/donor.json" --threads 2
+    bash "$here/collect_style_reader.sh" "$JOB" "$JOB/donor.json"
     ;;
   contract)
     : "${JOB:?Job scope and full actual evidence required}"

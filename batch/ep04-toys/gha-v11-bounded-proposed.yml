@@ -16,6 +16,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       EP: batch/ep04-toys
+      EP04_STYLE_READER: verified-cache
     steps:
       - name: Set private runtime paths on the actual runner
         shell: bash
