@@ -1,0 +1,184 @@
+name: Tall — exact missing-only native recovery
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/recovery-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      any_missing: ${{ steps.look.outputs.any_missing }}
+      any_assembly: ${{ steps.look.outputs.any_assembly }}
+      jobs: ${{ steps.look.outputs.jobs }}
+      variants: ${{ steps.look.outputs.variants }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EP_VER: '1'
+      EP_ROOT: ${{ github.workspace }}/episodes/tall-20261231
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - id: look
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" discover
+  scenes:
+    needs: inspect
+    if: needs.inspect.outputs.any_missing == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.inspect.outputs.jobs) }}
+    env:
+      RECOVER_SCENE: ${{ toJSON(matrix.shard) }}
+      EP_SEG: ${{ matrix.shard.scene }}
+      EP_VER: ${{ matrix.shard.v }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      EP_THREADS: '4'
+      EP_LOCK: none
+      EP_ENGINE: BLENDER_EEVEE_NEXT
+      EP_PERCENT: '100'
+      EP_SAMPLES: '2'
+      EP_STEP: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Keep each source scene on one standard machine and restrict public outputs
+        shell: bash
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          case "$EP_SEG" in A|H) NCH=4;; B|C|D) NCH=3;; E|G) NCH=2;; F) NCH=7;; *)exit 1;;esac
+          echo "NCH=$NCH" >> "$GITHUB_ENV"
+      - name: SHA-check official Blender; standard software rendering
+        run: bash "$EP_ROOT/ci/install_blender.sh"
+      - name: Recreate only original authorized studio dependencies
+        run: bash "$EP_ROOT/ci/exact_atlas_runtime.sh"
+      - name: Freeze approved R7-R10 native EDL and verify private canonical signatures
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" prepare
+      - name: Chunk 0 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 0)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 0)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk0
+          path: ${{ runner.temp }}/shard00/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 1 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 1)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 1)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk1
+          path: ${{ runner.temp }}/shard01/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 2 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 2)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 2
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 2)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk2
+          path: ${{ runner.temp }}/shard02/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 3 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 3)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 3
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 3)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk3
+          path: ${{ runner.temp }}/shard03/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 4 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 4)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 4)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk4
+          path: ${{ runner.temp }}/shard04/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 5 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 5)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 5
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 5)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk5
+          path: ${{ runner.temp }}/shard05/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 6 • native 1080p60, independently verified RGB
+        if: contains(matrix.shard.missing, 6)
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" chunk 6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: contains(matrix.shard.missing, 6)
+        with:
+          name: Tall-True60-${{ matrix.shard.scene }}-V${{ matrix.shard.v }}-chunk6
+          path: ${{ runner.temp }}/shard06/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  whole:
+    needs: [inspect, scenes]
+    if: always() && needs.inspect.result == 'success' && needs.inspect.outputs.any_assembly == 'true' && (needs.scenes.result == 'success' || needs.scenes.result == 'skipped')
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ${{ fromJSON(needs.inspect.outputs.variants) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      EP_VER: ${{ matrix.v }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - name: Original authored pictures only, no native or reference in artifacts
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Require all 2,924 exact original image ordinals; stream-copy + verify RGB
+        run: /usr/bin/python3 "$EP_ROOT/ci/recover_production.py" assemble
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-TRUE-1080p60-V${{ matrix.v }}-COMPLETE-SILENT-CANDIDATE
+          path: ${{ runner.temp }}/program/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-TRUE-1080p60-V${{ matrix.v }}-COMPLETE-LOSSLESS-RGB
+          path: ${{ runner.temp }}/lossless/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5

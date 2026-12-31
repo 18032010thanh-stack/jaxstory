@@ -67,9 +67,12 @@ def assemble():
  repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['GITHUB_RUN_ID'];dirs=[];frames=[];sources=[];expected=[]
  for sk,n in length.items():
   for k in range((n+CHUNK-1)//CHUNK):
-   tar=T/f'{sk}{v}-{k}';tar.mkdir();artifact=f'Tall-True60-{sk}-V{v}-chunk{k}';go(['gh','run','download',run,'-R',repo,'--name',artifact,'--dir',str(tar)]);go(['sha256sum','-c','checksums.txt'],cwd=tar)
-   proof=json.load(open(tar/'proof.json'));assert proof['producer_run']==run and proof['producer_sha']==os.environ['GITHUB_SHA'] and proof['scene']==sk and proof['variant']==v
-   imgs=json.load(open(tar/'picture-frames.json'));frames.extend(q['source_ordinal'] for q in imgs);expected.extend(q['rgb_sha256'] for q in imgs);dirs.append((tar,len(imgs)));sources.append({'scene':sk,'artifact':artifact,'range':proof['source_0based_inclusive'],'source_proof_sha':h(tar/'proof.json'),'previously_verified_frames_reused':proof['prior_verified_reuse_count']})
+   tar=T/f'{sk}{v}-{k}';tar.mkdir();artifact=f'Tall-True60-{sk}-V{v}-chunk{k}'
+   authority={'run':run,'sha':os.environ['GITHUB_SHA']}
+   if os.getenv('VERIFIED_RERUN_SOURCE_MAP'):authority=json.load(open(os.environ['VERIFIED_RERUN_SOURCE_MAP']))[f'{sk}:{v}:{k}']
+   go(['gh','run','download',authority['run'],'-R',repo,'--name',artifact,'--dir',str(tar)]);go(['sha256sum','-c','checksums.txt'],cwd=tar)
+   proof=json.load(open(tar/'proof.json'));assert proof['producer_run']==authority['run'] and proof['producer_sha']==authority['sha'] and proof['scene']==sk and proof['variant']==v
+   imgs=json.load(open(tar/'picture-frames.json'));frames.extend(q['source_ordinal'] for q in imgs);expected.extend(q['rgb_sha256'] for q in imgs);dirs.append((tar,len(imgs)));sources.append({'scene':sk,'artifact':artifact,'actual_producer':authority,'range':proof['source_0based_inclusive'],'source_proof_sha':h(tar/'proof.json'),'previously_verified_frames_reused':proof['prior_verified_reuse_count']})
  assert frames==list(range(2924));delivery=T/'program';delivery.mkdir();rgbdir=T/'lossless';rgbdir.mkdir()
  for patt,outfile in [('*_RGB.mkv',rgbdir/f'TALL_V{v}_TRUE1080p60_RGB_LOSSLESS.mkv'),('*_SILENT_1080p60.mp4',delivery/f'TALL_V{v}_TRUE1080p60_SILENT.mp4')]:
   ed=T/f'{outfile.suffix[1:]}.ffconcat';lines=['ffconcat version 1.0']
