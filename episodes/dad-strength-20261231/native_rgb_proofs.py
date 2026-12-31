@@ -64,9 +64,36 @@ class Proofs:
   for j in range(1,4):
    c=B[j][0]
    for t,k in [(c-1,j-1),(c,j)]:
-    ref,id=self.rawref('base_recovery',t);actual=native_rgb(m[k],B[k][0],[t])[t];q=compare(actual,ref,t,'actual last/first original chunk compared to same reference runner on either side of physical cut');q['literal_unchanged_input_hash']=lin[k][(t,'internal')];assert q['literal_unchanged_input_hash']==sha(actual);q['historic_other_runner_adjacent']=lin[j if k==j-1 else j-1][(t,'adjacent')];q['reference_artifact_id']=id;cmp[t]=q
+    actual=native_rgb(m[k],B[k][0],[t])[t];inter=lin[k][(t,'internal')];adjacent=lin[j if k==j-1 else j-1][(t,'adjacent')];assert inter==sha(actual)
+    if inter==adjacent:q=compare(actual,actual,t,'exact native first/last picture SHA matches independently rendered neighbor-side SHA (no counterfactual needed)')
+    else:
+     ref,id=self.rawref('base_recovery',t);q=compare(actual,ref,t,'four original source slices: verified last/first actual native frame against original-source paired reference');q['reference_artifact_id']=id
+    q['literal_unchanged_input_hash']=inter;q['historic_other_runner_adjacent']=adjacent;cmp[t]=q
   li=d/'order.txt';li.write_text(''.join("file '"+str(p)+"'\n" for p in m));out=d/'actual-native-480-rgb.mkv';sp.run(FF+['-f','concat','-safe','0','-i',str(li),'-map','0:v','-c:v','copy','-an',str(out)],check=True);fmd=d/'actual.md5';sp.run(FF+['-threads','3','-i',str(out),'-pix_fmt','rgb24','-f','framemd5',str(fmd)],check=True);mm=[l.rsplit(',',1)[-1].strip() for l in fmd.read_text().splitlines() if l and not l.startswith('#')];assert mm==md and len(mm)==len(rows)==480
   mp=d/'actual-native-480.mp4';sp.run(FF+['-threads','3','-i',str(out),'-map','0:v','-c:v','libx264','-preset','fast','-threads','3','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r','60','-an','-movflags','+faststart',str(mp)],check=True)
   for p in m:p.unlink()
   self.split=(mp,out,{'original_native_source':roles['base_recovery'][0],'recovery_run':self.runs['base_recovery']['id'],'actual_source_artifacts':items,'original_480_lossless_decoded_framemd5_identical_to_four_original_parts':True,'computed_new_story_frames':0,'split_seam_rgb_audit':cmp});return self.split
+
+
+def native_hash_ledger(path):
+ folder=path.parent;ls=list(folder.glob('*-ffv1-rgb-framemd5.txt'))
+ if not ls and (folder/'actual.md5').is_file():ls=[folder/'actual.md5']
+ assert len(ls)==1,(str(folder),[str(p) for p in ls])
+ md=[k.rsplit(',',1)[-1].strip() for k in ls[0].read_text().splitlines() if k and not k.startswith('#')]
+ assert md and all(re.fullmatch('[0-9a-f]{32}',k) for k in md)
+ return md
+def verified_native_edit(segments,out,span):
+ """This direct proof concerns every displayed native input RGB before H264 conversion, including retained pictures.
+ segments: [(path, origin ordinal, selected first, selected last, source role, real archive ID or list)]."""
+ lo,hi=span;orig=[];for_input=[];filters=[];ranges=[];cursor=lo
+ for i,(p,org,a,z,role,artifact) in enumerate(segments):
+  assert a==cursor and a<=z and a>=org;cursor=z+1;md=native_hash_ledger(p);m=md[a-org:z-org+1];assert len(m)==z-a+1;orig+=m
+  ranges.append({'source_role':role,'original_first':org,'first':a,'last':z,'count':z-a+1,'archive':artifact,'selected_native_rgb_digest_sequence_sha256':sha(''.join(m).encode())})
+  for_input+=['-threads','3','-i',str(p)]
+  filters.append(f'[{i}:v]trim=start_frame={a-org}:end_frame={z-org+1},settb=expr=1/60,setpts=N,format=pix_fmts=bgr0[v{i}]')
+ assert cursor==hi+1 and len(orig)==hi-lo+1
+ filters.append(''.join(f'[v{i}]' for i in range(len(segments)))+f'concat=n={len(segments)}:v=1:a=0,settb=expr=1/60,setpts=N,format=pix_fmts=bgr0,split=2[delivery][before_h264]')
+ test=out.with_suffix('.verified-native.framemd5');sp.run(FF+for_input+['-filter_complex_threads','2','-filter_complex',';'.join(filters),'-map','[delivery]','-c:v','libx264','-threads','3','-pix_fmt','yuv420p','-preset','fast','-crf','15','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-r','60','-an','-movflags','+faststart',str(out),'-map','[before_h264]','-c:v','rawvideo','-threads','2','-pix_fmt','rgb24','-fps_mode','passthrough','-f','framemd5',str(test)],check=True)
+ got=[k.rsplit(',',1)[-1].strip() for k in test.read_text().splitlines() if k and not k.startswith('#')];assert got==orig,('ALL_ACTUAL_NATIVE_FRAME_ORDINAL_OR_RGB_MISMATCH',lo,hi,len(got))
+ return {'scope':'uncompressed stream before delivery codec, not same as lossy MP4 decoding','all_selected_RGB_framemd5_exact_to_certified_original':True,'count':len(got),'first':lo,'last':hi,'SHA256_ordered_source_RGB_digests':sha(''.join(orig).encode()),'actual_spans':ranges}
 
