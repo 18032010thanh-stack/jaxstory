@@ -25,7 +25,10 @@ for i,r in enumerate(m["cues"]):
     st=round(r["start"]*sr);en=min(n,round(r["end"]*sr));ln=en-st
     assert ln>0 and 0<=st<en<=n and (not cues or st>=cues[-1]["end_sample"])
     rec=dict(r,start_sample=st,end_sample=en)
-    if r["keep_original_nonverbal"]:
+    if r.get("visual_only",False):
+        assert not r["keep_original_nonverbal"] and not r["text"], "visual-only cue must not contain spoken text"
+        rec.update(mode="visual_action_only_no_new_speech")
+    elif r["keep_original_nonverbal"]:
         # Restore only the actual user-supplied original nonverbal window; not a synthetic coo.
         f=min(960,ln//3);w=np.ones(ln)
         if f:w[:f]=np.linspace(0,1,f);w[-f:]=np.linspace(1,0,f)
@@ -46,7 +49,11 @@ for i,r in enumerate(m["cues"]):
         cmd+=["-ac","2","-ar",str(sr),"-f","s16le","-"]
         q=np.frombuffer(subprocess.check_output(cmd),dtype="<i2").reshape(-1,2).astype(np.float64)[:ln]
         if len(q):
-            rms=np.sqrt(np.mean(q*q)); gain=min(1.0,4800/max(1.,rms),24000/max(1.,np.max(np.abs(q))))
+            rms=np.sqrt(np.mean(q*q))
+            bed_rms=float(np.sqrt(np.mean(bed[st:st+len(q)].astype(np.float64)**2)))
+            # Local speech prominence target; never alter original-derived bed for speech loudness.
+            goal=min(7000.,max(4800.,1.258925*bed_rms))
+            gain=min(1.8,goal/max(1.,rms),24000/max(1.,np.max(np.abs(q))))
             q*=gain
             f=min(160,len(q)//2)
             if f:q[:f]*=np.linspace(0,1,f)[:,None];q[-f:]*=np.linspace(1,0,f)[:,None]
@@ -67,7 +74,7 @@ for name,q in (("bed-approx-original",bed),("vo-vi",vo),("mix-vi",mix)):
     sf.write(a.out/(name+".flac"),q.astype(np.int16),sr,subtype="PCM_16")
 speech=np.zeros(n,dtype=bool)
 for r in cues:
- if not r["keep_original_nonverbal"]:speech[r["start_sample"]:r["end_sample"]]=True
+ if not r["keep_original_nonverbal"] and not r.get("visual_only",False):speech[r["start_sample"]:r["end_sample"]]=True
 b=bed[speech].astype(np.float64).ravel();v=isolated_voice[speech].astype(np.float64).ravel()
 corr=float(np.dot(b,v)/max(1,np.linalg.norm(b)*np.linalg.norm(v)))
 receipt={"scope":"actual owner-supplied source audio approximate Demucs separation, Piper Vietnamese speech-only candidate; no generated music/SFX, no clean stem claim, no perceptual speech/leakage verification","source_audio_sha256":sha(a.original),"frames":m["frames"],"samples_per_channel":n,"samplerate":sr,"cues":cues,"dense_cues":dense,"approx_bed_vocal_linear_correlation_in_speech_windows":corr,"correlation_is_not_semantic_leakage_proof":True,"model":"Piper 1.9.3, vi_VN-vais1000-medium (CC BY 4.0 corpus attribution)","files":{q.name:sha(q) for q in a.out.glob("*.flac")},"status":"REVIEW_REQUIRED"}
