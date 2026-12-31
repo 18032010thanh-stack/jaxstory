@@ -6,6 +6,8 @@ from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view as PJ
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from r24_tight_light import R25_WATTS
 start=time.monotonic()
 S=b.context.scene;O=b.data.objects
 H=O['R6 | Head'];troot=O['P01 unique carry-size fire engine'];truck=O[troot.name+' mesh 0'];palm=O['Right Hand | sculpt'];sign=O['First gate sign lacquered placard']
@@ -95,6 +97,10 @@ for f in interval:
   if room==('lounge' if f<=171 else 'hall'):
    lights=[o.evaluated_get(dg) for o in O if o.type=='LIGHT' and o.name.startswith('R24 '+room)]
    break
+ energies={light.name:float(light.data.energy) for light in lights}
+ expected={k:v for k,v in R25_WATTS.items() if k.startswith('R24 '+('lounge' if f<=171 else 'hall'))}
+ if energies!=expected:
+  flags.append([f,'exact R25 calibrated practical energy',energies,expected])
  line={}
  for lab,(uv,ink,(loc,N,pol)) in marks[id]['features'].items():
   pt=h.matrix_world@loc; n=q@N; p=origin-pt; aim=n.dot(p.normalized())
@@ -110,7 +116,7 @@ for f in interval:
   def legible(x):return x['visible_correct_facial_point'] and x['front_dot']>.25 and x['clear_incident_light_samples']>=1
   if not legible(line['teeth']) or not (legible(line['left_eye']) or legible(line['right_eye'])):
    flags.append([f,'whole-prone real smile or both eyelids obscured'])
- x={'source_output_ordinal':f-1,'actual_source_ordinal':2*(f-1),'resolved_official_id':id,'official_atlas_sha256':marks[id]['atlas_sha256'],'true_features':line}
+ x={'source_output_ordinal':f-1,'actual_source_ordinal':2*(f-1),'resolved_official_id':id,'official_atlas_sha256':marks[id]['atlas_sha256'],'true_features':line,'active_room_energies_watts':energies}
  bounds=framebounds(c,sign.evaluated_get(dg)); tv=framebounds(c,truck.evaluated_get(dg))
  if f<=171:
   poll=palm.evaluated_get(dg);v,_=geo(poll);ctr=sum(v,V())/len(v);pix=PJ(S,c,ctr)
