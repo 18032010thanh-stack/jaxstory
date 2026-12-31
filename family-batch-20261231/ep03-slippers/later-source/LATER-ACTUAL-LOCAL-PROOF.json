@@ -1,0 +1,92 @@
+{
+  "status": "LOCAL_ACTUAL_REOPENED_LATER_AUTHORING_ONLY; independent stage QA, actual GitHub scope, actual rendered visuals/motion and final approved opening rebase pending",
+  "base_opening_for_test": "r24-authoring (scope S02-S06 not locked; current R26 separate active actual provider)",
+  "native_sha256": "f18d425f16e310dd495f50154b2731a97742727eba943fd5edb133e56b0f596b",
+  "source_ranges": {
+    "S02": [
+      164,
+      333
+    ],
+    "S03": [
+      334,
+      463
+    ],
+    "S04": [
+      464,
+      691
+    ],
+    "S05": [
+      692,
+      1011
+    ],
+    "S06": [
+      1012,
+      1180
+    ]
+  },
+  "no_render_executed": true,
+  "actual_reopened": {
+    "later_active_actor_principal_frames": 1017,
+    "active_principal_unexpected_intersections": 0,
+    "source_semantic_observations": 123,
+    "camera_landmark_observations": 123,
+    "actual_source_intentional_departure": [
+      {
+        "ordinal": 101,
+        "actor": "stranger",
+        "actual_ndc": [
+          -0.25415024161338806,
+          0.5504237413406372,
+          2.8596227169036865
+        ],
+        "source_reason": "actual stranger exits at end of same handoff beat; do not demand face remains in frame"
+      }
+    ],
+    "actual_prop_mesh_child_visibility": 1451,
+    "source_half_sandwich_bite_frame_observations": 34,
+    "actual_seated_source_support_frames": 73,
+    "seat_gap_world": 0.008999943733215332,
+    "actual_all73_left_right_true_grip_gaps": [
+      0.013119220733642578,
+      0.07112624496221542
+    ],
+    "actual_floor_pairs_supported": 18,
+    "actual_floor_minimum_gap_world": 0.0040000006556510925,
+    "actual_seated_camera35": 35,
+    "actual_pile_distinct_real_pairs_first_hit_minimum": 18,
+    "actual_held_left_min_first_hits": 1,
+    "actual_held_right_min_first_hits": 14,
+    "actual_live_face_roles": 9,
+    "actual_live_face_ordinals_each": 1181,
+    "known_local_unexpected_diagnostics": 0
+  },
+  "actual_evidence_sha256": {
+    "pile-optical-reopened.json": "419fe5e5a5afad4fb3810533d21e03cab22f9e7c04eaf179261484247d007384",
+    "floor-reopened.json": "4dfb4c5ca3fd612f701255de4c39dda01494f81742b66fb7626969e772bac892",
+    "inventory-reopened.json": "548ced68c8372890aa1dac65484aff7cca8c63417bec4f33f6bc74e2f27dd9c7",
+    "semantic-reopened.json": "5bdc8c90d5bc0f484688453b2c35d1c6096104148499e6cd613263aa565b547e",
+    "optical-reopened.json": "f6864d41b13661797d42e2db9c68a6547f614b0376dcffaa612adbd4c47b4ee6",
+    "seated-support-reopened.json": "536276d12716b1dbc43724ae4124a10bff61f069d9729cb0bd38a44647cd2a13",
+    "causal-reopened.json": "22ad488f53ed6d2038ea261f6bdd9d4e6de13345384525ac64bf1b94b31cb6fa",
+    "live-reopened.json": "183901c1b736981dc5d4bd966d8a77972dd530471591f58fac07179df75f7610",
+    "active-reopened.json": "67a93cd7d93f32cd87fef5baf3c8cf80e13e0f7199b9fdbede62b45f3985c0dd"
+  },
+  "source_code_sha256": {
+    "causal_prop_visibility_and_bite.py": "73b0a9e500dc7c157bb02d5500b5fe388440f41f24713dd52a62228b128e367a",
+    "collect_inventory_later_audited.py": "1364a0b747d356e77e4ba24182aa918049ef5af553655c82e7a20ac505dfe0f4",
+    "floor_slipper_support.py": "c5425827740717d89bc76091dca3319a9d4a82bab685b04e87f85c3dcfd2b622",
+    "holiday_camera_clearance.py": "42f62218ae0d73bb2e22d60700a62dabf040b7999e8b8f741f3ad07595c1df75",
+    "later_scene_semantic_audited.py": "9d26abcbeb0660ceb3059a469e14c1a1bd2429ceac7e16f4c415d1cd067a3fcf",
+    "pile_camera_readability.py": "1ebfd212cc9377a6405beb3f4a7a166168756ffb2b2affd9978c997779aba3aa",
+    "preflight_later_audited.py": "310ba7504e3ef3ac306538650e33800108ba4737b4159b7c8bdf470ab96f22b9",
+    "prepare_later_source_candidate.py": "d137390ac068a4e96369d9ba43ad4146607748a3fe30d78747fc7e6abac0a720",
+    "seated_shoe_readability.py": "123ba35b3a7012daaeaf209c4ed7562c3325c6c597828d01854a55b8974818ef",
+    "source_pile_seating.py": "f5a88320843599425ac25eb049a1855da4a6fe0b12d4d2f25bc625cf0697648e",
+    "stage_native_later_audited.py": "232e323a458cdd819b7d2a007d96c1d9b6ed96403d51d35b743262cefdf18a60",
+    "tail_original_flash.py": "f7a4a46fe28f394d2730f3b426903134dd9f936333eacabfe063b382bda4deef",
+    "verify_causal_props_reopened.py": "8ee569274f07e3021089cd46ec323163a0a8c6fd62c9a7e3862ff1f815a4a4b1",
+    "verify_floor_support_reopened.py": "fc7b7c45efc5cb81af96ef4ed08babda9b3b0af0acc26e5da7c6545ec04667f1",
+    "verify_pile_camera_reopened.py": "eb3a388d4d39332e0c5918c78f41abc8634b603a4bb7433d1c5356137b110152",
+    "verify_seated_support_reopened.py": "ff32180da37994cefcc8c05e893528e463c2d40a5bb729122c0e79565b0488c6"
+  }
+}

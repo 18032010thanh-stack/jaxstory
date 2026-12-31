@@ -1,0 +1,73 @@
+{
+  "episode": "FAM03-replacement",
+  "props": [
+    {
+      "name": "Flip Flops",
+      "file": "flip-flops.glb",
+      "license": "CC0-1.0",
+      "author": "Grab3D",
+      "page": "https://grab3d.com/models/props/flip-flops/",
+      "url": "https://grab3d.com/dl/flip-flops/flip-flops.glb",
+      "sha256": "d713ffd19558ee7f332cddda0adeb2c602ccc56aed819b1e6b805b05ff91a213",
+      "purpose": "3-D base for pale pink heel/strap variants. Real return copies use a shared 3-D shape."
+    },
+    {
+      "name": "Rural Metal Mailbox",
+      "file": "mailbox.glb",
+      "license": "CC0-1.0",
+      "author": "Mint",
+      "page": "https://mint.gg/free-3d-models/rural-metal-mailbox",
+      "url": "https://mint.gg/free-3d-models/download/rural-metal-mailbox.glb",
+      "sha256": "4418fe19d922dbc41427419cb7b5cb341874d1d158d76cf00d93c1553713ef5b",
+      "purpose": "A reference for a rural roadside raised-flag shape. If stationary mesh cannot meet hinge requirements, split or replace only the hinged lid with native CC0 adaptation."
+    },
+    {
+      "name": "Blue Marble 2048",
+      "file": "earth.png",
+      "license": "NASA public imagery; credit Reto St\u00f6ckli/NASA GSFC",
+      "author": "NASA Goddard Space Flight Center",
+      "page": "https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png",
+      "sha256": "e38579bb22086df1b4ae564221bf74cc0f0f938ec3770eb88f12586bcc0c71ec",
+      "purpose": "Texture on original animated globe geometry; no source imagery used."
+    },
+    {
+      "name": "Knit Scarf",
+      "file": "scarf.glb",
+      "license": "CC0-1.0",
+      "author": "Grab3D",
+      "page": "https://grab3d.com/models/props/scarf/",
+      "url": "https://grab3d.com/dl/scarf/scarf.glb",
+      "sha256": "5c8f12bdf69024a339c3093c833dd7ee3c6e4938db0dae4db8674c821c54a37e",
+      "purpose": "source-specific gift wrapping beat"
+    },
+    {
+      "name": "Pair of Socks",
+      "file": "socks.glb",
+      "license": "CC0-1.0",
+      "author": "Mint",
+      "page": "https://mint.gg/free-3d-models/pair-of-socks",
+      "url": "https://mint.gg/free-3d-models/download/pair-of-socks.glb",
+      "sha256": "e43c97fe71419e6296418380bac9d50ee04c847c4068e316c9a0b46a356e61bb",
+      "purpose": "source-specific gift wrapping beat"
+    },
+    {
+      "name": "Club Sandwich",
+      "file": "sandwich.glb",
+      "license": "CC0-1.0",
+      "author": "Grab3D",
+      "page": "https://grab3d.com/models/food/sandwich/",
+      "url": "https://grab3d.com/dl/sandwich/sandwich.glb",
+      "sha256": "9c93bf82e3329986f98be21edeb7e9f428fe31d97a903ce88314796b8cec6f80",
+      "purpose": "source-specific gift wrapping beat"
+    }
+  ],
+  "cast_approvals": {
+    "mom_cast_signature": "d5a0f46ab8b4fb8670d727997f8ea4bcf4e33c561741f5c277716627b5afeec4",
+    "brother_cast_signature": "00c6efc87a6f7d9110b6ab942fb902015913a94294ee48797df92d7b1af82d96",
+    "dad_rig_signature": "185881115e4cac44fa2794e9909e5bda55c524f5e305a97e29e34d4876a322b4",
+    "mom_brother_split_pack_source_sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+    "note": "Original cast input is private/restricted authoring material; only check in recipes and public credits. Redhead rear wardrobe proof currently HOLD; never lock earlier donor."
+  },
+  "environment": "Newly constructed from visible footprint only; no previous map, building, room, scenery source."
+}
