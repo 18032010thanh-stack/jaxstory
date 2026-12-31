@@ -1,7 +1,7 @@
-name: 'Astra · Teacher · Original hair and simple clothing'
+name: 'Astra · Teacher · C6 wardrobe comparison'
 on:
   push:
-    branches: [test/astra-simple10]
+    branches: [test/astra-cast-sheet]
     paths: ['astra/pa10/stage.py']
 permissions:
   contents: read
@@ -35,20 +35,19 @@ jobs:
             /production-assets/source/teacher/parts/cast/
             /production-assets/source/teacher/scripts/
             /production-assets/source/teacher/replay/teacher/cast_c1/Teacher_Cast_C6_look_audit.json
-            /production-assets/source/teacher-scene03/
       - name: Install Blender 4.3.2 and prepare the pinned inputs
         run: bash astra/pa10/bootstrap.sh
-      - name: Assemble shot 10 on a common timebase
+      - name: Render C6 portraits
         run: |
           blender --disable-autoexec -b -t 4 --python-exit-code 1 --python astra/pa10/stage.py > "$RUNNER_TEMP/native.log" 2>&1 || {
             grep -E '^(TypeError|ValueError|KeyError|RuntimeError|AttributeError|AssertionError|IndexError|NameError|OSError|FileNotFoundError|ReferenceError|ImportError):|stage.py", line' "$RUNNER_TEMP/native.log" | tail -8
             exit 1
           }
-      - name: One V1 sparse batch with frame receipts
-        run: /usr/bin/python3 astra/pa10/batch.py
+      - name: Arrange comparison sheets
+        run: /usr/bin/python3 astra/pa10/sheet.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Simple-10
+          name: Teacher-C6-Cast
           path: delivery/*.png
           if-no-files-found: error
           compression-level: 0
