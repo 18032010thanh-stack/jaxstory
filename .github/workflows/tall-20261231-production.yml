@@ -1,0 +1,163 @@
+name: Tall — full native R10 picture production, standard runners only
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/production-r10-trigger.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scenes:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        variant: [1, 2]
+        scene: [A, C, F, G, D, E, H, B]
+    env:
+      EP_SEG: ${{ matrix.scene }}
+      EP_VER: ${{ matrix.variant }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      EP_THREADS: '4'
+      EP_LOCK: none
+      EP_ENGINE: BLENDER_EEVEE_NEXT
+      EP_PERCENT: '100'
+      EP_SAMPLES: '2'
+      EP_STEP: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Keep each source scene on one standard machine and restrict public outputs
+        shell: bash
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          case "$EP_SEG" in A|H) NCH=4;; B|C|D) NCH=3;; E|G) NCH=2;; F) NCH=7;; *)exit 1;;esac
+          echo "NCH=$NCH" >> "$GITHUB_ENV"
+      - name: SHA-check official Blender; standard software rendering
+        run: bash "$EP_ROOT/ci/install_blender.sh"
+      - name: Recreate only original authorized studio dependencies
+        run: /usr/bin/python3 "$EP_ROOT/ci/materialize.py"
+      - name: Freeze approved R7-R10 native EDL and verify private canonical signatures
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" prepare
+      - name: Chunk 0 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 0
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 0
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk0
+          path: ${{ runner.temp }}/shard00/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 1 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 1
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 1
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk1
+          path: ${{ runner.temp }}/shard01/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 2 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 2
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 2
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 2
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk2
+          path: ${{ runner.temp }}/shard02/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 3 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 3
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 3
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 3
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk3
+          path: ${{ runner.temp }}/shard03/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 4 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 4
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 4
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk4
+          path: ${{ runner.temp }}/shard04/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 5 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 5
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 5
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 5
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk5
+          path: ${{ runner.temp }}/shard05/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Chunk 6 • native 1080p60, independently verified RGB
+        if: fromJSON(env.NCH) > 6
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" chunk 6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: fromJSON(env.NCH) > 6
+        with:
+          name: Tall-True60-${{ matrix.scene }}-V${{ matrix.variant }}-chunk6
+          path: ${{ runner.temp }}/shard06/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  whole:
+    needs: scenes
+    if: always() && github.event.repository.private == false && needs.scenes.result != 'cancelled'
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      EP_VER: ${{ matrix.v }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - name: Original authored pictures only, no native or reference in artifacts
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Require all 2,924 exact original image ordinals; stream-copy + verify RGB
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" assemble
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-TRUE-1080p60-V${{ matrix.v }}-COMPLETE-SILENT-CANDIDATE
+          path: ${{ runner.temp }}/program/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-TRUE-1080p60-V${{ matrix.v }}-COMPLETE-LOSSLESS-RGB
+          path: ${{ runner.temp }}/lossless/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
