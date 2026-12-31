@@ -22,9 +22,16 @@ S.render.engine='CYCLES';S.cycles.samples=8 if ART else 5;S.cycles.use_denoising
 S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2
 S.cycles.transparent_max_bounces=5;S.render.use_persistent_data=True
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
+S.view_settings.exposure=.26 if not ART else .18
 S.world=b.data.worlds.new('Free sky; parking lot');S.world.use_nodes=True
 S.world.node_tree.nodes.get('Background').inputs[0].default_value=(.48,.67,1,1)
-S.world.node_tree.nodes.get('Background').inputs[1].default_value=.50 if ART else .61
+S.world.node_tree.nodes.get('Background').inputs[1].default_value=.71 if ART else .80
+# Camera sees a crisp authored daylight sky while indirect/ambient stays gentle.
+wn=S.world.node_tree;lit_sky=wn.nodes.get('Background');worldout=wn.nodes.get('World Output')
+cam_sky=wn.nodes.new('ShaderNodeBackground');cam_sky.name='Clear authored sky seen by camera'
+cam_sky.inputs[0].default_value=(.085,.367,.66,1);cam_sky.inputs[1].default_value=.78
+lp=wn.nodes.new('ShaderNodeLightPath');mix_sky=wn.nodes.new('ShaderNodeMixShader')
+wn.links.new(lp.outputs['Is Camera Ray'],mix_sky.inputs[0]);wn.links.new(lit_sky.outputs[0],mix_sky.inputs[1]);wn.links.new(cam_sky.outputs[0],mix_sky.inputs[2]);wn.links.new(mix_sky.outputs[0],worldout.inputs['Surface'])
 S['project']='jax-family';S['production_stage']=VERSION;S['source_frames_60fps']=2771
 S['source_actor_mapping']='older_black_hair_son→Redhead; BabySister, Driver and DadTank remain distinct'
 rng=random.Random(761541)
@@ -128,8 +135,8 @@ def camera_motion(n,t1,t2,p,q,pp,qq,lens):
 def sun(n,e,col,direction):
  d=b.data.lights.new(n,'SUN');d.energy=e;d.angle=rad(7 if ART else 10);d.color=col
  o=b.data.objects.new(n,d);ROOT.objects.link(o);o.rotation_euler=V(direction).to_track_quat('-Z','Y').to_euler()
-sun('Late morning key',2.45 if ART else 2.0,(1,.92,.79),(.45,.29,-1))
-sun('Blue bounce',.23,(.57,.73,1),(-.63,-.73,-.42))
+sun('Late morning road-side key',2.24 if ART else 2.06,(1,.94,.83),(-.75,.33,-.78))
+sun('Broad pale outdoor bounce',.36,(.73,.85,1),(-.36,.52,-.37))
 # Original build only. Coherent lot, shop façade, access lanes, curb and far skyline.
 asphalt=mat('54616e' if ART else '656d78',.97)
 box('Parking asphalt',(0,-4,-.235),(126,83,.47),asphalt)
@@ -228,6 +235,13 @@ def parked_sedans():
  paints=('9e4353','41676e','d3d6c8','564877','da9251','6a776d','a2aaa9')
  spots=[(x,9.12 if x==-17 else 9.86,-pi) for x in (-37,-33,-29,-25,-21,-17,4,8,12,16,20,24,28,32,36,40)]
  spots+=[(x,-18.94,0) for x in (-34,-30,-26,-22,-18,-14,-10,-6,-2,2,6,10,14,18,22,26,30,34,38,42)]
+ # Additional physically safe west-facing row for the purposeful establishing view.
+ # These are original licensed vehicles in marked real bays; no ready environment.
+ for x in (-30,-26,-18,-14,-10):
+  spots.append((x,.15,0))
+  box('Opening near row stall divider',(x-2,.15,.007),(.095,6.2,.014),'f0e5cf')
+ for x in (-24,-8):
+  box('Opening near row end stall divider',(x,.15,.007),(.095,6.2,.014),'f0e5cf')
  for j,(x,y,angle) in enumerate(spots):
   root=empty('Occupied bay supporting car',(x,y,0));root.rotation_euler.z=angle
   pa=paints[j%len(paints)]
@@ -390,9 +404,9 @@ def expression(obj,skin,states):
   for key in fc.keyframe_points:key.interpolation='CONSTANT'
  nt.links.new(pix,bs.inputs['Base Color']);new['authorized_misc_ids']=sorted(set(v for _,v in states))
  obj['face_component']='Misc canonical alpha over native UV';new.diffuse_color=rgb
-expression(b.data.objects['Redhead | Head'],'ffe0b2',[(0,18),(3.7,1),(6.0,18),(9.0,20),(11.9,99),(13.93,18),(15.55,113),(17.67,20),(20.07,24),(21.4,18),(24.33,39),(26.6,20),(31.32,102),(33.4,52),(35.3,102),(37.9,18),(40.5,47),(41.9,1),(43.45,18),(44.97,47)])
-expression(b.data.objects['R6 | Head'],None,[(0,18),(6.0,5),(9.0,31),(11.9,32),(16.3,31),(21.5,18),(26.5,5),(31.4,102),(36.3,32),(39.1,18)])
-expression(baby_face,'9cbfda',[(0,47),(5.8,98),(9.0,20),(11.72,17),(13.26,23),(14.0,20),(17.67,17),(21.25,102),(22.45,47),(26.2,17),(30.1,5),(31.3,52),(34.5,8),(38.5,18),(40.13,47),(41.03,23),(42.0,47),(43.25,1)])
+expression(b.data.objects['Redhead | Head'],'ffe0b2',[(0,130),(3.99,5),(6.0,98),(9.0,20),(11.9,99),(13.93,18),(15.55,113),(17.67,20),(20.07,24),(21.4,18),(24.33,39),(26.6,20),(31.32,102),(33.4,52),(35.3,102),(37.9,18),(40.5,47),(41.9,1),(43.45,18),(44.97,47)])
+expression(b.data.objects['R6 | Head'],None,[(0,5),(7.0,8),(9.0,23),(11.9,98),(16.3,31),(21.5,18),(26.5,5),(31.4,102),(36.3,32),(39.1,18)])
+expression(baby_face,'9cbfda',[(0,47),(3.96,117),(5.8,98),(9.0,20),(11.72,17),(13.26,23),(14.0,20),(17.67,17),(21.25,102),(22.45,47),(26.2,17),(30.1,5),(31.3,52),(34.5,8),(38.5,18),(40.13,47),(41.03,23),(42.0,47),(43.25,1)])
 expression(karen_face,'f1b18d',[(0,8),(8.85,5),(11.85,8),(13.3,17),(17.65,5),(20.83,8),(22.72,133),(24.28,121),(25.02,8),(32.4,20),(34.1,102),(36.1,39),(41.9,99)])
 # Vehicle paths use stage width and independently measured contact/clearance anchors.
 toy_path=[
@@ -637,8 +651,8 @@ for t,p in [(0,(.24,-.34,1.44)),(22.2,(.24,-.34,1.44)),(31.4,(.20,-.32,1.56)),
 for o in [hand,limb('BabySister','Left Arm'),lic]:nice(o)
 # Booth clock/actors are always part of the same stage; no per-shot flattening.
 shots=[
- ('01A Tiny driver / tracking hook',0,2.3,(-8.83,14.54,2.63),(-15.70,14.89,2.72),(-6.65,14.62,2.57),(-12.62,14.92,2.76),24),
- ('01B Family entourage',2.3,4.90,(-6.32,12.48,3.49),(-13.33,15.08,3.39),(-1.94,12.60,3.62),(-9.04,15.06,3.50),25),
+ ('01A Tiny driver / tracking hook',0,2.3,(-7.12,14.55,2.27),(-15.58,14.88,2.36),(-4.16,14.66,2.37),(-12.55,14.96,2.43),18.8),
+ ('01B Elevated market and occupied rows',2.3,4.90,(-24.55,-3.3,22.0),(-12.19,12.93,.35),(-21.2,-2.7,22.2),(-10.29,13.3,.24),19),
  ('02A The bay, the rack and the queue',4.90,6.18,(-17.70,-.2,16.0),(-6.0,8.0,.4),(-12.74,.8,15.4),(-4.9,8.2,.65),31),
  ('02B Little driver signals first',6.18,7.56,(-3.86,3.41,.66),(-5.34,8.01,.89),(-4.37,3.96,.74),(-5.31,8.05,.86),42),
  ('02C Five minutes later',7.56,8.64,(-13.86,15.81,5.58),(-11.17,20.35,5.79),(-13.23,16.60,5.69),(-11.19,20.38,5.80),58),
@@ -703,7 +717,7 @@ for im in tuple(b.data.images):
  im.unpack(method='REMOVE');im.filepath_raw=str(newpath);im.pack()
 b.ops.wm.save_as_mainfile(filepath=str(OUT),compress=True,relative_remap=True)
 evidence={
- 'variant':VERSION,'canvas':[1080,1920,30],'frames':1386,'engine':'CYCLES','lights':2,
+ 'variant':VERSION,'canvas':[1080,1920,30],'frames':1386,'engine':'CYCLES','lights':sum(o.type=='LIGHT' for o in S.objects),
  'roles':{'Redhead':red.name,'DadTank':dad.name,'BabySister':baby.name,'Karen':karen.name},
  'objects':len(S.objects),'actual_carts':len(cart_roots),'semantic_anchors':sem,
  'cameras':[{'id':v.name,'frames':[a,z],'mm':v.data.lens} for v,a,z in camlist],

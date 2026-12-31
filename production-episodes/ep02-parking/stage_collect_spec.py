@@ -40,10 +40,10 @@ def main():
  stale=load(p/'locked-paths.json')
  subjects=sorted(set(stale))
  deps=['inventory.json','native.json','donor.json','contract.json','story.json','assets.json','physical.json','cinematic.json',
-   'build_parking.py','parking.vi.srt','language-policy-approval.json','role-source-evidence.json','canonical-donor-evidence.json',
+   'build_parking.py','collector-runtime.json','parking.vi.srt','language-policy-approval.json','role-source-evidence.json','canonical-donor-evidence.json',
    'canonical-outfit-evidence.json','ASSET_PROVENANCE.md','camera-source-intents.json',numeric_name,'locked-paths.json','s01-targeted-physical.json','s01-face-preflight.json',*subjects]
  deps=list(dict.fromkeys(deps))
- spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep02-parking','scene':scene,'attempt':'a2-r04',
+ spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep02-parking','scene':scene,'attempt':'a2-r13-opening-camera-and-misc-retake',
    'backend':'github-actions-ubuntu-24-cycles-cpu-blender-4.3.2','source_clock':'source-clock.json','native_blend':m.name,
    'style_contract':'contract.json','inventory':'inventory.json','native_evidence':'native.json','donor_snapshot':'donor.json',
    'story_lock':'story.json','asset_ledger':'assets.json','physical_review':'physical.json','cinematic_plan':'cinematic.json',

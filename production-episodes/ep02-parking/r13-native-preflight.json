@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "revision": "R13",
+  "status": "LOCAL_NATIVE_DIAGNOSTICS_ONLY_NO_GH_RENDER_OR_QA_APPROVAL",
+  "native_sha256": "e88be802eb090b6f1a9a357fab71f3a357363312b88a1301605e38d5c68467be",
+  "scope": [
+    1,
+    147
+  ],
+  "objects_and_cameras": {
+    "full": {
+      "objects": 1338,
+      "cameras": 28
+    },
+    "scope": {
+      "objects": 766,
+      "cameras": 2
+    }
+  },
+  "targeted_sweep_sha256": "af91e644dcdb8de0b92fa85410bf982e34b3d862e53b51e770fbb0aca51776f3",
+  "visibility_sha256": "54153c406680566c4374c985ed32a95a0969a0becca782d3809d3305ebe6a140",
+  "screen_margins_full_clip": 147,
+  "visibility_candidate_issues": [],
+  "targeted_overlap_pair_labels": [
+    "BabySister | Left Arm | Toy horn column",
+    "BabySister | Torso | Toy baby seat"
+  ],
+  "planted_ground_gap_minmax_m": {
+    "red_ground_gap": [
+      -1e-07,
+      1e-07
+    ],
+    "dad_deck_gap": [
+      -1e-07,
+      1e-07
+    ],
+    "toy_deck_gap": [
+      0.0,
+      0.0038738
+    ]
+  },
+  "witnesses": [
+    {
+      "blender_frame": 17,
+      "output_ordinal": 16,
+      "source_ordinal": 32,
+      "lens": 18.799999237060547,
+      "camera_z": 2.284003,
+      "actual_misc_ids": {
+        "Redhead": 130,
+        "DadTank": 5,
+        "BabySister": 47
+      },
+      "toy_full_uv_rectangle": [
+        0.537964,
+        0.317767,
+        0.868112,
+        0.505105
+      ],
+      "background_occupied_marked_bays": null,
+      "face_rays": {
+        "Redhead": 3,
+        "DadTank": 3,
+        "BabySister": 3
+      }
+    },
+    {
+      "blender_frame": 106,
+      "output_ordinal": 105,
+      "source_ordinal": 210,
+      "lens": 19.0,
+      "camera_z": 22.090275,
+      "actual_misc_ids": {
+        "Redhead": 130,
+        "DadTank": 5,
+        "BabySister": 47
+      },
+      "toy_full_uv_rectangle": [
+        0.36964,
+        0.510307,
+        0.485197,
+        0.578748
+      ],
+      "background_occupied_marked_bays": {
+        "front_marked": 3,
+        "near_marked": 2
+      },
+      "face_rays": {}
+    }
+  ],
+  "collector_exact_stock": "93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1",
+  "collector_verified_a1_cache": "d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a",
+  "exact_collectors_local_parity": [
+    {
+      "source_output_ordinals": [
+        0,
+        2
+      ],
+      "exact_same_collector_snapshot_sha256": "a56b1ceda568091f671ec05967d80ba7d16c4a5a77caf9e9b94e36158ac1582f",
+      "whole_snapshot_bytes": 418848,
+      "stock_elapsed_seconds": 27.869,
+      "cached_elapsed_seconds": 12.974
+    },
+    {
+      "source_output_ordinals": [
+        104,
+        106
+      ],
+      "exact_same_collector_snapshot_sha256": "ac8efe3bfe8d2263e291fba92cecb4c1d517d4434f3497b99583369a46617668",
+      "whole_snapshot_bytes": 419259,
+      "stock_elapsed_seconds": 24.424,
+      "cached_elapsed_seconds": 11.884
+    },
+    {
+      "source_output_ordinals": [
+        118,
+        122
+      ],
+      "exact_same_collector_snapshot_sha256": "1bccc58c7afba505602b5a67cb784061272a7b961a4e40c7a4cea8d97cc89e35",
+      "whole_snapshot_bytes": 689953,
+      "stock_elapsed_seconds": 41.331,
+      "cached_elapsed_seconds": 15.033
+    }
+  ],
+  "not_claimed": "No provider pixels from this revision or episode approval. Existing R12 images are fail reference only. No cloud image render."
+}
