@@ -1,5 +1,6 @@
+# Inactive corrected 6-witness draft only. Root controls exact workflow activation.
 # Root retry exact licensed asset checkout hydration verified, same proven cache and bounded approval.
-name: Jax Family EP01 S01 verified-cache bounded V1.1 approval
+name: Jax Family EP01 S01 corrected R11 bounded 6-frame V1.1 approval
 on:
   push:
     branches: [jax-family-ep01-strength-20261231]
@@ -101,12 +102,14 @@ jobs:
           /usr/bin/python3 "$ep/stage_metadata.py" "$J"
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/trace_native_visibility.py" -- "$J/native.json" "$J/actual-candidate-visibility.json"
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/face_and_prop_bounds.py" -- "$J/actual-face-and-prop-bounds.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/r11_precise_subject_cues.py" --python "$ep/fridge_clearance_and_support.py" -- "$J/source-cues-native-review.json" "$J/fridge-focused-native-physical.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/live_misc_surface_probe.py" -- "$J/live-misc-surface-proof.json"
           /usr/bin/python3 "$ep/workflow-draft/safe_native_summary.py" "$J" "$RUNNER_TEMP/ep01-safe-numeric"
           cp "$RUNNER_TEMP/ep01-native-reader-choice.json" "$RUNNER_TEMP/ep01-safe-numeric/actual-native-reader-choice.json"
           /usr/bin/python3 "$ep/workflow-draft/physical_review_draft.py" "$RUNNER_TEMP/ep01-safe-numeric" "$RUNNER_TEMP/ep01-safe-numeric/physical-review-draft.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-r10-provider-native-numeric-only
+          name: ep01-r11-provider-native-numeric-only
           path: ${{ runner.temp }}/ep01-safe-numeric/
           if-no-files-found: error
           retention-days: 3
@@ -182,7 +185,7 @@ jobs:
             sleep 10
           done
           test "$ready" = yes
-      - name: Actual two selected V1.1 witness frames with provider binding
+      - name: Actual six explicitly selected corrected V1.1 witnesses with provider binding
         if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
         run: |
           set -euo pipefail
@@ -194,7 +197,7 @@ jobs:
           test -n "${{ steps.checkpoint.outputs.artifact-id }}"
           test "$(sha256sum "$persisted" | cut -d' ' -f1)" = "$(cat "$P/outbound-only/checkpoint.sha256")"
           cmp "$persisted" "$P/outbound-only/checkpoint.tar.zst.cms"
-          /usr/bin/python3 "$V" runner-partition "$J" "$P/capacity.json" "$P/plan.json" --workers 1 --only 13:13 --only 125:125
+          /usr/bin/python3 "$V" runner-partition "$J" "$P/capacity.json" "$P/plan.json" --workers 1 --only 13:13 --only 47:47 --only 63:63 --only 90:90 --only 107:107 --only 125:125
           /usr/bin/python3 "$ep/workflow-draft/provider_gate.py" bind "$J" "$P"
           /usr/bin/python3 "$V" render "$J" --threads 4 --runner-plan "$P/plan.json" --shard shard-01 --runner-proof "$P/runner-proof.json"
           /usr/bin/python3 "$ep/workflow-draft/safe_witness_export.py" "$J" "$P" "$RUNNER_TEMP/ep01-safe-witness"
@@ -213,7 +216,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
         with:
-          name: ep01-r10-actual-github-two-witnesses-and-receipts
+          name: ep01-r11-actual-github-six-witnesses-and-receipts
           path: ${{ runner.temp }}/ep01-safe-witness/
           if-no-files-found: error
           retention-days: 3
