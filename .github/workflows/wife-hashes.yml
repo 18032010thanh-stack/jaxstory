@@ -1,0 +1,31 @@
+name: WIFE • verify 2,900 native picture hashes (no new Blender)
+on:
+  push:
+    branches: [episode/wife-v1-v2-20261231]
+    paths: ['episodes/wife/hash-control.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    if: github.event.repository.private == false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: episodes/wife
+      - name: Read only recorded native PNG checksums; never decrypt picture
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HASH_OUT: /tmp/wife-ledger
+        run: python3 episodes/wife/hash-ledger.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wife-verified-native-picture-hashes
+          path: /tmp/wife-ledger/
+          compression-level: 7
+          if-no-files-found: error
+          retention-days: 14
