@@ -78,5 +78,17 @@ elif sys.argv[1]=='seal':
   assert expected_next==2772 and [x[0] for x in ledger]==list(range(1,2772));(out/(v+'-frame-receipts.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in ledger));lst=out/(v+'.list');lst.write_text(''.join("file '"+str(x.resolve())+"'\n" for x in ls));movie=out/f'PARKING_{v}_REVIEW_SILENT.mp4'
   sp.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(lst),'-vf','settb=1/60000,setpts=N*1000','-r','60','-force_key_frames','expr:eq(n,0)+eq(n,310)+eq(n,520)+eq(n,811)+eq(n,1279)+eq(n,1588)+eq(n,1877)+eq(n,2274)+eq(n,2579)','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-an','-movflags','+faststart','-video_track_timescale','60000',str(movie)],check=True);lst.unlink();pr=json.loads(sp.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(movie)]))['streams'][0];assert pr['nb_read_frames']=='2771' and pr['avg_frame_rate']=='60/1';
   (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':patch['sha'],'earlier_source_commit_until_native_f2274':base['sha'],'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
+ # Timing sources are actual GitHub-side steps and renderer receipts, not a token/credit estimate. Run-start lag includes dependency wait when no separate queue timestamp exists.
+ from datetime import datetime
+ def dt(x):return datetime.fromisoformat(x.replace('Z','+00:00')) if x else None
+ def secs(x,y):return round((dt(y)-dt(x)).total_seconds(),3) if x and y else None
+ worker_ids=sorted({z['actual_worker_run'] for z in lineage});timing=[]
+ for rid in worker_ids:
+  rr=run(rid);jj=get('/runs/'+str(rid)+'/jobs?per_page=100')['jobs'];rows=[]
+  for q in jj:
+   if q['status']!='completed':continue
+   steps=[{'name':ss['name'],'seconds':secs(ss.get('started_at'),ss.get('completed_at')),'conclusion':ss['conclusion']} for ss in q['steps']];rows.append({'job':q['name'],'job_id':q['id'],'conclusion':q['conclusion'],'actual_start_utc':q.get('started_at'),'actual_finished_utc':q.get('completed_at'),'run_creation_to_job_start_including_dependencies':secs(rr.get('created_at'),q.get('started_at')),'worker_wall_seconds':secs(q.get('started_at'),q.get('completed_at')),'steps':steps})
+  timing.append({'run':rid,'created_utc':rr['created_at'],'workflow_started_utc':rr.get('run_started_at'),'jobs':rows})
+ (out/'PARKING_RENDER_TIME.json').write_text(json.dumps({'scope':'All completed jobs in the picture runs whose verified packets are used. Overlapping worker seconds are not wall time. Native frame times are recorded independently in the per-frame ledgers. Request tokens/credits not supplied.', 'runs':timing},indent=2))
  (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 inclusive original; 2275..2771 inclusive corrected','shards':lineage},indent=2))
 else:raise ValueError(sys.argv[1])
