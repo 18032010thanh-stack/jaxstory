@@ -1,6 +1,6 @@
 # Quy trình sản xuất V1 (không phải master prompt)
 
-Quy tắc chung V1 này tiếp tục áp dụng. Với dự án stylized mới, dùng [V1.1/V1.2 direct stage lock](STYLIZED_STAGES.md) thay yêu cầu dựng V1 đúng từng camera cũ; giữ source story/timing, thay đổi có hợp đồng explicit. Không bỏ QA hoặc backup.
+Quy tắc chung V1 này tiếp tục áp dụng. Với dự án Jax Family mới, khóa kịch bản/giọng nói/phụ đề tiếng Anh; tiếng Việt chỉ để giao tiếp chủ dự án. Dùng [V1.1/V1.2 direct stage lock](STYLIZED_STAGES.md) thay yêu cầu dựng V1 đúng từng camera cũ; giữ source story/timing, thay đổi có hợp đồng explicit. Không bỏ QA hoặc backup.
 
 ## Một luồng, một người chịu trách nhiệm mỗi cảnh
 
@@ -17,7 +17,7 @@ Quy tắc chung V1 này tiếp tục áp dụng. Với dự án stylized mới, 
 2. Cast/native: canonical asset IDs, hair/wardrobe/scale đúng từng trạng thái; Misc active/inactive không mất sau clean reopen; đầu/mặt/eyes hiển thị; bone hierarchy/rest fingerprint, evaluated Euler/quaternion, camera frustum và visibility.
 3. Action/physics: actor-relative motion không chỉ camera; chân plant XY giữ anchor qua cả pha (support ray), swing có chủ định; ghế đỡ thật, prop stable ID/quỹ đạo/ownership/contact/release; BVH chống xuyên sàn/tường/cầu thang/mái/đầu; đạo cụ chồng nhẹ chỉ nếu có chủ ý và được thấy trong nguồn. Mức dung sai theo shot, không dùng bbox thay dữ liệu thực.
 4. Picture: cả video tại tốc độ thường/chậm, art/material/lighting/shadow theo nguồn, không fake bằng screenshot/billboard, diễn xuất có nhịp và nối cảnh liên tục. So 3–5 frame hai bên lần cắt. Renderer thích hợp (Workbench khi hình thực đạt phong cách; Cycles/EEVEE nếu cần đèn/VFX thực); không tuyên bố GPU hoặc đổi backend khi chưa chứng minh tương thích.
-5. Release: reconstruct native ở thư mục sạch; receipt khóa đúng file; đi trọn tập mute và AV. So PTS/decoded frame count, không mất/đen/lặp ngoài ý đồ, bản AV giữ nguyên hình silent; cue SFX trùng frame thực. Chỉ nhạc nguyên bản/được cấp quyền hoặc material người dùng cung cấp được phép chỉnh, không lấy nhạc bảo hộ bên ngoài. Mix dựng/đo loudness/no clip/correlation và báo nghe thực sự ở bước riêng, không lấy ffprobe làm chứng minh nghe được.
+5. Release: reconstruct native ở thư mục sạch; receipt khóa đúng file; đi trọn tập mute và AV. So PTS/decoded frame count, không mất/đen/lặp ngoài ý đồ, bản AV giữ nguyên hình silent; cue SFX trùng frame thực. Cấm nhạc và SFX tạo bằng code/procedural/algorithmic; chỉ dùng source người dùng có quyền và provenance thật hoặc bản thu/recording hợp pháp có quyền truy cập, không lấy nhạc bảo hộ bên ngoài. Giọng từ bản thu có phép hoặc speech tool được owner duyệt. Code chỉ trim/mix/retime/separate/convert; không synthesize nhạc/SFX. Dữ liệu số tổng hợp chỉ fixture test-only, không nhập vào production. Mix dựng/đo loudness/no clip/correlation và báo nghe thực sự ở bước riêng, không lấy ffprobe làm chứng minh nghe được.
 
 Mọi status PASS thủ công ghi đúng reviewer, hash job, hash MP4 thực, evidence và phạm vi. Tool chỉ kiểm bytes, clock, kích thước/timing/count và tính toàn vẹn; không tự duyệt chuyện, vật lý, art, quyền âm thanh hoặc nghe. Nếu lỗi thực sự, sửa theo nguyên nhân; những khác biệt raster không đáng kể, có evidence, không kéo theo vòng sửa vô hạn. QA story khi mute có thể thực hiện trước mux nhạc hoàn chỉnh.
 

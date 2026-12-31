@@ -16,11 +16,28 @@
   "asset_ledger": "assets.json",
   "physical_review": "physical.json",
   "dependencies": [
-    "contract.json", "inventory.json", "native.json", "donor.json",
-    "story.json", "assets.json", "physical.json", "authoring.py", "physical-evidence.json"
+    "contract.json",
+    "inventory.json",
+    "native.json",
+    "donor.json",
+    "story.json",
+    "assets.json",
+    "physical.json",
+    "authoring.py",
+    "physical-evidence.json",
+    "dialogue-script-en.txt",
+    "canonical-donor-evidence.json",
+    "source-roles-evidence.json",
+    "redhead-outfit-witness.json"
   ],
-  "output_ordinals": [0, 119],
+  "output_ordinals": [
+    0,
+    119
+  ],
   "blender_first_frame": 1,
-  "resolution": [1080, 1920],
+  "resolution": [
+    1080,
+    1920
+  ],
   "engine": "BLENDER_WORKBENCH"
 }

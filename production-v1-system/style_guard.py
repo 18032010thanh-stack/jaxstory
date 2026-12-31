@@ -1,6 +1,7 @@
 """Fail-closed checks for direct stylized V1.1 -> V1.2. No automatic art/QA sign-off."""
 import hashlib,json,re,fcntl,os,wave,array,math
 from pathlib import Path
+import family_policy as family
 
 MODE="stylized_stages"
 SHA=re.compile(r"[0-9a-f]{64}")
@@ -81,7 +82,10 @@ def physical_checks(root,p,snapshot,snap_sha):
             require(diag["camera_points"] and isinstance(diag["support_rays"],list),"native camera/support diagnostic missing")
 
 def validate(root,s,clock):
-    if s.get("workflow","exact_v1")=="exact_v1":return None
+    if s.get("workflow","exact_v1")=="exact_v1":
+        if family.fixture(s):return None
+        require(s.get("project",{}).get("lifecycle")=="historic","new production uses staged English policy; exact mode reserved for explicitly historic jobs")
+        return {"audio_policy":family.language(root,s,s,set(s["dependencies"]))}
     require(s["workflow"]==MODE and s["stage"] in {"V1.1","V1.2"},"unknown workflow/stage")
     deps=set(s["dependencies"])
     for n in ("style_contract","inventory","native_evidence","donor_snapshot","story_lock","asset_ledger","physical_review"):
@@ -93,19 +97,32 @@ def validate(root,s,clock):
     require(c["source_sha256"]==clock["source_sha256"] and c["source_clock_sha256"]==digest(path(root,s["source_clock"])),"source identity/timing changed")
     require(c["donor_snapshot_sha256"]==digest(donor_path) and donor["method"]=="actual-loaded-blender-style-v1","unlocked donor identity witness")
     require(c["story_sha256"]==digest(path(root,s["story_lock"])),"source story lock changed")
+    require(c["project"]["id"] in {"jax_family","other_stylized","historic_storytime"},"unknown project profile")
+    require(c["project"]["lifecycle"] in {"new","historic"},"invalid project lifecycle")
+    audio_policy=family.language(root,c,s,deps)
     src,tgt,mp=c["source_roles"],c["targets"],c["mapping"]
     require(src and set(mp)==set(src) and len({x["source_actor_id"] for x in src.values()})==len(src),"source registry/mapping incomplete or duplicate")
     require(set(x["actor"] for x in mp.values())==set(tgt) and len(mp)==len(tgt),"role-to-target actor mapping not bijective")
     require(set(tgt)==set(inv["actors"])==set(sn["actor_identities"])==set(donor["actor_identities"]),"actor registry not current/native donor inventory")
     source_ids={v["source_actor_id"] for v in src.values()}
-    require(len({a["donor_source_actor_id"] for a in tgt.values()})==len(tgt) and all(a["donor_source_actor_id"] in source_ids for a in tgt.values()),"target donor source identities duplicated/unknown")
+    known=[a["donor_source_actor_id"] for a in tgt.values() if a["donor_source_actor_id"] is not None]
+    require(len(set(known))==len(known) and set(known)<=source_ids,"target donor source identities duplicated/unknown")
+    family.family_roles(root,c,s,deps)
     for role,m in mp.items():
         require(src[role]["location"].strip() and src[role]["role"].strip(),"source role/location missing")
-        if tgt[m["actor"]]["donor_source_actor_id"]!=src[role]["source_actor_id"]:
-            require(m["change_intent"]=="deliberate_role_swap" and m["why"].strip(),"wrong protagonist/implicit actor swap")
+        target=tgt[m["actor"]];did=target["donor_source_actor_id"]
+        if did is None:
+            require(c["project"]["id"]=="jax_family" and target["family_role"]=="redhead_older_main" and
+                    m["change_intent"]=="canonical_family_recast" and m["why"].strip(),"external donor requires explicit canonical Redhead family recast")
+        elif did!=src[role]["source_actor_id"]:
+            intents={"deliberate_role_swap"}
+            if c["project"].get("teacher_existing_recast"):intents.add("preserve_existing_recast")
+            require(m["change_intent"] in intents and m["why"].strip(),"wrong protagonist/implicit actor swap")
         else:require(m["change_intent"]=="retain_role","unexpected mapping override")
+        if c["project"].get("teacher_existing_recast"):
+            require(m["change_intent"] in {"retain_role","preserve_existing_recast"},"Teacher recast already applied; do not repeat swap")
     anchored={x["role"] for x in c["role_anchors"]}
-    swapped={r for r,m in mp.items() if m["change_intent"]=="deliberate_role_swap"}
+    swapped={r for r,m in mp.items() if m["change_intent"]!="retain_role"}
     require(swapped<=anchored<=set(src),"deliberate role swap needs actual target placement anchors")
     for x in c["role_anchors"]:
         require(x["scene"].strip() and type(x["output_ordinal"]) is int and
@@ -173,7 +190,7 @@ def validate(root,s,clock):
         require(lock["fixed"]==fixed,"V1.2 changed locked cast/camera/lens/acting/prop motion/timing/story; reopen V1.1")
         distinct(lock["reviewers"])
     return {"fixed":fixed,"fixed_sha256":hashval(fixed),"snapshot_sha256":digest(snap_path),"stage":s["stage"],
-            "contract_sha256":digest(cpath),"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
+            "contract_sha256":digest(cpath),"audio_policy":audio_policy,"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
 
 def issues(events, require_closed=False):
     states={};fingerprints={};ids={}
@@ -234,7 +251,7 @@ def read_pcm(p,samples):
     return data
 
 def srt_duration(text):
-    # Require nonempty, strictly ordered timestamps. Text is human-checked VI.
+    # Require nonempty, strictly ordered timestamps. Language is human-checked against lock.
     pat=re.compile(r"^(\d\d):(\d\d):(\d\d),(\d\d\d) --> (\d\d):(\d\d):(\d\d),(\d\d\d)$")
     prev=0;ends=[]
     for block in re.split(r"\n\s*\n",text.strip()):
@@ -246,11 +263,16 @@ def srt_duration(text):
         a,b=t(nums[:4]),t(nums[4:]);require(a>=prev and b>a,"overlapping/unordered SRT");prev=b;ends.append(b)
     require(ends,"empty subtitles");return ends[-1]
 
-def audio_validate(root,manifest,wav,frames,source_sha):
+def audio_validate(root,manifest,wav,frames,source_sha,policy=None,fixture_test=False):
     m=jread(manifest);n=frames*1600
-    require(m["schema"]==1 and m["source_sha256"]==source_sha and m["source_language"]=="en" and m["voice_language"]=="vi" and
-            m["subtitle_language"]=="vi" and m["dialogue_mode"]=="replace_en_with_vi_no_source_dialogue_overlay",
-            "audio replacement/language/source contract mismatch")
+    lang=policy["delivery_language"] if policy else "en"
+    allowed_modes={"replace_source_dialogue_with_en_no_source_dialogue_overlay","retain_authorized_english_dialogue"} if lang=="en" else {"replace_en_with_vi_no_source_dialogue_overlay"}
+    require(m["schema"]==1 and m["source_sha256"]==source_sha and m["source_language"].strip() and
+            m["script_language"]==m["voice_language"]==m["subtitle_language"]==lang and m["dialogue_mode"] in allowed_modes,
+            "audio replacement/language/source contract mismatch; English default, historic VI only if locked")
+    script=ref(root,m["dialogue_script"])
+    if policy:require(digest(script)==policy["dialogue_script_sha256"],"dialogue script differs from locked production contract")
+    require(m["script_language_review"].strip(),"dialogue script language review missing")
     distinct(m)
     subtitle=ref(root,m["subtitles"]);voice=ref(root,m["voice"])
     require(srt_duration(subtitle.read_text())*30<=frames*1000,"subtitle exceeds exact output duration")
@@ -260,8 +282,12 @@ def audio_validate(root,manifest,wav,frames,source_sha):
             m["dialogue_removal_review"].strip() and m["perceptual_listening"] in {"REVIEWED","UNVERIFIED"},"audio rights/manual language/dialogue evidence missing")
     # Independent same-source BGM/SFX proof requires authorized actual supplied
     # component files, not a guessed separation from a mixed clip.
-    mode=m["stem_mode"];require(mode in {"independent_source_stems","mixed_or_separated_unverified","authorized_original_substitute"},"unknown source stem provenance")
+    mode=m["stem_mode"];require(mode in {"independent_source_stems","mixed_or_separated_unverified","authorized_recorded_substitute"},"unknown source stem provenance")
     require(isinstance(m["claim_unchanged_source_bgm_sfx"],bool),"missing parity claim")
+    provenance=family.audio_provenance(root,m,["voice","bgm","sfx"] if mode=="independent_source_stems" else ["voice","bed"],source_sha,fixture_test)
+    provenance["production_audio_eligible"] = not fixture_test and bool(policy)
+    if m["dialogue_mode"]=="retain_authorized_english_dialogue" and not fixture_test:
+        require(m["source_language"]=="en" and m["audio_provenance"]["components"]["voice"]["origin"]=="user_supplied_source","retained English voice must be authorized original source dialogue")
     if mode=="independent_source_stems":
         a,b=ref(root,m["bgm"]),ref(root,m["sfx"])
         require(m["stem_provenance"]=="user_supplied_independent_stems" and m["stem_authorization_note"].strip(),"independent stem source/authorization missing")
@@ -276,13 +302,14 @@ def audio_validate(root,manifest,wav,frames,source_sha):
         if m["leakage_status"]=="MEASURED":ref(root,m["leakage_evidence"])
         bed=read_pcm(ref(root,m["bed"]),n)
         require(m["bed_provenance"].strip(),"mixed/substitute bed provenance missing")
-        if mode=="authorized_original_substitute":
+        if mode=="authorized_recorded_substitute":
             ref(root,m["owner_substitute_approval"])
             require(m["leakage_status"]=="NOT_APPLICABLE_SUBSTITUTE","substitute leakage status mismatch")
         for i,(x,z) in enumerate(zip(bed,v)):
             expected=x+z
-            require(-32768<=expected<=32767 and master[i]==expected,"master not exact declared bed + VI VO or clipped")
-    ready=(mode=="independent_source_stems" or mode=="authorized_original_substitute" or m["leakage_status"]=="MEASURED")
+            require(-32768<=expected<=32767 and master[i]==expected,"master not exact declared bed + approved dialogue VO or clipped")
+    ready=(mode=="independent_source_stems" or mode=="authorized_recorded_substitute" or m["leakage_status"]=="MEASURED")
     return {"subtitle":subtitle,"voice_sha256":digest(voice),"stem_mode":mode,"source_bgm_sfx_claim":m["claim_unchanged_source_bgm_sfx"],"audio_candidate_ready":ready,
+            "delivery_language":lang,"dialogue_script_sha256":digest(script),"policy_bound_to_job":bool(policy),"production_provenance":provenance,
             "technical_audio":"exact master/voice clock, SRT bounds and declared stem parity checks", "perceptual_listening":m["perceptual_listening"],
             "manual_limits":"No automatic proof of spoken language, rights, semantic stem independence, laughter/dialogue leakage or intelligibility."}

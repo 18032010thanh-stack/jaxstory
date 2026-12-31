@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Actual Blender stylized stage integration fixture; no project/production audio/QA claims."""
 import argparse, copy, hashlib, json, shutil, subprocess, sys, wave, array
+import family_policy as family
+import style_guard as style
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 
@@ -16,15 +18,21 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def obj(p):return json.loads(p.read_text())
 def write(p,x):p.write_text(json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
 def ref(base,p):return {"path":p.relative_to(base).as_posix(),"sha256":sha(p)}
-def actors():
-    return {"lead":{"source_actor_id":"black-source","role":"original lead","location":"front desk"},
-            "peer":{"source_actor_id":"red-source","role":"original peer","location":"row three"}}
+def actors(base):
+    evidence=ref(base,base/"family-evidence.txt")
+    return {"lead":{"source_actor_id":"black-source","role":"original lead","location":"front desk","family_role":"older_black_hair_son","story_lead":True,"whole_source_role_rationale":"synthetic identity-role mapping only","role_evidence":evidence},
+            "peer":{"source_actor_id":"red-source","role":"original peer","location":"row three","family_role":"redhead_older_main","story_lead":False,"whole_source_role_rationale":"synthetic alternate actor","role_evidence":evidence}}
 def master_template(clock,story,donor):
     return {"schema":1,"style":"stylized_3d_roblox_cartoon","duration_policy":"source_clock_unchanged",
       "source_sha256":obj(clock)["source_sha256"],"source_clock_sha256":sha(clock),"story_sha256":sha(story),
-      "donor_snapshot_sha256":sha(donor),"source_roles":actors(),
-      "targets":{"red":{"donor_id":"fixture-red","donor_source_actor_id":"red-source","wardrobe":"new_design","outfit_intent":"new red/black tailored jacket and jeans"},
-                 "black":{"donor_id":"fixture-black","donor_source_actor_id":"black-source","wardrobe":"new_design","outfit_intent":"new simple blue tailoring"}},
+      "donor_snapshot_sha256":sha(donor),"source_roles":actors(clock.parent),
+      "project":{"id":"jax_family","branch":"jax-family","commit":"f"*40,"lifecycle":"new",
+                  "canonical_donor_evidence":ref(clock.parent,clock.parent/"family-evidence.txt")},
+      "language_policy":{"mode":family.EN_MODE,"script":"en","voice":"en","subtitle":"en"},
+      "dialogue_script":ref(clock.parent,clock.parent/"dialogue-script.txt"),"script_language_review":"fixture English text, no actual acting or speech",
+      "targets":{"red":{"donor_id":"fixture-red","donor_source_actor_id":"red-source","canonical_actor_id":"fixture-red","family_role":"redhead_older_main","story_assignment":"lead",
+                        "wardrobe":"new_design","outfit_intent":"synthetic red/black new garment","outfit_elements":family.REDHEAD_OUTFIT,"outfit_witness":ref(clock.parent,clock.parent/"family-evidence.txt")},
+                 "black":{"donor_id":"fixture-black","donor_source_actor_id":"black-source","canonical_actor_id":"fixture-black","family_role":"older_black_hair_son","story_assignment":"supporting_student","wardrobe":"new_design","outfit_intent":"new simple blue tailoring"}},
       "mapping":{"lead":{"actor":"red","change_intent":"deliberate_role_swap","why":"red-haired actor intentionally takes lead location/actions"},
                  "peer":{"actor":"black","change_intent":"deliberate_role_swap","why":"former lead occupies red actor position"}},
       "role_anchors":[{"scene":"scene-01","role":"lead","output_ordinal":0,"part_id":"root","expected_world_xyz":[1.1,0,0],"tolerance":0.001,"why":"deliberate target lead location"},
@@ -34,12 +42,13 @@ def master_template(clock,story,donor):
 def setup(base,variant,stage,clock,story):
     j=base/variant;j.mkdir()
     shutil.copyfile(clock,j/"source-clock.json");shutil.copyfile(story,j/"story.json")
+    for name in ("family-evidence.txt","dialogue-script.txt"):shutil.copyfile(clock.parent/name,j/name)
     run(["blender","--disable-autoexec","-b","-t","2","--python-exit-code","1","--python",HERE/"style_fixture_blend.py","--",j/"native.blend",variant])
     s={"schema":1,"episode":"synthetic-style","scene":"scene-01","attempt":variant,"backend":"fixture-cpu",
        "workflow":"stylized_stages","stage":stage,"source_clock":"source-clock.json","native_blend":"native.blend",
        "style_contract":"contract.json","inventory":"inventory.json","native_evidence":"native.json","donor_snapshot":"donor.json",
        "story_lock":"story.json","asset_ledger":"assets.json","physical_review":"physical.json",
-       "dependencies":["contract.json","inventory.json","native.json","donor.json","story.json","assets.json","physical.json","actual-probe-note.txt"],
+       "dependencies":["contract.json","inventory.json","native.json","donor.json","story.json","assets.json","physical.json","actual-probe-note.txt","family-evidence.txt","dialogue-script.txt"],
        "output_ordinals":[0,3],"blender_first_frame":1,"resolution":[96,160],"engine":"BLENDER_WORKBENCH","synthetic_fixture":True}
     if stage=="V1.2":s["v11_lock"]="v11-lock.json";s["dependencies"].append("v11-lock.json")
     write(j/"spec.json",s)
@@ -91,30 +100,53 @@ def audio(base,source_sha,valid_job,scene):
     samples=[[i%20-10 for i in range(n*2)],[30 if i%200==0 else 0 for i in range(n*2)],[5 if i%8==0 else -5 for i in range(n*2)]]
     bg,sf,vo=[pcm(name,x) for name,x in zip(("fixture-bgm.wav","fixture-sfx.wav","fixture-vo.wav"),samples)]
     mix=pcm("fixture-sum.wav",[sum(x) for x in zip(*samples)])
-    sub=d/"vi.srt";sub.write_text("1\n00:00:00,000 --> 00:00:00,120\nXin chào\n",encoding="utf-8")
-    m={"schema":1,"source_sha256":source_sha,"source_language":"en","voice_language":"vi","subtitle_language":"vi",
-       "dialogue_mode":"replace_en_with_vi_no_source_dialogue_overlay","producer":"fixture-producer","qa":"fixture-qa","root":"fixture-root",
+    sub=d/"en.srt";sub.write_text("1\n00:00:00,000 --> 00:00:00,120\nHello\n",encoding="utf-8")
+    script=d/"dialogue-script.txt";shutil.copyfile(base/"dialogue-script.txt",script)
+    m={"schema":1,"source_sha256":source_sha,"source_language":"en","script_language":"en","voice_language":"en","subtitle_language":"en",
+       "dialogue_mode":"replace_source_dialogue_with_en_no_source_dialogue_overlay","dialogue_script":ref(d,script),"script_language_review":"synthetic English text","producer":"fixture-producer","qa":"fixture-qa","root":"fixture-root",
        "subtitles":ref(d,sub),"voice":ref(d,vo),"mix_sha256":sha(mix),"rights_note":"synthetic numeric test signals, no music or real dialogue",
-       "voice_language_review":"fixture structural assertion only; no actual speech","subtitle_language_review":"synthetic Vietnamese text",
+       "voice_language_review":"fixture structural assertion only; no actual speech","subtitle_language_review":"synthetic English text",
        "dialogue_removal_review":"fixture synthetic separate signals; no actual conversation","perceptual_listening":"UNVERIFIED",
        "stem_mode":"independent_source_stems","bgm":ref(d,bg),"sfx":ref(d,sf),"stem_provenance":"user_supplied_independent_stems",
-       "stem_authorization_note":"synthetic fixture stand-in, no production source","claim_unchanged_source_bgm_sfx":True}
+       "stem_authorization_note":"synthetic fixture stand-in, no production source","claim_unchanged_source_bgm_sfx":True,"fixture_test_only":True,
+       "audio_provenance":{"policy":family.POLICY,"generation_policy":"no_procedural_or_code_generated_music_sfx",
+                          "components":{k:{"asset":ref(d,p),"origin":"synthetic_fixture_test_only"} for k,p in [("bgm",bg),("sfx",sf),("voice",vo)]}}}
     manifest=d/"audio.json";write(manifest,m)
-    assert result("style-audio-check",manifest,mix,4,source_sha)["source_bgm_sfx_claim"]
-    bad=copy.deepcopy(m);bad["voice_language"]="en";write(d/"bad-lang.json",bad)
-    cli("style-audio-check",d/"bad-lang.json",mix,4,source_sha,fail="language/source contract")
-    bad=copy.deepcopy(m);bad["stem_mode"]="mixed_or_separated_unverified";write(d/"bad-mixed.json",bad)
-    cli("style-audio-check",d/"bad-mixed.json",mix,4,source_sha,fail="cannot claim identical")
+    proof=result("style-audio-check",manifest,mix,4,source_sha,"--fixture-test")
+    assert proof["source_bgm_sfx_claim"] and proof["delivery_language"]=="en" and not proof["production_provenance"]["production_audio_eligible"]
+    # Fixture flag cannot be presented as production evidence.
+    cli("style-audio-check",manifest,mix,4,source_sha,fail="synthetic audio is test-only")
+    badprov=copy.deepcopy(m);badprov["fixture_test_only"]=False;badprov["audio_provenance"]["components"]["bgm"]["origin"]="code_generated_music"
+    write(d/"bad-procedural.json",badprov)
+    cli("style-audio-check",d/"bad-procedural.json",mix,4,source_sha,fail="unapproved or procedural")
+    badprov=copy.deepcopy(m);badprov["fixture_test_only"]=False;badprov.pop("audio_provenance");write(d/"bad-provenance.json",badprov)
+    cli("style-audio-check",d/"bad-provenance.json",mix,4,source_sha,fail="audio provenance mandatory")
+    bad=copy.deepcopy(m);bad["voice_language"]="vi";write(d/"bad-lang.json",bad)
+    cli("style-audio-check",d/"bad-lang.json",mix,4,source_sha,"--fixture-test",fail="language/source contract")
+    bad=copy.deepcopy(m);bad["stem_mode"]="mixed_or_separated_unverified"
     bed=pcm("fixture-bed.wav",[x+y for x,y in zip(samples[0],samples[1])])
+    bad["bed"]=ref(d,bed)
+    bad["audio_provenance"]["components"]={"voice":m["audio_provenance"]["components"]["voice"],"bed":{"asset":ref(d,bed),"origin":"synthetic_fixture_test_only"}}
+    write(d/"bad-mixed.json",bad)
+    cli("style-audio-check",d/"bad-mixed.json",mix,4,source_sha,"--fixture-test",fail="cannot claim identical")
     bad["claim_unchanged_source_bgm_sfx"]=False;bad["limitation_note"]="synthetic unverified mix";bad["leakage_status"]="UNVERIFIED_NOT_SEPARABLE";bad["bed"]=ref(d,bed);bad["bed_provenance"]="fixture synthetic unverified bed";write(d/"honest-mixed.json",bad)
-    assert not result("style-audio-check",d/"honest-mixed.json",mix,4,source_sha)["audio_candidate_ready"]
+    assert not result("style-audio-check",d/"honest-mixed.json",mix,4,source_sha,"--fixture-test")["audio_candidate_ready"]
     cli("compose",mix,base/"blocked-audio",valid_job,"--audio-evidence",d/"honest-mixed.json","--scene-review",scene,fail="mixed leakage unverified")
     fake=obj(scene);fake["scene_video_sha256"]="0"*64;fakepath=scene.parent/"fake-approval.json";write(fakepath,fake)
     cli("compose",mix,base/"blocked-review",valid_job,"--audio-evidence",manifest,"--scene-review",fakepath,fail="stale actual current proof")
     damaged=pcm("bad-sum.wav",[sum(x)+1 for x in zip(*samples)]);bad=copy.deepcopy(m);bad["mix_sha256"]=sha(damaged);write(d/"bad-sum.json",bad)
-    cli("style-audio-check",d/"bad-sum.json",damaged,4,source_sha,fail="master altered")
-    wrongsub=d/"bad.srt";wrongsub.write_text("1\n00:00:00,000 --> 00:00:01,000\nXin chào\n");bad=copy.deepcopy(m);bad["subtitles"]=ref(d,wrongsub);write(d/"bad-srt.json",bad)
-    cli("style-audio-check",d/"bad-srt.json",mix,4,source_sha,fail="subtitle exceeds")
+    cli("style-audio-check",d/"bad-sum.json",damaged,4,source_sha,"--fixture-test",fail="master altered")
+    wrongsub=d/"bad.srt";wrongsub.write_text("1\n00:00:00,000 --> 00:00:01,000\nHello\n");bad=copy.deepcopy(m);bad["subtitles"]=ref(d,wrongsub);write(d/"bad-srt.json",bad)
+    cli("style-audio-check",d/"bad-srt.json",mix,4,source_sha,"--fixture-test",fail="subtitle exceeds")
+    # Explicit historic Vietnamese language path (protocol-only fixture, no production voice).
+    vi=d/"historic-dialogue.txt";vi.write_text("Xin chào\n",encoding="utf-8")
+    visrt=d/"historic.srt";visrt.write_text("1\n00:00:00,000 --> 00:00:00,120\nXin chào\n",encoding="utf-8")
+    permit=d/"historic-exception-fixture.txt";permit.write_text("Synthetic protocol test of explicit historic authorization, never a real approval.\n")
+    historic={"project":{"id":"historic_storytime","lifecycle":"historic"},"language_policy":{"mode":family.HISTORIC_MODE,"script":"vi","voice":"vi","subtitle":"vi","episode_id":"historic-fixture","historic_system_commit":family.LEGACY_VI_SYSTEM,"why":"fixture tests explicit historical scope","owner_approval":ref(d,permit)},"dialogue_script":ref(d,vi),"script_language_review":"synthetic historical text"}
+    fixed=family.language(d,historic,{"episode":"historic-fixture","resolution":[96,160],"synthetic_fixture":True},{vi.name,permit.name})
+    old=copy.deepcopy(m);old.update(script_language="vi",voice_language="vi",subtitle_language="vi",dialogue_mode="replace_en_with_vi_no_source_dialogue_overlay",dialogue_script=ref(d,vi),subtitles=ref(d,visrt))
+    write(d/"historic-audio-fixture.json",old)
+    assert style.audio_validate(d,d/"historic-audio-fixture.json",mix,4,source_sha,fixed,True)["delivery_language"]=="vi"
     return result("compose",mix,base/"final-technical",valid_job,"--audio-evidence",manifest,"--scene-review",scene)
 
 def issue_test(base):
@@ -136,11 +168,23 @@ def main(base):
     source=base/"synthetic-source.mp4";clock=base/"clock.json";story=base/"story.json"
     run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=size=96x160:rate=60","-frames:v","8","-c:v","libx264","-threads","1","-pix_fmt","yuv420p",source])
     result("source",source,clock);write(story,{"story":"test-only two actors role swap with stable intent"})
+    (base/"family-evidence.txt").write_text("Synthetic protocol fixture, fake role metadata and pin ONLY; no canonical donor or genuine family appearance/QA claims.\n")
+    (base/"dialogue-script.txt").write_text("Hello.\n")
     donor=setup(base,"donor","V1.1",clock,story)/"native.json"
     c=master_template(clock,story,donor)
     v11=setup(base,"v11","V1.1",clock,story);fill(v11,c,donor)
     bad=copy.deepcopy(c);bad["mapping"]["lead"]["change_intent"]="retain_role";write(v11/"contract.json",bad)
     cli("init",v11,fail="implicit actor swap")
+    write(v11/"contract.json",c)
+    bad=copy.deepcopy(c);bad["targets"]["black"]["family_role"]="younger_black_hair_brother";write(v11/"contract.json",bad)
+    cli("init",v11,fail="older/younger are distinct")
+    bad=copy.deepcopy(c);bad["mapping"]["lead"]["actor"]="black";bad["mapping"]["peer"]["actor"]="red";write(v11/"contract.json",bad)
+    cli("init",v11,fail="main actor is Redhead")
+    bad=copy.deepcopy(c);bad["language_policy"].update(script="vi",voice="vi",subtitle="vi");write(v11/"contract.json",bad)
+    cli("init",v11,fail="language must match")
+    bad=copy.deepcopy(c);bad["project"]["teacher_existing_recast"]={"policy":"preserve_existing_recast","old_technical_lead_role":"supporting_student","preserve_swapped_seats":True,"preserve_new_books":True,"recast_again":False,
+        "old_technical_lead_actor_id":"fixture-black","canonical_stage_evidence":ref(base,base/"family-evidence.txt")}
+    write(v11/"contract.json",bad);cli("init",v11,fail="do not repeat swap")
     write(v11/"contract.json",c)
     # Policy evidence isn't an online search test; missing search fails.
     oldassets=obj(v11/"assets.json");badassets=copy.deepcopy(oldassets);badassets["assets"]["book"]["category"]="specialized_small";badassets["assets"]["book"]["search_attempts"]=[];write(v11/"assets.json",badassets)
@@ -170,8 +214,8 @@ def main(base):
     issue_test(base)
     summary={"actual_stage11_frames":2,"actual_stage12_frames":4,"fixed_sha256":s11["fixed_sha256"],
              "art_sha256_changed":True,"stage12_checkpoint_restored":True,"media":media,
-             "negative_tests":["implicit actor swap","actual wrong actor location","missing specialized search","skin recolor","hair recolor","tint-only",
-                "V1.2 camera","V1.2 motion","V1.2 wardrobe","actual unreviewed geometry intersection","missing occlusion check","wrong VO language",
+             "negative_tests":["implicit actor swap","older vs younger donor","wrong family main","new VI language","repeat Teacher recast","actual wrong actor location","missing specialized search","skin recolor","hair recolor","tint-only",
+                "V1.2 camera","V1.2 motion","V1.2 wardrobe","actual unreviewed geometry intersection","missing occlusion check","wrong VO language","test signal production misuse","procedural code music","missing provenance",
                 "mixed source falsely claimed equal","unverified leakage blocks AV","forged/stale actual scene review","altered audio sum","subtitle beyond duration","repeat issue identity","unchanged fix","QA self-pass"],
              "scope":"synthetic actual Blender/FFmpeg and protocol fixtures; no production actor, sound, art or independent human approval"}
     write(base/"style-result.json",summary);print(json.dumps(summary,ensure_ascii=False,indent=2))

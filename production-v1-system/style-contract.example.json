@@ -8,29 +8,81 @@
   "donor_snapshot_sha256": "ACTUAL_DONOR_EVIDENCE_SHA",
   "source_roles": {
     "lead": {
-      "source_actor_id": "original-black-hair",
-      "role": "original protagonist",
-      "location": "front desk"
+      "source_actor_id": "original-older-black-haired-son",
+      "role": "older black-haired black-shirt son of muscular Dad, original protagonist",
+      "location": "front desk",
+      "family_role": "older_black_hair_son",
+      "story_lead": true,
+      "whole_source_role_rationale": "ACTUAL_SOURCE_EVIDENCE_THAT_THIS_IS_OLDER_SON_NOT_YOUNGER",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "ACTUAL_FULL_SOURCE_ROLE_EVIDENCE_SHA"
+      }
     },
     "peer": {
-      "source_actor_id": "original-red-hair",
+      "source_actor_id": "original-redhead",
       "role": "original peer",
-      "location": "third desk"
+      "location": "third desk",
+      "family_role": "redhead_older_main",
+      "story_lead": false,
+      "whole_source_role_rationale": "ACTUAL_SOURCE_OLDER_REDHEAD_PEER_IDENTITY",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "ACTUAL_FULL_SOURCE_ROLE_EVIDENCE_SHA"
+      }
+    },
+    "younger": {
+      "source_actor_id": "distinct-younger-black-haired-brother",
+      "role": "younger brother (only if actual source proves present)",
+      "location": "ACTUAL_LOCATION",
+      "family_role": "younger_black_hair_brother",
+      "story_lead": false,
+      "whole_source_role_rationale": "ACTUAL_WHOLE_SOURCE_EVIDENCE_OF_DISTINCT_YOUNGER",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "ACTUAL_FULL_SOURCE_ROLE_EVIDENCE_SHA"
+      }
     }
   },
   "targets": {
     "red": {
       "donor_id": "ACTUAL_PINNED_DONOR_ID",
-      "donor_source_actor_id": "original-red-hair",
-      "wardrobe": "new_design",
-      "outfit_intent": "owner-approved red/black streetwear and jeans; preserve red hair, facial identity, skin and rig",
-      "identity_overrides": {}
+      "donor_source_actor_id": "original-redhead",
+      "wardrobe": "preserve",
+      "outfit_intent": "preserve canonical red-black streetwear jacket, black inner shirt, star necklace, jeans; red hair/skin/face/native rig locked",
+      "identity_overrides": {},
+      "canonical_actor_id": "PINNED_REDHEAD_OLDER_BROTHER_ACTOR",
+      "family_role": "redhead_older_main",
+      "story_assignment": "lead",
+      "outfit_elements": {
+        "outer": "red_black_streetwear_jacket",
+        "inner": "black_shirt",
+        "necklace": "star",
+        "pants": "jeans"
+      },
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "ACTUAL_REDHEAD_OUTFIT_WITNESS_SHA"
+      }
     },
     "black": {
       "donor_id": "ACTUAL_PINNED_DONOR_ID",
-      "donor_source_actor_id": "original-black-hair",
+      "donor_source_actor_id": "original-older-black-haired-son",
       "wardrobe": "new_design",
-      "outfit_intent": "source-style simple new garment; preserve hair, facial identity, skin and rig",
+      "outfit_intent": "separate older black-haired identity, no role conflation with younger",
+      "identity_overrides": {},
+      "canonical_actor_id": "PINNED_OLDER_BLACK_SON_ACTOR",
+      "family_role": "older_black_hair_son",
+      "story_assignment": "supporting_student"
+    },
+    "younger": {
+      "donor_id": "ACTUAL_YOUNGER_DONOR_PIN",
+      "donor_source_actor_id": "distinct-younger-black-haired-brother",
+      "canonical_actor_id": "PINNED_YOUNGER_ACTOR",
+      "family_role": "younger_black_hair_brother",
+      "story_assignment": "younger_brother_role",
+      "wardrobe": "preserve",
+      "outfit_intent": "preserve distinct younger brother canonical identity and wardrobe",
       "identity_overrides": {}
     }
   },
@@ -44,6 +96,11 @@
       "actor": "black",
       "change_intent": "deliberate_role_swap",
       "why": "owner-directed reciprocal role and location"
+    },
+    "younger": {
+      "actor": "younger",
+      "change_intent": "retain_role",
+      "why": "distinct younger brother never auto relabeled Lead"
     }
   },
   "beats": [
@@ -54,7 +111,8 @@
       ],
       "roles": [
         "lead",
-        "peer"
+        "peer",
+        "younger"
       ],
       "event": "ACTUAL_SOURCE_ACTION",
       "intent": "ACTUAL_CAUSAL_INTENT_AND_PAYOFF",
@@ -88,5 +146,26 @@
       "tolerance": 0.01,
       "why": "replace with actual target peer placement in scene world coordinates"
     }
-  ]
+  ],
+  "project": {
+    "id": "jax_family",
+    "branch": "jax-family",
+    "commit": "ACTUAL_VERIFIED_JAX_FAMILY_HEAD_SHA",
+    "lifecycle": "new",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "ACTUAL_CANONICAL_EVIDENCE_SHA"
+    }
+  },
+  "language_policy": {
+    "mode": "english_family_default",
+    "script": "en",
+    "voice": "en",
+    "subtitle": "en"
+  },
+  "dialogue_script": {
+    "path": "dialogue-script-en.txt",
+    "sha256": "ACTUAL_DIALOGUE_SCRIPT_SHA"
+  },
+  "script_language_review": "Actual English dialogue meaning review"
 }

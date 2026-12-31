@@ -4,6 +4,7 @@ import argparse, bisect, contextlib, fcntl, hashlib, json, os, re, shutil, subpr
 from fractions import Fraction
 from pathlib import Path
 import style_guard as style
+import family_policy as family
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "production-assets/tools/frame-receipt/frame_receipt.py"
@@ -121,7 +122,7 @@ def tools():
     import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
             "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender")),
-            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py")}
+            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py")}
 
 def init(root):
     with locked(root):
@@ -416,7 +417,7 @@ def media_audit(silent,av,frames,resolution):
 
 def encode_picture(frames,silent,log,subtitle=False):
     p=subprocess.Popen(["ffmpeg","-hide_banner","-v","warning","-nostdin","-f","image2pipe","-framerate","30",
-        "-c:v","png","-i","-","-an",*(["-vf","subtitles=vi.srt"] if subtitle else []),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
+        "-c:v","png","-i","-","-an",*(["-vf","subtitles=captions.srt"] if subtitle else []),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
         "-threads","2","-video_track_timescale","30000","-movie_timescale","48000","-movflags","+faststart",str(silent)],
         stdin=subprocess.PIPE,stdout=log,stderr=log,cwd=silent.parent)
     try:
@@ -459,6 +460,15 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
         mode={s.get("workflow","exact_v1") for s in specs}
         must(len(mode)==1,"mixed production modes")
         styled=mode=={style.MODE}
+        tests={family.fixture(s) for s in specs}
+        must(len(tests)==1,"test-only synthetic and production jobs cannot mix")
+        synthetic=next(iter(tests))
+        policies=[j.get("style_state",{}).get("audio_policy") for j in jobs]
+        policy=policies[0]
+        must(all(p==policy for p in policies),"different script/language/project policy")
+        needs_audio_evidence=styled or not synthetic
+        if needs_audio_evidence:
+            must(policy and audio_evidence,"production/staged audio provenance and locked script language required")
         if styled:
             must(all(s.get("stage")=="V1.2" for s in specs),"only final V1.2 may compose")
             must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
@@ -470,7 +480,9 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
                 review_path=style.ref(rp.parent,r["review_ref"])
                 expected=review_stage(root,review_path,None,False,existing_job=j)
                 must(r==expected,"scene approval missing/stale actual current proof")
-        else:must(not audio_evidence and not scene_reviews,"stylized evidence not applicable to exact workflow")
+        else:
+            must(not scene_reviews,"stylized scene reviews not applicable to exact historic workflow")
+            if synthetic:must(not audio_evidence,"legacy synthetic fixture uses test-only signals, not production evidence")
         must(len({s["episode"] for s in specs})==1 and len({s["scene"] for s in specs})==len(roots),"one episode, unique scenes required")
         key=jobs[0]["files"][specs[0]["source_clock"]]
         resolution=specs[0]["resolution"]
@@ -488,16 +500,18 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
             must(v.getnchannels()==2 and v.getframerate()==48000 and v.getnframes()==len(frames)*1600 and
                  v.getsampwidth() in {2,3},"mix must be exact-duration 48 kHz stereo PCM16/24 WAV")
         mix_hash=digest(wav)
-        ae=style.audio_validate(audio_evidence.parent,audio_evidence,wav,len(frames),clock["source_sha256"]) if styled else None
-        if styled:must(ae["audio_candidate_ready"],"source mixed leakage unverified; cannot present replacement as final AV candidate")
+        ae=style.audio_validate(audio_evidence.parent,audio_evidence,wav,len(frames),clock["source_sha256"],policy,synthetic) if needs_audio_evidence else None
+        if ae:
+            must(ae["audio_candidate_ready"],"source mixed leakage unverified; cannot present replacement as final AV candidate")
+            if not synthetic:must(ae["production_provenance"]["production_audio_eligible"],"audio not production eligible")
         out.parent.mkdir(parents=True,exist_ok=True)
         stage=Path(tempfile.mkdtemp(prefix=".encode-",dir=out.parent))
         try:
             stem="V1.2" if styled else "V1"
             silent,av=(stage/f"{stem}-mute.mp4",stage/f"{stem}-AV.mp4")
-            if styled:shutil.copyfile(ae["subtitle"],stage/"vi.srt")
+            if ae:shutil.copyfile(ae["subtitle"],stage/"captions.srt")
             with (stage/"encode.log").open("wb") as log:
-                encode_picture(frames,silent,log,subtitle=styled)
+                encode_picture(frames,silent,log,subtitle=bool(ae))
                 subprocess.run(["ffmpeg","-v","warning","-nostdin","-i",str(silent),"-i",str(wav),"-map","0:v:0","-map","1:a:0",
                     "-c:v","copy","-c:a","aac","-b:a","192k","-video_track_timescale","30000","-movie_timescale","48000",
                     "-movflags","+faststart",str(av)],stdout=log,stderr=log,check=True)
@@ -505,11 +519,13 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
             receipt=media_audit(silent,av,len(frames),resolution)
             receipt.update({"mix_sha256":mix_hash,"job_sha256":[digest(p/"job.json") for p in roots],
                             "status":"technical preview only; visual/audio/story and rights review separate"})
-            if styled:
+            if ae:
                 receipt["style_audio_evidence"]={k:v for k,v in ae.items() if k!="subtitle"}
-                receipt["subtitle_sha256"]=digest(stage/"vi.srt")
-                receipt["scene_review_sha256"]=[digest(p) for p in scene_reviews]
-                receipt["stage"]="V1.2"
+                receipt["subtitle_sha256"]=digest(stage/"captions.srt")
+                if styled:
+                    receipt["scene_review_sha256"]=[digest(p) for p in scene_reviews]
+                    receipt["stage"]="V1.2"
+            receipt["fixture_test_only"]=synthetic
             fresh(stage/"media-receipt.json",receipt)
             must(not out.exists(),"episode output appeared during encode")
             stage.rename(out)
@@ -599,6 +615,19 @@ def review_stage(root,review_file,out,lock11,existing_job=None):
         if out is not None:fresh(out,result)
         return {k:v for k,v in result.items() if k!="fixed"}
 
+def style_audio_check(manifest,wav,frames,source_sha,job=None,fixture_test=False):
+    policy=None
+    if job is not None:
+        with locked(job):
+            j=load_job(job);sp=j["spec"];clock=read(safe(job,sp["source_clock"]))
+            must(clock["source_sha256"]==source_sha and len(clock["output_to_source_ordinal"])==frames,"audio check source/clock differs from job")
+            must(not fixture_test or family.fixture(sp),"fixture flag cannot bypass production job policy")
+            fixture_test=family.fixture(sp)
+            policy=j.get("style_state",{}).get("audio_policy")
+            must(policy,"audio policy not locked")
+    result=style.audio_validate(manifest.parent,manifest,wav,frames,source_sha,policy,fixture_test)
+    return {k:str(v) if isinstance(v,Path) else v for k,v in result.items()}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="cmd",required=True)
     def args(name,*paths):
@@ -612,7 +641,7 @@ def main():
     args("style-review-v12","job","review","out")
     args("style-issues","ledger")
     args("style-issue-add","ledger","event")
-    q=args("style-audio-check","audio_evidence","wav");q.add_argument("frames",type=int);q.add_argument("source_sha256")
+    q=args("style-audio-check","audio_evidence","wav");q.add_argument("frames",type=int);q.add_argument("source_sha256");q.add_argument("--job",type=Path);q.add_argument("--fixture-test",action="store_true")
     args("init","job");args("plan","job").add_argument("--deep",action="store_true")
     q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append")
     args("carry-plan","previous","current")
@@ -629,7 +658,7 @@ def main():
              "style-review-v12":lambda:review_stage(a.job,a.review,a.out,False),
              "style-issues":lambda:style.issues(style.read_issues(a.ledger)),
              "style-issue-add":lambda:style.append_issue(a.ledger,read(a.event)),
-             "style-audio-check":lambda: {k:str(v) if isinstance(v,Path) else v for k,v in style.audio_validate(a.audio_evidence.resolve().parent,a.audio_evidence.resolve(),a.wav,a.frames,a.source_sha256).items()},
+             "style-audio-check":lambda:style_audio_check(a.audio_evidence.resolve(),a.wav,a.frames,a.source_sha256,a.job.resolve() if a.job else None,a.fixture_test),
              "init":lambda:init(a.job),"plan":lambda:plan(a.job,a.deep),
              "render":lambda:run_render(a.job,a.threads,a.limit,a.only),
              "carry-plan":lambda:carry_plan(a.previous,a.current),
