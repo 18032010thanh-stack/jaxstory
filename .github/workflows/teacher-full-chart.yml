@@ -1,0 +1,32 @@
+name: TEACHER • natural light check
+on:
+  push:
+    branches: [studio/teacher-v2-full-camera]
+    paths: ['production-v2/source/teacher-v2/camera/chart.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-v2/source/teacher-v2/camera
+            teacher-comparison
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52931148365
+          pattern: scene-*
+          merge-multiple: true
+          path: scenes
+      - run: pip install -q opencv-python-headless numpy pillow
+      - run: python production-v2/source/teacher-v2/camera/chart.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: light-proof
+          path: proofs/
