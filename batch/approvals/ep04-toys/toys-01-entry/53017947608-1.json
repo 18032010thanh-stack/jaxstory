@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "eb2fd82fdc5216aae31ea0bd9e7e19a027191259",
+  "run_id": 53017947608,
+  "run_attempt": 1,
+  "job_id": 164163700775,
+  "native_sha256": "5a22bbe4ceb3bce6a9e7e28a627d5448541c3b4b849994ebae3a8e37cf96bfa8",
+  "snapshot_sha256": "6835ed0e7e0380f1ee6667696e88fd5e6d212f135d02d7726def43479baec507",
+  "same_run_neutral_snapshot_sha256": "5c773ca3634a611b4106caab01dd728857aa98a1c8d36159439778a7aa5df6d7",
+  "same_run_visibility_sha256": "4731408d5f82abfdf43763222b372dbdd5ee53ca2633c6e33b67daae4f3640fb",
+  "same_run_opening_motion_sha256": "52c2b6569b1ee1dd796e79efc1ce7d296333e7b70368658f6fd1e55dfb995597",
+  "current_actual_face_witness_sha256": "ab12ce00d18323e3e59bf985a82a2d6276c2881b707815c32183f88cb25f796c",
+  "neutral_actual_face_witness_sha256": "0f0048afe1f347f5302dc68be26369cd01598fc894674396fd2bd841aba3ff80",
+  "authorized_output_ordinals": [
+    16,
+    143
+  ],
+  "decision": "HOLD_NATIVE_FOR_FIX",
+  "why": "Producer ran the unmodified official cinematic guard on the actual same camera scene and found missing legitimate source-specific near-frontal axis reuse reason for 01C to 01F; current R21 init will fail. Revised authored explanation based on original upright-to-prone source continuity passes immutable guard, but new source/actual fresh exact provider and review are required. Current physical and source-specific Dad Misc fixes are evidence only, no current image stage."
+}
