@@ -1,0 +1,25 @@
+name: JAX Family parallel free runner admission
+on:
+  push:
+    branches: [jax-family-runner-probe-20261231]
+    paths: ['.github/workflows/jax-parallel-capacity.yml']
+permissions:
+  contents: read
+jobs:
+  admission:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [1, 2, 3, 4]
+    steps:
+      - name: Verify distinct standard hosted capacity only
+        run: |
+          printf 'JAX_PARALLEL_ADMISSION_ONLY lane=%s run=%s job=%s runner=%s\n' '${{ matrix.lane }}' "$GITHUB_RUN_ID" "$GITHUB_JOB" "$RUNNER_NAME"
+          nproc
+          free -m
+          sleep 12
+          printf 'No media, no render, no artifact\n'
