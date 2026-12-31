@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "ff5aa2541b85d8a05ead2a0029863fbd0a4a8a72",
+  "run_id": 53028432318,
+  "run_attempt": 1,
+  "job_id": 164198599190,
+  "native_sha256": "c6eab396a4889ba8cf9c7c50058cb118f7c501bd44eb431a13a2d90e8e76715c",
+  "snapshot_sha256": "b497e915e99766133cee602dc128d2c85993b94a36bd0e8cb6e8b040ba5098d5",
+  "same_run_neutral_snapshot_sha256": "1c33879aac52868e242981c8879cf101f367bb97582ed90c5e8b6b75b28417fe",
+  "same_run_visibility_sha256": "1ce5ea7b61aac1849b0ae150c78e6aa8a3fb7e5524d1d782b0b80231138c2c99",
+  "same_run_opening_motion_sha256": "7c9c676690e30ed741c27f6475328420d2665e4f7ba6fe0f04cdabcb8a1bd419",
+  "same_run_opening_visual_logic_sha256": "8e32e59fc7d06a7d1ae83c460ca4d2be00351a3719ca0f1b728c46008b639a44",
+  "same_run_r24_focal_probe_sha256": "914e793e23357723bad739e82807831cfd86875a7fa2528bd1cb2c508724fa28",
+  "same_run_r24_physical_focal_sha256": "14516869821dd8f55141be1c31719e7899f1bba3add4827878b03e51135f83ae",
+  "current_actual_face_witness_sha256": "018aa9fa6752978be8180c3dface5e6464e4cca9ad0ea757fc3a4195b2099905",
+  "neutral_actual_face_witness_sha256": "f3a8c32ec2999dda5587e2a96b75ecb4a4e0786d929fd51506df76e1632cbeb3",
+  "authorized_output_ordinals": [
+    143,
+    196
+  ],
+  "producer": "a4-toys-producer",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Current distinct producer and independent QA affirm exact actual full R24 native and bounded two-witness scope. Root independently verified actual provider identity, matching A5 and producer binding, exact source-specific focal eye/mouth UV and genuine light paths and actual palm support in their public-safe actual evidence; current root computer backend unavailable so full raw archive verification relies on distinct actual producer/A5 workers, not claimed root local scan. Exact evidence SHA map programmatically derived and immutable connector raw readback verified. Only 143/196 actual stills; all three current visual defects stay open until actual picture retest, no stage or motion lock.",
+  "evidence_commit": "262381b47f1c40dd93bf476246ca8b9126b3b700",
+  "evidence_files": {
+    "physical.json": "194c46e55e561ffd11c821988cc94f67fc2d7954f954a9681bb81fc45c0a7d7f",
+    "physical-native-review.json": "c31cd854de285a523f46c7e19f9c3a6699c210fb8e711d37b0a615cd22c3954c",
+    "canonical-donor-evidence.json": "89aee7753d69904e7e3f45cd54f4895e8c7f960d5be469d7cf837ff35cb7b692",
+    "redhead-outfit-witness.json": "d25af6a3862f56eb5894d9612ddb79ad3482e8891fbc50f46bf1beb19bee8027"
+  }
+}
