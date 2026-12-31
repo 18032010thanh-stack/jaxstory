@@ -11,8 +11,8 @@ if [[ "$1" == blender ]]; then
   cd /tmp
   url=https://download.blender.org/release/Blender4.3
   file=blender-4.3.2-linux-x64.tar.xz
-  curl --connect-timeout 20 --max-time 140 -fLsS --retry 3 "$url/$file" -o "$file"
-  curl --connect-timeout 20 --max-time 140 -fLsS --retry 3 "$url/blender-4.3.2.sha256" | grep "$file$" | sha256sum -c -
+  curl --connect-timeout 20 --max-time 140 -fLsS --retry 4 --retry-all-errors --retry-delay 4 "$url/$file" -o "$file"
+  curl --connect-timeout 20 --max-time 140 -fLsS --retry 4 --retry-all-errors --retry-delay 4 "$url/blender-4.3.2.sha256" | grep "$file$" | sha256sum -c -
   tar xf "$file"
   echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
 fi

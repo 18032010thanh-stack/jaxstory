@@ -7,7 +7,7 @@ for i,r in new.items():
  assert r['sha256']==sha(Path('reaction_frames',r['file']).read_bytes())
  assert r['source_f']==old[i]['source_f'] and r['misc_images']==old[i]['misc_images']
  assert r['new_beated_frame']==old[i]['new_beated_frame']
-a=Path('earlier/03');a.mkdir(exist_ok=True)
+a=Path('earlier/03');a.mkdir(parents=True,exist_ok=True)
 (a/'04_full.jsonl').write_bytes(src.read_bytes())
 for i,r in new.items():
  im=Path('frames',r['file']);im.rename(a/im.name)
