@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "8d490cc2c22af887b89a4e4ab1e2a345634a1c2d",
+  "run_id": 53012131667,
+  "run_attempt": 1,
+  "job_id": 164144304900,
+  "native_sha256": "07ff942d37c5313eb91db6a6193d6c38ec739dfb22c9b3a6331610846ba12797",
+  "snapshot_sha256": "d034c23e9877afe3cedf7bfddb768fa44e44a4cdd7cfb43ed5ccbf5fd01c9a4b",
+  "donor_snapshot_sha256": "aa084fcafdf68a889551cb1bd40867db4cda1a99e4f9e6ca666a82aab944b7a5",
+  "contract_sha256": "0428ac3f469e02e28308b69b65f01547a9090374d35baa5870371e84452f6ddf",
+  "authorized_output_ordinals": [
+    13,
+    125
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh exact current actual same-provider 150-frame numeric scene and 48 independent neutral actor fields, exact current full-frame states, diagnostics, cinematic, actual candidate visibility and vertex-bound rows equal prior independently checked provider. Producer, A5 and Root newly affirm exact current native only after actual proof and source fridge/empty shelf context. Only two new GitHub witnesses [13,125], prior gate not reused; no actual visual/motion/scene/final signoff.",
+  "evidence_commit": "05b31b39c2cbb9963f2403c84a47d930dbe5828d",
+  "evidence_files": {
+    "physical.json": "226b43564900fa7cb845bae01bfd999461862e5244ca2fd4e3fbb961da1b4d92",
+    "physical-evidence.json": "f528241123d73b85c95079be350b9ec33834a29b900afe1ad66cbb854f503762"
+  }
+}
