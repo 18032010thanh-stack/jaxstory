@@ -1,9 +1,7 @@
 """Frame-verified Teacher V2 assembly. All animation originates in the local native Blender frames."""
 import hashlib,json,subprocess,time,sys,ast,os
-from functools import lru_cache
 from pathlib import Path
 import cv2 as cv, numpy as np
-from PIL import Image,ImageDraw,ImageFont
 from v2_timeline import MAP,COUNT,EXTRA,SCENES,JOBS
 from dialogue_lock import CUES,norm,source_words
 cv.setNumThreads(1)
@@ -41,28 +39,6 @@ def grade(im,f):
  if 1355<=f<1442:return cv.LUT(im,tint)
  if f>=2346:return cv.GaussianBlur(im,(13,13),2.)
  return im
-@lru_cache(maxsize=50)
-def card(label,kind):
- font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',56)
- rows=[label]
- if font.getlength(label)>919:
-  words=label.split();pairs=[[' '.join(words[:i]),' '.join(words[i:])] for i in range(1,len(words))]
-  rows=min(pairs,key=lambda p:max(map(font.getlength,p)))
- w=round(max(map(font.getlength,rows)))+56;h=len(rows)*69+27
- assert w<1040,(label,w)
- p=Image.new('RGBA',(w,h));d=ImageDraw.Draw(p)
- d.rounded_rectangle((0,0,w-1,h-1),23,fill=(15,20,29,226))
- color={'amber':'#FFDB77','red':'#FF9990','neutral':'#FFFFFA'}[kind]
- for i,row in enumerate(rows):d.text((w/2,44+i*69),row,font=font,anchor='mm',fill=color)
- return p
-def subtitle(im,i):
- for l,r,t,py,kind in CUES:
-  if l<=i<r:
-   p=card(t,kind);w,h=p.size
-   if im.width!=1080:p=p.resize((round(w*im.width/1080),round(h*im.width/1080)),Image.Resampling.LANCZOS)
-   im.paste(p,((im.width-p.width)//2,round(im.height*py-p.height/2)),p)
-   break
- return im
 def video_cmd(p,w,h,crf):
  return ['ffmpeg','-nostdin','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-crf',str(crf),'-video_track_timescale','60000',str(p)]
 def bounds(n):
@@ -90,8 +66,6 @@ def encode(n,R):
   im=cv.imdecode(np.frombuffer(raw,np.uint8),cv.IMREAD_COLOR);assert im.shape==(1920,1080,3)
   im=grade(im,f)
   ps[1].stdin.write(cv.resize(im,(360,640),interpolation=cv.INTER_AREA).tobytes())
-  if any(l<=i<h for l,h,*_ in CUES):
-   im=cv.cvtColor(np.asarray(subtitle(Image.fromarray(cv.cvtColor(im,cv.COLOR_BGR2RGB)),i)),cv.COLOR_RGB2BGR)
   buf=im.tobytes();ps[0].stdin.write(buf)
   proof.append([i,f,k,r['sha256'],sha(buf)])
  for p in ps:

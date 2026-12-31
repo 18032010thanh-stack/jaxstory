@@ -6,17 +6,8 @@ P=Path(__file__).parent
 # Base, contrasting yarn, accent, pattern. Never address Lead or any head.
 LOOK={
  'Davis':('992944','611833','FFC24A','blazer'),
- 'Orange':('167F82','FCF0D6','FFD15B','varsity'),
- 'Redhead':('4A3875','C8B5F5','FDE697','rugby'),
- 'Brunette':('DB6571','FFF1D4','953250','knit'),
- 'LeftStudent':('247F9A','D3EFF2','FFE287','varsity'),
- 'Sport':('117F7B','F9EAB7','F9B740','rugby'),
- 'BlondDark':('CF542F','FFD387','352E59','varsity'),
- 'BlondWhite':('7563B8','FFF1CA','45398D','knit'),
- 'Nerd':('E49928','FFEDBC','363263','oxford'),
- 'CatBlack':('4275AE','B8E8E1','143558','rugby'),
- 'AuburnPlaid':('8F4260','E2938D','FED98C','knit'),
- 'SkyBlue':('327975','C9EDC1','FFBC53','varsity')}
+}
+PUPILS={'Orange','Redhead','Brunette','LeftStudent','Sport','BlondDark','BlondWhite','Nerd','CatBlack','AuburnPlaid','SkyBlue'}
 BOOKS=dict(zip(('ALGEBRA','GEOMETRY','CALCULUS','MATH 2','STATS','TRIG','NUMBERS'),
  ('2E537B','BD5343','168888','9E4970','4452A1','C07818','197776')))
 def rgb(h):return np.array(list(bytes.fromhex(h)),np.float32)
@@ -66,49 +57,6 @@ def textile(role,part,hand=None):
   ink(front&(dx>.22)&(dx<.45)&(v>.74)&(v<.783),'761A37')
   for cy in [.661,.837]:
    button(.502,cy,.035,'461726');button(.502,cy-.005,.026,'F5B94B');button(.496,cy-.013,.011,'FFE48A')
- elif style=='oxford':
-  # Three-colour Argyle intarsia with twin diagonal yarn lines.
-  g=2.65 if role=='Davis' else 3.2
-  xx=(u-.5)*g;yy=(v-.535)*g
-  diamond=np.abs(xx-np.round(xx))+np.abs(yy-np.round(yy))
-  ink((diamond<.465)&(v>.23)&(v<.87)&~top,second)
-  ink((diamond>.54)&(v>.23)&(v<.87)&~top,'263F84' if role=='Davis' else 'C47B25')
-  stripe=(np.abs((xx+yy)%1-.08)<.011)|(np.abs((xx-yy)%1-.92)<.011)
-  ink(stripe&(v>.235)&(v<.87)&~top,'BBD8FA' if role=='Davis' else 'FFF2BC')
-  ink((v>.884)&~top,'223C7D' if role=='Davis' else '98502E')
-  ink((v>.903)&(v<.921)&~top,second)
-  ink((v>.94)&(v<.951)&~top,'FAE5AB')
-  edge=v+1.49*dx
-  ink(front&(edge<.448),'1A305E')
-  ink(front&(edge<.42),'EDDCB7')
-  ink(front&(edge<.401),main)
-  ink(front&(edge<.37),'FDF9ED')
-  ink(front&(edge<.37)&(v<dx*.61+.041),'CCDDF3')
-  ink(front&(dx<.039+.092*v)&(v>.081)&(edge<.367),'DD7823' if role=='Davis' else trim)
-  ink(front&(dx<.032+.09*v)&(v>.081)&(edge<.353),trim)
-  ink(front&(dx<.072-.21*(v-.044))&(v>.044)&(v<.148),trim)
-  ink(front&(dx<.056)&(v>.14)&(v<.153),'C57020' if role=='Davis' else '232749')
-  ink(front&(dx<.052)&(v>.242)&(v<.261),'FFE09A')
- elif style=='varsity':
-  ink(front&(dx<.15),second)
-  ink(front&(dx>.15)&(dx<.177),trim)
-  ink(front&(dx>.177)&(dx<.19),'203445')
-  ink((v>.87)&~top,second);ink((v>.91)&(v<.94)&~top,main)
-  for h in [.26,.46,.66,.8]:button(.297,h,.016,'FBF3D8')
-  button(.795,.31,.092,'253450');button(.795,.31,.078,trim);button(.795,.31,.055,main)
-  ink(front&(np.abs(u-.795)+np.abs(v-.31)<.038),'FFF9CC')
- elif style=='rugby':
-  ink((v>.285)&(v<.555)&~top,second)
-  ink((v>.32)&(v<.35)&~top,trim)
-  ink((v>.79)&(v<.82)&~top,second)
-  ink(front&((v+dx)<.24),trim);ink(front&(dx<.026)&(v<.245),'FAF5E3')
-  button(.50,.175,.012,'303669')
-  button(.75,.44,.065,main);button(.75,.44,.042,trim)
- else:
-  ink(((v*5)%1<.215)&~top,second)
-  ink(((v*5)%1>.90)&~top,trim)
-  ink(front&(dx*dx+(v+.07)**2<.052),trim)
-  ink(front&(dx*dx+(v+.07)**2<.031),second)
  # Low-contrast knit ribs, steady in garment UV coordinates.
  a*= (1.+.013*np.sin(2.37*x)+.009*np.sin(1.75*y)+.011*np.sin(.125*x+.16*y))[:,:,None]
  pix=np.ones((640,960,4),np.float32);pix[:,:,:3]=linear(a[::-1])
@@ -161,6 +109,22 @@ def setup(s):
    node=next(z for z in m.node_tree.nodes if z.type=='TEX_IMAGE')
    node.image=textile(r,'torso' if part=='Torso' else 'leg')
    m.node_tree.nodes.active=node;bind(o,m)
+  elif r in PUPILS and part=='Torso' and o.material_slots:
+   # Keep each original V1 print, neckline, hue and cut. Mute vivid dyes only.
+   original=o.material_slots[0].material
+   if not original or not original.use_nodes:continue
+   m=original.copy()
+   node=next((z for z in m.node_tree.nodes if z.type=='TEX_IMAGE' and z.image),None)
+   if not node:continue
+   src=node.image
+   im=src.copy()
+   buf=np.empty(len(src.pixels),np.float32)
+   src.pixels.foreach_get(buf)
+   pix=buf.reshape(-1,4)[:,:3]
+   gray=pix@np.array([.2126,.7152,.0722],np.float32)
+   pix[:]=pix*.88+gray[:,None]*.12
+   im.pixels.foreach_set(buf);im.update()
+   m.name='V1 soft '+r;node.image=im;m.node_tree.nodes.active=node;bind(o,m)
   elif name.startswith('Mic pack rectangular matte case'):solid(o,'13616D')
   elif name.startswith('Mic pack antenna'):solid(o,'22364C')
   elif name.startswith('Silver cable pull tab'):solid(o,'FFD881')
