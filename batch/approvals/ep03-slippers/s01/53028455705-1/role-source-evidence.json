@@ -1,0 +1,119 @@
+{
+  "status": "producer whole-source role evidence, independent A5 review required",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "scope": "Reference 2361@60 (1181@30), entire source seen in 157 witness thumbnails plus exact cut/caption data; no source images included.",
+  "roles": [
+    {
+      "role_id": "older",
+      "source_actor_id": "source-black-hair-older-narrator",
+      "canonical_target": "Redhead",
+      "family_role": "older_black_hair_son",
+      "whole_source_rationale": "Opening narrator performs rule/calendar and wrapping, receives blue gift, points out global slipper gag and closes to audience. Distinct from younger on actual 7.7–8.83s.",
+      "actual_output_reference_ordinals": [
+        0,
+        37,
+        90,
+        547,
+        1150
+      ]
+    },
+    {
+      "role_id": "younger",
+      "source_actor_id": "source-black-hair-younger-sandwich-brother",
+      "canonical_target": "Brother",
+      "family_role": "younger_black_hair_brother",
+      "whole_source_rationale": "Distinct black T-shirt younger child explicitly the brother who wraps half a sandwich; no narrator role transfer.",
+      "actual_output_reference_ordinals": [
+        231,
+        243,
+        255
+      ]
+    },
+    {
+      "role_id": "mom",
+      "source_actor_id": "source-mint-mother-platinum",
+      "canonical_target": "Mom",
+      "family_role": "other",
+      "whole_source_rationale": "Same platinum-haired mint/cream adult on scarf, missing closet slippers, unwrap surprise and worldwide returns, then wraps Dad.",
+      "actual_output_reference_ordinals": [
+        164,
+        347,
+        393,
+        732,
+        739,
+        1069
+      ]
+    },
+    {
+      "role_id": "dad",
+      "source_actor_id": "source-auburn-muscular-father",
+      "canonical_target": "DadTank",
+      "family_role": "muscular_dad",
+      "whole_source_rationale": "Same actual muscular russet/tank adult at secret blue parcel, flashback, mail distribution, joyful holiday sign and wrapped finale.",
+      "actual_output_reference_ordinals": [
+        280,
+        428,
+        455,
+        531,
+        1104
+      ]
+    },
+    {
+      "role_id": "grandma",
+      "source_actor_id": "source-silver-curl-grandmother",
+      "canonical_target": "Grandma",
+      "family_role": "other",
+      "whole_source_rationale": "Older household relative with round glasses and floral clothing; specifically wraps socks, appears again near returned parcels.",
+      "actual_output_reference_ordinals": [
+        191,
+        220,
+        666,
+        711
+      ]
+    },
+    {
+      "role_id": "stranger",
+      "source_actor_id": "source-green-top-gift-exchange-stranger",
+      "canonical_target": "stranger",
+      "family_role": "other",
+      "whole_source_rationale": "Separate tan boy/man green shirt at door bringing recipient gift; later green-shirt giver returns in worldwide story; not a sibling or Dad.",
+      "actual_output_reference_ordinals": [
+        90,
+        826
+      ]
+    },
+    {
+      "role_id": "neighborA",
+      "source_actor_id": "source-light-hair-first-outside-giver",
+      "canonical_target": "neighborA",
+      "family_role": "other",
+      "whole_source_rationale": "Separate blond/light-outfit first outside recipient-side giver; retain non-family identity.",
+      "actual_output_reference_ordinals": [
+        795,
+        806
+      ]
+    },
+    {
+      "role_id": "neighborB",
+      "source_actor_id": "source-brunette-turquoise-mother",
+      "canonical_target": "neighborB",
+      "family_role": "other",
+      "whole_source_rationale": "Adult brunette receiving gift outside and celebrating the returned-family-gift concept, not household Mom.",
+      "actual_output_reference_ordinals": [
+        801,
+        875
+      ]
+    },
+    {
+      "role_id": "neighborC",
+      "source_actor_id": "source-gray-hair-outside-mother",
+      "canonical_target": "neighborC",
+      "family_role": "other",
+      "whole_source_rationale": "Older gray/blue-haired outside recipient, distinct from household floral Grandma.",
+      "actual_output_reference_ordinals": [
+        829,
+        875
+      ]
+    }
+  ]
+}
