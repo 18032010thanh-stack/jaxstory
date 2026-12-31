@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "revision": "R12",
+  "state": "ACTUAL_NUMERIC_REOPEN_PRODUCER_FIX_INDEPENDENT_SCENE_REVIEW_REQUIRED",
+  "issue_id": "FAM02-S01-DAD-TOYCLEARANCE-001",
+  "scope": [
+    0,
+    146
+  ],
+  "fps": 30,
+  "no_local_image_render": true,
+  "actual_probe": {
+    "native_sha256": "6d4c0a87666bbf096275c27855a941f0ae9f16fa0cb0873eb15dea6ccd215cdc",
+    "actual_sweep_sha256": "94a4786d008a54d4d6d15bca0761a51eff973200c30efe4ed156c619d7de1000",
+    "actual_visibility_sha256": "3227a7734ef2e66cbc3c6c261950744537bc1b1eab317e0cb31a5b45e5a22604",
+    "frames_evaluated": 147,
+    "support_m_min_max": {
+      "red_ground_gap": [
+        -1e-07,
+        1e-07
+      ],
+      "dad_deck_gap": [
+        -1e-07,
+        1e-07
+      ],
+      "toy_deck_gap": [
+        0.0,
+        0.0038738
+      ]
+    },
+    "actual_actor_contact_pair_labels": [
+      "BabySister | Left Arm | Toy horn column",
+      "BabySister | Torso | Toy baby seat"
+    ],
+    "face_landmark_ray_hits": [
+      18,
+      18
+    ],
+    "blender_witness_frames": [
+      17,
+      106
+    ]
+  },
+  "scope_objects": {
+    "full": 1261,
+    "retained": 577,
+    "full_cameras": 28,
+    "retained_cameras": 2
+  },
+  "current_artifacts": "Producer private native retained. Actual current provider render not claimed."
+}

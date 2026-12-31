@@ -52,10 +52,14 @@ for o in s.objects:
  elif n.startswith(('Parked','Occupied bay')):method='prop';asset='source-licensed-sedan'
  else:method='set';asset='original-plaza'
  collision=o.type=='MESH' and not o.hide_render
+ paint=n.startswith(('Pedestrian crosswalk','Store stall divider','Far row stall divider','Front stall cap','Front solitary stall dash','Two-way lane dash','Cart corral wheel mark'))
+ if paint:collision=False
  if n.startswith(('Clock','Credit','Storefront','Independent storefront','Window diffuse stripe','Upper glass ribbon','Inside packaged groceries','Glass lower kick plate','Parking lamp','Glass light diffuser')):
   collision=False
  row={'category':method,'collision_check':collision,'asset_id':asset}
- if o.type=='MESH' and not collision:row['noncontact_reason']='Fixed display/decor intentionally outside performer and interactive-prop trajectories, or hidden original vehicle donor duplicate; independent shot review still required.'
+ if o.type=='MESH' and not collision:
+  row['noncontact_reason']=('Sub-2cm material marking on exact evaluated underlying asphalt, not a separate solid obstacle; actual ground/support remains fully included.' if paint else
+    'Fixed display/decor intentionally outside performer and interactive-prop trajectories, or hidden original vehicle donor duplicate; independent shot review still required.')
  arts[n]=row
 inv={'schema':1,'actors':actor_design,'art':arts,'cameras':cam,'prop_anchors':sem,'support_probes':[]}
 for tag,n in [('red-left-sole','Redhead | Left Leg'),('red-right-sole','Redhead | Right Leg')]:

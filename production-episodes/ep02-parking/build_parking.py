@@ -178,7 +178,7 @@ for x in (-3.65,-.5,2.65):
  box('Market picture glazing',(x,20.32,2.65),(2.46,.045,4.65),'496b72')
  box('Market central mullion',(x,20.27,2.58),(.08,.075,4.95),'acb7a3')
  for d in [-.20,.20]:box('Push bar',(x+d,20.195,2.00),(.055,.16,.59),'d9c2a8',bev=.025)
-for x in [-44,-19,10,42]:
+for x in [-44,-28.5,10,42]:
  tube('Shade tree bark',(x,18.2,.1),(x-.32,18.8,3.95),.245,'705c51')
  for j in range(6 if ART else 4):
   a=2*pi*j/6
@@ -226,7 +226,7 @@ def parked_sedans():
  original_root=blue.matrix_world.inverted()
  originals=[(o,original_root@o.matrix_world) for o in blm]
  paints=('9e4353','41676e','d3d6c8','564877','da9251','6a776d','a2aaa9')
- spots=[(x,9.86,-pi) for x in (-37,-33,-29,-25,-21,-17,4,8,12,16,20,24,28,32,36,40)]
+ spots=[(x,9.12 if x==-17 else 9.86,-pi) for x in (-37,-33,-29,-25,-21,-17,4,8,12,16,20,24,28,32,36,40)]
  spots+=[(x,-18.94,0) for x in (-34,-30,-26,-22,-18,-14,-10,-6,-2,2,6,10,14,18,22,26,30,34,38,42)]
  for j,(x,y,angle) in enumerate(spots):
   root=empty('Occupied bay supporting car',(x,y,0));root.rotation_euler.z=angle
@@ -276,13 +276,13 @@ for x in [-1.29,1.29]:
 for o in trm:
  if 'wheel' in o.name.lower():o.hide_render=True;o.hide_viewport=True
 for x in [-1.37,1.37]:
- box('White cab pillar',(x,-.64,2.80),(.14,.14,1.45),'efeadb',truck,bev=.027)
- box('Rear frame pillar',(x,.73,2.80),(.16,.15,1.46),'efeadb',truck,bev=.027)
+ box('White cab pillar',(x,-.64,3.035),(.14,.14,1.88),'efeadb',truck,bev=.027)
+ box('Rear frame pillar',(x,.73,3.035),(.16,.15,1.89),'efeadb',truck,bev=.027)
  box('Pickup running board',(x*1.22,-.41,1.16),(.22,2.41,.11),'293536',truck,bev=.035)
  box('Side mirror',(x*1.24,-.77,2.78),(.32,.37,.25),'d6d9ce',truck,bev=.055)
  box('White truck rear brake',(x,3.51,1.70),(.35,.13,.32),'b63c44',truck,bev=.04)
-box('Cab top pearl frame',(0,.065,3.62),(2.95,1.72,.20),'eee8d6',truck,bev=.08)
-box('Upper cab windshield trim',(0,-.66,3.42),(2.87,.123,.10),'718488',truck,bev=.025)
+box('Cab top pearl frame',(0,.065,4.15),(2.95,1.72,.20),'eee8d6',truck,bev=.08)
+box('Upper cab windshield trim',(0,-.66,4.00),(2.87,.123,.10),'718488',truck,bev=.025)
 box('Cab lower sill',(0,-.66,2.12),(2.87,.12,.20),'c0c1b5',truck,bev=.037)
 box('Dark dashboard',(0,-.40,2.29),(2.45,.27,.17),'3b4648',truck,bev=.04)
 steering=empty('Truck actual horn-contact control',(-.61,-.50,2.73),truck);sem['truck horn']=steering.name
@@ -297,15 +297,18 @@ box('Truck front fascia guard',(0,-3.68,1.17),(3.12,.14,.27),'465457',truck,bev=
 for x in [-1.10,1.10]:tube('Dual rear exhaust',(x,2.79,.82),(x,3.66,.82),.115,'576268',truck)
 # An accurately matching free licensed toy coupe could not be verified: authored actual shell, not a flat prop.
 toy=empty('TOY | bubble coupe root');sem['toy car']=toy.name
-box('Toy low pink round shell',(0,.03,.675),(1.8,2.76,.58),mat('eb7394',.405),toy,bev=.22)
+# Make an actual hollow cockpit/footwell rather than a solid body block.
+box('Toy low pink belly chassis',(0,.03,.254),(1.66,2.56,.125),mat('eb7394',.405),toy,bev=.08)
+for x in [-.79,.79]:
+ box('Toy rounded pink outer threshold',(x,.035,.676),(.24,2.48,.57),mat('eb7394',.405),toy,bev=.105)
 box('Toy blush front beam',(0,-1.29,.692),(1.80,.32,.54),mat('ff91a8',.36),toy,bev=.14)
 box('Toy rear bright panel',(0,1.24,.71),(1.73,.29,.55),'d75c80',toy,bev=.09)
-box('Toy baby seat',(0,.43,1.00),(.98,.79,.18),'954260',toy,bev=.13)
-box('Toy baby padded back',(0,.76,1.30),(.96,.17,.62),'a74468',toy,bev=.09)
+box('Toy baby seat',(0,.55,.589),(.92,.46,.138),'954260',toy,bev=.13)
+box('Toy baby padded back',(0,.95,1.00),(.96,.16,.42),'a74468',toy,bev=.09)
 for x in [-.69,.69]:
  tube('Front warm ivory pillar',(x,-.60,.91),(x,-.60,2.16),.074,'eee1c5',toy)
  tube('Rear warm ivory pillar',(x,.67,.91),(x,.67,2.16),.078,'eee1c5',toy)
- box('Toy side molded shoulder',(x*1.21,.09,.99),(.23,1.45,.36),'e26b8b',toy,bev=.112)
+ box('Toy side molded shoulder',(x*1.21,.09,.902),(.23,1.45,.285),'e26b8b',toy,bev=.112)
  for y in [-.86,.83]:
   ow=empty('Toy rolling wheel anchor',(x*1.18,y,.324),toy)
   oval('Toy actual rubber wheel',(0,0,0),(.205,.32,.32),'282a39',ow)
@@ -454,9 +457,9 @@ def set_arm_world(o,f,target):
  o.rotation_mode='QUATERNION';ready(o,'rotation_quaternion',f,q)
 def pose_e(r):
  return 3*r.scale.z
-red_path=[(0,(-15.65,15.11,pose_e(red)),1.52),(4.8,(-8.73,15.11,pose_e(red)),1.52),
- (5.46,(-7.36,14.68,pose_e(red)),.87),(6.45,(-6.67,12.09,pose_e(red)),.31),
- (8.78,(-6.67,12.09,pose_e(red)),.16),(9.45,(-7.83,11.52,pose_e(red)),.26),
+red_path=[(0,(-15.65,13.20,pose_e(red)),1.52),(4.8,(-8.73,13.20,pose_e(red)),1.52),
+ (5.46,(-8.38,13.19,pose_e(red)),.87),(6.45,(-8.22,12.08,pose_e(red)),.31),
+ (8.78,(-8.22,12.08,pose_e(red)),.16),(9.45,(-7.83,11.52,pose_e(red)),.26),
  (10.22,(-8.59,10.12,pose_e(red)),.52),(18.79,(-8.59,10.12,pose_e(red)),.51),
  (20.88,(-9.57,9.29,pose_e(red)),.73),(26.30,(-9.57,9.29,pose_e(red)),.97),
  (28.05,(-9.08,7.71,pose_e(red)),1.03),(31.34,(-8.64,6.64,pose_e(red)),1.47),
@@ -464,9 +467,9 @@ red_path=[(0,(-15.65,15.11,pose_e(red)),1.52),(4.8,(-8.73,15.11,pose_e(red)),1.5
  (39.26,(-6.95,9.71,pose_e(red)),2.01),(41.78,(-6.90,10.45,pose_e(red)),1.72),
  (43.06,(-6.87,10.62,pose_e(red)),1.39),(46.2,(-6.87,10.62,pose_e(red)),2.62)]
 dad_z=dad.location.z;dad.scale=tuple(.79*v for v in dad.scale);dad_z*=.79
-dad_path=[(0,(-17.31,17.63,dad_z),1.53),(4.8,(-10.0,17.63,dad_z),1.53),
- (5.6,(-8.8,16.37,dad_z),.82),(6.63,(-8.20,14.28,dad_z),.27),
- (8.8,(-8.20,14.28,dad_z),.10),(10.05,(-10.08,12.84,dad_z),.47),
+dad_path=[(0,(-19.80,17.63,dad_z),1.53),(4.8,(-13.03,17.63,dad_z),1.53),
+ (5.6,(-11.85,16.37,dad_z),.82),(6.63,(-10.20,14.28,dad_z),.27),
+ (8.8,(-10.20,14.28,dad_z),.10),(10.05,(-10.08,12.84,dad_z),.47),
  (16.96,(-10.08,12.84,dad_z),.60),(18.85,(-10.38,12.45,dad_z),.46),
  (20.4,(-10.95,11.43,dad_z),.70),(29.0,(-10.95,11.43,dad_z),1.0),
  (32.1,(-11.04,10.75,dad_z),1.38),(39.5,(-9.58,13.0,dad_z),1.26),
@@ -500,7 +503,7 @@ for lname,sgn in [('Left',1),('Right',-1)]:
 def plant_soles():
  shoes={red:[b.data.objects['Redhead | Left Leg'],b.data.objects['Redhead | Right Leg']],
         dad:[b.data.objects['Left Leg | sculpt'],b.data.objects['Right Leg | sculpt']]}
- schedule=sorted(set(range(1,1387,8))|{fr(t) for t,_,_ in red_path+dad_path})
+ schedule=sorted(set(range(1,148))|set(range(148,1387,8))|{fr(t) for t,_,_ in red_path+dad_path})
  corrections=[]
  for f in schedule:
   S.frame_set(f);b.context.view_layer.update()
@@ -509,7 +512,14 @@ def plant_soles():
   for root,legs in shoes.items():
    p=root.matrix_world.translation
    support=.09 if p.y>14.46 else 0
-   bottom=min((x.matrix_world@V(q)).z for o in legs for x in [o.evaluated_get(dg)] for q in x.bound_box)
+   if f<=147:
+    values=[]
+    for o in legs:
+     x=o.evaluated_get(dg);m=x.to_mesh()
+     try:values.append(min((x.matrix_world@v.co).z for v in m.vertices))
+     finally:x.to_mesh_clear()
+    bottom=min(values)
+   else:bottom=min((x.matrix_world@V(q)).z for o in legs for x in [o.evaluated_get(dg)] for q in x.bound_box)
    row.append((root,min(.28,max(-.20,root.location.z+support-bottom-root.location.z)),root.location.z))
   corrections.append((f,row))
  for f,row in corrections:
@@ -615,7 +625,7 @@ card_id=words('Driver license visible name','EM GÁI',(0,-.039,-.029),.063,'4343
 for o in [card,card_top,card_id]:clip_visibility(o,fr(43.28),1386)
 for t,yaw in [(43.28,-18),(43.67,-8),(44.27,2),(44.95,-1),(46.18,-3)]:ready(lic,'rotation_euler',fr(t),(rad(-80),rad(-8),rad(yaw)))
 # Baby's horn uses the actual hand endpoint solved with the existing rotation pivot.
-for t,off in [(0,(.08,.07,.01)),(13.25,(.10,.09,.07)),(20.96,(.07,.065,.05)),
+for t,off in [(0,(-.26,.24,.13)),(13.25,(-.20,.19,.10)),(20.96,(.07,.065,.05)),
  (21.32,(.065,.046,.03)),(21.77,(.00,-.004,.004)),(22.15,(.00,-.004,0)),(22.49,(.055,.066,.03)),(24.4,(.08,.07,.07)),
  (26.2,(.08,.11,.07)),(29.71,(.04,.08,.04)),(31.3,(.03,.071,.03)),(39.4,(.06,.09,.03)),
  (40.16,(0,-.004,.004)),(40.48,(.012,.025,.01)),(41.25,(.055,.04,.03)),(42.95,(.10,.1,.08))]:
@@ -627,8 +637,8 @@ for t,p in [(0,(.24,-.34,1.44)),(22.2,(.24,-.34,1.44)),(31.4,(.20,-.32,1.56)),
 for o in [hand,limb('BabySister','Left Arm'),lic]:nice(o)
 # Booth clock/actors are always part of the same stage; no per-shot flattening.
 shots=[
- ('01A Tiny driver / tracking hook',0,2.3,(-8.83,15.26,2.63),(-15.70,16.53,2.72),(-6.65,15.31,2.57),(-12.62,16.59,2.76),28),
- ('01B Family entourage',2.3,4.90,(-6.32,13.05,3.49),(-13.33,16.55,3.39),(-1.94,13.17,3.62),(-9.04,16.44,3.50),26),
+ ('01A Tiny driver / tracking hook',0,2.3,(-8.83,14.54,2.63),(-15.70,14.89,2.72),(-6.65,14.62,2.57),(-12.62,14.92,2.76),24),
+ ('01B Family entourage',2.3,4.90,(-6.32,12.48,3.49),(-13.33,15.08,3.39),(-1.94,12.60,3.62),(-9.04,15.06,3.50),25),
  ('02A The bay, the rack and the queue',4.90,6.18,(-17.70,-.2,16.0),(-6.0,8.0,.4),(-12.74,.8,15.4),(-4.9,8.2,.65),31),
  ('02B Little driver signals first',6.18,7.56,(-3.86,3.41,.66),(-5.34,8.01,.89),(-4.37,3.96,.74),(-5.31,8.05,.86),42),
  ('02C Five minutes later',7.56,8.64,(-13.86,15.81,5.58),(-11.17,20.35,5.79),(-13.23,16.60,5.69),(-11.19,20.38,5.80),58),

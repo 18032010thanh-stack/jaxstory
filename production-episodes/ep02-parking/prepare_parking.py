@@ -23,6 +23,7 @@ def run():
  p.add_argument('--dad-recipe',type=Path,default=HERE/'prepare_dad_approved.py',help='Exact original owner-approved Slipper Cast-E donor preparation code')
  p.add_argument('--blend',default='blender')
  p.add_argument('--variant',choices=('v11','v12'),default='v11')
+ p.add_argument('--scope',choices=('full','s01'),default='full',help='Physically scoped first story only; full native remains recoverable privately.')
  p.add_argument('--threads',type=int,default=3)
  a=p.parse_args()
  root=a.private_dir.resolve()
@@ -42,9 +43,13 @@ def run():
  scratch=root/'common'; misc=scratch/'Misc'
  exe=[a.blend,'-b','--disable-autoexec','-t',str(a.threads),'--python-exit-code','23','--python']
  dad_dir=root/'dad-approved';subprocess.run([sys.executable,str(a.dad_recipe.resolve()),str(dad_dir),str(misc),'--blender',a.blend],check=True)
- output=root/f'Parking_{a.variant}.blend'
+ output=root/(f'Parking_full_{a.variant}.blend' if a.scope=='s01' else f'Parking_{a.variant}.blend')
  subprocess.run(exe+[str(HERE/'build_parking.py'),'--',str(up),str(scratch/'Redhead_JaxFamily_Donor.blend'),str(dad_dir/'DadTank_JaxFamily_ApprovedSlipperE.blend'),str(misc),a.variant,str(output)],check=True)
  subprocess.run([a.blend,'-b',str(output),'--disable-autoexec','-t',str(a.threads),'--python-exit-code','23','--python',
    str(HERE/'probe_parking.py'),'--',str(root/'numeric-reopen.json')],check=True)
- print(f'Native staged only: {a.variant}; checked reopen; do not publish a packed native; no pixels rendered in this script.')
+ if a.scope=='s01':
+  if a.variant!='v11':raise ValueError('No art-only V1.2 until current actual V1.1 lock')
+  subprocess.run([a.blender,'-b',str(output),'--disable-autoexec','-t',str(a.threads),'--python-exit-code','23','--python',
+    str(HERE/'slice_s01.py'),'--',str(root/'Parking_v11.blend')],check=True)
+ print(f'Native staged only: {a.variant} {a.scope}; checked reopen; do not publish a packed native; no pixels rendered in this script.')
 if __name__=='__main__':run()

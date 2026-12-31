@@ -80,3 +80,18 @@ are still REQUIRED. This review text does not invent them or claim dispatch.
   or copied from a preview. Passing this preparatory review does not imply
   validated final motion, rendered image review, actual same-source
   witnesses or private audio.
+
+## R12 regression prerequisites (S01 passes source range 0–146 only)
+
+- Stable issue `FAM02-S01-DAD-TOYCLEARANCE-001` addresses an independently
+  witnessed old native Dad leg/hand-through-toy error, not an intentional
+  small prop contact. After clean native rebuild, the exact provider job
+  now performs 147-frame evaluated own-mesh BVH/sole support plus face rays
+  at both planned witness times with actual authored native camera. Failure
+  ends that attempt before the official collector and no image is generated.
+- Preserve exact artifact proof of both tested supplemental files; these
+  enhance actual QA but never bypass official style collection, provider
+  locks or review. A5 must review actual source, forward action, comfort,
+  baby seat/arm contact, comparison frames and seams; technical count is not
+  approval. The common resource and physical source timing remain unchanged.
+- Actual rendered V1.1 proofs remain two frame points, not any final video.
