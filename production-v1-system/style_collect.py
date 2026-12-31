@@ -102,7 +102,8 @@ def camera_state(o,deps):
     return {"world":matrix(e.matrix_world),"type":d.type,"lens":val(d.lens),"ortho_scale":val(d.ortho_scale),
             "sensor_width":val(d.sensor_width),"sensor_height":val(d.sensor_height),"sensor_fit":d.sensor_fit,
             "shift":[val(d.shift_x),val(d.shift_y)],"clip":[val(d.clip_start),val(d.clip_end)],
-            "dof":[bool(d.dof.use_dof),val(d.dof.focus_distance),val(d.dof.aperture_fstop),d.dof.focus_object.name if d.dof.focus_object else None]}
+            "dof":[bool(d.dof.use_dof),val(d.dof.focus_distance),val(d.dof.aperture_fstop),d.dof.focus_object.name if d.dof.focus_object else None,
+                   matrix(d.dof.focus_object.evaluated_get(deps).matrix_world) if d.dof.focus_object else None]}
 
 def art_state(o,deps):
     r=object_state(o,deps)
@@ -122,6 +123,10 @@ args=sys.argv[sys.argv.index("--")+1:]
 root=Path(args[0]).resolve(); spec=json.loads((root/"spec.json").read_text())
 inv=json.loads((root/spec["inventory"]).read_text())
 out=Path(args[1]);s=bpy.context.scene
+allowed={(root/x).resolve() for x in [spec["native_blend"],*spec["dependencies"]]}
+for reference in bpy.utils.blend_paths(absolute=True,packed=True):
+    linked=Path(reference).resolve()
+    if linked not in allowed or not linked.is_file():raise ValueError("unlocked/unavailable unpacked dependency in evidence native")
 if s.camera is None or s.render.fps!=30 or s.render.fps_base!=1:raise ValueError("actual camera/clock absent")
 if [s.render.resolution_x,s.render.resolution_y]!=spec["resolution"] or s.render.resolution_percentage!=100 or s.render.engine!=spec["engine"]:raise ValueError("actual resolution/engine differs")
 first,last=spec["output_ordinals"]
@@ -164,6 +169,7 @@ for n in range(first,last+1):
     if not s.frame_start<=frame<=s.frame_end:raise ValueError("missing native timeline")
     s.frame_set(frame);d=bpy.context.evaluated_depsgraph_get()
     fixed={"cast":{a:sha([(p["part_id"],object_state(s.objects[p["object"]],d)) for p in x["parts"]]) for a,x in actors.items()},
+           "actor_anchors":{a:{p["part_id"]:val(s.objects[p["object"]].evaluated_get(d).matrix_world.translation) for p in x["parts"]} for a,x in actors.items()},
            "cameras":sha({c:camera_state(s.objects[c],d) for c in cams}),"active_camera":s.camera.name,
            "prop_motion":{k:matrix(s.objects[v].evaluated_get(d).matrix_world) for k,v in props.items()}}
     if fixed["active_camera"] not in cams:raise ValueError("unclassified active camera")
@@ -178,6 +184,16 @@ for n in range(first,last+1):
             if btrees.get(env) is None:continue
             count=len(btrees[an].overlap(btrees[env]))
             if count:pairs.append([an,env,count])
+    # Prop/set intersections are equally relevant to new art, not just body/room.
+    prop_mesh=[k for k in mesh_names if art[k]["category"]=="prop"]
+    considered=set()
+    for pr in prop_mesh:
+        if btrees.get(pr) is None:continue
+        for env in mesh_names:
+            if pr==env or btrees.get(env) is None or tuple(sorted((pr,env))) in considered:continue
+            considered.add(tuple(sorted((pr,env))))
+            count=len(btrees[pr].overlap(btrees[env]))
+            if count:pairs.append([pr,env,count])
     projections={}
     for an in actor_names:
         o=s.objects[an].evaluated_get(d)
@@ -201,6 +217,7 @@ result={"schema":1,"method":"actual-loaded-blender-style-v1","native_sha256":fsh
         "inventory_sha256":fsha(root/spec["inventory"]),"actor_identities":identities,
         "roles":{a:x["parts"] for a,x in actors.items()},"prop_anchors":props,"cameras":cams,
         "frame_range":[first,last],"blender_first_frame":spec["blender_first_frame"],"fps":"30/1",
-        "resolution":spec["resolution"],"engine":spec["engine"],"frames":frames,"diagnostics":all_diagnostics,
+        "resolution":spec["resolution"],"engine":spec["engine"],
+        "camera_render_mapping":[val(s.render.pixel_aspect_x),val(s.render.pixel_aspect_y),int(s.render.frame_map_old),int(s.render.frame_map_new)],"frames":frames,"diagnostics":all_diagnostics,
         "limits":"Evidence only. Candidate BVH intersections and point probes do not establish artistic/physical/semantic PASS."}
 out.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")

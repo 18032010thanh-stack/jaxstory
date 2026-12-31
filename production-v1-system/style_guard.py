@@ -1,5 +1,5 @@
 """Fail-closed checks for direct stylized V1.1 -> V1.2. No automatic art/QA sign-off."""
-import hashlib,json,re,fcntl,os,wave,array
+import hashlib,json,re,fcntl,os,wave,array,math
 from pathlib import Path
 
 MODE="stylized_stages"
@@ -104,6 +104,14 @@ def validate(root,s,clock):
         if tgt[m["actor"]]["donor_source_actor_id"]!=src[role]["source_actor_id"]:
             require(m["change_intent"]=="deliberate_role_swap" and m["why"].strip(),"wrong protagonist/implicit actor swap")
         else:require(m["change_intent"]=="retain_role","unexpected mapping override")
+    anchored={x["role"] for x in c["role_anchors"]}
+    swapped={r for r,m in mp.items() if m["change_intent"]=="deliberate_role_swap"}
+    require(swapped<=anchored<=set(src),"deliberate role swap needs actual target placement anchors")
+    for x in c["role_anchors"]:
+        require(x["scene"].strip() and type(x["output_ordinal"]) is int and
+                0<=x["output_ordinal"]<len(clock["output_to_source_ordinal"]) and x["part_id"].strip() and x["why"].strip() and
+                len(x["expected_world_xyz"])==3 and all(math.isfinite(v) for v in x["expected_world_xyz"]) and
+                math.isfinite(x["tolerance"]) and x["tolerance"]>0,"invalid role placement anchor")
     for actor,t in tgt.items():
         require(t["donor_id"].strip() and t["outfit_intent"].strip(),"donor and outfit intent required")
         expected=donor["actor_identities"][actor];actual=sn["actor_identities"][actor]
@@ -132,13 +140,29 @@ def validate(root,s,clock):
             "native state evidence stale or different recipe")
     exact={str(n) for n in range(a,b+1)}
     require(set(sn["frames"])==set(sn["diagnostics"])==exact,"actual evaluated timeline incomplete")
+    if s["stage"]=="V1.1":
+        for x in c["role_anchors"]:
+            if x["scene"]==s["scene"]:
+                require(a<=x["output_ordinal"]<=b,"role anchor outside declared scene")
+                actor=mp[x["role"]]["actor"]
+                pos=sn["frames"][str(x["output_ordinal"])]["fixed"]["actor_anchors"][actor][x["part_id"]]
+                err=math.dist(pos,x["expected_world_xyz"])
+                require(err<=x["tolerance"],f"actual target role placement disagrees: {x['role']} -> {actor}")
     for fr in sn["frames"].values():
         require(set(fr["fixed"]["cast"])==set(tgt) and set(fr["fixed"]["prop_motion"])==set(inv["prop_anchors"]) and
                 fr["fixed"]["active_camera"] in inv["cameras"] and set(fr["art"])==set(inv["art"]),"native frame actor/prop/camera/art inventory mismatch")
-    asset_checks(root,inv,jread(path(root,s["asset_ledger"])))
-    physical_checks(root,jread(path(root,s["physical_review"])),sn,digest(snap_path))
+    assets=jread(path(root,s["asset_ledger"]));physical=jread(path(root,s["physical_review"]))
+    must_refs=list(physical["evidence"])
+    for t in tgt.values():
+        must_refs.extend(x["owner_approval"] for x in t.get("identity_overrides",{}).values())
+    for arow in assets["assets"].values():
+        for k in ("license_evidence","owner_approval"):
+            if k in arow:must_refs.append(arow[k])
+    for item in must_refs:require(item["path"] in deps,"manual proof file must be locked dependency for checkpoint restore")
+    asset_checks(root,inv,assets)
+    physical_checks(root,physical,sn,digest(snap_path))
     fixed={"contract_sha256":digest(cpath),"story_sha256":c["story_sha256"],"clock_sha256":c["source_clock_sha256"],
-           "range":[a,b],"blender_first_frame":s["blender_first_frame"],"fps":sn["fps"],"resolution":sn["resolution"],
+           "range":[a,b],"blender_first_frame":s["blender_first_frame"],"fps":sn["fps"],"resolution":sn["resolution"],"camera_render_mapping":sn["camera_render_mapping"],
            "role_inventory":sn["roles"],"cameras":sn["cameras"],"prop_anchors":sn["prop_anchors"],"actor_identities":sn["actor_identities"],
            "frame_fixed":{k:row["fixed"] for k,row in sn["frames"].items()}}
     if s["stage"]=="V1.2":
@@ -162,7 +186,8 @@ def issues(events, require_closed=False):
             require(x["role"]=="qa" and x["rule"] and x["source_pts"] and x["subject"] and x["evidence"] and x["reason"],"QA FAIL lacks rule/time/actual evidence/reason")
             group=(x["rule"],x["source_pts"],x["subject"])
             require(group not in fingerprints or fingerprints[group]==issue,"repeat defect must use original issue ID")
-            require(prev is None or prev["state"]=="FIX" and prev["basis"]==basis,"invalid re-FAIL / unchanged submission")
+            require(prev is None or prev["state"]=="FIX" and prev["basis"]==basis or
+                    prev["state"]=="PASS" and basis not in ids.get(issue,set()) and x.get("regression_reason","").strip(),"invalid re-FAIL / unchanged submission")
             if prev:require(who==prev["qa"],"reviewer changed without escalation")
             fingerprints[group]=issue
             states[issue]={"state":"FAIL","basis":basis,"qa":who,"producer":None if prev is None else prev["producer"]}
@@ -249,6 +274,15 @@ def audio_validate(root,manifest,wav,frames,source_sha):
         require(not m["claim_unchanged_source_bgm_sfx"],"mixed/separated/substitute track cannot claim identical original BGM/SFX")
         require(m["limitation_note"].strip() and m["leakage_status"] in {"MEASURED","UNVERIFIED_NOT_SEPARABLE","NOT_APPLICABLE_SUBSTITUTE"},"mixed source leakage/limitation not reported")
         if m["leakage_status"]=="MEASURED":ref(root,m["leakage_evidence"])
-    return {"subtitle":subtitle,"voice_sha256":digest(voice),"stem_mode":mode,"source_bgm_sfx_claim":m["claim_unchanged_source_bgm_sfx"],
+        bed=read_pcm(ref(root,m["bed"]),n)
+        require(m["bed_provenance"].strip(),"mixed/substitute bed provenance missing")
+        if mode=="authorized_original_substitute":
+            ref(root,m["owner_substitute_approval"])
+            require(m["leakage_status"]=="NOT_APPLICABLE_SUBSTITUTE","substitute leakage status mismatch")
+        for i,(x,z) in enumerate(zip(bed,v)):
+            expected=x+z
+            require(-32768<=expected<=32767 and master[i]==expected,"master not exact declared bed + VI VO or clipped")
+    ready=(mode=="independent_source_stems" or mode=="authorized_original_substitute" or m["leakage_status"]=="MEASURED")
+    return {"subtitle":subtitle,"voice_sha256":digest(voice),"stem_mode":mode,"source_bgm_sfx_claim":m["claim_unchanged_source_bgm_sfx"],"audio_candidate_ready":ready,
             "technical_audio":"exact master/voice clock, SRT bounds and declared stem parity checks", "perceptual_listening":m["perceptual_listening"],
             "manual_limits":"No automatic proof of spoken language, rights, semantic stem independence, laughter/dialogue leakage or intelligibility."}

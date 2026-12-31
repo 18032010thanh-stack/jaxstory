@@ -22,7 +22,7 @@ def cube(name,loc,scale,color,parent=None,design=0):
     return o
 inv={"actors":{},"art":{},"cameras":["Camera"],"prop_anchors":{"book":"Book-anchor"},"support_probes":[]}
 for actor,orig,hc in [("red",-1.1,(.65,.03,.04)),("black",1.1,(.03,.03,.04))]:
-    x=orig if variant=="donor" else -orig
+    x=orig if variant in {"donor","wrong-position"} else -orig
     if variant=="motion" and actor=="red":x+=.12
     bpy.ops.object.empty_add();r=bpy.context.object;r.name=actor+"-root"
     for i in range(1,5):

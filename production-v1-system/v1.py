@@ -467,6 +467,9 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
                 r=read(rp)
                 must(r.get("status")=="SCENE_REVIEW_PASS" and r.get("job_sha256")==digest(root/"job.json") and r.get("stage")=="V1.2","scene review absent/stale")
                 style.distinct(r["reviewers"])
+                review_path=style.ref(rp.parent,r["review_ref"])
+                expected=review_stage(root,review_path,None,False,existing_job=j)
+                must(r==expected,"scene approval missing/stale actual current proof")
         else:must(not audio_evidence and not scene_reviews,"stylized evidence not applicable to exact workflow")
         must(len({s["episode"] for s in specs})==1 and len({s["scene"] for s in specs})==len(roots),"one episode, unique scenes required")
         key=jobs[0]["files"][specs[0]["source_clock"]]
@@ -486,6 +489,7 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
                  v.getsampwidth() in {2,3},"mix must be exact-duration 48 kHz stereo PCM16/24 WAV")
         mix_hash=digest(wav)
         ae=style.audio_validate(audio_evidence.parent,audio_evidence,wav,len(frames),clock["source_sha256"]) if styled else None
+        if styled:must(ae["audio_candidate_ready"],"source mixed leakage unverified; cannot present replacement as final AV candidate")
         out.parent.mkdir(parents=True,exist_ok=True)
         stage=Path(tempfile.mkdtemp(prefix=".encode-",dir=out.parent))
         try:
@@ -542,7 +546,7 @@ def style_witness(root,video,out,n):
         out.mkdir(parents=True)
         raw,row=ok[n];dst=out/"modified.png";copy_verified(raw,dst,row["file_sha256"])
         src=out/"source.png"
-        subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(video),"-map","0:v:0","-vf",f"select=eq(n\,{i})",
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(video),"-map","0:v:0","-vf",f"select=eq(n\\,{i})",
           "-frames:v","1","-fps_mode","vfr",str(src)],check=True)
         from PIL import Image
         with Image.open(src) as im:im.verify()
@@ -552,9 +556,9 @@ def style_witness(root,video,out,n):
            "source":{"path":"source.png","sha256":digest(src)},"modified":{"path":"modified.png","sha256":digest(dst)}}
         fresh(out/"witness.json",p);return p
 
-def review_stage(root,review_file,out,lock11):
-    with locked(root):
-        j=load_job(root);s=j["spec"];must(s.get("workflow")==style.MODE and s["stage"]==("V1.1" if lock11 else "V1.2"),"wrong stage for review")
+def review_stage(root,review_file,out,lock11,existing_job=None):
+    with (locked(root) if existing_job is None else contextlib.nullcontext()):
+        j=load_job(root) if existing_job is None else existing_job;s=j["spec"];must(s.get("workflow")==style.MODE and s["stage"]==("V1.1" if lock11 else "V1.2"),"wrong stage for review")
         q=read(review_file);proof_root=review_file.parent
         style.distinct(q)
         must(q["status"]=="PASS" and q["job_sha256"]==digest(root/"job.json") and q["contract_sha256"]==j["style_state"]["contract_sha256"],"review identity/status mismatch")
@@ -563,7 +567,7 @@ def review_stage(root,review_file,out,lock11):
         ledger=style.ref(proof_root,q["issue_ledger"])
         style.issues(style.read_issues(ledger),True)
         ok,miss=scan(root,j,deep=True);clock=read(safe(root,s["source_clock"]))
-        seen=set();witnesses=[]
+        seen=set();witnesses=[];witness_metadata=[]
         for wr in q["witnesses"]:
             wp=style.ref(proof_root,wr);w=read(wp)
             n=w["output_ordinal"]
@@ -572,14 +576,14 @@ def review_stage(root,review_file,out,lock11):
                w["source_time_base"]==clock["time_base"],"witness is not actual same-time source/current render")
             style.ref(wp.parent,w["source"]);style.ref(wp.parent,w["modified"])
             must(w["modified"]["sha256"]==ok[n][1]["file_sha256"],"review modified image not current committed render")
-            seen.add(n);witnesses.append(digest(wp))
+            seen.add(n);witnesses.append(digest(wp));witness_metadata.append(w)
         must(len(seen)>=min(2,s["output_ordinals"][1]-s["output_ordinals"][0]+1),"insufficient same-time actual witnesses")
         if lock11:
             state=style.validate(root,s,clock)
             result={"schema":1,"stage":"V1.1","status":"LOCKED","job_sha256":q["job_sha256"],
                     "fixed":state["fixed"],"fixed_sha256":state["fixed_sha256"],"art_sha256":state["art_sha256"],
-                    "review_sha256":digest(review_file),"witness_sha256":witnesses,
-                    "reviewers":{k:q[k] for k in ("producer","qa","root")},"scope":"V1.1 fixed state; no V1.2 final approval"}
+                    "review_sha256":digest(review_file),"witness_sha256":witnesses,"witness_metadata":witness_metadata,
+                    "reviewed_checks":q["checks"],"issue_ledger_sha256":digest(ledger),"reviewers":{k:q[k] for k in ("producer","qa","root")},"scope":"V1.1 fixed state; no V1.2 final approval"}
         else:
             must(not miss,"final scene review needs complete actual frames")
             pic=style.ref(proof_root,q["scene_video"])
@@ -588,10 +592,11 @@ def review_stage(root,review_file,out,lock11):
             pr=read(style.ref(proof_root,q["picture_receipt"]))
             must(pr["job_sha256"]==q["job_sha256"] and pr["scene_video_sha256"]==digest(pic),"actual scene picture receipt stale")
             must(q["whole_scene_muted_review"].strip() and q["actual_seam_review"].strip(),"full muted scene and actual seam review required")
+            must(out is None or out.parent==proof_root,"V1.2 review receipt must stay beside its inspectable proof")
             result={"schema":1,"stage":"V1.2","status":"SCENE_REVIEW_PASS","job_sha256":q["job_sha256"],"scene_video_sha256":digest(pic),
-                "review_sha256":digest(review_file),"witness_sha256":witnesses,"reviewers":{k:q[k] for k in ("producer","qa","root")},
+                "review_sha256":digest(review_file),"review_ref":{"path":review_file.name,"sha256":digest(review_file)},"witness_sha256":witnesses,"reviewers":{k:q[k] for k in ("producer","qa","root")},
                 "scope":"recorded manual scene approval; final assembled AV QA remains"}
-        fresh(out,result)
+        if out is not None:fresh(out,result)
         return {k:v for k,v in result.items() if k!="fixed"}
 
 def main():

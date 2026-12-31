@@ -7,8 +7,16 @@
   "story_sha256": "ACTUAL_STORY_SHA",
   "donor_snapshot_sha256": "ACTUAL_DONOR_EVIDENCE_SHA",
   "source_roles": {
-    "lead": {"source_actor_id": "original-black-hair", "role": "original protagonist", "location": "front desk"},
-    "peer": {"source_actor_id": "original-red-hair", "role": "original peer", "location": "third desk"}
+    "lead": {
+      "source_actor_id": "original-black-hair",
+      "role": "original protagonist",
+      "location": "front desk"
+    },
+    "peer": {
+      "source_actor_id": "original-red-hair",
+      "role": "original peer",
+      "location": "third desk"
+    }
   },
   "targets": {
     "red": {
@@ -27,10 +35,58 @@
     }
   },
   "mapping": {
-    "lead": {"actor": "red", "change_intent": "deliberate_role_swap", "why": "owner-directed protagonist/seat swap, retains source lead's story/actions"},
-    "peer": {"actor": "black", "change_intent": "deliberate_role_swap", "why": "owner-directed reciprocal role and location"}
+    "lead": {
+      "actor": "red",
+      "change_intent": "deliberate_role_swap",
+      "why": "owner-directed protagonist/seat swap, retains source lead's story/actions"
+    },
+    "peer": {
+      "actor": "black",
+      "change_intent": "deliberate_role_swap",
+      "why": "owner-directed reciprocal role and location"
+    }
   },
   "beats": [
-    {"source_ordinals": [0, 239], "roles": ["lead", "peer"], "event": "ACTUAL_SOURCE_ACTION", "intent": "ACTUAL_CAUSAL_INTENT_AND_PAYOFF", "prop_ids": []}
+    {
+      "source_ordinals": [
+        0,
+        239
+      ],
+      "roles": [
+        "lead",
+        "peer"
+      ],
+      "event": "ACTUAL_SOURCE_ACTION",
+      "intent": "ACTUAL_CAUSAL_INTENT_AND_PAYOFF",
+      "prop_ids": []
+    }
+  ],
+  "role_anchors": [
+    {
+      "scene": "scene-01",
+      "role": "lead",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0.01,
+      "why": "replace with actual target lead placement in scene world coordinates"
+    },
+    {
+      "scene": "scene-01",
+      "role": "peer",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        1,
+        0,
+        0
+      ],
+      "tolerance": 0.01,
+      "why": "replace with actual target peer placement in scene world coordinates"
+    }
   ]
 }

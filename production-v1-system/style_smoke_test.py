@@ -27,6 +27,8 @@ def master_template(clock,story,donor):
                  "black":{"donor_id":"fixture-black","donor_source_actor_id":"black-source","wardrobe":"new_design","outfit_intent":"new simple blue tailoring"}},
       "mapping":{"lead":{"actor":"red","change_intent":"deliberate_role_swap","why":"red-haired actor intentionally takes lead location/actions"},
                  "peer":{"actor":"black","change_intent":"deliberate_role_swap","why":"former lead occupies red actor position"}},
+      "role_anchors":[{"scene":"scene-01","role":"lead","output_ordinal":0,"part_id":"root","expected_world_xyz":[1.1,0,0],"tolerance":0.001,"why":"deliberate target lead location"},
+                      {"scene":"scene-01","role":"peer","output_ordinal":0,"part_id":"root","expected_world_xyz":[-1.1,0,0],"tolerance":0.001,"why":"deliberate target peer location"}],
       "beats":[{"source_ordinals":[0,7],"roles":["lead","peer"],"event":"synthetic two-person stance shift","intent":"fixture movement only","prop_ids":["book"]}]}
 
 def setup(base,variant,stage,clock,story):
@@ -103,8 +105,12 @@ def audio(base,source_sha,valid_job,scene):
     cli("style-audio-check",d/"bad-lang.json",mix,4,source_sha,fail="language/source contract")
     bad=copy.deepcopy(m);bad["stem_mode"]="mixed_or_separated_unverified";write(d/"bad-mixed.json",bad)
     cli("style-audio-check",d/"bad-mixed.json",mix,4,source_sha,fail="cannot claim identical")
-    bad["claim_unchanged_source_bgm_sfx"]=False;bad["limitation_note"]="synthetic unverified mix";bad["leakage_status"]="UNVERIFIED_NOT_SEPARABLE";write(d/"honest-mixed.json",bad)
-    assert not result("style-audio-check",d/"honest-mixed.json",mix,4,source_sha)["source_bgm_sfx_claim"]
+    bed=pcm("fixture-bed.wav",[x+y for x,y in zip(samples[0],samples[1])])
+    bad["claim_unchanged_source_bgm_sfx"]=False;bad["limitation_note"]="synthetic unverified mix";bad["leakage_status"]="UNVERIFIED_NOT_SEPARABLE";bad["bed"]=ref(d,bed);bad["bed_provenance"]="fixture synthetic unverified bed";write(d/"honest-mixed.json",bad)
+    assert not result("style-audio-check",d/"honest-mixed.json",mix,4,source_sha)["audio_candidate_ready"]
+    cli("compose",mix,base/"blocked-audio",valid_job,"--audio-evidence",d/"honest-mixed.json","--scene-review",scene,fail="mixed leakage unverified")
+    fake=obj(scene);fake["scene_video_sha256"]="0"*64;fakepath=scene.parent/"fake-approval.json";write(fakepath,fake)
+    cli("compose",mix,base/"blocked-review",valid_job,"--audio-evidence",manifest,"--scene-review",fakepath,fail="stale actual current proof")
     damaged=pcm("bad-sum.wav",[sum(x)+1 for x in zip(*samples)]);bad=copy.deepcopy(m);bad["mix_sha256"]=sha(damaged);write(d/"bad-sum.json",bad)
     cli("style-audio-check",d/"bad-sum.json",damaged,4,source_sha,fail="master altered")
     wrongsub=d/"bad.srt";wrongsub.write_text("1\n00:00:00,000 --> 00:00:01,000\nXin chào\n");bad=copy.deepcopy(m);bad["subtitles"]=ref(d,wrongsub);write(d/"bad-srt.json",bad)
@@ -145,7 +151,7 @@ def main(base):
     lock=scene_review(base,v11,source,"V1.1")
     print("V1.1 actual two witnesses, lock recorded, no full V1 beforehand",flush=True)
     for variant,stage,reason in [
-        ("skin","V1.1","protected skin changed"),("hair","V1.1","protected hair changed"),("tint","V1.1","tint-only"),
+        ("wrong-position","V1.1","actual target role placement disagrees"),("skin","V1.1","protected skin changed"),("hair","V1.1","protected hair changed"),("tint","V1.1","tint-only"),
         ("camera","V1.2","V1.2 changed locked"),("motion","V1.2","V1.2 changed locked"),("ward","V1.2","V1.2 changed locked"),
         ("collision","V1.2","unreviewed evaluated intersection")]:
         j=setup(base,variant,stage,clock,story);fill(j,c,donor,lock if stage=="V1.2" else None)
@@ -164,9 +170,9 @@ def main(base):
     issue_test(base)
     summary={"actual_stage11_frames":2,"actual_stage12_frames":4,"fixed_sha256":s11["fixed_sha256"],
              "art_sha256_changed":True,"stage12_checkpoint_restored":True,"media":media,
-             "negative_tests":["implicit actor swap","missing specialized search","skin recolor","hair recolor","tint-only",
+             "negative_tests":["implicit actor swap","actual wrong actor location","missing specialized search","skin recolor","hair recolor","tint-only",
                 "V1.2 camera","V1.2 motion","V1.2 wardrobe","actual unreviewed geometry intersection","missing occlusion check","wrong VO language",
-                "mixed source falsely claimed equal","altered audio sum","subtitle beyond duration","repeat issue identity","unchanged fix","QA self-pass"],
+                "mixed source falsely claimed equal","unverified leakage blocks AV","forged/stale actual scene review","altered audio sum","subtitle beyond duration","repeat issue identity","unchanged fix","QA self-pass"],
              "scope":"synthetic actual Blender/FFmpeg and protocol fixtures; no production actor, sound, art or independent human approval"}
     write(base/"style-result.json",summary);print(json.dumps(summary,ensure_ascii=False,indent=2))
 if __name__=="__main__":
