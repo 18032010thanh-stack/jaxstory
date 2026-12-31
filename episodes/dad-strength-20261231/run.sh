@@ -5,8 +5,15 @@ WORK="$RUNNER_TEMP/dad-project/dad_strength"
 mkdir -p "$WORK"; cd "$WORK"
 B="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
 if [ ! -x "$B" ]; then
-  curl --fail --location --retry 3 --max-time 240 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/ds-blender.tar.xz"
-  echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $RUNNER_TEMP/ds-blender.tar.xz" | sha256sum -c -
+  # All alternatives are official infrastructure-listed public Blender binary mirrors, not different program builds.
+  # https://projects.blender.org/infrastructure/mirror/wiki ; exact official portable SHA remains mandatory for every host.
+  ready=0
+  for mirror in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+    if curl --fail --location --retry 1 --connect-timeout 18 --max-time 240 "$mirror/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/ds-blender.tar.xz" && echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $RUNNER_TEMP/ds-blender.tar.xz" | sha256sum -c -; then
+      ready=1;break
+    fi
+  done
+  [ "$ready" = 1 ] || { echo "No SHA-verified official Blender portable obtained"; exit 65; }
   tar -xf "$RUNNER_TEMP/ds-blender.tar.xz" -C "$RUNNER_TEMP"
 fi
 PY="$RUNNER_TEMP/dad-python/bin/python"
@@ -36,6 +43,10 @@ if [ "$DAD_START" -le 1717 ] && [ "$DAD_END" -ge 1624 ]; then
 fi
 if [ "$DAD_START" -le 2809 ] && [ "$DAD_END" -ge 2654 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/end_shadow_patch.py" > sun.log 2>&1 || { tail -12 sun.log;exit 1; }
+fi
+# The final two acting cuts use the exact prior shadow native: preserve its overlap past the outside wrist reaction.
+if [ "$DAD_START" -le 2653 ] && [ "$DAD_END" -ge 2557 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/cartoon_rebound_patch.py" > rebound.log 2>&1 || { tail -16 rebound.log;exit 1; }
 fi
 "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/clean.py" > clean.log 2>&1 || { tail -12 clean.log;exit 1; }
 "$PY" -c "import json,os;assert not json.load(open('qa/'+os.environ['DAD_VER']+'-reopen.json'))['images_error']"

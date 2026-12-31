@@ -4,7 +4,7 @@ No source reference, local native, faces, soundtrack, captions, or user credenti
 from pathlib import Path
 import os,sys,json,zipfile,tempfile,hashlib,urllib.request,urllib.parse,subprocess as sp,shutil,re
 REPO='18032010thanh-stack/jaxstory';BRANCH='jax/dad-strength-20261231';v=os.environ['DAD_VER'];assert v in ['V1','V2'] and os.environ.get('GITHUB_REPOSITORY')==REPO
-cfg=json.loads(Path(sys.argv[1]).read_text());runs=cfg['runs'];assert set(runs)=={'base','pond','detail','hedge','counter'}
+cfg=json.loads(Path(sys.argv[1]).read_text());runs=cfg['runs'];assert set(runs)=={'base','pond','detail','hedge','counter','rebound'}
 for a in runs.values():assert isinstance(a['id'],int) and a['id']>0 and re.fullmatch('[0-9a-f]{40}',a['sha'])
 W=Path(os.environ['RUNNER_TEMP'])/('dad-edit-'+v);W.mkdir(exist_ok=True);PUB=Path(os.environ['RUNNER_TEMP'])/('dad-master-'+v);PUB.mkdir(exist_ok=True);parts=W/'segments';parts.mkdir(exist_ok=True);report={};token=os.environ['GH_TOKEN'];assert token;api='https://api.github.com/repos/'+REPO
 class Redirect(urllib.request.HTTPRedirectHandler):
@@ -59,7 +59,19 @@ def guards(p,first,ts):
  assert len(cp.stdout.read())==0 and cp.wait()==0;return out
 for i,(a,z) in enumerate(S):
  src,id=fetch('base',a,z);probe(src,z-a+1);out=parts/f'S{i+1:02}.mp4';row={'base_rendered_id':id,'source_ordinals':[a,z],'generated_frames':z-a+1}
- if i not in patches:shutil.copy2(src,out)
+ if i==7:
+  # Three native sources: full base, the verified upper-body recoil/pain pickup and the already-good standing/shadow pickup.
+  # The two pickups intentionally overlap the first six genuine shadow frames. No old incorrect wrist frame is reused.
+  s9,id9=fetch('detail',2642,2817);s13,id13=fetch('rebound',2551,2659);probe(s9,176);probe(s13,109);base,rb=fetch('base',2403,2915,True);sh,rs=fetch('detail',2642,2817,True);hit,rh=fetch('rebound',2551,2659,True);proofmap={}
+  for pg,origin,ls in [(hit,2551,[2551,2554,2556]),(sh,2642,[2642,2647,2653,2810,2813,2817])]:
+   bb=guards(base,2403,ls);nn=guards(pg,origin,ls);assert bb==nn,('INDEPENDENT_NATIVE_BASE_MISMATCH',v,ls);proofmap.update(bb)
+  ga=[2654,2656,2659];gg=guards(sh,2642,ga);nn=guards(hit,2551,ga);assert gg==nn,('NATIVE_REBOUND_SHADOW_OVERLAP_MISMATCH',v,ga)
+  lin=next(s13.parent.glob('*-lineage.txt'));adj={int(q.split()[0]):q.split()[1] for q in lin.read_text().splitlines() if q.endswith(' adjacent')}
+  x=guards(base,2403,[2550]);y=guards(sh,2642,[2660]);assert x[2550]==adj[2550] and y[2660]==adj[2660];proofmap.update(x);gg.update(y)
+  fl='[0:v]split=2[first][last];[first]trim=start_frame=0:end_frame=148,setpts=PTS-STARTPTS[A];[1:v]trim=start_frame=0:end_frame=103,setpts=PTS-STARTPTS[B];[2:v]trim=start_frame=12:end_frame=176,setpts=PTS-STARTPTS[C];[last]trim=start_frame=415:end_frame=513,setpts=PTS-STARTPTS[D];[A][B][C][D]concat=n=4:v=1:a=0[o]'
+  sp.run(FF+['-threads','2','-i',str(base),'-threads','2','-i',str(hit),'-threads','2','-i',str(sh),'-filter_complex',fl,'-map','[o]','-c:v','libx264','-threads','3','-preset','fast','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-an','-movflags','+faststart',str(out)],check=True)
+  row.update({'bounded_retakes':[[2551,2659],[2642,2817]],'verified_original_RGB_overlap':proofmap,'verified_rebound_shadow_join':gg,'base_lossless':rb,'shadow_lossless':rs,'rebound_lossless':rh,'shadow_rendered':id9,'rebound_rendered':id13,'kept_absolute_ranges':[[2403,2550],[2551,2653],[2654,2817],[2818,2915]]});shutil.copy2(out,PUB/f'DAD_{v}_S08_NATIVE_CORRECTED.mp4');base.unlink();hit.unlink();sh.unlink()
+ elif i not in patches:shutil.copy2(src,out)
  else:
   kind,(aa,zz),g=patches[i];ret,rd=fetch(kind,aa,zz);probe(ret,zz-aa+1);base,rb=fetch('base',a,z,True);patch,rp=fetch(kind,aa,zz,True)
   # Decode guard RGBs rather than comparing PNG bytes or trusting dimensions/count.
