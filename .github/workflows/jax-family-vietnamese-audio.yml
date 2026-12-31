@@ -30,9 +30,13 @@ jobs:
           python-version: '3.11'
       - name: Install source-editing and speech tools
         run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
+          command -v ffmpeg
           python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu torchaudio==2.5.1+cpu
           python -m pip install --quiet "numpy<2" demucs==4.0.1 soundfile piper-tts==1.9.3
-          ffmpeg -version | head -1
+          ffmpeg -version
       - name: Separate the owner-authorized recording, no external music
         run: |
           set -euo pipefail
