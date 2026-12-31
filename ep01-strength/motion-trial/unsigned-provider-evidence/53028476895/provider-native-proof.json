@@ -1,0 +1,410 @@
+{
+  "stage": "V1.1",
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "evidence_scope": [
+    0,
+    149
+  ],
+  "provider_env": {
+    "GITHUB_RUN_ID": "53028476895",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_SHA": "f8457f4f8d8d1ec0b804c910d4a00341c318b241",
+    "GITHUB_JOB": "ep01-strength-native",
+    "RUNNER_NAME": "GitHub Actions 1000013140"
+  },
+  "job_id": 164198747901,
+  "approval_binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "f8457f4f8d8d1ec0b804c910d4a00341c318b241",
+    "run_id": 53028476895,
+    "run_attempt": 1,
+    "job_id": 164198747901,
+    "native_sha256": "6b390ac7750770dd098cc2c3d52dc02fc065528fd2d8c8a0da7b9a943c317c7c",
+    "snapshot_sha256": "d1184d2ae4f4dc8ace3e59c91fa8ab6599d14c7865e3dfdf993c1d698d7618c4",
+    "donor_snapshot_sha256": "6fb7073a8a6b6f1c6ec046289db0994df892b7daa46a567ab52bbf11e9cdef4d",
+    "contract_sha256": "16bfcd1d9a192cfef5dc9c75b168c4a926dc74b9614d5efee906c107ec894104",
+    "authorized_output_range": [
+      0,
+      149
+    ],
+    "authorized_purpose": "s01_v11_whole_muted_motion_trial",
+    "locked_r13_equivalence_proof_sha256": "12086ddcb86bd3cf3c32e08372e52010bb8a2b821f8458cb1d64f299727d9ec1"
+  },
+  "native_sha256": "6b390ac7750770dd098cc2c3d52dc02fc065528fd2d8c8a0da7b9a943c317c7c",
+  "native_evidence_sha256": "d1184d2ae4f4dc8ace3e59c91fa8ab6599d14c7865e3dfdf993c1d698d7618c4",
+  "protected_actor_identities": {
+    "Baby_Sister": {
+      "face": "13dc1feac23fea9704368f267629a06c2e82afabbfc7d2d62b8edfadd9ffa0c0",
+      "hair": "c68591d599ede198cf9c0b09d9b3b9bd92a2c53910282a984b10f5eb462e8418",
+      "rig": "cbcefbe4897c97cafcd872fbedda6fa4317b99be75217d693d6900d770132148",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "1642b4a5b638e362348d870589474deb4ef90b64e93ebcce02251cce3a662f01",
+      "wardrobe_design": "366d60404cce7a70acd203ef0505cfe69271b63cabe1b15c6d61f3b755a53ebf"
+    },
+    "Banana_Seller": {
+      "face": "01ec5b2683542021bd968af9024ae6f9ab92a8f7e1fb2cbf42b5d86769172cf3",
+      "hair": "68b726e1de045a92226e69d19d83b3dd18cbf4ad0a597f9e8afa0a29ac5dc0d0",
+      "rig": "d579cc875b8c98e34fe15ef7b57ce700fca13ab303e5c850fc3bba5c3e519bd0",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "cc1005b5dc2fffd6a0d35428cabd824f75590fa511db26f2c89a5d72282aecc3",
+      "wardrobe_design": "04e76adecaac115b63fe4f9eb1d34a7246b99a91697129c8a103988ee6364b58"
+    },
+    "Brother_Shield": {
+      "face": "5fef396026fc0f3577f584dd80621cc705161526035bca2e679c6006c13a731b",
+      "hair": "faf5671ee39feec94a73d58ca7632e238adda14b511fb49eb2938b67be74e2ec",
+      "rig": "c492687b700aa5e36e445e40efa72e1a93b4598ded2d94d0e9a360962558953e",
+      "skin": "b52df51b98944808631bbbae6ba2e458f4e57c7ac20fbd09fee2b535da2ed015",
+      "wardrobe_appearance": "b778c32545b77422598cc3e526678dc3e63caa68b20547c33ca6ed76d55b4271",
+      "wardrobe_design": "60a991c327b6d4e5c86e899726f27602b29e40bb83da75789390be67096bee16"
+    },
+    "DadTank": {
+      "face": "2444809710f1bffbb9e61af44a686b5e9aa69dc028ab11a940dea214d7578170",
+      "hair": "9dcf19222c4c72fbc3f5b3b6dc07905d7639378cddc65daa2a078b6d5c7a62e1",
+      "rig": "fa86ca6f171561ad6f4e7ea9a5049297bb14fb92a86941d9a170db460d9cd4c6",
+      "skin": "cb33e8eb93d3b551ed4473028fcb92a075a49f45af9159d87e8c2d2307f8dec5",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Karen_Blue": {
+      "face": "ef7ee7d06a9d19e03b8da545fc71d8c414d1db38d8f724ebd04e10f7d0a46ee7",
+      "hair": "587bd0a84606e209275c35ac8ebb631057527201ad16d584caa415aed0f68050",
+      "rig": "ed3dbe6b576713bfb8ace12c63175ff10a2bbbfa372867f8ea55fe8e6f0e1a0a",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "89be845243c2237e60082f8e49977551c970d368409ba5da51f247b8d78c83f8",
+      "wardrobe_design": "98bf078f4aa8ec49415cff5fc3a14103a815bdd0c8c11528919172d4c3ffed1c"
+    },
+    "Park_Player_Blue_Plaid": {
+      "face": "497303da316385cd03bf01b4977c924601837fb1d27c158f4a7a908d877e818a",
+      "hair": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rig": "52e5e18c23cad74e90a50bdeac57e70bc5e7699d75ff3b27d2c21a62dbc5be06",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "498865742652a656e19616fc9023fd6d1310d8e25db034555e1b324f24624544",
+      "wardrobe_design": "7a34aa1cca4d49390516b5ee863ffb9a6452324b157806aedaeddb485a2b08d5"
+    },
+    "Park_Player_Red": {
+      "face": "4978c8a6992cdc18946b1ffa5d22e8effab83a201524bee716a59e698b8753fc",
+      "hair": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rig": "9561e1667d3bcbecade266a47633c09b485907b54135eea22d44564c482aa7aa",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "1c5308d463902e33a66d8712e7301cad925e493f9af123a4da9cce2026d9c689",
+      "wardrobe_design": "0a2045eadf658b736ca2b41a31f9000da556d0a7ce199dede7696028585c6eae"
+    },
+    "Redhead": {
+      "face": "71bfa93ba7293981befdad6babfcbffd4b9f054f3ecde36a10b24efeec4cc811",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "f1affd73df51488ec2a302c38413211bd937224e61ce0e14c0b5ccc8a8a8be22",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    }
+  },
+  "evaluated_frames": 150,
+  "camera_solid_or_near_flags": [],
+  "intersection_candidates": [
+    {
+      "actor": "Baby_Sister | Left Leg",
+      "art": "Paved walk poured slab.005",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        9
+      ],
+      "last": [
+        99,
+        9
+      ]
+    },
+    {
+      "actor": "Baby_Sister | Right Leg",
+      "art": "Paved walk poured slab.005",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        9
+      ],
+      "last": [
+        99,
+        9
+      ]
+    },
+    {
+      "actor": "Banana_Seller | Left Leg",
+      "art": "Continuous physical clover ground",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Banana_Seller | Left Leg",
+      "art": "Paved walk poured slab.004",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Banana_Seller | Right Leg",
+      "art": "Continuous physical clover ground",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Banana_Seller | Right Leg",
+      "art": "Paved walk poured slab.004",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Brother_Shield | Left Leg",
+      "art": "Paved walk poured slab.006",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        9
+      ],
+      "last": [
+        99,
+        9
+      ]
+    },
+    {
+      "actor": "Brother_Shield | Right Leg",
+      "art": "Paved walk poured slab.006",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        9
+      ],
+      "last": [
+        99,
+        9
+      ]
+    },
+    {
+      "actor": "Left Arm | sculpt",
+      "art": "Pine sign handle",
+      "ordinals_count": 29,
+      "first": [
+        120,
+        45
+      ],
+      "last": [
+        92,
+        22
+      ]
+    },
+    {
+      "actor": "Left Hand | sculpt",
+      "art": "Pine sign handle",
+      "ordinals_count": 51,
+      "first": [
+        100,
+        189
+      ],
+      "last": [
+        99,
+        173
+      ]
+    },
+    {
+      "actor": "Left Hand | sculpt",
+      "art": "Soccer goal top",
+      "ordinals_count": 1,
+      "first": [
+        144,
+        39
+      ],
+      "last": [
+        144,
+        39
+      ]
+    },
+    {
+      "actor": "Left Leg | sculpt",
+      "art": "Continuous physical clover ground",
+      "ordinals_count": 15,
+      "first": [
+        135,
+        58
+      ],
+      "last": [
+        149,
+        18
+      ]
+    },
+    {
+      "actor": "Left Leg | sculpt",
+      "art": "Paved walk poured slab.006",
+      "ordinals_count": 4,
+      "first": [
+        146,
+        115
+      ],
+      "last": [
+        149,
+        59
+      ]
+    },
+    {
+      "actor": "Park_Player_Blue_Plaid | Left Leg",
+      "art": "Continuous physical clover ground",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Park_Player_Blue_Plaid | Right Leg",
+      "art": "Continuous physical clover ground",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Pine sign handle",
+      "art": "Two-sided ivory sign plate",
+      "ordinals_count": 150,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Right Arm | sculpt",
+      "art": "Fridge lower functional pull",
+      "ordinals_count": 29,
+      "first": [
+        10,
+        24
+      ],
+      "last": [
+        9,
+        20
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge lower functional pull",
+      "ordinals_count": 32,
+      "first": [
+        10,
+        228
+      ],
+      "last": [
+        9,
+        230
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge projecting grip attachment",
+      "ordinals_count": 30,
+      "first": [
+        10,
+        76
+      ],
+      "last": [
+        9,
+        78
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Soccer goal top",
+      "ordinals_count": 2,
+      "first": [
+        143,
+        182
+      ],
+      "last": [
+        144,
+        50
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Soccer goal upright.001",
+      "ordinals_count": 1,
+      "first": [
+        144,
+        89
+      ],
+      "last": [
+        144,
+        89
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "toothbrush_body",
+      "ordinals_count": 29,
+      "first": [
+        50,
+        216
+      ],
+      "last": [
+        78,
+        315
+      ]
+    },
+    {
+      "actor": "Right Leg | sculpt",
+      "art": "Soccer goal upright",
+      "ordinals_count": 1,
+      "first": [
+        143,
+        70
+      ],
+      "last": [
+        143,
+        70
+      ]
+    }
+  ],
+  "approval_status": "PENDING_A5_AND_ROOT",
+  "render_state": "NOT_STARTED_WHOLE_MUTED_MOTION_TRIAL"
+}

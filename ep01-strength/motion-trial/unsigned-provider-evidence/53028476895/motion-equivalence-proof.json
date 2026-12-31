@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "state": "EXACT_REVIEWED_R13_REHYDRATED_WITH_FRESH_NATIVE_ID",
+  "scope": [
+    0,
+    149
+  ],
+  "native_sha256": "6b390ac7750770dd098cc2c3d52dc02fc065528fd2d8c8a0da7b9a943c317c7c",
+  "snapshot_sha256": "d1184d2ae4f4dc8ace3e59c91fa8ab6599d14c7865e3dfdf993c1d698d7618c4",
+  "donor_snapshot_sha256": "6fb7073a8a6b6f1c6ec046289db0994df892b7daa46a567ab52bbf11e9cdef4d",
+  "contract_sha256": "16bfcd1d9a192cfef5dc9c75b168c4a926dc74b9614d5efee906c107ec894104",
+  "prior_r13_lock_sha256": "b065e1d4b52a194599c92b37189f7debca5d3bf5796c87c0bd0d3c13f58c608c",
+  "pure_rehydrated_content_checks": {
+    "native.json": "11c6832bf9e8b690c26a76f76d494d48dee131bf25dfe20861b013c57e4857f3",
+    "donor.json": "560d9bf325ce8408adf6c5b50e9530e8c634a726fa8e38a8f2b6b208e922d499",
+    "contract.json": "dbcdfea3436c94230f9d84ecc13c43fc224a2601615388d8b6a9cecddcc5cc0e",
+    "cinematic.json": "10bae254a5389ca17f09c8011930ea683d57097d87ab27ddb793a8c0664f3051",
+    "source-roles-evidence.json": "848847262a48444722f45119959319b1db0456aa21e57f8b0b96d1992a4a6ccb",
+    "actual-candidate-visibility.json": "4e96c2eb545694e3a0e16ed052f2d9954eb2258b1cee4ef5ade18486b76526ff",
+    "actual-face-and-prop-bounds.json": "2bb1c402f94c5d2f1385c1bfb010aa4cf0f52d496c363ee9ea4439c896184760",
+    "source-cues-native-review.json": "c97ffedfe934b8d475addeb5f97dfc2ed32cf16d8ba361a8d1cf8ee805bf9990",
+    "fridge-focused-native-physical.json": "2c0780c2100b0a1301a4861e3fb48db0aeaf44998830eb0983b8fea3ad12d57a",
+    "live-misc-surface-proof.json": "bb56b38bdb5315e0eb94f678d061b10a3e97d10e26c83241e6f17ce44d59c7f7",
+    "native-story-prop-proof.json": "0a3aec1b5019e5d45b1f651ea779aacdc6bbcbfab3392d727de7c218b40a3ac0",
+    "weak_section_closure.json": "f2936ab916560ea30c30b7d7c1fa61e2ee90169e190e87c76e25058cfdb01ba3",
+    "ceiling-source-cues.json": "128de7b7f26f9cf28fb39a9983b0db74b7e7bfd196a1c5147627354050e97d38"
+  },
+  "fresh_independent_provider_and_full_motion_review_still_required": true
+}
