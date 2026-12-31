@@ -1,7 +1,7 @@
-name: 'Astra · Teacher · Westview books 10'
+name: 'Astra · Teacher · Original hair and simple clothing'
 on:
   push:
-    branches: [test/astra-books10]
+    branches: [test/astra-simple10]
     paths: ['astra/pa10/stage.py']
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
         run: /usr/bin/python3 astra/pa10/batch.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Books-10
+          name: Simple-10
           path: delivery/*.png
           if-no-files-found: error
           compression-level: 0
