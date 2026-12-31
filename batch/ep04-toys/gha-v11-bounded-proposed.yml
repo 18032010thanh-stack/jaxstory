@@ -38,7 +38,7 @@ jobs:
           grep "$file$" blender.sha256 | sha256sum -c -
           tar xf "$file"
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
-      - name: Reconstruct exact approved cast and R7 self-built opening; no images
+      - name: Reconstruct exact approved cast and R12 actual-visibility and grounded opening; no images
         run: |
           set -euo pipefail
           bash "$EP/gh_workflow_steps.sh" assemble
@@ -56,7 +56,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" await-review "$JOB" "$PROOF" --timeout 840
           bash "$EP/gh_workflow_steps.sh" contract
           /usr/bin/python3 production-v1-system/v1.py init "$JOB"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r7-v11
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r12-v11
           mkdir -p "$PROOF/outbound-only"
           cert="$PROOF/checkpoint-recipient.pem"
           curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
@@ -91,7 +91,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" bind "$JOB" "$PROOF"
           /usr/bin/python3 production-v1-system/v1.py render "$JOB" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json"
           /usr/bin/python3 "$EP/safe_witness_export.py" "$JOB" "$PROOF" "$RUNNER_TEMP/ep04-safe-witness"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r7-v11-witness
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r12-v11-witness
           tar -C "$PROOF" -cf "$RUNNER_TEMP/ep04-entry-private-witness.tar" private-store
           openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep04-entry-private-witness.tar" -outform DER -out "$PROOF/outbound-only/witness-checkpoint.tar.cms" "$PROOF/checkpoint-recipient.pem"
           rm -f "$RUNNER_TEMP/ep04-entry-private-witness.tar"

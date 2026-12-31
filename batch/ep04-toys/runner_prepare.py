@@ -34,7 +34,10 @@ def main():
  for n,h in COMMON_FILES.items():jobs.append((REPO+CENTRAL+'/'+COMMON+n,w/'common-recipe'/n,h,'git'))
  for d in json.loads((HERE/'actor-stage-inputs.json').read_text()):jobs.append((d['url'],w/'stage'/d['path'],d['verified'],'git',d['bytes']))
  for name,d in json.loads((HERE/'prop_sources.json').read_text()).items():jobs.append((d['url'],w/'props'/(name+'.glb'),d['sha256'],'sha256',d['bytes']))
+ solver=w/'private-tank-plant-solver.py'
+ jobs.append((REPO+'b4cb036572b96b840bb7bb04b553ddd0688717d7/production-assets/source/slipper-s07-h/payload/audit/tank_plant_solver.py',solver,'179c99d416e87275404e777719cdb90b0ad5b99b2afde413b7bb0542d4b5946a','sha256',6220))
  with ThreadPoolExecutor(5) as pool:list(pool.map(lambda q:fetch(*q),jobs))
+ os.environ['TOYS_TANK_PLANT_SOLVER']=str(solver)
  r=w/'private-redhead'
  subprocess.run([sys.executable,str(w/'common-recipe/prepare_redhead.py'),str(r),'--blender',a.blender],check=True)
  def blender(script,*argv):

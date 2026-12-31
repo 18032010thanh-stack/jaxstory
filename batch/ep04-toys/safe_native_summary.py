@@ -19,6 +19,6 @@ summary={'stage':'V1.1','episode':'EP04','scene':'toys-01-entry','evidence_scope
  'camera_solid_or_near_flags':[int(i) for i,x in d['cinematic'].items() if x['camera_inside_closed_solid'] or x['near_clip_geometry']],
  'intersection_candidates':[{'actor':a,'art':b,'ordinals_count':len(r),'first':r[0],'last':r[-1]} for (a,b),r in sorted(hits.items())],
  'scope_cameras_and_paths':{'count_camera_definitions':len(d['cameras']),'dependency_count':len(json.loads((p/'rebased-deps.json').read_text())['dependencies'])},
- 'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
+ 'same_scope_actual_visibility':json.loads((p/'visibility-preflight.json').read_text()), 'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')

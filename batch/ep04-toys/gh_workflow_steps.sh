@@ -25,6 +25,8 @@ case "${1:?phase}" in
     blender -b "$JOB/opening-slice.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/native.blend" "$JOB/rebased-deps.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/inventory.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/entry_cinematic.py" -- "$JOB"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/visibility_preflight.py" -- "$JOB/visibility-preflight.json" opening
+    "$py" -c 'import json,sys; assert not json.load(open(sys.argv[1]))["absent_required_role_shots"]' "$JOB/visibility-preflight.json"
     blender -b "$NATIVE_DIR/neutral-cast-private.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/donor.native.blend" "$JOB/rebased-donor-deps.json"
     blender -b "$JOB/donor.native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/donor-inventory.json"
     "$py" "$here/spec_entries.py" "$JOB" bind

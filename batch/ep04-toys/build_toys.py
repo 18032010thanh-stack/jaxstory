@@ -547,7 +547,7 @@ for t,p,y in [(31.03,(0,-7.76,.002),0),(32.57,(0,-7.76,.002),0),(33.89,(.02,-8.0
 visible(engine,31.03,40)
 # Dad is absent from the street/curtain setup; he is revealed on the lawn only when source establishes him.
 for o in [dad,*dad.children_recursive]:
- key(o,'hide_render',23.15,True);key(o,'hide_render',31.03,False);linear(o,{'hide_render'},'CONSTANT')
+ key(o,'hide_render',0,False);key(o,'hide_render',23.15,True);key(o,'hide_render',31.03,False);key(o,'hide_render',33.90,True);key(o,'hide_render',36.87,False);linear(o,{'hide_render'},'CONSTANT')
 def plane_underhand(t):
  p=mid(D('Left'),D('Right'))
  return (p.x,p.y+.32,p.z-.01)
@@ -560,7 +560,7 @@ specs=[
  ('01B Carryable toy register',.7667,1.4667,(2.07,1.88,4.37),(.14,5.85,3.38),(1.46,2.29,4.14),(.15,5.46,3.18),37),
  ('01C Dad announces recipient',1.4667,3.0167,(3.5,-2.1,3.95),(-.33,4.00,2.85),(3.03,-1.88,3.86),(-.4,4.03,2.72),32),
  ('01D Small hand intercepted',3.0167,4.15,(2.21,-1.16,2.11),(.86,2.78,1.24),(2.17,-.92,2.06),(.78,3.15,1.66),30),
- ('01E Excuse sign and lifted toy',4.15,5.7,(2.62,-.89,4.10),(.38,4.09,3.39),(2.12,-1.10,4.09),(.39,4.10,3.17),32),
+ ('01E Excuse sign and lifted toy',4.15,5.7,(-.80,-5.78,4.90),(.45,3.52,3.82),(-.56,-5.54,4.79),(.50,3.59,3.78),33),
  ('01F Prone push below eye level',5.7,7.3167,(4.83,-5.58,2.17),(.95,.6,1.46),(4.58,-5.34,2.08),(.55,.53,1.46),31),
  ('02A New red engine comes out',7.3167,8.9667,(165.86,-5.34,4.79),(159.29,2.93,2.52),(165.54,-4.73,4.59),(159.45,2.85,2.50),32),
  ('02B New toy same behavior',8.9667,10,(34.06,-3.82,2.18),(29.96,1.90,1.10),(33.74,-4.12,2.21),(30.04,1.72,1.17),31),
@@ -603,6 +603,11 @@ for s in specs:
  if S.camera is None:S.camera=c
 for a in [red,baby,dad,mom,ff1,ff2,*walkers]:
  a['visual_lock_current_state']='Unreviewed native draft; original rest preserved; changes only via keyed native rotations and intentional world placement'
+if hp:=os.getenv('TOYS_TANK_PLANT_SOLVER'):
+ sp=importlib.util.spec_from_file_location('ep04_opening_physics_r11',Path(__file__).resolve().with_name('opening_physics_r11.py'))
+ ph=importlib.util.module_from_spec(sp);sp.loader.exec_module(ph);diagnostics=ph.attach(hp)
+ OUT.with_suffix('.opening_physics.json').write_text(json.dumps(diagnostics,indent=2)+'\n')
+ S['physical_candidate']='R11: exact native sole pin with original helper and lifted prop verified by evaluated mesh; independent QA pending'
 S.frame_set(1);b.context.view_layer.update()
 b.context.preferences.filepaths.save_version=0
 b.ops.file.pack_all()
