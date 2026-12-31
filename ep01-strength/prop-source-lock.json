@@ -1,0 +1,29 @@
+{
+  "toothbrush": {
+    "source": "https://grab3d.com/models/props/toothbrush/",
+    "download": "https://grab3d.com/dl/toothbrush/toothbrush.glb",
+    "sha256": "b3458b9f80c8d762a5c6476ad7a4596cbd9be90ab58a52a30180fcffe27fc7e7",
+    "license": "CC0 1.0 by Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Free native mesh; real blue toothbrush/bristles, normalized for bathroom action. Compared Poly by Google attribution asset and Hoplite CC0 authored variants before selecting available GLB.",
+    "credits": "Toothbrush by Grab3D, CC0 1.0, rescaled for interaction"
+  },
+  "banana": {
+    "source": "https://poly.pizza/m/5Z07I9KMob",
+    "download": "https://static.poly.pizza/bd78ebc9-2834-45d5-af16-e00f604bdf36.glb",
+    "sha256": "e218e6db680fbb56907282306b8a578b5e34f15fd5e5fa1e7f90d9ca7285796b",
+    "license": "CC0 1.0 by Kenney",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Free curved banana with recognizable stylized silhouette. Actual Kenney model used with small material simplification; high-res Poly Haven bunch considered, but target single cartoon banana and repeated scene geometry is lighter here.",
+    "credits": "Banana by Kenney, CC0 1.0, size and surface adapted for scene"
+  },
+  "soccer": {
+    "source": "https://poly.pizza/m/57u6P7Sr7K0",
+    "download": "https://static.poly.pizza/47a40265-29f4-466d-9aa5-d0c093936864.glb",
+    "sha256": "c22a18f072d7b864badc88d55cc7a57f35b197cc1d9ce85348fc3239133acb1e",
+    "license": "CC BY 3.0 by Smirnoff Alexander",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "notes": "Free credible pentagonal familiar black/white ball. Exact GLB same model preview; jersey likeness or stadium not imported. Used scaled with trajectory and rigid ball rotations; shrunk intentionally only in cartoon bite.",
+    "credits": "Simple soccer football by Smirnoff Alexander, CC BY 3.0 via Poly Pizza; size and animation added"
+  }
+}

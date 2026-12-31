@@ -1,0 +1,447 @@
+"""Build EP01 native source, V1.1 in progress. Does not render any image.
+
+The 60fps private reference is not needed for runner assembly. Archive no donor,
+reference RGB/audio, or .blend on a public artifact; only safe receipts/images.
+"""
+import argparse,hashlib,json,math,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from strength_core import *
+from strength_sets import kitchen,bath,living,park,placard,truck
+from strength_cast import Dad,support,expressions,face,native_weak_shape
+p=argparse.ArgumentParser()
+p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
+p.add_argument('--stage',choices=['V1.1'],default='V1.1')
+arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+assert b.app.version==(4,3,2)
+assert len(S.objects)==15 and 'Redhead' in S.objects
+S.name='EP01 Strength | V1.1 | native portrait'
+r=S.render;r.engine='CYCLES';r.fps=30;r.fps_base=1;r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=100;r.pixel_aspect_x=r.pixel_aspect_y=1
+r.use_border=r.use_multiview=r.use_sequencer=False;r.film_transparent=False
+S.cycles.samples=12;S.cycles.device='CPU';S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.075;S.cycles.max_bounces=4
+S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2
+try:S.cycles.denoiser='OPENIMAGEDENOISE';S.cycles.use_denoising=True
+except TypeError:S.cycles.samples=24;S.cycles.use_denoising=False
+S.use_nodes=False;S.view_settings.view_transform='AgX';S.render.image_settings.file_format='PNG'
+S.world=b.data.worlds.new('Soft sky gradient');S.world.use_nodes=True
+S.world.node_tree.nodes.get('Background').inputs['Color'].default_value=(*color('cadbec'),1)
+S.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.46
+for mark in list(S.timeline_markers):S.timeline_markers.remove(mark)
+D=Dad(arg.dad);R=b.data.objects['Redhead']
+assert R.get('family_role')=='OLDER_BROTHER_MAIN'
+assert R['family_identity_upstream_sha256']=='e746369df2286098d4d48a17bb28948dd803257b1d404d13b0479870e87d8bdb'
+B2,bhead=support(R,'Brother_Shield',('201e26','edca91','222029'),'f3d39a','17151c',.82,'slick')
+SIS,shead=support(R,'Baby_Sister',('24212e','22212c','eae5de'),'fff0dd','ebe8ef',.43,'baby')
+KAR,khead=support(R,'Karen_Blue',('75a5d8','81a7d7','e5e8e2'),'eac8ad','edd69b',.89,'bob')
+SELL,vhead=support(R,'Banana_Seller',('6692aa','e2d3b7','394652'),'dfb17c','456781',.91,'cap')
+PLY1,phead=support(R,'Park_Player_Red',('ac4645','aa484b','404f63'),'bb845e','211d1e',.85,'short')
+PLY2,p2head=support(R,'Park_Player_Blue_Plaid',('526f9b','6184a8','353e4a'),'f2d2ac','d4b476',.86,'short')
+for o,hd,ids,skin,keep in [
+    (R,b.data.objects['Redhead | Head'],(18,24,20,102,135),color('ffe0b2'),True),
+    (D,b.data.objects['R6 | Head'],(18,5,24,31,32,102,135),tuple(b.data.objects['R6 | Head'].active_material.diffuse_color[:3]),True),
+    (B2,bhead,(134,24,20,87),color('f3d39a'),False),(SIS,shead,(52,114,128),color('fff0dd'),False),
+    (KAR,khead,(67,18,102,87),color('eac8ad'),False),(SELL,vhead,(24,18),color('dfb17c'),False),
+    (PLY1,phead,(24,18),color('bb845e'),False),(PLY2,p2head,(24,18),color('f2d2ac'),False),
+]:
+    expressions(o,hd,ids,skin,arg.misc,keep)
+W=native_weak_shape(D)
+set_weak=lambda f,v:[(setattr(k0,'value',v),k0.keyframe_insert(data_path='value',frame=f,group='Source strength contour')) for k0 in W]
+K,FR,FD,FH=kitchen()
+BT=bath();L=living();P,pond=park()
+sgn=placard()
+models={n:arg.props/(n+'.glb') for n in ('toothbrush','banana','soccer')}
+pins={
+ 'toothbrush':'b3458b9f80c8d762a5c6476ad7a4596cbd9be90ab58a52a30180fcffe27fc7e7',
+ 'banana':'e218e6db680fbb56907282306b8a578b5e34f15fd5e5fa1e7f90d9ca7285796b',
+ 'soccer':'c22a18f072d7b864badc88d55cc7a57f35b197cc1d9ce85348fc3239133acb1e',
+}
+for n,f0 in models.items():assert hashlib.sha256(f0.read_bytes()).hexdigest()==pins[n]
+brush=import_model(models['toothbrush'],'Single real blue toothbrush',None,.87)
+ball=import_model(models['soccer'],'Single real white-black soccer ball',None,1.38)
+bn=import_model(models['banana'],'Food-story hero held banana',None,1.37,'edc743')
+TR=truck(P,models['banana'])
+BBOX=[]
+for i in range(5):
+    cc=import_model(models['banana'],'Food-story banana shower '+str(i),P,1.1,'eac541')
+    BBOX.append(cc)
+for o in (R,D,B2,SIS,KAR,SELL,PLY1,PLY2,sgn,brush,ball,bn,TR,*BBOX):
+    fade_at(o,1,True)
+def row(f,time_pts):
+    return f/30
+def frame(sec):return int(round(sec*30))+1
+def uq(x,y,z):return Q((0,0,1),rad(z))@Q((0,1,0),rad(y))@Q((1,0,0),rad(x))
+def relative(g,loc):
+    return g.location+V(loc)
+ACTORS=(D,R,B2,SIS,KAR,SELL,PLY1,PLY2)
+LEGS=('Left Leg','Right Leg')
+DPART={x:b.data.objects[x+' | sculpt'] for x in LEGS}
+DV={k0:[v.co.copy() for v in o.data.vertices] for k0,o in DPART.items()}
+ground_cache={}
+def d(f,g,xy,yaw=0,pitch=0,roll=0,left=0,right=0,
+      lroll=0,rroll=0,legs=(0,0),head=(0,0,0),ex=135,up=0,ground=0):
+    D.location=relative(g,(*xy,0));D.rotation_mode='QUATERNION';D.rotation_quaternion=uq(pitch,roll,yaw)
+    for o in D.pose.bones:
+        o.rotation_mode='QUATERNION';o.rotation_quaternion=Q();o.location=V0;o.scale=(1,1,1)
+    for n,v in zip(LEGS,legs):D.pose.bones[n].rotation_quaternion=uq(v,0,0)
+    for n,a,z in [('Left',left,lroll),('Right',right,rroll)]:
+        D.pose.bones[n+' Arm'].rotation_quaternion=uq(a,0,z)
+        D.pose.bones[n+' Hand'].rotation_quaternion=uq(-.15*a,0,0)
+    D.pose.bones['Head'].rotation_quaternion=uq(*head)
+    b.context.view_layer.update()
+    stat=(round(pitch,4),round(roll,4),legs)
+    if stat not in ground_cache:
+        ground_cache[stat]=min((o.matrix_world@v).z for n,o in DPART.items() for v in DV[n])
+    D.location.z+=ground+up-ground_cache[stat]
+    k(D,f,'location','rotation_quaternion')
+    for o in D.pose.bones:k(o,f,'rotation_quaternion')
+    face(D,f,ex);b.context.view_layer.update()
+def CPOSE(ob,f,g,xy,yaw=0,pitch=0,roll=0,la=0,ra=0,ll=0,rl=0,hy=0,hx=0,fl=0,ex=None,up=0):
+    ob.location=relative(g,(*xy,0));ob.rotation_mode='QUATERNION';ob.rotation_quaternion=uq(pitch,roll,yaw)
+    key=ob.name
+    for part,m in [('Left Arm',uq(la,fl,0)),('Right Arm',uq(ra,-fl,0)),
+                   ('Left Leg',uq(ll,0,0)),('Right Leg',uq(rl,0,0)),('Head',uq(hx,0,hy))]:
+        p0=b.data.objects[key+' '+part];p0.rotation_mode='QUATERNION';p0.rotation_quaternion=m
+        k(p0,f,'rotation_quaternion')
+    b.context.view_layer.update()
+    feet=[b.data.objects[key+' | '+n] for n in LEGS]
+    ob.location.z+=-min(mesh_min(q) for q in feet)+up
+    k(ob,f,'location','rotation_quaternion')
+    if ex is not None:face(ob,f,ex)
+    b.context.view_layer.update()
+def hand(o,side):
+    if o==D:
+        pb=o.pose.bones[side+' Hand'];sg=1 if side=='Left' else -1
+        return o.matrix_world@pb.matrix@V((.261*sg,.270,-.027))
+    a=b.data.objects[o.name+' | '+side+' Arm']
+    return a.matrix_world@V((0,-.42,-.82))
+def target(obj,f,loc,angles=(0,0,0),scale=None):
+    pos(obj,f,loc);setq(obj,f,uq(*angles))
+    if scale is not None:obj.scale=(scale,)*3;k(obj,f,'scale')
+SHOTS=[]
+def shot(sec,n,g,xyz,to,lens,end=None):
+    f=frame(sec)
+    o=camera(n,g,xyz,to,lens)
+    S.timeline_markers.new(n,frame=f).camera=o
+    if end:
+        k(o,f,'location','rotation_quaternion')
+        f2=frame(end[0]);o.location=end[1];aim(o,end[2]);k(o,f2,'location','rotation_quaternion')
+    SHOTS.append((f,n,o,g))
+    return o
+
+# S01: the three escalating humiliations that reveal the missing bananas.
+shot(0,'01A Fridge pull, low profile',K,(-9.2,-13.7,7.7),(-.6,.4,4.6),37,(1.13,(-8.6,-12.7,7.6),(-.5,.1,4.5)))
+shot(1.15,'01B Gravity payoff',K,(-4.7,-13.6,8.8),(-2.3,-.1,3.78),31)
+shot(1.66,'01C Tiny effort, bath on axis',BT,(-8.9,-10.6,8.5),(1.0,.35,4.25),34,(2.6,(-7.3,-9.93,8.2),(.8,.2,4.3)))
+shot(2.63,'01D Last straw oversized placard',L,(.50,-13.8,7.4),(0,.1,4.6),28)
+shot(3.95,'01E Fridge open, Jax realizes',K,(-7.8,-10.9,7.4),(1,.9,4.8),36)
+fade_at(D,1,False)
+for s0,x,y,lean,arm,emotion in [(0,-3.4,-.80,-10,-20,135),(.19,-3.38,-.8,-13,-31,135),(.42,-3.31,-.8,-12,-32,18),(.76,-3.19,-.8,-11,-31,18),(1.03,-3.15,-.8,-8,-28,18)]:
+    d(frame(s0),K,(x,y),90,lean,left=-13,right=arm,legs=(4,-7),head=(8,0,-8),ex=emotion)
+    if s0==.42:
+        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-3.21))
+        FH.location.y=float(gr.y-(FR.location.y+FD.location.y))
+        FH.location.z=float(gr.z)
+        S['fridge_contact_target_at_0_42']=tuple(gr)
+for s0,x,y,z,lp,rp,l0,l1,state in [(1.17,-3.15,-.80,-1,-93,-91,12,-13,18),(1.29,-3.42,-.80,14,-144,-130,34,-58,102),(1.40,-3.74,-.80,22,-139,-134,-79,-81,102),(1.64,-3.74,-.80,21,-139,-134,-80,-81,135)]:
+    d(frame(s0),K,(x,y),90,z,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state)
+setq(FD,1,uq(0,0,0));setq(FD,frame(3.9),uq(0,0,0));setq(FD,frame(3.95),uq(0,0,-79))
+# Toothbrush starts supported on the rim before the grab; the hand walks it back down.
+fade_at(brush,frame(1.66),False);fade_at(brush,frame(2.63),True)
+for s0,lean,arm,hh in [(1.66,-4,-18,8),(1.82,-11,-24,12),(2.01,-10,-27,14),(2.31,-10,-27,14),(2.53,-1,-30,10),(2.60,-2,-21,12)]:
+    d(frame(s0),BT,(-2.0,-.43),90,lean,left=-10,right=arm,legs=(4,-6),head=(hh,0,-5),ex=135)
+    if s0<1.80:loc=relative(BT,(1.05,.7,3.58))
+    else:loc=hand(D,'Right')+V((.27,.01,0.06))
+    target(brush,frame(s0),loc,(0,-7 if s0>2.29 else -1,4))
+fade_at(sgn,frame(2.63),False);fade_at(sgn,frame(3.94),True)
+for s0,y,lean,la,ra,dl,dr,state in [(2.63,.0,0,-42,-42,0,0,18),(2.86,.0,0,-44,-40,0,0,18),(3.08,.0,-2,-53,-34,0,-5,18),(3.21,.15,-10,-65,-90,-12,20,102),(3.39,.2,-54,-129,-92,-14,-26,102),(3.66,1.18,-83,-124,-98,-22,-30,31),(3.91,1.2,-85,-123,-100,-22,-28,31)]:
+    d(frame(s0),L,(0,y),0,lean,left=la,right=ra,legs=(dl,dr),head=(9,0,-2),ex=state)
+    h=hand(D,'Left');target(sgn,frame(s0),h,(3,4 if s0<3.21 else -55,180))
+fade_at(D,frame(3.94),True)
+fade_at(R,frame(3.95),False)
+for s0,ra,fl,h,e in [(3.95,-13,0,24,135),(4.08,-57,7,31,135),(4.23,-111,14,-22,135),(4.46,-126,28,-12,135),(4.76,-123,28,-6,135),(4.9,-125,25,-6,135)]:
+    CPOSE(R,frame(s0),K,(-1.7,-1.75),44,la=-11,ra=ra,fl=fl,hy=h,ex=e)
+CPOSE(R,frame(4.967),K,(-1.7,-1.75),44,la=-11,ra=-125,fl=25,hy=-6,ex=135)
+# S02: protected entrance, first ball humiliation, shield bite, Karen tests him.
+shot(5.00,'02A Family arrival through close brick',P,(-13,-5.4,8),(1,6.2,4.5),33,(6.19,(-11.1,-4.2,7.25),(1.1,5.9,4.48)))
+shot(6.22,'02B Sunny Park family geography',P,(.7,-13.4,8.65),(1.1,4.8,4.7),31)
+shot(7.34,'02C The first soccer ball surprises Dad',P,(-3.87,-12.5,8.3),(3.1,1.3,4.8),31,(8.80,(-.5,-12.7,7.9),(6.40,-2.65,3.70)))
+shot(8.99,'02D Little brother, protective answer',P,(-2.6,-10,5.7),(3.95,-1.7,3.45),36)
+shot(9.95,'02E Wider goal reveals who kicks',P,(.6,-13.0,7.7),(-4.5,2.3,3.9),42)
+shot(11.19,'02F Shield catches and bites in one axis',P,(3.7,-11.6,4.90),(3.85,-1.65,3.08),46,(13.20,(3.3,-10.79,4.83),(3.84,-1.6,3.08)))
+shot(13.26,'02G Karen emerges from edge',P,(-1.0,-14,6.9),(-5.4,2.3,4.0),33,(14.72,(-1.4,-13.2,6.4),(-4.7,1.2,3.3)))
+shot(14.76,'02H Karen shoves and Dad falls back',P,(-.9,-16.7,7.55),(-1.13,-.62,4.85),29,(17.20,(-.4,-16.4,7.6),(-.90,-1.73,4.21)))
+shot(17.25,'02I Jax deadpan, weak Dad callback behind',P,(-2.5,-13.35,6.53),(1.02,-1.02,5.13),35)
+for ob in (D,B2,SIS,sgn):fade_at(ob,frame(5.00),False)
+for v,yy,xx,s in [(5,6.6,0,1),(5.21,6.4,.05,-1),(5.42,5.8,.18,1),(5.64,5.23,.4,-1),(5.85,4.65,.55,1),(6.13,4.1,.71,-1),(6.43,3.7,.84,1),(6.66,3.1,.87,-1),(6.93,2.4,.9,1),(7.13,2.27,.91,-1),(7.30,2.16,.91,0)]:
+    f=frame(v)
+    d(f,P,(2.68+xx,yy),-16,legs=(s*16,-s*13),left=-11,right=3,head=(3,0,6),ex=135)
+    CPOSE(R,f,P,(-.72+xx,yy-.54),-10,ra=-114,la=-11+s*5,fl=18,ll=s*19,rl=-s*17,hy=2,ex=135)
+    CPOSE(B2,f,P,(-2.55+xx,yy+.51),4,ra=-11+s*9,la=5-s*7,ll=s*16,rl=-s*14,ex=24)
+    CPOSE(SIS,f,P,(1.20+xx,yy-1.59),-4,ra=-19+s*8,la=-12-s*8,ll=s*13,rl=-s*12,ex=52)
+    target(sgn,f,hand(D,'Left'),(2,-33,16))
+    # Expected floor contact uses actual min sole under each pivot pose, not posed root expectation.
+BALL_V=[(7.18,-6.9,3.9,1.2),(7.34,-2.3,2.7,4.7),(7.55,2.45,1.64,6.0),(7.72,4.5,-.8,4.5),(8.11,6.75,-3.2,.70),(8.83,6.81,-3.38,.68),
+        (9.95,-5.27,2.58,.68),(10.24,-5.0,2.55,.69),(10.38,-4.8,2.44,1.13),(10.74,-.8,.85,3.2),(11.12,3.17,-1.46,2.70),
+        (11.36,3.56,-1.66,2.92),(11.58,3.58,-1.80,6.4),(11.91,3.77,-2.0,5.25),(12.15,3.65,-2.40,3.95),
+        (12.39,3.72,-2.5,3.65),(12.64,3.81,-2.67,3.66)]
+fade_at(ball,frame(7.18),False)
+for j,(v,x,y,z) in enumerate(BALL_V):
+    target(ball,frame(v),relative(P,(x,y,z)),(13*j,30*j,19*j),scale=.28 if v==12.64 else 1)
+fade_at(ball,frame(12.76),True)
+for v,x,y,lp,lr,la,ra,sz,ex in [
+    (7.52,3.59,1.98,0,0,-11,4,0,135),(7.57,3.65,1.93,-10,0,-59,-83,.10,102),(7.69,4.35,1.17,-31,-14,-162,-139,.94,102),
+    (7.87,5.81,-.75,-67,-28,-143,-147,2.37,31),(8.07,6.47,-2.60,-110,-33,-111,-142,1.55,31),(8.30,7.42,-3.71,-167,-12,-58,-80,1.18,31),
+    (8.85,7.52,-4.02,-175,-4,-24,-40,1.03,31),(9.90,7.56,-4.03,-177,-4,-2,-24,1.01,31),(13.24,7.56,-4.03,-177,-4,-2,-24,1.01,31),
+]:
+    d(frame(v),P,(x,y),-18,lp,lr,left=la,right=ra,legs=(7,-13),head=(12,0,-11),ex=ex,up=sz)
+    target(sgn,frame(v),hand(D,'Left'),(3,-3,9))
+for v,x,y,la,ra,fl,em in [(7.49,1.1,1.7,-3,-80,19,20),(7.83,.2,1.2,-41,-29,12,102),(8.55,.5,.7,-33,-48,10,102),(9.03,.6,.7,-20,-53,11,135),
+    (9.92,-5.1,3.93,-8,-8,5,135),(10.29,-5.1,3.6,-12,-30,14,18),(10.45,-5.18,3.6,-13,-35,11,20),
+    (10.8,-5.18,3.7,-13,-8,7,20),(11.16,-5.16,3.8,-12,-6,9,20)]:
+    CPOSE(R,frame(v),P,(x,y),175 if v>9.9 else 30,la=la,ra=ra,fl=fl,rl=-31 if v==10.45 else 0,hy=7,ex=em)
+for v,xx,yy,la,ra,fl,fg,ex in [(7.75,-1.28,2.1,-6,-25,7,18,20),(8.8,1.65,-.90,-27,-28,19,14,134),(9.03,2.33,-1.37,-56,-41,20,14,134),
+    (9.30,3.83,-1.65,-74,-71,27,17,134),(9.51,3.85,-1.65,-53,-61,28,11,134),
+    (10.9,3.86,-1.65,-53,-61,26,11,134),(11.35,3.86,-1.65,-53,-61,27,11,24),(11.59,3.86,-1.65,-57,-57,26,-8,24),
+    (12.10,3.85,-1.61,-67,-68,11,-2,24),(12.32,3.85,-1.61,-81,-81,9,-7,87),(12.58,3.85,-1.61,-102,-98,4,4,24),(12.89,3.85,-1.61,-85,-91,7,7,24),(13.22,3.85,-1.61,-26,-24,6,8,24)]:
+    CPOSE(B2,frame(v),P,(xx,yy),10,la=la,ra=ra,fl=fl,hx=fg,ex=ex)
+for v,x,y in [(7.74,1.7,-1.87),(8.75,1.74,-2.1),(9.34,2.15,-2.08),(11.17,2.14,-2.1),(13.22,2.14,-2.1)]:
+    CPOSE(SIS,frame(v),P,(x,y),-12,ra=-11,la=-14,hy=8,ex=52)
+for ob in (PLY1,PLY2):fade_at(ob,frame(9.95),False)
+for v in (9.96,10.44,10.85,13.25,14.43,17.23):
+    CPOSE(PLY1,frame(v),P,(-9.35,3.39),-25,ra=-26 if v<11 else -11,hy=15,ex=24)
+    CPOSE(PLY2,frame(v),P,(-11.16,2.96),-19,la=-33 if v<11 else -5,hy=17,ex=24)
+for ob in (PLY1,PLY2):fade_at(ob,frame(17.24),True)
+fade_at(KAR,frame(13.26),False)
+for v,x,y,la,ra,fl,yaw,em in [(13.26,-8.84,3.73,3,-8,4,8,67),(13.84,-7.62,2.7,5,-13,4,20,67),
+    (14.15,-6.86,1.63,-18,-5,4,42,67),(14.69,-5.43,.83,-15,-18,4,64,18),
+    (15.2,-4.01,-.47,-19,-38,6,87,18),(15.65,-3.48,-.89,-42,-58,9,90,18),
+    (15.91,-3.28,-.87,-53,-99,8,90,18),(16.10,-3.21,-.89,-71,-104,9,88,18),(16.43,-3.3,-.86,-29,-66,7,86,67),
+    (16.95,-3.3,-.86,-13,-26,7,86,67),(17.21,-3.3,-.86,-13,-27,7,86,67)]:
+    step=10*(1 if int(v*6)%2 else -1) if v<15.65 else 0
+    CPOSE(KAR,frame(v),P,(x,y),yaw,la=la,ra=ra,fl=fl,ll=step,rl=-step,hy=-5,ex=em)
+for v,x,yy,yw,pt,la,ra,ld,rd,ex in [(13.27,7.56,-4.03,-18,-177,-2,-24,7,-13,31),
+    (14.02,3.51,-1.22,-78,-19,-58,-60,12,-15,135),(14.70,1.49,-1.19,-76,0,-57,-58,-5,3,135),
+    (15.21,.60,-1.22,-85,-3,-66,-64,-6,8,135),(15.73,.28,-1.23,-88,-4,-72,-68,-6,8,135),
+    (16.00,.23,-1.22,-88,-3,-72,-68,-6,8,102),(16.11,.35,-1.26,-88,-12,-92,-91,-4,13,102),
+    (16.33,1.20,-1.69,-89,-38,-112,-104,-41,19,102),(16.61,2.35,-2.48,-102,-70,-130,-103,-63,-44,31),
+    (16.96,2.53,-2.87,-103,-74,-116,-108,-62,-41,31),(17.24,2.54,-2.87,-103,-74,-116,-108,-62,-41,31),
+    (17.25,3.10,-.64,-20,4,-25,-54,0,0,135),(18.4,3.08,-.66,-19,5,-30,-64,1,-2,135),
+    (20.31,3.08,-.67,-20,4,-24,-61,0,0,135)]:
+    f=frame(v);d(f,P,(x,yy),yw,pt,left=la,right=ra,legs=(ld,rd),head=(7,0,-10),ex=ex)
+    target(sgn,f,hand(D,'Left'),(3,5,26 if v>17.24 else 67))
+for v,la,ra,hx,hs in [(13.26,-12,-26,6,-9),(14.66,-22,-19,4,-7),(16.37,-63,-67,-7,11),(17.24,-31,-42,1,8)]:
+    CPOSE(R,frame(v),P,(-1.28,-2.72),36,la=la,ra=ra,hx=hx,hy=hs,ex=102)
+for v,la,ra,hx,hs,em in [(17.25,-62,-71,7,-21,20),(17.62,-32,-45,5,-11,18),(18.1,-19,-31,0,-8,135),
+    (18.94,-42,-34,-3,7,135),(19.33,-38,-42,5,19,20),(19.82,-35,-21,4,13,135),(20.30,-29,-19,0,9,135)]:
+    CPOSE(R,frame(v),P,(-1.38,-3.36),15,la=la,ra=ra,hx=hx,hy=hs,ex=em)
+fade_at(brush,frame(17.25),False)
+for v,ang in [(17.25,20),(18.4,24),(20.31,19)]:
+    S.frame_set(frame(v));target(brush,frame(v),hand(D,'Right')+V((-.02,-.3,.03)),(11,0,ang))
+fade_at(brush,frame(20.33),True)
+CPOSE(R,frame(20.33),P,(-1.38,-3.36),15,la=-29,ra=-19,fl=8,hy=9,ex=135)
+CPOSE(R,frame(20.53),P,(-1.77,-2.95),21,la=-16,ra=-12,fl=4,hy=17,ex=20)
+CPOSE(R,frame(22.85),P,(-1.77,-2.95),21,la=-16,ra=-12,fl=4,hy=19,ex=20)
+# S03: smallest family member calmly borrows the sign; absurd goo-ga reversal.
+shot(20.34,'03A Tiny sister raises Dad sign',P,(1.75,-11.1,4.35),(1.10,-1.72,2.89),38,(22.45,(1.68,-9.45,4.41),(1.25,-1.8,2.98)))
+shot(22.59,'03B Baby comic pulse / clean eye-line',P,(1.6,-8.3,4.0),(1.26,-2.18,2.28),43)
+shot(23.41,'03C Wide arc to pond, no tactical detail',P,(-1.1,-19.2,14.3),(-5.55,-2.3,4.50),28,(24.56,(-8.7,-16.4,12.2),(-13.6,-7.1,1.87)))
+for v,xx,yy,le,ri,hx,hy,em in [(20.34,1.16,-2.10,-32,-14,-4,-8,52),(20.69,1.17,-2.1,-53,-26,-10,-9,52),
+    (21.05,1.19,-2.1,-77,-27,-4,-10,52),(21.37,1.19,-2.1,-82,-31,-4,-6,52),(22.14,1.19,-2.1,-83,-35,-3,-3,52),
+    (22.55,1.19,-2.1,-82,-36,-7,-16,114),(22.84,1.19,-2.1,-83,-33,-10,-13,114),(23.24,1.19,-2.1,-82,-32,1,-6,128),
+    (24.53,1.19,-2.1,-81,-25,7,2,52),(29.30,1.9,-1.78,-83,-24,-6,5,52),(32.49,1.91,-1.74,-81,-21,-4,5,52)]:
+    f=frame(v);CPOSE(SIS,f,P,(xx,yy),-8,la=le,ra=ri,hx=hx,hy=hy,ex=em,fl=6)
+    target(sgn,f,hand(SIS,'Left'),(3,7,1))
+for t0,x,y,yaw,pi0,z,ex in [(20.34,-3.29,-.86,92,0,0,67),(22.53,-3.28,-.86,92,0,0,67),
+    (22.83,-3.30,-.86,93,0,0,18),(23.13,-3.33,-.86,87,-2,0,18),(23.38,-3.42,-.88,87,-4,.12,102),
+    (23.54,-5.05,-1.79,88,-48,1.75,87),(23.83,-8.4,-3.51,92,-74,4.25,87),
+    (24.05,-11.74,-5.59,98,-84,3.29,87),(24.24,-13.46,-6.85,99,-111,.81,87),
+    (24.40,-14.08,-7.2,104,-119,-1.70,87),(24.54,-14.95,-7.43,110,-95,-2.31,87)]:
+    CPOSE(KAR,frame(t0),P,(x,y),yaw,pi0,la=-17 if t0<23.4 else -71,ra=-26 if t0<23.42 else -92,fl=18,ex=ex,up=z)
+fade_at(KAR,frame(24.60),True)
+ripples=[]
+for i,ini in enumerate((22.83,22.98,23.13,23.29)):
+    clr=('ede6b4','8ddfdf','e6bc72','acdeda')[i]
+    wave=ring('Purely cartoon ring from tiny sister '+str(i),relative(P,(1.0,-2.08,2.47)),.54,.065,clr)
+    wave.rotation_euler.z=rad(77)
+    fade_at(wave,1,True);fade_at(wave,frame(ini),False);fade_at(wave,frame(ini+.35),True)
+    q=wave.location.copy()
+    for v,x,s0 in [(ini,0,.35),(ini+.12,-1.50,1.28),(ini+.25,-3.51,2.10),(ini+.34,-4.82,2.8)]:
+        pos(wave,frame(v),q+V((x,.36*abs(x),0)));wave.scale=(s0,)*3;k(wave,frame(v),'scale')
+    ripples.append(wave)
+for j in range(7):
+    bubble=ell('Pond airy bubbles, actual separate water event '+str(j),relative(P,(-14,-7,0)),(.19,.19,.19),'a5e0e3',segments=12,rings=5)
+    fade_at(bubble,1,True);fade_at(bubble,frame(24.23+.014*j),False);fade_at(bubble,frame(24.6),True)
+    for v,l,z in [(24.24,0,.05),(24.32,1,1.40+.16*j),(24.46,1.27,.48+.09*j),(24.55,1.51,.14)]:
+        pos(bubble,frame(v+.005*j),relative(P,(-14+cos(j*2)*l,-7+sin(j*2)*l,z)))
+    fade_at(bubble,frame(32.74),False);fade_at(bubble,frame(34.75),True)
+    for v,t in [(32.75,0),(33.18,1),(33.70,.18),(34.09,1.21),(34.43,1.6),(34.72,.47)]:
+        pos(bubble,frame(v+.005*j),relative(P,(-14+cos(j*2)*t,-7+sin(j*2)*t,(.25+.12*j)*t)))
+    ripples.append(bubble)
+
+# S04: arrival fanfare is supplied audio only; physical food and two-hand lift.
+shot(24.60,'04A Truck arrival tracks center lane',P,(-1.2,-17.1,9.6),(.8,7,4.69),43,(25.91,(1.1,-15.6,7.8),(.9,3.7,4.2)))
+shot(25.96,'04B Park grass, Dad crawling for real banana',P,(8.4,-15.5,7.1),(2.81,-.52,3.66),31,(28.35,(8.71,-13.2,6.54),(2.83,-.31,3.48)))
+shot(28.61,'04C Shoulder crescent and true strength restore',P,(8.9,-13.0,7.4),(3.1,-.22,4.56),37,(29.34,(8.6,-12.6,7.25),(3.2,-.22,4.65)))
+shot(29.35,'04D Physical truck lift, visible underside',P,(11.8,-15.8,6.8),(1.68,.1,6.90),30,(31.14,(11.7,-16.7,6.35),(1.44,.23,7.2)))
+shot(31.23,'04E Fruit falls, released from canopy',P,(5.4,-18.8,13.9),(2.9,-.10,6.05),32)
+fade_at(TR,frame(24.60),False)
+for v,xx,yy,zz in [(24.60,0,13,0),(25.0,0,9.58,0),(25.27,0,6.36,0),(25.58,.11,3.8,0),(25.88,.19,2,0),(26.12,.26,1.69,0),(29.36,.26,1.69,0)]:
+    target(TR,frame(v),(xx,yy,zz),(0,0,4 if v>=25.55 else 0))
+fade_at(bn,frame(26.69),False)
+for v,xx,yy,pt,la,ra,ld,rd,em in [(24.60,3.08,-.67,4,-27,-61,0,0,135),
+    (25.35,4.0,-1.16,-18,-52,-49,-24,-7,20),(25.80,4.4,-1.52,-49,-91,-72,-28,29,135),
+    (25.97,4.46,-1.60,79,-133,-116,-25,-24,135),(26.20,4.19,-1.46,70,-49,-161,-24,64,135),
+    (26.50,3.61,-1.28,68,-132,-83,32,-24,135),(26.79,3.19,-1.16,44,-115,-131,-53,-29,20),
+    (27.04,2.92,-1.11,31,-71,-112,-58,-36,20),(27.32,2.94,-1.11,22,-69,-99,-57,-43,20),
+    (27.56,3.03,-1.12,17,-61,-137,-64,-40,24),(27.82,3.06,-1.1,12,-59,-146,-68,-42,24),
+    (28.10,3.06,-1.10,14,-58,-138,-62,-44,102),(28.38,3.10,-1.07,4,-87,-114,-31,-32,102),
+    (28.62,3.22,-1.03,6,-96,-102,9,-11,102),(28.78,3.23,-1.03,-3,-58,-63,6,-10,102),
+    (28.91,3.23,-1.03,-9,-119,-128,5,-10,18),(29.13,3.24,-1.03,-8,-138,-143,3,-5,24),(29.32,3.25,-1.01,0,-117,-111,1,-4,24)]:
+    f=frame(v);d(f,P,(xx,yy),-73 if v<28.74 else 16,pt,left=la,right=ra,lroll=13,rroll=-14,legs=(ld,rd),head=(1,0,-3),ex=em)
+    if v<27.04:xyz=relative(P,(2.23,-.67,3.29))
+    else:xyz=hand(D,'Right')+V((.18,-.15,.08))
+    if 26.69<=v<=28.10:target(bn,f,xyz,(8,-29 if v>27.04 else 3,12))
+fade_at(bn,frame(27.87),True)
+set_weak(frame(1/30),1);set_weak(frame(28.73),1);set_weak(frame(29.16),0);set_weak(frame(48.56),0)
+for i in range(7):
+    o=ell('Restoration bright atmospheric particle '+str(i),relative(P,(3.10,-1.08,2.1)),(.21,.18,.20),'f5d467')
+    fade_at(o,1,True);fade_at(o,frame(28.68),False);fade_at(o,frame(29.31),True)
+    for v,rad0,zi in [(28.68,.32,.16),(28.84,1.01,1.18),(29.05,2.2,4.71),(29.23,2.9,5.2),(29.30,3.1,5.6)]:
+        aa=i*tau/7
+        pos(o,frame(v+.004*i),relative(P,(3.15+rad0*cos(aa),-1.08+rad0*sin(aa),zi+.24*i)))
+    ripples.append(o)
+for v,xx,yy,yaw,pi0,la,ra,dl,dr,ex in [(29.36,3.25,-.98,-82,0,-92,-93,-5,4,24),
+        (29.56,2.13,-.38,-83,15,-53,-51,-23,-26,18),(29.73,1.48,.42,2,12,-65,-63,-17,-18,18),
+        (29.91,1.42,.66,0,2,-92,-95,-9,-8,18),(30.10,1.42,.66,0,-3,-124,-124,0,0,24),
+        (30.36,1.42,.66,0,-1,-153,-151,0,0,24),(30.69,1.42,.66,0,1,-173,-172,0,0,24),
+        (31.05,1.42,.66,0,-2,-164,-163,0,0,24),(31.27,1.42,.66,0,0,-167,-165,0,0,24),
+        (31.63,1.42,.66,0,0,-166,-163,0,0,24),(32.55,1.42,.66,0,1,-165,-164,0,0,24)]:
+    f=frame(v);d(f,P,(xx,yy),yaw,pi0,left=la,right=ra,lroll=5,rroll=-5,legs=(dl,dr),head=(-2,0,-2),ex=ex)
+    if v>=29.73:
+        middle=(hand(D,'Left')+hand(D,'Right'))*.5-P.location
+        loc=(middle.x,middle.y,max(0,middle.z-1.29))
+        target(TR,f,loc,(1.1 if v>=31.27 else 0,-2 if v>=31.27 else 0,4))
+        TR['semantic_contact_two_hands_active']=True
+for i,o in enumerate(BBOX):
+    ini=31.20+i*.08
+    for t0 in [1,frame(ini+.001)]:fade_at(o,t0,t0==1)
+    for dt,x,y,z in [(0,1.1+i*.31,1.7,12.6),(0.20,2.0+i*.69,1.2-i*.68,10.2),(.55,1.8+i*.95,-.4-i*.73,6.6),(.97,1.5+i*1.3,-2.2-i*.85,.62),(1.12,1.4+i*1.35,-2.55-i*.82,.52)]:
+        target(o,frame(ini+dt),(x,y,z),(48*dt,73*dt,51*i+134*dt))
+# S05: the missed banana rain / bench / missing-sister digression.
+shot(32.61,'05A Blue surface, bubbles conceal Karen',P,(-18,-15.1,3.72),(-14,-6.75,1.72),36,(34.56,(-19.3,-13.0,3.15),(-14.0,-6.72,1.09)))
+shot(34.62,'05B Karen climbs beyond coping',P,(-21.4,-11.0,5.54),(-13,-7.05,2.9),32)
+shot(35.23,'05C Strong father calmly eats on bench',P,(.2,-24.1,7.75),(-1.13,-10.98,4.17),34,(36.98,(.15,-23.55,7.65),(-1.14,-10.98,4.05)))
+shot(37.01,'05D Karen searches beside pond',P,(-8.65,-19.23,5.10),(-8.81,-9.40,3.12),38)
+shot(38.29,'05E Seat empty but Dad still chewing',P,(4.55,-22.1,6.8),(-1.74,-10.85,3.45),35)
+shot(38.96,'05F Vendor counter and tiny sister',P,(-6.4,-11.15,5.26),(.25,.17,2.77),36)
+for i,o in enumerate(BBOX):
+    if i!=0:
+        # these actual carried/resolved bananas remain on ground; only first creek-adjacent bananas bob.
+        target(o,frame(32.58+i*.04),(-13.0+1.63*i,-7.8+.57*i,.36),(3,-8,18*i))
+        target(o,frame(34.71),(-13.06+1.61*i,-7.83+.57*i,.37),(4,-4,18*i))
+for t  in (34.63,):fade_at(KAR,frame(t),False)
+for v,x,y,z,pt,pd,e in [(34.63,-13.3,-7.2,-1.28,-24,38,67),(34.89,-12.75,-7.55,-.82,-20,32,67),
+    (35.03,-11.93,-7.89,-.37,-14,32,67),(35.22,-10.81,-8.18,.19,-8,39,67),(35.38,-10.54,-8.36,0,2,42,67),
+    (37.01,-8.85,-9.38,0,-4,18,67),(37.35,-8.84,-9.36,0,-3,29,67),(37.79,-8.81,-9.36,0,-3,13,67),
+    (38.26,-8.81,-9.34,0,0,54,18),(39.94,-8.8,-9.33,0,1,55,18)]:
+    CPOSE(KAR,frame(v),P,(x,y),pd,pt,la=-28 if v<35.2 else -19,ra=-43 if v<35.2 else -22,fl=8,hy=-6,ex=e,up=z)
+for t in (35.18,):fade_at(bn,frame(t),False)
+for v,la,ra,a0,h0,x0 in [(35.16,-36,-45,7,12,.18),(35.36,-25,-78,8,6,.18),(35.59,-26,-109,7,14,.18),
+    (35.91,-25,-61,7,3,.17),(36.25,-26,-48,7,3,.18),(36.61,-25,-81,7,9,.20),(36.95,-25,-62,7,4,.18),
+    (37.97,-26,-52,7,6,.18),(38.31,-26,-62,7,6,.18),(38.55,-27,-58,7,4,.18),(38.89,-26,-57,7,5,.18)]:
+    f=frame(v);d(f,P,(x0,-10.99),-10,a0,left=la,right=ra,lroll=7,rroll=1,legs=(-78,-85),head=(h0,0,9),ex=24,ground=.19)
+    target(bn,f,hand(D,'Right')+V((.12,-.36,.12)),(3,-34,30))
+fade_at(bn,frame(38.91),True)
+for v,x,y,up,st,ra in [(35.15,-3.20,-11.45,1.24,(37,46),-12),(35.65,-3.20,-11.45,1.24,(37,46),-13),
+    (36.63,-3.20,-11.46,1.24,(36,45),-14),(37.96,-3.20,-11.45,1.24,(37,46),-24),
+    (38.30,-3.22,-11.46,1.24,(35,43),-21),(38.45,-3.65,-11.99,1.60,(22,-11),-33),(38.63,-4.02,-12.13,0,(12,-19),-34),
+    (38.92,-4.72,-12.6,0,(3,-9),-28)]:
+    CPOSE(SIS,frame(v),P,(x,y),-8,la=-13,ra=ra,hx=3,up=up,ll=st[0],rl=st[1],ex=52)
+fade_at(sgn,frame(35.1),True)
+fade_at(SELL,frame(38.94),False)
+B6=import_model(models['banana'],'Same visible purchase banana',None,1.03,'efc845')
+fade_at(B6,1,True);fade_at(B6,frame(38.95),False);fade_at(B6,frame(40.01),True)
+d(frame(39.92),P,(.18,-10.99),-10,7,left=-26,right=-57,legs=(-78,-85),head=(7,0,9),ex=24,ground=.19)
+for v,l0,l1,e in [(38.94,-22,-42,24),(39.13,-22,-69,24),(39.39,-19,-79,24),(39.54,-17,-50,24),(39.84,-22,-42,24),(40.04,-22,-39,24)]:
+    f=frame(v)
+    CPOSE(SELL,f,P,(.66,.55),-85,la=l0,ra=l1,hy=-6,hx=7,ex=e)
+    CPOSE(SIS,f,P,(-1.38,.30),87,la=-18,ra=-56 if v>39.11 else -28,hy=1,hx=-19,ex=128 if v>39.44 else 52)
+    ob=SELL if v<39.47 else SIS
+    target(B6,f,hand(ob,'Right')+V((.20,-.09,.10)),(0,-10 if v<39.47 else -55,7))
+fade_at(SIS,frame(40.04),True)
+fade_at(SELL,frame(40.04),True)
+
+# S06: repeat confrontation, cause then reaction, looming quiet ending.
+shot(40.04,'06A Karen swings back to bench',P,(-4.6,-21.0,7.8),(-4.8,-10.37,3.9),31,(40.95,(-4.4,-20.8,7.2),(-4.43,-10.5,3.9)))
+shot(40.97,'06B Eye-level reverse and failed taunt',P,(-2.43,-22.2,6.40),(-2.13,-10.9,4.37),33)
+shot(42.60,'06C Contact and inability to budge him',P,(-2.1,-19.8,6.46),(-1.94,-11.04,4.20),33)
+shot(43.58,'06D Contained shocked wrist reaction',P,(-3.57,-19.0,6.55),(-3.91,-11.31,3.3),45)
+shot(44.29,'06E Low reverse gives father scale',P,(-2.63,-19.1,3.1),(-.44,-10.69,5.05),32,(45.30,(-2.07,-19.0,3.4),(-.52,-10.7,5.58)))
+shot(45.33,'06F Actual shadow covers Karen',P,(-2.65,-23.3,9.45),(-2.30,-11.00,4.63),32)
+shot(46.84,'06G Redhead gives final deadpan',P,(-.33,-25.2,6.85),(-.32,-11.88,5.05),38,(48.57,(-.31,-24.83,6.75),(-.27,-11.88,5.08)))
+for v,x,y,yaw,l0,l1,f0,ex in [
+    (40.04,-7.32,-9.51,61,-18,-49,4,134),(40.36,-6.47,-10.22,61,-27,-40,8,18),(40.70,-5.73,-10.80,73,-28,-53,8,18),
+    (40.99,-5.06,-11.05,83,-31,-66,8,18),(41.24,-4.92,-11.20,84,-33,-62,8,18),(41.70,-4.79,-11.31,89,-36,-78,8,18),
+    (42.14,-4.66,-11.34,88,-36,-67,7,18),(42.60,-4.40,-11.35,89,-22,-42,8,18),(42.91,-4.16,-11.36,92,-24,-91,8,18),
+    (43.23,-3.97,-11.34,92,-22,-105,8,18),(43.41,-4.16,-11.34,89,-33,-88,9,102),(43.63,-4.40,-11.39,89,-21,-78,17,87),
+    (44.04,-4.48,-11.42,87,-36,-72,15,87),(44.37,-4.48,-11.42,88,-36,-73,13,102),
+    (44.70,-4.48,-11.43,86,-34,-72,11,102),(45.17,-4.47,-11.43,84,-35,-67,9,102),
+    (46.62,-4.47,-11.42,86,-37,-73,9,102),(47.02,-4.45,-11.43,87,-34,-69,11,102),(48.56,-4.48,-11.45,88,-35,-71,11,102),
+]:
+    CPOSE(KAR,frame(v),P,(x,y),yaw,la=l0,ra=l1,fl=f0,hy=-6,hx=11 if v<43.58 else -15,ex=(102 if ex==134 else ex),ll=7 if v<40.7 else 0,rl=-9 if v<40.7 else 0)
+punch=E('Story hand-contact cue')
+for t0 in (43.24,):
+    S.frame_set(frame(t0));pos(punch,frame(t0),hand(KAR,'Right'))
+for v,x,y,yw,pt,l0,l1,ld,rd,hx,em in [
+    (40.04,.18,-10.99,-10,7,-26,-59,-78,-85,7,24),(41.03,.16,-10.99,-16,7,-27,-70,-78,-85,7,24),
+    (41.49,.16,-10.99,-22,7,-25,-77,-78,-85,8,24),(42.57,.18,-10.99,-20,7,-24,-73,-78,-85,8,24),
+    (43.16,.18,-10.99,-22,7,-24,-73,-78,-85,8,24),(43.32,.18,-10.99,-22,7,-24,-73,-78,-85,8,24),
+    (43.58,.18,-10.99,-22,7,-24,-73,-78,-85,8,24),(44.23,.18,-10.99,-22,7,-24,-72,-78,-85,8,24),
+    (44.48,.19,-11.32,-22,10,-36,-64,-52,-58,2,24),(44.68,.19,-11.61,-23,9,-29,-59,-28,-32,-1,24),
+    (45.03,.18,-11.82,-24,5,-23,-36,-5,-10,12,24),(45.32,.18,-11.86,-24,0,-10,-22,-1,-3,18,24),
+    (45.72,.18,-11.86,-27,0,-7,-10,0,0,21,24),(46.68,.18,-11.86,-26,0,-9,-18,0,0,20,24),
+    (46.98,.18,-11.86,-19,1,-50,-59,0,0,14,24),(47.6,.18,-11.86,-16,1,-47,-58,0,0,17,5),
+    (48.57,.18,-11.86,-17,1,-47,-58,0,0,17,5)]:
+    d(frame(v),P,(x,y),yw,pt,left=l0,right=l1,lroll=8 if v<46.68 else 25,rroll=-12 if v<46.68 else -25,
+      legs=(ld,rd),head=(hx,2,-6),ex=em,ground=.14 if v<44.24 else 0)
+for v,x,y,l0,l1,h0,ex in [(32.57,-2.8,-2.42,-45,-59,12,102),(34.62,-2.8,-2.42,-28,-31,7,20),
+    (35.24,3.7,-10.2,-19,-26,4,24),(36.62,3.7,-10.2,-19,-23,3,24),(40.01,3.65,-10.41,-19,-23,3,24),
+    (42.60,2.94,-10.3,-21,-43,9,20),(43.32,2.98,-10.37,-36,-57,9,102),(44.28,2.95,-10.34,-14,-39,4,20),
+    (45.32,2.94,-10.68,-21,-37,3,24),(46.80,2.92,-10.72,-19,-42,6,24),(46.84,.53,-13.02,-35,-43,1,24),
+    (47.19,.50,-13.04,-30,-64,7,24),(47.61,.53,-13.04,-29,-38,5,24),(48.11,.53,-13.06,-27,-49,4,24),(48.57,.53,-13.06,-30,-34,4,24)]:
+    CPOSE(R,frame(v),P,(x,y),-8,la=l0,ra=l1,fl=8,hy=h0,ex=ex)
+# Tightly controlled nonspecific ending accent, without borrowing the inserted source footage.
+glow=ring('Final tiny focus pop',relative(P,(.50,-13.04,4.0)),.84,.037,'fff1bd')
+fade_at(glow,1,True);fade_at(glow,frame(48.29),False);fade_at(glow,frame(48.52),True)
+for v,z,q in [(48.30,4.22,.25),(48.40,4.28,1.31),(48.51,4.29,1.71)]:
+    pos(glow,frame(v),relative(P,(.49,-13.45,z)));glow.scale=(q,)*3;k(glow,frame(v),'scale')
+for v in (32.62,34.26):target(TR,frame(v),(1.42,.66,6.8),(0,0,4))
+target(TR,frame(35.22),(1.42,.66,0),(0,0,4))
+target(TR,frame(37.22),(3.54,1.41,0),(0,0,4))
+target(TR,frame(48.58),(3.54,1.41,0),(0,0,4))
+for ob in S.objects:
+    if ob.get('park_sun'):
+        for t0,energy in [(1,0),(frame(4.95),0),(frame(5.00),2.4)]:
+            ob.data.energy=energy;k(ob.data,t0,'energy')
+setlines(S.objects)
+# MISC must cut, not pass through unapproved intermediate faces while interpolation runs.
+for ob in ACTORS:
+    for fc in ob.animation_data.action.fcurves:
+        if fc.data_path=='["canonical_misc"]':
+            for q in fc.keyframe_points:q.interpolation='CONSTANT'
+S.frame_start=1;S.frame_end=1458;S.camera=SHOTS[0][2];S.frame_set(1)
+arg.output.parent.mkdir(parents=True,exist_ok=True)
+b.context.preferences.filepaths.save_version=0
+b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(arg.output.resolve()),compress=True)
+index={"asset":"EP01 Strength", "stage":arg.stage,"status":"AUTHORING_NOT_QA_APPROVED","metadata_only":True,
+       "blender":b.app.version_string,"output_frame_count":1458, "native_resolution":[1080,1920],"native_fps":"30/1",
+       "source_timing_public_safe":{"fps":"60/1","picture_seconds":"243/5","native_source_frames":2916,
+                                     "mapping":"ordinal out n → source presentation ordinal 2n"},
+       "shot_cameras":[{"native_frame":f,"camera":name,"set":g.name} for f,name,o,g in SHOTS],
+       "literal_actor_roles":[o['family_actor_id'] for o in ACTORS],
+       "technical_gates_unclaimed":["actual evaluated physical review", "current GitHub provider lease", "independent stage QA"],
+       "cast_source_references":{"lead":"TCH-REDHEAD canonical replacement","father":"unchanged native Tank rig; temporary weak arm shape as explicit story beat"},
+       "never_upload_raw_native_or_original":True}
+arg.output.with_suffix('.index.json').write_text(json.dumps(index,indent=2)+'\n')
+print('Native authoring only:', len(SHOTS),'different camera beats;',len(list(S.objects)),'objects;',arg.output)

@@ -1,0 +1,124 @@
+"""Build the exact family Dad/Redhead and three deliberately distinct R6 cast assets."""
+from strength_core import *
+import numpy as np
+def Dad(path):
+    assert b.data.objects.get('DAD | R6') is None
+    with b.data.libraries.load(str(path),link=False) as (src,out):
+        out.objects=src.objects
+    for o in out.objects:
+        if o is not None and o.name not in S.objects:S.collection.objects.link(o)
+    r=b.data.objects['DAD | R6']
+    assert r.type=='ARMATURE' and r.get('family_actor_id')=='DadTank'
+    assert all(q.scale==(1.,1.,1.) or all(abs(f-1)<1e-5 for f in q.scale) for q in r.pose.bones)
+    return r
+def support(src,n,clothes,skin,hair,sc,fit):
+    # The previously approved Slipper brother and the C6 Lead were visually rejected
+    # for this source. Use the exact six native control topology as a generic R6
+    # template, but create a new, stable role with its own hairstyle/wardrobe.
+    def clone(o,parent=None):
+        if o.name=='Redhead hair':return None
+        q=o.copy();q.animation_data_clear()
+        if o.type=='MESH':q.data=o.data.copy()
+        q.name=(n+o.name[len('Redhead'):]) if o.name.startswith('Redhead') else n+' native face locator'
+        S.collection.objects.link(q);q.parent=parent
+        for prop in list(q.keys()):del q[prop]
+        for c in o.children:clone(c,q)
+        return q
+    r=clone(src);r.location=(0,0,3*sc);r.scale=(sc,)*3
+    r['family_actor_id']=n;r['character_asset_type']='new distinct source-led supporting character; native R6 topology'
+    for part,k in [('Torso',clothes[0]),('Right Arm',clothes[1]),('Left Arm',clothes[1]),('Right Leg',clothes[2]),('Left Leg',clothes[2])]:
+        o=b.data.objects[n+' | '+part];o.data.materials.clear();o.data.materials.append(mat(k))
+    hd=b.data.objects[n+' | Head']
+    skinm=mat(skin).copy()
+    skinm.name=n+" neutral canonical MISC and skin"
+    srcm=b.data.objects['Redhead | Head'].active_material
+    tex0=next(y for y in srcm.node_tree.nodes if y.type=='TEX_IMAGE')
+    tx=skinm.node_tree.nodes.new('ShaderNodeTexImage');tx.name='Original MISC state';tx.image=tex0.image
+    skinm.node_tree.links.new(tx.outputs['Color'],skinm.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    hd.data.materials.clear();hd.data.materials.append(skinm)
+    # Accessories authored once as stable R6 head children. The three hairstyles have
+    # different silhouette, parting, length and offsets, not a recolored protagonist.
+    p=hd
+    if fit=='slick':
+        ell(n+' compact crown',(0,.065,.45),(.605,.545,.32),hair,p,20,9)
+        for i in range(5):
+            ob=ell(n+' swept ridge '+str(i),(-.38+i*.15,-.22,.58+i*.013),(.28,.38,.14),('1d1920' if i%2 else hair),p,16,7)
+            ob.rotation_euler.z=-.37+i*.05
+        ell(n+' tidy sideburn',(-.51,-.02,.27),(.10,.27,.20),hair,p,14,7)
+        shirt=b.data.objects[n+' | Torso']
+        for i,w in enumerate(("don't","make","me mad")):
+            text(n+' own shirt letters '+str(i),w,(0,-.509,.55-i*.32),.29,'dfdbc6',shirt)
+        text(n+' angry shirt accent','!',(.31,-.514,-.43),.19,'d35b58',shirt)
+    elif fit=='baby':
+        ell(n+' short pearl crown',(0,.045,.45),(.62,.545,.32),hair,p,20,9)
+        for i in range(7):
+            q=ell(n+' tiny fringe tuft '+str(i),(-.45+.14*i,-.36,.45+.08*cos(i)),(.19,.28,.17),'f6f0eb' if i%2 else 'dddbe4',p,14,7)
+            q.rotation_euler.y=.25*i-.55
+        for i,w in enumerate(('LITTLE','SIS')):
+            text(n+' stable baby shirt line '+str(i),w,(0,-.509,.25-i*.34),.36,'efeee7',b.data.objects[n+' | Torso'])
+    elif fit=='bob':
+        ell(n+' honey bob crown',(0,.05,.45),(.64,.54,.28),hair,p,18,8)
+        for s in (-1,1):
+            for i in range(3):
+                q=ell(n+' asymmetric bob lock '+str(s)+' '+str(i),(s*(.36+i*.064),-.19+i*.21,.08-.08*i),(.24,.30,.59),'d8b76b' if i%2 else hair,p,16,8)
+                q.rotation_euler.y=s*.17
+        ell(n+' rear bob length',(0,.37,-.08),(.56,.32,.53),hair,p,18,8)
+    elif fit=='short':
+        ell(n+' neutral short back',(0,.10,.44),(.57,.51,.27),hair,p,18,8)
+    elif fit=='cap':
+        ell(n+' merchant caps crown',(0,.04,.48),(.59,.55,.28),hair,p,18,8)
+        ell(n+' blue billed cap',(.01,-.43,.41),(.55,.39,.066),'6899b2',p,16,7)
+    return r,hd
+
+def compose_face(mid,skin,misc):
+    p=misc/('texture.%04d.png'%mid);assert p.is_file(),p
+    t=b.data.images.load(str(p),check_existing=False);t.scale(384,384)
+    px=np.empty(384*384*4,np.float32);t.pixels.foreach_get(px);b.data.images.remove(t)
+    rgba=px.reshape(-1,4);alpha=rgba[:,3:4].copy()
+    rgba[:,:3]=rgba[:,:3]*alpha+np.asarray(skin,np.float32)*(1-alpha);rgba[:,3]=1
+    im=b.data.images.new('Actual canonical Misc '+str(mid),384,384,alpha=True,float_buffer=True)
+    im.pixels.foreach_set(rgba.ravel());im.update();im.pack();im['canonical_misc']=mid
+    return im
+def expressions(r,head,ids,skin,misc,preserve_first=False):
+    t=head.active_material.node_tree; nodes=t.nodes; link=t.links.new
+    t0=next(x for x in nodes if x.type=='TEX_IMAGE' and x.image)
+    base=ids[0]
+    if not preserve_first:t0.image=compose_face(base,skin,misc)
+    targets=[a.to_socket for a in t.links if a.from_node==t0 and a.from_socket==t0.outputs['Color']]
+    assert targets
+    r['canonical_misc']=base
+    node=t0
+    for mid in ids[1:]:
+        tx=nodes.new('ShaderNodeTexImage')
+        tx.image=compose_face(mid,skin,misc)
+        tx.name='Authorized canonical MISC '+str(mid)
+        m=nodes.new('ShaderNodeMixRGB');m.name='Exact integer face transition '+str(mid)
+        link(node.outputs[0],m.inputs[1]);link(tx.outputs['Color'],m.inputs[2])
+        fc=m.inputs[0].driver_add('default_value');d=fc.driver
+        d.type='SCRIPTED';d.expression='floor(slot+0.5)=='+str(mid)
+        var=d.variables.new();var.name='slot';var.type='SINGLE_PROP';tar=var.targets[0]
+        tar.id=r;tar.data_path='["canonical_misc"]'
+        node=m
+    for to in targets:link(node.outputs[0],to)
+def face(r,f,v):
+    r['canonical_misc']=v;k(r,f,'["canonical_misc"]')
+def native_weak_shape(D):
+    """Actual story-dependent weak body contour, not shrinking pose/bones/rig."""
+    b.context.view_layer.update()
+    weak=[]
+    for side in ('Left','Right'):
+        o=b.data.objects[side+' Arm | sculpt']
+        key=o.shape_key_add(name='Canonical muscular basis',from_mix=False)
+        state=o.shape_key_add(name='Weak contour before banana',from_mix=False)
+        W=o.matrix_world.copy();inv=W.inverted()
+        p=D.matrix_world@D.pose.bones[side+' Arm'].head
+        for i,v in enumerate(key.data):
+            n=W@v.co
+            # Keep shoulder joint and hand attachment intact; change local silhouette
+            # around the arm axis, smooth strength blend restores original native mesh.
+            z=(p.z-n.z)/3.25; s=.70+.23*(abs(min(1,max(0,z))-.5)*2)**2
+            n.x=p.x+(n.x-p.x)*s;n.y=p.y+(n.y-p.y)*s
+            state.data[i].co=inv@n
+        state.value=1
+        weak.append(state)
+    return weak
