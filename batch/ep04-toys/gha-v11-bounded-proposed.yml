@@ -60,7 +60,7 @@ jobs:
           version="$("$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | sed -n '1p')"
           test "$version" = 'Blender 4.3.2'
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
-      - name: Reconstruct exact approved cast and R22 source-proved film axis and R21 exact expression intent, R20 active face path and R19 grounded opening with same-run motion and neutral donor evidence; no images
+      - name: Reconstruct exact approved cast and R23 source-motivated closure, face visibility, toy pose and grounded motion; no images
         run: |
           set -euo pipefail
           bash "$EP/gh_workflow_steps.sh" assemble

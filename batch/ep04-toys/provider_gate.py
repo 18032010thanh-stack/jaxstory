@@ -50,6 +50,7 @@ def gate_expected(e,job,provider_read,d):
          'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native-evidence.json'),
          'same_run_neutral_snapshot_sha256':sha(job/'donor.json'),'same_run_visibility_sha256':sha(job/'provider-candidate-visibility.json'),
          'same_run_opening_motion_sha256':sha(job/'opening-motion-numeric.json'),
+         'same_run_opening_visual_logic_sha256':sha(job/'opening-visual-logic.json'),
          'current_actual_face_witness_sha256':sha(job/'live-face-witness.json'), 'neutral_actual_face_witness_sha256':sha(job/'neutral-face-witness.json'),
          'authorized_output_ordinals':[16,143]}
 

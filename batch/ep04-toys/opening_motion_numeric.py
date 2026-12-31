@@ -111,7 +111,7 @@ def architecture():
  O=b.data.objects;S=b.context.scene
  actors=[O[k] for k in ('DAD | R6','Redhead','BabySister','P01 unique carry-size fire engine')]
  parts=[o for root in actors for o in root.children_recursive if o.type=='MESH']
- walls=[o for o in S.objects if o.type=='MESH' and o.name.startswith(('Entry west wall','Entry east wall','Entry seam header','Door clear stained casing','Door real thickness','Door stained lintel','Entry hall inner panel','Entry hall outer panel'))]
+ walls=[o for o in S.objects if o.type=='MESH' and o.name.startswith(('Entry west wall','Entry east wall','Entry seam header','Door clear stained casing','Door real thickness','Door stained lintel','Entry hall inner panel','Entry hall outer panel','R23 Entry ','R23 Lounge ','R23 Hall '))]
  def world_bounds(o):
   pts=[o.matrix_world@V(q) for q in o.bound_box]
   return [(min(q[k] for q in pts),max(q[k] for q in pts)) for k in range(3)]

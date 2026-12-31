@@ -11,7 +11,7 @@ roles={
  '01B':('DAD | R6','P01 unique carry-size fire engine'),
  '01C':('DAD | R6','Redhead','BabySister','First claim sign','P01 unique carry-size fire engine'),
  '01D':('DAD | R6','BabySister','P01 unique carry-size fire engine'),
- '01E':('DAD | R6','P01 unique carry-size fire engine','First gate sign'),
+ '01E':('DAD | R6','Redhead','BabySister','P01 unique carry-size fire engine','First gate sign'),
  '01F':('DAD | R6','Redhead','P01 unique carry-size fire engine'),
  '02A':('DAD | R6','BabySister','Redhead','Second claim sign','P02 red and honey wooden engine'),
  '02B':('DAD | R6','P02 red and honey wooden engine'),

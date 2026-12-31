@@ -637,6 +637,10 @@ if hp:=os.getenv('TOYS_TANK_PLANT_SOLVER'):
  corrected=new.attach()
  OUT.with_suffix('.opening_choreography.json').write_text(json.dumps(corrected,indent=2)+'\n')
  S['physical_candidate']='R19 original-equivalent native actor basis and local physical repair; independent current provider review required'
+ sp=importlib.util.spec_from_file_location('ep04_r23_opening',Path(__file__).resolve().with_name('r23_opening.py'))
+ new=importlib.util.module_from_spec(sp);sp.loader.exec_module(new)
+ visual_fix=new.apply(globals())
+ OUT.with_suffix('.r23_opening_authoring.json').write_text(json.dumps(visual_fix,indent=2)+'\n')
 S.frame_set(1);b.context.view_layer.update()
 b.context.preferences.filepaths.save_version=0
 b.ops.file.pack_all()
