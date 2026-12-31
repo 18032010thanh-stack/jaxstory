@@ -1,0 +1,100 @@
+name: Dad R14 source-matched V1 S01 art-motion review
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['episodes/dad-strength-20261231/r14/S01-review-gate.json']
+permissions:
+  contents: read
+jobs:
+  native-motion:
+    if: github.event.repository.full_name == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        # Only documented original source camera cuts. No interpolation or duplicate scene render.
+        include:
+          - {first: 0, last: 49}
+          - {first: 50, last: 105}
+          - {first: 106, last: 167}
+          - {first: 168, last: 235}
+          - {first: 236, last: 296}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+          path: donor-code
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: episodes/dad-strength-20261231/r14
+          persist-credentials: false
+          path: episode-art
+      - name: Compile permitted original native inputs and apply isolated art/pose recipe
+        env:
+          DAD_VER: V1
+          DAD_START: '0'
+          DAD_END: '296'
+          DAD_PERCENT: '20'
+          DAD_SAMPLES: '2'
+          DAD_DENOISE: '1'
+          DAD_LOSSLESS: '0'
+        run: |
+          set -euo pipefail
+          test "$(git -C donor-code rev-parse HEAD)" = cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sha=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ready=0
+          for mirror in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+            if curl -fsSL --retry 1 --connect-timeout 15 --max-time 240 "$mirror/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/art-blender.xz" && echo "$sha  $RUNNER_TEMP/art-blender.xz" | sha256sum -c - ; then ready=1; break; fi
+          done
+          test "$ready" = 1
+          tar -xf "$RUNNER_TEMP/art-blender.xz" -C "$RUNNER_TEMP"
+          python3 - <<'PY'
+          from pathlib import Path
+          d=Path('donor-code/episodes/dad-strength-20261231');original=(d/'run.sh').read_text();l=original.splitlines(True);hits=[i for i,line in enumerate(l) if line.startswith('"$B" --disable-autoexec -b ') and '"$SRC/render.py" 2>&1 | tee picture.log' in line];assert len(hits)==1
+          (d/'materialize-native-only.sh').write_text(''.join(l[:hits[0]])+'\necho Complete pinned original native input only\n')
+          PY
+          bash donor-code/episodes/dad-strength-20261231/materialize-native-only.sh
+          export DAD_ART_ROOT="$RUNNER_TEMP/isolated-r14"; mkdir -p "$DAD_ART_ROOT/native" "$DAD_ART_ROOT/qa" "$DAD_ART_ROOT/out"
+          export DAD_ART_CUTS="$GITHUB_WORKSPACE/donor-code/episodes/dad-strength-20261231/cuts.json"
+          AR="$GITHUB_WORKSPACE/episode-art/episodes/dad-strength-20261231/r14"
+          B="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          cp "$RUNNER_TEMP/dad-project/dad_strength/out/DAD_STRENGTH_V1.blend" "$DAD_ART_ROOT/native/V1.blend"
+          for pair in "V1:r14_art_base:ART_R14" "V1_ART_R14:r14b_lean_block:ART_R14B" "V1_ART_R14B:r14c_source_profile:ART_R14C" "V1_ART_R14C:r14d_contact_surface:ART_R14D" "V1_ART_R14D:r14e_exact_grip:ART_R14E" "V1_ART_R14E:r14f_s01_source_shots:ART_R14F"; do
+            IFS=: read -r src prog next <<< "$pair"
+            "$B" --disable-autoexec -b "$DAD_ART_ROOT/native/$src.blend" -t 3 --python-exit-code 1 -P "$AR/$prog.py" > "$RUNNER_TEMP/$prog.log" 2>&1 || { tail -16 "$RUNNER_TEMP/$prog.log"; exit 1; }
+            test -s "$DAD_ART_ROOT/native/V1_$next.blend"
+          done
+          echo "Exact S01 art recipe finished. Private/native files never uploaded."
+          test "$(find "$DAD_ART_ROOT/native" -name V1_ART_R14F.blend |wc -l)" = 1
+      - name: Render each actual picture in one complete original camera view
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          DAD_R14_DENOISE: '1'
+          DAD_R14_SAMPLES: '2'
+          DAD_R14_PERCENT: '20'
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/isolated-r14"
+          B="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          export DAD_R14_OUTPUT="$ROOT/out/scene"; export DAD_R14_FRAMES="$(seq -s , "$FIRST" "$LAST")"
+          "$B" --disable-autoexec -b "$ROOT/native/V1_ART_R14F.blend" -t 3 --python-exit-code 1 -P episode-art/episodes/dad-strength-20261231/r14/render_art_r14.py > "$RUNNER_TEMP/r14-actual.log" 2>&1 || { tail -15 "$RUNNER_TEMP/r14-actual.log"; exit 1; }
+          grep '^ART-FRAME' "$RUNNER_TEMP/r14-actual.log" | tail -2
+          count=$((LAST-FIRST+1)); mkdir -p "$RUNNER_TEMP/r14-public-proof"
+          ffmpeg -hide_banner -loglevel error -y -framerate 60 -start_number "$FIRST" -i "$DAD_R14_OUTPUT/%05d.png" -frames:v "$count" -c:v libx264 -threads 3 -preset fast -crf 16 -pix_fmt yuv420p -an -movflags +faststart "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4")" = "$count"
+          cp "$DAD_R14_OUTPUT/render.jsonl" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14E_S01_physical-grip.json" "$RUNNER_TEMP/r14-public-proof/"
+          sha256sum "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4" | cut -d' ' -f1 > "$RUNNER_TEMP/r14-public-proof/picture-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-R14F-V1-S01-${{ matrix.first }}-${{ matrix.last }}-art-motion
+          path: ${{ runner.temp }}/r14-public-proof/
+          if-no-files-found: error
+          retention-days: 4
+          compression-level: 0
