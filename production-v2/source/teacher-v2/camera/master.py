@@ -17,7 +17,7 @@ extra={398:50,574:55,1102:38,1516:47,1620:52,2344:58}
 clock=[(f,k) for f in range(0,2359,2) for k in range(extra.get(f,0)+1)]
 # Levels index actual camera cuts. No per-frame auto gain.
 def exposure(i):
- for stop,amount in [(31,13),(55,14),(120,28),(250,11),(306,10),(353,16),(394,24),(441,18),(477,27),(496,17),(589,15),(695,0),(765,15),(821,13),(949,10),(970,13),(995,14),(1063,26),(1083,20),(1242,15),(1272,26),(1293,17),(1319,10),(1347,14),(1385,11),(1473,13),(1480,0)]:
+ for stop,amount in [(31,15),(55,14),(120,28),(250,11),(306,10),(353,16),(394,24),(441,18),(477,27),(496,17),(589,15),(695,0),(765,15),(821,13),(949,10),(970,16),(995,17),(1063,30),(1083,22),(1242,15),(1272,26),(1293,17),(1319,10),(1347,14),(1385,11),(1473,13),(1480,0)]:
   if i<stop:return amount
  raise ValueError(i)
 def graded(frame,i):
@@ -27,14 +27,24 @@ def graded(frame,i):
   x=np.arange(256,dtype=np.float32)/255
   return cv.LUT(frame,np.uint8(np.rint(255*x+amount*6.75*x*(1-x)**2).clip(0,255)))
  return light(frame,amount)
+def parts(n):
+ return [1,12,13,14] if n==1 else [n]
 def verify_receipts():
  m={}
  for n in range(1,12):
-  rows=list(map(json.loads,(base/f'scene-{n}.jsonl').read_text().splitlines()))
+  rows=[];proof=[];art=[]
+  for task in parts(n):
+   rows.extend(map(json.loads,(base/f'scene-{task}.jsonl').read_text().splitlines()))
+   proof.extend(json.loads((base/f'{task:02}.json').read_text()))
+   art.extend(map(json.loads,(base/f'look-{task}.jsonl').read_text().splitlines()))
+  changed={obj for report in art for obj,mat in report['changed']}
+  assert not any(o.startswith('Lead ') or ' | Head' in o or o.startswith('Wearable ') for o in changed)
+  if n in (1,2,3,4,5,7,8,9,10,11):assert 'Davis | Torso' in changed,(n,changed)
+  if n in (1,2,5,8):assert any(o.startswith('Mic pack rectangular') for o in changed),(n,changed)
+  if n==1:assert any(o.startswith('Book hard cover') for o in changed),changed
   r={x['output']:x for x in rows}
   expected=list(range(bounds[n-1],bounds[n]))
   assert sorted(r)==expected and len(r)==len(rows),n
-  proof=json.loads((base/f'{n:02}.json').read_text())
   assert len(proof)==len(r)
   for i,a in zip(expected,proof):
    h=r[i];f,k=clock[i]
@@ -44,7 +54,7 @@ def verify_receipts():
    assert abs(h['pts']-i/30)<1e-6
    if f in (36,38,1190,1192):
     assert int(h['misc_images']['Lead | Head'].split('Misc ')[-1].split('.')[0])=={36:32,38:133,1190:16,1192:19}[f]
-  m[n]=dict(frames=len(r),source='approved' if n in [1,5,8] else 'new',camera_count=len({tuple(row['camera']) for row in rows}))
+  m[n]=dict(frames=len(r),camera='approved' if n in [1,5,8] else 'new',changed=sorted(changed),camera_count=len({tuple(row['camera']) for row in rows}))
  return m
 def probe(p):
  return json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
@@ -58,13 +68,13 @@ def audio_sha(p,a):
 def banner(n,hold):
  im=Image.new('RGB',(1920,90),'#10151e');draw=ImageDraw.Draw(im)
  font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
- for x,title,label,color in [(20,'GỐC','TẠM DỪNG' if hold else '','#F5C469'),(654,'V2 TRƯỚC','GÓC CŨ','#B5C4EF'),(1288,'V2 MỚI',f'CẢNH {n:02}','#71E4C7')]:
+ for x,title,label,color in [(20,'GỐC','TẠM DỪNG' if hold else '','#F5C469'),(654,'V2 TRƯỚC','GÓC CŨ','#B5C4EF'),(1288,'V2 • BLAZER',f'CẢNH {n:02}','#71E4C7')]:
   draw.rounded_rectangle((x,24,x+7,65),3,fill=color)
   draw.text((x+25,44),title,fill='white',anchor='lm',font=ImageFont.truetype(font,35))
   draw.text((x+602,46),label,fill=color,anchor='rm',font=ImageFont.truetype(font,22))
  return np.asarray(im)[:,:,::-1]
 stats=verify_receipts()
-size,name,crf={'master':((1080,1920),'TEACHER-V2-Full',16),'compare':((1920,1200),'TEACHER-V2-Compare',17),'mute':((360,640),'TEACHER-V2-Mute',17)}[kind]
+size,name,crf={'master':((1080,1920),'TEACHER-V2-Blazer-Full',16),'compare':((1920,1200),'TEACHER-V2-Blazer-Compare',17),'mute':((360,640),'TEACHER-V2-Blazer-Mute',17)}[kind]
 w,h=size
 final=out/(name+'.mp4')
 if kind!='mute':
@@ -76,8 +86,10 @@ targets=[0,19,58,90,108,390,612,1003,1020,1056]
 checks={};sheet={};contact=[]
 for n in range(1,12):
  tag='mute' if kind=='mute' else 'AV'
- V=cap(base/f'{n:02}-{tag}.mp4')
+ ids=iter(parts(n));V=cap(base/f'{next(ids):02}-{tag}.mp4')
  for i in range(bounds[n-1],bounds[n]):
+  if n==1 and i in (55,77,99):
+   assert not V.grab();V.release();V=cap(base/f'{next(ids):02}-{tag}.mp4')
   ok,before=V.read();assert ok
   img=graded(before,i)
   if kind=='compare':
@@ -123,6 +135,7 @@ for i in range(1480):
   if i in sheet:
    checks[i]['decoded']=score(frame)
    sheet[i].append(cv.resize(frame,(207,368),interpolation=cv.INTER_AREA))
+  if i in (0,19,32,170,390,994,1020):cv.imwrite(str(out/(f'Frame-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
   if i in cuts:contact.append(cv.resize(frame,(144,256),interpolation=cv.INTER_AREA))
 assert not reader.grab() and min(contrast)>2
 reader.release()

@@ -1,0 +1,58 @@
+name: TEACHER • costume preview
+on:
+  push:
+    branches: [studio/teacher-v2-full-camera]
+    paths: ['production-v2/source/teacher-v2/camera/SWATCH']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - run: pip install -q opencv-python-headless numpy
+      - id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(head -1 production-v2/source/teacher-v2/camera/SWATCH)
+          [[ "$id" =~ ^[0-9]+$ ]]
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          for i in {1..55}; do
+            count=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts --jq '[.artifacts[]|select(.name=="scene-1")]|length')
+            if (( count>0 )); then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.wait.outputs.id }}
+          name: scene-1
+          path: sample
+      - run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'production-v2/source/teacher-v2/camera')
+          from light import *
+          V=cv.VideoCapture('sample/01-AV.mp4')
+          shots=[]
+          for i in range(55):
+           ok,img=V.read();assert ok
+           if i in (0,19,38):
+            x=np.arange(256,dtype=np.float32)/255
+            p=cv.LUT(img,np.uint8(np.rint(255*x+15*6.75*x*(1-x)**2).clip(0,255))) if i<31 else light(img,14)
+            shots.append(cv.resize(p,(288,512),interpolation=cv.INTER_AREA))
+          cv.imwrite('look.jpg',np.hstack(shots),[cv.IMWRITE_JPEG_QUALITY,96])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look
+          path: |
+            look.jpg
+            sample/look-1.jsonl
