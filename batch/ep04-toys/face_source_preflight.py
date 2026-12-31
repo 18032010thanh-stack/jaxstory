@@ -19,7 +19,7 @@ for actor,steps in plan['actors'].items():
   x=facedir/('texture.%04d.png'%mid)
   assert x.is_file(),(actor,mid)
   face_inputs[mid]=hashlib.sha256(x.read_bytes()).hexdigest()
-checked=[1] if case=='neutral' else range(1,(219 if case=='opening' else 1200)+1)
+checked=[1] if case=='neutral' else range(1,(220 if case=='opening' else 1200)+1)
 cache={}
 last_states={}
 actual_anchors={}

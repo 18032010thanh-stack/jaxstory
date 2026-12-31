@@ -11,7 +11,7 @@ if mode=='bind':
  s['dependencies']=sorted(set(s['dependencies']+z+['rebased-deps.json','rebased-donor-deps.json','donor.native.blend','donor-inventory.json']))
 elif mode=='donor':
  p.replace(D/'scene-spec.actual.json')
- s.update(native_blend='donor.native.blend',inventory='donor-inventory.json', output_ordinals=[0,0])
+ s.update(native_blend='donor.native.blend',inventory='donor-inventory.json', output_ordinals=[0,0],resolution=[1080,1920])
  s['dependencies']=sorted(set(z))
 else:raise ValueError(mode)
 p.write_text(json.dumps(s,indent=2)+'\n')

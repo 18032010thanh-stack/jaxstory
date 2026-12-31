@@ -6,7 +6,7 @@ s=b.context.scene
 markers=sorted(s.timeline_markers,key=lambda k:k.frame)
 cuts=[(m.name,m.frame-1) for m in markers if m.name[:2]=='01']
 assert len(cuts)==6,cuts
-R=219
+R=220
 reasons=[
  ('scene_start','exterior',2,'The small child foreground and actual open passage define who the adult enters for.','Near rear-facing child and sill; physical father; visible jamb, porch, grass, paved walk and distinct neighborhood behind.'),
  ('reveal','closeup',0,'Reveal the specific small red vehicle in the adult’s two hands; keep him and toy scale readable.','Actual truck side and native grips; exterior beyond physical jamb and sill.'),
@@ -33,8 +33,8 @@ for i,((n,L),(reason,depth,minimum,basis,layers)) in enumerate(zip(cuts,reasons,
    'motion_expected':True,'continuous_path_limits':{'max_step_world':.18,'max_turn_degrees':2.75,'basis':'Moderate dolly in the opened native camera, enough to reveal the physical action without blocking readable holds. Maximum per true 30 FPS frame.'},
    'depth_context':depth,'minimum_distinct_art_hits':minimum,'depth_reason':basis,'depth_layers':layers,
    'view_reuse_reason':('Preserve the near-frontal established toy/corridor axis as an intentional visual rhyme with 01C: '
-                        'source ordinals 88–178 show Dad proudly holding the board upright; source 342–436 enter almost the same frontal relation but he is now '
-                        'belly-down pushing the same toy. The distinct low camera steps back and down so toy, grounded Dad and runner read together; '
+                        'source ordinals 88–178 show Dad proudly holding the board upright; source 342–438 enter almost the same frontal relation but he is now '
+                        'belly-down pushing the same toy. The distinct low camera allows the grounded Dad and signed same toy to visibly come down the runner together; '
                         'not repeated framing or the same camera preset.' if n.startswith('01F') else ''),
    'set_reuse_reason':('The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. '
                        'The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations.' if i>=2 else '')})

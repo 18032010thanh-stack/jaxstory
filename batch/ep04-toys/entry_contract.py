@@ -12,7 +12,7 @@ def ref(x):
 def out(x,d):(D/x).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
 native,donor,clock,story,props=map(read,('native-evidence.json','donor.json','source-clock.json','source-beats.json','prop_sources.json'))
 assert native['method']==donor['method']=='actual-loaded-blender-style-v1'
-assert native['frame_range']==[0,218]
+assert native['frame_range']==[0,219]
 assert set(native['actor_identities'])==set(donor['actor_identities'])
 diff={a:[k for k,v in h.items() if donor['actor_identities'][a][k]!=v] for a,h in native['actor_identities'].items()}
 if any(diff.values()):raise SystemExit('Protected cast donor evidence differs: '+str(diff))

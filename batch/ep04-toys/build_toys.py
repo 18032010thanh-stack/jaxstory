@@ -641,10 +641,14 @@ if hp:=os.getenv('TOYS_TANK_PLANT_SOLVER'):
  new=importlib.util.module_from_spec(sp);sp.loader.exec_module(new)
  visual_fix=new.apply(globals())
  OUT.with_suffix('.r23_opening_authoring.json').write_text(json.dumps(visual_fix,indent=2)+'\n')
- for name in ('r24_tight_light','r24_palm_custody'):
+ for name in ('r24_tight_light','r24_palm_custody','r26_prone_motion'):
   sp=importlib.util.spec_from_file_location(name,Path(__file__).resolve().with_name(name+'.py'))
   mod=importlib.util.module_from_spec(sp);sp.loader.exec_module(mod)
   mod.apply()
+ sp=importlib.util.spec_from_file_location('ep04_r26_threshold_walk',Path(__file__).resolve().with_name('r26_threshold_walk.py'))
+ rr=importlib.util.module_from_spec(sp);sp.loader.exec_module(rr)
+ gait=rr.apply(hp)
+ OUT.with_suffix('.native_threshold_swing_authoring.json').write_text(json.dumps(gait,indent=2)+'\n')
 
 S.frame_set(1);b.context.view_layer.update()
 b.context.preferences.filepaths.save_version=0

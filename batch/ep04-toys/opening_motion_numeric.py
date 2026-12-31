@@ -29,7 +29,7 @@ def active_pairs():
     if not o.hide_render:r[x.name]=(group,o,box(o))
   return r
  events=collections.defaultdict(list)
- for f in range(1,220):
+ for f in range(1,221):
   S.frame_set(f);e=b.context.evaluated_depsgraph_get()
   p=pose(actors,e);q=pose(props,e);T={}
   for a,(g,o,B) in p.items():
@@ -43,7 +43,7 @@ def active_pairs():
  for (role,x,prop,y),vals in sorted(events.items()):
   f=[u for u,n in vals];m=max(n for _,n in vals)
   doc.append({'actor_group':role,'actor_mesh':x,'prop_group':prop,'prop_mesh':y,'start':min(f),'end':max(f),'n':len(f),'max_pairs':m,'all':vals})
- return {"frames":219,"rows":doc}
+ return {"frames":220,"rows":doc}
 
 def actual_metrics():
  O=b.data.objects;S=b.context.scene
@@ -121,7 +121,7 @@ def architecture():
   try:return BVHTree.FromPolygons([o.matrix_world@v.co for v in m.vertices],[tuple(q.vertices) for q in m.polygons])
   finally:o.to_mesh_clear()
  rows=[];total=0
- for f in range(1,220):
+ for f in range(1,221):
   S.frame_set(f);d=b.context.evaluated_depsgraph_get()
   frame_parts=[(o.name,e,world_bounds(e)) for o in walls for e in [o.evaluated_get(d)] if not e.hide_render]
   for obj in parts:
@@ -133,7 +133,7 @@ def architecture():
    for n,t in candidates:
     count=len(source.overlap(tree(t))); 
     if count:rows.append([f,obj.name,n,count])
- return {"frames":219,"evaluated_pairs":total,"hits":rows}
+ return {"frames":220,"evaluated_pairs":total,"hits":rows}
 
 def prone_support():
  O=b.data.objects;S=b.context.scene
@@ -155,7 +155,7 @@ def main():
  root=Path(sys.argv[sys.argv.index("--")+1]).resolve()
  native=Path(b.data.filepath).resolve()
  spec=json.loads((root/"spec.json").read_text())
- assert native==(root/spec["native_blend"]).resolve() and spec["output_ordinals"]==[0,218]
+ assert native==(root/spec["native_blend"]).resolve() and spec["output_ordinals"]==[0,219]
  doc={"schema":1, "method":"actual-reopened-episode-native-contact-projection-supplement",
       "native_sha256":hashlib.sha256(native.read_bytes()).hexdigest(),
       "official_output_ordinals":spec["output_ordinals"],

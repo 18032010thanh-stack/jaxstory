@@ -21,6 +21,7 @@ case "${1:?phase}" in
     install -D -m 600 "$repo/batch/language-policy-approval.json" "$JOB/language-policy-approval.json"
     cp "$here/source-beats.json" "$JOB/source-beats.json"; cp "$here/prop_sources.json" "$JOB/prop_sources.json"
     cp "$here/stage-spec-template.json" "$JOB/spec.json"
+    install -D -m 600 "$here/source-motion-map.md" "$JOB/source-motion-map.md"
     install -D -m 600 "$here/face-expression-plan.json" "$JOB/face-expression-plan.json"
     blender -b "$NATIVE_DIR/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/slice_opening.py" -- "$JOB/opening-slice.blend"
     blender -b "$JOB/opening-slice.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/native.blend" "$JOB/rebased-deps.json"
@@ -42,6 +43,9 @@ case "${1:?phase}" in
   collect)
     : "${JOB:?Job scope and complete spec required}"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/opening_motion_numeric.py" -- "$JOB"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/opening_whole_motion_numeric.py" -- "$JOB/opening-whole-motion-numeric.json"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/opening_prone_contact_proof.py" -- "$JOB/opening-prone-route-active-proof.json"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/opening_threshold_gait_proof.py" -- "$JOB/opening-threshold-actual-gait.json"
     bash "$here/collect_style_reader.sh" "$JOB" "$JOB/native-evidence.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/provider_candidate_visibility.py" -- "$JOB"
     "$py" "$here/spec_entries.py" "$JOB" donor
