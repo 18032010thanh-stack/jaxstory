@@ -18,6 +18,10 @@ export DAD_VER DAD_THREADS=4 DAD_DIR="$WORK" JAX_ROOT="$WORK/../common" OPENBLAS
 "$B" --disable-autoexec -b ../common/native_cast/Slipper-E-Hydrated-private.blend -t 4 --python-exit-code 1 -P "$SRC/episode.py" > native.log 2>&1 || { tail -18 native.log;exit 1; }
 echo "Native base built; applying scoped motion correction UTC $(date -u +%T)"
 "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/contact_patch.py" > contact.log 2>&1 || { tail -16 contact.log;exit 1; }
+# Bounded pond retake only. Earlier scene archives remain at exact approved native lineage.
+if [ "$DAD_START" -le 1481 ] && [ "$DAD_END" -ge 1434 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/pond_patch.py" > pond.log 2>&1 || { tail -12 pond.log;exit 1; }
+fi
 "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/clean.py" > clean.log 2>&1 || { tail -12 clean.log;exit 1; }
 "$PY" -c "import json,os;assert not json.load(open('qa/'+os.environ['DAD_VER']+'-reopen.json'))['images_error']"
 export DAD_START DAD_END DAD_SAMPLES DAD_PERCENT DAD_TASK=picture
