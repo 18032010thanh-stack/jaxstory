@@ -1,0 +1,85 @@
+# INERT only. Root may later activate after two actual permitted slots.
+name: Synthetic two-runner encrypted fixture smoke
+on:
+  push:
+    branches: [jax-family-synthetic-two-runner-transport-20270101]
+    paths: ['.github/workflows/jax-family-synthetic-two-runner-transport.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-synthetic-two-runner-crypto-smoke
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  publisher:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            batch/two-runner-public-transport-smoke
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - run: bash batch/two-runner-public-transport-smoke/bootstrap_blender.sh
+      - name: Author exact public primitives once and prepare ephemeral recipient ciphertext
+        run: /usr/bin/python3 batch/two-runner-public-transport-smoke/transport_smoke.py carrier
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-cipher-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-transport-publisher/cipher-public-only/
+          if-no-files-found: error
+          retention-days: 4
+      - name: Verify identical uploaded cipher and render official shard01
+        run: /usr/bin/python3 batch/two-runner-public-transport-smoke/transport_smoke.py render-publisher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-real-raw-publisher-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-transport-publisher/safe-real-raw/
+          if-no-files-found: error
+          retention-days: 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-public-root-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-transport-publisher/public-synthetic-root-only/
+          if-no-files-found: error
+          retention-days: 4
+  receiver:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            batch/two-runner-public-transport-smoke
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Create one-use receiver key; public cert output only
+        run: /usr/bin/python3 batch/two-runner-public-transport-smoke/transport_smoke.py recipient
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-public-receiver-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-transport-receiver/cert-public-only/
+          if-no-files-found: error
+          retention-days: 4
+      - run: bash batch/two-runner-public-transport-smoke/bootstrap_blender.sh
+      - name: Verify current ciphertext, decrypt only locally and restore exact official lock
+        run: /usr/bin/python3 batch/two-runner-public-transport-smoke/transport_smoke.py restore
+      - name: Real stock shard02 plus shared anchor, GitHub runner only
+        run: /usr/bin/python3 batch/two-runner-public-transport-smoke/transport_smoke.py render-receiver
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-real-raw-receiver-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-transport-receiver/safe-real-raw/
+          if-no-files-found: error
+          retention-days: 4
+      - if: always()
+        name: Remove ephemeral receiver private key if still present
+        run: rm -f "$RUNNER_TEMP/synthetic-transport-receiver/receiver-key.pem"
