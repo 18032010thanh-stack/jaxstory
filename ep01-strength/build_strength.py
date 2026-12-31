@@ -4,6 +4,7 @@ The 60fps private reference is not needed for runner assembly. Archive no donor,
 reference RGB/audio, or .blend on a public artifact; only safe receipts/images.
 """
 import argparse,hashlib,json,math,sys
+import numpy as np
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
@@ -196,7 +197,7 @@ for s0,x,y,lean,arm,emotion in [(0,-3.4,-.80,-10,-20,135),(.19,-3.38,-.8,-13,-31
         FH.location.y=float(gr.y-(FR.location.y+FD.location.y))
         FH.location.z=float(gr.z)
         S['fridge_contact_target_at_0_42']=tuple(gr)
-for s0,x,y,z,lp,rp,l0,l1,state in [(1.17,-3.77,-.80,-9,-92,-89,12,-13,18),(1.29,-5.62,-.80,-13,-140,-124,-28,-49,102),(1.40,-6.72,-.80,-15,-135,-127,-73,-80,102),(1.64,-6.78,-.80,-16,-135,-127,-75,-81,135)]:
+for s0,x,y,z,lp,rp,l0,l1,state in [(1.06,-3.20,-.80,-9,-18,-27,7,-13,18),(1.10,-4.43,-.80,-10,-25,-30,12,-13,18),(1.15,-5.33,-.80,-12,-44,-49,12,-15,102),(1.22,-6.16,-.80,-12,-95,-87,-11,-40,102),(1.29,-6.64,-.80,-14,-140,-124,-28,-49,102),(1.40,-6.76,-.80,-15,-135,-127,-73,-80,102),(1.64,-6.78,-.80,-16,-135,-127,-75,-81,135)]:
     d(frame(s0),K,(x,y),90,z,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state,ground=.012)
 setq(FD,1,uq(0,0,0));setq(FD,frame(3.9),uq(0,0,0));setq(FD,frame(3.95),uq(0,0,-79))
 # Toothbrush starts supported on the rim before the grab; the hand walks it back down.
@@ -477,8 +478,65 @@ for ob in S.objects:
     if ob.get('park_sun'):
         for t0,energy in [(1,0),(frame(4.95),0),(frame(5.00),2.4)]:
             ob.data.energy=energy;k(ob.data,t0,'energy')
+# Constrain Dad's actual whole-mesh support through the home falls.
+# Do not ground by ankles alone when back, arm or torso is physically lowest.
+# Sample diagnostics against the same 3D supporting floor/rug; never use scale,
+# rig distortion or simple AABB uplift in place of evaluated geometry.
+floor_corrections=[]
+if arg.act in ('full','s01-home'):
+    parts=[ob for ob in D.children_recursive if ob.type=='MESH']
+    per_frame=[]
+    for fi in range(1,frame(3.94)):
+        S.frame_set(fi)
+        de=b.context.evaluated_depsgraph_get()
+        needed=0.0
+        for ob in parts:
+            ev=ob.evaluated_get(de);mesh=ev.to_mesh()
+            try:
+                n0=len(mesh.vertices);v=np.empty(n0*3,dtype=np.float32)
+                mesh.vertices.foreach_get('co',v);v=v.reshape(n0,3)
+                m0=np.asarray(ev.matrix_world,dtype=np.float64)
+                z=v[:,0]*m0[2,0]+v[:,1]*m0[2,1]+v[:,2]*m0[2,2]+m0[2,3]
+                floor=.027 if frame(1.66)<=fi<frame(2.63) else .006
+                if fi>=frame(2.63):
+                    x=v[:,0]*m0[0,0]+v[:,1]*m0[0,1]+v[:,2]*m0[0,2]+m0[0,3]-L.location.x
+                    y=v[:,0]*m0[1,0]+v[:,1]*m0[1,1]+v[:,2]*m0[1,2]+m0[1,3]-L.location.y
+                    onrug=(np.abs(x)<4.50)&(y>-.75)&(y<5.75)
+                    floor=np.where(onrug,.071,.006)
+                needed=max(needed,float(np.max(floor-z)))
+            finally:ev.to_mesh_clear()
+        old=D.location.copy()
+        if needed>.0001:floor_corrections.append([fi,round(needed,7)])
+        per_frame.append((fi,old,needed))
+    # Register complete raw sampled motion first so keys cannot influence subsequent
+    # evaluation during the measurement pass. Restore exact original x/y.
+    for fi,old,q in per_frame:
+        D.location=old+V((0,0,q))
+        k(D,fi,'location')
+S['native_home_actual_floor_clearance_delta']=json.dumps(floor_corrections)
+if arg.act in ('full','s01-home'):
+    # Place the existing licensed brush on the actual stone lip, not through it.
+    # Only the rest/approach frames are corrected; actual grasp travel is unchanged.
+    binfo=[]
+    for fi in range(frame(1.66),frame(1.82)):
+        S.frame_set(fi); dep=b.context.evaluated_depsgraph_get()
+        need=0
+        for ob in (z for z in brush.children_recursive if z.type=='MESH'):
+            ev=ob.evaluated_get(dep);me=ev.to_mesh()
+            try:
+                pts=np.empty(len(me.vertices)*3,dtype=np.float32);me.vertices.foreach_get('co',pts)
+                pos3=pts.reshape(-1,3)
+                m0=np.asarray(ev.matrix_world,dtype=np.float64)
+                q=pos3@m0[:3,:3].T+m0[:3,3]
+                in_lip=(q[:,0]>=BT.location.x+.94)&(q[:,0]<=BT.location.x+1.56)&(q[:,1]>=BT.location.y-.60)&(q[:,1]<=BT.location.y+2.60)
+                if np.any(in_lip):need=max(need,3.573-float(q[in_lip,2].min()))
+            finally:ev.to_mesh_clear()
+        binfo.append((fi,brush.location.copy(),need))
+    for fi,old,q in binfo:
+        pos(brush,fi,old+V((0,0,q)))
+    S['native_basin_toothbrush_rest_clearance_delta']=json.dumps([[f,round(q,6)] for f,old,q in binfo if q>0])
 # Constrain important semantic props to the actual evaluated hand throughout
-# source-observed holds, not just to disconnected sampled keyframes.
+# source-observed holds, not just disconnected sampled keyframes.
 fridge_hit=[];fridge_unreachable=[]
 for i in range(frame(.40),frame(1.04)+1):
     S.frame_set(i);b.context.view_layer.update()
