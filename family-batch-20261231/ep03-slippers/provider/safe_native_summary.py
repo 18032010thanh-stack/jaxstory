@@ -1,6 +1,7 @@
 """Copy only validated numeric/provider preflight, never the scratch content."""
 import collections,gzip,hashlib,json,os,sys
 import provider_gate
+import manifest_preflight
 from pathlib import Path
 p,out,donor_path=map(Path,sys.argv[1:]);out.mkdir(exist_ok=True)
 assert os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')=='18032010thanh-stack/jaxstory'
@@ -8,6 +9,8 @@ n=(p/'native.json').read_bytes();d=json.loads(n)
 assert d['method']=='actual-loaded-blender-style-v1' and d['frame_range']==[0,163]
 assert d['native_sha256']==hashlib.sha256((p/'native.blend').read_bytes()).hexdigest()
 prov=provider_gate.provider(provider_gate.env());evidence=provider_gate.gate_expected(provider_gate.env(),p,prov,d)
+manifest=manifest_preflight.check(p,provider_gate.REQUIRED,donor_path)
+(out/'manifest-pre-review.json').write_text(json.dumps(manifest,indent=2)+'\n')
 hits=collections.defaultdict(list)
 for f,row in d['diagnostics'].items():
  for a,b,q in row['intersection_candidates']:hits[(a,b)].append([int(f),q])
@@ -19,6 +22,7 @@ summary={'stage':'V1.1','episode':'ep03-slippers','scene':'s01','evidence_scope'
  'camera_solid_or_near_flags':[int(i) for i,x in d['cinematic'].items() if x['camera_inside_closed_solid'] or x['near_clip_geometry']],
  'intersection_candidates':[{'actor':a,'art':b,'ordinals_count':len(r),'first':r[0],'last':r[-1]} for (a,b),r in sorted(hits.items())],
  'scope_objects_and_cameras':(json.loads((p/'scope.json').read_text())['after'] if (p/'scope.json').exists() else None),
+ 'actual_pre_review_manifest_check':{'status':manifest['status'],'immutable_input_name_count':manifest['immutable_input_name_count'],'present_count':len(manifest['present_immutable_input_sha256']),'pending_count':len(manifest['pending_independent_review_names']),'primary_source_clock_sha256':manifest['primary_source_clock_sha256']},
  'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
 receipt=json.loads((p/'collector-receipt.json').read_text())

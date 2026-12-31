@@ -36,12 +36,18 @@ for name,row in art.items():
  if row['category'] not in ('light','effect'):assert row['asset_id'] in A,(name,row)
 (p/'assets.json').write_text(json.dumps({'schema':1,'assets':A},indent=2)+'\n')
 reviews=['physical.json','contract.json','donor.json','cinematic.json','role-source-evidence.json','canonical-donor-evidence.json','canonical-outfit-evidence.json','camera-source-intents.json']
-deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','collector-receipt.json','scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','neutral-live-face.json','official-pair-visibility.json','true-ground-support.json','private-texture-dependencies.json',*dsts,*reviews,*d]
+deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','collector-receipt.json','scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','neutral-live-face.json','official-pair-visibility.json','true-ground-support.json','private-texture-dependencies.json',*[n for n in dsts if n!='source-clock.json'],*reviews,*d]
 spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep03-slippers','scene':'s01','attempt':'a3-r24',
       'backend':'github-actions-ubuntu-24-cycles-cpu-blender-4.3.2','source_clock':'source-clock.json',
       'native_blend':'native.blend','style_contract':'contract.json','inventory':'inventory.json','native_evidence':'native.json',
       'donor_snapshot':'donor.json','story_lock':'story.json','asset_ledger':'assets.json','physical_review':'physical.json',
       'cinematic_plan':'cinematic.json','dependencies':list(dict.fromkeys(deps)),'output_ordinals':[0,163],
       'blender_first_frame':0,'resolution':[1080,1920],'engine':'CYCLES','execution_policy':'github_actions_only'}
+# The pinned v1 init separately includes spec.json, source_clock and native_blend.
+# Fail closed before spending runner time; no input excluded from the immutable
+# manifest (the clock remains its exact separately locked primary path).
+names=['spec.json',spec['source_clock'],spec['native_blend'],*spec['dependencies']]
+assert len(deps)==len(set(deps)) and len(names)==len(set(names)),('duplicate immutable input path', names)
+assert all(n not in ('job.json','.run.lock') and not n.startswith(('chunks/','staging/','review/')) for n in names)
 (p/'spec.json').write_text(json.dumps(spec,indent=2)+'\n')
 print('S01 164 entire source-clock ordinals; collection only until actual exact independent files and authorization.')
