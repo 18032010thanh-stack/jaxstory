@@ -1,0 +1,28 @@
+{
+  "revision": "R15C",
+  "scope": "V1 S02 source scene 4.000s native review only",
+  "ranges": [
+    [
+      297,
+      384
+    ],
+    [
+      385,
+      443
+    ],
+    [
+      444,
+      479
+    ],
+    [
+      480,
+      536
+    ]
+  ],
+  "source_clock_60": true,
+  "S01_locked": "R14V11-private-actual",
+  "private_source_and_audio": false,
+  "review_only": true,
+  "engine": "Blender4.3.2 CPU Cycles 216x384 3spp denoised",
+  "parent": "c9a76ea5aed8dec1759ff7a1af23fd9e13540f70"
+}
