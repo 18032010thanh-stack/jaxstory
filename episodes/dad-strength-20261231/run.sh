@@ -26,6 +26,10 @@ fi
 if [ "$DAD_START" -le 607 ] && [ "$DAD_END" -ge 480 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/hedge_catch_patch.py" > hedge.log 2>&1 || { tail -12 hedge.log;exit 1; }
 fi
+# Last original 57-frame baby purchase cut. Six leading native guards compare untouched pictures.
+if [ "$DAD_START" -le 2402 ] && [ "$DAD_END" -ge 2346 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/buy_bananas_patch.py" > counter.log 2>&1 || { tail -12 counter.log;exit 1; }
+fi
 # Only touch scoped beats. All reference and cast inputs stay transient; only numerical recipes are versioned.
 if [ "$DAD_START" -le 1717 ] && [ "$DAD_END" -ge 1624 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/banana_bite_patch.py" > fruit.log 2>&1 || { tail -12 fruit.log;exit 1; }
