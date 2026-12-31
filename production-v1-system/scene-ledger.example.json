@@ -1,0 +1,39 @@
+{
+  "episode": "episode-001",
+  "scene": "scene-01",
+  "attempt": "try-01",
+  "state": "DRAFT",
+  "source": {
+    "sha256": null,
+    "clock_sha256": null,
+    "source_ordinals": [null, null],
+    "output_ordinals": [null, null],
+    "rights": "private; confirm authorized clips/redistribution separately",
+    "visible_beats": [
+      {"ordinals": [null, null], "actor": "", "want": "", "cause": "", "reaction": "", "payoff": "", "prop_state": "", "source_evidence": ""}
+    ]
+  },
+  "production": {
+    "owner": "",
+    "cast_lock": [],
+    "camera_anchors_and_cuts": [],
+    "set_contact_shadow_occlusion": [],
+    "scene_exit_and_expected_next_entry": "",
+    "actual_loaded_native_evidence": "",
+    "job_sha256": null,
+    "scene_video_sha256": null
+  },
+  "defects": [],
+  "reviews": {
+    "producer": {"id": "", "status": "PENDING", "exact_job_sha256": null, "exact_video_sha256": null, "evidence": []},
+    "independent_qa": {"id": "", "status": "PENDING", "exact_job_sha256": null, "exact_video_sha256": null, "evidence": []},
+    "root": {"id": "", "status": "PENDING", "exact_job_sha256": null, "exact_video_sha256": null, "evidence": []},
+    "actual_seam": {"status": "PENDING", "other_scene_sha256": null, "evidence": []}
+  },
+  "recovery": {
+    "manifest_sha256": null,
+    "local_restore_test": "PENDING",
+    "external_authorized_store_receipt_private": null,
+    "external_readback": "PENDING"
+  }
+}
