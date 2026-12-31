@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "batch_id": "example-only-not-an-actual-batch",
+  "updated_at_utc": null,
+  "agents": [
+    {
+      "agent_id": null,
+      "assigned_role": "episode-lead",
+      "episode_id": "episode-1",
+      "stage": null,
+      "scene": null,
+      "agent_state": "IDLE",
+      "state_changed_at_utc": null,
+      "task": null,
+      "runner": {
+        "state": "NOT_STARTED",
+        "run_id": null,
+        "job_id": null,
+        "verified_committed_frames": 0,
+        "expected_frames": null,
+        "artifact_sha256": null
+      },
+      "checkpoint_ref": null,
+      "blocker_or_stop_reason": null,
+      "next_action": null
+    },
+    {
+      "agent_id": null,
+      "assigned_role": "episode-lead",
+      "episode_id": "episode-2",
+      "stage": null,
+      "scene": null,
+      "agent_state": "IDLE",
+      "state_changed_at_utc": null,
+      "task": null,
+      "runner": {
+        "state": "NOT_STARTED",
+        "run_id": null,
+        "job_id": null,
+        "verified_committed_frames": 0,
+        "expected_frames": null,
+        "artifact_sha256": null
+      },
+      "checkpoint_ref": null,
+      "blocker_or_stop_reason": null,
+      "next_action": null
+    },
+    {
+      "agent_id": null,
+      "assigned_role": "episode-lead",
+      "episode_id": "episode-3",
+      "stage": null,
+      "scene": null,
+      "agent_state": "IDLE",
+      "state_changed_at_utc": null,
+      "task": null,
+      "runner": {
+        "state": "NOT_STARTED",
+        "run_id": null,
+        "job_id": null,
+        "verified_committed_frames": 0,
+        "expected_frames": null,
+        "artifact_sha256": null
+      },
+      "checkpoint_ref": null,
+      "blocker_or_stop_reason": null,
+      "next_action": null
+    },
+    {
+      "agent_id": null,
+      "assigned_role": "episode-lead",
+      "episode_id": "episode-4",
+      "stage": null,
+      "scene": null,
+      "agent_state": "IDLE",
+      "state_changed_at_utc": null,
+      "task": null,
+      "runner": {
+        "state": "NOT_STARTED",
+        "run_id": null,
+        "job_id": null,
+        "verified_committed_frames": 0,
+        "expected_frames": null,
+        "artifact_sha256": null
+      },
+      "checkpoint_ref": null,
+      "blocker_or_stop_reason": null,
+      "next_action": null
+    },
+    {
+      "agent_id": null,
+      "assigned_role": "independent-QA",
+      "episode_id": null,
+      "stage": null,
+      "scene": null,
+      "agent_state": "IDLE",
+      "state_changed_at_utc": null,
+      "task": null,
+      "runner": {
+        "state": "NOT_STARTED",
+        "run_id": null,
+        "job_id": null,
+        "verified_committed_frames": 0,
+        "expected_frames": null,
+        "artifact_sha256": null
+      },
+      "checkpoint_ref": null,
+      "blocker_or_stop_reason": null,
+      "next_action": null
+    }
+  ]
+}

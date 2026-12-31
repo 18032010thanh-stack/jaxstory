@@ -87,3 +87,7 @@ Không chép code/biên nhận làm chứng nhận: thiếu shot, thay rig/camer
 
 ### Camera and world regression
 For all new stylized scene jobs, add the source-specific immutable `cinematic_plan`, covering all output ordinals. See [CINEMATIC_REGRESSION.md](CINEMATIC_REGRESSION.md) and `cinematic-plan.example.json` for the whole-episode preflight and actual loaded-camera/closed-solid/depth checks. The diagnostics support independent review; do not mistake them for visual or story approval.
+
+## Agent activity and runner status
+
+Use [AGENT_STATUS.md](AGENT_STATUS.md) and [agent-status.example.json](agent-status.example.json) for the four-video batch lifecycle, including idle, waiting, paused and stopped agents. For a single video, keep the specialist allocation in [GITHUB_RUNNERS.md](GITHUB_RUNNERS.md); for four, one producer owns each episode and A5 independently reviews all four. Separate actual agent activity from GitHub run status.
