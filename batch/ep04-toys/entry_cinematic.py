@@ -31,6 +31,11 @@ for i,((n,L),(reason,depth,minimum,basis,layers)) in enumerate(zip(cuts,reasons,
  rows.append({'range':[L,H],'source_ordinals':[clock['output_to_source_ordinal'][L],clock['output_to_source_ordinal'][H]],'source_evidence':rr,
    'camera_intent':n,'location_id':'new-entry-hall','reason':reason,'reason_detail':basis,'transition':'start' if i==0 else 'cut',
    'motion_expected':True,'continuous_path_limits':{'max_step_world':.18,'max_turn_degrees':2.75,'basis':'Moderate dolly in the opened native camera, enough to reveal the physical action without blocking readable holds. Maximum per true 30 FPS frame.'},
-   'depth_context':depth,'minimum_distinct_art_hits':minimum,'depth_reason':basis,'depth_layers':layers,'view_reuse_reason':'','set_reuse_reason':''})
+   'depth_context':depth,'minimum_distinct_art_hits':minimum,'depth_reason':basis,'depth_layers':layers,
+   'view_reuse_reason':('Preserve the near-frontal established toy/corridor axis as an intentional visual rhyme with 01C: '
+                        'source ordinals 88–178 show Dad proudly holding the board upright; source 342–436 enter almost the same frontal relation but he is now '
+                        'belly-down pushing the same toy. The distinct low camera steps back and down so toy, grounded Dad and runner read together; '
+                        'not repeated framing or the same camera preset.' if n.startswith('01F') else ''),
+   'set_reuse_reason':''})
 (directory/'cinematic.json').write_text(json.dumps({'schema':1,'scene':'toys-01-entry','source_sha256':clock['source_sha256'],'segments':rows},indent=2)+'\n')
 print('Opening native camera cut plan prepared, eval pending',[(x['range'],x['reason']) for x in rows])
