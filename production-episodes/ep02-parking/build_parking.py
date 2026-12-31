@@ -3,7 +3,7 @@ blender -b -t 4 --python-exit-code 1 --python build_parking.py -- UPSTREAM REDHE
 """
 import bpy as b, bmesh
 from mathutils import Vector as V, Quaternion as Q, Matrix as M
-import math, json, sys, random, importlib.util
+import math, json, sys, random, importlib.util, shutil
 from pathlib import Path
 from math import sin, cos, pi, radians as rad
 P,RED,DAD,FACE,VERSION,OUT=sys.argv[sys.argv.index('--')+1:]
@@ -79,8 +79,12 @@ def tube(n,a,d,r,m,pa=None,seg=10):
  o=geom(n,('tube',round(h,7),r,material(m).name,seg),verts,faces,a+d*.5,m,pa);o.rotation_euler=d.to_track_quat('Z','Y').to_euler()
  for i,f in enumerate(o.data.polygons):f.use_smooth=i>1
  return o
-FONT_PATH=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+FONT_PATH=P/'fonts/DejaVuSans-Bold.ttf'
+if not FONT_PATH.exists():
+ f=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+ if f.is_file():FONT_PATH.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,FONT_PATH)
 FONT=b.data.fonts.load(str(FONT_PATH)) if FONT_PATH.exists() else None
+if FONT:FONT.pack()
 def words(n,body,p,size,m,pa=None,floor=False):
  d=b.data.curves.new(n,'FONT');d.body=body;d.align_x='CENTER';d.align_y='CENTER';d.size=size
  if FONT:d.font=FONT
@@ -674,7 +678,7 @@ assert sum(1 for o in S.objects if o.type=='CAMERA')==len(camlist)
 assert len(cart_roots)==200 and len([o for o in S.objects if o.name=='Redhead'])==1
 assert not list(b.data.sounds)
 OUT.parent.mkdir(parents=True,exist_ok=True)
-b.ops.wm.save_as_mainfile(filepath=str(OUT),compress=True)
+b.ops.wm.save_as_mainfile(filepath=str(OUT),compress=True,relative_remap=True)
 evidence={
  'variant':VERSION,'canvas':[1080,1920,30],'frames':1386,'engine':'CYCLES','lights':2,
  'roles':{'Redhead':red.name,'DadTank':dad.name,'BabySister':baby.name,'Karen':karen.name},

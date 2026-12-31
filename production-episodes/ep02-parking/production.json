@@ -4,14 +4,37 @@
   "episode_id": "ep02-parking",
   "base_branch": "jax-family",
   "base_commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
-  "authoring_revision": "a2-initial-native-checkpoint",
+  "authoring_revision": "a2-r04-native-preflight",
   "phase": "V1.1",
   "status": "NATIVE_SAVED_UNRENDERED_GITHUB_WITNESS_PENDING",
-  "source_clock": {"frames": 2771, "fps": "60/1"},
-  "native_output": {"frames": 1386, "fps": "30/1", "height": 1920, "width": 1080, "variant": "v11"},
+  "source_clock": {
+    "frames": 2771,
+    "fps": "60/1"
+  },
+  "native_output": {
+    "frames": 1386,
+    "fps": "30/1",
+    "height": 1920,
+    "width": 1080,
+    "variant": "v11"
+  },
   "source_ordinal_map": "2 * output_ordinal",
-  "audio": {"language": "vi", "subtitles": "vi", "private_owner_supplied_music_sfx_recordings_only": true, "no_synthesized_music_or_sfx": true},
-  "prop_anchor_times_seconds": [6.183, 10.91, 21.77, 31.30, 33.52, 39.97, 43.27],
+  "audio": {
+    "language": "vi",
+    "subtitles": "vi",
+    "private_owner_supplied_music_sfx_recordings_only": true,
+    "no_synthesized_music_or_sfx": true
+  },
+  "prop_anchor_times_seconds": [
+    6.183,
+    10.91,
+    21.77,
+    31.3,
+    33.52,
+    39.97,
+    43.27
+  ],
   "execution_policy": "github_actions_only",
-  "privacy": "No original source bytes, raw pictures/audio, translations, rig files, or private comparison in this checkpoint."
+  "privacy": "No original source bytes, raw pictures/audio, translations, rig files, or private comparison in this checkpoint.",
+  "intended_first_github_lanes": 1
 }

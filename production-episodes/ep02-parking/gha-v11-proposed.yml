@@ -1,0 +1,75 @@
+# INERT REVIEW COPY. Do not install in .github/workflows until Root approves exact
+# public-safety, A5 preflight, input pins, and a real free runner allocation.
+name: Jax Family A2 V1.1
+on:
+  workflow_dispatch:
+    inputs:
+      admission_ref:
+        description: Root-approved immutable Git ref for prospective content/schema
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep02-v11-single-standard-lane
+  cancel-in-progress: false
+jobs:
+  ep02-v11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      COMMON_PIN: 3cae1d3ccaf444e69d6f0fa5a22933d5932502b9
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load pinned runtime and exact immutable admission
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "18032010thanh-stack/jaxstory"
+          test "$RUNNER_OS" = "Linux"
+          # Root's approved 4.3.2 runtime, Dad context and admission metadata:
+          # resolve and verify all exact digests first; no moving-ref asset overrides.
+          # Required admission artifacts/commands are detailed in RUNNER_DRAFT.md.
+          test -x "$GITHUB_WORKSPACE/production-episodes/ep02-parking/root-reviewed-admission"
+          "$GITHUB_WORKSPACE/production-episodes/ep02-parking/root-reviewed-admission" init "${{ inputs.admission_ref }}"
+      - name: Recreate native in runner scratch; collect numeric evidence
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          work="$RUNNER_TEMP/ep02-native"
+          python3 "$ep/prepare_parking.py" "$work" --common-cast "$RUNNER_TEMP/common-cast-recipe" --dad-recipe "$RUNNER_TEMP/canonical-dad-extract.py" --variant v11
+          "$ep/root-reviewed-admission" assemble "$work"
+          python3 production-v1-system/v1.py style-collect "$work" "$work/native.json" --threads 3
+          "$ep/root-reviewed-admission" export-preflight "$work" "$RUNNER_TEMP/ep02-safe-preflight"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-v11-numeric-preflight
+          path: ${{ runner.temp }}/ep02-safe-preflight/
+          if-no-files-found: error
+          retention-days: 2
+      - name: Wait for exact independent review; then official lock, allocation and render
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          v=production-v1-system/v1.py
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          mkdir -p "$proof"
+          # Fail closed on absent matching exact native/snapshot approval; no cloud or unbound render.
+          "$ep/root-reviewed-admission" await-review "$job" "$proof"
+          python3 "$v" init "$job"
+          python3 "$v" checkpoint "$job" "$proof/checkpoint" v11-native
+          "$ep/root-reviewed-admission" verify-safe-checkpoint "$job" "$proof/checkpoint"
+          cmd=(python3 "$v" runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1)
+          for x in 16 105 315 377 664 748 939 1029 1201 1292 1323; do cmd+=(--only "$x:$x"); done
+          "${cmd[@]}"
+          "$ep/root-reviewed-admission" bind-provider "$proof/plan.json" "$proof"
+          python3 "$v" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json"
+          "$ep/root-reviewed-admission" export-actual-frames "$job" "$proof" "$RUNNER_TEMP/ep02-safe-witness"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-v11-actual-blender-frames
+          path: ${{ runner.temp }}/ep02-safe-witness/
+          if-no-files-found: error
+          retention-days: 3

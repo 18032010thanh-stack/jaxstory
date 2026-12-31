@@ -1,0 +1,25 @@
+{
+  "episode": "ep02-parking",
+  "working_title": "Same Spot",
+  "source_duration_seconds_picture": 46.183333333,
+  "source_decoded_frames": 2771,
+  "source_fps": "60/1",
+  "output_ordinals": [0, 1385],
+  "output_fps": 30,
+  "output_selected_source_ordinals": "2*n exactly including 2770",
+  "output_duration_seconds_picture": 46.2,
+  "original_comedic_rule": "One tiny, careful driver behaves better than one entitled giant driver and applies parking rules in an absurd big-cart reversal.",
+  "protected_identities": {"older_narrator": "Redhead", "muscular_father": "DadTank", "younger_sister": "BabySister", "adult_karen_driver": "KarenDriver"},
+  "sections": [
+    {"t_s": [0.0, 4.90], "intent": "Baby believes she drives the whole family to market; feet and tiny car establish disproportion.", "state": "Baby owns toy; Redhead and Dad escort on actual ground."},
+    {"t_s": [4.90, 8.64], "intent": "Establish exact bay, neat blinker, patient wait and physical cart rack before conflict.", "state": "Blue sedan vacates original bay; baby has not yet entered."},
+    {"t_s": [8.64, 11.86], "intent": "Pickup looks the size of a house compared to the toy, not merely close to camera.", "state": "Giant white pickup deliberately takes original bay."},
+    {"t_s": [11.86, 17.67], "intent": "Karen claims babies can't park; defiant baby coos, Redhead relays the absurd rule and contrast.", "state": "Adult and toddler are separate fixed identities. Narrator points at action only."},
+    {"t_s": [17.67, 26.23], "intent": "Huge truck rev threatens; quiet honk is real; adult laughter converts into giant horn because she leans.", "state": "Evidence must show horn contacts and follow cause. No injury."},
+    {"t_s": [26.23, 31.33], "intent": "Baby notices a nest of carts and moves elsewhere before the reveal; nose engages rack at 31.30 s.", "state": "Baby clear of truck and flying carts; wait for positive contact to launch."},
+    {"t_s": [31.33, 37.97], "intent": "Impossible but coherent linked cart wave lands on giant pickup, which then rolls out as a consequence.", "state": "First physical cart in legal 3D starts from original rack. Same lot bays and positions persist."},
+    {"t_s": [37.97, 43.26], "intent": "Final bay is obviously the same original bay, small honk victory, translate who's laughing now; reaction from defeated driver.", "state": "Baby real center re-parks; no clear path cross through narrator."},
+    {"t_s": [43.26, 46.2], "intent": "Child holds a tiny legitimate-looking license then cheeky ending.", "state": "Front readable 3D license is attached to wrist, not vehicle. Retain clock with reaction hold rather than copy source's final meme/stock cut."}
+  ],
+  "source_privacy": "Audio, source picture pixels, source PTS receipts and private twin witnesses never uploaded to public GitHub."
+}
