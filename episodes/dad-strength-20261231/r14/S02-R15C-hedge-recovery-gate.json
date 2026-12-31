@@ -1,0 +1,26 @@
+{
+  "revision": "R15C exact hedge replay recovery",
+  "scope": "V1 S02 240 missing physical frames only; failed producer had zero frames",
+  "failed_run": 52950309269,
+  "ranges": [
+    [
+      297,
+      384
+    ],
+    [
+      385,
+      443
+    ],
+    [
+      444,
+      479
+    ],
+    [
+      480,
+      536
+    ]
+  ],
+  "private_source_and_audio": false,
+  "review_only": true,
+  "prior_head": "b59fd17196895ed94c20bf0d46609a49ccd1c2c3"
+}
