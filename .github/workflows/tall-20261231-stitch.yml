@@ -44,27 +44,16 @@ jobs:
           set -euo pipefail
           cd episodes/tall-20261231/ci
           mkdir -p "$RUNNER_TEMP/final" "$RUNNER_TEMP/stage"
-          python3 stitch_sources.py
-      - name: Lossless-stream concatenate, validate exact clock, decode end to end
+          python3 studio_collect_verified.py
+      - name: Decode original camera sources individually; require all 731 canonical hashes and post-encode samples
         env:
           V: ${{ matrix.variant }}
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/stage"
-          dest="$RUNNER_TEMP/final/TALL_V${V}_WHOLE_SILENT_REVIEW.mp4"
-          # Raw stream bytes are retained; durations specified on the original 15Hz grid and output time base is explicitly normalized.
-          if [ -f NORMALIZE ];then
-            ffmpeg -v error -f concat -safe 0 -i edit.ffconcat -vf 'setpts=N/(15*TB)' -r 15 -c:v libx264 -profile:v high -pix_fmt yuv420p -preset fast -crf 15 -an -video_track_timescale 15360 -movflags +faststart "$dest"
-          else
-            ffmpeg -v error -f concat -safe 0 -i edit.ffconcat -c:v copy -an -video_track_timescale 15360 -movflags +faststart "$dest"
-          fi
-          python3 "$GITHUB_WORKSPACE/episodes/tall-20261231/ci/audit_encoded_clock.py" "$dest"
-          ffmpeg -v error -i "$dest" -f null -
-          cp assembly_receipt.json "$RUNNER_TEMP/final/"
-          cd "$RUNNER_TEMP/final"; sha256sum *.mp4 > sha256.txt
+          python3 "$GITHUB_WORKSPACE/episodes/tall-20261231/ci/studio_safe_assemble.py" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/final" "$V"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: Tall-${{ needs.choose.outputs.rev }}-V${{ matrix.variant }}-COMPLETE-SILENT-REVIEW
+          name: Tall-${{ needs.choose.outputs.rev }}-V${{ matrix.variant }}-COMPLETE-SILENT-CANONICAL-YUV
           path: ${{ runner.temp }}/final/
           if-no-files-found: error
           retention-days: 10
