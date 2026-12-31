@@ -1,0 +1,29 @@
+name: Jax Family batch free runner capability check
+on:
+  push:
+    branches: [jax-family-batch-20261231]
+    paths: ['.github/workflows/jax-family-batch-capacity.yml']
+permissions:
+  contents: read
+jobs:
+  standard-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2]
+    steps:
+      - name: Verify runtime with no production inputs or stored artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          printf 'RUNNER_NAME=%s RUN_ID=%s RUN_ATTEMPT=%s JOB=%s\n' "$RUNNER_NAME" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB"
+          printf 'CPU=%s\n' "$(nproc)"
+          free -h
+          df -h "$RUNNER_TEMP"
+          date -u +%Y-%m-%dT%H:%M:%SZ
+          sleep 20
+          date -u +%Y-%m-%dT%H:%M:%SZ
