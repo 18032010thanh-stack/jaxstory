@@ -1,0 +1,1299 @@
+{
+  "actor_identities": {
+    "BabySister": {
+      "face": "2d6cbc27e182cff281d065e47a271e7d1d5bacdc96c1a9bc4d8a97c41663d775",
+      "hair": "2f2522b74ec6c21600fa34efcb0f9825288eff6b93eeab5060901e00834794cd",
+      "rig": "4efc9b112ad7a3bf61fe78c5a4a0c58cf3d03a44e079a6513a621061fb045699",
+      "skin": "77b2d42a287979ade2cb8dd8f2cf717ddb5035e80e6c9031956981b86ea5171b",
+      "wardrobe_appearance": "ce0e93c285d73cabcfd6fd87458cfd02073ef8e584698723dbbf3ac1ba745713",
+      "wardrobe_design": "90ba929ab95d19cdde435062fdf1fd8cfad4b849781b061dc225e43792927a18"
+    },
+    "DadTank": {
+      "face": "8b8c3c0492e0f5cd7976caa2854b0808303ce7afc73e31ba39794aa2cd707939",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "KarenDriver": {
+      "face": "db88798a3f833168aac999b8ad860d7816f02f3dc939b6e6a7fe0713f1f60f12",
+      "hair": "f3169373b9558afd82ef32a183be93f2289ef0c6111fdd398a4997b0cabb60b0",
+      "rig": "4d963c0aab2200bf5076240e810f02d5f5f04c4827c511ea4c949e9257506f91",
+      "skin": "60aa8de8653a21cc498fc57016913bb97b22d659d75826ecb5802e00e2c80e13",
+      "wardrobe_appearance": "13d5d3de2302d31fa4d4035343128b8c26046478e6e16d3659ed59a44951c669",
+      "wardrobe_design": "c7adb5a78ac8c830d138d659c9070bc3f1e55c20d30147d07eb2f2eedb185556"
+    },
+    "Redhead": {
+      "face": "8cefd32dc450c9816003c9dffcbbb47664c28390e6e87c5b0cdd08b142d671ef",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "d96928433cd09a352fedbceadffe657e402c2e1cdfed90e0869a436dfe0daae0",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    }
+  },
+  "blender_first_frame": 1,
+  "camera_render_mapping": [
+    1.0,
+    1.0,
+    100,
+    100
+  ],
+  "cameras": [
+    "DONOR neutral collection camera"
+  ],
+  "cinematic": {
+    "0": {
+      "camera": {
+        "active": "DONOR neutral collection camera",
+        "forward": [
+          0.0,
+          0.989949584,
+          -0.141421258
+        ],
+        "lens": 50.0,
+        "ortho_scale": 6.0,
+        "position": [
+          0.0,
+          -35.0,
+          8.0
+        ],
+        "type": "PERSP",
+        "up": [
+          0.0,
+          0.141421258,
+          0.989949584
+        ]
+      },
+      "camera_inside_closed_solid": [],
+      "near_clip_geometry": [],
+      "rays": [
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        }
+      ],
+      "set_structure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "diagnostics": {
+    "0": {
+      "camera_points": {
+        "BabySister hair": {
+          "center_ndc": [
+            0.708548605,
+            0.455240726,
+            35.518856049
+          ],
+          "first_hit": "BabySister | Head",
+          "origin_world": [
+            3.0,
+            0.0,
+            1.843724966
+          ]
+        },
+        "BabySister | Head": {
+          "center_ndc": [
+            0.708523452,
+            0.45407626,
+            35.523132324
+          ],
+          "first_hit": "BabySister | Head",
+          "origin_world": [
+            3.0,
+            0.0,
+            1.813499928
+          ]
+        },
+        "BabySister | Left Arm": {
+          "center_ndc": [
+            0.666106284,
+            0.43084541,
+            35.60861969
+          ],
+          "first_hit": "BabySister | Left Arm",
+          "origin_world": [
+            2.395500183,
+            0.0,
+            1.209000111
+          ]
+        },
+        "BabySister | Left Leg": {
+          "center_ndc": [
+            0.693431497,
+            0.400043875,
+            35.722606659
+          ],
+          "first_hit": "BabySister | Left Leg",
+          "origin_world": [
+            2.798500061,
+            0.0,
+            0.402999997
+          ]
+        },
+        "BabySister | Right Arm": {
+          "center_ndc": [
+            0.749939442,
+            0.43084541,
+            35.60861969
+          ],
+          "first_hit": "BabySister | Right Arm",
+          "origin_world": [
+            3.604499817,
+            0.0,
+            1.209000111
+          ]
+        },
+        "BabySister | Right Leg": {
+          "center_ndc": [
+            0.721286714,
+            0.400043875,
+            35.722606659
+          ],
+          "first_hit": "BabySister | Right Leg",
+          "origin_world": [
+            3.201499939,
+            0.0,
+            0.402999997
+          ]
+        },
+        "BabySister | Torso": {
+          "center_ndc": [
+            0.708022892,
+            0.43084541,
+            35.60861969
+          ],
+          "first_hit": "BabySister | Torso",
+          "origin_world": [
+            3.0,
+            0.0,
+            1.208999991
+          ]
+        },
+        "KarenDriver hair": {
+          "center_ndc": [
+            1.129048944,
+            0.507881343,
+            35.326698303
+          ],
+          "first_hit": "KarenDriver | Head",
+          "origin_world": [
+            9.0,
+            0.0,
+            3.202499866
+          ]
+        },
+        "KarenDriver | Head": {
+          "center_ndc": [
+            1.12891674,
+            0.505836785,
+            35.334121704
+          ],
+          "first_hit": "KarenDriver | Head",
+          "origin_world": [
+            9.0,
+            0.0,
+            3.149999857
+          ]
+        },
+        "KarenDriver | Left Arm": {
+          "center_ndc": [
+            1.053218246,
+            0.465125531,
+            35.48261261
+          ],
+          "first_hit": "KarenDriver | Left Arm",
+          "origin_world": [
+            7.950000286,
+            0.0,
+            2.099999905
+          ]
+        },
+        "KarenDriver | Left Leg": {
+          "center_ndc": [
+            1.098589182,
+            0.411370903,
+            35.680603027
+          ],
+          "first_hit": "KarenDriver | Left Leg",
+          "origin_world": [
+            8.649999619,
+            0.0,
+            0.699999869
+          ]
+        },
+        "KarenDriver | Right Arm": {
+          "center_ndc": [
+            1.19935143,
+            0.465125531,
+            35.48261261
+          ],
+          "first_hit": "KarenDriver | Right Arm",
+          "origin_world": [
+            10.050000191,
+            0.0,
+            2.099999905
+          ]
+        },
+        "KarenDriver | Right Leg": {
+          "center_ndc": [
+            1.147029996,
+            0.411370903,
+            35.680603027
+          ],
+          "first_hit": "KarenDriver | Right Leg",
+          "origin_world": [
+            9.350000381,
+            0.0,
+            0.699999869
+          ]
+        },
+        "KarenDriver | Torso": {
+          "center_ndc": [
+            1.126284838,
+            0.465125531,
+            35.48261261
+          ],
+          "first_hit": "KarenDriver | Torso",
+          "origin_world": [
+            9.0,
+            0.0,
+            2.099999905
+          ]
+        },
+        "Left Arm | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017094,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.000000238,
+            0.0,
+            0.74310565
+          ]
+        },
+        "Left Hand | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017124,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.000000238,
+            0.0,
+            0.743105769
+          ]
+        },
+        "Left Leg | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017124,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.0,
+            0.0,
+            0.743105769
+          ]
+        },
+        "Pal Hair | 63690008": {
+          "center_ndc": [
+            0.285871893,
+            0.714152932,
+            34.593341827
+          ],
+          "first_hit": "R6 | Head",
+          "origin_world": [
+            -3.0,
+            0.0,
+            8.388105392
+          ]
+        },
+        "Plate": {
+          "center_ndc": [
+            0.665895164,
+            0.418578207,
+            35.653930664
+          ],
+          "first_hit": "Plate",
+          "origin_world": [
+            2.395500183,
+            0.0,
+            0.888615072
+          ]
+        },
+        "Plate.001": {
+          "center_ndc": [
+            0.749621809,
+            0.418578207,
+            35.653930664
+          ],
+          "first_hit": "Plate.001",
+          "origin_world": [
+            3.604499817,
+            0.0,
+            0.888615072
+          ]
+        },
+        "Plate.002": {
+          "center_ndc": [
+            1.051993966,
+            0.443686396,
+            35.561313629
+          ],
+          "first_hit": "Plate.002",
+          "origin_world": [
+            7.950000286,
+            0.0,
+            1.543499827
+          ]
+        },
+        "Plate.003": {
+          "center_ndc": [
+            1.197803617,
+            0.443686396,
+            35.561313629
+          ],
+          "first_hit": "Plate.003",
+          "origin_world": [
+            10.050000191,
+            0.0,
+            1.543499827
+          ]
+        },
+        "R6 | Head": {
+          "center_ndc": [
+            0.285950959,
+            0.710484207,
+            34.606117249
+          ],
+          "first_hit": "R6 | Head",
+          "origin_world": [
+            -3.0,
+            0.0,
+            8.297756195
+          ]
+        },
+        "Redhead hair": {
+          "center_ndc": [
+            -0.131013617,
+            0.538270891,
+            35.216705322
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            -9.0,
+            0.0,
+            3.980249882
+          ]
+        },
+        "Redhead | Head": {
+          "center_ndc": [
+            -0.130848348,
+            0.53571403,
+            35.225933075
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            -9.0,
+            0.0,
+            3.914999962
+          ]
+        },
+        "Redhead | Left Arm": {
+          "center_ndc": [
+            -0.218556762,
+            0.484856933,
+            35.410488129
+          ],
+          "first_hit": "Redhead | Left Arm",
+          "origin_world": [
+            -10.305000305,
+            0.0,
+            2.610000134
+          ]
+        },
+        "Redhead | Left Leg": {
+          "center_ndc": [
+            -0.153352275,
+            0.417866439,
+            35.656562805
+          ],
+          "first_hit": "Redhead | Left Leg",
+          "origin_world": [
+            -9.43500042,
+            0.0,
+            0.870000124
+          ]
+        },
+        "Redhead | Right Arm": {
+          "center_ndc": [
+            -0.036564209,
+            0.484856933,
+            35.410488129
+          ],
+          "first_hit": "Redhead | Right Arm",
+          "origin_world": [
+            -7.695000172,
+            0.0,
+            2.610000134
+          ]
+        },
+        "Redhead | Right Leg": {
+          "center_ndc": [
+            -0.093106702,
+            0.417866439,
+            35.656562805
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            -8.56499958,
+            0.0,
+            0.870000124
+          ]
+        },
+        "Redhead | Torso": {
+          "center_ndc": [
+            -0.127560467,
+            0.484856933,
+            35.410488129
+          ],
+          "first_hit": "Redhead | Torso",
+          "origin_world": [
+            -9.0,
+            0.0,
+            2.610000134
+          ]
+        },
+        "Right Arm | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017094,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.0,
+            0.0,
+            0.74310565
+          ]
+        },
+        "Right Hand | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017124,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.0,
+            0.0,
+            0.743105769
+          ]
+        },
+        "Right Leg | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017124,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.0,
+            0.0,
+            0.743105769
+          ]
+        },
+        "Torso | sculpt": {
+          "center_ndc": [
+            0.292361319,
+            0.413017124,
+            35.674507141
+          ],
+          "first_hit": null,
+          "origin_world": [
+            -3.0,
+            0.0,
+            0.743105888
+          ]
+        }
+      },
+      "intersection_candidates": [],
+      "support_rays": [
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            -9.43500042,
+            0.0,
+            -0.005219936
+          ],
+          "probe": "red-left-sole"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            -8.56499958,
+            0.0,
+            -0.005219936
+          ],
+          "probe": "red-right-sole"
+        }
+      ]
+    }
+  },
+  "engine": "CYCLES",
+  "fps": "30/1",
+  "frame_range": [
+    0,
+    0
+  ],
+  "frames": {
+    "0": {
+      "art": {},
+      "fixed": {
+        "active_camera": "DONOR neutral collection camera",
+        "actor_anchors": {
+          "BabySister": {
+            "BabySister Head": [
+              3.0,
+              0.0,
+              1.611999989
+            ],
+            "BabySister Left Arm": [
+              2.597000122,
+              0.0,
+              1.41050005
+            ],
+            "BabySister Left Leg": [
+              2.798500061,
+              0.0,
+              0.805999994
+            ],
+            "BabySister Right Arm": [
+              3.402999878,
+              0.0,
+              1.41050005
+            ],
+            "BabySister Right Leg": [
+              3.201499939,
+              0.0,
+              0.805999994
+            ],
+            "BabySister Torso": [
+              3.0,
+              0.0,
+              1.208999991
+            ],
+            "BabySister hair": [
+              3.0,
+              0.0,
+              1.843724966
+            ],
+            "BabySister | Head": [
+              3.0,
+              0.0,
+              1.813499928
+            ],
+            "BabySister | Left Arm": [
+              2.395500183,
+              0.0,
+              1.209000111
+            ],
+            "BabySister | Left Leg": [
+              2.798500061,
+              0.0,
+              0.402999997
+            ],
+            "BabySister | Right Arm": [
+              3.604499817,
+              0.0,
+              1.209000111
+            ],
+            "BabySister | Right Leg": [
+              3.201499939,
+              0.0,
+              0.402999997
+            ],
+            "BabySister | Torso": [
+              3.0,
+              0.0,
+              1.208999991
+            ],
+            "Face": [
+              3.0,
+              0.0,
+              1.813499928
+            ],
+            "Plate": [
+              2.395500183,
+              0.0,
+              0.888615072
+            ],
+            "Plate.001": [
+              3.604499817,
+              0.0,
+              0.888615072
+            ],
+            "root": [
+              3.0,
+              0.0,
+              1.208999991
+            ]
+          },
+          "DadTank": {
+            "Left Arm | sculpt": [
+              -3.000000238,
+              0.0,
+              0.74310565
+            ],
+            "Left Hand | sculpt": [
+              -3.000000238,
+              0.0,
+              0.743105769
+            ],
+            "Left Leg | sculpt": [
+              -3.0,
+              0.0,
+              0.743105769
+            ],
+            "Pal Hair | 63690008": [
+              -3.0,
+              0.0,
+              8.388105392
+            ],
+            "R6 | Head": [
+              -3.0,
+              0.0,
+              8.297756195
+            ],
+            "Right Arm | sculpt": [
+              -3.0,
+              0.0,
+              0.74310565
+            ],
+            "Right Hand | sculpt": [
+              -3.0,
+              0.0,
+              0.743105769
+            ],
+            "Right Leg | sculpt": [
+              -3.0,
+              0.0,
+              0.743105769
+            ],
+            "Torso | sculpt": [
+              -3.0,
+              0.0,
+              0.743105888
+            ],
+            "root": [
+              -3.0,
+              0.0,
+              0.743105769
+            ]
+          },
+          "KarenDriver": {
+            "Face.001": [
+              9.0,
+              0.0,
+              3.149999857
+            ],
+            "KarenDriver Head": [
+              9.0,
+              0.0,
+              2.799999952
+            ],
+            "KarenDriver Left Arm": [
+              8.300000191,
+              0.0,
+              2.449999809
+            ],
+            "KarenDriver Left Leg": [
+              8.649999619,
+              0.0,
+              1.399999857
+            ],
+            "KarenDriver Right Arm": [
+              9.699999809,
+              0.0,
+              2.449999809
+            ],
+            "KarenDriver Right Leg": [
+              9.350000381,
+              0.0,
+              1.399999857
+            ],
+            "KarenDriver Torso": [
+              9.0,
+              0.0,
+              2.099999905
+            ],
+            "KarenDriver hair": [
+              9.0,
+              0.0,
+              3.202499866
+            ],
+            "KarenDriver | Head": [
+              9.0,
+              0.0,
+              3.149999857
+            ],
+            "KarenDriver | Left Arm": [
+              7.950000286,
+              0.0,
+              2.099999905
+            ],
+            "KarenDriver | Left Leg": [
+              8.649999619,
+              0.0,
+              0.699999869
+            ],
+            "KarenDriver | Right Arm": [
+              10.050000191,
+              0.0,
+              2.099999905
+            ],
+            "KarenDriver | Right Leg": [
+              9.350000381,
+              0.0,
+              0.699999869
+            ],
+            "KarenDriver | Torso": [
+              9.0,
+              0.0,
+              2.099999905
+            ],
+            "Plate.002": [
+              7.950000286,
+              0.0,
+              1.543499827
+            ],
+            "Plate.003": [
+              10.050000191,
+              0.0,
+              1.543499827
+            ],
+            "root": [
+              9.0,
+              0.0,
+              2.099999905
+            ]
+          },
+          "Redhead": {
+            "Face.004": [
+              -9.0,
+              0.0,
+              3.914999962
+            ],
+            "Redhead Head": [
+              -9.0,
+              0.0,
+              3.480000019
+            ],
+            "Redhead Left Arm": [
+              -9.869999886,
+              0.0,
+              3.045000076
+            ],
+            "Redhead Left Leg": [
+              -9.43500042,
+              0.0,
+              1.740000129
+            ],
+            "Redhead Right Arm": [
+              -8.130000114,
+              0.0,
+              3.045000076
+            ],
+            "Redhead Right Leg": [
+              -8.56499958,
+              0.0,
+              1.740000129
+            ],
+            "Redhead Torso": [
+              -9.0,
+              0.0,
+              2.610000134
+            ],
+            "Redhead hair": [
+              -9.0,
+              0.0,
+              3.980249882
+            ],
+            "Redhead | Head": [
+              -9.0,
+              0.0,
+              3.914999962
+            ],
+            "Redhead | Left Arm": [
+              -10.305000305,
+              0.0,
+              2.610000134
+            ],
+            "Redhead | Left Leg": [
+              -9.43500042,
+              0.0,
+              0.870000124
+            ],
+            "Redhead | Right Arm": [
+              -7.695000172,
+              0.0,
+              2.610000134
+            ],
+            "Redhead | Right Leg": [
+              -8.56499958,
+              0.0,
+              0.870000124
+            ],
+            "Redhead | Torso": [
+              -9.0,
+              0.0,
+              2.610000134
+            ],
+            "root": [
+              -9.0,
+              0.0,
+              2.610000134
+            ]
+          }
+        },
+        "cameras": "1da6f62e1e7e1d7d547319472db921292e694070e24aec98760aa255ed3d8d9d",
+        "cast": {
+          "BabySister": "92c4d63c93023fe1b8b2708f8f6971df4477d7f0db9c7331e6939a5107c2e58d",
+          "DadTank": "8a99bbcb5eaf1cc29056f796a18f0218be49951801aac07f93efa6c7f38f4eee",
+          "KarenDriver": "69523aac4761219e5131218ac45126b586ed958ffc18df00bae44320d50b867a",
+          "Redhead": "1dbae184a522eba95ccb6e05a811f39dd009dda6926d7464fbc877b92d94f93a"
+        },
+        "prop_motion": {}
+      }
+    }
+  },
+  "inventory_sha256": "e8d305021685aca9db1c7355ad18229212c05a3fb998354940fc84d982ada3b3",
+  "limits": "Evidence only. Candidate BVH intersections and point probes do not establish artistic/physical/semantic PASS.",
+  "method": "actual-loaded-blender-style-v1",
+  "native_sha256": "621d97eb29c09fe84acdf5440a890ad90b7b480acdbb3abaa5c286f3809c1b1a",
+  "prop_anchors": {},
+  "resolution": [
+    1080,
+    1920
+  ],
+  "roles": {
+    "BabySister": [
+      {
+        "object": "BabySister",
+        "part_id": "root"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Head",
+        "part_id": "BabySister Head",
+        "rest_id": "pinned_original_r6_BabySister Head"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Left Arm",
+        "part_id": "BabySister Left Arm",
+        "rest_id": "pinned_original_r6_BabySister Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Left Leg",
+        "part_id": "BabySister Left Leg",
+        "rest_id": "pinned_original_r6_BabySister Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Right Arm",
+        "part_id": "BabySister Right Arm",
+        "rest_id": "pinned_original_r6_BabySister Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Right Leg",
+        "part_id": "BabySister Right Leg",
+        "rest_id": "pinned_original_r6_BabySister Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "BabySister Torso",
+        "part_id": "BabySister Torso",
+        "rest_id": "pinned_original_r6_BabySister Torso"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "BabySister hair",
+        "part_id": "BabySister hair"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "BabySister | Head",
+        "part_id": "BabySister | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "BabySister | Left Arm",
+        "part_id": "BabySister | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "BabySister | Left Leg",
+        "part_id": "BabySister | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "BabySister | Right Arm",
+        "part_id": "BabySister | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "BabySister | Right Leg",
+        "part_id": "BabySister | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "BabySister | Torso",
+        "part_id": "BabySister | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "Face",
+        "part_id": "Face",
+        "rest_id": "pinned_original_r6_Face"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Plate",
+        "part_id": "Plate"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Plate.001",
+        "part_id": "Plate.001"
+      }
+    ],
+    "DadTank": [
+      {
+        "object": "DAD | R6",
+        "part_id": "root"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Left Arm | sculpt",
+        "part_id": "Left Arm | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Left Hand | sculpt",
+        "part_id": "Left Hand | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Left Leg | sculpt",
+        "part_id": "Left Leg | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Pal Hair | 63690008",
+        "part_id": "Pal Hair | 63690008"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "R6 | Head",
+        "part_id": "R6 | Head"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Right Arm | sculpt",
+        "part_id": "Right Arm | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Right Hand | sculpt",
+        "part_id": "Right Hand | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Right Leg | sculpt",
+        "part_id": "Right Leg | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Torso | sculpt",
+        "part_id": "Torso | sculpt"
+      }
+    ],
+    "KarenDriver": [
+      {
+        "object": "KarenDriver",
+        "part_id": "root"
+      },
+      {
+        "native_joint": true,
+        "object": "Face.001",
+        "part_id": "Face.001",
+        "rest_id": "pinned_original_r6_Face.001"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Head",
+        "part_id": "KarenDriver Head",
+        "rest_id": "pinned_original_r6_KarenDriver Head"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Left Arm",
+        "part_id": "KarenDriver Left Arm",
+        "rest_id": "pinned_original_r6_KarenDriver Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Left Leg",
+        "part_id": "KarenDriver Left Leg",
+        "rest_id": "pinned_original_r6_KarenDriver Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Right Arm",
+        "part_id": "KarenDriver Right Arm",
+        "rest_id": "pinned_original_r6_KarenDriver Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Right Leg",
+        "part_id": "KarenDriver Right Leg",
+        "rest_id": "pinned_original_r6_KarenDriver Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "KarenDriver Torso",
+        "part_id": "KarenDriver Torso",
+        "rest_id": "pinned_original_r6_KarenDriver Torso"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "KarenDriver hair",
+        "part_id": "KarenDriver hair"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "KarenDriver | Head",
+        "part_id": "KarenDriver | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "KarenDriver | Left Arm",
+        "part_id": "KarenDriver | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "KarenDriver | Left Leg",
+        "part_id": "KarenDriver | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "KarenDriver | Right Arm",
+        "part_id": "KarenDriver | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "KarenDriver | Right Leg",
+        "part_id": "KarenDriver | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "KarenDriver | Torso",
+        "part_id": "KarenDriver | Torso"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Plate.002",
+        "part_id": "Plate.002"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Plate.003",
+        "part_id": "Plate.003"
+      }
+    ],
+    "Redhead": [
+      {
+        "object": "Redhead",
+        "part_id": "root"
+      },
+      {
+        "native_joint": true,
+        "object": "Face.004",
+        "part_id": "Face.004",
+        "rest_id": "pinned_original_r6_Face.004"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Head",
+        "part_id": "Redhead Head",
+        "rest_id": "pinned_original_r6_Redhead Head"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Arm",
+        "part_id": "Redhead Left Arm",
+        "rest_id": "pinned_original_r6_Redhead Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Leg",
+        "part_id": "Redhead Left Leg",
+        "rest_id": "pinned_original_r6_Redhead Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Arm",
+        "part_id": "Redhead Right Arm",
+        "rest_id": "pinned_original_r6_Redhead Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Leg",
+        "part_id": "Redhead Right Leg",
+        "rest_id": "pinned_original_r6_Redhead Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Torso",
+        "part_id": "Redhead Torso",
+        "rest_id": "pinned_original_r6_Redhead Torso"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Redhead hair",
+        "part_id": "Redhead hair"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Redhead | Head",
+        "part_id": "Redhead | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Arm",
+        "part_id": "Redhead | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Leg",
+        "part_id": "Redhead | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Arm",
+        "part_id": "Redhead | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Leg",
+        "part_id": "Redhead | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Torso",
+        "part_id": "Redhead | Torso"
+      }
+    ]
+  },
+  "schema": 1
+}

@@ -1,0 +1,74 @@
+{
+  "project_branch": "jax-family",
+  "project_commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "canonical_cast_recipes": {
+    "Redhead": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9/batch/common_cast",
+    "DadTank": "fab215a8b29ad0964e01d9b3727cef7dae5b00ac/batch/ep04-toys/prepare_dad_approved.py",
+    "BabySister": "Pinned existing native JAX R6 joints/mesh, authentic Rosa hair donor shape and source-consistent Baby Sister identity.",
+    "KarenDriver": "Pinned existing native JAX R6 joints/mesh, authentic Mom hair donor shape; adult blue-dressed independent driver."
+  },
+  "milestone_refs": [
+    "53000847590 cast-only GitHub Redhead corrected independent approval",
+    "Slipper Cast-E exact prior owner-approved texture and original native dad; 9 rest bones/9 meshes, SHA19573dc… producer witnessed; no shared environment."
+  ],
+  "donor_scene_policy": "Measure only immutable authorized original assembled casts with initial authentic Misc graph before episode animation, not an on-screen portrait imitation.",
+  "independent_same_provider_neutral": {
+    "schema": 1,
+    "method": "independent canonical cast, rebuilt truly unposed before episode action from separately rehydrated exact original inputs; stock one ordinal",
+    "status": "EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING",
+    "run_id": 53012636961,
+    "run_attempt": 1,
+    "workflow_commit": "015a608412c4836ed877bf332ff014dcebcc5058",
+    "pillow": "10.2.0",
+    "source_actor_construction": [
+      "approved Redhead",
+      "owner-approved Slipper Cast-E Dad",
+      "pinned R6 BabySister",
+      "pinned R6 KarenDriver"
+    ],
+    "common_cast_pin": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9",
+    "approved_dad_bundle_sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+    "neutral_native_sha256": "621d97eb29c09fe84acdf5440a890ad90b7b480acdbb3abaa5c286f3809c1b1a",
+    "donor_sha256": "dd5d927dd95223f7e7b9526cb8034fae40b5f6ffe9d1a4e3cdbe637f59cdd19c",
+    "production_native_sha256": "3a8f4b4e68003a78fbdc2946377bf32f36178da343ab47bca3370e95e1d6c447",
+    "production_snapshot_sha256": "4f0ec92630ba7b0b9e66744071217afdf47f479afe3a526fa77ef2f400fb3f2c",
+    "matched_identity_fields": {
+      "BabySister": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "DadTank": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "KarenDriver": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "Redhead": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ]
+    },
+    "mismatched_fields": {},
+    "exact_matching_protected_regions": 24,
+    "current_target_native_sha256": "3a8f4b4e68003a78fbdc2946377bf32f36178da343ab47bca3370e95e1d6c447",
+    "native_sha256": "621d97eb29c09fe84acdf5440a890ad90b7b480acdbb3abaa5c286f3809c1b1a"
+  }
+}
