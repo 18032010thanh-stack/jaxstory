@@ -110,7 +110,7 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==witness_scope.core() and len(plan['shards'])==1,'Root admitted only three exact source-specific S01 retake witness frames')
+ need(plan['core']==witness_scope.core() and len(plan['shards'])==1,'Root admitted only exact S01 hook shade retake ordinal0')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],

@@ -89,6 +89,14 @@ assert all(all(q['object'] is not None for q in row['rays']) for row in cinema['
 (out/'cinematic-pre-advertise.json').write_bytes((p/'cinematic-pre-advertise.json').read_bytes())
 (out/'s01-source-cinematic-strict.json').write_bytes((p/'s01-source-cinematic-strict.json').read_bytes())
 summary['actual_pre_advertisement_official_cinematic_guard']={'status':cinema['status'],'strict_source_minima':cinema['unchanged_source_minima'],'actual_midpoint_art_counts':[q['actual_distinct_art_hits'] for q in cinema['official_report']['segments']],'actual_guard_sha256':cinema['official_guard_sha256'],'actual_pre_advertise_sha256':hashlib.sha256((p/'cinematic-pre-advertise.json').read_bytes()).hexdigest(),'no_review_or_image_permission':True}
+shade=json.loads((p/'shade-light-loaded.json').read_text());shadesrc=json.loads((p/'shade-light-source.json').read_text())
+assert shade['actual_native_sha256']==d['native_sha256'] and shade['actual_same_run_before_after_source_sha256']==hashlib.sha256((p/'shade-light-source.json').read_bytes()).hexdigest()
+assert shade['actual164_ordinals']==list(range(164)) and not shade['issues'] and shade['actual_non_hook_147_exact_original_light_states'] and shade['actual_f0_match_selected_balanced_light_values']
+assert all(shade['actual_f49_f90_f148_old_light_state_preserved'].values()) and shadesrc['non_hook_147_exact_original_light_frames'] and not shadesrc['issues']
+assert shade['actual_source_canonical_materials']['actual_mom_genuine_live_packed_source']['mint_arm.png']['actual_packed_sha256']=='055e7aa4af0b08dfe29809fa72236cc824192c2e41666a2492a6c456501fe25a'
+assert shade['actual_source_canonical_materials']['actual_mom_genuine_live_packed_source']['mint_torso.png']['actual_packed_sha256']=='622c27b1e2441c118ec2b3720ae851d76a70b884ad77bd7cd8c283afd1865d24'
+for name in ('shade-light-source.json','shade-light-loaded.json'):(out/name).write_bytes((p/name).read_bytes())
+summary['actual_hook_only_genuine_light_response']={'actual_shade_source_sha256':shade['actual_same_run_before_after_source_sha256'],'actual_reopened_light_sha256':hashlib.sha256((p/'shade-light-loaded.json').read_bytes()).hexdigest(),'actual_scope':[0,16],'actual_all164_loaded':True,'actual_non_hook147_original_light_states':True,'actual_accepted_prior_49_90_148_light_states_preserved':shade['actual_f49_f90_f148_old_light_state_preserved'],'genuine_live_mint_texture_SHA_preserved':True,'no_visual_claim':True}
 vis=json.loads((p/'official-pair-visibility.json').read_text())
 assert vis['native_sha256']==d['native_sha256'] and vis['official_snapshot_sha256']==summary['native_evidence_sha256'] and vis['ordinals']==list(range(164))
 # Same exact active candidate triangle count agreement with independently evaluated current role visibility.

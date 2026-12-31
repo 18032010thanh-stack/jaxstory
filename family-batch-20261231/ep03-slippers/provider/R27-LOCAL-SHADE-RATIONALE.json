@@ -1,0 +1,279 @@
+{
+  "status": "R27 hook-only genuine source shading candidate, actual local nonrender diagnostics; no actual pixels/art/stage approval",
+  "prior_actual_r26_render_job_sha256": "f450e10a8157678e0a2061488f1d5cedd77334a3862f3978d92f13774543c8fa",
+  "source_actual_genuine_mint_arm_texture": {
+    "node": "Image Texture",
+    "image": "mint_arm.png",
+    "sha256": "055e7aa4af0b08dfe29809fa72236cc824192c2e41666a2492a6c456501fe25a",
+    "size": [
+      960,
+      640
+    ],
+    "opaque_rgb_median": [
+      204,
+      220,
+      207
+    ],
+    "greenish_pixels": 492800,
+    "greenish_rgb_median": [
+      200,
+      223,
+      210
+    ]
+  },
+  "source_actual_genuine_mint_torso_texture": {
+    "node": "Image Texture",
+    "image": "mint_torso.png",
+    "sha256": "622c27b1e2441c118ec2b3720ae851d76a70b884ad77bd7cd8c283afd1865d24",
+    "size": [
+      960,
+      640
+    ],
+    "opaque_rgb_median": [
+      204,
+      225,
+      214
+    ],
+    "greenish_pixels": 568503,
+    "greenish_rgb_median": [
+      202,
+      224,
+      211
+    ]
+  },
+  "source_actual_R26_A5_sleeve_near_white_median_RGB8": [
+    212,
+    212,
+    203
+  ],
+  "source_actual_Grandma_live_original_flower_base_diffuse": [
+    0.7230551242828369,
+    0.4793201684951782,
+    0.35153260827064514,
+    1.0
+  ],
+  "material_target": "recognizable genuine light mint and genuine warm floral; no exact source pixel matching or hair/texture/rig change",
+  "actual_source_evaluated_light_bracket_status": "actual source evaluated first-hit geometry, real source light transforms and approximate Lambertian/direct soft emitter shadow ray calculation only; not rendered pixels or QA. Indirect bounce/AgX not predicted.",
+  "actual_source_surface_approximate_direct_bracket": {
+    "Grandma canonical hair/face": {
+      "sample_count": 13,
+      "baseline_direct_green_red_ratio": 0.8798646359115072,
+      "baseline_direct_blue_red_ratio": 0.7198646691892577,
+      "candidate_medians": {
+        "A_modest": {
+          "relative_direct_rgb_sum": 0.7412618795855082,
+          "direct_RGB_balance_G_over_R": 0.9800000000000001,
+          "direct_RGB_balance_B_over_R": 0.9400000000000001
+        },
+        "B_balanced": {
+          "relative_direct_rgb_sum": 0.5184350393960664,
+          "direct_RGB_balance_G_over_R": 1.0203498427204487,
+          "direct_RGB_balance_B_over_R": 0.9591660598820146
+        },
+        "C_deeper": {
+          "relative_direct_rgb_sum": 0.36414502787696273,
+          "direct_RGB_balance_G_over_R": 1.0203438352707812,
+          "direct_RGB_balance_B_over_R": 0.9693678954527245
+        }
+      }
+    },
+    "Grandma genuine floral cloth": {
+      "sample_count": 23,
+      "baseline_direct_green_red_ratio": 0.8903497376478663,
+      "baseline_direct_blue_red_ratio": 0.7528874611810406,
+      "candidate_medians": {
+        "A_modest": {
+          "relative_direct_rgb_sum": 0.752196217634548,
+          "direct_RGB_balance_G_over_R": 0.9933947601106485,
+          "direct_RGB_balance_B_over_R": 0.9576464490782036
+        },
+        "B_balanced": {
+          "relative_direct_rgb_sum": 0.5359375015190041,
+          "direct_RGB_balance_G_over_R": 1.0199700869504162,
+          "direct_RGB_balance_B_over_R": 0.9695670972121745
+        },
+        "C_deeper": {
+          "relative_direct_rgb_sum": 0.3824086035068202,
+          "direct_RGB_balance_G_over_R": 1.0204978268187161,
+          "direct_RGB_balance_B_over_R": 0.9795757591595109
+        }
+      }
+    },
+    "Mom canonical mint cloth": {
+      "sample_count": 17,
+      "baseline_direct_green_red_ratio": 0.8734623744627372,
+      "baseline_direct_blue_red_ratio": 0.7227427668426206,
+      "candidate_medians": {
+        "A_modest": {
+          "relative_direct_rgb_sum": 0.7589899804538639,
+          "direct_RGB_balance_G_over_R": 0.9878191537030704,
+          "direct_RGB_balance_B_over_R": 0.9567109197495145
+        },
+        "B_balanced": {
+          "relative_direct_rgb_sum": 0.5417347930868593,
+          "direct_RGB_balance_G_over_R": 1.015478485606766,
+          "direct_RGB_balance_B_over_R": 0.9632965490088607
+        },
+        "C_deeper": {
+          "relative_direct_rgb_sum": 0.39040771151692594,
+          "direct_RGB_balance_G_over_R": 1.015496310160898,
+          "direct_RGB_balance_B_over_R": 0.9736848807026495
+        }
+      }
+    },
+    "Mom genuine platinum hair/face": {
+      "sample_count": 1,
+      "baseline_direct_green_red_ratio": 0.8638361636452591,
+      "baseline_direct_blue_red_ratio": 0.7133267851585496,
+      "candidate_medians": {
+        "A_modest": {
+          "relative_direct_rgb_sum": 0.7658878177116422,
+          "direct_RGB_balance_G_over_R": 0.9871984571725377,
+          "direct_RGB_balance_B_over_R": 0.9553898090072329
+        },
+        "B_balanced": {
+          "relative_direct_rgb_sum": 0.5495349628970034,
+          "direct_RGB_balance_G_over_R": 1.0121285930626809,
+          "direct_RGB_balance_B_over_R": 0.9617891634129195
+        },
+        "C_deeper": {
+          "relative_direct_rgb_sum": 0.39926403932498705,
+          "direct_RGB_balance_G_over_R": 1.0119445342214355,
+          "direct_RGB_balance_B_over_R": 0.9721057504124387
+        }
+      }
+    },
+    "Redhead canonical face": {
+      "sample_count": 2,
+      "baseline_direct_green_red_ratio": 0.9659787312958146,
+      "baseline_direct_blue_red_ratio": 0.9166379016207499,
+      "candidate_medians": {
+        "A_modest": {
+          "relative_direct_rgb_sum": 0.8038490822755899,
+          "direct_RGB_balance_G_over_R": 1.0101572005494996,
+          "direct_RGB_balance_B_over_R": 0.9758952929604177
+        },
+        "B_balanced": {
+          "relative_direct_rgb_sum": 0.5854154874587828,
+          "direct_RGB_balance_G_over_R": 1.0354371299322604,
+          "direct_RGB_balance_B_over_R": 0.984645103104238
+        },
+        "C_deeper": {
+          "relative_direct_rgb_sum": 0.4285988069601854,
+          "direct_RGB_balance_G_over_R": 1.031223600357923,
+          "direct_RGB_balance_B_over_R": 0.9870120511920546
+        }
+      }
+    }
+  },
+  "selected_candidate": "B_balanced",
+  "actual_candidate_light_definitions": {
+    "Family honey ceiling softbox": [
+      0.45,
+      [
+        0.98,
+        1.0,
+        0.94
+      ]
+    ],
+    "Family window wash": [
+      0.63,
+      [
+        0.94,
+        1.0,
+        0.96
+      ]
+    ],
+    "Family soft reading edge": [
+      0.5,
+      [
+        1.0,
+        0.99,
+        0.95
+      ]
+    ],
+    "Porch indirect fill": [
+      0.8,
+      [
+        0.96,
+        1.0,
+        1.0
+      ]
+    ],
+    "Neighbor afternoon bounce": [
+      0.85,
+      [
+        1.0,
+        0.98,
+        0.95
+      ]
+    ],
+    "Late afternoon broad sun": [
+      0.6,
+      [
+        1.0,
+        1.0,
+        0.98
+      ]
+    ]
+  },
+  "actual_source_non_hook_bound_preserved": true,
+  "actual_accepted49_90_148_original_light_states": {
+    "49": true,
+    "90": true,
+    "148": true
+  },
+  "actual_local_current_native_sha256": "0673f7e7dfd3d05f2a478d593cf7fc10b4fb7c549dd7c24029262038c13a1d1f",
+  "actual_local_full_source_light_state_sha256": "4291e9d81b943df7edc5d3d20def7a8f207e889b1702f61932fe5bcd84b19b12",
+  "actual_local_reopened_loaded_sha256": "5eacd54b097b2b3fe4c77dfb767af47b88d71e9f18c71823305e3f2cf3bf1c93",
+  "actual_analytic_bracket_sha256": "d5e0dd1dce81ab643e95d5713d814ec1739e0ed5a9a55b39f1dc53bf87a6ea84",
+  "actual_fresh_provider_allowed_witness_ordinals": [
+    0
+  ],
+  "actual_full_unscoped_source_test": {
+    "native_sha256": "f27cf14cbfa067ce5760ebccf226ebc84b9296f191453bd5fdaacc080f2d6087",
+    "source_proof_sha256": "4ea462f86b7fe925e559b81c50e50995b6279076b613d2cdc6326d3d424e59f0",
+    "all147_outside_hook_exact_original": true,
+    "three_unrelated_extra_source_lights_exact_unchanged": [
+      "Closet frosted ceiling",
+      "Closet off-camera daylight",
+      "Earth inset soft key"
+    ],
+    "issues": []
+  },
+  "current_exact_local_full164_physical_and_112_visibility": {
+    "primary_collision_flags": 0,
+    "broad_contact_counts": {
+      "actor_art": 12,
+      "distinct_prop_art": 10,
+      "same_assembly_pair_types": 86
+    },
+    "unexpected_material_pairs": 0,
+    "source_optical_rows": 112,
+    "actual_optical_details_exact_prior_except_native_sha": true
+  },
+  "source_code_sha256": {
+    "hook_shade_loaded_preflight.py": "1403a6d7439d98803f9709b3de92306bf28ceeab7122edc0e0111ef64e4600cd",
+    "probe_hook_light_response.py": "627718b3c8316e7eaffe9324167577d7400fb8a2cf6ac043eaf38ffcf076af5f",
+    "opening_hook_light_r27.py": "1280dab29565955c29be8a5d1e985ae5528f5769dd2c63914b8a56127db71583"
+  },
+  "witness_scope_regression": {
+    "scope": "synthetic receipt/IO regression only, not a producer approval, renderer result or actual provider fixture; no synthetic image retained or published",
+    "expected_output_ordinals": [
+      0
+    ],
+    "checks": {
+      "synthetic_positive_exact_one_export": true,
+      "unexpected_previous_scope_png_rejected": true,
+      "missing_png_rejected": true,
+      "stale_three_frame_plan_rejected": true,
+      "stale_three_frame_receipt_rejected": true,
+      "tampered_picture_rejected_before_packaging": true,
+      "pure_gate_expected_exact_scope": true,
+      "stale_three_count_gate_rejected": true,
+      "scope_cli_actual_one": true,
+      "actual_workflow_partition_then_encrypted_checkpoint_upload_then_packaging": true
+    },
+    "check_count": 10
+  }
+}
