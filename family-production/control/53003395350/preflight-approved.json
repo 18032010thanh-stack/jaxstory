@@ -1,0 +1,16 @@
+{
+  "context": {
+    "repository": "18032010thanh-stack/jaxstory",
+    "run_id": "53003395350",
+    "run_attempt": "1",
+    "job": "scene-witness",
+    "workflow_commit": "771f731ba11624b5c71029cd13749ffa7ac3a4dd",
+    "runner_name": "GitHub Actions 1000013074"
+  },
+  "phase": "preflight-approved",
+  "basis": {
+    "native_sha256": "7737eb491e6db1367eb783d8b8dc0158eed4a9e46df34f9fb74f62cafbef3126",
+    "snapshot_sha256": "a3d9aeda24836ac2a74997a4643cdf53ebcfc7f353cde789ac5de54c85ed4d97"
+  },
+  "decision": "REJECT_NATIVE_GATE_MISSING_ACTUAL_DONOR_SNAPSHOT_DEPENDENCY"
+}
