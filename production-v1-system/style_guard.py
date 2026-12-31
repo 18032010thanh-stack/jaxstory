@@ -273,7 +273,7 @@ def audio_validate(root,manifest,wav,frames,source_sha,policy=None,fixture_test=
     allowed_modes={"replace_source_dialogue_with_en_no_source_dialogue_overlay","retain_authorized_english_dialogue"} if lang=="en" else {"replace_en_with_vi_no_source_dialogue_overlay"}
     require(m["schema"]==1 and m["source_sha256"]==source_sha and m["source_language"].strip() and
             m["script_language"]==m["voice_language"]==m["subtitle_language"]==lang and m["dialogue_mode"] in allowed_modes,
-            "audio replacement/language/source contract mismatch; English default, historic VI only if locked")
+            "audio replacement/language/source contract mismatch; English default; Vietnamese only with explicit locked owner scope")
     script=ref(root,m["dialogue_script"])
     if policy:require(digest(script)==policy["dialogue_script_sha256"],"dialogue script differs from locked production contract")
     require(m["script_language_review"].strip(),"dialogue script language review missing")
