@@ -42,7 +42,7 @@ jobs:
           grep "$file$" blender.sha256 | sha256sum -c -
           tar xf "$file"
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
-      - name: Reconstruct exact approved cast and R12 actual-visibility and grounded opening; no images
+      - name: Reconstruct exact approved cast and R19 grounded opening with same-run motion and neutral donor evidence; no images
         run: |
           set -euo pipefail
           bash "$EP/gh_workflow_steps.sh" assemble
@@ -60,7 +60,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" await-review "$JOB" "$PROOF" --timeout 840
           bash "$EP/gh_workflow_steps.sh" contract
           /usr/bin/python3 production-v1-system/v1.py init "$JOB"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r12-v11
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r19-v11
           mkdir -p "$PROOF/outbound-only"
           cert="$PROOF/checkpoint-recipient.pem"
           curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
@@ -78,10 +78,44 @@ jobs:
             ${{ runner.temp }}/ep04-toys-provider-proof/outbound-only/checkpoint.sha256
           if-no-files-found: error
           retention-days: 3
-      - uses: actions/download-artifact@v4
-        with:
-          name: ep04-toys-entry-exact-native-checkpoint-ciphertext-only
-          path: ${{ runner.temp }}/ep04-restored-checkpoint
+      - name: Retry exact same-run ciphertext readback through verified GitHub artifact endpoint
+        env:
+          BACKUP_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          test -n "$BACKUP_ID"
+          out="$RUNNER_TEMP/ep04-restored-checkpoint"
+          mkdir -p "$out"
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$BACKUP_ID"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$out/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$out/durable.zip.part"; then
+              /usr/bin/python3 - "$out" "$BACKUP_ID" <<'PYTHON'
+          import hashlib,json,os,sys,zipfile,shutil
+          from pathlib import Path
+          q=Path(sys.argv[1]); d=json.loads((q/'api.json.part').read_text())
+          assert d['id']==int(sys.argv[2]) and not d['expired']
+          assert d['name']=='ep04-toys-entry-exact-native-checkpoint-ciphertext-only'
+          assert d['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert d['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: checksum=hashlib.file_digest(f,'sha256').hexdigest()
+          assert d['digest']=='sha256:'+checksum
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as f, a.open(n) as g: shutil.copyfileobj(g,f)
+          print('Verified indexed exact same-run provider archive',checksum)
+          PYTHON
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
       - name: Verify durable readonly backup and render only two bounded V1.1 witnesses
         env:
           BACKUP_ID: ${{ steps.backup.outputs.artifact-id }}
@@ -95,7 +129,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" bind "$JOB" "$PROOF"
           /usr/bin/python3 production-v1-system/v1.py render "$JOB" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json"
           /usr/bin/python3 "$EP/safe_witness_export.py" "$JOB" "$PROOF" "$RUNNER_TEMP/ep04-safe-witness"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r12-v11-witness
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r19-v11-witness
           tar -C "$PROOF" -cf "$RUNNER_TEMP/ep04-entry-private-witness.tar" private-store
           openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep04-entry-private-witness.tar" -outform DER -out "$PROOF/outbound-only/witness-checkpoint.tar.cms" "$PROOF/checkpoint-recipient.pem"
           rm -f "$RUNNER_TEMP/ep04-entry-private-witness.tar"

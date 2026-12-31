@@ -4,7 +4,7 @@
   "stage": "V1.1",
   "episode": "EP04",
   "scene": "toys-01-entry",
-  "attempt": "v11-r12",
+  "attempt": "v11-r19",
   "backend": "github-actions-ubuntu24-x64-blender4.3.2-cycles-cpu",
   "source_clock": "source-clock.json",
   "native_blend": "native.blend",
@@ -32,7 +32,9 @@
     "redhead-outfit-witness.json",
     "physical-native-review.json",
     "prop_sources.json",
-    "visibility-preflight.json"
+    "visibility-preflight.json",
+    "provider-candidate-visibility.json",
+    "opening-motion-numeric.json"
   ],
   "output_ordinals": [
     0,

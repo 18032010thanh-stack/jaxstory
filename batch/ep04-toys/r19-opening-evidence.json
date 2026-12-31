@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "stage": "V1.1",
+  "scope": "Local authoring validation only; independent QA must reassess the later actual provider-native basis, no picture made",
+  "diagnostic_native_sha256": "ff3423b3220717d29bb821e932e3ece6b48b5f4d9201e16fad0e51cc84a98174",
+  "source_output_ordinals": [
+    0,
+    218
+  ],
+  "changed_from_r12": [
+    {
+      "issue_id": "FAM04-S01-BABY-TOYBODY-001",
+      "change": "Individual claimant root path keeps face and body clear; native arm reaches from the side and stops before Dad latches the grounded truck."
+    },
+    {
+      "issue_id": "FAM04-S01-DAD-PRONEHEAD-002",
+      "change": "Unique toy moved ahead of prone body; deliberately placed actual bare palm contact, torso support and pitch; no rig edits."
+    },
+    {
+      "issue_id": "FAM04-S01-REDSIGN-003",
+      "change": "Observer root path keeps identity and head away from the real plate; sign is retained visibly with the graphics readable."
+    },
+    {
+      "issue_id": "FAM04-S01-PRONE-ARMFLOOR-004",
+      "change": "Re-authored arms and planted actual torso; original hair physically clears floor with native pitch correction."
+    }
+  ],
+  "source_story": "Carry through last frame, floor/claim, Baby reaches, Dad withholds and lifts, readable excuse, same toy prone.",
+  "observed_active_pair_count": 5,
+  "active_actor_art_pairs_classification": "All five local producer candidates are actual held outer-shell native palm contacts; no physical PASS inferred.",
+  "cut_frame_44_exact": {
+    "active_left_right_palm_bvh_count": [
+      253,
+      444
+    ],
+    "active_forearm_pairs": 0,
+    "toy_min_frame_edge_fraction": 0.301889
+  },
+  "prone_48_actual_support": {
+    "floor_upper_surface_z": 0.036,
+    "actual_torso_surface_z": 0.0405,
+    "minimum_actual_arm_z": 0.13805,
+    "minimum_actual_hand_z": 0.054715,
+    "toy_wheel_surface_z": 0.046
+  },
+  "local_actual_full_frustum": {
+    "approx_min_primary_role_fraction_to_any_edge": 0.063897,
+    "ray_look_readability": "Still waiting exact real images."
+  },
+  "corresponding_provider_image_state": "none",
+  "same_native_opening_architecture_candidate_count": 0
+}

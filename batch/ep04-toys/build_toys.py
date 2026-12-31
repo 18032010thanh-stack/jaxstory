@@ -607,7 +607,11 @@ if hp:=os.getenv('TOYS_TANK_PLANT_SOLVER'):
  sp=importlib.util.spec_from_file_location('ep04_opening_physics_r11',Path(__file__).resolve().with_name('opening_physics_r11.py'))
  ph=importlib.util.module_from_spec(sp);sp.loader.exec_module(ph);diagnostics=ph.attach(hp)
  OUT.with_suffix('.opening_physics.json').write_text(json.dumps(diagnostics,indent=2)+'\n')
- S['physical_candidate']='R11: exact native sole pin with original helper and lifted prop verified by evaluated mesh; independent QA pending'
+ sp=importlib.util.spec_from_file_location('ep04_opening_choreography',Path(__file__).resolve().with_name('opening_choreography.py'))
+ new=importlib.util.module_from_spec(sp);sp.loader.exec_module(new)
+ corrected=new.attach()
+ OUT.with_suffix('.opening_choreography.json').write_text(json.dumps(corrected,indent=2)+'\n')
+ S['physical_candidate']='R19 original-equivalent native actor basis and local physical repair; independent current provider review required'
 S.frame_set(1);b.context.view_layer.update()
 b.context.preferences.filepaths.save_version=0
 b.ops.file.pack_all()

@@ -47,7 +47,10 @@ def gate_expected(e,job,provider_read,d):
  need(d['native_sha256']==sha(job/r['native_blend']) and d['frame_range']==r['output_ordinals'],'Native evidence does not bind exact runner bytes')
  return {'schema':1,'episode':'EP04','scene':'toys-01-entry','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
          'run_id':int(e['GITHUB_RUN_ID']),'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'job_id':provider_read['job']['id'],
-         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native-evidence.json'),'authorized_output_ordinals':[16,143]}
+         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native-evidence.json'),
+         'same_run_neutral_snapshot_sha256':sha(job/'donor.json'),'same_run_visibility_sha256':sha(job/'provider-candidate-visibility.json'),
+         'same_run_opening_motion_sha256':sha(job/'opening-motion-numeric.json'),
+         'authorized_output_ordinals':[16,143]}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')

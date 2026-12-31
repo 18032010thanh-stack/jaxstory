@@ -7,6 +7,15 @@ assert os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')=='
 n=(p/'native-evidence.json').read_bytes();d=json.loads(n)
 assert d['method']=='actual-loaded-blender-style-v1' and d['frame_range']==[0,218]
 assert d['native_sha256']==hashlib.sha256((p/'native.blend').read_bytes()).hexdigest()
+neutral=(p/'donor.json').read_bytes();nd=json.loads(neutral)
+assert nd['method']=='actual-loaded-blender-style-v1' and nd['frame_range']==[0,0]
+assert nd['native_sha256']==hashlib.sha256((p/'donor.native.blend').read_bytes()).hexdigest()
+visibility=(p/'provider-candidate-visibility.json').read_bytes();vd=json.loads(visibility)
+assert vd['native_sha256']==d['native_sha256'] and vd['native_evidence_sha256']==hashlib.sha256(n).hexdigest()
+diff={k:[x for x,v in d['actor_identities'][k].items() if nd['actor_identities'][k][x]!=v] for k in d['actor_identities']}
+motion=(p/'opening-motion-numeric.json').read_bytes();md=json.loads(motion)
+assert md['native_sha256']==d['native_sha256'] and md['official_output_ordinals']==[0,218]
+assert md['active_prop_pairs']['frames']==219 and md['architecture']['frames']==219
 prov=provider_gate.provider(provider_gate.env());evidence=provider_gate.gate_expected(provider_gate.env(),p,prov,d)
 hits=collections.defaultdict(list)
 for f,row in d['diagnostics'].items():
@@ -19,6 +28,9 @@ summary={'stage':'V1.1','episode':'EP04','scene':'toys-01-entry','evidence_scope
  'camera_solid_or_near_flags':[int(i) for i,x in d['cinematic'].items() if x['camera_inside_closed_solid'] or x['near_clip_geometry']],
  'intersection_candidates':[{'actor':a,'art':b,'ordinals_count':len(r),'first':r[0],'last':r[-1]} for (a,b),r in sorted(hits.items())],
  'scope_cameras_and_paths':{'count_camera_definitions':len(d['cameras']),'dependency_count':len(json.loads((p/'rebased-deps.json').read_text())['dependencies'])},
- 'same_scope_actual_visibility':json.loads((p/'visibility-preflight.json').read_text()), 'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
+ 'same_scope_actual_visibility':json.loads((p/'visibility-preflight.json').read_text()), 'same_job_neutral_donor':{'method':nd['method'],'native_sha256':nd['native_sha256'],'snapshot_sha256':hashlib.sha256(neutral).hexdigest(),'identity_differences':diff,'actor_identities':nd['actor_identities']},'active_actual_bvh_candidate_pairs':vd['active_pair_count'],'hidden_only_actual_bvh_candidate_pairs':vd['hidden_only_pair_count'],'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
+with gzip.open(out/'independent-neutral-donor-numeric.json.gz','wb') as z:z.write(neutral)
+with gzip.open(out/'same-run-candidate-visibility.json.gz','wb') as z:z.write(visibility)
+with gzip.open(out/'same-run-opening-motion-numeric.json.gz','wb') as z:z.write(motion)
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
