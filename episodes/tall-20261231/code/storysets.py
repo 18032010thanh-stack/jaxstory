@@ -51,13 +51,14 @@ def school(p,open_window=False):
  return root,roof
 def sedan(p):
  e=emp('Dark green sedan',p)
- cube('Front and rear body',(0,0,.63),(4.30,1.78,.67),'224d50',e,.18);cube('Roofed cabin',(.12,0,1.09),(2.59,1.55,.69),'31605e',e,.21)
+ cube('Front and rear body',(0,0,.63),(4.30,1.78,.67),'285f51',e,.18);cube('Roofed cabin',(.12,0,1.09),(2.59,1.55,.69),'3e7868',e,.21)
+ cube('Wide glazed rear hatch',(1.05,0,1.443),(.63,1.36,.055),'a4c5cd',e,.035);cube('Wide glazed front hatch',(-.77,0,1.447),(.64,1.36,.055),'94bdc9',e,.035)
  for s in [-1,1]:
   for x in [-.42,.64]:cube('Car side window',(x,s*.771,1.20),(.94,.035,.39),'81b0b8',e,.05)
   for x in [-1.33,1.34]:
    cyl('Tyre',(x,s*.86,.45),.41,.22,'252830',e,24,(90,0,0));cyl('Wheel rim',(x,s*.996,.45),.22,.03,'cac9bf',e,20,(90,0,0))
   cube('Side chrome molding',(0,s*.897,.71),(3.93,.032,.051),'b5b3a6',e)
- cube('Hood',(-1.45,0,.96),(1.18,1.60,.15),'33635a',e,.08)
+ cube('Hood',(-1.45,0,.96),(1.18,1.60,.15),'4a8d74',e,.08)
  for y in [-.63,.63]:
   cube('Car headlight',(-2.16,y,.70),(.045,.31,.19),'ede3b3',e,.026)
  return e

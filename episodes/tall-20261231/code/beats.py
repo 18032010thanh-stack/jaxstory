@@ -176,15 +176,29 @@ def F():
  save()
 def G():
  load_cast();backdrop();g=g_actor(0,4.9,.1,-3);car=sedan((3.43,4.2,.11));driver=actor('Driver','PD_AP06',.43,-.1,.38,.11,-30);face(driver,0,133)
+ # Reference-specific, stable white-haired elder with a blue-green shirt; keep existing R6 anatomy.
+ wardrobe_color(driver,{'top':'388b78','pants':'466875'},'TALL-DRIVER / silver hair, green-blue shirt, flattened depth')
+ hx=next((o for n,o in packs.items() if n.lower()=='brother 03 hair'),None)
+ if hx:
+  hj=packs[registry['PD_BRO_03']['role_object']+' Head'];hair=hx.copy();hair.animation_data_clear();hair.data=hx.data.copy();hair.data.materials.clear();hair.data.materials.append(mat('e8e5d4'));hair.name='Driver silver side-part, approved donor hairstyle';C.objects.link(hair);hair.hide_render=False;hair.hide_set(False);hair.parent=driver['j']['Head'];hair.matrix_parent_inverse.identity();hair.matrix_basis=hj.matrix_world.inverted_safe()@hx.matrix_world
+ else:raise RuntimeError('Source hairstyle unavailable; do not substitute basic geometry')
  # Heel-to-roof and compressed body as two consequences, not a cut to an unrelated flat model.
  for t,foot,h in [(0,(-28,-1,0),(-15,0,2)),(.51,(-54,0,0),(-6,0,0)),(.94,(-9,0,0),(10,0,-6)),(1.08,(0,0,0),(17,-1,-8)),(1.40,(-26,0,0),(12,0,-9)),(1.85,(-47,0,0),(15,-2,-6)),(2.42,(-39,0,0),(8,-3,1)),(3.64,(-22,0,0),(4,2,-3))]:
   pose(g,t,RL=foot,H=h,LL=(0,0,0),LA=(-12,-9,0),RA=(-15,14,0))
- p0=car.scale.copy();scl(car,0,p0);scl(car,.89,p0);scl(car,1.07,(1.06,1.11,.19));scl(car,1.22,(1.06,1.12,.14));scl(car,3.65,(1.06,1.12,.14))
- ds=driver['base'].scale.copy();scl(driver['base'],0,ds);scl(driver['base'],.91,ds);scl(driver['base'],1.10,(ds.x,ds.y*.16,ds.z*.88));rot(driver['base'],1.12,(0,0,57));rot(driver['base'],2.33,(0,0,61));rot(driver['base'],2.98,(0,0,-6));
+ # The actual offending foot moves fully PAST the squashed sedan; leave an unobstructed aftermath, not an eye-level black wall.
+ g0=g['base'].location.copy();pos(g['base'],0,g0+V((-5.9,-.4,.06)));pos(g['base'],.43,g0+V((-3.42,.10,.20)));pos(g['base'],.87,g0+V((-.35,.02,.12)));pos(g['base'],1.08,g0);pos(g['base'],1.56,g0+V((-1.9,1.05,.03)));pos(g['base'],2.23,g0+V((-7.9,3.4,.02)));pos(g['base'],3.63,g0+V((-9.2,3.5,0)))
+ for tt,where in [(0,(3.40,4.1,-.58)),(1.05,(3.40,4.1,-.50)),(1.40,(3.25,3.7,.15)),(1.93,(2.56,2.63,.12)),(2.36,(2.41,2.03,.12)),(3.65,(2.41,2.03,.12))]:pos(driver['base'],tt,where)
+ p0=car.scale.copy();scl(car,0,p0);scl(car,.89,p0);scl(car,1.07,(1.06,1.11,.19));scl(car,1.22,(1.06,1.12,.18));scl(car,3.65,(1.06,1.12,.18))
+ ds=driver['base'].scale.copy();scl(driver['base'],0,ds);scl(driver['base'],.91,ds);scl(driver['base'],1.10,(ds.x,ds.y*.16,ds.z*.88));pose(driver,0,LL=(-73,0,0),RL=(-75,0,0));pose(driver,1.12,LL=(-73,0,0),RL=(-75,0,0));pose(driver,1.57,LL=(-18,0,0),RL=(-24,0,0));pose(driver,1.94,LL=(0,0,0),RL=(0,0,0));front=17 if VER==1 else -17;profile=108 if VER==1 else 73;rot(driver['base'],1.12,(0,0,front));rot(driver['base'],2.35,(0,0,front));rot(driver['base'],2.68,(0,0,front+(profile-front)*.5));rot(driver['base'],2.97,(0,0,profile));rot(driver['base'],3.14,(0,0,profile));rot(driver['base'],3.58,(0,0,front));
  for t,r,mid in [(0,(-35,12,0),133),(1.26,(-62,16,1),29),(1.72,(-104,21,0),30),(2.34,(-130,15,-4),30),(2.76,(-94,19,3),40),(3.55,(-110,8,1),34)]:pose(driver,t,RA=r,H=(-9,2,18),LA=(-17,-12,2));face(driver,t,mid)
  rows=[((3.1,4.,1.5),(3.8,-10,1.6),38,'Tire-level impact'),((3.1,4.2,.85),(3.0,-9.7,2.6),41,'Flattened car after foot lifts'),((.25,.65,1.2),(1.8,-5.55,.45),42,'Its owner is flat but perfectly fine')]
  alt=[((2.9,4.,1.25),(-3.4,-9.1,.7),38,'Roof shadow moves first'),((3.25,4.0,.75),(-4.3,-8.3,3.5),39,'Four flat tires'),((.2,1,1.16),(-3.3,-5.75,.8),39,'Fine, really')]
- shotseq([2255,2320,2396],2255,rows,VER==2,alt);save()
+ shotseq([2255,2320,2396],2255,rows,VER==2,alt)
+ marks=sorted(S.timeline_markers,key=lambda m:m.frame);sg=1 if VER==1 else -1
+ track_motion(marks[0],1,65,lambda f,u:(3.3,4.04,1.25),lambda f,u:(sg*(8.5-.75*u),-8.6,4.1-.48*u),35)
+ track_motion(marks[1],66,141,lambda f,u:(3.30,4.0,.58),lambda f,u:(sg*(4.9-.45*u),-12.2,3.1-.35*u),37)
+ track_motion(marks[2],142,221,lambda f,u:driver['j']['Head'].matrix_world.translation*.66+V((3.43,4.15,.32))*.34,(sg*4.32,-9.55,3.08),38)
+ save()
 def H():
  load_cast();backdrop();sc,roof=school((0,4.3,.16));g=g_actor(0,6.,3.7,-4);tr=actor('Teacher','PD_CLASSROOM_WOMAN',.4,1.4,-.25,.15,-8)
  kp=[actor('Pupil','PD_BRO_02',.45,-3.6,-3.2,.15,2),actor('PupilB','PD_AP05_FOOTBALL',.46,-1.73,-3.0,.15,-14),actor('Classmate','PD_BRO_07',.43,-.35,-3.45,.15,20)]
