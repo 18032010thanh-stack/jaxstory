@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "693c670ef87bd37dfe4ff54bb52dab0f86db5dc4",
+  "run_id": 53025332163,
+  "run_attempt": 1,
+  "job_id": 164188317150,
+  "native_sha256": "7979bb07402583d1944667a8defc7f15c370265a9fe487928beae6c47a8b69d5",
+  "snapshot_sha256": "f154c016e59d0ce5e98b239ee62d848f4c312585a0db219717a0c7a51483ba26",
+  "same_run_neutral_snapshot_sha256": "502b06bf002e6ff4bef1a6b9c24b7e9c32624601688b30856ae9dc3999d915d7",
+  "same_run_visibility_sha256": "879c8da7bdcf4d1ab268e6b4edddfafa7d5d02575acf9ffccb069e7e2e3ba4cd",
+  "same_run_opening_motion_sha256": "937fe7c89b084879edc878e79342d054eb52d2e077470b7ebaee4d581cd4523e",
+  "same_run_opening_visual_logic_sha256": "a90b4503c3042c4f9a78baea294f0dd55db2779e4ccf4fde7f7593d3ad86c927",
+  "current_actual_face_witness_sha256": "ba3d43225880c282b50eb492152bb06272a0aa6a52d900806d74d4ba2004df1c",
+  "neutral_actual_face_witness_sha256": "7898b00cfed443b50b808d292b391159b2c3fb0621cd2a8854a56399f380aa86",
+  "authorized_output_ordinals": [
+    16,
+    143,
+    196
+  ],
+  "producer": "a4-toys-producer",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct current producer and A5 affirmed fresh retry. Root independently verified current archive, all seven complete substantive current files identical prior reviewed native except transport hashes and runtime timing, current actual 219/69 full role/physical/visibility/face and canonical donor checks. Every immutable approval file digest was automatically derived and independently confirmed by exact raw committed readback. Bounded only three current images, prior visual issues remain open until actual rendered review; no stage or motion lock.",
+  "evidence_commit": "56c6ce6d551d848f2562ef776c6a5a33a0742582",
+  "evidence_files": {
+    "redhead-outfit-witness.json": "79f01492fe74bdbf80f0201ccf225b8ee577802366adc1a3cba57e18efeb9d0b",
+    "canonical-donor-evidence.json": "4c70c815cfc9eb02b0cc910b0635c3346491cb0f43d3daca1cab2fb402a04c8b",
+    "physical-native-review.json": "1312343b485039b130b67cb1d3f401993c3e0da9528b58a1cced9d043d3eca14",
+    "physical.json": "cfeb70930463f58c95071ef8a89e12864ab97f225d5fa5d7cb4401c3a2b87dfd"
+  }
+}
