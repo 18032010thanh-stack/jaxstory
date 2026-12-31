@@ -1,0 +1,1464 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "actual_provider_binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "25c0a62bea3305c6077d6ab9cac934bbd0d0b96b",
+    "run_id": 53031174257,
+    "run_attempt": 1,
+    "job_id": 164207697105,
+    "native_sha256": "b3d6285cdb2f5a135e0f8cec3b7388dd38f6c8a528cb22e68c8e1b1448b52df8",
+    "snapshot_sha256": "5d80656eada8cde4e11533a02ef4558e5983ccb4c319008f5b9d86b40d6a377a",
+    "same_run_neutral_snapshot_sha256": "a8ed8e3610d0d8e15b8ae729e700e7684cdc7460a6d19eeec4d7966521a6447a",
+    "same_run_visibility_sha256": "40535764108c70a194e5ad3f12e9e85260d6542d044c812c45b412a5a4b836d1",
+    "same_run_opening_motion_sha256": "dba626a0ad43e1b1a8d6f737611626b562caaa0b0ed98a1a3d3cfb4b6a3cdf3c",
+    "same_run_opening_visual_logic_sha256": "3a7a7557ad58af493192c6910251d01bbf6a853d7adc6df565d915842f65e3ec",
+    "same_run_r24_focal_probe_sha256": "10b31f02dd3775b89c09e6a40db791c77ff4acba9a494556eb21a89cf929fce9",
+    "same_run_r24_physical_focal_sha256": "2d42bcbcedcb1b7299fee60ff9c264d8ecadec644556da4db643cbcc9c33dee4",
+    "current_actual_face_witness_sha256": "c8b7be3f05ecc887e9c4fe5e234780691877c085e8959c3331a38df827dc28d4",
+    "neutral_actual_face_witness_sha256": "f63adcb5e70b77fd74a4547f42aae1897b75c12dfe9917d15a99cd369102c9fd",
+    "authorized_output_ordinals": [
+      143,
+      196
+    ]
+  },
+  "explicit_producer_affirmation": "Producer family_toys finds no current known material native veto to exact bounded R25 V1.1 proof output143/196 from this actual run and job. No scene/motion/visual/authorship approval; separate QA and Root necessary.",
+  "current_same_job_physical_reader_method": "actual-loaded-blender-style-v1 + actual visibility-conditioned meshes, 69 ray observations, source expressions and native camera stage",
+  "actual_evaluated_provider_motion_frames": 219,
+  "active_candidate_count": 9,
+  "hidden_candidate_count": 83,
+  "actual_architecture_intersections": {
+    "frames": 219,
+    "evaluated_pairs": 247,
+    "hits": []
+  },
+  "direct_focal_native_69_evidence": {
+    "same_run_opening_visual_logic_sha256": "3a7a7557ad58af493192c6910251d01bbf6a853d7adc6df565d915842f65e3ec",
+    "current_measured_scoped_rays": 69,
+    "all_actual_prone_local_frames": [
+      172,
+      220
+    ],
+    "material_flags": [],
+    "reference_accepted_and_corrective_target_rows": {
+      "17": {
+        "cut": "01A Arrival silhouette",
+        "background": {
+          "0.09,0.9": [
+            "R23 Entry threshold true ceiling",
+            11.504
+          ],
+          "0.5,0.9": [
+            "R23 Entry threshold true ceiling",
+            11.09
+          ],
+          "0.91,0.9": [
+            "R23 Entry threshold true ceiling",
+            11.504
+          ],
+          "0.15,0.72": [
+            "R23 Entry exterior teal sky horizon",
+            65.282
+          ],
+          "0.86,0.72": [
+            "R23 Entry exterior teal sky horizon",
+            56.724
+          ],
+          "0.2,0.6": [
+            "R23 Entry exterior teal sky horizon",
+            62.104
+          ],
+          "0.5,0.58": [
+            "R23 Entry exterior teal sky horizon",
+            56.736
+          ],
+          "0.8,0.6": [
+            "R23 Entry exterior teal sky horizon",
+            55.056
+          ],
+          "0.12,0.05": [
+            "Entry rug",
+            7.523
+          ],
+          "0.85,0.05": [
+            "Entry rug",
+            7.49
+          ],
+          "0.26,0.709": [
+            "R23 Entry exterior teal sky horizon",
+            62.48
+          ],
+          "0.72,0.707": [
+            "R23 Entry exterior teal sky horizon",
+            56.789
+          ],
+          "0.23,0.54": [
+            "R23 Entry exterior teal sky horizon",
+            61.005
+          ],
+          "0.67,0.57": [
+            "R23 Entry exterior teal sky horizon",
+            55.253
+          ],
+          "0.46,0.76": [
+            "R23 Entry exterior teal sky horizon",
+            60.235
+          ],
+          "0.19,0.44": [
+            "R23 Entry exterior cottage cladding",
+            38.534
+          ],
+          "0.8,0.42": [
+            "R23 Entry exterior continuous lawn",
+            34.755
+          ],
+          "0.5,0.77": [
+            "R23 Entry exterior teal sky horizon",
+            59.982
+          ]
+        },
+        "face_rays": {
+          "Dad": {
+            "hidden": false,
+            "camera_bounds": [
+              0.4018,
+              0.57168,
+              0.63578,
+              0.73821,
+              10.81293
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 6,
+            "rays": [
+              {
+                "xy": [
+                  0.44815,
+                  0.69519
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.46998,
+                  0.69612
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.49202,
+                  0.69706
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.4602,
+                  0.68046
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.4794,
+                  0.68122
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.47018,
+                  0.71138
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              }
+            ]
+          },
+          "BabyBack": {
+            "hidden": false,
+            "camera_bounds": [
+              0.05474,
+              0.26355,
+              0.02705,
+              0.16765,
+              3.88308
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 0,
+            "rays": [
+              {
+                "xy": [
+                  0.1615,
+                  0.07067
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.13679,
+                  0.07156
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.11217,
+                  0.07244
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.14942,
+                  0.0559
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.12791,
+                  0.0567
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.1349,
+                  0.08693
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              }
+            ]
+          }
+        },
+        "family_pose": {
+          "baby_to_dad_horizontal_dot": 0.9997,
+          "baby_facing_camera_horizontal_dot": -0.9368,
+          "redhead_role_visible": false,
+          "toy_side_angle_from_frontal": 34.266,
+          "toy_3d_bounds": [
+            0.18036,
+            0.53926,
+            0.44223,
+            0.61801,
+            7.43014
+          ]
+        }
+      },
+      "144": {
+        "cut": "01E Excuse sign and lifted toy",
+        "background": {
+          "0.09,0.9": [
+            "R23 Lounge physically shaded ceiling",
+            9.93
+          ],
+          "0.5,0.9": [
+            "R23 Lounge physically shaded ceiling",
+            9.467
+          ],
+          "0.91,0.9": [
+            "R23 Lounge physically shaded ceiling",
+            9.93
+          ],
+          "0.15,0.72": [
+            "R23 Lounge physically shaded ceiling",
+            16.866
+          ],
+          "0.86,0.72": [
+            "R23 Lounge physically shaded ceiling",
+            16.907
+          ],
+          "0.2,0.6": [
+            "R23 Lounge abstract art warm paper",
+            16.853
+          ],
+          "0.5,0.58": [
+            "R23 Lounge mint back wall",
+            16.622
+          ],
+          "0.8,0.6": [
+            "R23 Lounge abstract art warm paper.002",
+            17.334
+          ],
+          "0.12,0.05": [
+            "R23 Lounge support matched rug",
+            6.995
+          ],
+          "0.85,0.05": [
+            "R23 Lounge support matched rug",
+            6.955
+          ]
+        },
+        "face_rays": {
+          "Dad": {
+            "hidden": false,
+            "camera_bounds": [
+              0.49591,
+              0.61359,
+              0.61347,
+              0.68335,
+              11.98336
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 6,
+            "rays": [
+              {
+                "xy": [
+                  0.53254,
+                  0.65133
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.54953,
+                  0.65178
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.56662,
+                  0.65224
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.54236,
+                  0.63986
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.55724,
+                  0.64023
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.54927,
+                  0.66356
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              }
+            ]
+          },
+          "Red": {
+            "hidden": false,
+            "camera_bounds": [
+              0.07094,
+              0.22664,
+              0.47679,
+              0.54075,
+              10.7908
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 6,
+            "rays": [
+              {
+                "xy": [
+                  0.17576,
+                  0.51296
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              },
+              {
+                "xy": [
+                  0.18724,
+                  0.5131
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              },
+              {
+                "xy": [
+                  0.19842,
+                  0.51324
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              },
+              {
+                "xy": [
+                  0.18431,
+                  0.50229
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              },
+              {
+                "xy": [
+                  0.1942,
+                  0.50254
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              },
+              {
+                "xy": [
+                  0.18519,
+                  0.52377
+                ],
+                "visible": true,
+                "first": "Redhead | Head"
+              }
+            ]
+          },
+          "BabyBack": {
+            "hidden": false,
+            "camera_bounds": [
+              0.79046,
+              0.87358,
+              0.33657,
+              0.38049,
+              9.69903
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 0,
+            "rays": [
+              {
+                "xy": [
+                  0.85945,
+                  0.35484
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.85491,
+                  0.35397
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.85033,
+                  0.35308
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.85507,
+                  0.34909
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.85108,
+                  0.3483
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              },
+              {
+                "xy": [
+                  0.85676,
+                  0.35926
+                ],
+                "visible": true,
+                "first": "BabySister hair"
+              }
+            ]
+          }
+        },
+        "family_pose": {
+          "baby_to_dad_horizontal_dot": 0.9998,
+          "baby_facing_camera_horizontal_dot": -0.5262,
+          "redhead_role_visible": true,
+          "toy_side_angle_from_frontal": 69.972,
+          "toy_3d_bounds": [
+            0.6151,
+            0.89396,
+            0.66174,
+            0.82243,
+            8.82757
+          ]
+        }
+      },
+      "197": {
+        "cut": "01F Prone push below eye level",
+        "background": {
+          "0.09,0.9": [
+            "R23 Hall true low-view ceiling",
+            11.048
+          ],
+          "0.5,0.9": [
+            "R23 Hall true low-view ceiling",
+            10.371
+          ],
+          "0.91,0.9": [
+            "R23 Hall true low-view ceiling",
+            11.048
+          ],
+          "0.15,0.72": [
+            "R23 Hall amber longitudinal side",
+            15.152
+          ],
+          "0.86,0.72": [
+            "R23 Hall real amber end wall",
+            19.204
+          ],
+          "0.2,0.6": [
+            "R23 Hall amber longitudinal side",
+            15.556
+          ],
+          "0.5,0.58": [
+            "R23 Hall real amber end wall",
+            18.511
+          ],
+          "0.8,0.6": [
+            "R23 Hall real amber end wall",
+            18.319
+          ],
+          "0.12,0.05": [
+            "R23 Hall runner foreground extension",
+            3.885
+          ],
+          "0.85,0.05": [
+            "R23 Hall runner foreground extension",
+            3.857
+          ]
+        },
+        "face_rays": {
+          "Dad": {
+            "hidden": false,
+            "camera_bounds": [
+              0.2992,
+              0.47819,
+              0.44718,
+              0.55419,
+              7.03512
+            ],
+            "visible_landmarks": 6,
+            "face_mesh_first_hit_count": 6,
+            "rays": [
+              {
+                "xy": [
+                  0.34913,
+                  0.48905
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.36967,
+                  0.4874
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.39047,
+                  0.48573
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.36261,
+                  0.47524
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.38045,
+                  0.47374
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              },
+              {
+                "xy": [
+                  0.36778,
+                  0.50068
+                ],
+                "visible": true,
+                "first": "R6 | Head"
+              }
+            ]
+          }
+        },
+        "family_pose": {
+          "baby_to_dad_horizontal_dot": 0.9975,
+          "baby_facing_camera_horizontal_dot": 0.8516,
+          "redhead_role_visible": true,
+          "toy_side_angle_from_frontal": 24.313,
+          "toy_3d_bounds": [
+            -0.00841,
+            0.39418,
+            0.22478,
+            0.47545,
+            3.92243
+          ]
+        }
+      }
+    }
+  },
+  "current_actual_uv_and_inside_ceiling_light_143_196": {
+    "144": {
+      "source_output_ordinal": 143,
+      "actual_source_ordinal": 286,
+      "resolved_official_id": 39,
+      "official_atlas_sha256": "f209a919836942421da5b7ba87b3af92dc27876db457be005235775e75c5fc07",
+      "true_features": {
+        "left_eye": {
+          "texture_uv": [
+            0.34285715222358704,
+            0.7547619342803955
+          ],
+          "actual_atlas_ink_RGBA": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 801,
+          "project": [
+            0.5314584374427795,
+            0.6627145409584045,
+            12.210033416748047
+          ],
+          "front_dot": 0.85935,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 7,
+          "active_below_ceiling_lights": {
+            "R24 lounge wall bounce soft fill": [
+              {
+                "incidence_dot": 0.43175,
+                "dist": 9.47294,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.68696,
+                "dist": 9.5364,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.56245,
+                "dist": 10.009,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              }
+            ],
+            "R24 lounge warm window key": [
+              {
+                "incidence_dot": 0.96678,
+                "dist": 6.67135,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.9812,
+                "dist": 6.74464,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.91271,
+                "dist": 6.27306,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.9856,
+                "dist": 7.27876,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              }
+            ]
+          }
+        },
+        "right_eye": {
+          "texture_uv": [
+            0.6309523582458496,
+            0.7642857432365417
+          ],
+          "actual_atlas_ink_RGBA": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 729,
+          "project": [
+            0.5649421215057373,
+            0.6644387245178223,
+            12.122303009033203
+          ],
+          "front_dot": 0.96286,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 7,
+          "active_below_ceiling_lights": {
+            "R24 lounge wall bounce soft fill": [
+              {
+                "incidence_dot": 0.99657,
+                "dist": 9.36046,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.95836,
+                "dist": 9.78856,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              }
+            ],
+            "R24 lounge warm window key": [
+              {
+                "incidence_dot": 0.81793,
+                "dist": 6.73422,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.90716,
+                "dist": 6.83492,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.70023,
+                "dist": 6.87758,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.77216,
+                "dist": 6.33002,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.83437,
+                "dist": 7.34494,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              }
+            ]
+          }
+        },
+        "mouth": {
+          "texture_uv": [
+            0.5047619342803955,
+            0.2142857164144516
+          ],
+          "actual_atlas_ink_RGBA": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 760,
+          "project": [
+            0.5513530373573303,
+            0.6265134811401367,
+            12.252886772155762
+          ],
+          "front_dot": 0.87964,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 9,
+          "active_below_ceiling_lights": {
+            "R24 lounge wall bounce soft fill": [
+              {
+                "incidence_dot": 0.66021,
+                "dist": 9.2884,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.72171,
+                "dist": 9.46908,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.55816,
+                "dist": 8.98307,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              },
+              {
+                "incidence_dot": 0.7393,
+                "dist": 9.80747,
+                "clear_from_real_face_feature": true,
+                "energy_W": 29.0
+              }
+            ],
+            "R24 lounge warm window key": [
+              {
+                "incidence_dot": 0.61633,
+                "dist": 6.90482,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.63729,
+                "dist": 7.0351,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.57438,
+                "dist": 7.01272,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.46343,
+                "dist": 6.63017,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              },
+              {
+                "incidence_dot": 0.73528,
+                "dist": 7.39674,
+                "clear_from_real_face_feature": true,
+                "energy_W": 80.0
+              }
+            ]
+          }
+        }
+      },
+      "active_room_energies_watts": {
+        "R24 lounge wall bounce soft fill": 29.0,
+        "R24 lounge warm window key": 80.0
+      },
+      "visible_support_projection": {
+        "palm_centre_in_truck_width_fraction": 0.5009169664441581,
+        "toy_full_bounds": [
+          [
+            0.6151018738746643,
+            0.8939604163169861
+          ],
+          [
+            0.6617364287376404,
+            0.8224291801452637
+          ],
+          [
+            8.827566146850586,
+            11.245525360107422
+          ]
+        ],
+        "sign_full_bounds": [
+          [
+            0.2098420113325119,
+            0.6045323610305786
+          ],
+          [
+            0.49375268816947937,
+            0.591561496257782
+          ],
+          [
+            9.707856178283691,
+            10.21106243133545
+          ]
+        ],
+        "sign_width_fraction": 0.3946903496980667
+      }
+    },
+    "197": {
+      "source_output_ordinal": 196,
+      "actual_source_ordinal": 392,
+      "resolved_official_id": 59,
+      "official_atlas_sha256": "d3bdf51c4d4a41221ac2861f2b17d05d14411f2e1b698f7a93b314902489ae3e",
+      "true_features": {
+        "left_eye": {
+          "texture_uv": [
+            0.35952380299568176,
+            0.7071428298950195
+          ],
+          "actual_atlas_ink_RGBA": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 801,
+          "project": [
+            0.34971386194229126,
+            0.4993581473827362,
+            7.442363262176514
+          ],
+          "front_dot": 0.6075,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 4,
+          "active_below_ceiling_lights": {
+            "R24 hall frontal diffuse face fill": [
+              {
+                "incidence_dot": 0.49595,
+                "dist": 4.70435,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.29892,
+                "dist": 5.00112,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.40256,
+                "dist": 4.74855,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.55815,
+                "dist": 4.93539,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              }
+            ]
+          }
+        },
+        "right_eye": {
+          "texture_uv": [
+            0.6238095164299011,
+            0.6952381134033203
+          ],
+          "actual_atlas_ink_RGBA": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 729,
+          "project": [
+            0.3872121572494507,
+            0.49528858065605164,
+            7.3583245277404785
+          ],
+          "front_dot": 0.88181,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 5,
+          "active_below_ceiling_lights": {
+            "R24 hall frontal diffuse face fill": [
+              {
+                "incidence_dot": 0.89238,
+                "dist": 4.51511,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.81917,
+                "dist": 4.74927,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.91252,
+                "dist": 4.56747,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.76159,
+                "dist": 4.57905,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.96475,
+                "dist": 4.73811,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              }
+            ]
+          }
+        },
+        "teeth": {
+          "texture_uv": [
+            0.49761903285980225,
+            0.33095237612724304
+          ],
+          "actual_atlas_ink_RGBA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "actual_world_facial_polygon": 763,
+          "project": [
+            0.37207648158073425,
+            0.4687943756580353,
+            7.606910705566406
+          ],
+          "front_dot": 0.65961,
+          "actual_feature_ray_first_hit": "R6 | Head",
+          "visible_correct_facial_point": true,
+          "clear_incident_light_samples": 5,
+          "active_below_ceiling_lights": {
+            "R24 hall frontal diffuse face fill": [
+              {
+                "incidence_dot": 0.60874,
+                "dist": 4.79786,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.48099,
+                "dist": 5.04659,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.70853,
+                "dist": 4.81829,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.4482,
+                "dist": 4.95459,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              },
+              {
+                "incidence_dot": 0.73697,
+                "dist": 4.91285,
+                "clear_from_real_face_feature": true,
+                "energy_W": 60.0
+              }
+            ]
+          }
+        }
+      },
+      "active_room_energies_watts": {
+        "R24 hall frontal diffuse face fill": 60.0
+      }
+    }
+  },
+  "current_actual_native_underside_pose_143": {
+    "same_palm_triangle_hits": 68,
+    "underside_vertex_contacts": 434,
+    "other_active_body_sign_contacts": [],
+    "toy_world_root": [
+      1.912713885307312,
+      1.8681461811065674,
+      6.785881996154785
+    ]
+  },
+  "reviewed_219_real_active_pairs": [
+    [
+      "First claim sign lacquered placard",
+      "First claim sign print border",
+      47,
+      44,
+      90,
+      12
+    ],
+    [
+      "First claim sign print border",
+      "First claim sign neutral print",
+      47,
+      44,
+      90,
+      12
+    ],
+    [
+      "First gate sign lacquered placard",
+      "First gate sign print border",
+      46,
+      125,
+      170,
+      12
+    ],
+    [
+      "First gate sign print border",
+      "First gate sign neutral print",
+      46,
+      125,
+      170,
+      12
+    ],
+    [
+      "Left Hand | sculpt",
+      "First claim sign lacquered placard",
+      33,
+      44,
+      86,
+      70
+    ],
+    [
+      "Left Hand | sculpt",
+      "First gate sign lacquered placard",
+      46,
+      125,
+      170,
+      92
+    ],
+    [
+      "Left Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      92,
+      0,
+      218,
+      530
+    ],
+    [
+      "Right Hand | sculpt",
+      "First claim sign lacquered placard",
+      47,
+      44,
+      90,
+      154
+    ],
+    [
+      "Right Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      166,
+      0,
+      218,
+      537
+    ]
+  ],
+  "direct_exact_active_prop_contact_families": [
+    [
+      "Left Hand | sculpt",
+      "First claim sign lacquered placard",
+      33,
+      70
+    ],
+    [
+      "Left Hand | sculpt",
+      "First gate sign lacquered placard",
+      46,
+      92
+    ],
+    [
+      "Left Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      92,
+      530
+    ],
+    [
+      "Right Hand | sculpt",
+      "First claim sign lacquered placard",
+      47,
+      154
+    ],
+    [
+      "Right Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      166,
+      537
+    ]
+  ],
+  "genuine_source_bound_faces": {
+    "16": {
+      "Redhead | Head": 47,
+      "R6 | Head": 59,
+      "BabySister | Head": 44
+    },
+    "143": {
+      "Redhead | Head": 32,
+      "R6 | Head": 39,
+      "BabySister | Head": 44
+    },
+    "196": {
+      "Redhead | Head": 102,
+      "R6 | Head": 59,
+      "BabySister | Head": 44
+    }
+  },
+  "actual_official_cinematic_preflight": {
+    "scene": "toys-01-entry",
+    "segments": [
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          0,
+          22
+        ],
+        "transition": "start",
+        "location_id": "front-threshold-verge",
+        "mid_camera": {
+          "active": "01A Arrival silhouette",
+          "forward": [
+            -0.252520978,
+            0.96756947,
+            -0.006510735
+          ],
+          "lens": 47.0,
+          "ortho_scale": 6.0,
+          "position": [
+            3.054999828,
+            -3.710000038,
+            3.900000095
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.001645759,
+            0.00629928,
+            0.999978781
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          23,
+          43
+        ],
+        "transition": "cut",
+        "location_id": "front-threshold-verge",
+        "mid_camera": {
+          "active": "01B Carryable toy register",
+          "forward": [
+            -0.350472569,
+            0.936251879,
+            0.024523169
+          ],
+          "lens": 40.0,
+          "ortho_scale": 6.0,
+          "position": [
+            3.325000048,
+            -2.909999847,
+            3.980000019
+          ],
+          "type": "PERSP",
+          "up": [
+            0.008598,
+            -0.022966478,
+            0.999699295
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          44,
+          90
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01C Dad announces recipient",
+          "forward": [
+            -0.063596621,
+            0.995573759,
+            -0.069198906
+          ],
+          "lens": 27.0,
+          "ortho_scale": 6.0,
+          "position": [
+            0.324999988,
+            -6.394999981,
+            4.105000019
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.004412471,
+            0.069058113,
+            0.99760294
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          91,
+          124
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01D Small hand intercepted",
+          "forward": [
+            -0.390280426,
+            0.919218898,
+            -0.052133411
+          ],
+          "lens": 25.0,
+          "ortho_scale": 6.0,
+          "position": [
+            4.316666603,
+            -5.002222061,
+            2.643333197
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.020310402,
+            0.048014373,
+            0.99864018
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          125,
+          170
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01E Excuse sign and lifted toy",
+          "forward": [
+            0.049944863,
+            0.997965753,
+            -0.039623022
+          ],
+          "lens": 39.0,
+          "ortho_scale": 6.0,
+          "position": [
+            -0.937555552,
+            -8.141555786,
+            4.239555359
+          ],
+          "type": "PERSP",
+          "up": [
+            0.001973784,
+            0.039573785,
+            0.999214709
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          171,
+          218
+        ],
+        "transition": "cut",
+        "location_id": "amber-testing-hall",
+        "mid_camera": {
+          "active": "01F Prone push below eye level",
+          "forward": [
+            -0.200955719,
+            0.972984076,
+            -0.113659918
+          ],
+          "lens": 31.0,
+          "ortho_scale": 6.0,
+          "position": [
+            1.704999924,
+            -9.710000038,
+            2.845000029
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.022986006,
+            0.111311361,
+            0.993519664
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 2,
+        "view_reuse_reason": "Preserve the near-frontal established toy/corridor axis as an intentional visual rhyme with 01C: source ordinals 88–178 show Dad proudly holding the board upright; source 342–436 enter almost the same frontal relation but he is now belly-down pushing the same toy. The distinct low camera steps back and down so toy, grounded Dad and runner read together; not repeated framing or the same camera preset.",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      }
+    ]
+  },
+  "quality_limit": "Current actual unrendered native findings only; never a V1.1 stage or full motion, V1.2, auditory, or final visual decision.",
+  "official_same_provider_revision_delta": {
+    "prior_exact_R24_provider_artifact": 18355549765,
+    "current_exact_R25_provider_artifact": 18357316211,
+    "all_219_actor_camera_prop_fixed_state_matches": true,
+    "all_219_diagnostics_and_cinematic_matches": true,
+    "all_art_differences_exclusively_these_350_expected_active_light_hash_updates": {
+      "R24 lounge warm window key": 127,
+      "R24 lounge wall bounce soft fill": 127,
+      "R24 warm hall ceiling complex bounce": 48,
+      "R24 hall frontal diffuse face fill": 48
+    },
+    "current_authoring_expected_energies_watts_and_actual_local_native_confirmed": {
+      "R24 lounge warm window key": 80.0,
+      "R24 lounge wall bounce soft fill": 29.0,
+      "R24 warm hall ceiling complex bounce": 37.0,
+      "R24 hall frontal diffuse face fill": 60.0
+    },
+    "current_official_style_reader_named_light_art_hashes_at_explicit_ordinals": [
+      {
+        "143": {
+          "R24 lounge warm window key": "41cc745c010dcbe8bdb71445eb381af0cb924e6a49d64ac8f6d5db083e608bac",
+          "R24 lounge wall bounce soft fill": "e5f4934f7ec35fd62e72028a4c505357b44c1e5e5ac5fb93953005225bf32533",
+          "R24 warm hall ceiling complex bounce": "5e9c7a9cc3ebaa9ca1d6852c314f095c9eaeed6ea01fbbb1dbf59367e634ca89",
+          "R24 hall frontal diffuse face fill": "fc05832aa911948679df958ba876477e71c92f82871954225b56d69ce098d966"
+        }
+      },
+      {
+        "16": {
+          "R24 lounge warm window key": "52079730fd6eec2f754f6a51359470fe0cd858a4453ab3a15a79653d216bf05f",
+          "R24 lounge wall bounce soft fill": "2ba205d3b6c30af5eac35bc8744a0fca4c5ed7d6b896be67510a6774c8867d8e",
+          "R24 warm hall ceiling complex bounce": "5e9c7a9cc3ebaa9ca1d6852c314f095c9eaeed6ea01fbbb1dbf59367e634ca89",
+          "R24 hall frontal diffuse face fill": "fc05832aa911948679df958ba876477e71c92f82871954225b56d69ce098d966"
+        }
+      },
+      {
+        "196": {
+          "R24 lounge warm window key": "52079730fd6eec2f754f6a51359470fe0cd858a4453ab3a15a79653d216bf05f",
+          "R24 lounge wall bounce soft fill": "2ba205d3b6c30af5eac35bc8744a0fca4c5ed7d6b896be67510a6774c8867d8e",
+          "R24 warm hall ceiling complex bounce": "00436a9338345fddb943437715fdb370725535ba61b8767a6092b4c7ff557967",
+          "R24 hall frontal diffuse face fill": "dd25a0ccaf854385026c2f2e13979a8facd193f339aa6c02ad089e581ef3eec8"
+        }
+      }
+    ],
+    "same_provider_actual_focal_directional_report_has_only_three_direct_selected_powers": "80.0 and 29.0 in lounge, 60.0 in hall on direct face; native hall ceiling 37 is a broad light, confirmed exact pinned authoring/local and its current official art hash changed only in proper hall scope."
+  },
+  "limitations": "R25 shade review only on source286 and392 mapped output143/196; later passive-source motion discovered in R25 current 01F is an explicit separate HOLD for the full motion. Independent A5 and Root required for any current output; do not claim whole motion or finish."
+}
