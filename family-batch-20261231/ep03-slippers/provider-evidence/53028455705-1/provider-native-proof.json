@@ -1,0 +1,2595 @@
+{
+  "stage": "V1.1",
+  "episode": "ep03-slippers",
+  "scene": "s01",
+  "evidence_scope": [
+    0,
+    163
+  ],
+  "provider_env": {
+    "GITHUB_RUN_ID": "53028455705",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_SHA": "533d48517b75bca2ec0ef2a6d7ccb9c5c83082ab",
+    "GITHUB_JOB": "ep03-native",
+    "RUNNER_NAME": "GitHub Actions 1000013139"
+  },
+  "job_id": 164198676729,
+  "approval_binding": {
+    "schema": 1,
+    "episode": "ep03-slippers",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "533d48517b75bca2ec0ef2a6d7ccb9c5c83082ab",
+    "run_id": 53028455705,
+    "run_attempt": 1,
+    "job_id": 164198676729,
+    "native_sha256": "905f775fce61c964cb30c27f3034b379d3d70d9b07e17a47011038380990af63",
+    "snapshot_sha256": "1185b6522bff9b75fc86c0c9559838eaafb7ff7c905499335b659fdaaccfea04",
+    "authorized_output_ordinals": [
+      0,
+      49,
+      90
+    ]
+  },
+  "native_sha256": "905f775fce61c964cb30c27f3034b379d3d70d9b07e17a47011038380990af63",
+  "native_evidence_sha256": "1185b6522bff9b75fc86c0c9559838eaafb7ff7c905499335b659fdaaccfea04",
+  "protected_actor_identities": {
+    "Brother": {
+      "face": "34516856c3961478a23ddfe80c2973368ae6dcdccd92a051992957ee393faf14",
+      "hair": "3d207a32842770d7aa655017745af81a19573c33b47104d9bd06ce443db8c1a8",
+      "rig": "bba0fc9cde448dcbfe8fe3e1af376a2656689bd43730b4a1c206846a56896156",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "412cde3360cd5ecf8690f141a004c0596ce6e90e87e59a41cc1a2395ad125db8",
+      "wardrobe_design": "3a371651910901cfe5d6a6b6d30068e17f56504f6122716ee237913c9784cb8c"
+    },
+    "DadTank": {
+      "face": "c87bd3753e9526759c6d949bebee669232f5559f4633d089a876ef4e1677457a",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Grandma": {
+      "face": "abd610d2c85c3f4d0fc4639d5e5bfa2db72e4db13dbb3403eab415e8c5cf7718",
+      "hair": "e93941ef06643478893e87d5cfed89611e03d4e318a63f3bd363cf3201144b42",
+      "rig": "e0d89ff2e32a24a9a540a1b8d77dbbbcc3706457268f2b30da4dcaa853068b43",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "9d2bd4584a10084ea752d43fad1f5d943e5228918bff43942e967aa8bd7e4040",
+      "wardrobe_design": "988df3efbb6c3bc0f7d1910b01026213dc1f41c83d0653e1ef7c1e7ed56d92d4"
+    },
+    "Mom": {
+      "face": "919ab2d43df0a70ab93d997cfb0ecb67f110a154d8958ffb65bda9294f87e593",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "db6e5c7ae8699c1cf93d969511492e98b163531953e6245f0fa3dc2500f455d9",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "799ca77b88be98cde589b6c60c607649ddd4738ebc7213139aee4df3413a4895",
+      "wardrobe_design": "888f25ed4198378ab536d7bb318c74c1851d43a8206b9f8ce45322d41209ddfd"
+    },
+    "Redhead": {
+      "face": "da03dea2110a4986785760bf05c16d8cbaea45efe2f6d72420b79ef6365c0d86",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "37accf48d1c3e0de568ae0b6d2a9592603cece2c0e56b4a9ba287a308c0cba2f",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    },
+    "neighborA": {
+      "face": "ed6db18904d8eb2241724e269616c699ee8b9ca5a9c5591f6b4fe08f51f27323",
+      "hair": "6901b6dc8767ce98c386ee395e472a83ecdde63c3185b4c9123d588de987dbf1",
+      "rig": "1e01a7a85dcf14f98989713a7d223efbe8efaa5ededecc246afacbed87bda70b",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "331ecf4c4fc85af9af33962754a856d328754211745d321a81b1a5bac436bee3",
+      "wardrobe_design": "a1bb9554fded9273fab87e804fc57dbecafcda7ac7464c2869cfcd21748976d6"
+    },
+    "neighborB": {
+      "face": "a0b8c094c8b9906505be6ed5ebc4c75eea0815943b6fcabc131a933e49f27d96",
+      "hair": "867aa8fed912b15201478d2ce529f023d2398446ac9ab037bd9ac049f89d0baa",
+      "rig": "e2625e794282a7ebcfdce366fd578bc483062d9c252f5b7385de9a213d842a86",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "2a1751cb36ec6c3ef53c58db398b31533c7df856ec4a8b6cef60d98b1b6980e6",
+      "wardrobe_design": "9cd82c633cb2fae15faf04adb2f2823c447abb5fb6560d707a1359aa20c5543d"
+    },
+    "neighborC": {
+      "face": "73c91e474cc129e7b1f54f277ec190eaab8660f1629d881ae7fbcb1b5f8d87db",
+      "hair": "fdc7c6449769d525220e1d7ad3d43ae21c25452de382646fcf815378b0586dcc",
+      "rig": "66ef3edd8cffd7da2ee01e00f79830988039029bfc0758cccd23192a587dcb6c",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "3ae36b4d1605539ebf3a6cc249e63b9074061253a7bd51074cc329563f58847d",
+      "wardrobe_design": "be1c5dfd54aca0b2dfd329dae898b1aea9705ef20eef46844d104b91beab46c0"
+    },
+    "stranger": {
+      "face": "31eab618fafa5b0e6f707d3c314ddf1b5097be934f7a2f9f6b13d47e34c497fc",
+      "hair": "3750c03324e9aa61832d81cf3ffbceb191d5f23e6b63e802aac2a530d384c51c",
+      "rig": "5a5d85b2b671cb9f4a0557e9e8da7f761aaafe40ebad5a15627c6fd11f297bf6",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "76c9c133903aac4b579f886265e21626ba185cefb9bdb6f350f3f44170228c75",
+      "wardrobe_design": "1406f050e1051af04b30fe4000f6e6cc4347c92e39759a87b8b8e32f31edbf26"
+    }
+  },
+  "evaluated_frames": 164,
+  "camera_solid_or_near_flags": [],
+  "intersection_candidates": [
+    {
+      "actor": "Brother | Left Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 27,
+      "first": [
+        137,
+        4
+      ],
+      "last": [
+        163,
+        16
+      ]
+    },
+    {
+      "actor": "Brother | Left Arm",
+      "art": "Narrator gift carton actual red box",
+      "ordinals_count": 29,
+      "first": [
+        135,
+        6
+      ],
+      "last": [
+        163,
+        27
+      ]
+    },
+    {
+      "actor": "Brother | Left Arm",
+      "art": "Narrator gift gold ribbon top",
+      "ordinals_count": 7,
+      "first": [
+        157,
+        9
+      ],
+      "last": [
+        163,
+        12
+      ]
+    },
+    {
+      "actor": "Brother | Left Arm",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 17,
+      "first": [
+        147,
+        7
+      ],
+      "last": [
+        163,
+        22
+      ]
+    },
+    {
+      "actor": "Brother | Left Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 2,
+      "first": [
+        162,
+        8
+      ],
+      "last": [
+        163,
+        10
+      ]
+    },
+    {
+      "actor": "Brother | Right Arm",
+      "art": "Family hook table gift colored carton 0",
+      "ordinals_count": 41,
+      "first": [
+        102,
+        5
+      ],
+      "last": [
+        142,
+        7
+      ]
+    },
+    {
+      "actor": "Brother | Right Arm",
+      "art": "Family hook table gift gold top ribbon 0",
+      "ordinals_count": 11,
+      "first": [
+        116,
+        7
+      ],
+      "last": [
+        126,
+        11
+      ]
+    },
+    {
+      "actor": "Brother | Right Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 42,
+      "first": [
+        122,
+        4
+      ],
+      "last": [
+        163,
+        11
+      ]
+    },
+    {
+      "actor": "Brother | Right Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 10,
+      "first": [
+        154,
+        8
+      ],
+      "last": [
+        163,
+        20
+      ]
+    },
+    {
+      "actor": "Brother | Torso",
+      "art": "Family wrapping table top",
+      "ordinals_count": 8,
+      "first": [
+        156,
+        7
+      ],
+      "last": [
+        163,
+        18
+      ]
+    },
+    {
+      "actor": "Calendar strong paper base",
+      "art": "Calendar December header",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        20
+      ],
+      "last": [
+        99,
+        20
+      ]
+    },
+    {
+      "actor": "Cobalt porch door leaf",
+      "art": "Front door handle",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Cobalt porch door leaf",
+      "art": "Porch door lower inset",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Cream patterned outer gift wrapping roll",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        6
+      ],
+      "last": [
+        99,
+        6
+      ]
+    },
+    {
+      "actor": "Cream patterned outer gift wrapping roll",
+      "art": "Gift wrapping roll hollow brown core",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        90
+      ],
+      "last": [
+        99,
+        90
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 0",
+      "art": "Family hook table gift gold top ribbon 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 0",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 1",
+      "art": "Family hook table gift gold top ribbon 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 1",
+      "art": "Family hook table gift gold vertical ribbon 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        1
+      ],
+      "last": [
+        99,
+        1
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 1",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 2",
+      "art": "Family hook table gift gold top ribbon 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 2",
+      "art": "Family hook table gift gold vertical ribbon 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift colored carton 2",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 0",
+      "art": "Family hook table gift gold top ribbon 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 0",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 1",
+      "art": "Family hook table gift gold top ribbon 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 1",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 2",
+      "art": "Family hook table gift gold top ribbon 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Family hook table gift gold vertical ribbon 2",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Grandma | Left Arm",
+      "art": "Family hook table gift colored carton 2",
+      "ordinals_count": 13,
+      "first": [
+        0,
+        5
+      ],
+      "last": [
+        9,
+        5
+      ]
+    },
+    {
+      "actor": "Grandma | Left Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 117,
+      "first": [
+        100,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Grandma | Left Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 62,
+      "first": [
+        102,
+        8
+      ],
+      "last": [
+        163,
+        16
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Cream patterned outer gift wrapping roll",
+      "ordinals_count": 21,
+      "first": [
+        135,
+        8
+      ],
+      "last": [
+        155,
+        10
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Family hook table gift colored carton 0",
+      "ordinals_count": 3,
+      "first": [
+        161,
+        8
+      ],
+      "last": [
+        163,
+        19
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Family hook table gift colored carton 2",
+      "ordinals_count": 125,
+      "first": [
+        0,
+        11
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Family hook table gift gold top ribbon 2",
+      "ordinals_count": 59,
+      "first": [
+        100,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Family hook table gift gold vertical ribbon 2",
+      "ordinals_count": 39,
+      "first": [
+        100,
+        18
+      ],
+      "last": [
+        99,
+        20
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 100,
+      "first": [
+        100,
+        11
+      ],
+      "last": [
+        99,
+        11
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Gift wrapping roll hollow brown core",
+      "ordinals_count": 19,
+      "first": [
+        136,
+        4
+      ],
+      "last": [
+        154,
+        14
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Narrator gift carton actual red box",
+      "ordinals_count": 5,
+      "first": [
+        143,
+        7
+      ],
+      "last": [
+        147,
+        8
+      ]
+    },
+    {
+      "actor": "Grandma | Right Arm",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 8,
+      "first": [
+        141,
+        4
+      ],
+      "last": [
+        148,
+        15
+      ]
+    },
+    {
+      "actor": "Grandma | Right Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 82,
+      "first": [
+        100,
+        20
+      ],
+      "last": [
+        99,
+        20
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Cream patterned outer gift wrapping roll",
+      "ordinals_count": 30,
+      "first": [
+        133,
+        12
+      ],
+      "last": [
+        163,
+        100
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Family hook table gift colored carton 2",
+      "ordinals_count": 38,
+      "first": [
+        100,
+        18
+      ],
+      "last": [
+        99,
+        18
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Family hook table gift gold top ribbon 2",
+      "ordinals_count": 28,
+      "first": [
+        100,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Family hook table gift gold vertical ribbon 2",
+      "ordinals_count": 4,
+      "first": [
+        119,
+        12
+      ],
+      "last": [
+        97,
+        12
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Family wrapping table top",
+      "ordinals_count": 82,
+      "first": [
+        100,
+        18
+      ],
+      "last": [
+        99,
+        18
+      ]
+    },
+    {
+      "actor": "Grandma | Torso",
+      "art": "Gift wrapping roll hollow brown core",
+      "ordinals_count": 29,
+      "first": [
+        134,
+        22
+      ],
+      "last": [
+        163,
+        96
+      ]
+    },
+    {
+      "actor": "Left Hand | sculpt",
+      "art": "Family wrapping table top",
+      "ordinals_count": 18,
+      "first": [
+        146,
+        12
+      ],
+      "last": [
+        163,
+        56
+      ]
+    },
+    {
+      "actor": "Link.006",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Link.007",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Link.008",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen bark",
+      "art": "Mailbox frame evergreen tapered branch layer 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        73
+      ],
+      "last": [
+        99,
+        73
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen bark",
+      "art": "Mailbox frame evergreen tapered branch layer 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen bark",
+      "art": "Mailbox frame evergreen tapered branch layer 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen bark",
+      "art": "Mailbox frame evergreen tapered branch layer 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 0",
+      "art": "Mailbox frame evergreen star spoke 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        89
+      ],
+      "last": [
+        99,
+        89
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 0",
+      "art": "Mailbox frame evergreen star spoke 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        76
+      ],
+      "last": [
+        99,
+        76
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 0",
+      "art": "Mailbox frame evergreen star spoke 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        76
+      ],
+      "last": [
+        99,
+        76
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 0",
+      "art": "Mailbox frame evergreen star spoke 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        89
+      ],
+      "last": [
+        99,
+        89
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 1",
+      "art": "Mailbox frame evergreen star spoke 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        87
+      ],
+      "last": [
+        99,
+        87
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 1",
+      "art": "Mailbox frame evergreen star spoke 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        76
+      ],
+      "last": [
+        99,
+        76
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 1",
+      "art": "Mailbox frame evergreen star spoke 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        68
+      ],
+      "last": [
+        99,
+        68
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 2",
+      "art": "Mailbox frame evergreen star spoke 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        79
+      ],
+      "last": [
+        99,
+        79
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 2",
+      "art": "Mailbox frame evergreen star spoke 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        76
+      ],
+      "last": [
+        99,
+        76
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen star spoke 3",
+      "art": "Mailbox frame evergreen star spoke 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        87
+      ],
+      "last": [
+        99,
+        87
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 0",
+      "art": "Mailbox frame evergreen tapered branch layer 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 0",
+      "art": "Mailbox frame evergreen tapered branch layer 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 0",
+      "art": "Mailbox frame evergreen tapered branch layer 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen glass bauble 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen glass bauble 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        30
+      ],
+      "last": [
+        99,
+        30
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen glass bauble 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        18
+      ],
+      "last": [
+        99,
+        18
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen tapered branch layer 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen tapered branch layer 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 1",
+      "art": "Mailbox frame evergreen tapered branch layer 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 2",
+      "art": "Mailbox frame evergreen glass bauble 5",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 2",
+      "art": "Mailbox frame evergreen tapered branch layer 3",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 2",
+      "art": "Mailbox frame evergreen tapered branch layer 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 2",
+      "art": "Mailbox frame evergreen tapered branch layer 5",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 3",
+      "art": "Mailbox frame evergreen tapered branch layer 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 3",
+      "art": "Mailbox frame evergreen tapered branch layer 5",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 4",
+      "art": "Mailbox frame evergreen tapered branch layer 5",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        41
+      ],
+      "last": [
+        99,
+        41
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 5",
+      "art": "Mailbox frame evergreen star spoke 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        13
+      ],
+      "last": [
+        99,
+        13
+      ]
+    },
+    {
+      "actor": "Mailbox frame evergreen tapered branch layer 5",
+      "art": "Mailbox frame evergreen star spoke 4",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        34
+      ],
+      "last": [
+        99,
+        34
+      ]
+    },
+    {
+      "actor": "Mesh",
+      "art": "CC0 original mailbox cap split from production mesh",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        11
+      ],
+      "last": [
+        99,
+        11
+      ]
+    },
+    {
+      "actor": "Mom blue sunglasses solid lens",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        1
+      ],
+      "last": [
+        99,
+        1
+      ]
+    },
+    {
+      "actor": "Mom blue sunglasses solid lens.001",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        1
+      ],
+      "last": [
+        99,
+        1
+      ]
+    },
+    {
+      "actor": "Mom optical rims",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        28
+      ],
+      "last": [
+        99,
+        28
+      ]
+    },
+    {
+      "actor": "Mom optical rims.001",
+      "art": "Christmas family room joined structural support",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        28
+      ],
+      "last": [
+        99,
+        28
+      ]
+    },
+    {
+      "actor": "Mom | Left Arm",
+      "art": "Blue exchange recipient gift wrapped carton",
+      "ordinals_count": 33,
+      "first": [
+        118,
+        18
+      ],
+      "last": [
+        150,
+        18
+      ]
+    },
+    {
+      "actor": "Mom | Left Arm",
+      "art": "Family hook table gift colored carton 0",
+      "ordinals_count": 78,
+      "first": [
+        0,
+        9
+      ],
+      "last": [
+        9,
+        9
+      ]
+    },
+    {
+      "actor": "Mom | Left Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 14,
+      "first": [
+        39,
+        4
+      ],
+      "last": [
+        52,
+        4
+      ]
+    },
+    {
+      "actor": "Mom | Left Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        27
+      ],
+      "last": [
+        163,
+        27
+      ]
+    },
+    {
+      "actor": "Mom | Right Arm",
+      "art": "Family wrapping table top",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        10
+      ],
+      "last": [
+        163,
+        10
+      ]
+    },
+    {
+      "actor": "Mom | Right Arm",
+      "art": "Narrator gift carton actual red box",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        22
+      ],
+      "last": [
+        163,
+        22
+      ]
+    },
+    {
+      "actor": "Mom | Right Arm",
+      "art": "Narrator gift second gold ribbon",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        12
+      ],
+      "last": [
+        163,
+        12
+      ]
+    },
+    {
+      "actor": "Mom | Right Arm",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        12
+      ],
+      "last": [
+        163,
+        12
+      ]
+    },
+    {
+      "actor": "Mom | Right Leg",
+      "art": "Family wrapping table top",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        27
+      ],
+      "last": [
+        163,
+        27
+      ]
+    },
+    {
+      "actor": "Mom | Torso",
+      "art": "Family wrapping table top",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        13
+      ],
+      "last": [
+        163,
+        13
+      ]
+    },
+    {
+      "actor": "Mom | Torso",
+      "art": "Narrator gift carton actual red box",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        23
+      ],
+      "last": [
+        163,
+        23
+      ]
+    },
+    {
+      "actor": "Mom | Torso",
+      "art": "Narrator gift gold ribbon top",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        12
+      ],
+      "last": [
+        163,
+        12
+      ]
+    },
+    {
+      "actor": "Mom | Torso",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 1,
+      "first": [
+        163,
+        20
+      ],
+      "last": [
+        163,
+        20
+      ]
+    },
+    {
+      "actor": "Narrator gift carton actual red box",
+      "art": "Family wrapping table top",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Narrator gift carton actual red box",
+      "art": "Narrator gift gold ribbon front",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        8
+      ],
+      "last": [
+        99,
+        8
+      ]
+    },
+    {
+      "actor": "Narrator gift carton actual red box",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        16
+      ],
+      "last": [
+        99,
+        16
+      ]
+    },
+    {
+      "actor": "Narrator gift gold ribbon bow wing -1",
+      "art": "Narrator gift knot",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        20
+      ],
+      "last": [
+        99,
+        20
+      ]
+    },
+    {
+      "actor": "Narrator gift gold ribbon bow wing 1",
+      "art": "Narrator gift knot",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        20
+      ],
+      "last": [
+        99,
+        20
+      ]
+    },
+    {
+      "actor": "Narrator gift gold ribbon front",
+      "art": "Family wrapping table top",
+      "ordinals_count": 120,
+      "first": [
+        0,
+        12
+      ],
+      "last": [
+        99,
+        12
+      ]
+    },
+    {
+      "actor": "Narrator gift gold ribbon top",
+      "art": "Narrator gift second gold ribbon",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "Narrator gift softened red lid",
+      "art": "Narrator gift gold ribbon front",
+      "ordinals_count": 129,
+      "first": [
+        0,
+        14
+      ],
+      "last": [
+        99,
+        14
+      ]
+    },
+    {
+      "actor": "Redhead | Left Arm",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 25,
+      "first": [
+        37,
+        13
+      ],
+      "last": [
+        61,
+        14
+      ]
+    },
+    {
+      "actor": "Redhead | Right Arm",
+      "art": "Blue exchange recipient gift satin tie on top",
+      "ordinals_count": 19,
+      "first": [
+        100,
+        22
+      ],
+      "last": [
+        99,
+        22
+      ]
+    },
+    {
+      "actor": "Redhead | Right Arm",
+      "art": "Blue exchange recipient gift wrapped carton",
+      "ordinals_count": 46,
+      "first": [
+        100,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Redhead | Right Arm",
+      "art": "Narrator gift carton actual red box",
+      "ordinals_count": 42,
+      "first": [
+        0,
+        17
+      ],
+      "last": [
+        9,
+        17
+      ]
+    },
+    {
+      "actor": "Redhead | Right Arm",
+      "art": "Narrator gift softened red lid",
+      "ordinals_count": 42,
+      "first": [
+        0,
+        18
+      ],
+      "last": [
+        9,
+        18
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Family hook table gift colored carton 0",
+      "ordinals_count": 104,
+      "first": [
+        100,
+        136
+      ],
+      "last": [
+        99,
+        139
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Family hook table gift gold top ribbon 0",
+      "ordinals_count": 76,
+      "first": [
+        100,
+        44
+      ],
+      "last": [
+        99,
+        44
+      ]
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Family hook table gift gold vertical ribbon 0",
+      "ordinals_count": 29,
+      "first": [
+        135,
+        20
+      ],
+      "last": [
+        163,
+        44
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/bow crossing A",
+      "art": "Tree low gifts 0/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/bow knot",
+      "art": "Tree low gifts 0/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/bow knot",
+      "art": "Tree low gifts 0/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/bow loop 0",
+      "art": "Tree low gifts 0/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        14
+      ],
+      "last": [
+        99,
+        14
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/vertical wrap B0",
+      "art": "Tree low gifts 0/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 0/vertical wrap B1",
+      "art": "Tree low gifts 0/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/bow crossing A",
+      "art": "Tree low gifts 1/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/bow knot",
+      "art": "Tree low gifts 1/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/bow knot",
+      "art": "Tree low gifts 1/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/bow loop 0",
+      "art": "Tree low gifts 1/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        18
+      ],
+      "last": [
+        99,
+        18
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/vertical wrap B0",
+      "art": "Tree low gifts 1/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 1/vertical wrap B1",
+      "art": "Tree low gifts 1/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/bow crossing A",
+      "art": "Tree low gifts 2/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/bow knot",
+      "art": "Tree low gifts 2/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/bow knot",
+      "art": "Tree low gifts 2/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/bow loop 0",
+      "art": "Tree low gifts 2/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        17
+      ],
+      "last": [
+        99,
+        17
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/vertical wrap B0",
+      "art": "Tree low gifts 2/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 2/vertical wrap B1",
+      "art": "Tree low gifts 2/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/bow crossing A",
+      "art": "Tree low gifts 3/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/bow knot",
+      "art": "Tree low gifts 3/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/bow knot",
+      "art": "Tree low gifts 3/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/bow loop 0",
+      "art": "Tree low gifts 3/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        17
+      ],
+      "last": [
+        99,
+        17
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/vertical wrap B0",
+      "art": "Tree low gifts 3/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 3/vertical wrap B1",
+      "art": "Tree low gifts 3/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/bow crossing A",
+      "art": "Tree low gifts 4/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/bow knot",
+      "art": "Tree low gifts 4/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/bow knot",
+      "art": "Tree low gifts 4/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/bow loop 0",
+      "art": "Tree low gifts 4/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        17
+      ],
+      "last": [
+        99,
+        17
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/vertical wrap B0",
+      "art": "Tree low gifts 4/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 4/vertical wrap B1",
+      "art": "Tree low gifts 4/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/bow crossing A",
+      "art": "Tree low gifts 5/bow crossing B",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/bow knot",
+      "art": "Tree low gifts 5/bow loop 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        43
+      ],
+      "last": [
+        99,
+        43
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/bow knot",
+      "art": "Tree low gifts 5/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/bow loop 0",
+      "art": "Tree low gifts 5/bow loop 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        18
+      ],
+      "last": [
+        99,
+        18
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/vertical wrap B0",
+      "art": "Tree low gifts 5/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "Tree low gifts 5/vertical wrap B1",
+      "art": "Tree low gifts 5/bow crossing A",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        26
+      ],
+      "last": [
+        99,
+        26
+      ]
+    },
+    {
+      "actor": "neighborA | Left Leg",
+      "art": "World delivery neighbor A support stair tread 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        10
+      ],
+      "last": [
+        99,
+        10
+      ]
+    },
+    {
+      "actor": "neighborA | Left Leg",
+      "art": "World delivery neighbor A support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborA | Left Leg",
+      "art": "World delivery neighbor A support stair tread 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        36
+      ],
+      "last": [
+        99,
+        36
+      ]
+    },
+    {
+      "actor": "neighborA | Right Leg",
+      "art": "World delivery neighbor A broad raised portico",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        27
+      ],
+      "last": [
+        99,
+        27
+      ]
+    },
+    {
+      "actor": "neighborA | Right Leg",
+      "art": "World delivery neighbor A support stair tread 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        46
+      ],
+      "last": [
+        99,
+        46
+      ]
+    },
+    {
+      "actor": "neighborA | Right Leg",
+      "art": "World delivery neighbor A support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborB | Left Leg",
+      "art": "World delivery neighbor A broad raised portico",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        27
+      ],
+      "last": [
+        99,
+        27
+      ]
+    },
+    {
+      "actor": "neighborB | Left Leg",
+      "art": "World delivery neighbor A support stair tread 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "neighborB | Left Leg",
+      "art": "World delivery neighbor A support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborB | Right Leg",
+      "art": "World delivery neighbor A support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborB | Right Leg",
+      "art": "World delivery neighbor A support stair tread 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        36
+      ],
+      "last": [
+        99,
+        36
+      ]
+    },
+    {
+      "actor": "neighborC | Left Leg",
+      "art": "World delivery neighbor B broad raised portico",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        23
+      ],
+      "last": [
+        99,
+        23
+      ]
+    },
+    {
+      "actor": "neighborC | Left Leg",
+      "art": "World delivery neighbor B support stair tread 0",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "neighborC | Left Leg",
+      "art": "World delivery neighbor B support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborC | Left Leg",
+      "art": "World delivery neighbor B support stair tread 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        24
+      ],
+      "last": [
+        99,
+        24
+      ]
+    },
+    {
+      "actor": "neighborC | Right Leg",
+      "art": "World delivery neighbor B support stair tread 1",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        32
+      ],
+      "last": [
+        99,
+        32
+      ]
+    },
+    {
+      "actor": "neighborC | Right Leg",
+      "art": "World delivery neighbor B support stair tread 2",
+      "ordinals_count": 164,
+      "first": [
+        0,
+        42
+      ],
+      "last": [
+        99,
+        42
+      ]
+    },
+    {
+      "actor": "stranger | Left Arm",
+      "art": "Blue exchange recipient gift satin tie front",
+      "ordinals_count": 38,
+      "first": [
+        57,
+        18
+      ],
+      "last": [
+        94,
+        18
+      ]
+    },
+    {
+      "actor": "stranger | Left Arm",
+      "art": "Blue exchange recipient gift satin tie on top",
+      "ordinals_count": 38,
+      "first": [
+        57,
+        14
+      ],
+      "last": [
+        94,
+        18
+      ]
+    },
+    {
+      "actor": "stranger | Left Arm",
+      "art": "Blue exchange recipient gift wrapped carton",
+      "ordinals_count": 46,
+      "first": [
+        49,
+        12
+      ],
+      "last": [
+        94,
+        29
+      ]
+    },
+    {
+      "actor": "stranger | Right Arm",
+      "art": "Blue exchange recipient gift satin tie front",
+      "ordinals_count": 9,
+      "first": [
+        31,
+        16
+      ],
+      "last": [
+        45,
+        14
+      ]
+    },
+    {
+      "actor": "stranger | Right Arm",
+      "art": "Blue exchange recipient gift satin tie on top",
+      "ordinals_count": 7,
+      "first": [
+        31,
+        20
+      ],
+      "last": [
+        43,
+        22
+      ]
+    },
+    {
+      "actor": "stranger | Right Arm",
+      "art": "Blue exchange recipient gift wrapped carton",
+      "ordinals_count": 26,
+      "first": [
+        28,
+        14
+      ],
+      "last": [
+        53,
+        12
+      ]
+    },
+    {
+      "actor": "stranger | Torso",
+      "art": "Blue exchange recipient gift satin tie front",
+      "ordinals_count": 6,
+      "first": [
+        40,
+        18
+      ],
+      "last": [
+        46,
+        16
+      ]
+    },
+    {
+      "actor": "stranger | Torso",
+      "art": "Blue exchange recipient gift satin tie on top",
+      "ordinals_count": 5,
+      "first": [
+        41,
+        16
+      ],
+      "last": [
+        45,
+        16
+      ]
+    },
+    {
+      "actor": "stranger | Torso",
+      "art": "Blue exchange recipient gift wrapped carton",
+      "ordinals_count": 11,
+      "first": [
+        37,
+        14
+      ],
+      "last": [
+        47,
+        6
+      ]
+    }
+  ],
+  "scope_objects_and_cameras": {
+    "objects": 926,
+    "cameras": 6
+  },
+  "actual_pre_review_manifest_check": {
+    "status": "ACTUAL_IMMUTABLE_INPUT_NAMES_PROFILE_AND_EXISTING_PATHS_PRECHECK_PASS; exact review files still pending independent gate; no init or image authorization",
+    "immutable_input_name_count": 101,
+    "present_count": 93,
+    "pending_count": 8,
+    "primary_source_clock_sha256": "95a8f8d0dd855f4ff5923f0ddaec6ba754e046786f6e358bb50e278ab311a52e"
+  },
+  "approval_status": "PENDING_A5_AND_ROOT",
+  "render_state": "NOT_STARTED",
+  "actual_collector_selection": "byte_verified_exact_cache",
+  "actual_collector_sha256": "d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a",
+  "actual_pre_advertisement_official_cinematic_guard": {
+    "status": "PASS actual unmodified official source-relative camera guard; independent stage review still required",
+    "strict_source_minima": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "actual_midpoint_art_counts": [
+      3,
+      2,
+      1,
+      4,
+      2,
+      2
+    ],
+    "actual_guard_sha256": "7b141c6e442b221f9e22ef99976dbddfdf4b3415d045aef432a62e38f38d0a6a",
+    "actual_pre_advertise_sha256": "ef991e01808f0732265c56caf285c2de1b629c4fcfce779ddc318f523c3e669e",
+    "no_review_or_image_permission": true
+  },
+  "actual_scope_visibility_reduction": {
+    "before": {
+      "objects": 926,
+      "cameras": 6
+    },
+    "after": {
+      "objects": 861,
+      "cameras": 6
+    },
+    "all164_exact_visible_state_parity": true
+  },
+  "actual_active_pair_types": 108,
+  "actual_expected_contact_review_counts": {
+    "actor_art": 12,
+    "distinct_prop_art": 10,
+    "same_assembly_pair_types": 86
+  },
+  "unexpected_material_pairs": 0,
+  "actual_live_face_roles_and_ordinals": [
+    9,
+    164
+  ],
+  "actual_source_intent_redhead_s01": [
+    {
+      "range": [
+        0,
+        16
+      ],
+      "misc": 117,
+      "source_intent": "pleasant family gift wrapping"
+    },
+    {
+      "range": [
+        17,
+        36
+      ],
+      "misc": 98,
+      "source_intent": "calendar glance"
+    },
+    {
+      "range": [
+        37,
+        61
+      ],
+      "misc": 34,
+      "source_intent": "delighted actual red gift wrapping grin"
+    },
+    {
+      "range": [
+        62,
+        101
+      ],
+      "misc": 1,
+      "source_intent": "positive wide-eyed smile during stranger handoff (not panic)"
+    },
+    {
+      "range": [
+        102,
+        125
+      ],
+      "misc": 24,
+      "source_intent": "confident narrator raises received blue gift"
+    },
+    {
+      "range": [
+        126,
+        163
+      ],
+      "misc": 102,
+      "source_intent": "narrator shocked when Mom takes gift, then camera calendar reveal; no porch panic"
+    }
+  ],
+  "actual_source_optical_surface_preflight": {
+    "actual_observation_count": 112,
+    "issues": [],
+    "f0_actor_vertical_fill": 0.72581597417593,
+    "f0_actual_exterior_depth_rays": 13,
+    "f49_actual_roll_own_surface_rays": 86,
+    "f49_actual_gold_ribbon_visible_mesh_names": [
+      "Narrator gift gold ribbon bow wing -1",
+      "Narrator gift gold ribbon bow wing 1",
+      "Narrator gift gold ribbon front",
+      "Narrator gift gold ribbon top",
+      "Narrator gift knot",
+      "Narrator gift second gold ribbon"
+    ],
+    "f90_actual_blue_gift_surface_rays": 21,
+    "f90_actual_receiver_face_visible_samples": 6,
+    "f134_163_calendar_optical_state_original_restored": true,
+    "no_actual_visual_pixel_claim_before_independent_actual_retakes": true
+  },
+  "actual_true_ground_support": {
+    "source_action_role_frames": 240,
+    "nearer_sole_clearance_world": [
+      0.008800061419606209,
+      0.055470988154411316
+    ],
+    "actual_provider_root_anchor_max_delta_world": 8.459722459036937e-10,
+    "source_action_support_alerts": 0,
+    "calendar_only_offscreen_support_alerts": 30,
+    "calendar_only_is_excluded_from_visible_ground_gate_not_hidden_or_repaired": true
+  },
+  "actual_source_custody_issues": 0,
+  "actual_official_visibility_candidate_events": 21381
+}
