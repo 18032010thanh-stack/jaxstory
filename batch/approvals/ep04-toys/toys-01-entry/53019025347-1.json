@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "b3d8e201f9bb150a2267094eaa59591731ae4847",
+  "run_id": 53019025347,
+  "run_attempt": 1,
+  "job_id": 164167328160,
+  "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+  "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+  "same_run_neutral_snapshot_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+  "same_run_visibility_sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d",
+  "same_run_opening_motion_sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141",
+  "current_actual_face_witness_sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17",
+  "neutral_actual_face_witness_sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62",
+  "authorized_output_ordinals": [
+    16,
+    143
+  ],
+  "producer": "a4-family-toys",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct producer and A5 affirm exact actual R22. Root independently checked raw provider archive and all six complete native/neutral/visibility/motion/active Misc payloads vs R21, changed transport hashes only, all 54 identities exact, source-grounded 59/39 face and deliberate upright-to-prone near-frontal axis confirmed, unchanged strict actual cinematic guard passes. Bounded two images 16/143 only, no scene or artistic lock.",
+  "evidence_commit": "09da927a40e895056649de4f82bed64e425c67aa",
+  "evidence_files": {
+    "physical.json": "70c91d762219df7e2766df2106ad4e2ea693c43f1d3a455eb5a687866fbacf41",
+    "physical-native-review.json": "bc5052c80bb6c735d1c9a82d6361c46be79883e7377be3206f0b51c3eca568a3",
+    "canonical-donor-evidence.json": "e7bf67c060e24d5598d887e05d7fb64850affd3248e0569ee252b4cf04d4d848",
+    "redhead-outfit-witness.json": "ff5e789cadfabdec346ccfaf7f740d8ca6fdeb57ecd0fa2a8a54f8f58a65939a"
+  }
+}
