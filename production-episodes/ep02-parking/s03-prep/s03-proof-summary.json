@@ -1,0 +1,84 @@
+{
+  "status": "LOCAL_NATIVE_ONLY_NO_GITHUB_RENDER_NO_SCENE_APPROVAL",
+  "scene": "s03",
+  "exact_duration_blender_frames": [
+    296,
+    356
+  ],
+  "actual_provider_expected": "GitHub Actions only, no active workflow added",
+  "baseline_native_sha256": "79a9ae48bb8d55fa525823d62711e180ecc92bb42b950e35117bc047a8c6d97f",
+  "candidate_native_sha256": "1c340bf9b667ddbc72b890d0eaa8188d95f5e016ec8dc4788123d29558b7def8",
+  "known_overlap_pairs_before": 14,
+  "known_overlap_pairs_after": [
+    {
+      "groups": [
+        "dad",
+        "arch"
+      ],
+      "names": [
+        "Left Leg | sculpt",
+        "Store walk"
+      ],
+      "first": 304,
+      "last": 356,
+      "frames": 53,
+      "count_max": 4
+    },
+    {
+      "groups": [
+        "dad",
+        "arch"
+      ],
+      "names": [
+        "Right Leg | sculpt",
+        "Store walk"
+      ],
+      "first": 296,
+      "last": 303,
+      "frames": 4,
+      "count_max": 4
+    },
+    {
+      "groups": [
+        "driver",
+        "truck"
+      ],
+      "names": [
+        "KarenDriver | Left Leg",
+        "Open cab authored real seat cushion"
+      ],
+      "first": 296,
+      "last": 356,
+      "frames": 61,
+      "count_max": 18
+    },
+    {
+      "groups": [
+        "driver",
+        "truck"
+      ],
+      "names": [
+        "KarenDriver | Right Leg",
+        "Open cab authored real seat cushion"
+      ],
+      "first": 296,
+      "last": 356,
+      "frames": 61,
+      "count_max": 18
+    }
+  ],
+  "collision_sweep_report_sha256": "73973c9444cc7de7e9f09ce744b2adbbdf54bdef112276da30b7caed4c1047f8",
+  "camera_report_sha256": "004fb390e586c819a6a3d3f1be4af832507a4a307b4e5e464da2c2c1eff4c7e9",
+  "actual_s03_blender_source_clock_anchor": "positive exact 61 frame selection: output n=f-1, supplied source ordinal 2n.",
+  "actual_motivated_cut_frames": [
+    296,
+    308,
+    334
+  ],
+  "actual_pickup_to_painted_bay_delta_m_at_356": 0.04736021722683744,
+  "scope_limits": [
+    "Planting/deck and padded seat pairs require independent visual QA; 4 is not approved final or exact acceptance.",
+    "Source frame comparison stays private; no packed/source raw assets.",
+    "S04+ real horn and further local actor/cab checks must run before their own stage."
+  ]
+}
