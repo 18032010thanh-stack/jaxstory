@@ -267,7 +267,7 @@ for o in trm:
 truck_body=empty('Truck body stage detail',(0,0,.5),truck)
 for x in [-1.29,1.29]:
  for y in [-2.23,2.10]:
-  ow=empty('Truck lifted wheel physical anchor',(x,y,.82),truck)
+  ow=empty('Truck lifted wheel physical anchor',(x,y,.794),truck)
   z=oval('Beveled truck tire',(0,0,0),(.42,.79,.79),'202a31',ow,seg=24)
   xsgn=1 if x>0 else -1
   oval('Inset alloy wheel',(xsgn*.335,0,0),(.095,.43,.43),'657781',ow)
@@ -392,7 +392,8 @@ expression(baby_face,'9cbfda',[(0,47),(5.8,98),(9.0,20),(11.72,17),(13.26,23),(1
 expression(karen_face,'f1b18d',[(0,8),(8.85,5),(11.85,8),(13.3,17),(17.65,5),(20.83,8),(22.72,133),(24.28,121),(25.02,8),(32.4,20),(34.1,102),(36.1,39),(41.9,99)])
 # Vehicle paths use stage width and independently measured contact/clearance anchors.
 toy_path=[
- (0,(-15.0,16.3,0),pi/2),(4.80,(-8.4,16.3,0),pi/2),(5.34,(-6.95,15.7,0),.82),
+ (0,(-15.0,16.3,.086),pi/2),(4.80,(-8.4,16.3,.086),pi/2),(5.34,(-6.95,15.7,.086),.82),
+ (5.59,(-6.51,14.62,.069),.58),
  (5.85,(-6.0,13.3,0),.27),(6.3,(-5.35,11.3,0),0),(6.9,(-5.28,8.12,0),-.13),
  (8.95,(-5.28,8.12,0),-.13),(9.39,(-6.42,7.23,0),-.50),(10.42,(-7.14,6.76,0),-.26),
  (21.0,(-7.14,6.76,0),-.26),(26.13,(-7.14,6.76,0),-.26),
