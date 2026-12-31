@@ -1,8 +1,6 @@
-# Jax Family · Teacher 50 giây
+# Jax Family — Teacher50 archive
 
-- [Video đã phối](Teacher50-JaxFamily.mp4) giữ luồng hình từ [Teacher50.mp4](source/Teacher50.mp4).
-- [Thư viện mini](Jax-Family-mini.zip) chứa 7 đoạn FLAC và tài liệu. [Hướng dẫn AI](README.md) và [danh mục](index.csv).
-- Thư mục source chứa bản Teacher trước phối và MP4 gốc AvzKj-SDf6s. voice.m4a là luồng âm thanh AAC của MP4 gốc.
-- Từ thư mục family-audio, dùng Python 3 và FFmpeg. Chạy `python3 mini.py` để cắt lại FLAC và ghi lại index.csv. Chạy `python3 mix50.py` để tạo lại MP4 đã phối. Các lệnh sẽ ghi đè tệp đầu ra tương ứng.
-- drafts chứa thử nghiệm tách âm thanh chưa chạy, không tham gia bản phối. Hai tệp WAV nghe kiểm tạm không thuộc thư viện.
-- SHA256SUMS ghi mã kiểm tra của bản đồng bộ.
+- [Finished mix](Teacher50-JaxFamily.mp4) retains the picture from [the pre-mix Teacher50](source/Teacher50.mp4).
+- `source/` and `voice.m4a` retain the historic user-supplied source recordings. The seven-excerpt mini library and ZIP were removed at the owner's direction; do not restore or rebuild them.
+- `mix50.py`, `events.csv` and `drafts/` are historical processing records, not current sound assets. The mix recipe references deleted excerpts and should not be used to overwrite the historical film.
+- `SHA256SUMS` covers unchanged retained media and historical recipes. New production rules are in [JAX_FAMILY_MAIN.md](../JAX_FAMILY_MAIN.md).
