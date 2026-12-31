@@ -1,0 +1,45 @@
+name: Dad Strength verified editorial
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['episodes/dad-strength-20261231/assemble-gate.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [V1, V2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+      - name: Verify exact donor and guard render, then assemble silent picture
+        env:
+          DAD_VER: ${{ matrix.v }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; fi
+          python3 episodes/dad-strength-20261231/assemble_public_picture.py episodes/dad-strength-20261231/assemble-gate.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-${{ matrix.v }}-complete-silent-MP4
+          path: ${{ runner.temp }}/dad-master-${{ matrix.v }}/DAD_${{ matrix.v }}_FULL_1080_SILENT.mp4
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-${{ matrix.v }}-corrected-scenes-and-proof
+          path: |
+            ${{ runner.temp }}/dad-master-${{ matrix.v }}/DAD_${{ matrix.v }}_S*_NATIVE_CORRECTED.mp4
+            ${{ runner.temp }}/dad-master-${{ matrix.v }}/picture-verification.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
