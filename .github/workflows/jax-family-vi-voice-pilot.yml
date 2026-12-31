@@ -1,0 +1,81 @@
+name: JAX Family Vietnamese voice CPU proof
+on:
+  push:
+    branches: [jax-family-vi-voice-pilot-20270101]
+    paths: ['.github/workflows/jax-family-vi-voice-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  dry-voice:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download pinned public Piper tool and speech model only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/voice-env"
+          source "$RUNNER_TEMP/voice-env/bin/activate"
+          mkdir -p "$RUNNER_TEMP/voice-wheels" "$RUNNER_TEMP/voice-model" "$RUNNER_TEMP/voice-proof"
+          pip -q download --no-deps --only-binary=:all: piper-tts==1.9.3 -d "$RUNNER_TEMP/voice-wheels"
+          wheel=$(find "$RUNNER_TEMP/voice-wheels" -name '*.whl' -type f)
+          echo "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002  $wheel" | sha256sum -c -
+          pip -q install "$wheel"
+          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium'
+          model="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/vi_VN-vais1000-medium.onnx?download=true" -o "$model"
+          echo "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471  $model" | sha256sum -c -
+          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/vi_VN-vais1000-medium.onnx.json" -o "$model.json"
+          curl -fLsS --retry 2 --max-time 60 "$base/MODEL_CARD" -o "$RUNNER_TEMP/voice-proof/MODEL_CARD"
+          export MODEL_PATH="$model"
+          python - <<'PY'
+          import os, pathlib, hashlib
+          p=pathlib.Path(os.environ['MODEL_PATH']+'.json');b=p.read_bytes()
+          assert len(b)==6197
+          assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='69c398d741f9797dd41ed1f8c6a222d1dca912ef'
+          PY
+          echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
+      - name: CPU speech synthesis, new generic Vietnamese test phrases (no source audio, music or SFX)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MODEL_PATH="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          export OUT="$RUNNER_TEMP/voice-proof"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, time, wave, resource
+          from piper import PiperVoice
+          out=pathlib.Path(os.environ['OUT']); model=pathlib.Path(os.environ['MODEL_PATH'])
+          t=time.monotonic()
+          voice=PiperVoice.load(model,config_path=pathlib.Path(str(model)+'.json'),use_cuda=False)
+          load_s=time.monotonic()-t
+          cues=[
+              ("01","Hôm nay, cả gia đình có một bất ngờ!",2.6),
+              ("02","Khoan đã! Chuyện gì vừa xảy ra vậy?",2.1),
+              ("03","Bố ơi, con có một câu hỏi.",1.8),
+              ("04","Nếu mọi người cùng giúp đỡ nhau, chúng ta sẽ giải quyết được vấn đề.",3.8),
+          ]
+          rows=[]; combined=None
+          for key,phrase,target in cues:
+              p=out/(key+'.wav');t=time.monotonic()
+              with wave.open(str(p),'wb') as w: voice.synthesize_wav(phrase,w)
+              elapsed=time.monotonic()-t
+              with wave.open(str(p),'rb') as w:
+                  par=w.getparams(); frames=w.readframes(w.getnframes()); duration=w.getnframes()/w.getframerate()
+              assert par.nchannels==1 and par.sampwidth==2 and par.framerate==22050 and duration>0
+              if combined is None:
+                  combined=wave.open(str(out/'VI-Piper-CPU-dry-test.wav'),'wb');combined.setnchannels(1);combined.setsampwidth(2);combined.setframerate(22050)
+              combined.writeframes(frames);combined.writeframes(b'\x00'*(22050//2*2))
+              rows.append(dict(cue=key,text=phrase,duration_seconds=duration,target_seconds=target,render_seconds=elapsed,rtf=elapsed/duration,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),fits_without_retiming=duration<=target))
+          if combined: combined.close()
+          p=out/'VI-Piper-CPU-dry-test.wav'
+          (out/'receipt.json').write_text(json.dumps(dict(model='vi_VN-vais1000-medium',model_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),engine='piper-tts 1.9.3',cpu_only=True,source_audio_used=False,scope='generic dry voice test; not voice approval nor episode mix',load_seconds=load_s,maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,combined_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),rows=rows),ensure_ascii=False,indent=2))
+          print((out/'receipt.json').read_text())
+          PY
+      - name: Upload source-free voice test
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-vi-piper-dry-voice-proof
+          path: ${{ runner.temp }}/voice-proof
+          if-no-files-found: error
+          retention-days: 3
