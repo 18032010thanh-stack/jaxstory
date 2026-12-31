@@ -36,7 +36,7 @@ for name,row in art.items():
  if row['category'] not in ('light','effect'):assert row['asset_id'] in A,(name,row)
 (p/'assets.json').write_text(json.dumps({'schema':1,'assets':A},indent=2)+'\n')
 reviews=['physical.json','contract.json','donor.json','cinematic.json','role-source-evidence.json','canonical-donor-evidence.json','canonical-outfit-evidence.json','camera-source-intents.json']
-deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','private-texture-dependencies.json',*dsts,*reviews,*d]
+deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','collector-receipt.json','private-texture-dependencies.json',*dsts,*reviews,*d]
 spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep03-slippers','scene':'s01','attempt':'a3-r13',
       'backend':'github-actions-ubuntu-24-cycles-cpu-blender-4.3.2','source_clock':'source-clock.json',
       'native_blend':'native.blend','style_contract':'contract.json','inventory':'inventory.json','native_evidence':'native.json',

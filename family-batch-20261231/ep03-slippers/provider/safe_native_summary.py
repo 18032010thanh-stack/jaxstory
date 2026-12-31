@@ -21,6 +21,15 @@ summary={'stage':'V1.1','episode':'ep03-slippers','scene':'s01','evidence_scope'
  'scope_objects_and_cameras':(json.loads((p/'scope.json').read_text())['after'] if (p/'scope.json').exists() else None),
  'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
+receipt=json.loads((p/'collector-receipt.json').read_text())
+assert receipt['actual_target_native_sha256']==d['native_sha256'] and receipt['actual_target_snapshot_sha256']==summary['native_evidence_sha256']
+assert receipt['provider_run_id']==int(os.environ['GITHUB_RUN_ID']) and receipt['provider_run_attempt']==int(os.environ['GITHUB_RUN_ATTEMPT']) and receipt['workflow_head']==os.environ['GITHUB_SHA']
+assert receipt['actual_selected_code_sha256'] in ('d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a','93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1')
+select={'byte_verified_exact_cache':'d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a','stock_reference_fallback':'93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1'}
+assert select[receipt['selected_collector']]==receipt['actual_selected_code_sha256']==hashlib.sha256(Path('production-v1-system/style_collect.py').read_bytes()).hexdigest()
+summary['actual_collector_selection']=receipt['selected_collector']
+summary['actual_collector_sha256']=receipt['actual_selected_code_sha256']
+(out/'collector-receipt.json').write_bytes((p/'collector-receipt.json').read_bytes())
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
 
 active=json.loads((p/'active-s01-entire.json').read_text())
@@ -31,6 +40,7 @@ wrap=json.loads((p/'wrap-semantic.json').read_text())
 assert wrap['ordinals']==list(range(37,62)) and not wrap['issues']
 (out/'wrap-semantic.json').write_text(json.dumps(wrap,indent=2)+'\n')
 actual_donor=donor_path.read_bytes(); neutral=json.loads(actual_donor)
+assert receipt['actual_neutral_snapshot_sha256']==hashlib.sha256(actual_donor).hexdigest() and receipt['actual_neutral_native_sha256']==neutral['native_sha256']
 assert neutral['method']=='actual-loaded-blender-style-v1' and neutral['frame_range']==[0,0]
 diffs=[(role,key) for role,dig in d['actor_identities'].items() for key,h in dig.items() if neutral['actor_identities'].get(role,{}).get(key)!=h]
 assert set(neutral['actor_identities'])==set(d['actor_identities'])
