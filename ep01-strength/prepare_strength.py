@@ -1,7 +1,7 @@
 """Rehydrate this episode's authorized transient inputs. Never renders.
 The public GitHub artifact list must omit everything below native/ or prep/.
 """
-import argparse,hashlib,json,os,subprocess,sys,urllib.request
+import argparse,hashlib,json,os,shutil,subprocess,sys,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -27,6 +27,7 @@ out=a.root.resolve();out.mkdir(mode=0o700,parents=True)
 cp=out/'prep'/'redhead-code';cp.mkdir(parents=True)
 pp=out/'prep'/'props';pp.mkdir()
 dst=out/'native';dst.mkdir()
+(dst/'deps').mkdir()
 download=f'https://raw.githubusercontent.com/{REPO}'
 T=out/'prep'/'Dad-Tank-V2.blend'
 fetches=[(f'{download}/{REDHEAD}/{CAST_PATH}/{n}',cp/n,h,'git-blob',32_000) for n,h in zip(NODE_FILES,NODE_BLOB)]
@@ -36,8 +37,8 @@ fetches.extend((v['download'],pp/(n+'.glb'),v['sha256'],'sha256',10_000_000) for
 with ThreadPoolExecutor(max_workers=6) as ex:list(ex.map(req,fetches))
 R=out/'prep'/'redhead-private'
 subprocess.run([sys.executable,str(cp/'prepare_redhead.py'),str(R),'--blender',a.blender],check=True)
-M=R/'Misc';D=out/'prep'/'DadTank_JaxFamily_Donor.blend'
+M=R/'Misc';D=dst/'deps'/'DadTank_JaxFamily_Donor.blend'
 subprocess.run([a.blender,'-b','--disable-autoexec','--python-exit-code','2','--python',str(HERE/'extract_tank.py'),'--',str(T),str(M),str(D)],check=True)
 V=dst/'Strength_V11_WORKING.blend'
-subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V)],check=True)
+subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V),'--portable'],check=True)
 print('Actual Blender native episode prepared; no render and no QA approval claimed.')

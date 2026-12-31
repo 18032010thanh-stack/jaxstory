@@ -1,5 +1,6 @@
 """Build the exact family Dad/Redhead and three deliberately distinct R6 cast assets."""
 from strength_core import *
+import math
 import numpy as np
 def Dad(path):
     assert b.data.objects.get('DAD | R6') is None
@@ -122,3 +123,31 @@ def native_weak_shape(D):
         state.value=1
         weak.append(state)
     return weak
+
+def exact_palm_target(r,side,target,local_palm):
+    """Retarget an intentional fixed prop contact using only native arm+hand rotations."""
+    arm=r.pose.bones[side+' Arm'];wr=r.pose.bones[side+' Hand']
+    mw=r.matrix_world
+    cs=(mw@arm.matrix).translation;oldw=(mw@wr.matrix).translation;desired=V(target)
+    a=(oldw-cs).length;z=(mw@wr.matrix@V(local_palm)-oldw).length
+    dv=desired-cs;dd=dv.length
+    if dd>=(a+z) or dd<=abs(a-z):return False
+    along=dv/dd
+    v=(oldw-cs)-along*(oldw-cs).dot(along)
+    if v.length<1e-6:
+        v=along.cross(V((0,0,1)))
+        if v.length<1e-6:v=along.cross(V((0,1,0)))
+    v.normalize()
+    ax=(a*a-z*z+dd*dd)/(2*dd)
+    neww=cs+along*ax+v*math.sqrt(max(0,a*a-ax*ax))
+    quo=(mw@arm.matrix).to_quaternion()
+    delta=(oldw-cs).rotation_difference(neww-cs)
+    arm.rotation_mode='QUATERNION';arm.rotation_quaternion=arm.rotation_quaternion@(quo.inverted()@delta@quo)
+    b.context.view_layer.update()
+    w=(r.matrix_world@wr.matrix).translation
+    before=(r.matrix_world@wr.matrix@V(local_palm))-w
+    qo=(r.matrix_world@wr.matrix).to_quaternion()
+    de=before.rotation_difference(desired-w)
+    wr.rotation_mode='QUATERNION';wr.rotation_quaternion=wr.rotation_quaternion@(qo.inverted()@de@qo)
+    b.context.view_layer.update()
+    return (r.matrix_world@wr.matrix@V(local_palm)-desired).length<.025

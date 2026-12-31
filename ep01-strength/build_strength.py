@@ -9,11 +9,17 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from strength_core import *
 from strength_sets import kitchen,bath,living,park,placard,truck
-from strength_cast import Dad,support,expressions,face,native_weak_shape
+from strength_cast import Dad,support,expressions,face,native_weak_shape,exact_palm_target
 p=argparse.ArgumentParser()
 p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
 p.add_argument('--stage',choices=['V1.1'],default='V1.1')
+p.add_argument('--portable',action='store_true',help='Top-level private stage job must own Dad donor and all source dependency data')
 arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+arg.output=arg.output.resolve()
+arg.dad=arg.dad.resolve()
+if arg.portable:
+    assert arg.dad.is_relative_to(arg.output.parent/'deps') and arg.dad.is_file()
+
 assert b.app.version==(4,3,2)
 assert len(S.objects)==15 and 'Redhead' in S.objects
 S.name='EP01 Strength | V1.1 | native portrait'
@@ -424,6 +430,29 @@ for ob in S.objects:
     if ob.get('park_sun'):
         for t0,energy in [(1,0),(frame(4.95),0),(frame(5.00),2.4)]:
             ob.data.energy=energy;k(ob.data,t0,'energy')
+# Constrain important semantic props to the actual evaluated hand throughout
+# source-observed holds, not just to disconnected sampled keyframes.
+fridge_hit=[];fridge_unreachable=[]
+for i in range(frame(.40),frame(1.04)+1):
+    S.frame_set(i);b.context.view_layer.update()
+    target_handle=FH.matrix_world.translation.copy()
+    if exact_palm_target(D,'Right',target_handle,(-.261,.270,-.027)):
+        for n0 in ('Right Arm','Right Hand'):
+            k(D.pose.bones[n0],i,'rotation_quaternion')
+        fridge_hit.append(i)
+    else:fridge_unreachable.append(i)
+for holder,t0,t1 in [(D,2.633,3.91),(D,5,7.50),(D,7.54,9.90),(D,14.02,20.32),(SIS,20.34,24.53),(SIS,29.30,32.49)]:
+    for fi in range(frame(t0),frame(t1)+1):
+        S.frame_set(fi)
+        pos(sgn,fi,hand(holder,'Left'))
+for t0,t1 in [(1.82,2.6),(17.25,20.31)]:
+    for fi in range(frame(t0),frame(t1)+1):
+        S.frame_set(fi)
+        h=hand(D,'Right')
+        dp=V((.27,.01,.06)) if t1<3 else V((-.02,-.30,.03))
+        pos(brush,fi,h+dp)
+S['fridge_palm_exact_verified_frames']=fridge_hit
+S['fridge_palm_unreachable_frames_pending']=fridge_unreachable
 setlines(S.objects)
 # MISC must cut, not pass through unapproved intermediate faces while interpolation runs.
 for ob in ACTORS:
@@ -433,7 +462,28 @@ for ob in ACTORS:
 S.frame_start=1;S.frame_end=1458;S.camera=SHOTS[0][2];S.frame_set(1)
 arg.output.parent.mkdir(parents=True,exist_ok=True)
 b.context.preferences.filepaths.save_version=0
-b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(arg.output.resolve()),compress=True)
+b.ops.file.pack_all()
+if arg.portable:
+    # The existing v1 style collector deliberately checks every path referenced
+    # by the active .blend, even old packed PNG paths and weak append provenance.
+    # Move the content to job-local locked deps; preserve bytes and avoid public trace.
+    dep=arg.output.parent/'deps';dep.mkdir(exist_ok=True)
+    for im in b.data.images:
+        if not im.filepath:continue
+        if not im.packed_file:
+            raise ValueError('a native texture remains unpacked: '+im.name)
+        blob=bytes(im.packed_file.data)
+        digest=hashlib.sha256(blob).hexdigest()
+        ext=Path(im.filepath).suffix.lower()
+        if ext not in ('.png','.jpg','.jpeg','.tiff','.exr'):ext='.png'
+        dest=dep/(digest[:26]+ext)
+        if dest.exists():assert dest.read_bytes()==blob
+        else:dest.write_bytes(blob)
+        im.unpack(method='REMOVE')
+        im.filepath=str(dest.resolve())
+        im.pack()
+        assert bytes(im.packed_file.data)==blob
+b.ops.wm.save_as_mainfile(filepath=str(arg.output.resolve()),compress=True)
 index={"asset":"EP01 Strength", "stage":arg.stage,"status":"AUTHORING_NOT_QA_APPROVED","metadata_only":True,
        "blender":b.app.version_string,"output_frame_count":1458, "native_resolution":[1080,1920],"native_fps":"30/1",
        "source_timing_public_safe":{"fps":"60/1","picture_seconds":"243/5","native_source_frames":2916,
