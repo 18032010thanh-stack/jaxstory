@@ -1,4 +1,4 @@
-# Root activated bounded real GitHub native evidence and approved witness workflow.
+# Root activated corrected R12; supersede HOLD R06 without image rendering.
 name: Jax Family EP02 actual provider-native V1.1 bounded approval
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   actions: read
 concurrency:
   group: jax-family-ep02-native-evidence
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   ep02-native:
     if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
@@ -50,7 +50,7 @@ jobs:
           git -C "$RUNNER_TEMP/cast-checkout" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/cast-checkout" rev-parse HEAD)" = "$pin"
           ep=production-episodes/ep02-parking
-          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11
+          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11 --scope s01
       - name: Whole selected narrative scope, genuine official style collector (no pixels)
         run: |
           set -euo pipefail
@@ -63,6 +63,8 @@ jobs:
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/stage_inventory.py" -- "$job"
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
           /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/sweep_s01_physical.py" -- "$job/s01-targeted-physical.json"
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/s01_face_preflight.py" -- "$job/s01-face-preflight.json"
           /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
           # Allowlist report; do not archive native, original paths/asset files or raw user media.
           /usr/bin/python3 "$ep/safe_native_summary.py" "$job" "$out"
