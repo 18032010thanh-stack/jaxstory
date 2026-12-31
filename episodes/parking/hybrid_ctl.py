@@ -81,6 +81,24 @@ elif sys.argv[1]=='seal':
      with z.open(f) as inp,(sigdir/f).open('wb') as outf:shutil.copyfileobj(inp,outf)
   task=json.loads((sigdir/'task.json').read_text());assert all(task[k]==v for k,v in dict(id=0,v='V1',mode='signal',lo=385,hi=421,w=432,spp=2).items());srec=json.loads((sigdir/'receipts.json').read_text());assert srec['picture_source_commit']==srec['worker_orchestration_commit']==srec['commit']==sig['sha'] and str(sr)==str(srec['worker_run_id'])==str(srec['run']) and srec['size']==[432,768] and srec['spp']==2 and srec['renderer']=='Blender 4.3.2 Cycles CPU/OIDN'
   sigseq=[x for x in srec['ordinals_1_based'] if 385<=x[0]<=421];assert [x[0] for x in sigseq]==list(range(385,422));sig_info={'actual_worker_run':sr,'source_commit':sig['sha'],'artifact':int(a['id']),'artifact_archive_sha256':dig,'native_camera':sigseq[0][4]};assert all(x[4]==sigseq[0][4] for x in sigseq)
+ depart=cfg.get('departure');route_packets={}
+ if depart is not None:
+  assert re.fullmatch('[a-f0-9]{40}',depart['sha']);driver_run=int(depart['run']);assert run(driver_run)['head_sha']==depart['sha'] and run(driver_run)['path'].split('@')[0]=='.github/workflows/parking-eval.yml'
+  avail={a['name']:a for a in get('/runs/'+str(driver_run)+'/artifacts?per_page=100')['artifacts'] if not a['expired']}
+  limits={'V1':[(343,384),(422,453)],'V2':[(343,453)]}
+  for v in versions:
+   route_packets[v]=[]
+   for index,(lo,hi) in enumerate(limits[v]):
+    name='pk-sedan-'+v+'-'+str(index);a=avail[name];rd=scratch/name;rd.mkdir()
+    with tempfile.TemporaryFile() as tmp:
+     with opener.open(req('/artifacts/'+str(a['id'])+'/zip'),timeout=180) as inp:shutil.copyfileobj(inp,tmp)
+     tmp.seek(0);dig=hashlib.file_digest(tmp,'sha256').hexdigest();assert not a.get('digest') or a['digest']=='sha256:'+dig;tmp.seek(0)
+     with zipfile.ZipFile(tmp) as zz:
+      assert set(zz.namelist())==allow_files
+      for f in allow_files:
+       with zz.open(f) as inp,(rd/f).open('wb') as outp:shutil.copyfileobj(inp,outp)
+    task=json.loads((rd/'task.json').read_text());assert all(task[k]==val for k,val in dict(id=index,v=v,mode='sedan',lo=lo,hi=hi,w=432,spp=2).items());rec=json.loads((rd/'receipts.json').read_text());assert rec['picture_source_commit']==rec['worker_orchestration_commit']==rec['commit']==depart['sha'] and str(driver_run)==str(rec['worker_run_id'])==str(rec['run']) and rec['size']==[432,768] and rec['spp']==2 and rec['renderer']=='Blender 4.3.2 Cycles CPU/OIDN'
+    rr=[e for e in rec['ordinals_1_based'] if lo<=e[0]<=hi];assert [e[0] for e in rr]==list(range(lo,hi+1));route_packets[v].append({'lo':lo,'hi':hi,'dir':str(rd),'rows':rr,'proof':{'artifact':a['id'],'artifact_archive_sha256':dig,'actual_worker_run':driver_run,'source_commit':depart['sha'],'changed_recipe_1_based':[lo,hi],'reused_cameras':sorted(set(v[4] for v in rr))}})
  for v in versions:
   segs=sorted((r for r in lineage if r['task']['v']==v),key=lambda r:r['task']['lo']);expected_next=1;ledger=[];seams=[];ls=[];first=None;prev=None
   for i,r in enumerate(segs):
@@ -88,6 +106,10 @@ elif sys.argv[1]=='seal':
    if sig_info and v=='V1' and t['lo']==311:
     from insert_lossless import splice
     assert t['hi']==520 and match(d/'identity.png',sigdir/'identity.png')<=1.0;sub=scratch/'V1-311-520-edited.mkv';proof=splice(ls[-1],sigdir/'chunk.mkv',sigdir/'before.png',sub);ls[-1]=sub;sig_info['replacement_rgb_proof']=proof;seq=seq[:385-311]+sigseq+seq[422-311:];assert [x[0] for x in seq]==list(range(311,521))
+   if depart and t['lo']==311:
+    from insert_lossless import splice
+    for pn,pak in enumerate(route_packets[v]):
+     a,b=pak['lo'],pak['hi'];rr=pak['rows'];sd=Path(pak['dir']);assert match(d/'identity.png',sd/'identity.png')<=1.0;sub=scratch/f'{v}-311-520-departure-{pn}.mkv';pz=splice(ls[-1],sd/'chunk.mkv',sd/'before.png',sub,start=a,stop=b,require_all_changed=False);ls[-1]=sub;pak['proof']['exact_rgb_check']=pz;seq=seq[:a-311]+rr+seq[b-310:];assert [z[0] for z in seq]==list(range(311,521))
    ledger+=seq
    if first is None:first=d
    if prev is not None:
@@ -95,12 +117,12 @@ elif sys.argv[1]=='seal':
    prev=d
   assert expected_next==2772 and [x[0] for x in ledger]==list(range(1,2772));(out/(v+'-frame-receipts.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in ledger));lst=out/(v+'.list');lst.write_text(''.join("file '"+str(x.resolve())+"'\n" for x in ls));movie=out/f'PARKING_{v}_REVIEW_SILENT.mp4'
   sp.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(lst),'-vf','settb=1/60000,setpts=N*1000','-r','60','-force_key_frames','expr:eq(n,0)+eq(n,310)+eq(n,520)+eq(n,811)+eq(n,1279)+eq(n,1588)+eq(n,1877)+eq(n,2274)+eq(n,2579)','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-an','-movflags','+faststart','-video_track_timescale','60000',str(movie)],check=True);lst.unlink();pr=json.loads(sp.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(movie)]))['streams'][0];assert pr['nb_read_frames']=='2771' and pr['avg_frame_rate']=='60/1';
-  (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':(sig['sha'] if sig_info and v=='V1' else patch['sha']),'earlier_source_commit_until_native_f2274_except_listed_insert':base['sha'],'indicator_override':(sig_info if v=='V1' else None),'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
+  (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':(depart['sha'] if depart else sig['sha'] if sig_info and v=='V1' else patch['sha']),'earlier_source_commit_until_native_f2274_except_listed_insert':base['sha'],'indicator_override':(sig_info if v=='V1' else None),'departure_lane_1_based':([z['proof'] for z in route_packets[v]] if depart else None),'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
  # Timing sources are actual GitHub-side steps and renderer receipts, not a token/credit estimate. Run-start lag includes dependency wait when no separate queue timestamp exists.
  from datetime import datetime
  def dt(x):return datetime.fromisoformat(x.replace('Z','+00:00')) if x else None
  def secs(x,y):return round((dt(y)-dt(x)).total_seconds(),3) if x and y else None
- worker_ids=sorted({z['actual_worker_run'] for z in lineage}|({sig_info['actual_worker_run']} if sig_info else set()));timing=[]
+ worker_ids=sorted({z['actual_worker_run'] for z in lineage}|({sig_info['actual_worker_run']} if sig_info else set())|({driver_run} if depart else set()));timing=[]
  for rid in worker_ids:
   rr=run(rid);jj=get('/runs/'+str(rid)+'/jobs?per_page=100')['jobs'];rows=[]
   for q in jj:
@@ -108,5 +130,5 @@ elif sys.argv[1]=='seal':
    steps=[{'name':ss['name'],'seconds':secs(ss.get('started_at'),ss.get('completed_at')),'conclusion':ss['conclusion']} for ss in q['steps']];rows.append({'job':q['name'],'job_id':q['id'],'conclusion':q['conclusion'],'actual_start_utc':q.get('started_at'),'actual_finished_utc':q.get('completed_at'),'run_creation_to_job_start_including_dependencies':secs(rr.get('created_at'),q.get('started_at')),'worker_wall_seconds':secs(q.get('started_at'),q.get('completed_at')),'steps':steps})
   timing.append({'run':rid,'created_utc':rr['created_at'],'workflow_started_utc':rr.get('run_started_at'),'jobs':rows})
  (out/'PARKING_RENDER_TIME.json').write_text(json.dumps({'scope':'All completed jobs in the picture runs whose verified packets are used. Overlapping worker seconds are not wall time. Native frame times are recorded independently in the per-frame ledgers. Request tokens/credits not supplied.', 'runs':timing},indent=2))
- (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 inclusive original except the V1-only indicator interval if indicated; 2275..2771 inclusive corrected','indicator_override':sig_info,'shards':lineage},indent=2))
+ (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 original except listed departure lane guards and preserved V1 indicator; 2275..2771 original R06 entry/ID repair','indicator_override':sig_info,'departure_lane_overrides':({v:[rr['proof'] for rr in route_packets[v]] for v in versions} if depart else {}),'shards':lineage},indent=2))
 else:raise ValueError(sys.argv[1])

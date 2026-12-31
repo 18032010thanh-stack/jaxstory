@@ -1,7 +1,7 @@
 """Substitute the genuine GitHub 37-frame native shot, proving every RGB sample of its 173 neighbors is identical. No resampling, audio, source movie or interpolated/generated frame present."""
 import pathlib,subprocess as sp,tempfile,hashlib
 from PIL import Image,ImageChops,ImageStat
-def splice(src,patch,before,dest,w=432,h=768,lo=311,hi=520,start=385,stop=421):
+def splice(src,patch,before,dest,w=432,h=768,lo=311,hi=520,start=385,stop=421,require_all_changed=True):
  assert lo<start<=stop<hi;nb=w*h*3
  expected=[];pre=mid=post=changed=0;witness=None
  with tempfile.TemporaryDirectory() as td:
@@ -20,10 +20,10 @@ def splice(src,patch,before,dest,w=432,h=768,lo=311,hi=520,start=385,stop=421):
     else:b=a;pre+=int(ordinal<start);post+=int(ordinal>stop)
     out.write(b);expected.append(hashlib.sha256(b).hexdigest())
    assert not old.read(1) and not new.read(1)
-  assert changed==stop-start+1,(changed,stop-start+1)
+  assert (changed==stop-start+1 if require_all_changed else changed>0),(changed,stop-start+1)
   sp.run(['ffmpeg','-v','error','-nostdin','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{w}x{h}','-framerate','60','-i',str(tmp/'selected.rgb'),'-c:v','libx264rgb','-crf','0','-preset','veryfast','-pix_fmt','rgb24','-threads','4','-an',str(dest)],check=True)
   decode(dest,tmp/'verified.rgb')
   with (tmp/'verified.rgb').open('rb') as f:
    for hh in expected:assert hashlib.sha256(f.read(nb)).hexdigest()==hh
    assert not f.read(1)
- return {'native_frame_interval':[lo,hi],'corrected_interval':[start,stop],'unchanged_prefix_frames':pre,'changed_new_native_frames':changed,'unchanged_suffix_frames':post,'frames_pixel_matched_after_rejoining':len(expected),'before_witness_max_channel_rms_0_255':witness,'sha256_of_all_joined_rgb_frame_hashes':hashlib.sha256(''.join(expected).encode()).hexdigest()}
+ return {'native_frame_interval':[lo,hi],'corrected_interval':[start,stop],'unchanged_prefix_frames':pre,'new_native_frames_supplied':mid,'actual_visually_different_frames':changed,'unchanged_suffix_frames':post,'frames_pixel_matched_after_rejoining':len(expected),'before_witness_max_channel_rms_0_255':witness,'sha256_of_all_joined_rgb_frame_hashes':hashlib.sha256(''.join(expected).encode()).hexdigest()}

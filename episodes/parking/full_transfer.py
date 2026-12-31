@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,hashlib,json,os
 from datetime import datetime
 import urllib.request as u
-out=Path('movies');dst=Path('transfer');dst.mkdir();parts=[];films={};N=24*1024*1024;sha=sys.argv[1];assert sha=='f4432d3d4284498373e39f0f643d69f83774082a';current=os.environ['GITHUB_RUN_ID'];orchestration=os.environ['GITHUB_SHA'];i=0;source=[]
+out=Path('movies');dst=Path('transfer');dst.mkdir();parts=[];films={};N=24*1024*1024;sha=sys.argv[1];assert sha=='e98634a629d8b6a1afdadd3c93b99d98dea5d8fb';current=os.environ['GITHUB_RUN_ID'];orchestration=os.environ['GITHUB_SHA'];i=0;source=[]
 for v in ('V1','V2'):
  p=out/f'PARKING_{v}_FULL_SILENT.mp4';assert p.is_file();qa=json.loads((out/(v+'-QA.json')).read_text());assert qa['source_commit']==sha and qa['run_id']==current and qa['decoded']=='2771';frows=[]
  with p.open('rb') as f:
@@ -14,7 +14,7 @@ for v in ('V1','V2'):
  films[v]={'filename':p.name,'sha256':qa['checksum'],'parts':frows}
 for f in sorted(Path('results').glob('*/receipts.json')):
  r=json.loads(f.read_text());t=json.loads((f.parent/'task.json').read_text());assert r['commit']==sha and r['worker_orchestration_commit']==orchestration and str(r['worker_run_id'])==current;source.append({'v':t['v'],'lo':t['lo'],'hi':t['hi'],'picture':r['commit'],'workflow':r['worker_orchestration_commit'],'run':r['worker_run_id'],'native_seconds_including_witnesses':r['seconds']})
-(out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':int(current),'source_picture_recipe':sha,'orchestrator_commit':orchestration,'edit':'All 2771 native 1080p frames of each version from exactly approved R07 source (V2 picture source remains unchanged from R06); no 432p picture reused in HD.','workers':source},indent=2));(out/'FULL_TRANSFER.json').write_text(json.dumps({'picture_source':sha,'physical_render_and_assembly_run':current,'workflow_commit':orchestration,'part_bytes_max':N,'films':films},indent=2))
+(out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':int(current),'source_picture_recipe':sha,'orchestrator_commit':orchestration,'edit':'All 2771 native 1080p frames of each version from exactly approved R08 source (real separated vehicle paths and retained indicator); no 432p picture reused in HD.','workers':source},indent=2));(out/'FULL_TRANSFER.json').write_text(json.dumps({'picture_source':sha,'physical_render_and_assembly_run':current,'workflow_commit':orchestration,'part_bytes_max':N,'films':films},indent=2))
 
 try:
  def read(path):
