@@ -48,6 +48,8 @@ jobs:
             assets/cast
             handoff/face
             episodes/parking
+      - name: Deterministic FFmpeg binary for lossless picture packaging
+        run: python3 episodes/parking/bootstrap_ffmpeg.py
       - name: Same official Blender with OIDN and verified mirror failover
         run: bash episodes/parking/blender_install.sh
       - name: Ephemeral canonical inputs and cast hydration
@@ -75,7 +77,7 @@ jobs:
           retention-days: 4
   finish:
     needs: [plan,picture]
-    if: needs.plan.outputs.mode != 'canary'
+    if: needs.plan.outputs.mode != 'canary' && needs.plan.outputs.mode != 'signal'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
