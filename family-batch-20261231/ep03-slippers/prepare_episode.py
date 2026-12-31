@@ -40,7 +40,14 @@ ins=case/'slippers-draft-r2.blend'
 script('stage_repair.py',source,ins,blend=draft)
 retargeted=case/'slippers-draft-r5-contacts.blend'
 script('stage_contacts.py',retargeted,blend=ins)
-script('preflight.py',work/'preflight.json',blend=retargeted)
-script('collect_inventory.py',work/'inventory.json',blend=retargeted)
-script('portable_native.py',case,blend=retargeted)
+continuous=case/'slippers-draft-r8-footprint-seams.blend'
+script('seam_repair.py',continuous,blend=retargeted)
+current=case/'slippers-draft-r11.blend'
+script('last_contact_optics.py',current,blend=continuous)
+script('portable_native.py',case,blend=current)
+final_native=case/'native.blend'
+script('preflight.py',work/'preflight.json',blend=final_native)
+script('active_collision.py',work/'active-contact.json',blend=final_native)
+script('seam_eval.py',work/'seams.json',blend=final_native)
+script('collect_inventory.py',work/'inventory.json',blend=final_native)
 print(case/'native.blend')
