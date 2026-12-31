@@ -1,0 +1,2459 @@
+{
+  "status": "producer actual native semantics diagnostics; none of these substitute for external scene pixels/whole motion review",
+  "issues": [],
+  "observations": [
+    {
+      "active": true,
+      "center_ndc": [
+        0.6418726444244385,
+        0.2996900677680969,
+        5.071962833404541
+      ],
+      "bbox_ndc": [
+        0.4764760434627533,
+        0.27918145060539246,
+        0.8161131143569946,
+        0.31910067796707153
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9256622424492469,
+      "zmax_m": 0.9864555872403657,
+      "frame": 164,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6421002745628357,
+        0.2995249330997467,
+        5.0684380531311035
+      ],
+      "bbox_ndc": [
+        0.47658640146255493,
+        0.27899429202079773,
+        0.8164699077606201,
+        0.3189523220062256
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9255802631378174,
+      "zmax_m": 0.9863736079289362,
+      "frame": 165,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6424955725669861,
+        0.29933691024780273,
+        5.065482139587402
+      ],
+      "bbox_ndc": [
+        0.4768800735473633,
+        0.2787872552871704,
+        0.8169801235198975,
+        0.31878119707107544
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.925370821586022,
+      "zmax_m": 0.9861641663771409,
+      "frame": 166,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6429704427719116,
+        0.2991425693035126,
+        5.06276273727417
+      ],
+      "bbox_ndc": [
+        0.4772586226463318,
+        0.27857235074043274,
+        0.8175621032714844,
+        0.3186008632183075
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9251077358539288,
+      "zmax_m": 0.9859010806450477,
+      "frame": 167,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6434416174888611,
+        0.2989489436149597,
+        5.059936046600342
+      ],
+      "bbox_ndc": [
+        0.4776279628276825,
+        0.27836552262306213,
+        0.8181403875350952,
+        0.31842878460884094
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9248762864332932,
+      "zmax_m": 0.9856696312244122,
+      "frame": 168,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6322172284126282,
+        0.28357866406440735,
+        5.189801216125488
+      ],
+      "bbox_ndc": [
+        0.4706887900829315,
+        0.2630285322666168,
+        0.8021933436393738,
+        0.3030838072299957
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8686567269838773,
+      "zmax_m": 0.9294500717749962,
+      "frame": 169,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6339082717895508,
+        0.2836277484893799,
+        5.187697887420654
+      ],
+      "bbox_ndc": [
+        0.4722830653190613,
+        0.26306942105293274,
+        0.8039923906326294,
+        0.30313780903816223
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8689253146831806,
+      "zmax_m": 0.9297186594742994,
+      "frame": 170,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6354070901870728,
+        0.2837217450141907,
+        5.184495449066162
+      ],
+      "bbox_ndc": [
+        0.4736558794975281,
+        0.26315245032310486,
+        0.8056337237358093,
+        0.3032395839691162
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8694662497593806,
+      "zmax_m": 0.9302595945504996,
+      "frame": 171,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6365274786949158,
+        0.2838398218154907,
+        5.179811954498291
+      ],
+      "bbox_ndc": [
+        0.4746095836162567,
+        0.2632560133934021,
+        0.8069333434104919,
+        0.3033715486526489
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8702779733217679,
+      "zmax_m": 0.9310713181128868,
+      "frame": 172,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6370460987091064,
+        0.28395166993141174,
+        5.173498153686523
+      ],
+      "bbox_ndc": [
+        0.4749262034893036,
+        0.26334628462791443,
+        0.807680070400238,
+        0.30350372195243835
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8713143605452317,
+      "zmax_m": 0.9321077053363507,
+      "frame": 173,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6367344260215759,
+        0.2840176224708557,
+        5.165355205535889
+      ],
+      "bbox_ndc": [
+        0.4743698239326477,
+        0.263378769159317,
+        0.8076362609863281,
+        0.3035953938961029
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8724861878615159,
+      "zmax_m": 0.9332795326526349,
+      "frame": 174,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6353352665901184,
+        0.28398239612579346,
+        5.155422210693359
+      ],
+      "bbox_ndc": [
+        0.4726901352405548,
+        0.2633014917373657,
+        0.8065410852432251,
+        0.3035978376865387
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8736661764291617,
+      "zmax_m": 0.9344595212202805,
+      "frame": 175,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6325761079788208,
+        0.28379276394844055,
+        5.143871307373047
+      ],
+      "bbox_ndc": [
+        0.4696265161037445,
+        0.263059139251709,
+        0.8041136264801025,
+        0.3034585118293762
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8747010964613694,
+      "zmax_m": 0.9354944412524884,
+      "frame": 176,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.628181517124176,
+        0.2834010720252991,
+        5.1309494972229
+      ],
+      "bbox_ndc": [
+        0.46491318941116333,
+        0.26260125637054443,
+        0.8000584244728088,
+        0.3031279742717743
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8754284565265362,
+      "zmax_m": 0.9362218013176551,
+      "frame": 177,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6218624711036682,
+        0.28276896476745605,
+        5.117114067077637
+      ],
+      "bbox_ndc": [
+        0.45828375220298767,
+        0.26188924908638,
+        0.7940704822540283,
+        0.3025672733783722
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.875698419717642,
+      "zmax_m": 0.9364917645087608,
+      "frame": 178,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6052830219268799,
+        0.2857242524623871,
+        5.046534061431885
+      ],
+      "bbox_ndc": [
+        0.4397848844528198,
+        0.2646411061286926,
+        0.7795671224594116,
+        0.30569174885749817
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.8928610728337214,
+      "zmax_m": 0.9536544176248404,
+      "frame": 179,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5804216861724854,
+        0.29175660014152527,
+        4.957228183746338
+      ],
+      "bbox_ndc": [
+        0.412496954202652,
+        0.27048376202583313,
+        0.7573304772377014,
+        0.3118658661842346
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.919808241037222,
+      "zmax_m": 0.9806015858283409,
+      "frame": 180,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5512070059776306,
+        0.30089011788368225,
+        4.870902061462402
+      ],
+      "bbox_ndc": [
+        0.38095739483833313,
+        0.27954572439193726,
+        0.730618953704834,
+        0.3210318088531494
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9531199932098389,
+      "zmax_m": 1.0139133380009577,
+      "frame": 181,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5233902335166931,
+        0.3113945424556732,
+        4.803446292877197
+      ],
+      "bbox_ndc": [
+        0.35136938095092773,
+        0.2901051640510559,
+        0.704698383808136,
+        0.33144089579582214
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9863730577322153,
+      "zmax_m": 1.0471664025233343,
+      "frame": 182,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5030145049095154,
+        0.32009440660476685,
+        4.761144638061523
+      ],
+      "bbox_ndc": [
+        0.3299189805984497,
+        0.2989180386066437,
+        0.6854692697525024,
+        0.340008407831192
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 1.0116791725158691,
+      "zmax_m": 1.072472517306988,
+      "frame": 183,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49519339203834534,
+        0.3235759139060974,
+        4.7442240715026855
+      ],
+      "bbox_ndc": [
+        0.32165631651878357,
+        0.30244186520576477,
+        0.6781213879585266,
+        0.3434330224990845
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 1.0216077474447396,
+      "zmax_m": 1.0824010922358587,
+      "frame": 184,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49519646167755127,
+        0.3122606873512268,
+        4.747255325317383
+      ],
+      "bbox_ndc": [
+        0.32176777720451355,
+        0.2907416522502899,
+        0.678004801273346,
+        0.33250606060028076
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9951928028693565,
+      "zmax_m": 1.0559861476604755,
+      "frame": 185,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49521341919898987,
+        0.2787642776966095,
+        4.764138221740723
+      ],
+      "bbox_ndc": [
+        0.3223862051963806,
+        0.25614404678344727,
+        0.6773585081100464,
+        0.30012133717536926
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.9159478774437537,
+      "zmax_m": 0.9767412222348726,
+      "frame": 186,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4952441453933716,
+        0.2236202210187912,
+        4.794863224029541
+      ],
+      "bbox_ndc": [
+        0.3235010802745819,
+        0.19920547306537628,
+        0.6761938333511353,
+        0.24678389728069305
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.7838730628673847,
+      "zmax_m": 0.8446664076585035,
+      "frame": 187,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49524036049842834,
+        0.22339551150798798,
+        4.790969371795654
+      ],
+      "bbox_ndc": [
+        0.3233606517314911,
+        0.19895228743553162,
+        0.676340639591217,
+        0.24658562242984772
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.7838730628673847,
+      "zmax_m": 0.8446664076585035,
+      "frame": 188,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49523645639419556,
+        0.22317057847976685,
+        4.787075042724609
+      ],
+      "bbox_ndc": [
+        0.323219895362854,
+        0.19869881868362427,
+        0.6764876246452332,
+        0.24638715386390686
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.7838730628673847,
+      "zmax_m": 0.8446664076585035,
+      "frame": 189,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.49523258209228516,
+        0.2229451984167099,
+        4.783181190490723
+      ],
+      "bbox_ndc": [
+        0.3230789303779602,
+        0.19844485819339752,
+        0.6766348481178284,
+        0.24618835747241974
+      ],
+      "points_inside_view": 11085,
+      "vertices": 11085,
+      "zmin_m": 0.7838730628673847,
+      "zmax_m": 0.8446664076585035,
+      "frame": 190,
+      "role": "Mom",
+      "prop": "Mint knit scarf Mom folds",
+      "phase": "released",
+      "item_support_gap_m": 0.0007999860323392428
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9154545068740845,
+        0.09733784198760986,
+        4.374623775482178
+      ],
+      "bbox_ndc": [
+        0.6632132530212402,
+        -0.04480846971273422,
+        1.1334458589553833,
+        0.20906081795692444
+      ],
+      "points_inside_view": 10014,
+      "vertices": 15970,
+      "zmin_m": 0.7339827372477604,
+      "zmax_m": 1.0727323018587551,
+      "frame": 191,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9157735109329224,
+        0.09775169938802719,
+        4.3664937019348145
+      ],
+      "bbox_ndc": [
+        0.6630704998970032,
+        -0.044662266969680786,
+        1.1342012882232666,
+        0.20968788862228394
+      ],
+      "points_inside_view": 10002,
+      "vertices": 15970,
+      "zmin_m": 0.7356593700555655,
+      "zmax_m": 1.0744089346665602,
+      "frame": 192,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.916063666343689,
+        0.09889227151870728,
+        4.355212688446045
+      ],
+      "bbox_ndc": [
+        0.6627177000045776,
+        -0.04390706494450569,
+        1.1350866556167603,
+        0.21112939715385437
+      ],
+      "points_inside_view": 10018,
+      "vertices": 15970,
+      "zmin_m": 0.7387888890046339,
+      "zmax_m": 1.0775384536156287,
+      "frame": 193,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9163875579833984,
+        0.10065145790576935,
+        4.341460704803467
+      ],
+      "bbox_ndc": [
+        0.6622604727745056,
+        -0.042623456567525864,
+        1.1361446380615234,
+        0.21326439082622528
+      ],
+      "points_inside_view": 10036,
+      "vertices": 15970,
+      "zmin_m": 0.7431121514393733,
+      "zmax_m": 1.081861716050368,
+      "frame": 194,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9168124794960022,
+        0.10293242335319519,
+        4.325918674468994
+      ],
+      "bbox_ndc": [
+        0.6618006229400635,
+        -0.04089290648698807,
+        1.1374127864837646,
+        0.2159709483385086
+      ],
+      "points_inside_view": 10099,
+      "vertices": 15970,
+      "zmin_m": 0.7483688226112952,
+      "zmax_m": 1.08711838722229,
+      "frame": 195,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9174156188964844,
+        0.1056193858385086,
+        4.309308052062988
+      ],
+      "bbox_ndc": [
+        0.6614338159561157,
+        -0.038805000483989716,
+        1.1389230489730835,
+        0.21911843121051788
+      ],
+      "points_inside_view": 10120,
+      "vertices": 15970,
+      "zmin_m": 0.754292057110713,
+      "zmax_m": 1.0930416217217078,
+      "frame": 196,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9182373881340027,
+        0.10857979953289032,
+        4.292222499847412
+      ],
+      "bbox_ndc": [
+        0.6612489223480225,
+        -0.03646443784236908,
+        1.1406996250152588,
+        0.2225615382194519
+      ],
+      "points_inside_view": 10164,
+      "vertices": 15970,
+      "zmin_m": 0.7606052893858689,
+      "zmax_m": 1.0993548539968636,
+      "frame": 197,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9231833219528198,
+        0.08422333747148514,
+        4.396641254425049
+      ],
+      "bbox_ndc": [
+        0.6717754006385803,
+        -0.056976061314344406,
+        1.1403530836105347,
+        0.19526860117912292
+      ],
+      "points_inside_view": 9123,
+      "vertices": 15970,
+      "zmin_m": 0.7117690031345074,
+      "zmax_m": 1.0505185677455022,
+      "frame": 198,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9246901869773865,
+        0.08641007542610168,
+        4.378720283508301
+      ],
+      "bbox_ndc": [
+        0.6722251772880554,
+        -0.05539519712328911,
+        1.1428414583206177,
+        0.19793543219566345
+      ],
+      "points_inside_view": 9104,
+      "vertices": 15970,
+      "zmin_m": 0.7174583123280451,
+      "zmax_m": 1.05620787693904,
+      "frame": 199,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9266500473022461,
+        0.08848284184932709,
+        4.362227916717529
+      ],
+      "bbox_ndc": [
+        0.6731798648834229,
+        -0.05389257147908211,
+        1.145740032196045,
+        0.20044761896133423
+      ],
+      "points_inside_view": 9042,
+      "vertices": 15970,
+      "zmin_m": 0.7227199352704562,
+      "zmax_m": 1.061469499881451,
+      "frame": 200,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9291329979896545,
+        0.09028119593858719,
+        4.347728729248047
+      ],
+      "bbox_ndc": [
+        0.6747388243675232,
+        -0.052594058215618134,
+        1.1490861177444458,
+        0.20263810455799103
+      ],
+      "points_inside_view": 9009,
+      "vertices": 15970,
+      "zmin_m": 0.7272670360711905,
+      "zmax_m": 1.0660166006821852,
+      "frame": 201,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9322149753570557,
+        0.09164831042289734,
+        4.335809230804443
+      ],
+      "bbox_ndc": [
+        0.6770110130310059,
+        -0.051632072776556015,
+        1.152928113937378,
+        0.20433397591114044
+      ],
+      "points_inside_view": 8948,
+      "vertices": 15970,
+      "zmin_m": 0.7308106697522677,
+      "zmax_m": 1.0695602343632624,
+      "frame": 202,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9359989166259766,
+        0.09244551509618759,
+        4.327096462249756
+      ],
+      "bbox_ndc": [
+        0.6801219582557678,
+        -0.05113828927278519,
+        1.1573337316513062,
+        0.20536299049854279
+      ],
+      "points_inside_view": 8821,
+      "vertices": 15970,
+      "zmin_m": 0.733067118204557,
+      "zmax_m": 1.0718166828155518,
+      "frame": 203,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9394880533218384,
+        0.09274760633707047,
+        4.320610523223877
+      ],
+      "bbox_ndc": [
+        0.683077335357666,
+        -0.05105442926287651,
+        1.1613147258758545,
+        0.20583759248256683
+      ],
+      "points_inside_view": 8663,
+      "vertices": 15970,
+      "zmin_m": 0.7343157896628746,
+      "zmax_m": 1.0730653542738695,
+      "frame": 204,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9417709112167358,
+        0.09290429204702377,
+        4.3143205642700195
+      ],
+      "bbox_ndc": [
+        0.6848852634429932,
+        -0.05110158398747444,
+        1.164020299911499,
+        0.20616675913333893
+      ],
+      "points_inside_view": 8576,
+      "vertices": 15970,
+      "zmin_m": 0.7353576788535484,
+      "zmax_m": 1.0741072434645433,
+      "frame": 205,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9430825710296631,
+        0.0932004377245903,
+        4.307065486907959
+      ],
+      "bbox_ndc": [
+        0.6857324838638306,
+        -0.05105117708444595,
+        1.1657887697219849,
+        0.20665551722049713
+      ],
+      "points_inside_view": 8516,
+      "vertices": 15970,
+      "zmin_m": 0.736734179350046,
+      "zmax_m": 1.0754837439610407,
+      "frame": 206,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9434857368469238,
+        0.093818798661232,
+        4.298038005828857
+      ],
+      "bbox_ndc": [
+        0.6855989098548889,
+        -0.05074330046772957,
+        1.1666923761367798,
+        0.2075181007385254
+      ],
+      "points_inside_view": 8508,
+      "vertices": 15970,
+      "zmin_m": 0.7388195166221031,
+      "zmax_m": 1.077569081233098,
+      "frame": 207,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9426068067550659,
+        0.09476004540920258,
+        4.287175178527832
+      ],
+      "bbox_ndc": [
+        0.684134840965271,
+        -0.050178077071905136,
+        1.166358470916748,
+        0.2087596356868744
+      ],
+      "points_inside_view": 8580,
+      "vertices": 15970,
+      "zmin_m": 0.7416260700959425,
+      "zmax_m": 1.0803756347069373,
+      "frame": 208,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.939745306968689,
+        0.09580350667238235,
+        4.275345802307129
+      ],
+      "bbox_ndc": [
+        0.6807377934455872,
+        -0.04955051839351654,
+        1.1640270948410034,
+        0.2101283073425293
+      ],
+      "points_inside_view": 8726,
+      "vertices": 15970,
+      "zmin_m": 0.7447195511597853,
+      "zmax_m": 1.08346911577078,
+      "frame": 209,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9341018795967102,
+        0.09651007503271103,
+        4.264208793640137
+      ],
+      "bbox_ndc": [
+        0.6747283935546875,
+        -0.04922737553715706,
+        1.158754825592041,
+        0.211144357919693
+      ],
+      "points_inside_view": 8974,
+      "vertices": 15970,
+      "zmin_m": 0.747279799901522,
+      "zmax_m": 1.086029364512517,
+      "frame": 210,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.9249115586280823,
+        0.09637636691331863,
+        4.25584077835083
+      ],
+      "bbox_ndc": [
+        0.6655071377754211,
+        -0.04964243620634079,
+        1.1496392488479614,
+        0.21123406291007996
+      ],
+      "points_inside_view": 9275,
+      "vertices": 15970,
+      "zmin_m": 0.748328291452848,
+      "zmax_m": 1.0870778560638428,
+      "frame": 211,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.8989412188529968,
+        0.09765949845314026,
+        4.235230445861816
+      ],
+      "bbox_ndc": [
+        0.6414368748664856,
+        -0.045729320496320724,
+        1.1232891082763672,
+        0.2109915018081665
+      ],
+      "points_inside_view": 10541,
+      "vertices": 15970,
+      "zmin_m": 0.7535899602449857,
+      "zmax_m": 1.091327300438514,
+      "frame": 212,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.791105329990387,
+        0.0818793997168541,
+        4.291868686676025
+      ],
+      "bbox_ndc": [
+        0.5478126406669617,
+        -0.049290549010038376,
+        1.0065679550170898,
+        0.18692702054977417
+      ],
+      "points_inside_view": 14065,
+      "vertices": 15970,
+      "zmin_m": 0.7262844764269315,
+      "zmax_m": 1.0589930644402137,
+      "frame": 213,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6673685908317566,
+        0.2559741735458374,
+        4.53811502456665
+      ],
+      "bbox_ndc": [
+        0.49231699109077454,
+        0.17806561291217804,
+        0.8199149966239929,
+        0.3169758915901184
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7471740704316359,
+      "zmax_m": 1.066352128982544,
+      "frame": 214,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6291301250457764,
+        0.2611437141895294,
+        4.485710620880127
+      ],
+      "bbox_ndc": [
+        0.45674580335617065,
+        0.1981634795665741,
+        0.7827449440956116,
+        0.3108964264392853
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7787905289576603,
+      "zmax_m": 1.07193635060237,
+      "frame": 215,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5873309969902039,
+        0.26858240365982056,
+        4.439844608306885
+      ],
+      "bbox_ndc": [
+        0.4180764853954315,
+        0.22425033152103424,
+        0.7411715388298035,
+        0.30341753363609314
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.8213781393491305,
+      "zmax_m": 1.0740834933060865,
+      "frame": 216,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5455572605133057,
+        0.27792614698410034,
+        4.405340194702148
+      ],
+      "bbox_ndc": [
+        0.37928882241249084,
+        0.2541399598121643,
+        0.6987482905387878,
+        0.29581159353256226
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.8724432725172776,
+      "zmax_m": 1.0724922326894906,
+      "frame": 217,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5073981881141663,
+        0.2882689833641052,
+        4.383837699890137
+      ],
+      "bbox_ndc": [
+        0.34351086616516113,
+        0.27826961874961853,
+        0.6593551635742188,
+        0.30160951614379883
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.926964282989502,
+      "zmax_m": 1.0679380710308368,
+      "frame": 218,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47564414143562317,
+        0.29831695556640625,
+        4.373417377471924
+      ],
+      "bbox_ndc": [
+        0.31319156289100647,
+        0.2735542356967926,
+        0.6283144354820251,
+        0.32266807556152344
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.9785495354579045,
+      "zmax_m": 1.0622800313509426,
+      "frame": 219,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.45191943645477295,
+        0.30676352977752686,
+        4.369892120361328
+      ],
+      "bbox_ndc": [
+        0.2900210916996002,
+        0.2703346014022827,
+        0.6051679253578186,
+        0.3417932987213135
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 1.0210912961226244,
+      "zmax_m": 1.058199589069073,
+      "frame": 220,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.43708595633506775,
+        0.31243348121643066,
+        4.368281841278076
+      ],
+      "bbox_ndc": [
+        0.27519744634628296,
+        0.2686997652053833,
+        0.5906747579574585,
+        0.35544732213020325
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 1.0359679735623872,
+      "zmax_m": 1.0782938737135668,
+      "frame": 221,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4318395256996155,
+        0.3143477141857147,
+        4.364365577697754
+      ],
+      "bbox_ndc": [
+        0.26977190375328064,
+        0.2680155634880066,
+        0.585666298866272,
+        0.36043962836265564
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 1.034618616104126,
+      "zmax_m": 1.08575151516841,
+      "frame": 222,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4319823384284973,
+        0.2987581193447113,
+        4.373528957366943
+      ],
+      "bbox_ndc": [
+        0.2702186405658722,
+        0.2512611448764801,
+        0.5854928493499756,
+        0.3462039530277252
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 1.0067011759831355,
+      "zmax_m": 1.0578340750474196,
+      "frame": 223,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4325912594795227,
+        0.2530657947063446,
+        4.413037300109863
+      ],
+      "bbox_ndc": [
+        0.27212581038475037,
+        0.20232978463172913,
+        0.5847525000572205,
+        0.30431658029556274
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.9229484888223501,
+      "zmax_m": 0.9740813878866342,
+      "frame": 224,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.43364182114601135,
+        0.17898344993591309,
+        4.4829020500183105
+      ],
+      "bbox_ndc": [
+        0.27542176842689514,
+        0.12320709228515625,
+        0.5834743976593018,
+        0.2362828254699707
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 225,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.43355265259742737,
+        0.17855212092399597,
+        4.476886749267578
+      ],
+      "bbox_ndc": [
+        0.27514174580574036,
+        0.12266036123037338,
+        0.5835829377174377,
+        0.2359609156847
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 226,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4334632456302643,
+        0.17811961472034454,
+        4.470871448516846
+      ],
+      "bbox_ndc": [
+        0.27486100792884827,
+        0.12211204320192337,
+        0.5836917161941528,
+        0.23563823103904724
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 227,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4333736002445221,
+        0.17768588662147522,
+        4.464856147766113
+      ],
+      "bbox_ndc": [
+        0.27457958459854126,
+        0.12156201899051666,
+        0.5838008522987366,
+        0.23531465232372284
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 228,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4332837164402008,
+        0.17725129425525665,
+        4.458841323852539
+      ],
+      "bbox_ndc": [
+        0.27429744601249695,
+        0.12101077288389206,
+        0.5839101672172546,
+        0.23499058187007904
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 229,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4331935942173004,
+        0.1768151819705963,
+        4.452826023101807
+      ],
+      "bbox_ndc": [
+        0.2740146219730377,
+        0.12045753747224808,
+        0.5840198397636414,
+        0.2346654236316681
+      ],
+      "points_inside_view": 15970,
+      "vertices": 15970,
+      "zmin_m": 0.7833609214195838,
+      "zmax_m": 0.8344938204838679,
+      "frame": 230,
+      "role": "Grandma",
+      "prop": "Grandma knit socks in actual hand",
+      "phase": "released",
+      "item_support_gap_m": 0.0007999860323392428
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.702163577079773,
+        0.2713078260421753,
+        4.461606502532959
+      ],
+      "bbox_ndc": [
+        0.5637968182563782,
+        0.21390481293201447,
+        0.8198254704475403,
+        0.32448554039001465
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9025620497190034,
+      "zmax_m": 1.0905771072094257,
+      "frame": 231,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7037786245346069,
+        0.2752441167831421,
+        4.444700241088867
+      ],
+      "bbox_ndc": [
+        0.5648767948150635,
+        0.21784526109695435,
+        0.822035551071167,
+        0.32865700125694275
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9125328063964844,
+      "zmax_m": 1.1005478638869066,
+      "frame": 232,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7071006894111633,
+        0.2838045060634613,
+        4.414885997772217
+      ],
+      "bbox_ndc": [
+        0.56723952293396,
+        0.2265096753835678,
+        0.8264513611793518,
+        0.33764874935150146
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9332448702592115,
+      "zmax_m": 1.1212599277496338,
+      "frame": 233,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7119924426078796,
+        0.29651978611946106,
+        4.378323554992676
+      ],
+      "bbox_ndc": [
+        0.5709303021430969,
+        0.23948857188224792,
+        0.8327652215957642,
+        0.3509180247783661
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9627165244175837,
+      "zmax_m": 1.150731581908006,
+      "frame": 234,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7182469367980957,
+        0.31280216574668884,
+        4.341160774230957
+      ],
+      "bbox_ndc": [
+        0.5759318470954895,
+        0.25625160336494446,
+        0.8405849933624268,
+        0.3678022623062134
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9988119052006648,
+      "zmax_m": 1.186826962691087,
+      "frame": 235,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7255070805549622,
+        0.3317755460739136,
+        4.308560848236084
+      ],
+      "bbox_ndc": [
+        0.582061231136322,
+        0.27594178915023804,
+        0.8493754267692566,
+        0.38734903931617737
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.0391131731180043,
+      "zmax_m": 1.2271282306084266,
+      "frame": 236,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7332557439804077,
+        0.35220861434936523,
+        4.283932685852051
+      ],
+      "bbox_ndc": [
+        0.5889220833778381,
+        0.29730287194252014,
+        0.8584614992141724,
+        0.4082704484462738
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.0809327088869534,
+      "zmax_m": 1.2689477663773756,
+      "frame": 237,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7408403754234314,
+        0.3725906014442444,
+        4.268590927124023
+      ],
+      "bbox_ndc": [
+        0.5959230065345764,
+        0.3187461793422699,
+        0.8670925498008728,
+        0.42902258038520813
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.1214346152085524,
+      "zmax_m": 1.3094496726989746,
+      "frame": 238,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7475648522377014,
+        0.3912823796272278,
+        4.261623382568359
+      ],
+      "bbox_ndc": [
+        0.6023518443107605,
+        0.3385128676891327,
+        0.8745397329330444,
+        0.44802960753440857
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.1577973915980413,
+      "zmax_m": 1.3458124490884633,
+      "frame": 239,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7527825832366943,
+        0.4066774249076843,
+        4.260317802429199
+      ],
+      "bbox_ndc": [
+        0.6074787378311157,
+        0.35485222935676575,
+        0.8801884055137634,
+        0.4636278748512268
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.18734387251047,
+      "zmax_m": 1.375358930000892,
+      "frame": 240,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7559675574302673,
+        0.41728538274765015,
+        4.260937690734863
+      ],
+      "bbox_ndc": [
+        0.6106560826301575,
+        0.3661307692527771,
+        0.8835911750793457,
+        0.4743555784225464
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2075742391439583,
+      "zmax_m": 1.3955892966343806,
+      "frame": 241,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7567570209503174,
+        0.42172133922576904,
+        4.25981330871582
+      ],
+      "bbox_ndc": [
+        0.6114000082015991,
+        0.370830774307251,
+        0.884474515914917,
+        0.4788612723350525
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2160768875708947,
+      "zmax_m": 1.4040919450613167,
+      "frame": 242,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.75106281042099,
+        0.4230034351348877,
+        4.254956245422363
+      ],
+      "bbox_ndc": [
+        0.6055934429168701,
+        0.3721296191215515,
+        0.8785127401351929,
+        0.48022326827049255
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2187481843508206,
+      "zmax_m": 1.4067632418412428,
+      "frame": 243,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7399857640266418,
+        0.4236176013946533,
+        4.248224258422852
+      ],
+      "bbox_ndc": [
+        0.5943880677223206,
+        0.3726963698863983,
+        0.8668246865272522,
+        0.48093652725219727
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.220251046694242,
+      "zmax_m": 1.4082661041846642,
+      "frame": 244,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.731858491897583,
+        0.4224601686000824,
+        4.2423014640808105
+      ],
+      "bbox_ndc": [
+        0.5861331224441528,
+        0.37139248847961426,
+        0.8582800030708313,
+        0.4798479676246643
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2183226071871243,
+      "zmax_m": 1.4063376646775465,
+      "frame": 245,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7317001223564148,
+        0.4205252528190613,
+        4.238471031188965
+      ],
+      "bbox_ndc": [
+        0.5858471393585205,
+        0.3692876100540161,
+        0.8582333326339722,
+        0.4779423177242279
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2147859426645131,
+      "zmax_m": 1.4028010001549354,
+      "frame": 246,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7383818030357361,
+        0.4187311828136444,
+        4.236753463745117
+      ],
+      "bbox_ndc": [
+        0.5924083590507507,
+        0.36735692620277405,
+        0.8654705286026001,
+        0.4761486053466797
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2113908620981069,
+      "zmax_m": 1.3994059195885291,
+      "frame": 247,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7467942237854004,
+        0.41552039980888367,
+        4.235507011413574
+      ],
+      "bbox_ndc": [
+        0.600701630115509,
+        0.36392876505851746,
+        0.8745535016059875,
+        0.47291627526283264
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.2052705654731164,
+      "zmax_m": 1.3932856229635384,
+      "frame": 248,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.7220226526260376,
+        0.4065784811973572,
+        4.223564624786377
+      ],
+      "bbox_ndc": [
+        0.5757468342781067,
+        0.3542677164077759,
+        0.8483076691627502,
+        0.46402955055236816
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.1889502635368934,
+      "zmax_m": 1.3769653210273156,
+      "frame": 249,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6838096380233765,
+        0.3932718336582184,
+        4.216458320617676
+      ],
+      "bbox_ndc": [
+        0.5376401543617249,
+        0.340027391910553,
+        0.8074454665184021,
+        0.4506588280200958
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.164095951960637,
+      "zmax_m": 1.352111009451059,
+      "frame": 250,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6363484263420105,
+        0.3774513304233551,
+        4.223781585693359
+      ],
+      "bbox_ndc": [
+        0.4908650815486908,
+        0.3233070969581604,
+        0.7561867833137512,
+        0.4345444142818451
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.1333991931034968,
+      "zmax_m": 1.321414250593919,
+      "frame": 251,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5862206816673279,
+        0.3615535497665405,
+        4.250250339508057
+      ],
+      "bbox_ndc": [
+        0.4420906901359558,
+        0.30677101016044617,
+        0.7015143632888794,
+        0.41814059019088745
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.1007718856518085,
+      "zmax_m": 1.2887869431422307,
+      "frame": 252,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.5407814383506775,
+        0.34788069128990173,
+        4.291849136352539
+      ],
+      "bbox_ndc": [
+        0.39844590425491333,
+        0.29281559586524963,
+        0.6516349911689758,
+        0.40380430221557617
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.070630458685068,
+      "zmax_m": 1.2586455161754901,
+      "frame": 253,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.505547285079956,
+        0.3377983868122101,
+        4.337063789367676
+      ],
+      "bbox_ndc": [
+        0.3649972677230835,
+        0.28272390365600586,
+        0.6127108335494995,
+        0.39305245876312256
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.0466229915618896,
+      "zmax_m": 1.234638049052312,
+      "frame": 254,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4832913875579834,
+        0.33166688680648804,
+        4.371809005737305
+      ],
+      "bbox_ndc": [
+        0.3440260589122772,
+        0.27668318152427673,
+        0.5880077481269836,
+        0.3864285349845886
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.0310587516197791,
+      "zmax_m": 1.2190738091102014,
+      "frame": 255,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47544828057289124,
+        0.32948994636535645,
+        4.383644104003906
+      ],
+      "bbox_ndc": [
+        0.3366093933582306,
+        0.2745319902896881,
+        0.5793218016624451,
+        0.38408562541007996
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 1.0254907608032227,
+      "zmax_m": 1.213505818293645,
+      "frame": 256,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "held",
+      "palm_pivot_gap_m": 0.0
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47545647621154785,
+        0.31645721197128296,
+        4.385108470916748
+      ],
+      "bbox_ndc": [
+        0.3366636335849762,
+        0.26072824001312256,
+        0.5792935490608215,
+        0.3709299564361572
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9995359640855055,
+      "zmax_m": 1.1875510215759277,
+      "frame": 257,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4755144417285919,
+        0.2777124345302582,
+        4.395483493804932
+      ],
+      "bbox_ndc": [
+        0.3370465338230133,
+        0.2197805643081665,
+        0.5790935754776001,
+        0.3317472040653229
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.9216715739323542,
+      "zmax_m": 1.1096866314227765,
+      "frame": 258,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47562146186828613,
+        0.2136719524860382,
+        4.414768218994141
+      ],
+      "bbox_ndc": [
+        0.3377535343170166,
+        0.15213631093502045,
+        0.5787244439125061,
+        0.26696139574050903
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 259,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47560492157936096,
+        0.21347789466381073,
+        4.411777973175049
+      ],
+      "bbox_ndc": [
+        0.3376443088054657,
+        0.15188586711883545,
+        0.5787814855575562,
+        0.26680219173431396
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 260,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4755884110927582,
+        0.21328361332416534,
+        4.408787727355957
+      ],
+      "bbox_ndc": [
+        0.33753496408462524,
+        0.15163514018058777,
+        0.578838586807251,
+        0.26664283871650696
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 261,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47557181119918823,
+        0.21308894455432892,
+        4.405797481536865
+      ],
+      "bbox_ndc": [
+        0.33742547035217285,
+        0.15138396620750427,
+        0.5788957476615906,
+        0.2664831578731537
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 262,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.4755552113056183,
+        0.21289408206939697,
+        4.402807235717773
+      ],
+      "bbox_ndc": [
+        0.33731576800346375,
+        0.1511324644088745,
+        0.578952968120575,
+        0.2663232684135437
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 263,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.47553861141204834,
+        0.2126990258693695,
+        4.39981746673584
+      ],
+      "bbox_ndc": [
+        0.3372059762477875,
+        0.1508806049823761,
+        0.5790103077888489,
+        0.2661632299423218
+      ],
+      "points_inside_view": 4947,
+      "vertices": 4947,
+      "zmin_m": 0.7918974986443152,
+      "zmax_m": 0.9799125561347374,
+      "frame": 264,
+      "role": "Brother",
+      "prop": "Brother unexpected real sandwich",
+      "phase": "released",
+      "item_support_gap_m": 0.0007999860323392428
+    },
+    {
+      "frame": 340,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 1.2968261080275088e-07
+    },
+    {
+      "frame": 346,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 2.0504621152692482e-07
+    },
+    {
+      "frame": 349,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 7.350270354693393e-07
+    },
+    {
+      "frame": 350,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 0.3203878119763359
+    },
+    {
+      "frame": 351,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 0.841882765121544
+    },
+    {
+      "frame": 352,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 1.1329393057066768
+    },
+    {
+      "frame": 353,
+      "prop": "cabinet exterior handle",
+      "palm_target_gap": 1.2457201274933813
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.3339792788028717,
+        0.30489644408226013,
+        2.9668960571289062
+      ],
+      "bbox_ndc": [
+        0.17894095182418823,
+        0.20929647982120514,
+        0.4982391595840454,
+        0.37226444482803345
+      ],
+      "points_inside_view": 5265,
+      "vertices": 5265,
+      "zmin_m": 1.077975218112652,
+      "zmax_m": 1.222859345949613,
+      "frame": 726,
+      "prop": "first returned pink pair",
+      "palm_pivot_gap_m": 0.07973706101023806
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.2739361822605133,
+        0.534212052822113,
+        2.876305341720581
+      ],
+      "bbox_ndc": [
+        0.16312208771705627,
+        0.42796042561531067,
+        0.41855427622795105,
+        0.6129336357116699
+      ],
+      "points_inside_view": 5265,
+      "vertices": 5265,
+      "zmin_m": 1.3740385495699368,
+      "zmax_m": 1.6427394059988167,
+      "frame": 732,
+      "prop": "first returned pink pair",
+      "palm_pivot_gap_m": 0.07973707526457827
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.33277228474617004,
+        0.6296201348304749,
+        2.9077041149139404
+      ],
+      "bbox_ndc": [
+        0.2400057315826416,
+        0.5335803031921387,
+        0.46529117226600647,
+        0.6990135908126831
+      ],
+      "points_inside_view": 5265,
+      "vertices": 5265,
+      "zmin_m": 1.5211363022144024,
+      "zmax_m": 1.783461387340839,
+      "frame": 739,
+      "prop": "first returned pink pair",
+      "palm_pivot_gap_m": 0.07973698844264844
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.27412375807762146,
+        0.5493000149726868,
+        2.6015710830688477
+      ],
+      "bbox_ndc": [
+        0.15752290189266205,
+        0.42074665427207947,
+        0.4431426227092743,
+        0.6422142386436462
+      ],
+      "points_inside_view": 5265,
+      "vertices": 5265,
+      "zmin_m": 1.5125802847055287,
+      "zmax_m": 1.770363404200627,
+      "frame": 765,
+      "prop": "first returned pink pair",
+      "palm_pivot_gap_m": 0.07973714783208888
+    },
+    {
+      "frame": 1051,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.30308776176892793
+    },
+    {
+      "frame": 1058,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.19928132112209612
+    },
+    {
+      "frame": 1066,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.10847004560323861
+    },
+    {
+      "frame": 1073,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.017557877760667067
+    },
+    {
+      "frame": 1079,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.06651894404337956
+    },
+    {
+      "frame": 1082,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.08814536608182466
+    },
+    {
+      "frame": 1083,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.0436509343293997
+    },
+    {
+      "frame": 1088,
+      "prop": "wrapped Dad rising left panel",
+      "actual_arm_panel_nearest_gap_m": 0.14421275028815636
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6671841740608215,
+        0.22821152210235596,
+        5.805057048797607
+      ],
+      "bbox_ndc": [
+        0.45258277654647827,
+        0.17105796933174133,
+        0.8919641375541687,
+        0.29491695761680603
+      ],
+      "points_inside_view": 3432,
+      "vertices": 3432,
+      "zmin_m": 0.8827759669377253,
+      "zmax_m": 1.1150959821847768,
+      "frame": 1083,
+      "prop": "December 31 tag text geometry"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6691092252731323,
+        0.22508199512958527,
+        5.7389750480651855
+      ],
+      "bbox_ndc": [
+        0.45203840732574463,
+        0.1672695130109787,
+        0.8964926600456238,
+        0.29255804419517517
+      ],
+      "points_inside_view": 3432,
+      "vertices": 3432,
+      "zmin_m": 0.8827759669377253,
+      "zmax_m": 1.1150959821847768,
+      "frame": 1104,
+      "prop": "December 31 tag text geometry"
+    },
+    {
+      "active": true,
+      "center_ndc": [
+        0.6709843277931213,
+        0.22203363478183746,
+        5.676039218902588
+      ],
+      "bbox_ndc": [
+        0.45150816440582275,
+        0.1635793000459671,
+        0.9009038209915161,
+        0.290260374546051
+      ],
+      "points_inside_view": 3432,
+      "vertices": 3432,
+      "zmin_m": 0.8827759669377253,
+      "zmax_m": 1.1150959821847768,
+      "frame": 1124,
+      "prop": "December 31 tag text geometry"
+    }
+  ]
+}
