@@ -1,0 +1,61 @@
+{
+  "status": "actual completed render first block but raw checkpoint packaging failed before upload; fixed exact path before retry; no production frame carry",
+  "actual_failed_run": 53036074169,
+  "actual_failed_job": 164223938870,
+  "actual_workflow_head": "14d9dac2bc0b7842770353cd1ae9a164a814be26",
+  "actual_renderer_report": {
+    "rendered": 41,
+    "verified": 41,
+    "missing": [
+      [
+        41,
+        163
+      ]
+    ],
+    "seconds": 636.729,
+    "threads": 4,
+    "raw_committed_chunk": "00000000-00000040-d4517be8f16b"
+  },
+  "actual_failure": "FileNotFoundError at phone_durable_motion_blocks.py:77: out.mkdir assumed ep03-provider/durable existed",
+  "actual_durable_verified_raw_frames": 0,
+  "actual_initial_exact_native_checkpoint_artifact": {
+    "id": 18359911740,
+    "zip_sha256": "cebf6bb248a492e5ecfd33c34854a52981f50e12be5dae5f6219112f1183ae76",
+    "bytes": 66827075
+  },
+  "old_numerical_gate_and_source_unchanged": true,
+  "fix": "explicit private durable/emergency parents before any render; actual path/crypto scratch preflight, safe parent check inside helper; independent bounded encrypted official checkpoint fallback after any raw/pack/upload/readback failure and exact live external ZIP readback. Job remains failure; no old pixels carried.",
+  "local_actual_clean_folder_test": {
+    "status": "actual prior public existing A2 fixture receiver, exact pinned stock/Pillow10.2, clean empty parent paths and same normal/emergency archive routines; no new pixels/provider simulation",
+    "actual_previous_A2_existing_GitHub_run": 53027799651,
+    "fresh_clean_durable_parent_created_and_first_probe_removed": true,
+    "normal_delta_blocks": [
+      {
+        "actual_existing_fixture_verified": 1,
+        "new_objects": 7,
+        "manifest_sha256": "36f85db3f595aeb269cc42aab2f19a35bb77cb0174b12a4108a8c7e883c29583",
+        "actual_encrypted_bytes": 121035,
+        "exact_decrypted_delta_tar": true
+      },
+      {
+        "actual_existing_fixture_verified": 9,
+        "new_objects": 10,
+        "manifest_sha256": "6626df9d12ecfe96a1a42391bb26e548ea5de02b44b807040d5705c6e767a45f",
+        "actual_encrypted_bytes": 126709,
+        "exact_decrypted_delta_tar": true
+      }
+    ],
+    "normal_restored_deep_verified_actual_frames": 9,
+    "emergency_actual_verified": 9,
+    "emergency_exact_restored_deep_verified_actual_frames": 9,
+    "emergency_same_exact_raw_receipts": true,
+    "denied_unsafe_paths": {
+      "duplicate_part": true,
+      "outside_part": true,
+      "symlink_parent": true
+    },
+    "local_ephemeral_test_key_deleted_on_exit": true,
+    "actual_GitHub_external_emergency_readback_requires_real_future_error_branch": true
+  },
+  "fresh_actual_provider_gate_and_root_activation_required": true
+}

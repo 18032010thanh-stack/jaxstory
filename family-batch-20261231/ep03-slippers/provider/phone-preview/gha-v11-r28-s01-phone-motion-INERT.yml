@@ -224,7 +224,10 @@ jobs:
           cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
           /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 0:163
           /usr/bin/python3 "$EP/provider/phone-preview/provider_phone_motion_gate.py" bind "$job" "$proof"
+          mkdir -m 700 -p -- "$proof/durable" "$proof/emergency"
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" preflight "$job" "$proof" "$proof/checkpoint-recipient.pem"
       - name: Real same-runner raw preview block 01 (0:40), checkpoint before next block
+        id: raw01
         timeout-minutes: 35
         run: |
           set -euo pipefail
@@ -244,6 +247,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Exact actual external same-run archive verification for block 01
+        id: readback01
         env:
           BLOCK_ARTIFACT_ID: ${{ steps.block01.outputs.artifact-id }}
         run: |
@@ -252,7 +256,39 @@ jobs:
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
           /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 1 "$job" "$proof/durable/part-01" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on block 01 failure only
+        if: ${{ failure() && (steps.raw01.outcome == 'failure' || steps.block01.outcome == 'failure' || steps.readback01.outcome == 'failure') }}
+        id: emergency01
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" prepare 1 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency01.outcome == 'success' }}
+        id: emergency_upload01
+        with:
+          name: ep03-r28-s01-phone-emergency-block-01-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/emergency/part-01/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/emergency/part-01/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Independent external exact emergency raw readback for block 01
+        if: ${{ always() && steps.emergency_upload01.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" readback 1 "$proof" "$EMERGENCY_ARTIFACT_ID"
       - name: Real same-runner raw preview block 02 (41:81), checkpoint before next block
+        id: raw02
         timeout-minutes: 35
         run: |
           set -euo pipefail
@@ -272,6 +308,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Exact actual external same-run archive verification for block 02
+        id: readback02
         env:
           BLOCK_ARTIFACT_ID: ${{ steps.block02.outputs.artifact-id }}
         run: |
@@ -280,7 +317,39 @@ jobs:
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
           /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 2 "$job" "$proof/durable/part-02" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on block 02 failure only
+        if: ${{ failure() && (steps.raw02.outcome == 'failure' || steps.block02.outcome == 'failure' || steps.readback02.outcome == 'failure') }}
+        id: emergency02
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" prepare 2 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency02.outcome == 'success' }}
+        id: emergency_upload02
+        with:
+          name: ep03-r28-s01-phone-emergency-block-02-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/emergency/part-02/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/emergency/part-02/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Independent external exact emergency raw readback for block 02
+        if: ${{ always() && steps.emergency_upload02.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" readback 2 "$proof" "$EMERGENCY_ARTIFACT_ID"
       - name: Real same-runner raw preview block 03 (82:122), checkpoint before next block
+        id: raw03
         timeout-minutes: 35
         run: |
           set -euo pipefail
@@ -300,6 +369,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Exact actual external same-run archive verification for block 03
+        id: readback03
         env:
           BLOCK_ARTIFACT_ID: ${{ steps.block03.outputs.artifact-id }}
         run: |
@@ -308,7 +378,39 @@ jobs:
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
           /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 3 "$job" "$proof/durable/part-03" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on block 03 failure only
+        if: ${{ failure() && (steps.raw03.outcome == 'failure' || steps.block03.outcome == 'failure' || steps.readback03.outcome == 'failure') }}
+        id: emergency03
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" prepare 3 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency03.outcome == 'success' }}
+        id: emergency_upload03
+        with:
+          name: ep03-r28-s01-phone-emergency-block-03-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/emergency/part-03/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/emergency/part-03/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Independent external exact emergency raw readback for block 03
+        if: ${{ always() && steps.emergency_upload03.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" readback 3 "$proof" "$EMERGENCY_ARTIFACT_ID"
       - name: Real same-runner raw preview block 04 (123:163), checkpoint before next block
+        id: raw04
         timeout-minutes: 35
         run: |
           set -euo pipefail
@@ -328,6 +430,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Exact actual external same-run archive verification for block 04
+        id: readback04
         env:
           BLOCK_ARTIFACT_ID: ${{ steps.block04.outputs.artifact-id }}
         run: |
@@ -336,6 +439,37 @@ jobs:
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
           /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 4 "$job" "$proof/durable/part-04" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on block 04 failure only
+        if: ${{ failure() && (steps.raw04.outcome == 'failure' || steps.block04.outcome == 'failure' || steps.readback04.outcome == 'failure') }}
+        id: emergency04
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" prepare 4 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency04.outcome == 'success' }}
+        id: emergency_upload04
+        with:
+          name: ep03-r28-s01-phone-emergency-block-04-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/emergency/part-04/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/emergency/part-04/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Independent external exact emergency raw readback for block 04
+        if: ${{ always() && steps.emergency_upload04.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload04.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/emergency_raw_checkpoint.py" readback 4 "$proof" "$EMERGENCY_ARTIFACT_ID"
       - name: Preserve exact actual sealed whole raw job evidence before optional preview movie encoding
         run: |
           set -euo pipefail

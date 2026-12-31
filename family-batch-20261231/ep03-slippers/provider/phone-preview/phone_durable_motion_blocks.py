@@ -2,7 +2,7 @@
 Only public ciphertext plus digest metadata, exact official content-addressed store.
 """
 from pathlib import Path
-import hashlib,json,os,re,subprocess,sys,tarfile,time,zipfile
+import hashlib,json,os,re,subprocess,sys,tarfile,time,zipfile,shutil,tempfile
 TOP=Path.cwd().resolve()
 sys.path.insert(0,str(TOP/'production-v1-system'))
 import v1
@@ -55,6 +55,55 @@ def checkpoint_delta(root,store,current,prev,tar):
   t.add(new_path,arcname=f'snapshots/{current}.json',recursive=False)
  return {**result,'unique_new_objects':add,'new_object_bytes':sum(add.values()),'expected_job_sha256':new['job_sha256'],
   'previous_snapshot_sha256':sha(store/'snapshots'/f'{prev}.json')if prev else None,'actual_snapshot_relative_path':f'snapshots/{current}.json'}
+def durable_parent(proof):
+ """Reproduce the exact clean-folder case before any render, no provider or pixels."""
+ proof=Path(proof);must(proof.is_dir() and not proof.is_symlink(),'missing/private proof directory')
+ d=proof/'durable'
+ must(not d.is_symlink(),'durable path must not be symlink')
+ d.mkdir(mode=0o700,parents=False,exist_ok=True)
+ must(d.is_dir() and not d.is_symlink(),'durable root not real directory')
+ return d
+def block_output_dir(proof,out,n):
+ d=durable_parent(proof);out=Path(out)
+ must(out.parent==d and out.name==f'part-{n:02d}' and 1<=n<=BLOCK_LAST,'exact clean durable block directory required')
+ must(not out.exists() and not out.is_symlink(),'durable block directory already present')
+ out.mkdir(mode=0o700)
+ return out
+def preflight_paths(proof):
+ d=durable_parent(proof);e=proof/'emergency'
+ must(not e.is_symlink(),'emergency path cannot be symlink')
+ e.mkdir(mode=0o700,exist_ok=True)
+ for i in range(1,BLOCK_LAST+1):
+  for path in (d/f'part-{i:02d}',d/f'readback-{i:02d}',e/f'part-{i:02d}',e/f'readback-{i:02d}'):
+   must(not path.exists() and not path.is_symlink(),'unexpected already-populated future block path')
+ # Exercise exact same create function on block-01 before any real source image, then remove
+ # only the empty disposable probe. Actual production destination stays fresh.
+ probe=block_output_dir(proof,d/'part-01',1);must(probe.is_dir(),'clean first block path could not be made');probe.rmdir()
+ return d,e
+def preflight(job,proof,cert):
+ env();must(sha(cert)==CERT_SHA,'wrong public owner recovery cert')
+ z=v1.load_job(job,verify_tools=True);s=z['spec']
+ must(s.get('preview_only') is True and s.get('production_trial_kind')=='ep03_s01_phone_mute_motion_only' and s['output_ordinals']==list(FULL),'mis-scoped preview preflight')
+ plan=read(proof/'plan.json');must(plan['core']==[list(FULL)] and set(plan['shards'])=={'shard-01'},'wrong actual one-runner plan')
+ d,e=preflight_paths(proof)
+ must(shutil.disk_usage(d).free>=2_000_000_000,'not enough bounded private scratch for four blocks')
+ for command in ('zstd','openssl','gh'):must(shutil.which(command),f'missing required actual packaging runtime {command}')
+ with tempfile.TemporaryDirectory(prefix='.pre-render-path-crypto-',dir=d)as tmp:
+  t=Path(tmp);p=t/'probe.txt';p.write_bytes(b'bounded packaging preflight only, no production media')
+  z=t/'probe.zst';c=t/'probe.cms'
+  with z.open('xb')as w:subprocess.run(['zstd','-q','-1','-c',str(p)],stdout=w,check=True,timeout=10)
+  subprocess.run(['openssl','cms','-encrypt','-binary','-aes-256-gcm','-in',str(z),'-outform','DER','-out',str(c),str(cert)],check=True,timeout=15)
+  must(c.stat().st_size>z.stat().st_size>0,'actual bounded packaging crypto preflight failed')
+ print('Actual clean durable/emergency dirs, source job, free scratch and crypto path verified before any picture.')
+def seal_delta_tar(tar,zstd,cipher,cert):
+ """Exact normal private capsule compression/encryption, production and offline path regression."""
+ must(tar.is_file() and not zstd.exists() and not cipher.exists(),'unsafe raw capsule staging')
+ with zstd.open('xb')as outf:
+  subprocess.run(['zstd','-q','-T2','-1','-c',str(tar)],stdout=outf,check=True,timeout=180)
+ tar.unlink()
+ subprocess.run(['openssl','cms','-encrypt','-binary','-aes-256-gcm','-in',str(zstd),'-outform','DER','-out',str(cipher),str(cert)],check=True,timeout=180)
+ cipher.chmod(0o600)
+ return cipher
 def prepare(n,job,proof,out,cert):
  e=env(); must(1<=n<=BLOCK_LAST,'invalid block ordinal')
  must(sha(cert)==CERT_SHA,'wrong public recovery cert')
@@ -74,15 +123,10 @@ def prepare(n,job,proof,out,cert):
  name=f'ep03-r28-s01-phone-motion-block-{n:02d}-ciphertext-only'; must(PART_NAME.fullmatch(name),'unexpected artifact name')
  sn=f'ep03-r28-s01-phone-motion-raw-{n:02d}';last=f'ep03-r28-s01-phone-motion-raw-{n-1:02d}'if n>1 else None
  store=proof/'durable-blocks-private-store'
- out.mkdir(mode=0o700); tar=out.parent/f'{sn}.tar';zstd=out.parent/f'{sn}.tar.zst'
+ block_output_dir(proof,out,n); tar=out.parent/f'{sn}.tar';zstd=out.parent/f'{sn}.tar.zst'
  try:
   d=checkpoint_delta(job,store,sn,last,tar)
-  with zstd.open('xb')as outf:
-   subprocess.run(['zstd','-q','-T2','-1','-c',str(tar)],stdout=outf,check=True,timeout=180)
-  tar.unlink()
-  cipher=out/'block.tar.zst.cms'
-  subprocess.run(['openssl','cms','-encrypt','-binary','-aes-256-gcm','-in',str(zstd),'-outform','DER','-out',str(cipher),str(cert)],check=True,timeout=180)
-  cipher.chmod(0o600)
+  cipher=seal_delta_tar(tar,zstd,out/'block.tar.zst.cms',cert)
   val={k:d[k]for k in ('snapshot','manifest_sha256','new_objects','verified','missing','previous_snapshot_sha256','expected_job_sha256','actual_snapshot_relative_path','new_object_bytes')}
   write(out/'block-public-attestation.json',{'artifact_name':name,'sha256_ciphertext':sha(cipher),'ciphertext_bytes':cipher.stat().st_size,
      'same_actual_single_runner_binding':ctx,'full_scene_range':list(FULL),'raw_block':[a,z],'verified_through':z,
@@ -137,7 +181,8 @@ def final_receipts(job,proof,out):
  write(out/'same-job-actual-four-blocks.json',{'this_is_not_video_or_stage_approval':True,'require_actual_completed_GitHub_job_before_aggregate':True,'durable_blocks':digest})
 def main():
  a,*p=sys.argv[1:]
- if a=='prepare':n,job,proof,out,cert=p;prepare(int(n),*(Path(z).resolve()for z in (job,proof,out,cert)))
+ if a=='preflight':preflight(*(Path(z).resolve()for z in p))
+ elif a=='prepare':n,job,proof,out,cert=p;prepare(int(n),*(Path(z).resolve()for z in (job,proof,out,cert)))
  elif a=='readback': n,job,out,aid=p;readback(int(n),Path(job).resolve(),Path(out).resolve(),int(aid))
  elif a=='final-receipts':final_receipts(*(Path(z).resolve()for z in p))
  else:raise ValueError('Unknown offline-disabled workflow stage')

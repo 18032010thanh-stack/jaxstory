@@ -1,0 +1,32 @@
+{
+  "status": "actual prior public existing A2 fixture receiver, exact pinned stock/Pillow10.2, clean empty parent paths and same normal/emergency archive routines; no new pixels/provider simulation",
+  "actual_previous_A2_existing_GitHub_run": 53027799651,
+  "fresh_clean_durable_parent_created_and_first_probe_removed": true,
+  "normal_delta_blocks": [
+    {
+      "actual_existing_fixture_verified": 1,
+      "new_objects": 7,
+      "manifest_sha256": "36f85db3f595aeb269cc42aab2f19a35bb77cb0174b12a4108a8c7e883c29583",
+      "actual_encrypted_bytes": 121035,
+      "exact_decrypted_delta_tar": true
+    },
+    {
+      "actual_existing_fixture_verified": 9,
+      "new_objects": 10,
+      "manifest_sha256": "6626df9d12ecfe96a1a42391bb26e548ea5de02b44b807040d5705c6e767a45f",
+      "actual_encrypted_bytes": 126709,
+      "exact_decrypted_delta_tar": true
+    }
+  ],
+  "normal_restored_deep_verified_actual_frames": 9,
+  "emergency_actual_verified": 9,
+  "emergency_exact_restored_deep_verified_actual_frames": 9,
+  "emergency_same_exact_raw_receipts": true,
+  "denied_unsafe_paths": {
+    "duplicate_part": true,
+    "outside_part": true,
+    "symlink_parent": true
+  },
+  "local_ephemeral_test_key_deleted_on_exit": true,
+  "actual_GitHub_external_emergency_readback_requires_real_future_error_branch": true
+}
