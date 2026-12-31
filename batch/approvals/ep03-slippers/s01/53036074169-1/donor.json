@@ -1,0 +1,4445 @@
+{
+  "actor_identities": {
+    "Brother": {
+      "face": "34516856c3961478a23ddfe80c2973368ae6dcdccd92a051992957ee393faf14",
+      "hair": "3d207a32842770d7aa655017745af81a19573c33b47104d9bd06ce443db8c1a8",
+      "rig": "bba0fc9cde448dcbfe8fe3e1af376a2656689bd43730b4a1c206846a56896156",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "412cde3360cd5ecf8690f141a004c0596ce6e90e87e59a41cc1a2395ad125db8",
+      "wardrobe_design": "3a371651910901cfe5d6a6b6d30068e17f56504f6122716ee237913c9784cb8c"
+    },
+    "DadTank": {
+      "face": "c87bd3753e9526759c6d949bebee669232f5559f4633d089a876ef4e1677457a",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Grandma": {
+      "face": "abd610d2c85c3f4d0fc4639d5e5bfa2db72e4db13dbb3403eab415e8c5cf7718",
+      "hair": "e93941ef06643478893e87d5cfed89611e03d4e318a63f3bd363cf3201144b42",
+      "rig": "e0d89ff2e32a24a9a540a1b8d77dbbbcc3706457268f2b30da4dcaa853068b43",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "9d2bd4584a10084ea752d43fad1f5d943e5228918bff43942e967aa8bd7e4040",
+      "wardrobe_design": "988df3efbb6c3bc0f7d1910b01026213dc1f41c83d0653e1ef7c1e7ed56d92d4"
+    },
+    "Mom": {
+      "face": "919ab2d43df0a70ab93d997cfb0ecb67f110a154d8958ffb65bda9294f87e593",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "db6e5c7ae8699c1cf93d969511492e98b163531953e6245f0fa3dc2500f455d9",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "799ca77b88be98cde589b6c60c607649ddd4738ebc7213139aee4df3413a4895",
+      "wardrobe_design": "888f25ed4198378ab536d7bb318c74c1851d43a8206b9f8ce45322d41209ddfd"
+    },
+    "Redhead": {
+      "face": "da03dea2110a4986785760bf05c16d8cbaea45efe2f6d72420b79ef6365c0d86",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "37accf48d1c3e0de568ae0b6d2a9592603cece2c0e56b4a9ba287a308c0cba2f",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    },
+    "neighborA": {
+      "face": "ed6db18904d8eb2241724e269616c699ee8b9ca5a9c5591f6b4fe08f51f27323",
+      "hair": "6901b6dc8767ce98c386ee395e472a83ecdde63c3185b4c9123d588de987dbf1",
+      "rig": "1e01a7a85dcf14f98989713a7d223efbe8efaa5ededecc246afacbed87bda70b",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "331ecf4c4fc85af9af33962754a856d328754211745d321a81b1a5bac436bee3",
+      "wardrobe_design": "a1bb9554fded9273fab87e804fc57dbecafcda7ac7464c2869cfcd21748976d6"
+    },
+    "neighborB": {
+      "face": "a0b8c094c8b9906505be6ed5ebc4c75eea0815943b6fcabc131a933e49f27d96",
+      "hair": "867aa8fed912b15201478d2ce529f023d2398446ac9ab037bd9ac049f89d0baa",
+      "rig": "e2625e794282a7ebcfdce366fd578bc483062d9c252f5b7385de9a213d842a86",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "2a1751cb36ec6c3ef53c58db398b31533c7df856ec4a8b6cef60d98b1b6980e6",
+      "wardrobe_design": "9cd82c633cb2fae15faf04adb2f2823c447abb5fb6560d707a1359aa20c5543d"
+    },
+    "neighborC": {
+      "face": "73c91e474cc129e7b1f54f277ec190eaab8660f1629d881ae7fbcb1b5f8d87db",
+      "hair": "fdc7c6449769d525220e1d7ad3d43ae21c25452de382646fcf815378b0586dcc",
+      "rig": "66ef3edd8cffd7da2ee01e00f79830988039029bfc0758cccd23192a587dcb6c",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "3ae36b4d1605539ebf3a6cc249e63b9074061253a7bd51074cc329563f58847d",
+      "wardrobe_design": "be1c5dfd54aca0b2dfd329dae898b1aea9705ef20eef46844d104b91beab46c0"
+    },
+    "stranger": {
+      "face": "31eab618fafa5b0e6f707d3c314ddf1b5097be934f7a2f9f6b13d47e34c497fc",
+      "hair": "3750c03324e9aa61832d81cf3ffbceb191d5f23e6b63e802aac2a530d384c51c",
+      "rig": "5a5d85b2b671cb9f4a0557e9e8da7f761aaafe40ebad5a15627c6fd11f297bf6",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "76c9c133903aac4b579f886265e21626ba185cefb9bdb6f350f3f44170228c75",
+      "wardrobe_design": "1406f050e1051af04b30fe4000f6e6cc4347c92e39759a87b8b8e32f31edbf26"
+    }
+  },
+  "blender_first_frame": 0,
+  "camera_render_mapping": [
+    1.0,
+    1.0,
+    100,
+    100
+  ],
+  "cameras": [
+    "Camera table_family_hook"
+  ],
+  "cinematic": {
+    "0": {
+      "camera": {
+        "active": "Camera table_family_hook",
+        "forward": [
+          -0.561335206,
+          0.746840596,
+          -0.356555909
+        ],
+        "lens": 35.0,
+        "ortho_scale": 6.0,
+        "position": [
+          6.057999611,
+          -4.341999531,
+          6.5
+        ],
+        "type": "PERSP",
+        "up": [
+          -0.214227766,
+          0.285023779,
+          0.934274077
+        ]
+      },
+      "camera_inside_closed_solid": [],
+      "near_clip_geometry": [],
+      "rays": [
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": 7.232324,
+          "object": "Redhead | Right Arm"
+        }
+      ],
+      "set_structure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "diagnostics": {
+    "0": {
+      "camera_points": {
+        "Brother fixed brushed curl 0": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 1": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 2": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 3": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 4": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 5": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 6": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother fixed brushed curl 7": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother | Head": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Brother | Left Arm": {
+          "center_ndc": [
+            15.47068882,
+            -3.444952965,
+            0.999380291
+          ],
+          "first_hit": "Brother | Left Arm",
+          "origin_world": [
+            12.420000076,
+            0.0,
+            2.776000023
+          ]
+        },
+        "Brother | Left Leg": {
+          "center_ndc": [
+            14.890872002,
+            -4.801337242,
+            1.13901484
+          ],
+          "first_hit": "Brother | Left Leg",
+          "origin_world": [
+            13.340000153,
+            0.0,
+            0.93599993
+          ]
+        },
+        "Brother | Right Arm": {
+          "center_ndc": [
+            -34.508659363,
+            8.845461845,
+            -0.549904644
+          ],
+          "first_hit": "Brother | Torso",
+          "origin_world": [
+            15.180000305,
+            0.0,
+            2.776000023
+          ]
+        },
+        "Brother | Right Leg": {
+          "center_ndc": [
+            29.124809265,
+            -9.544981003,
+            0.62258637
+          ],
+          "first_hit": "Brother | Left Leg",
+          "origin_world": [
+            14.260000229,
+            0.0,
+            0.93599993
+          ]
+        },
+        "Brother | Torso": {
+          "center_ndc": [
+            76.617218018,
+            -18.481489182,
+            0.224737823
+          ],
+          "first_hit": "Brother | Torso",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            2.776000023
+          ]
+        },
+        "Brother | tight swept crop": {
+          "center_ndc": [
+            -63.494819641,
+            11.183081627,
+            -0.267309427
+          ],
+          "first_hit": "Brother | tight swept crop",
+          "origin_world": [
+            13.800000191,
+            0.0,
+            4.156000137
+          ]
+        },
+        "Grandma approved-staging frame -1": {
+          "center_ndc": [
+            -5.693324566,
+            1.591990829,
+            -4.346706867
+          ],
+          "first_hit": null,
+          "origin_world": [
+            20.494960785,
+            -0.506879985,
+            3.995359898
+          ]
+        },
+        "Grandma approved-staging frame 1": {
+          "center_ndc": [
+            -5.521101475,
+            1.558063745,
+            -4.576899052
+          ],
+          "first_hit": null,
+          "origin_world": [
+            20.905040741,
+            -0.506879985,
+            3.995359898
+          ]
+        },
+        "Grandma bridge black trim": {
+          "center_ndc": [
+            -5.582805157,
+            1.569095135,
+            -4.475710392
+          ],
+          "first_hit": "Grandma bridge black trim",
+          "origin_world": [
+            20.700000763,
+            -0.519199967,
+            4.008559704
+          ]
+        },
+        "Grandma immutable rolled curl 0": {
+          "center_ndc": [
+            -6.038112164,
+            1.500967979,
+            -4.37503767
+          ],
+          "first_hit": "Grandma immutable rolled curl 9",
+          "origin_world": [
+            21.13120079,
+            0.088,
+            4.319199562
+          ]
+        },
+        "Grandma immutable rolled curl 1": {
+          "center_ndc": [
+            -6.194479942,
+            1.466790795,
+            -4.290917397
+          ],
+          "first_hit": "Grandma immutable rolled curl 8",
+          "origin_world": [
+            21.088499069,
+            0.248363435,
+            4.486399651
+          ]
+        },
+        "Grandma immutable rolled curl 10": {
+          "center_ndc": [
+            -5.708037853,
+            1.45221591,
+            -4.407856464
+          ],
+          "first_hit": "Grandma immutable rolled curl 10",
+          "origin_world": [
+            20.604049683,
+            -0.272333354,
+            4.486399651
+          ]
+        },
+        "Grandma immutable rolled curl 11": {
+          "center_ndc": [
+            -5.546175957,
+            1.389872909,
+            -4.575193882
+          ],
+          "first_hit": "Grandma immutable rolled curl 10",
+          "origin_world": [
+            20.795951843,
+            -0.272333354,
+            4.653599739
+          ]
+        },
+        "Grandma immutable rolled curl 12": {
+          "center_ndc": [
+            -5.725849628,
+            1.484799147,
+            -4.499714375
+          ],
+          "first_hit": "Grandma immutable rolled curl 9",
+          "origin_world": [
+            20.968849182,
+            -0.200964913,
+            4.319199562
+          ]
+        },
+        "Grandma immutable rolled curl 13": {
+          "center_ndc": [
+            -5.757826805,
+            1.437744498,
+            -4.53044939
+          ],
+          "first_hit": "Grandma immutable rolled curl 8",
+          "origin_world": [
+            21.088499069,
+            -0.072363429,
+            4.486399651
+          ]
+        },
+        "Grandma immutable rolled curl 2": {
+          "center_ndc": [
+            -6.351563931,
+            1.433636069,
+            -4.187325478
+          ],
+          "first_hit": "Grandma immutable rolled curl 5",
+          "origin_world": [
+            20.968849182,
+            0.376964927,
+            4.653599739
+          ]
+        },
+        "Grandma immutable rolled curl 3": {
+          "center_ndc": [
+            -6.775717735,
+            1.569083095,
+            -3.917738438
+          ],
+          "first_hit": "Grandma immutable rolled curl 7",
+          "origin_world": [
+            20.795951843,
+            0.448333383,
+            4.319199562
+          ]
+        },
+        "Grandma immutable rolled curl 4": {
+          "center_ndc": [
+            -6.78908205,
+            1.526600361,
+            -3.869633436
+          ],
+          "first_hit": "Grandma immutable rolled curl 5",
+          "origin_world": [
+            20.604049683,
+            0.448333383,
+            4.486399651
+          ]
+        },
+        "Grandma immutable rolled curl 5": {
+          "center_ndc": [
+            -6.668698311,
+            1.473736286,
+            -3.885496855
+          ],
+          "first_hit": "Grandma immutable rolled curl 5",
+          "origin_world": [
+            20.431152344,
+            0.376964927,
+            4.653599739
+          ]
+        },
+        "Grandma immutable rolled curl 6": {
+          "center_ndc": [
+            -6.750771523,
+            1.590133429,
+            -3.79514575
+          ],
+          "first_hit": "Grandma immutable rolled curl 6",
+          "origin_world": [
+            20.311502457,
+            0.248363435,
+            4.319199562
+          ]
+        },
+        "Grandma immutable rolled curl 7": {
+          "center_ndc": [
+            -6.401306629,
+            1.514121652,
+            -3.950558424
+          ],
+          "first_hit": "Grandma immutable rolled curl 7",
+          "origin_world": [
+            20.268800735,
+            0.088,
+            4.486399651
+          ]
+        },
+        "Grandma immutable rolled curl 8": {
+          "center_ndc": [
+            -6.034335136,
+            1.437788606,
+            -4.15391016
+          ],
+          "first_hit": "Grandma immutable rolled curl 8",
+          "origin_world": [
+            20.311502457,
+            -0.072363429,
+            4.653599739
+          ]
+        },
+        "Grandma immutable rolled curl 9": {
+          "center_ndc": [
+            -5.974396229,
+            1.525593996,
+            -4.19788599
+          ],
+          "first_hit": "Grandma immutable rolled curl 9",
+          "origin_world": [
+            20.431152344,
+            -0.200964913,
+            4.319199562
+          ]
+        },
+        "Grandma silver back cap": {
+          "center_ndc": [
+            -6.595923424,
+            1.597830057,
+            -3.964190006
+          ],
+          "first_hit": "Grandma immutable rolled curl 7",
+          "origin_world": [
+            20.700000763,
+            0.255199999,
+            4.195999622
+          ]
+        },
+        "Grandma | Head": {
+          "center_ndc": [
+            -6.327553749,
+            1.64229238,
+            -4.076341629
+          ],
+          "first_hit": "Grandma | Head",
+          "origin_world": [
+            20.700000763,
+            0.0,
+            3.975999832
+          ]
+        },
+        "Grandma | Left Arm": {
+          "center_ndc": [
+            -8.499011993,
+            2.488302469,
+            -2.86472559
+          ],
+          "first_hit": "Grandma | Left Arm",
+          "origin_world": [
+            19.380001068,
+            0.0,
+            2.655999899
+          ]
+        },
+        "Grandma | Left Leg": {
+          "center_ndc": [
+            -9.439917564,
+            3.319536686,
+            -2.731162071
+          ],
+          "first_hit": "Grandma | Left Leg",
+          "origin_world": [
+            20.260000229,
+            0.0,
+            0.895999908
+          ]
+        },
+        "Grandma | Right Arm": {
+          "center_ndc": [
+            -6.374992371,
+            1.952733278,
+            -4.346649647
+          ],
+          "first_hit": "Grandma | Torso",
+          "origin_world": [
+            22.020000458,
+            0.0,
+            2.655999899
+          ]
+        },
+        "Grandma | Right Leg": {
+          "center_ndc": [
+            -8.341593742,
+            2.951618195,
+            -3.225137711
+          ],
+          "first_hit": "Grandma | Left Leg",
+          "origin_world": [
+            21.140001297,
+            0.0,
+            0.895999908
+          ]
+        },
+        "Grandma | Torso": {
+          "center_ndc": [
+            -7.218761444,
+            2.16548872,
+            -3.605687618
+          ],
+          "first_hit": "Grandma | Left Arm",
+          "origin_world": [
+            20.700000763,
+            0.0,
+            2.655999899
+          ]
+        },
+        "Left Arm | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753062
+          ]
+        },
+        "Left Hand | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753181
+          ]
+        },
+        "Left Leg | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753122
+          ]
+        },
+        "Link.006": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Link.007": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Link.008": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom blue sunglasses solid lens": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom blue sunglasses solid lens.001": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom hair / crown": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock -1:0": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock -1:1": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock -1:2": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock 1:0": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock 1:1": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / face lock 1:2": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 0": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 1": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 2": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 3": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 4": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 5": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 6": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 7": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / fringe 8": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom hair / straight curtain": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom optical rims": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom optical rims.001": {
+          "center_ndc": [
+            0.015271742,
+            0.068232842,
+            8.960961342
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom | Head": {
+          "center_ndc": [
+            2.293651104,
+            0.190539643,
+            3.557767868
+          ],
+          "first_hit": "Mom hair / fringe 3",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            4.290999889
+          ]
+        },
+        "Mom | Left Arm": {
+          "center_ndc": [
+            1.356277704,
+            0.043083385,
+            4.865762234
+          ],
+          "first_hit": "Mom | Left Arm",
+          "origin_world": [
+            5.475000381,
+            0.0,
+            2.865999937
+          ]
+        },
+        "Mom | Left Leg": {
+          "center_ndc": [
+            1.626373768,
+            -0.375733525,
+            5.009950161
+          ],
+          "first_hit": "Mom | Left Leg",
+          "origin_world": [
+            6.425000191,
+            0.0,
+            0.965999901
+          ]
+        },
+        "Mom | Right Arm": {
+          "center_ndc": [
+            3.132104635,
+            -0.385202885,
+            3.265957832
+          ],
+          "first_hit": "Mom | Right Arm",
+          "origin_world": [
+            8.324999809,
+            0.0,
+            2.865999937
+          ]
+        },
+        "Mom | Right Leg": {
+          "center_ndc": [
+            2.090398788,
+            -0.5297755,
+            4.476682186
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            7.375,
+            0.0,
+            0.965999901
+          ]
+        },
+        "Mom | Torso": {
+          "center_ndc": [
+            2.069506645,
+            -0.128930032,
+            4.065859795
+          ],
+          "first_hit": "Mom | Torso",
+          "origin_world": [
+            6.900000095,
+            0.0,
+            2.865999937
+          ]
+        },
+        "Pal Hair | 63690008": {
+          "center_ndc": [
+            -2.91292429,
+            0.982799113,
+            -23.867086411
+          ],
+          "first_hit": "Pal Hair | 63690008",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            5.16707325
+          ]
+        },
+        "R6 | Head": {
+          "center_ndc": [
+            -2.91576457,
+            0.985585809,
+            -23.847242355
+          ],
+          "first_hit": "Pal Hair | 63690008",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            5.111417294
+          ]
+        },
+        "Redhead hair": {
+          "center_ndc": [
+            -0.076378345,
+            0.528472066,
+            7.536074638
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.996249676
+          ]
+        },
+        "Redhead | Head": {
+          "center_ndc": [
+            -0.074604422,
+            0.519564033,
+            7.55934
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.930999756
+          ]
+        },
+        "Redhead | Left Arm": {
+          "center_ndc": [
+            -0.227637589,
+            0.399526834,
+            8.757187843
+          ],
+          "first_hit": "Redhead | Torso",
+          "origin_world": [
+            -1.305000067,
+            0.0,
+            2.625999928
+          ]
+        },
+        "Redhead | Left Leg": {
+          "center_ndc": [
+            -0.064702645,
+            0.178065225,
+            8.889233589
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            -0.435000002,
+            0.0,
+            0.885999918
+          ]
+        },
+        "Redhead | Right Arm": {
+          "center_ndc": [
+            0.182505593,
+            0.295475245,
+            7.292103291
+          ],
+          "first_hit": "Redhead | Right Arm",
+          "origin_world": [
+            1.305000067,
+            0.0,
+            2.625999928
+          ]
+        },
+        "Redhead | Right Leg": {
+          "center_ndc": [
+            0.06343963,
+            0.135084987,
+            8.400872231
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            0.435000002,
+            0.0,
+            0.885999918
+          ]
+        },
+        "Redhead | Torso": {
+          "center_ndc": [
+            -0.041286264,
+            0.352250308,
+            8.024645805
+          ],
+          "first_hit": "Redhead | Torso",
+          "origin_world": [
+            0.0,
+            0.0,
+            2.625999928
+          ]
+        },
+        "Right Arm | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753062
+          ]
+        },
+        "Right Hand | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753181
+          ]
+        },
+        "Right Leg | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753122
+          ]
+        },
+        "Torso | sculpt": {
+          "center_ndc": [
+            -3.171206713,
+            1.236223221,
+            -22.187950134
+          ],
+          "first_hit": "Left Leg | sculpt",
+          "origin_world": [
+            55.200000763,
+            0.0,
+            0.457753181
+          ]
+        },
+        "neighborA distinct neat swept bangs 0": {
+          "center_ndc": [
+            -3.527477264,
+            1.130826235,
+            -11.987934113
+          ],
+          "first_hit": "neighborA distinct neat swept bangs 0",
+          "origin_world": [
+            34.117298126,
+            -0.34709999,
+            4.31469965
+          ]
+        },
+        "neighborA distinct neat swept bangs 1": {
+          "center_ndc": [
+            -3.511821032,
+            1.124852538,
+            -12.107130051
+          ],
+          "first_hit": "neighborA distinct neat swept bangs 0",
+          "origin_world": [
+            34.304199219,
+            -0.34709999,
+            4.35474968
+          ]
+        },
+        "neighborA distinct neat swept bangs 2": {
+          "center_ndc": [
+            -3.496470928,
+            1.118995428,
+            -12.226324081
+          ],
+          "first_hit": "neighborA distinct neat swept bangs 0",
+          "origin_world": [
+            34.491100311,
+            -0.34709999,
+            4.394799709
+          ]
+        },
+        "neighborA distinct neat swept bangs 3": {
+          "center_ndc": [
+            -3.481417418,
+            1.113251328,
+            -12.345518112
+          ],
+          "first_hit": "neighborA distinct neat swept bangs 1",
+          "origin_world": [
+            34.678001404,
+            -0.34709999,
+            4.434849739
+          ]
+        },
+        "neighborA distinct neat swept bangs 4": {
+          "center_ndc": [
+            -3.466652155,
+            1.107617259,
+            -12.464709282
+          ],
+          "first_hit": "neighborA distinct neat swept bangs 2",
+          "origin_world": [
+            34.864898682,
+            -0.34709999,
+            4.474899769
+          ]
+        },
+        "neighborA stable swept scalp": {
+          "center_ndc": [
+            -3.670624733,
+            1.127924204,
+            -11.856220245
+          ],
+          "first_hit": "neighborA stable swept scalp",
+          "origin_world": [
+            34.5,
+            0.142399997,
+            4.368099689
+          ]
+        },
+        "neighborA | Head": {
+          "center_ndc": [
+            -3.662706375,
+            1.162557244,
+            -11.838809967
+          ],
+          "first_hit": "neighborA | Head",
+          "origin_world": [
+            34.5,
+            0.0,
+            4.020999908
+          ]
+        },
+        "neighborA | Left Arm": {
+          "center_ndc": [
+            -3.947803259,
+            1.338114738,
+            -10.613426208
+          ],
+          "first_hit": "neighborA | Left Arm",
+          "origin_world": [
+            33.165000916,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborA | Left Leg": {
+          "center_ndc": [
+            -4.137163639,
+            1.542408943,
+            -10.478344917
+          ],
+          "first_hit": "neighborA | Left Leg",
+          "origin_world": [
+            34.055000305,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborA | Right Arm": {
+          "center_ndc": [
+            -3.74007082,
+            1.286057711,
+            -12.112190247
+          ],
+          "first_hit": "neighborA | Left Arm",
+          "origin_world": [
+            35.834999084,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborA | Right Leg": {
+          "center_ndc": [
+            -4.052147865,
+            1.51396656,
+            -10.97793293
+          ],
+          "first_hit": "neighborA | Left Leg",
+          "origin_world": [
+            34.944999695,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborA | Torso": {
+          "center_ndc": [
+            -3.837086916,
+            1.310369611,
+            -11.362808228
+          ],
+          "first_hit": "neighborA | Left Arm",
+          "origin_world": [
+            34.5,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborB distinct neat swept bangs 0": {
+          "center_ndc": [
+            -3.220169306,
+            1.078713059,
+            -15.861148834
+          ],
+          "first_hit": "neighborB distinct neat swept bangs 0",
+          "origin_world": [
+            41.017299652,
+            -0.34709999,
+            4.31469965
+          ]
+        },
+        "neighborB distinct neat swept bangs 1": {
+          "center_ndc": [
+            -3.210600138,
+            1.074575901,
+            -15.980342865
+          ],
+          "first_hit": "neighborB distinct neat swept bangs 0",
+          "origin_world": [
+            41.204200745,
+            -0.34709999,
+            4.35474968
+          ]
+        },
+        "neighborB distinct neat swept bangs 2": {
+          "center_ndc": [
+            -3.201173067,
+            1.070500016,
+            -16.099536896
+          ],
+          "first_hit": "neighborB distinct neat swept bangs 0",
+          "origin_world": [
+            41.391101837,
+            -0.34709999,
+            4.394799709
+          ]
+        },
+        "neighborB distinct neat swept bangs 3": {
+          "center_ndc": [
+            -3.191884756,
+            1.066484213,
+            -16.218730927
+          ],
+          "first_hit": "neighborB distinct neat swept bangs 0",
+          "origin_world": [
+            41.57800293,
+            -0.34709999,
+            4.434849739
+          ]
+        },
+        "neighborB distinct neat swept bangs 4": {
+          "center_ndc": [
+            -3.182731867,
+            1.062526941,
+            -16.33792305
+          ],
+          "first_hit": "neighborB distinct neat swept bangs 1",
+          "origin_world": [
+            41.764900208,
+            -0.34709999,
+            4.474899769
+          ]
+        },
+        "neighborB stable swept scalp": {
+          "center_ndc": [
+            -3.325495243,
+            1.076089263,
+            -15.72943306
+          ],
+          "first_hit": "neighborB stable swept scalp",
+          "origin_world": [
+            41.400001526,
+            0.142399997,
+            4.368099689
+          ]
+        },
+        "neighborB | Head": {
+          "center_ndc": [
+            -3.319146156,
+            1.102127314,
+            -15.712022781
+          ],
+          "first_hit": "neighborB | Head",
+          "origin_world": [
+            41.400001526,
+            0.0,
+            4.020999908
+          ]
+        },
+        "neighborB | Left Arm": {
+          "center_ndc": [
+            -3.498957872,
+            1.225635529,
+            -14.486639023
+          ],
+          "first_hit": "neighborB | Left Arm",
+          "origin_world": [
+            40.065002441,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborB | Left Leg": {
+          "center_ndc": [
+            -3.632988691,
+            1.373735785,
+            -14.351557732
+          ],
+          "first_hit": "neighborB | Left Leg",
+          "origin_world": [
+            40.955001831,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborB | Right Arm": {
+          "center_ndc": [
+            -3.383641243,
+            1.196737528,
+            -15.985403061
+          ],
+          "first_hit": "neighborB | Left Arm",
+          "origin_world": [
+            42.73500061,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborB | Right Leg": {
+          "center_ndc": [
+            -3.587105274,
+            1.358385444,
+            -14.851145744
+          ],
+          "first_hit": "neighborB | Left Leg",
+          "origin_world": [
+            41.845001221,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborB | Torso": {
+          "center_ndc": [
+            -3.438463688,
+            1.210475802,
+            -15.236021042
+          ],
+          "first_hit": "neighborB | Left Arm",
+          "origin_world": [
+            41.400001526,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborC distinct neat swept bangs 0": {
+          "center_ndc": [
+            -3.033490658,
+            1.047056079,
+            -19.734359741
+          ],
+          "first_hit": "neighborC distinct neat swept bangs 0",
+          "origin_world": [
+            47.917297363,
+            -0.34709999,
+            4.31469965
+          ]
+        },
+        "neighborC distinct neat swept bangs 1": {
+          "center_ndc": [
+            -3.026909351,
+            1.043916225,
+            -19.853553772
+          ],
+          "first_hit": "neighborC distinct neat swept bangs 0",
+          "origin_world": [
+            48.104198456,
+            -0.34709999,
+            4.35474968
+          ]
+        },
+        "neighborC distinct neat swept bangs 2": {
+          "center_ndc": [
+            -3.020406246,
+            1.040813684,
+            -19.972747803
+          ],
+          "first_hit": "neighborC distinct neat swept bangs 0",
+          "origin_world": [
+            48.291099548,
+            -0.34709999,
+            4.394799709
+          ]
+        },
+        "neighborC distinct neat swept bangs 3": {
+          "center_ndc": [
+            -3.013981104,
+            1.037748098,
+            -20.091941833
+          ],
+          "first_hit": "neighborC distinct neat swept bangs 0",
+          "origin_world": [
+            48.478000641,
+            -0.34709999,
+            4.434849739
+          ]
+        },
+        "neighborC distinct neat swept bangs 4": {
+          "center_ndc": [
+            -3.007631779,
+            1.034718752,
+            -20.211133957
+          ],
+          "first_hit": "neighborC distinct neat swept bangs 1",
+          "origin_world": [
+            48.664897919,
+            -0.34709999,
+            4.474899769
+          ]
+        },
+        "neighborC stable swept scalp": {
+          "center_ndc": [
+            -3.116751909,
+            1.044738054,
+            -19.602643967
+          ],
+          "first_hit": "neighborC stable swept scalp",
+          "origin_world": [
+            48.299999237,
+            0.142399997,
+            4.368099689
+          ]
+        },
+        "neighborC | Head": {
+          "center_ndc": [
+            -3.111472607,
+            1.065598965,
+            -19.585233688
+          ],
+          "first_hit": "neighborC | Head",
+          "origin_world": [
+            48.299999237,
+            0.0,
+            4.020999908
+          ]
+        },
+        "neighborC | Left Arm": {
+          "center_ndc": [
+            -3.239490032,
+            1.160613656,
+            -18.35984993
+          ],
+          "first_hit": "neighborB | Right Arm",
+          "origin_world": [
+            46.965000153,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborC | Left Leg": {
+          "center_ndc": [
+            -3.343113184,
+            1.276757121,
+            -18.224767685
+          ],
+          "first_hit": "neighborC | Left Leg",
+          "origin_world": [
+            47.854999542,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborC | Right Arm": {
+          "center_ndc": [
+            -3.166247368,
+            1.14225924,
+            -19.858613968
+          ],
+          "first_hit": "neighborC | Left Arm",
+          "origin_world": [
+            49.634998322,
+            0.0,
+            2.68599987
+          ]
+        },
+        "neighborC | Right Leg": {
+          "center_ndc": [
+            -3.314455032,
+            1.267169595,
+            -18.724355698
+          ],
+          "first_hit": "neighborC | Left Leg",
+          "origin_world": [
+            48.744998932,
+            0.0,
+            0.905999899
+          ]
+        },
+        "neighborC | Torso": {
+          "center_ndc": [
+            -3.201432467,
+            1.151076555,
+            -19.109231949
+          ],
+          "first_hit": "neighborC | Left Arm",
+          "origin_world": [
+            48.299999237,
+            0.0,
+            2.68599987
+          ]
+        },
+        "stranger distinct neat swept bangs 0": {
+          "center_ndc": [
+            -4.128143311,
+            1.232687116,
+            -8.114724159
+          ],
+          "first_hit": "stranger distinct neat swept bangs 0",
+          "origin_world": [
+            27.217300415,
+            -0.34709999,
+            4.31469965
+          ]
+        },
+        "stranger distinct neat swept bangs 1": {
+          "center_ndc": [
+            -4.096428871,
+            1.222429037,
+            -8.233917236
+          ],
+          "first_hit": "stranger distinct neat swept bangs 0",
+          "origin_world": [
+            27.4041996,
+            -0.34709999,
+            4.35474968
+          ]
+        },
+        "stranger distinct neat swept bangs 2": {
+          "center_ndc": [
+            -4.065618515,
+            1.212463617,
+            -8.353112221
+          ],
+          "first_hit": "stranger distinct neat swept bangs 0",
+          "origin_world": [
+            27.591100693,
+            -0.34709999,
+            4.394799709
+          ]
+        },
+        "stranger distinct neat swept bangs 3": {
+          "center_ndc": [
+            -4.035676003,
+            1.202778697,
+            -8.472305298
+          ],
+          "first_hit": "stranger distinct neat swept bangs 1",
+          "origin_world": [
+            27.777999878,
+            -0.34709999,
+            4.434849739
+          ]
+        },
+        "stranger distinct neat swept bangs 4": {
+          "center_ndc": [
+            -4.00656414,
+            1.193362474,
+            -8.591499329
+          ],
+          "first_hit": "stranger distinct neat swept bangs 2",
+          "origin_world": [
+            27.96490097,
+            -0.34709999,
+            4.474899769
+          ]
+        },
+        "stranger stable swept scalp": {
+          "center_ndc": [
+            -4.350655556,
+            1.230057836,
+            -7.983008862
+          ],
+          "first_hit": "stranger stable swept scalp",
+          "origin_world": [
+            27.600000381,
+            0.142399997,
+            4.368099689
+          ]
+        },
+        "stranger | Head": {
+          "center_ndc": [
+            -4.340372562,
+            1.281754136,
+            -7.965598583
+          ],
+          "first_hit": "stranger | Head",
+          "origin_world": [
+            27.600000381,
+            0.0,
+            4.020999908
+          ]
+        },
+        "stranger | Left Arm": {
+          "center_ndc": [
+            -4.912498951,
+            1.57986474,
+            -6.740214348
+          ],
+          "first_hit": "stranger | Left Arm",
+          "origin_world": [
+            26.265001297,
+            0.0,
+            2.68599987
+          ]
+        },
+        "stranger | Left Leg": {
+          "center_ndc": [
+            -5.232629776,
+            1.908900142,
+            -6.60513258
+          ],
+          "first_hit": "stranger | Left Leg",
+          "origin_world": [
+            27.155000687,
+            0.0,
+            0.905999899
+          ]
+        },
+        "stranger | Right Arm": {
+          "center_ndc": [
+            -4.431620598,
+            1.459357977,
+            -8.23897934
+          ],
+          "first_hit": "stranger | Left Arm",
+          "origin_world": [
+            28.934999466,
+            0.0,
+            2.68599987
+          ]
+        },
+        "stranger | Right Leg": {
+          "center_ndc": [
+            -5.024235725,
+            1.839181185,
+            -7.104720592
+          ],
+          "first_hit": "stranger | Left Leg",
+          "origin_world": [
+            28.045000076,
+            0.0,
+            0.905999899
+          ]
+        },
+        "stranger | Torso": {
+          "center_ndc": [
+            -4.648003101,
+            1.513582706,
+            -7.489596367
+          ],
+          "first_hit": "stranger | Left Arm",
+          "origin_world": [
+            27.600000381,
+            0.0,
+            2.68599987
+          ]
+        }
+      },
+      "intersection_candidates": [],
+      "support_rays": [
+        {
+          "gap": 0.0,
+          "object": "Redhead | Left Leg",
+          "point": [
+            -0.435000002,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Redhead::Redhead | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Redhead | Right Leg",
+          "point": [
+            0.435000002,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Redhead::Redhead | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Mom | Left Leg",
+          "point": [
+            6.425000191,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Mom::Mom | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Mom | Right Leg",
+          "point": [
+            7.375,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Mom::Mom | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Brother | Left Leg",
+          "point": [
+            13.340000153,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Brother::Brother | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Brother | Right Leg",
+          "point": [
+            14.260000229,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Brother::Brother | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Grandma | Left Leg",
+          "point": [
+            20.260000229,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Grandma::Grandma | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "Grandma | Right Leg",
+          "point": [
+            21.140001297,
+            0.0,
+            0.015999913
+          ],
+          "probe": "Grandma::Grandma | Right Leg"
+        },
+        {
+          "gap": 0.011158705,
+          "object": "Left Leg | sculpt",
+          "point": [
+            54.733909607,
+            -0.153974712,
+            0.011215627
+          ],
+          "probe": "DadTank::Left Leg | sculpt"
+        },
+        {
+          "gap": 0.011250466,
+          "object": "Right Leg | sculpt",
+          "point": [
+            55.667572021,
+            -0.153031603,
+            0.011301458
+          ],
+          "probe": "DadTank::Right Leg | sculpt"
+        },
+        {
+          "gap": 0.0,
+          "object": "stranger | Left Leg",
+          "point": [
+            27.155000687,
+            0.0,
+            0.015999913
+          ],
+          "probe": "stranger::stranger | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "stranger | Right Leg",
+          "point": [
+            28.045000076,
+            0.0,
+            0.015999913
+          ],
+          "probe": "stranger::stranger | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborA | Left Leg",
+          "point": [
+            34.055000305,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborA::neighborA | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborA | Right Leg",
+          "point": [
+            34.944999695,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborA::neighborA | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborB | Left Leg",
+          "point": [
+            40.955001831,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborB::neighborB | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborB | Right Leg",
+          "point": [
+            41.845001221,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborB::neighborB | Right Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborC | Left Leg",
+          "point": [
+            47.854999542,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborC::neighborC | Left Leg"
+        },
+        {
+          "gap": 0.0,
+          "object": "neighborC | Right Leg",
+          "point": [
+            48.744998932,
+            0.0,
+            0.015999913
+          ],
+          "probe": "neighborC::neighborC | Right Leg"
+        }
+      ]
+    }
+  },
+  "engine": "CYCLES",
+  "fps": "30/1",
+  "frame_range": [
+    0,
+    0
+  ],
+  "frames": {
+    "0": {
+      "art": {},
+      "fixed": {
+        "active_camera": "Camera table_family_hook",
+        "actor_anchors": {
+          "Brother": {
+            "Brother Head": [
+              13.800000191,
+              0.0,
+              3.696000099
+            ],
+            "Brother Left Arm": [
+              12.880000114,
+              0.0,
+              3.236000061
+            ],
+            "Brother Left Leg": [
+              13.340000153,
+              0.0,
+              1.855999947
+            ],
+            "Brother Right Arm": [
+              14.720000267,
+              0.0,
+              3.236000061
+            ],
+            "Brother Right Leg": [
+              14.260000229,
+              0.0,
+              1.855999947
+            ],
+            "Brother Torso": [
+              13.800000191,
+              0.0,
+              2.776000023
+            ],
+            "Brother fixed brushed curl 0": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 1": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 2": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 3": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 4": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 5": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 6": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother fixed brushed curl 7": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother | Hair accessory anchor": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother | Head": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother | Left Arm": [
+              12.420000076,
+              0.0,
+              2.776000023
+            ],
+            "Brother | Left Leg": [
+              13.340000153,
+              0.0,
+              0.93599993
+            ],
+            "Brother | Right Arm": [
+              15.180000305,
+              0.0,
+              2.776000023
+            ],
+            "Brother | Right Leg": [
+              14.260000229,
+              0.0,
+              0.93599993
+            ],
+            "Brother | Torso": [
+              13.800000191,
+              0.0,
+              2.776000023
+            ],
+            "Brother | one close cut hair asset": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Brother | tight swept crop": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "Face.002": [
+              13.800000191,
+              0.0,
+              4.156000137
+            ],
+            "root": [
+              13.800000191,
+              0.0,
+              2.776000023
+            ]
+          },
+          "DadTank": {
+            "Left Arm | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753062
+            ],
+            "Left Hand | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753181
+            ],
+            "Left Leg | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753122
+            ],
+            "Pal Hair | 63690008": [
+              55.200000763,
+              0.0,
+              5.16707325
+            ],
+            "R6 | Head": [
+              55.200000763,
+              0.0,
+              5.111417294
+            ],
+            "Right Arm | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753062
+            ],
+            "Right Hand | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753181
+            ],
+            "Right Leg | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753122
+            ],
+            "Torso | sculpt": [
+              55.200000763,
+              0.0,
+              0.457753181
+            ],
+            "root": [
+              55.200000763,
+              0.0,
+              0.457753152
+            ],
+            "scene_units": [
+              55.200000763,
+              0.0,
+              0.0
+            ]
+          },
+          "Grandma": {
+            "Grandma Head": [
+              20.700000763,
+              0.0,
+              3.535999775
+            ],
+            "Grandma Left Arm": [
+              19.820001602,
+              0.0,
+              3.095999956
+            ],
+            "Grandma Left Leg": [
+              20.260000229,
+              0.0,
+              1.775999904
+            ],
+            "Grandma Right Arm": [
+              21.579999924,
+              0.0,
+              3.095999956
+            ],
+            "Grandma Right Leg": [
+              21.140001297,
+              0.0,
+              1.775999904
+            ],
+            "Grandma Torso": [
+              20.700000763,
+              0.0,
+              2.655999899
+            ],
+            "Grandma approved-staging frame -1": [
+              20.494960785,
+              -0.506879985,
+              3.995359898
+            ],
+            "Grandma approved-staging frame 1": [
+              20.905040741,
+              -0.506879985,
+              3.995359898
+            ],
+            "Grandma bridge black trim": [
+              20.700000763,
+              -0.519199967,
+              4.008559704
+            ],
+            "Grandma immutable rolled curl 0": [
+              21.13120079,
+              0.088,
+              4.319199562
+            ],
+            "Grandma immutable rolled curl 1": [
+              21.088499069,
+              0.248363435,
+              4.486399651
+            ],
+            "Grandma immutable rolled curl 10": [
+              20.604049683,
+              -0.272333354,
+              4.486399651
+            ],
+            "Grandma immutable rolled curl 11": [
+              20.795951843,
+              -0.272333354,
+              4.653599739
+            ],
+            "Grandma immutable rolled curl 12": [
+              20.968849182,
+              -0.200964913,
+              4.319199562
+            ],
+            "Grandma immutable rolled curl 13": [
+              21.088499069,
+              -0.072363429,
+              4.486399651
+            ],
+            "Grandma immutable rolled curl 2": [
+              20.968849182,
+              0.376964927,
+              4.653599739
+            ],
+            "Grandma immutable rolled curl 3": [
+              20.795951843,
+              0.448333383,
+              4.319199562
+            ],
+            "Grandma immutable rolled curl 4": [
+              20.604049683,
+              0.448333383,
+              4.486399651
+            ],
+            "Grandma immutable rolled curl 5": [
+              20.431152344,
+              0.376964927,
+              4.653599739
+            ],
+            "Grandma immutable rolled curl 6": [
+              20.311502457,
+              0.248363435,
+              4.319199562
+            ],
+            "Grandma immutable rolled curl 7": [
+              20.268800735,
+              0.088,
+              4.486399651
+            ],
+            "Grandma immutable rolled curl 8": [
+              20.311502457,
+              -0.072363429,
+              4.653599739
+            ],
+            "Grandma immutable rolled curl 9": [
+              20.431152344,
+              -0.200964913,
+              4.319199562
+            ],
+            "Grandma silver back cap": [
+              20.700000763,
+              0.255199999,
+              4.195999622
+            ],
+            "Grandma | Head": [
+              20.700000763,
+              0.0,
+              3.975999832
+            ],
+            "Grandma | Left Arm": [
+              19.380001068,
+              0.0,
+              2.655999899
+            ],
+            "Grandma | Left Leg": [
+              20.260000229,
+              0.0,
+              0.895999908
+            ],
+            "Grandma | Right Arm": [
+              22.020000458,
+              0.0,
+              2.655999899
+            ],
+            "Grandma | Right Leg": [
+              21.140001297,
+              0.0,
+              0.895999908
+            ],
+            "Grandma | Torso": [
+              20.700000763,
+              0.0,
+              2.655999899
+            ],
+            "root": [
+              20.700000763,
+              0.0,
+              2.655999899
+            ]
+          },
+          "Mom": {
+            "Face.001": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Link.006": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Link.007": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Link.008": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom Head": [
+              6.900000095,
+              0.0,
+              3.815999985
+            ],
+            "Mom Left Arm": [
+              5.950000286,
+              0.0,
+              3.340999842
+            ],
+            "Mom Left Leg": [
+              6.425000191,
+              0.0,
+              1.915999889
+            ],
+            "Mom Right Arm": [
+              7.849999905,
+              0.0,
+              3.340999842
+            ],
+            "Mom Right Leg": [
+              7.375,
+              0.0,
+              1.915999889
+            ],
+            "Mom Torso": [
+              6.900000095,
+              0.0,
+              2.865999937
+            ],
+            "Mom blue sunglasses solid lens": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom blue sunglasses solid lens.001": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom hair / crown": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock -1:0": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock -1:1": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock -1:2": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock 1:0": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock 1:1": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / face lock 1:2": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 0": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 1": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 2": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 3": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 4": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 5": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 6": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 7": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / fringe 8": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom hair / straight curtain": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom optical rims": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom optical rims.001": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom | Hair accessory anchor": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom | Head": [
+              6.900000095,
+              0.0,
+              4.290999889
+            ],
+            "Mom | Left Arm": [
+              5.475000381,
+              0.0,
+              2.865999937
+            ],
+            "Mom | Left Leg": [
+              6.425000191,
+              0.0,
+              0.965999901
+            ],
+            "Mom | Right Arm": [
+              8.324999809,
+              0.0,
+              2.865999937
+            ],
+            "Mom | Right Leg": [
+              7.375,
+              0.0,
+              0.965999901
+            ],
+            "Mom | Torso": [
+              6.900000095,
+              0.0,
+              2.865999937
+            ],
+            "Mom | blue sunglasses plot variation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "root": [
+              6.900000095,
+              0.0,
+              2.865999937
+            ]
+          },
+          "Redhead": {
+            "Face.004": [
+              0.0,
+              0.0,
+              3.930999756
+            ],
+            "Redhead Head": [
+              0.0,
+              0.0,
+              3.495999813
+            ],
+            "Redhead Left Arm": [
+              -0.870000005,
+              0.0,
+              3.06099987
+            ],
+            "Redhead Left Leg": [
+              -0.435000002,
+              0.0,
+              1.755999923
+            ],
+            "Redhead Right Arm": [
+              0.870000005,
+              0.0,
+              3.06099987
+            ],
+            "Redhead Right Leg": [
+              0.435000002,
+              0.0,
+              1.755999923
+            ],
+            "Redhead Torso": [
+              0.0,
+              0.0,
+              2.625999928
+            ],
+            "Redhead hair": [
+              0.0,
+              0.0,
+              3.996249676
+            ],
+            "Redhead | Head": [
+              0.0,
+              0.0,
+              3.930999756
+            ],
+            "Redhead | Left Arm": [
+              -1.305000067,
+              0.0,
+              2.625999928
+            ],
+            "Redhead | Left Leg": [
+              -0.435000002,
+              0.0,
+              0.885999918
+            ],
+            "Redhead | Right Arm": [
+              1.305000067,
+              0.0,
+              2.625999928
+            ],
+            "Redhead | Right Leg": [
+              0.435000002,
+              0.0,
+              0.885999918
+            ],
+            "Redhead | Torso": [
+              0.0,
+              0.0,
+              2.625999928
+            ],
+            "root": [
+              0.0,
+              0.0,
+              2.625999928
+            ]
+          },
+          "neighborA": {
+            "neighborA Head": [
+              34.5,
+              0.0,
+              3.575999737
+            ],
+            "neighborA Left Arm": [
+              33.61000061,
+              0.0,
+              3.130999804
+            ],
+            "neighborA Left Leg": [
+              34.055000305,
+              0.0,
+              1.795999885
+            ],
+            "neighborA Right Arm": [
+              35.38999939,
+              0.0,
+              3.130999804
+            ],
+            "neighborA Right Leg": [
+              34.944999695,
+              0.0,
+              1.795999885
+            ],
+            "neighborA Torso": [
+              34.5,
+              0.0,
+              2.68599987
+            ],
+            "neighborA distinct neat swept bangs 0": [
+              34.117298126,
+              -0.34709999,
+              4.31469965
+            ],
+            "neighborA distinct neat swept bangs 1": [
+              34.304199219,
+              -0.34709999,
+              4.35474968
+            ],
+            "neighborA distinct neat swept bangs 2": [
+              34.491100311,
+              -0.34709999,
+              4.394799709
+            ],
+            "neighborA distinct neat swept bangs 3": [
+              34.678001404,
+              -0.34709999,
+              4.434849739
+            ],
+            "neighborA distinct neat swept bangs 4": [
+              34.864898682,
+              -0.34709999,
+              4.474899769
+            ],
+            "neighborA stable swept scalp": [
+              34.5,
+              0.142399997,
+              4.368099689
+            ],
+            "neighborA | Head": [
+              34.5,
+              0.0,
+              4.020999908
+            ],
+            "neighborA | Left Arm": [
+              33.165000916,
+              0.0,
+              2.68599987
+            ],
+            "neighborA | Left Leg": [
+              34.055000305,
+              0.0,
+              0.905999899
+            ],
+            "neighborA | Right Arm": [
+              35.834999084,
+              0.0,
+              2.68599987
+            ],
+            "neighborA | Right Leg": [
+              34.944999695,
+              0.0,
+              0.905999899
+            ],
+            "neighborA | Torso": [
+              34.5,
+              0.0,
+              2.68599987
+            ],
+            "root": [
+              34.5,
+              0.0,
+              2.68599987
+            ]
+          },
+          "neighborB": {
+            "neighborB Head": [
+              41.400001526,
+              0.0,
+              3.575999737
+            ],
+            "neighborB Left Arm": [
+              40.510002136,
+              0.0,
+              3.130999804
+            ],
+            "neighborB Left Leg": [
+              40.955001831,
+              0.0,
+              1.795999885
+            ],
+            "neighborB Right Arm": [
+              42.290000916,
+              0.0,
+              3.130999804
+            ],
+            "neighborB Right Leg": [
+              41.845001221,
+              0.0,
+              1.795999885
+            ],
+            "neighborB Torso": [
+              41.400001526,
+              0.0,
+              2.68599987
+            ],
+            "neighborB distinct neat swept bangs 0": [
+              41.017299652,
+              -0.34709999,
+              4.31469965
+            ],
+            "neighborB distinct neat swept bangs 1": [
+              41.204200745,
+              -0.34709999,
+              4.35474968
+            ],
+            "neighborB distinct neat swept bangs 2": [
+              41.391101837,
+              -0.34709999,
+              4.394799709
+            ],
+            "neighborB distinct neat swept bangs 3": [
+              41.57800293,
+              -0.34709999,
+              4.434849739
+            ],
+            "neighborB distinct neat swept bangs 4": [
+              41.764900208,
+              -0.34709999,
+              4.474899769
+            ],
+            "neighborB stable swept scalp": [
+              41.400001526,
+              0.142399997,
+              4.368099689
+            ],
+            "neighborB | Head": [
+              41.400001526,
+              0.0,
+              4.020999908
+            ],
+            "neighborB | Left Arm": [
+              40.065002441,
+              0.0,
+              2.68599987
+            ],
+            "neighborB | Left Leg": [
+              40.955001831,
+              0.0,
+              0.905999899
+            ],
+            "neighborB | Right Arm": [
+              42.73500061,
+              0.0,
+              2.68599987
+            ],
+            "neighborB | Right Leg": [
+              41.845001221,
+              0.0,
+              0.905999899
+            ],
+            "neighborB | Torso": [
+              41.400001526,
+              0.0,
+              2.68599987
+            ],
+            "root": [
+              41.400001526,
+              0.0,
+              2.68599987
+            ]
+          },
+          "neighborC": {
+            "neighborC Head": [
+              48.299999237,
+              0.0,
+              3.575999737
+            ],
+            "neighborC Left Arm": [
+              47.409999847,
+              0.0,
+              3.130999804
+            ],
+            "neighborC Left Leg": [
+              47.854999542,
+              0.0,
+              1.795999885
+            ],
+            "neighborC Right Arm": [
+              49.189998627,
+              0.0,
+              3.130999804
+            ],
+            "neighborC Right Leg": [
+              48.744998932,
+              0.0,
+              1.795999885
+            ],
+            "neighborC Torso": [
+              48.299999237,
+              0.0,
+              2.68599987
+            ],
+            "neighborC distinct neat swept bangs 0": [
+              47.917297363,
+              -0.34709999,
+              4.31469965
+            ],
+            "neighborC distinct neat swept bangs 1": [
+              48.104198456,
+              -0.34709999,
+              4.35474968
+            ],
+            "neighborC distinct neat swept bangs 2": [
+              48.291099548,
+              -0.34709999,
+              4.394799709
+            ],
+            "neighborC distinct neat swept bangs 3": [
+              48.478000641,
+              -0.34709999,
+              4.434849739
+            ],
+            "neighborC distinct neat swept bangs 4": [
+              48.664897919,
+              -0.34709999,
+              4.474899769
+            ],
+            "neighborC stable swept scalp": [
+              48.299999237,
+              0.142399997,
+              4.368099689
+            ],
+            "neighborC | Head": [
+              48.299999237,
+              0.0,
+              4.020999908
+            ],
+            "neighborC | Left Arm": [
+              46.965000153,
+              0.0,
+              2.68599987
+            ],
+            "neighborC | Left Leg": [
+              47.854999542,
+              0.0,
+              0.905999899
+            ],
+            "neighborC | Right Arm": [
+              49.634998322,
+              0.0,
+              2.68599987
+            ],
+            "neighborC | Right Leg": [
+              48.744998932,
+              0.0,
+              0.905999899
+            ],
+            "neighborC | Torso": [
+              48.299999237,
+              0.0,
+              2.68599987
+            ],
+            "root": [
+              48.299999237,
+              0.0,
+              2.68599987
+            ]
+          },
+          "stranger": {
+            "root": [
+              27.600000381,
+              0.0,
+              2.68599987
+            ],
+            "stranger Head": [
+              27.600000381,
+              0.0,
+              3.575999737
+            ],
+            "stranger Left Arm": [
+              26.710000992,
+              0.0,
+              3.130999804
+            ],
+            "stranger Left Leg": [
+              27.155000687,
+              0.0,
+              1.795999885
+            ],
+            "stranger Right Arm": [
+              28.489999771,
+              0.0,
+              3.130999804
+            ],
+            "stranger Right Leg": [
+              28.045000076,
+              0.0,
+              1.795999885
+            ],
+            "stranger Torso": [
+              27.600000381,
+              0.0,
+              2.68599987
+            ],
+            "stranger distinct neat swept bangs 0": [
+              27.217300415,
+              -0.34709999,
+              4.31469965
+            ],
+            "stranger distinct neat swept bangs 1": [
+              27.4041996,
+              -0.34709999,
+              4.35474968
+            ],
+            "stranger distinct neat swept bangs 2": [
+              27.591100693,
+              -0.34709999,
+              4.394799709
+            ],
+            "stranger distinct neat swept bangs 3": [
+              27.777999878,
+              -0.34709999,
+              4.434849739
+            ],
+            "stranger distinct neat swept bangs 4": [
+              27.96490097,
+              -0.34709999,
+              4.474899769
+            ],
+            "stranger stable swept scalp": [
+              27.600000381,
+              0.142399997,
+              4.368099689
+            ],
+            "stranger | Head": [
+              27.600000381,
+              0.0,
+              4.020999908
+            ],
+            "stranger | Left Arm": [
+              26.265001297,
+              0.0,
+              2.68599987
+            ],
+            "stranger | Left Leg": [
+              27.155000687,
+              0.0,
+              0.905999899
+            ],
+            "stranger | Right Arm": [
+              28.934999466,
+              0.0,
+              2.68599987
+            ],
+            "stranger | Right Leg": [
+              28.045000076,
+              0.0,
+              0.905999899
+            ],
+            "stranger | Torso": [
+              27.600000381,
+              0.0,
+              2.68599987
+            ]
+          }
+        },
+        "cameras": "61864d946e98515d59d18f296bff4beb26220f2d7f03ea6fbf79b80e48b52f1c",
+        "cast": {
+          "Brother": "dfa481b0d8d334f1b8516fe7f3e798b167340157765fcd35b3615291c0b85690",
+          "DadTank": "086dd7f766a7ba5a5a012908f14af01e0c6f5d4909816d657059b94ed323fa6a",
+          "Grandma": "7d4ce46977462de2e8166e608c8caf7ef7263435e4578bbfb21088d313255d6c",
+          "Mom": "b95b5cff7f76a1b574daa64f656edffc7bd759061d99524775558c462e009701",
+          "Redhead": "56f9c7e77dfed61940d54fd9bc34032f3de3ecb634ce429b3fd9d8b341e04398",
+          "neighborA": "00caac3e5b457577ca0b336646c54426889903d08d080d8863b3ddeacc4f3652",
+          "neighborB": "e3e61b00b329e234c354cf592549805cab7eb5cc11b7537c5b366897cfa527da",
+          "neighborC": "ecf9b434f583bb964947fe855dbc4e51d8b14609b4981fd64621ce0828346687",
+          "stranger": "46d87513e4cabce2c3757d5d01aee91f93b55e73948a2bb21b1347c71831e22d"
+        },
+        "prop_motion": {}
+      }
+    }
+  },
+  "inventory_sha256": "0e8e022526efa96c51645df51dfbe15213a1e32b5112f934dcacb7e72c7eb86f",
+  "limits": "Evidence only. Candidate BVH intersections and point probes do not establish artistic/physical/semantic PASS.",
+  "method": "actual-loaded-blender-style-v1",
+  "native_sha256": "85f00de9b02496c76801bff79050f039f3de7d4d9ffffd51454f9b7fbf2d224d",
+  "prop_anchors": {},
+  "resolution": [
+    1080,
+    1920
+  ],
+  "roles": {
+    "Brother": [
+      {
+        "native_joint": true,
+        "object": "Brother Head",
+        "part_id": "Brother Head",
+        "rest_id": "7eb21d5da1b8df4e6f76d72a127c4307bdc4d57bdf1e932ae53f536abbecc575"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother Left Arm",
+        "part_id": "Brother Left Arm",
+        "rest_id": "b836e91a727f76d24dc9ee2872e978956e0e785df94d6b3e849b2081eea2be27"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother Left Leg",
+        "part_id": "Brother Left Leg",
+        "rest_id": "6a9ac3c1ac84e315fb94f0bd73c8f6a0ba91935892b1e40914ae5e49a12d5ca9"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother Right Arm",
+        "part_id": "Brother Right Arm",
+        "rest_id": "03f4371dabc3eb838cbc2dd871823758c114730eb1a632c90f0cd1fb308fc916"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother Right Leg",
+        "part_id": "Brother Right Leg",
+        "rest_id": "7fc22cfafd5cdccdc93143146d9d27c0e8aa653c149c9ddfbd9b9113763c3eb3"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother Torso",
+        "part_id": "Brother Torso",
+        "rest_id": "22b2f8eda6b219a95e4a5e9f44b473e5f7574de623907fa84fa20e1f04d65d0e"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 0",
+        "part_id": "Brother fixed brushed curl 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 1",
+        "part_id": "Brother fixed brushed curl 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 2",
+        "part_id": "Brother fixed brushed curl 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 3",
+        "part_id": "Brother fixed brushed curl 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 4",
+        "part_id": "Brother fixed brushed curl 4"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 5",
+        "part_id": "Brother fixed brushed curl 5"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 6",
+        "part_id": "Brother fixed brushed curl 6"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Brother fixed brushed curl 7",
+        "part_id": "Brother fixed brushed curl 7"
+      },
+      {
+        "object": "Brother | Hair accessory anchor",
+        "part_id": "Brother | Hair accessory anchor"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Brother | Head",
+        "part_id": "Brother | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Brother | Left Arm",
+        "part_id": "Brother | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Brother | Left Leg",
+        "part_id": "Brother | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Brother | Right Arm",
+        "part_id": "Brother | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Brother | Right Leg",
+        "part_id": "Brother | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Brother | Torso",
+        "part_id": "Brother | Torso"
+      },
+      {
+        "object": "Brother | one close cut hair asset",
+        "part_id": "Brother | one close cut hair asset"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe",
+          "1": "wardrobe",
+          "2": "wardrobe"
+        },
+        "object": "Brother | tight swept crop",
+        "part_id": "Brother | tight swept crop"
+      },
+      {
+        "object": "Face.002",
+        "part_id": "Face.002"
+      },
+      {
+        "native_joint": true,
+        "object": "Brother",
+        "part_id": "root",
+        "rest_id": "41ff8cf5303412e2883f3ba6447c0c66b3e75ae8c188658d0539268c816e45e3"
+      }
+    ],
+    "DadTank": [
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Left Arm | sculpt",
+        "part_id": "Left Arm | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Left Hand | sculpt",
+        "part_id": "Left Hand | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Left Leg | sculpt",
+        "part_id": "Left Leg | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Pal Hair | 63690008",
+        "part_id": "Pal Hair | 63690008"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "R6 | Head",
+        "part_id": "R6 | Head"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Right Arm | sculpt",
+        "part_id": "Right Arm | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "skin"
+        },
+        "object": "Right Hand | sculpt",
+        "part_id": "Right Hand | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Right Leg | sculpt",
+        "part_id": "Right Leg | sculpt"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Torso | sculpt",
+        "part_id": "Torso | sculpt"
+      },
+      {
+        "object": "DAD | R6",
+        "part_id": "root"
+      },
+      {
+        "object": "Dad canonical scale-to-scene convention",
+        "part_id": "scene_units"
+      }
+    ],
+    "Grandma": [
+      {
+        "native_joint": true,
+        "object": "Grandma Head",
+        "part_id": "Grandma Head",
+        "rest_id": "15d979b5deacef886d538b6b147f7356d4e1347eb1705c65d9ad5e0054648ab8"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma Left Arm",
+        "part_id": "Grandma Left Arm",
+        "rest_id": "42fe78e88ece74807169a6b305da197581892a9968c3d742e23f20766648ea33"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma Left Leg",
+        "part_id": "Grandma Left Leg",
+        "rest_id": "f55fd0ab48de59fd19e4ab526b094dd3a80f80bf0854d3726d90d85809b1dd21"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma Right Arm",
+        "part_id": "Grandma Right Arm",
+        "rest_id": "87aa672f76b0b7b119b4f0616b2dcf556cf786e3a7c01365a82947fb76715a61"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma Right Leg",
+        "part_id": "Grandma Right Leg",
+        "rest_id": "2ca8342c5944a5578a888c4ea096e82f76dd1009e4d852c06d93b1294dcb7bb7"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma Torso",
+        "part_id": "Grandma Torso",
+        "rest_id": "f021fa648e0de0cd6e059409671135bfd1f0fceca523680d30aaec2f5de0823a"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandma approved-staging frame -1",
+        "part_id": "Grandma approved-staging frame -1"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandma approved-staging frame 1",
+        "part_id": "Grandma approved-staging frame 1"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandma bridge black trim",
+        "part_id": "Grandma bridge black trim"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 0",
+        "part_id": "Grandma immutable rolled curl 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 1",
+        "part_id": "Grandma immutable rolled curl 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 10",
+        "part_id": "Grandma immutable rolled curl 10"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 11",
+        "part_id": "Grandma immutable rolled curl 11"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 12",
+        "part_id": "Grandma immutable rolled curl 12"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 13",
+        "part_id": "Grandma immutable rolled curl 13"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 2",
+        "part_id": "Grandma immutable rolled curl 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 3",
+        "part_id": "Grandma immutable rolled curl 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 4",
+        "part_id": "Grandma immutable rolled curl 4"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 5",
+        "part_id": "Grandma immutable rolled curl 5"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 6",
+        "part_id": "Grandma immutable rolled curl 6"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 7",
+        "part_id": "Grandma immutable rolled curl 7"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 8",
+        "part_id": "Grandma immutable rolled curl 8"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma immutable rolled curl 9",
+        "part_id": "Grandma immutable rolled curl 9"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandma silver back cap",
+        "part_id": "Grandma silver back cap"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Grandma | Head",
+        "part_id": "Grandma | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandma | Left Arm",
+        "part_id": "Grandma | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandma | Left Leg",
+        "part_id": "Grandma | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandma | Right Arm",
+        "part_id": "Grandma | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandma | Right Leg",
+        "part_id": "Grandma | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandma | Torso",
+        "part_id": "Grandma | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandma",
+        "part_id": "root",
+        "rest_id": "9d587043e6a23f2aa50ddbe9b66a4397819b7337acc5b54e7a1071bd8c71a8b3"
+      }
+    ],
+    "Mom": [
+      {
+        "object": "Face.001",
+        "part_id": "Face.001"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Link.006",
+        "part_id": "Link.006"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Link.007",
+        "part_id": "Link.007"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Link.008",
+        "part_id": "Link.008"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Head",
+        "part_id": "Mom Head",
+        "rest_id": "93ebb99e015b330d49ebdaa8a8b53105da3d75fcd355d77be7191323fbb70b1b"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Left Arm",
+        "part_id": "Mom Left Arm",
+        "rest_id": "4d57070078297290fcc28c33a4c233a8b5b9b5b7cdcfd2315dc314d4fa06e0ba"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Left Leg",
+        "part_id": "Mom Left Leg",
+        "rest_id": "12f30a6b7c82534596c556b5e66dcee1a83020363fac579e6da1b7d909bef384"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Right Arm",
+        "part_id": "Mom Right Arm",
+        "rest_id": "15b485eb4109f4d12660b4a52bad8f8ae65fd362a5aabec00cac3f0163f341f7"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Right Leg",
+        "part_id": "Mom Right Leg",
+        "rest_id": "f7612dcc5deb472121cc5a306e872e641949431bd34bf6601e2ffb32c6eb3b0a"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Torso",
+        "part_id": "Mom Torso",
+        "rest_id": "dd0540c69cca061b4f8e41a2367ea69927a74f47dc0b0112229c7ee1975d18a2"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom blue sunglasses solid lens",
+        "part_id": "Mom blue sunglasses solid lens"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom blue sunglasses solid lens.001",
+        "part_id": "Mom blue sunglasses solid lens.001"
+      },
+      {
+        "material_roles": {
+          "0": "hair",
+          "1": "hair",
+          "2": "hair",
+          "3": "hair",
+          "4": "hair",
+          "5": "hair",
+          "6": "hair",
+          "7": "hair"
+        },
+        "object": "Mom hair / crown",
+        "part_id": "Mom hair / crown"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:0",
+        "part_id": "Mom hair / face lock -1:0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:1",
+        "part_id": "Mom hair / face lock -1:1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:2",
+        "part_id": "Mom hair / face lock -1:2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:0",
+        "part_id": "Mom hair / face lock 1:0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:1",
+        "part_id": "Mom hair / face lock 1:1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:2",
+        "part_id": "Mom hair / face lock 1:2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 0",
+        "part_id": "Mom hair / fringe 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 1",
+        "part_id": "Mom hair / fringe 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 2",
+        "part_id": "Mom hair / fringe 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 3",
+        "part_id": "Mom hair / fringe 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 4",
+        "part_id": "Mom hair / fringe 4"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 5",
+        "part_id": "Mom hair / fringe 5"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 6",
+        "part_id": "Mom hair / fringe 6"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 7",
+        "part_id": "Mom hair / fringe 7"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 8",
+        "part_id": "Mom hair / fringe 8"
+      },
+      {
+        "material_roles": {
+          "0": "hair",
+          "1": "hair",
+          "2": "hair",
+          "3": "hair",
+          "4": "hair",
+          "5": "hair",
+          "6": "hair",
+          "7": "hair"
+        },
+        "object": "Mom hair / straight curtain",
+        "part_id": "Mom hair / straight curtain"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom optical rims",
+        "part_id": "Mom optical rims"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom optical rims.001",
+        "part_id": "Mom optical rims.001"
+      },
+      {
+        "object": "Mom | Hair accessory anchor",
+        "part_id": "Mom | Hair accessory anchor"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Mom | Head",
+        "part_id": "Mom | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Left Arm",
+        "part_id": "Mom | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Left Leg",
+        "part_id": "Mom | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Right Arm",
+        "part_id": "Mom | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Right Leg",
+        "part_id": "Mom | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Torso",
+        "part_id": "Mom | Torso"
+      },
+      {
+        "object": "Mom | blue sunglasses plot variation",
+        "part_id": "Mom | blue sunglasses plot variation"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom",
+        "part_id": "root",
+        "rest_id": "e5866b9b994ff89d0df37308dece9606ed50195578a655d3904efff0e0ddfd24"
+      }
+    ],
+    "Redhead": [
+      {
+        "object": "Face.004",
+        "part_id": "Face.004"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Head",
+        "part_id": "Redhead Head",
+        "rest_id": "bcf68d5f36b62e434896f379ec52540ab4ba1b5d886cd36c6b7716d4dabcc67c"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Arm",
+        "part_id": "Redhead Left Arm",
+        "rest_id": "22257d249ad1b5107703d727039a3a656f7e9e099cfd62601e603961a733b1a9"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Leg",
+        "part_id": "Redhead Left Leg",
+        "rest_id": "3a2f6ce148e5b30268e9061b778fec88444716d6f2532738b1f876573ad61f44"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Arm",
+        "part_id": "Redhead Right Arm",
+        "rest_id": "9e128431f6435697323b0bcf37f5df1706f0839a111f95d243d7d18f6e153d2f"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Leg",
+        "part_id": "Redhead Right Leg",
+        "rest_id": "ae7b4b8c1bd57267a801f0b5aefc93f126fd530b14a97a83c26705818f0875dd"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Torso",
+        "part_id": "Redhead Torso",
+        "rest_id": "e1d3821d474eeb279b6c05f1e87b43a9a16e21b8ef300ae94021eaebe3997a12"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Redhead hair",
+        "part_id": "Redhead hair"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Redhead | Head",
+        "part_id": "Redhead | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Arm",
+        "part_id": "Redhead | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Leg",
+        "part_id": "Redhead | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Arm",
+        "part_id": "Redhead | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Leg",
+        "part_id": "Redhead | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Torso",
+        "part_id": "Redhead | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead",
+        "part_id": "root",
+        "rest_id": "edd480c9ea76efc0c769c4dc11bf208f2c149b1b715d5ab8cff296656fe3f8db"
+      }
+    ],
+    "neighborA": [
+      {
+        "native_joint": true,
+        "object": "neighborA Head",
+        "part_id": "neighborA Head",
+        "rest_id": "f510d52dc04069fb7e22546c5e14078d1df125138226eb5e8aebc8ccc0b83bf2"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA Left Arm",
+        "part_id": "neighborA Left Arm",
+        "rest_id": "36d62f19a733534dccf474eceedfb5fcacfac847d09d021d40ff892d35875783"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA Left Leg",
+        "part_id": "neighborA Left Leg",
+        "rest_id": "86268f7fed429eb929beb2e58ecb8f6e5bd83871cc2b1654469ed52879cfa4b5"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA Right Arm",
+        "part_id": "neighborA Right Arm",
+        "rest_id": "2de66646574a5965e27aa8d76587e3962e2a103015f801a0fbf3beb8cf77078d"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA Right Leg",
+        "part_id": "neighborA Right Leg",
+        "rest_id": "1f86ec2ffe09e23cf4daf8a29d6993e45cff37e433c545d48cbe1ad767704e0e"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA Torso",
+        "part_id": "neighborA Torso",
+        "rest_id": "4195de90a90cc289532bc81999c0bda84988a676e9c0b430c8c820a08d6d72ce"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborA distinct neat swept bangs 0",
+        "part_id": "neighborA distinct neat swept bangs 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborA distinct neat swept bangs 1",
+        "part_id": "neighborA distinct neat swept bangs 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborA distinct neat swept bangs 2",
+        "part_id": "neighborA distinct neat swept bangs 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborA distinct neat swept bangs 3",
+        "part_id": "neighborA distinct neat swept bangs 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborA distinct neat swept bangs 4",
+        "part_id": "neighborA distinct neat swept bangs 4"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA stable swept scalp",
+        "part_id": "neighborA stable swept scalp"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "neighborA | Head",
+        "part_id": "neighborA | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA | Left Arm",
+        "part_id": "neighborA | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA | Left Leg",
+        "part_id": "neighborA | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA | Right Arm",
+        "part_id": "neighborA | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA | Right Leg",
+        "part_id": "neighborA | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborA | Torso",
+        "part_id": "neighborA | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborA",
+        "part_id": "root",
+        "rest_id": "cb74a043364f2ac943e557d55238a15bf5e4603d06d826a1c63b0203552abfef"
+      }
+    ],
+    "neighborB": [
+      {
+        "native_joint": true,
+        "object": "neighborB Head",
+        "part_id": "neighborB Head",
+        "rest_id": "02056bda39d6a7f7c0710fedaabe5dacf02c291e9931ddaffe8fd374ee3b75b1"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB Left Arm",
+        "part_id": "neighborB Left Arm",
+        "rest_id": "80d5dba7bd4ffeea746e46166e3c98bc1a0ded7b0be36b773b49a254472b8b73"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB Left Leg",
+        "part_id": "neighborB Left Leg",
+        "rest_id": "39376d5ffb27286ad390227202973642e835ff8d7384ac9050c1f84740b3c428"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB Right Arm",
+        "part_id": "neighborB Right Arm",
+        "rest_id": "50c3bb2ba8d2b9e3e6b1d64e43f9b82ed540982586315d4de2cd4399cada7b15"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB Right Leg",
+        "part_id": "neighborB Right Leg",
+        "rest_id": "f757364f6280e60e5c97ddd00229074010fdf0b84daf294d39c6bd2907109a8f"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB Torso",
+        "part_id": "neighborB Torso",
+        "rest_id": "be202bb8de3b4a793b2740e6d2d3681ca534dfabb88f94d51323fdf92351f6ee"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborB distinct neat swept bangs 0",
+        "part_id": "neighborB distinct neat swept bangs 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborB distinct neat swept bangs 1",
+        "part_id": "neighborB distinct neat swept bangs 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborB distinct neat swept bangs 2",
+        "part_id": "neighborB distinct neat swept bangs 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborB distinct neat swept bangs 3",
+        "part_id": "neighborB distinct neat swept bangs 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborB distinct neat swept bangs 4",
+        "part_id": "neighborB distinct neat swept bangs 4"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB stable swept scalp",
+        "part_id": "neighborB stable swept scalp"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "neighborB | Head",
+        "part_id": "neighborB | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB | Left Arm",
+        "part_id": "neighborB | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB | Left Leg",
+        "part_id": "neighborB | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB | Right Arm",
+        "part_id": "neighborB | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB | Right Leg",
+        "part_id": "neighborB | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborB | Torso",
+        "part_id": "neighborB | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborB",
+        "part_id": "root",
+        "rest_id": "dd4387409e21a807cf3ca4c5a7bc90a9d281dea3fe34c3e4e585d766d836f9a7"
+      }
+    ],
+    "neighborC": [
+      {
+        "native_joint": true,
+        "object": "neighborC Head",
+        "part_id": "neighborC Head",
+        "rest_id": "e72fe74928b7a441d1eccc0a9825d107ddc6d6120ebe22a5b7c3eb299543318d"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC Left Arm",
+        "part_id": "neighborC Left Arm",
+        "rest_id": "10965b2f23d72ff0ffc42b8740202a14b56fbab625f7c8345b6da627e0865fe0"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC Left Leg",
+        "part_id": "neighborC Left Leg",
+        "rest_id": "87837d791d9feaa90519f5fa9bea9cbbcc5eb4c92f74eb163ad0400aacbb9120"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC Right Arm",
+        "part_id": "neighborC Right Arm",
+        "rest_id": "15c317ce510113da61588e01d775ff743cf3c74b267f21b0d73bf77f0f567d4d"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC Right Leg",
+        "part_id": "neighborC Right Leg",
+        "rest_id": "e25f21653494d929755d46ac718cf59d4bb63a7c28f3eead9ddd1334abc2b4fa"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC Torso",
+        "part_id": "neighborC Torso",
+        "rest_id": "5de49d5a227348c0e0442f2fa641d5635b6c316674bdf2e47ce61f530a75949f"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborC distinct neat swept bangs 0",
+        "part_id": "neighborC distinct neat swept bangs 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborC distinct neat swept bangs 1",
+        "part_id": "neighborC distinct neat swept bangs 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborC distinct neat swept bangs 2",
+        "part_id": "neighborC distinct neat swept bangs 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborC distinct neat swept bangs 3",
+        "part_id": "neighborC distinct neat swept bangs 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "neighborC distinct neat swept bangs 4",
+        "part_id": "neighborC distinct neat swept bangs 4"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC stable swept scalp",
+        "part_id": "neighborC stable swept scalp"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "neighborC | Head",
+        "part_id": "neighborC | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC | Left Arm",
+        "part_id": "neighborC | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC | Left Leg",
+        "part_id": "neighborC | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC | Right Arm",
+        "part_id": "neighborC | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC | Right Leg",
+        "part_id": "neighborC | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "neighborC | Torso",
+        "part_id": "neighborC | Torso"
+      },
+      {
+        "native_joint": true,
+        "object": "neighborC",
+        "part_id": "root",
+        "rest_id": "2e8fb7c4ad576e6bd264a22c485b26c3c7b1b9129dfc5f95b77de486c2da461b"
+      }
+    ],
+    "stranger": [
+      {
+        "native_joint": true,
+        "object": "stranger",
+        "part_id": "root",
+        "rest_id": "6b32304b4fc80a1d2b180be8bcda450de58bb519bacc69b9b0febdc1afde2ad4"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Head",
+        "part_id": "stranger Head",
+        "rest_id": "f8912cf8871c44f025cf6efe1bfc3f8ebe789ac69fae1c5de07bd9fa1333f518"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Left Arm",
+        "part_id": "stranger Left Arm",
+        "rest_id": "20cbf2d4dcac3749623807d132ad831b74b8ce1712ff7965be29a8b260efd47d"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Left Leg",
+        "part_id": "stranger Left Leg",
+        "rest_id": "d750837e126769c7d6857627280dc39cea2dcd5d415ad63a628d90cf4d5de90a"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Right Arm",
+        "part_id": "stranger Right Arm",
+        "rest_id": "f9217300471c9a54a23324c642b9015a7636b043f0748cf29d35712ce1f2b1e3"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Right Leg",
+        "part_id": "stranger Right Leg",
+        "rest_id": "cd5dfdd44efa9eee51c44311132ea0ac5731ea431e03444e2a3968b99c310cfb"
+      },
+      {
+        "native_joint": true,
+        "object": "stranger Torso",
+        "part_id": "stranger Torso",
+        "rest_id": "d5eb9773c041e6fbcfc77e9350a372820a0c5dead5627bf82d580584f5b05fe4"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "stranger distinct neat swept bangs 0",
+        "part_id": "stranger distinct neat swept bangs 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "stranger distinct neat swept bangs 1",
+        "part_id": "stranger distinct neat swept bangs 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "stranger distinct neat swept bangs 2",
+        "part_id": "stranger distinct neat swept bangs 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "stranger distinct neat swept bangs 3",
+        "part_id": "stranger distinct neat swept bangs 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "stranger distinct neat swept bangs 4",
+        "part_id": "stranger distinct neat swept bangs 4"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger stable swept scalp",
+        "part_id": "stranger stable swept scalp"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "stranger | Head",
+        "part_id": "stranger | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger | Left Arm",
+        "part_id": "stranger | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger | Left Leg",
+        "part_id": "stranger | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger | Right Arm",
+        "part_id": "stranger | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger | Right Leg",
+        "part_id": "stranger | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "stranger | Torso",
+        "part_id": "stranger | Torso"
+      }
+    ]
+  },
+  "schema": 1
+}

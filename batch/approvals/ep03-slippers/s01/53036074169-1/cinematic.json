@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "scene": "s01",
+  "segments": [
+    {
+      "range": [
+        0,
+        16
+      ],
+      "source_ordinals": [
+        0,
+        32
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Tighter actual high three-quarter establishing family wraps recognizable real parcels. Three source roles clear, phone-readable, original visible rear-window grounding.",
+      "location_id": "family lounge",
+      "reason": "scene_start",
+      "reason_detail": "Tighter actual high three-quarter establishing family wraps recognizable real parcels. Three source roles clear, phone-readable, original visible rear-window grounding.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.011219,
+        "max_turn_degrees": 0.050012,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0097443 and turn 0.0000105 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "table front / actors / lounge decorated background",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Midnight lounge rug",
+        "North room continuous plaster pier upper",
+        "Rear window selfbuilt distant property privacy wall"
+      ]
+    },
+    {
+      "range": [
+        17,
+        36
+      ],
+      "source_ordinals": [
+        34,
+        72
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Date selection reveals the daily repetition rule and 25th date.",
+      "location_id": "family lounge",
+      "reason": "reveal",
+      "reason_detail": "Date selection reveals the daily repetition rule and 25th date.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.006859,
+        "max_turn_degrees": 0.057488,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0057807 and turn 0.0068070 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "calendar printed date surface and supporting authored room",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Left lounge wall low",
+        "Left lounge wall upper"
+      ]
+    },
+    {
+      "range": [
+        37,
+        61
+      ],
+      "source_ordinals": [
+        74,
+        122
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Actual red parcel, substantial source gold ribbon and new original festive roll all in frame with genuine smiling narrator and true hand action.",
+      "location_id": "family lounge",
+      "reason": "action_follow",
+      "reason_detail": "Actual red parcel, substantial source gold ribbon and new original festive roll all in frame with genuine smiling narrator and true hand action.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.004686,
+        "max_turn_degrees": 0.050014,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0038056 and turn 0.0000124 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "foreground genuine hollow patterned roll and red-gold wrap, narrator",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Cream patterned outer gift wrapping roll"
+      ]
+    },
+    {
+      "range": [
+        62,
+        101
+      ],
+      "source_ordinals": [
+        124,
+        202
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Source exchange from outsider to same older narrator; diagonal actual porch view keeps blue gift surface and receiver gaze/mouth readable, slight motivated tracking as giver exits.",
+      "location_id": "front porch",
+      "reason": "location_change",
+      "reason_detail": "Source exchange from outsider to same older narrator; diagonal actual porch view keeps blue gift surface and receiver gaze/mouth readable, slight motivated tracking as giver exits.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.224889,
+        "max_turn_degrees": 3.039979,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.2039899 and turn 2.7181630 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "near porch/door, middle two people and parcel, exterior authored context",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Front door wall boundary upper",
+        "Left lounge wall upper",
+        "Painted porch door jamb.001",
+        "Yard under family porch and neighbors"
+      ]
+    },
+    {
+      "range": [
+        102,
+        133
+      ],
+      "source_ordinals": [
+        204,
+        266
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Show same received blue gift inside family space, narrator raises it, Mom reaches and receives at126; source reaction follows custody and explains delayed opening.",
+      "location_id": "family lounge",
+      "reason": "spatial_reorientation",
+      "reason_detail": "Show same received blue gift inside family space, narrator raises it, Mom reaches and receives at126; source reaction follows custody and explains delayed opening.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.00368,
+        "max_turn_degrees": 0.065941,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0028913 and turn 0.0144914 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "held blue parcel, narrator, actual floor/room context",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Blue exchange recipient gift wrapped carton",
+        "Lounge ceiling"
+      ]
+    },
+    {
+      "range": [
+        134,
+        163
+      ],
+      "source_ordinals": [
+        268,
+        326
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Clear December 25 Unwrapping Day establishes delayed payoff; return to calendar is purposeful rule emphasis.",
+      "location_id": "family lounge",
+      "reason": "reveal",
+      "reason_detail": "Clear December 25 Unwrapping Day establishes delayed payoff; return to calendar is purposeful rule emphasis.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.007319,
+        "max_turn_degrees": 0.050011,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0061992 and turn 0.0000097 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "calendar text geometry and close authored paper/date context",
+      "view_reuse_reason": "Source explicitly returns to calendar after parcel receipt to emphasize December 25; not an arbitrary repeated preset.",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set.",
+      "actual_mid_art_hits_for_review": [
+        "Calendar December header",
+        "Calendar strong paper base"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1778 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "method": "actual_loaded_native_review",
+  "native_sha256": "edc918de067b82f25061cf5f72b9b2deb90e724b1969b86a060d58e7eee08325",
+  "snapshot_sha256": "4fe82e357d86348ebd0bc121e8930a248eb6c782c17e3c23d0888d3e83e24b18",
+  "producer": "a3-slippers",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "evidence": [
+    {
+      "path": "native.json",
+      "sha256": "4fe82e357d86348ebd0bc121e8930a248eb6c782c17e3c23d0888d3e83e24b18"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "c22bb65ed49ac146cadd7e26fd3afcad2b40e42b8b2c3fb8dfebefdc34ab063e"
+    },
+    {
+      "path": "active-all-story-physics.json",
+      "sha256": "58e216182c68ed3e69c1793d46e04d6982dc3daeef307a599e06c45955e62574"
+    },
+    {
+      "path": "physical-material-gate.json",
+      "sha256": "d9325d70b58e29d8a2c70af98c6ef1435981d7a90c4b0847acd0651d4ee7c5d5"
+    },
+    {
+      "path": "roll-support.json",
+      "sha256": "e58e2391e354e7685b904a1a4c42995ad4168a9c100c08fb560cd0cbb2c150cd"
+    },
+    {
+      "path": "custody-semantic.json",
+      "sha256": "1e30ebaad48e2c9c4b9af680a0dea71f6de79f79e2ef6a3c656ac208b87b8e07"
+    },
+    {
+      "path": "wrap-semantic.json",
+      "sha256": "8383838d051339e6732b65950b037e3b1fa4efd1f310f11a192a00c22fb1fc9f"
+    },
+    {
+      "path": "live-face.json",
+      "sha256": "8aa0473a0f28bafe4d92a7d42481e939c1d63a784548362cada981f2c6d0067f"
+    },
+    {
+      "path": "official-pair-visibility.json",
+      "sha256": "cc6e0f390db4c9147d606f5d9ae7dfa73eed7ec2c9e7d02589bd651c5d396a3e"
+    },
+    {
+      "path": "true-ground-support.json",
+      "sha256": "eafd12beef6df702a9334eb58268292ad2a6d4e47beeb9512eb9ee164f6af868"
+    },
+    {
+      "path": "neutral-live-face.json",
+      "sha256": "0d06a94a6c2a815a01e39dc54a18fc21665e2bfb482edd19bcb4a2b58ae1d5a5"
+    },
+    {
+      "path": "scope-visibility.json",
+      "sha256": "0a1cb96c99b07164dd5d4567d5bca9a4c839c1785e0b5417125b5c7d58131c5b"
+    },
+    {
+      "path": "actual-visual-rays.json",
+      "sha256": "78bced1e6e1c8a53944d8d924320da425fa80db0afa080c7537f6db15426acb0"
+    },
+    {
+      "path": "cinematic-pre-advertise.json",
+      "sha256": "6e96ffecde2a966f13a9db51093312c45c70f33a564129feba2030863958cb97"
+    },
+    {
+      "path": "s01-source-cinematic-strict.json",
+      "sha256": "e02f417d4b2ceac250005844eb6b762a8e585b8e21b0fcd7aac9e90f1f6a4da3"
+    },
+    {
+      "path": "shade-light-loaded.json",
+      "sha256": "15f6ddfbafff91f45d23552d439d659d8bd41158ff6b9daca50cfa2fcf1a0e89"
+    },
+    {
+      "path": "shade-light-source.json",
+      "sha256": "fc71b56eb487c58eccfb04dac5934e2ffe6e65115f80e037755d6fcd5f57982b"
+    },
+    {
+      "path": "calendar-motion-loaded.json",
+      "sha256": "54c8873ade4faba4ff936b6fbdddc2b92cedfadffab4539328b8a15353b406f0"
+    },
+    {
+      "path": "calendar-frozen-delta.json",
+      "sha256": "b21cae7d73aa649ff13911d07a029b9019f27be0ea770b7eee1a9f4e9a619ed1"
+    },
+    {
+      "path": "complete-source-causal-supplement.json",
+      "sha256": "e9007ffdb91dafb911ec30fd3a75dfe18dc88d786afa10ea04e634e6f7504104"
+    },
+    {
+      "path": "accepted-r27-basis.json",
+      "sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78"
+    },
+    {
+      "path": "phone-native-resolution-proof.json",
+      "sha256": "fd1d49b498a857beaa81d812e7c28bfc7305fba20450f17b4cbd2e7cc6bb5d1a"
+    },
+    {
+      "path": "preview-native-equivalence.json",
+      "sha256": "9721fb7f6b78eee1aa6ca17fa33d3b939aa1cd174643ff5dc3ae3dea4bfc1e6f"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        163
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. Current same-run true floor all164/270 roles; 240 presented role frames nearest true sole .008800\u2013.055471, individual maximum .0883. No visible support penetration; 30 source calendar-only behind-camera Redhead feet \u2212.0789 rug explicitly frozen offscreen and not hidden as false pass. Full motion pending."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. Actual 180 paired series/21381 events, same-run 108 active,12 arms true current independent local sample exact all pair counts and ordinals,10 physical true support/roll/mailbox,86 same attached components,72 hidden. Genuine source two handoffs owner63 etc exact posterior, all gift corners within frame; no actual uncontrolled visible body, prop, or architecture penetration. Source wrapping real gold bow anchor only changed in60 noncalendar ordinals, all other prop actual motion exact. One added narrow genuine Redhead hand-to-hinged-paper pair11 active exact source windows, other180 actual pair histories byte-structured same; current total181 groups/21392 events."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. All164 current native, no camera solid/near or unexpected material pair. Current actual all180 candidate dispositions, actual complete physical/visibility/contact payload exact prior except raw identities. Genuine new selfbuilt plaster window pier and far property boundary close former real gaps; all17 actual hook upper stock rays now hit truly visible real surfaces, no source-critical unexpected physical intersection."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. Current source-specific actual f0 all3 own head centers, actor fill .7258; f49 actual gift404/432, roll86/86, 6 gold meshes and genuine face5/6, f90 blue21/147, both real eyes/mouth receiver6/6. Official cinematic unchanged source minima2/1/1/2/1/1 now actual3/2/1/4/2/2, actual first hook17 no missing rays and live physical correction verified. No current phone raster approval."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. Current source exact authentic Redhead f37\u201361 grin34 and62\u2013101 smile1,9\u00d7164 true material source selectors, true independent current donor all54. Current f90 visible blue gift real surface and both actors own head rays, source actual custody, f49 both eyes/mouth first hits and current roll. Actual phone raster/wardrobe shading pending. Current genuine packed authentic mint wardrobe and original procedural floral ramp preserved; shade actual phone raster still pending."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Current actual R28 full164 phone-only provider fresh exact numeric verification. Prior genuine R27 actual all original source physical/camera/face/ground and optical fields unchanged, current only source calendar leaf/hand delta17\u201336. Fresh current R27 actual same-provider full164 physical/camera/source optics/donor content exactly equal (excluding raw transport IDs) to verified R26. Current all164 actor anchors/canonical cast/active camera identity exact prior actual, only original festive bow anchor changed60 art ordinals, source gift custody unchanged. Current active calendar cameras exact all30, source isolation actual no new window depths, original roll pattern and lights restored; independent local 3630 actual direct screen rays identical calendar. Authorized retakes proposed0/49/90 only. Current R26 actual fixed states exact prior R25 and only genuine background depth rays changed6 source-optical rows; actual strict corrected hook depth gate satisfies original policy. No current image or stage lock. Independent current all164 actual fixed anchors/cameras/roles/props and diagnostic equality; six actual existing light tracks energy/color only on0\u201316, 147 outside exact incl49/90/148. Actual 135 decorative orb hash changes across runtime known ordering nondeterminism; physical geometry/rays exact; no direct prior canonical face/UV equality for decorative raw assets claimed. No full raster/whole-motion lock. Current independent source20 pulse proof four real leaf swings 0\u219224\u00b0, all144 outside original current camera/cast/diag/prop and art same except no direct full raw order-sensitive ornament equality; new leaf truly parks outside. Actual 432\u00d7768/30 phone derivative only; no current pixel, actual whole motion or stage lock."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 27
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift gold ribbon top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 7
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 17
+        },
+        {
+          "actor": "Brother | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 2
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 41
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 11
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 42
+        },
+        {
+          "actor": "Brother | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 10
+        },
+        {
+          "actor": "Brother | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 8
+        },
+        {
+          "actor": "Calendar strong paper base",
+          "art": "Calendar December header",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under December calendar board coordinate, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cobalt porch door leaf",
+          "art": "Front door handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Lounge front door hinge, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cobalt porch door leaf",
+          "art": "Porch door lower inset",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Lounge front door hinge, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cream patterned outer gift wrapping roll",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact current true roll support actual gap0 and footprint on table throughout164; mathematical tangent 6 local BVH contact triangles, grounded independent physical rolling paper, no secondary carton overlap.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cream patterned outer gift wrapping roll",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Gift wrapping-paper roll, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Family hook table gift colored carton 0",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 0",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family hook table gift gold top ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family hook table gift gold vertical ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 0",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 0",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 1",
+          "art": "Family hook table gift gold top ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 1",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 2",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Family hook table wrapped gift 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 2",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Grandma | Left Arm",
+          "art": "Family hook table gift colored carton 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 13,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Grandma | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 117
+        },
+        {
+          "actor": "Grandma | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 62
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Cream patterned outer gift wrapping roll",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 21
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 3
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift colored carton 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 17,
+          "hidden_count": 108
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 59
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 39
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 100
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 19
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 5
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 8
+        },
+        {
+          "actor": "Grandma | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 82
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Cream patterned outer gift wrapping roll",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 30
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift colored carton 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 38
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 28
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 4
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 82
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 18
+        },
+        {
+          "actor": "Link.006",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Link.007",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Link.008",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 2",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 2",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 3",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen glass bauble 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 3",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 3",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 4",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 5",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 5",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Mailbox frame evergreen, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mesh",
+          "art": "CC0 original mailbox cap split from production mesh",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Own licensed physical mailbox housing and deliberately separate kinetic front hatch: current exact fixed joint cap geometry, part of same mailbox assembly.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mom blue sunglasses solid lens",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom blue sunglasses solid lens.001",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom optical rims",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom optical rims.001",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 16,
+          "hidden_count": 17
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 17,
+          "hidden_count": 61
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 14
+        },
+        {
+          "actor": "Mom | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift second gold ribbon",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift gold ribbon top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Narrator gift gold ribbon front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon bow wing -1",
+          "art": "Narrator gift knot",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon bow wing 1",
+          "art": "Narrator gift knot",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon front",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual source gift carton/attached ribbon base physically placed on real wrapping table support, direct f0 exact three gift footprint and near-zero gap, no actor penetrations.",
+          "active_count": 120,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon top",
+          "art": "Narrator gift second gold ribbon",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift softened red lid",
+          "art": "Narrator gift gold ribbon front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Narrator red wrapped gift, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 129,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Left Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 25,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 19,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 46,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 42,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 42,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 104
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 76
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift gold vertical ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Tree low gifts 0/bow crossing A",
+          "art": "Tree low gifts 0/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow knot",
+          "art": "Tree low gifts 0/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow knot",
+          "art": "Tree low gifts 0/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow loop 0",
+          "art": "Tree low gifts 0/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/vertical wrap B0",
+          "art": "Tree low gifts 0/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/vertical wrap B1",
+          "art": "Tree low gifts 0/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 0, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow crossing A",
+          "art": "Tree low gifts 1/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow knot",
+          "art": "Tree low gifts 1/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow knot",
+          "art": "Tree low gifts 1/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow loop 0",
+          "art": "Tree low gifts 1/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/vertical wrap B0",
+          "art": "Tree low gifts 1/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/vertical wrap B1",
+          "art": "Tree low gifts 1/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 1, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow crossing A",
+          "art": "Tree low gifts 2/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow knot",
+          "art": "Tree low gifts 2/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow knot",
+          "art": "Tree low gifts 2/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow loop 0",
+          "art": "Tree low gifts 2/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/vertical wrap B0",
+          "art": "Tree low gifts 2/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/vertical wrap B1",
+          "art": "Tree low gifts 2/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 2, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow crossing A",
+          "art": "Tree low gifts 3/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow knot",
+          "art": "Tree low gifts 3/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow knot",
+          "art": "Tree low gifts 3/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow loop 0",
+          "art": "Tree low gifts 3/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/vertical wrap B0",
+          "art": "Tree low gifts 3/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/vertical wrap B1",
+          "art": "Tree low gifts 3/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 3, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow crossing A",
+          "art": "Tree low gifts 4/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow knot",
+          "art": "Tree low gifts 4/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow knot",
+          "art": "Tree low gifts 4/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow loop 0",
+          "art": "Tree low gifts 4/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/vertical wrap B0",
+          "art": "Tree low gifts 4/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/vertical wrap B1",
+          "art": "Tree low gifts 4/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 4, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow crossing A",
+          "art": "Tree low gifts 5/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow knot",
+          "art": "Tree low gifts 5/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow knot",
+          "art": "Tree low gifts 5/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow loop 0",
+          "art": "Tree low gifts 5/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/vertical wrap B0",
+          "art": "Tree low gifts 5/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/vertical wrap B1",
+          "art": "Tree low gifts 5/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Exact deliberate same assembly own components under Tree low gifts 5, no independent body/location crossing; actual current full active series same expanded evaluated check.",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Right Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Right Leg",
+          "art": "World delivery neighbor A support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Right Leg",
+          "art": "World delivery neighbor B support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Right Leg",
+          "art": "World delivery neighbor B support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 33,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 33,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Current independently source-identified exact active character arm to own/reaching genuine gift outer carton/lid/tie only; actual source custody and table-contact evidence corroborates. No torso/leg/environment or unrelated prop interaction, first gift pass and later Mom ownership actual source-timed.",
+          "active_count": 33,
+          "hidden_count": 13
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 9
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 7
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 26
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 6
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "FALSE_POSITIVE",
+          "basis": "Fresh actual R28 complete current provider full pair history and source visibility identical to prior actual same-source. Fresh current R27 same-provider exact full candidate series, same source active/hidden flags and independent physics as actual R26. Actual same-provider every candidate in exact named pair has at least one render-hidden entity; not visible collision.",
+          "active_count": 0,
+          "hidden_count": 11
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Calendar actual hinged day-count paper leaf",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Current actual only new pair, exact native source hand reaches own actual hinged calendar thin paper at 11 true source pulse intervals, 18\u201326 triangle candidates, actual seven peak near-palm gap <=.015 and nine releases actual no overlap/gap >=.30. Independent current local direct dense real page visible138\u2013254 of450, same actual current physical contact series and true solid wall overlap zero. Genuine staged leaf parks out of all 144 other source views. No generic character or structure overlap allowance.",
+          "active_count": 11,
+          "hidden_count": 0
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "schema": 1,
+    "episode": "ep03-slippers",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "14d9dac2bc0b7842770353cd1ae9a164a814be26",
+    "run_id": 53036074169,
+    "run_attempt": 1,
+    "job_id": 164223938870,
+    "native_sha256": "edc918de067b82f25061cf5f72b9b2deb90e724b1969b86a060d58e7eee08325",
+    "snapshot_sha256": "4fe82e357d86348ebd0bc121e8930a248eb6c782c17e3c23d0888d3e83e24b18",
+    "preview_only": true,
+    "preview_resolution": [
+      432,
+      768
+    ],
+    "preview_production_trial_kind": "ep03_s01_phone_mute_motion_only",
+    "accepted_r27_source_basis_sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78",
+    "actual_same_run_source_equivalence_sha256": "9721fb7f6b78eee1aa6ca17fa33d3b939aa1cd174643ff5dc3ae3dea4bfc1e6f",
+    "actual_complete_source_164_optics_supplement_sha256": "e9007ffdb91dafb911ec30fd3a75dfe18dc88d786afa10ea04e634e6f7504104",
+    "actual_calendar_motion_loaded_sha256": "54c8873ade4faba4ff936b6fbdddc2b92cedfadffab4539328b8a15353b406f0",
+    "actual_calendar_original_frozen_delta_sha256": "b21cae7d73aa649ff13911d07a029b9019f27be0ea770b7eee1a9f4e9a619ed1",
+    "authorized_output_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163
+    ]
+  },
+  "scope": "Fresh actual current exact all164 output0 through163 432\u00d7768/30 mute phone motion preview only. Source calendar real movement and legitimate source hand contact + accepted original prior stills preserved, known actual offscreen non-presented ground limitation explicitly noted. Not final or V1.1 stage/motion/art PASS; actual whole source visual/temporal review still required."
+}
