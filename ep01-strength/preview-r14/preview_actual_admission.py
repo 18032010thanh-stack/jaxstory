@@ -78,4 +78,23 @@ def build(j):
          'subframe_swing_transfers_requiring_visual_review':tempo,'actual_live_role_observations':sum(len(x['actual_visible_roles']) for x in misc['rows']),
          'file_sha256':{n:h(j/n) for n in pin}}
 if __name__=='__main__':
- j=Path(sys.argv[1]).resolve();(j/'preview-actual-admission.json').write_text(json.dumps(build(j),indent=2)+'\n')
+ j=Path(sys.argv[1]).resolve()
+ status=0
+ try:
+  result=build(j)
+ except ValueError as ex:
+  # A completed scoped diagnostic can be safely exposed for independent
+  # inspection without authorizing any picture. Never fabricate missing bytes.
+  s=r(j/'spec.json');native=r(j/'native.json');stage=r(j/'preview-raster-contract.json')
+  curr=h(j/PREVIEW)
+  need(native['native_sha256']==stage['preview_native_sha256']==curr and s['native_blend']==PREVIEW and
+       s['output_ordinals']==native['frame_range']==SCOPE and s['preview_only'] is True and len(native['frames'])==149,
+       'Failed/foreign open: lack complete actual numeric basis')
+  result={'schema':1,'actual_native_sha256':curr,'scope':SCOPE,'overall_purpose':PURPOSE,'preview_only':True,
+          'source_sha256':SOURCE,'scene_admission_result':'HOLD_COMPLETE_ACTUAL_NUMERIC_NOT_AUTHORIZED','why':str(ex),
+          'no_images_no_approval':True,'episode_final_or_stage_lock_forbidden':True,'whole_current_frames':149}
+  status=18
+ (j/'preview-actual-admission.json').write_text(json.dumps(result,indent=2)+'\n')
+ if status:
+  print('Complete current actual numeric HOLD, not a render authorization: '+result['why'])
+  sys.exit(status)

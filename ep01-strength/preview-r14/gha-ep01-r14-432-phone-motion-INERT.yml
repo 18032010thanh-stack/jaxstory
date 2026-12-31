@@ -16,7 +16,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: jax-family-ep01-strength-native
+  group: jax-family-ep01-strength-r14-phone-preview-only
   cancel-in-progress: false
 jobs:
   ep01-strength-r14-phone:
@@ -87,7 +87,8 @@ jobs:
           blender -b "$JV/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$TOOLS/phone_scope.py" -- "$JV"
           /usr/bin/python3 "$TOOLS/preview_spec.py" normal-staging "$JV"
           /usr/bin/python3 "$TOOLS/preview_spec.py" neutral-staging "$JV"
-      - name: Exact current preview-native source, independent neutral and full physical preflight
+      - id: numeric_gate
+        name: Exact current preview-native source, independent neutral and full physical preflight
         run: |
           set -euo pipefail
           V=production-v1-system/v1.py
@@ -110,14 +111,21 @@ jobs:
           blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$TOOLS/causal_native_preflight.py" -- "$JV/causal-frame-native.json"
           blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$TOOLS/causal_subframes_s01.py" -- "$JV/causal-subframe-native.json"
           blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$TOOLS/check_gait.py" -- "$JV/grounded-gait-probe.json"
-          /usr/bin/python3 "$TOOLS/preview_actual_admission.py" "$JV"
+          gate=0
+          /usr/bin/python3 "$TOOLS/preview_actual_admission.py" "$JV" || gate=$?
+          [[ "$gate" = 0 || "$gate" = 18 ]]
           /usr/bin/python3 "$TOOLS/publish_numeric_only.py" "$JV" "$RUNNER_TEMP/ep01-r14-safe-numeric"
+          printf 'actual_admission_result=%s\n' "$gate" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: ep01-r14-S01-phone-complete-numeric-only
           path: ${{ runner.temp }}/ep01-r14-safe-numeric/
           if-no-files-found: error
           retention-days: 3
+      - name: Stop at actual numerical HOLD after durable findings, before any approval or pixel
+        env:
+          ACTUAL_ADMISSION_RESULT: ${{ steps.numeric_gate.outputs.actual_admission_result }}
+        run: test "$ACTUAL_ADMISSION_RESULT" = 0
       - name: Require current exact A5 and Root preview-only authorization, then bind one real runner
         if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
         run: |

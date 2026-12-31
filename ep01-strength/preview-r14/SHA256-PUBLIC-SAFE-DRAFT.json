@@ -1,11 +1,11 @@
 {
   "status": "inert_unactivated_qa_only_no_pixels",
-  "candidate_local_1080_sha256": "7362861c084a13737fe18b053164a492e95a1dd8da89ffa303becaf7e0f1761d",
-  "candidate_local_432_clone_sha256": "ec2aebf1fba519d43e467b1773e7e8731d5822d0f98dab5f2ecbbe682d570640",
+  "candidate_local_1080_sha256": "c42b08758d3704bb64718c1c98c9ad40c8201080d260a8515f31b465ecf0c198",
+  "candidate_local_432_clone_sha256": "efbc17658734b31e7933f44e9bdd7d0693b0098ee7f786ad3d3509152110510d",
   "files": {
     "README.md": {
-      "sha256": "8634d021b9414a05d62e4df45640d5a05f31ed8b5534e9cd81d65dc49eb3ff84",
-      "bytes": 2182
+      "sha256": "4cc8b3e1538e49914a1a3eca223ea1f9c3f1a65f621ca5cf1a9fe300913c15c6",
+      "bytes": 2295
     },
     "causal_native_preflight.py": {
       "sha256": "3be02046f35ef9fdf1eed5d8f77e816e87c78723876a716bb9718d502c3fd94f",
@@ -24,8 +24,8 @@
       "bytes": 13648
     },
     "gha-ep01-r14-432-phone-motion-INERT.yml": {
-      "sha256": "80c6961cd251802f4c81339efa1ac2414c468a9d224ed8621d8b139755eaa0fc",
-      "bytes": 15933
+      "sha256": "5b45770b291cd84b0a6aec19e772eac1739528535a5ec25376c3c159a0265aba",
+      "bytes": 16374
     },
     "install_exact_preview_fork.py": {
       "sha256": "16d2efd1511f14968c8ae5e525641ae041da7f837db617f3564f42fd6283e8a6",
@@ -36,8 +36,8 @@
       "bytes": 1613
     },
     "preview_actual_admission.py": {
-      "sha256": "4da60963dba9c0ad693695a161793f13cb5782f67bfdef9553bd82cb0ff50a35",
-      "bytes": 8247
+      "sha256": "76cc41232d41487ff9c148fd9515956ad6adabe346c06a9d675849b1a7874951",
+      "bytes": 9332
     },
     "preview_only_mux.py": {
       "sha256": "495d7d646922bc2b3750fd1c8ab114c1b92d269c8e2a5659c1f2a81a13d1d011",
@@ -104,8 +104,8 @@
       "bytes": 5605
     },
     "source-overlay/source_motion.py": {
-      "sha256": "612fe2cb02cc2fde302c62e81ceb3bbf2a768aa9b05077886005371852caf70c",
-      "bytes": 6601
+      "sha256": "a2eca66b3a6ab54e085d0ff646605a81e2b6ac09647c009af41d3ba365a78b10",
+      "bytes": 7022
     },
     "source-overlay/source_stance_subframes.py": {
       "sha256": "530ace61d5e25635775d22f52d8d2512bd45bd9a3566b6a32823f30670060d41",

@@ -88,6 +88,13 @@ def s01_reveal(R, F, handle, K, CPOSE):
         change=(basis@palm).rotation_difference(v)
         rarm.rotation_quaternion=rarm.rotation_quaternion@(basis.inverted()@change@basis)
         k(rarm,i+1,'rotation_quaternion')
+    # Source holds both eyes and mouth open/readable from f135 to exit.
+    # The genuine approved forelock formerly grazed one eye ray at f136.
+    # Two degrees of tuck release its line of sight, without touching hair,
+    # body, camera, wardrobe or the already solved arm-to-temple track.
+    S.frame_set(137)
+    nod=b.data.objects[R.name+' Head']
+    setq(nod,137,nod.rotation_quaternion.copy()@Q((1,0,0),rad(-2)))
     return reach
 
 def s01_release_sign(sign, D, hand):
