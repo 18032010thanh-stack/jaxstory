@@ -11,20 +11,34 @@ here="$repo/batch/ep04-toys"
 v="$repo/production-v1-system/v1.py"
 case "${1:?phase}" in
   assemble)
-    : "${JOB:?Private, new temporary job folder}" "${NATIVE_DIR:?Private, new temporary native inputs folder}"
+    : "${JOB:?Private job folder}"
+    mkdir -m 700 -p "$JOB/deps"
+    NATIVE_DIR="$JOB/deps/build"
     python3 "$here/runner_prepare.py" "$NATIVE_DIR" --blender blender --stage "${STAGE:-v11}"
-    install -D -m 600 "$NATIVE_DIR/native.blend" "$JOB/native.blend"
     install -D -m 600 "$here/source-clock.json" "$JOB/source-clock.json"
     install -D -m 600 "$here/dialogue-vi.srt" "$JOB/dialogue-vi.srt"
     install -D -m 600 "$repo/batch/language-policy-approval.json" "$JOB/language-policy-approval.json"
-    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/inventory.json"
     cp "$here/source-beats.json" "$JOB/source-beats.json"; cp "$here/prop_sources.json" "$JOB/prop_sources.json"
     cp "$here/stage-spec-template.json" "$JOB/spec.json"
+    blender -b "$NATIVE_DIR/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/slice_opening.py" -- "$JOB/opening-slice.blend"
+    blender -b "$JOB/opening-slice.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/native.blend" "$JOB/rebased-deps.json"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/inventory.json"
     blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/entry_cinematic.py" -- "$JOB"
+    blender -b "$NATIVE_DIR/neutral-cast-private.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/lock_private_blend_deps.py" -- "$JOB" "$JOB/donor.native.blend" "$JOB/rebased-donor-deps.json"
+    blender -b "$JOB/donor.native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/donor-inventory.json"
+    python3 "$here/spec_entries.py" "$JOB" bind
     ;;
   collect)
     : "${JOB:?Job scope and complete spec required}"
     python3 "$v" style-collect "$JOB" "$JOB/native-evidence.json" --threads 2
+    python3 "$here/spec_entries.py" "$JOB" donor
+    restore_spec() { mv "$JOB/scene-spec.actual.json" "$JOB/spec.json"; }
+    trap restore_spec EXIT
+    python3 "$v" style-collect "$JOB" "$JOB/donor.json" --threads 2
+    ;;
+  contract)
+    : "${JOB:?Job scope and full actual evidence required}"
+    python3 "$here/entry_contract.py" "$JOB"
     ;;
   init)
     : "${JOB:?Physical-review signed by independent QA and root, contract, donor proof, story and cinematic plan required}"
