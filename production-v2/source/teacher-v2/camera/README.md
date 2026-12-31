@@ -16,5 +16,5 @@ Dùng nhánh `studio/teacher-v2-full-camera`. Mỗi lần chỉ cập nhật m�
 ## Các lần dựng mốc
 
 - [Ba cảnh đã duyệt](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52931148365)
-- [Các cảnh còn lại](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52933614348)
+- [Các cảnh còn lại](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52934199057)
 - [Đo và so sánh các mức nâng sáng](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52933671128)

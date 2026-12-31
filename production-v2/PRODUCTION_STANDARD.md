@@ -1,5 +1,11 @@
 # Storytime V2 production brief — 2026-12-31
 
+## TEACHER camera and color review
+
+Read the [approved camera brief and recurring issues](source/teacher-v2/camera/NOTES-VI.md) and [GitHub render steps](source/teacher-v2/camera/README.md) before the next take. The lead stays unchanged. Preserve the approved first, fifth and eighth scenes. Use the episode clock for corrections, mapping 00, 03 and 13 seconds of the approval reel to frames 0, 90 and 1020 in the full cut. Check frame 390 separately. Compare faces and midtones to the source as well as full-frame brightness. Do not brighten the entire episode with a single gain. Keep black detail and protect white clothing, fire and the live red LED.
+
+Run the heavy work on GitHub-hosted runners in parallel by scene. Use independent copies of camera transforms and validate their final world coordinates. Never synthesize music, dialogue or effects in code. Keep the original audio track from the existing synchronized review for this delivery. The private library stays outside Git. Review the entire silent edit and actual sound before creative sign-off.
+
 ## Version contract
 V1 is preserved immutably at `528cd2dfec61b8ef20bd9cd8731ceacacb4be310` on `studio/storytime-approved-cast-20261230`. V2 is a separate development branch, not an overwrite. Owner authorized V2 work; V1 listening acceptance was not established.
 
