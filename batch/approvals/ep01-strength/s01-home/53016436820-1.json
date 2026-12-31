@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "9d0390a1332dab7c84acaea65b047ad0ebda8429",
+  "run_id": 53016436820,
+  "run_attempt": 1,
+  "job_id": 164158667441,
+  "native_sha256": "162d96855e3d1e026975add7eb0f06895e605b20855554c6cc00a409a73091d2",
+  "snapshot_sha256": "179a7b71c85a7114e6a9feffb799d336d95ebb2235ca29293c2a532b556e6285",
+  "donor_snapshot_sha256": "8f4ebba9aadfa4a7a6da033c17583ee50887271f78448352e361567927c23fc0",
+  "contract_sha256": "6b4853cf4c93e06fbc0b016fb519e8b06b0c8b84586c69e7d635158f61e163cc",
+  "authorized_output_ordinals": [
+    13,
+    47,
+    63,
+    90,
+    107,
+    125
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Exact current actual R11 full 150-frame provider proof with genuine independent same-run neutral 48/48, actual 27 pairs/1902 events, seven intended source contact/assembly groups 202 visible and 1700 actual hidden. Current actual canonical weak-state head/body/prop and true active Misc source-cues, grip 30/30, near-appliance seated defeat, empty-shelf geometry verified independently. Producer, A5 and Root affirm only actual six bounded corrected witnesses for visual review; old visual issues remain open. No whole motion/scene/final gate.",
+  "evidence_commit": "56248817496ff349eb9919c0b670bafe8a44df11",
+  "evidence_files": {
+    "physical.json": "fe67e4cd849338339276a333dd6b1f5b3e75af6e037fe292e1ad1ff8cce98837",
+    "physical-evidence.json": "4b91482fe2ff3b8cc977a4e291bc98bef80ae7fa799980a8a146967150be3e17"
+  }
+}
