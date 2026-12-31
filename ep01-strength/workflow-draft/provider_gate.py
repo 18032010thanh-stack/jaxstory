@@ -47,7 +47,7 @@ def gate_expected(e,job,provider_read,d):
  need(d['native_sha256']==sha(job/r['native_blend']) and d['frame_range']==r['output_ordinals'] and d['method']=='actual-loaded-blender-style-v1' and len(d['frames'])==len(d['diagnostics'])==150,'Native evidence does not bind exact runner bytes')
  return {'schema':1,'episode':'ep01-strength','scene':'s01-home','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
          'run_id':int(e['GITHUB_RUN_ID']),'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'job_id':provider_read['job']['id'],
-         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'donor_snapshot_sha256':sha(job/'donor.json'),'contract_sha256':sha(job/'contract.json'),'authorized_output_ordinals':[13, 47, 63, 90, 107, 125]}
+         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'donor_snapshot_sha256':sha(job/'donor.json'),'contract_sha256':sha(job/'contract.json'),'authorized_output_ordinals':[13, 63, 90, 107]}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
@@ -102,7 +102,7 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==[[i,i] for i in exp['authorized_output_ordinals']] and len(plan['shards'])==1,'Root admitted only six exact corrected S01 witness frames')
+ need(plan['core']==[[i,i] for i in exp['authorized_output_ordinals']] and len(plan['shards'])==1,'Root admitted only four exact corrected S01 witness frames')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],

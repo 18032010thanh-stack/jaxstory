@@ -120,10 +120,47 @@ def dad_original_hair_response():
     assert digest=='1df0290592e72828b7d5a925510770ff2e7169eb462c3ff93ffd035ee7680c71',digest
     x=tr.nodes.new('ShaderNodeHueSaturation');x.name='FAM01 Pal exact original pigment, lower warm diffuse response'
     x.inputs['Hue'].default_value=.5;x.inputs['Saturation'].default_value=1
-    x.inputs['Value'].default_value=.67;x.inputs['Fac'].default_value=1
+    x.inputs['Value'].default_value=.60;x.inputs['Fac'].default_value=1
     tr.links.new(old,x.inputs['Color']);tr.links.new(x.outputs['Color'],base)
     bs.inputs['Specular IOR Level'].default_value=.11;bs.inputs['Roughness'].default_value=.74
     ob['ep01_pal_original_decoded_pixel_sha256']=digest
+
+def dad_original_warm_skin_response(D):
+    """Render same native pigment more naturally; never paint new face pixels."""
+    found={}
+    for ob in D.children_recursive:
+        if ob.type!='MESH':continue
+        if ob.name=='R6 | Head' or (' | sculpt' in ob.name and ((' Arm ' in ob.name) or (' Hand ' in ob.name))):
+            found[ob.active_material]=ob.name=='R6 | Head'
+    assert len(found)==2,[(m.name,v) for m,v in found.items()]
+    for ma,on_face in found.items():
+        tr=ma.node_tree;n=tr.nodes
+        o=next(q for q in n if q.type=='OUTPUT_MATERIAL' and q.is_active_output)
+        bs=o.inputs['Surface'].links[0].from_node
+        assert bs.type=='BSDF_PRINCIPLED'
+        base=bs.inputs['Base Color']; old=base.links[0].from_socket if base.is_linked else None
+        x=n.new('ShaderNodeHueSaturation');x.name='FAM01 original warm skin response'
+        x.inputs['Hue'].default_value=.5;x.inputs['Saturation'].default_value=1.17
+        x.inputs['Value'].default_value=.74 if on_face else .69
+        if on_face:
+            # In the existing Misc image skin is highly chromatic and the
+            # original eyes/ink nearly neutral. Grade only that pigment,
+            # preserving the exact unchanged active image and white/black ink.
+            assert old
+            sep=n.new('ShaderNodeSeparateColor');sep.mode='RGB'
+            dif=n.new('ShaderNodeMath');dif.operation='SUBTRACT'
+            mask=n.new('ShaderNodeMapRange');mask.clamp=True
+            mask.inputs['From Min'].default_value=.075;mask.inputs['From Max'].default_value=.40
+            tr.links.new(old,sep.inputs['Color'])
+            tr.links.new(sep.outputs['Red'],dif.inputs[0]);tr.links.new(sep.outputs['Blue'],dif.inputs[1])
+            tr.links.new(dif.outputs[0],mask.inputs['Value']);tr.links.new(mask.outputs[0],x.inputs['Fac'])
+        else:
+            assert old is None
+            x.inputs['Color'].default_value=base.default_value
+        if old:tr.links.new(old,x.inputs['Color'])
+        tr.links.new(x.outputs['Color'],base)
+        bs.inputs['Specular IOR Level'].default_value=.18
+        bs.inputs['Roughness'].default_value=.66
 
 def native_weak_shape(D):
     """Source-required temporary silhouette on the exact original R6 actor.
@@ -153,10 +190,10 @@ def native_weak_shape(D):
             q=W@v.co; axial=(q-p0).dot(axis); u=axial/ll
             # Smooth cylindrical upper arm around the native bone. Bias the
             # surface inward at the shoulder seam only, preserve the wrist join.
-            f=.40+.56*smooth(.53,1.0,u)
+            f=.40+.56*smooth(.67,.99,u)
             f+=.05*(1-smooth(-.20,.18,u))
             center=p0+axis*axial
-            inward=.34*(1-smooth(.07,.59,u))
+            inward=.51*(1-smooth(.07,.54,u))
             q=center+(q-center)*min(.978,f)+V((-sign*inward,0,0))
             state.data[i].co=inv@q
         state.value=1;weak.append(state)
@@ -186,11 +223,26 @@ def native_weak_shape(D):
         # relief while weak. Harmonic ellipse leaves a small residual from the
         # original surface; hip/neck seams interpolate back toward their base.
         angle=math.atan2(yy*.95,xx*.61)
-        target_w=lerpkeys(u,[(0,.37),(.13,.89),(.43,1.04),(.68,1.21),(.84,1.29),(.94,.93),(1,.62)])
-        target_d=lerpkeys(u,[(0,.30),(.14,.48),(.45,.50),(.70,.60),(.84,.57),(.96,.54),(1,.45)])
-        strength=.82*smooth(.02,.15,u)*(1-smooth(.88,.98,u))
-        q.x=anchor.x+xx*(1-strength)+target_w*math.cos(angle)*strength
-        q.y=anchor.y+yy*(1-strength)+target_d*math.sin(angle)*strength
+        target_w=lerpkeys(u,[(0,.37),(.13,.89),(.43,1.02),(.68,1.12),(.84,1.21),(.94,.90),(1,.62)])
+        target_d=lerpkeys(u,[(0,.30),(.14,.46),(.45,.48),(.70,.51),(.84,.52),(.96,.53),(1,.45)])
+        strength=.985*smooth(.025,.165,u)*(1-smooth(.90,.995,u))
+        sn=math.sin(angle)
+        # Near-planar front cloth cross-section removes the visible two-pec
+        # surface ridge; retain the oval back plus original hip/neck seams.
+        flat=math.copysign(abs(sn)**(.62 if sn<0 else .94),sn)
+        cx,sy=math.cos(angle),math.sin(angle)
+        px=xx*(1-strength)+target_w*cx*strength
+        py=yy*(1-strength)+target_d*flat*strength
+        # At the two actual native upper side sockets use the already
+        # physically-tested R12 contour. This retains joined shoulder skin
+        # in active poses without reintroducing broad front pectoral relief.
+        original_socket=.82*smooth(.02,.15,u)*(1-smooth(.88,.98,u))
+        old_width=lerpkeys(u,[(0,.37),(.13,.89),(.43,1.04),(.68,1.21),(.84,1.29),(.94,.93),(1,.62)])
+        old_depth=lerpkeys(u,[(0,.30),(.14,.48),(.45,.50),(.70,.60),(.84,.57),(.96,.54),(1,.45)])
+        bind=smooth(.61,.88,abs(cx))*smooth(.52,.72,u)*(1-smooth(.94,1.0,u))
+        px=px*(1-bind)+(xx*(1-original_socket)+old_width*cx*original_socket)*bind
+        py=py*(1-bind)+(yy*(1-original_socket)+old_depth*sy*original_socket)*bind
+        q.x=anchor.x+px;q.y=anchor.y+py
         state.data[i].co=inv@q
     state.value=1;weak.append(state)
     return weak

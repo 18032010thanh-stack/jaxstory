@@ -66,11 +66,27 @@ def kitchen():
     B('Freezer brushed pull',(-3.51,-1.49,6.55),(.33,.28,1.03),'83969b',f,.13)
     t=text('Tiny family fridge magnet','♥',(-3.06,.5,4.17),.33,'b84544',f,rot=(pi/2,0,-pi/2))
     return K, f, dr, h
+def close_upper_room(group,paint,underside=11.82,wall_paint=None):
+    # True ceiling volume meeting the original 12m wall shell. No camera matte,
+    # screen element or sky repaint. Place the original emitter inside the room.
+    n=group.name
+    B(n+' actual enclosing ceiling',(0,0,underside+.09),(27.88,30.0,.18),paint,group,.023)
+    if underside>12:
+        # Joined cavity band, not an unseen gap between base wall and roof.
+        base=11.965;height=underside+.035-base;z=base+height*.5
+        B(n+' joining upper far wall',(0,13,z),(28,.24,height),wall_paint,group,.015)
+        for side in (-1,1):
+            B(n+' joining upper side wall '+str(side),(side*13.8,4.2,z),(.24,17.5,height),wall_paint,group,.015)
+    key=b.data.objects[n+' key']
+    key.location.z=10.82
+    aim(key,(1.0,1.0,3.9))
+    key.data.energy=1880;key.data.size=7.3
+    fill=b.data.objects[n+' fill']
+    fill.data.energy=1010
+    # Supports real cavity light while keeping the warmer original key.
 def bath():
     G=room('Upstairs mint bathroom',(90,0),'a9d9bf',('eeeee4','d9e2db'))
-    # Balance authentic warm Dad skin/cloth under a neutral key, not a new texture.
-    b.data.lights['Upstairs mint bathroom key'].energy=2900
-    b.data.lights['Upstairs mint bathroom fill'].energy=1100
+    close_upper_room(G,'dce7df')
     for x in range(-12,13,2):
         for y in range(-10,13,2):
             if (x+y)//2%2==0:B('Bathroom porcelain check',(x,y,.012),(1.97,1.97,.021),'dce6df',G,.015)
@@ -90,8 +106,7 @@ def bath():
     return G
 def living():
     G=room('Family mint living room',(180,0),'b4d7bc',('ae6e46','a56742'))
-    b.data.lights['Family mint living room key'].energy=2900
-    b.data.lights['Family mint living room fill'].energy=1100
+    close_upper_room(G,'e8e5d6',13.14,'b4d7bc')
     window(G,'Living quartered airy window',-4.3,7.3,7,4.0)
     B('Living television oak credenza',(6,9.8,1.18),(7,2.4,2.35),'7e4f37',G)
     B('Living screen black edge',(6,9.85,3.85),(6.45,.28,3.74),'252932',G)

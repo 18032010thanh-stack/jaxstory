@@ -44,7 +44,21 @@ def trace_node(n,hist=(),w=1.):
   if f.is_linked:raise ValueError('Linked custom shader factor needs an explicit evaluated proof')
   return (trace_socket(n.inputs[1],hist,w*(1-f.default_value)) if f.default_value<1.-1e-7 else [])+(trace_socket(n.inputs[2],hist,w*f.default_value) if f.default_value>1e-7 else [])
  if n.type=='GAMMA':return trace_socket(n.inputs['Color'],hist,w)
- if n.type=='HUE_SAT':return trace_socket(n.inputs['Color'],hist,w)
+ if n.type=='HUE_SAT':
+  if n.name=='FAM01 original warm skin response':
+   # Both masked outcomes carry the exact same underlying native Misc.
+   # Validate the actual face mask is generated from the same image's RGB,
+   # not a disconnected selector or a separate replacement image.
+   mask=n.inputs['Fac'].links[0].from_node
+   assert mask.type=='MAP_RANGE' and mask.clamp
+   dif=mask.inputs['Value'].links[0].from_node
+   assert dif.type=='MATH' and dif.operation=='SUBTRACT'
+   sep=dif.inputs[0].links[0].from_node
+   assert sep.type=='SEPARATE_COLOR' and sep.mode=='RGB' and dif.inputs[1].links[0].from_node==sep
+   assert dif.inputs[0].links[0].from_socket.name=='Red' and dif.inputs[1].links[0].from_socket.name=='Blue'
+   assert sep.inputs['Color'].links[0].from_socket==n.inputs['Color'].links[0].from_socket
+   assert n.inputs['Hue'].default_value==.5
+  return trace_socket(n.inputs['Color'],hist,w)
  if n.type=='REROUTE':return trace_socket(n.inputs[0],hist,w)
  raise ValueError('Unhandled actual facial shader route '+str(hist))
 rows=[]

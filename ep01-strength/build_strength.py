@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from strength_core import *
 from strength_sets import kitchen,bath,living,park,placard,truck
-from strength_cast import Dad,support,expressions,face,native_weak_shape,exact_palm_target,dad_original_hair_response
+from strength_cast import Dad,support,expressions,face,native_weak_shape,exact_palm_target,dad_original_hair_response,dad_original_warm_skin_response
 p=argparse.ArgumentParser()
 p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
 p.add_argument('--stage',choices=['V1.1'],default='V1.1')
@@ -60,6 +60,7 @@ for o,hd,ids,skin,keep in [
     (PLY1,phead,(24,18),color('bb845e'),False),(PLY2,p2head,(24,18),color('f2d2ac'),False),
 ]:
     expressions(o,hd,ids,skin,arg.misc,keep)
+dad_original_warm_skin_response(D)
 def pack_stage_data():
     b.ops.file.pack_all()
     if arg.portable:
