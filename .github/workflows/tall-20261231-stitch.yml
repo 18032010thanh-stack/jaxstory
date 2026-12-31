@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       variants: ${{ steps.pick.outputs.variants }}
+      rev: ${{ steps.pick.outputs.rev }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -18,6 +19,8 @@ jobs:
           persist-credentials: false
       - id: pick
         run: |
+          rev=$(jq -r '.revision // "R9"' episodes/tall-20261231/ci/stitch-sources.json)
+          case "$rev" in R9|R10) echo "rev=$rev" >> "$GITHUB_OUTPUT";;*)exit 1;;esac
           echo "variants=$(jq -c .variants episodes/tall-20261231/ci/stitch-sources.json)" >> "$GITHUB_OUTPUT"
   editorial:
     needs: choose
@@ -61,7 +64,7 @@ jobs:
           cd "$RUNNER_TEMP/final"; sha256sum *.mp4 > sha256.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: Tall-R9-V${{ matrix.variant }}-COMPLETE-SILENT-REVIEW
+          name: Tall-${{ needs.choose.outputs.rev }}-V${{ matrix.variant }}-COMPLETE-SILENT-REVIEW
           path: ${{ runner.temp }}/final/
           if-no-files-found: error
           retention-days: 10
