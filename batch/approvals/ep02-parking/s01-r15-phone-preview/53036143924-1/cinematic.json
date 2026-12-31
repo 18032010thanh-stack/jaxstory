@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "scene": "s01",
+  "segments": [
+    {
+      "range": [
+        0,
+        24
+      ],
+      "source_ordinals": [
+        0,
+        48
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Independent tiny driver is visibly already steering; two larger escorts walking beside rather than pushing.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "scene_start",
+      "reason_detail": "Independent tiny driver is visibly already steering; two larger escorts walking beside rather than pushing.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.054652,
+        "max_turn_degrees": 0.256438,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0361458m and 0.1011503° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Near road and whole vehicle, child center, asymmetrically supporting adults, background store edge.",
+      "depth_layers": "Near road and whole vehicle, child center, asymmetrically supporting adults, background store edge.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    },
+    {
+      "range": [
+        25,
+        50
+      ],
+      "source_ordinals": [
+        50,
+        100
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Cut from introductory front move to side tracking so the child’s steering and family footfalls are independently readable.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "action_follow",
+      "reason_detail": "Cut from introductory front move to side tracking so the child’s steering and family footfalls are independently readable.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.058412,
+        "max_turn_degrees": 0.194432,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0393326m and 0.0515453° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Side vehicle wheels and steering silhouette, actual walkers and pavement, authored storefront depth.",
+      "depth_layers": "Side vehicle wheels and steering silhouette, actual walkers and pavement, authored storefront depth.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    },
+    {
+      "range": [
+        51,
+        69
+      ],
+      "source_ordinals": [
+        102,
+        138
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Wider transition separates the posted family walking route and continuing car travel from the parallel occupied parking.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "spatial_reorientation",
+      "reason_detail": "Wider transition separates the posted family walking route and continuing car travel from the parallel occupied parking.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.088916,
+        "max_turn_degrees": 0.193357,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0651828m and 0.0506857° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Actual occupied marked lanes against side-follow family and coherent set, maintaining same route.",
+      "depth_layers": "Actual occupied marked lanes against side-follow family and coherent set, maintaining same route.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    },
+    {
+      "range": [
+        70,
+        107
+      ],
+      "source_ordinals": [
+        140,
+        214
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Higher motivated reveal: the family approaches the store and sees actual occupied/marked unavailable bays, not a second front portrait.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "reveal",
+      "reason_detail": "Higher motivated reveal: the family approaches the store and sees actual occupied/marked unavailable bays, not a second front portrait.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.071899,
+        "max_turn_degrees": 0.145142,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0507620m and 0.0121135° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Real market entrance and queue, moving family and one intended causal/blue parking bay, crosswalk clear.",
+      "depth_layers": "Real market entrance and queue, moving family and one intended causal/blue parking bay, crosswalk clear.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    },
+    {
+      "range": [
+        108,
+        123
+      ],
+      "source_ordinals": [
+        216,
+        246
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Close actual steering palm on physical native wheel, helping identify the small child as the driver.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "action_follow",
+      "reason_detail": "Close actual steering palm on physical native wheel, helping identify the small child as the driver.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.058531,
+        "max_turn_degrees": 0.377383,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0394326m and 0.1979067° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 0,
+      "depth_reason": "A literal toddler/palm/interior close shot; the cream roof, wheel and actual filming wall support the physical setup.",
+      "depth_layers": "A literal toddler/palm/interior close shot; the cream roof, wheel and actual filming wall support the physical setup.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    },
+    {
+      "range": [
+        124,
+        146
+      ],
+      "source_ordinals": [
+        248,
+        292
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706"
+      },
+      "camera_intent": "Return to the side escort walk so the family leaves the opening on a real motion and can progress toward the parking attempt.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "source_motivated_cut",
+      "reason_detail": "Return to the side escort walk so the family leaves the opening on a real motion and can progress toward the parking attempt.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.056812,
+        "max_turn_degrees": 0.222186,
+        "basis": "Local authored actual camera supports this genuine run; provider current evaluated 0.0379764m and 0.0737490° maximum, no motion interpolation through cuts, suitability to be independently reviewed."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Actual pavement, child rolling independently and taller gait at distinct depths in the same store world.",
+      "depth_layers": "Actual pavement, child rolling independently and taller gait at distinct depths in the same store world.",
+      "view_reuse_reason": "Side composition returns after the child’s close-up to show continuing actual family walk, deliberate continuity rather than duplicated portrait.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map."
+    }
+  ]
+}

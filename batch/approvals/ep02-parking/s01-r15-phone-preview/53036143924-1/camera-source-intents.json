@@ -1,0 +1,109 @@
+{
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "scene": "s01",
+  "output_ordinal_ranges": [
+    [
+      0,
+      24
+    ],
+    [
+      25,
+      50
+    ],
+    [
+      51,
+      69
+    ],
+    [
+      70,
+      107
+    ],
+    [
+      108,
+      123
+    ],
+    [
+      124,
+      146
+    ]
+  ],
+  "actual_reference_inspected_privately": true,
+  "source_photo_publication": false,
+  "actual_same_time_qa_witness_required": [
+    16,
+    37,
+    64,
+    105,
+    115,
+    138
+  ],
+  "motivated_camera_choices": [
+    {
+      "range": [
+        0,
+        24
+      ],
+      "source_native_ordinal_range": [
+        0,
+        48
+      ],
+      "visual_basis": "Independent tiny driver is visibly already steering; two larger escorts walking beside rather than pushing."
+    },
+    {
+      "range": [
+        25,
+        50
+      ],
+      "source_native_ordinal_range": [
+        50,
+        100
+      ],
+      "visual_basis": "Cut from introductory front move to side tracking so the child’s steering and family footfalls are independently readable."
+    },
+    {
+      "range": [
+        51,
+        69
+      ],
+      "source_native_ordinal_range": [
+        102,
+        138
+      ],
+      "visual_basis": "Wider transition separates the posted family walking route and continuing car travel from the parallel occupied parking."
+    },
+    {
+      "range": [
+        70,
+        107
+      ],
+      "source_native_ordinal_range": [
+        140,
+        214
+      ],
+      "visual_basis": "Higher motivated reveal: the family approaches the store and sees actual occupied/marked unavailable bays, not a second front portrait."
+    },
+    {
+      "range": [
+        108,
+        123
+      ],
+      "source_native_ordinal_range": [
+        216,
+        246
+      ],
+      "visual_basis": "Close actual steering palm on physical native wheel, helping identify the small child as the driver."
+    },
+    {
+      "range": [
+        124,
+        146
+      ],
+      "source_native_ordinal_range": [
+        248,
+        292
+      ],
+      "visual_basis": "Return to the side escort walk so the family leaves the opening on a real motion and can progress toward the parking attempt."
+    }
+  ],
+  "approval_boundary": "Scope is 432 phone preview only. No actual camera/acting/physical/scene approval is manufactured without distinct review."
+}
