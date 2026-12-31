@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "source_sha256": "2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
+  "scene": "s01-house-rule",
+  "segments": [
+    {
+      "range": [
+        0,
+        14
+      ],
+      "source_ordinals": [
+        0,
+        28
+      ],
+      "source_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      },
+      "camera_intent": "Wide triangle: younger left, Redhead right, Mom behind. Two siblings contest one dark flat object. Establish all three positions.",
+      "location_id": "family-living-room",
+      "reason": "scene_start",
+      "reason_detail": "Wide triangle: younger left, Redhead right, Mom behind. Two siblings contest one dark flat object. Establish all three positions.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.04,
+        "max_turn_degrees": 1.2,
+        "basis": "Actual designed linear 2.8x world rail travel under .35 units over minimum 15 steps and sub-degree reframing. Hard cuts exempt. No root movement used as a substitute."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Inspect sofa/rug/window/exterior depth around three actors; isolated tight Mother reaction may place all 5 sample rays on her or the children before native inspection.",
+      "depth_layers": "Foreground siblings and contested remote, mother, built window/sofa, garden fence and foliage beyond.",
+      "view_reuse_reason": "Same room, camera changes only for reveal, physical action, and central reaction.",
+      "set_reuse_reason": "Continuous living room action; geometry and relative actors do not reset."
+    },
+    {
+      "range": [
+        15,
+        37
+      ],
+      "source_ordinals": [
+        30,
+        74
+      ],
+      "source_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      },
+      "camera_intent": "Push toward Mom between siblings. Her gaze catches both; the object remains below faces.",
+      "location_id": "family-living-room",
+      "reason": "reveal",
+      "reason_detail": "Push toward Mom between siblings. Her gaze catches both; the object remains below faces.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.04,
+        "max_turn_degrees": 1.2,
+        "basis": "Actual designed linear 2.8x world rail travel under .35 units over minimum 15 steps and sub-degree reframing. Hard cuts exempt. No root movement used as a substitute."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Inspect sofa/rug/window/exterior depth around three actors; isolated tight Mother reaction may place all 5 sample rays on her or the children before native inspection.",
+      "depth_layers": "Foreground siblings and contested remote, mother, built window/sofa, garden fence and foliage beyond.",
+      "view_reuse_reason": "Same room, camera changes only for reveal, physical action, and central reaction.",
+      "set_reuse_reason": "Continuous living room action; geometry and relative actors do not reset."
+    },
+    {
+      "range": [
+        38,
+        77
+      ],
+      "source_ordinals": [
+        76,
+        154
+      ],
+      "source_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      },
+      "camera_intent": "Three-quarter two-shot; hands converge toward the shared object, then recoil at Mom’s interruption.",
+      "location_id": "family-living-room",
+      "reason": "action_follow",
+      "reason_detail": "Three-quarter two-shot; hands converge toward the shared object, then recoil at Mom’s interruption.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.04,
+        "max_turn_degrees": 1.2,
+        "basis": "Actual designed linear 2.8x world rail travel under .35 units over minimum 15 steps and sub-degree reframing. Hard cuts exempt. No root movement used as a substitute."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Inspect sofa/rug/window/exterior depth around three actors; isolated tight Mother reaction may place all 5 sample rays on her or the children before native inspection.",
+      "depth_layers": "Foreground siblings and contested remote, mother, built window/sofa, garden fence and foliage beyond.",
+      "view_reuse_reason": "Same room, camera changes only for reveal, physical action, and central reaction.",
+      "set_reuse_reason": "Continuous living room action; geometry and relative actors do not reset."
+    },
+    {
+      "range": [
+        78,
+        113
+      ],
+      "source_ordinals": [
+        156,
+        226
+      ],
+      "source_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      },
+      "camera_intent": "Cut to Mom as siblings open a clear sightline. Her raised arm, not a camera cut alone, interrupts their argument.",
+      "location_id": "family-living-room",
+      "reason": "reaction",
+      "reason_detail": "Cut to Mom as siblings open a clear sightline. Her raised arm, not a camera cut alone, interrupts their argument.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.04,
+        "max_turn_degrees": 1.2,
+        "basis": "Actual designed linear 2.8x world rail travel under .35 units over minimum 15 steps and sub-degree reframing. Hard cuts exempt. No root movement used as a substitute."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 0,
+      "depth_reason": "Inspect sofa/rug/window/exterior depth around three actors; isolated tight Mother reaction may place all 5 sample rays on her or the children before native inspection.",
+      "depth_layers": "Foreground siblings and contested remote, mother, built window/sofa, garden fence and foliage beyond.",
+      "view_reuse_reason": "Same room, camera changes only for reveal, physical action, and central reaction.",
+      "set_reuse_reason": "Continuous living room action; geometry and relative actors do not reset."
+    }
+  ]
+}

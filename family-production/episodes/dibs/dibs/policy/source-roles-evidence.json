@@ -1,0 +1,1116 @@
+{
+  "episode": "jax-family-four-dibs",
+  "project_commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "stage": "pre-V1.1, actual source evidence; no target native witness or approval",
+  "source_sha256": "2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
+  "source_clock_sha256": "292efd324f6695fd476b02cdcac4aaa49f01dd4689fa7f338bcd0dd08516e868",
+  "source_dimension": [
+    1080,
+    1920
+  ],
+  "source_seconds": "433/12",
+  "source_fps": "60/1",
+  "source_frames": 2165,
+  "scope": "All 2165 frames decoded, all 2165 frame delta measurements; seven chronological contact sheets at 4 Hz + terminal sample and all 37 meaningful image-change boundaries inspected in five contact boards at cut-1/cut/cut+5. Source timecode 0-based. These describe observed source, not finished animation/real-time audio/motion approval.",
+  "output_frames": 1083,
+  "output_seconds": "361/10",
+  "audio_samples_per_channel": 1732800,
+  "scenes": {
+    "house_rule": {
+      "source_range": [
+        0,
+        391
+      ],
+      "output_range": [
+        0,
+        195
+      ],
+      "meaning": "The quickest claimant wins. Mom ends a dispute; Dad silently enters with a board and trophy."
+    },
+    "undefeated": {
+      "source_range": [
+        392,
+        985
+      ],
+      "output_range": [
+        196,
+        492
+      ],
+      "meaning": "A cookie, bathroom, and comfy seat fall to Dad. The younger brother tries the couch while Dad sleeps and still loses; Redhead teases Dad."
+    },
+    "new_challenger": {
+      "source_range": [
+        986,
+        1290
+      ],
+      "output_range": [
+        493,
+        645
+      ],
+      "meaning": "Baby Sister discovers her own way to call dibs. Redhead translates. Father only notices after her call."
+    },
+    "taking_over": {
+      "source_range": [
+        1291,
+        1635
+      ],
+      "output_range": [
+        646,
+        817
+      ],
+      "meaning": "Sister beats Dad to his banana, television time and car, then claims Dad himself, riding on his head; his usual sign cannot keep up."
+    },
+    "slipper_and_help": {
+      "source_range": [
+        1636,
+        2000
+      ],
+      "output_range": [
+        818,
+        1000
+      ],
+      "meaning": "Mom enters with her slipper, baby calls first, Mom releases it and baby catches it. Defeated Dad silently changes his sign."
+    },
+    "signoff": {
+      "source_range": [
+        2001,
+        2164
+      ],
+      "output_range": [
+        1001,
+        1082
+      ],
+      "meaning": "Redhead invites the audience to a last round and displays his own board. A native abstract comic hit supplies the terminal sting, no stock footage."
+    }
+  },
+  "roles": {
+    "Redhead": {
+      "role": "older son and first-person storyteller",
+      "source_key": "older_tousled",
+      "observed": "Shaggy tall hair; black long-sleeve/zip-front; right of opening siblings, late to cookie/couch, translates baby’s gesture, final direct address.",
+      "witnesses": [
+        45,
+        120,
+        410,
+        610,
+        829,
+        1170,
+        2060,
+        2146
+      ],
+      "target": "Redhead; approved JAX_FAMILY_REDHEAD.jpg. Red hair, red-black jacket, black inner shirt, star necklace, jeans; verify native loaded donor. No Teacher recast.",
+      "status": "VERIFIED SOURCE ROLE; target actual loaded witness pending"
+    },
+    "YoungerBrother": {
+      "role": "separate younger son",
+      "source_key": "younger_short",
+      "observed": "Short slick hair, short-sleeve dark tee; left opening, same actor at night; shirt front has text including “don’t make me mad”. Shirt back visible at F774.",
+      "witnesses": [
+        5,
+        76,
+        645,
+        715,
+        779,
+        802
+      ],
+      "target": "Not old technical Lead; candidate SL.CH.BROTHER requires actual matching side/back/texture and native rig; may need distinct wardrobe."
+    },
+    "MuscularDad": {
+      "role": "silent claimant and father",
+      "source_key": "dad",
+      "observed": "Broad muscular rig, dark tank/dark trousers, reddish fringe; communicates with physical board.",
+      "witnesses": [
+        240,
+        360,
+        450,
+        550,
+        750,
+        957,
+        1488,
+        1970
+      ],
+      "target": "A2 checks original muscular donor; do not substitute R6 or son."
+    },
+    "Mother": {
+      "role": "establishes house rule, brings slipper",
+      "source_key": "mom",
+      "observed": "Long light hair, light aqua sleeves and white lower outfit; center behind sons then enters screen right at end with slipper.",
+      "witnesses": [
+        45,
+        180,
+        1664,
+        1730,
+        1829
+      ],
+      "target": "SL.CH.MOM_REAL candidate, not sunglasses variant; need donor and actual loaded identity."
+    },
+    "BabySister": {
+      "role": "infant who beats Dad and claims slipper",
+      "source_key": "baby",
+      "observed": "Small sitting light-haired character, dark slogan tee, paw-print white feet. First claims verbally/gesturally, later rides Dad and catches slipper.",
+      "witnesses": [
+        1005,
+        1115,
+        1180,
+        1350,
+        1433,
+        1500,
+        1880,
+        1970
+      ],
+      "target": "A3 checks canonical toddler match or actual base plus newly authored persistent supporting asset, not scaled Redhead."
+    }
+  },
+  "camera_shots": [
+    {
+      "index": 1,
+      "scene": "house_rule",
+      "source_range": [
+        0,
+        29
+      ],
+      "output_range": [
+        0,
+        14
+      ],
+      "sampled_source_in_out": [
+        0,
+        28
+      ],
+      "left_source_neighbors": [
+        0,
+        0,
+        5
+      ],
+      "cut": "start",
+      "location": "living",
+      "shot": "assembly_wide",
+      "camera_and_acting_direction": "Wide triangle: younger left, Redhead right, Mom behind. Two siblings contest one dark flat object. Establish all three positions."
+    },
+    {
+      "index": 2,
+      "scene": "house_rule",
+      "source_range": [
+        30,
+        75
+      ],
+      "output_range": [
+        15,
+        37
+      ],
+      "sampled_source_in_out": [
+        30,
+        74
+      ],
+      "left_source_neighbors": [
+        29,
+        30,
+        35
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "authority_reveal",
+      "camera_and_acting_direction": "Push toward Mom between siblings. Her gaze catches both; the object remains below faces."
+    },
+    {
+      "index": 3,
+      "scene": "house_rule",
+      "source_range": [
+        76,
+        155
+      ],
+      "output_range": [
+        38,
+        77
+      ],
+      "sampled_source_in_out": [
+        76,
+        154
+      ],
+      "left_source_neighbors": [
+        75,
+        76,
+        81
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "arguing_pair",
+      "camera_and_acting_direction": "Three-quarter two-shot; hands converge toward the shared object, then recoil at Mom’s interruption."
+    },
+    {
+      "index": 4,
+      "scene": "house_rule",
+      "source_range": [
+        156,
+        227
+      ],
+      "output_range": [
+        78,
+        113
+      ],
+      "sampled_source_in_out": [
+        156,
+        226
+      ],
+      "left_source_neighbors": [
+        155,
+        156,
+        161
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "mother_rules",
+      "camera_and_acting_direction": "Cut to Mom as siblings open a clear sightline. Her raised arm, not a camera cut alone, interrupts their argument."
+    },
+    {
+      "index": 5,
+      "scene": "house_rule",
+      "source_range": [
+        228,
+        275
+      ],
+      "output_range": [
+        114,
+        137
+      ],
+      "sampled_source_in_out": [
+        228,
+        274
+      ],
+      "left_source_neighbors": [
+        227,
+        228,
+        233
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "father_enters",
+      "camera_and_acting_direction": "Reveal muscular Dad by the couch. Show empty hands before the board arrives."
+    },
+    {
+      "index": 6,
+      "scene": "house_rule",
+      "source_range": [
+        276,
+        341
+      ],
+      "output_range": [
+        138,
+        170
+      ],
+      "sampled_source_in_out": [
+        276,
+        340
+      ],
+      "left_source_neighbors": [
+        275,
+        276,
+        281
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "first_board",
+      "camera_and_acting_direction": "Frame the handle and Dad’s gripping hand; take board from below frame then hold DIBS at readable angle."
+    },
+    {
+      "index": 7,
+      "scene": "house_rule",
+      "source_range": [
+        342,
+        391
+      ],
+      "output_range": [
+        171,
+        195
+      ],
+      "sampled_source_in_out": [
+        342,
+        390
+      ],
+      "left_source_neighbors": [
+        341,
+        342,
+        347
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "trophy",
+      "camera_and_acting_direction": "Pull wider so board remains in one hand and trophy rises in the opposite. Dad, not either brother, is the incumbent."
+    },
+    {
+      "index": 8,
+      "scene": "undefeated",
+      "source_range": [
+        392,
+        426
+      ],
+      "output_range": [
+        196,
+        213
+      ],
+      "sampled_source_in_out": [
+        392,
+        426
+      ],
+      "left_source_neighbors": [
+        391,
+        392,
+        397
+      ],
+      "cut": "hard",
+      "location": "kitchen",
+      "shot": "cookie_reach",
+      "camera_and_acting_direction": "Counter-level near cookie and Redhead’s reaching hand; Dad’s advance grip/sign enters nearer lens and beats him."
+    },
+    {
+      "index": 9,
+      "scene": "undefeated",
+      "source_range": [
+        427,
+        479
+      ],
+      "output_range": [
+        214,
+        239
+      ],
+      "sampled_source_in_out": [
+        428,
+        478
+      ],
+      "left_source_neighbors": [
+        426,
+        427,
+        432
+      ],
+      "cut": "hard",
+      "location": "kitchen",
+      "shot": "kitchen_win",
+      "camera_and_acting_direction": "Counter reverse reveals Dad and his readable board. Leave cookie on plate unless the release is shown."
+    },
+    {
+      "index": 10,
+      "scene": "undefeated",
+      "source_range": [
+        480,
+        521
+      ],
+      "output_range": [
+        240,
+        260
+      ],
+      "sampled_source_in_out": [
+        480,
+        520
+      ],
+      "left_source_neighbors": [
+        479,
+        480,
+        485
+      ],
+      "cut": "hard",
+      "location": "bath",
+      "shot": "door_block",
+      "camera_and_acting_direction": "Dad beats Redhead to the bathroom entrance. Track door jamb and bath mat so this reads as a new room, not the kitchen."
+    },
+    {
+      "index": 11,
+      "scene": "undefeated",
+      "source_range": [
+        522,
+        575
+      ],
+      "output_range": [
+        261,
+        287
+      ],
+      "sampled_source_in_out": [
+        522,
+        574
+      ],
+      "left_source_neighbors": [
+        521,
+        522,
+        527
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "couch_win",
+      "camera_and_acting_direction": "Return to established red sofa: Dad occupies its comfortable spot, sign up. Seat supports him visibly."
+    },
+    {
+      "index": 12,
+      "scene": "undefeated",
+      "source_range": [
+        576,
+        634
+      ],
+      "output_range": [
+        288,
+        317
+      ],
+      "sampled_source_in_out": [
+        576,
+        634
+      ],
+      "left_source_neighbors": [
+        575,
+        576,
+        581
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "late_arrival",
+      "camera_and_acting_direction": "Reverse to Redhead arriving in doorway too late, Dad and sofa left; keep eyeline on occupied cushion."
+    },
+    {
+      "index": 13,
+      "scene": "undefeated",
+      "source_range": [
+        635,
+        722
+      ],
+      "output_range": [
+        318,
+        361
+      ],
+      "sampled_source_in_out": [
+        636,
+        722
+      ],
+      "left_source_neighbors": [
+        634,
+        635,
+        640
+      ],
+      "cut": "hard",
+      "location": "night",
+      "shot": "younger_sneaks",
+      "camera_and_acting_direction": "Same room, blue night light. Younger Brother enters, bent elbows and discrete steps; not Redhead or a duplicate of his outfit."
+    },
+    {
+      "index": 14,
+      "scene": "undefeated",
+      "source_range": [
+        723,
+        773
+      ],
+      "output_range": [
+        362,
+        386
+      ],
+      "sampled_source_in_out": [
+        724,
+        772
+      ],
+      "left_source_neighbors": [
+        722,
+        723,
+        728
+      ],
+      "cut": "hard",
+      "location": "night",
+      "shot": "asleep_claim",
+      "camera_and_acting_direction": "Reveal the sleeping father on the couch. Arm raises DIBS although face/eyes still read asleep."
+    },
+    {
+      "index": 15,
+      "scene": "undefeated",
+      "source_range": [
+        774,
+        805
+      ],
+      "output_range": [
+        387,
+        402
+      ],
+      "sampled_source_in_out": [
+        774,
+        804
+      ],
+      "left_source_neighbors": [
+        773,
+        774,
+        779
+      ],
+      "cut": "hard",
+      "location": "night",
+      "shot": "younger_disbelief",
+      "camera_and_acting_direction": "Younger Brother looks up from sign to Dad and lifts both hands in disbelief. Keep arms clear of face at apex."
+    },
+    {
+      "index": 16,
+      "scene": "undefeated",
+      "source_range": [
+        806,
+        845
+      ],
+      "output_range": [
+        403,
+        422
+      ],
+      "sampled_source_in_out": [
+        806,
+        844
+      ],
+      "left_source_neighbors": [
+        805,
+        806,
+        811
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "jax_challenge",
+      "camera_and_acting_direction": "Day, Redhead addresses Dad from the doorway asking about his undefeated streak. The younger brother does not deliver this line."
+    },
+    {
+      "index": 17,
+      "scene": "undefeated",
+      "source_range": [
+        846,
+        930
+      ],
+      "output_range": [
+        423,
+        465
+      ],
+      "sampled_source_in_out": [
+        846,
+        930
+      ],
+      "left_source_neighbors": [
+        845,
+        846,
+        851
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "dad_brag",
+      "camera_and_acting_direction": "Look down sofa axis; Dad gestures triumphantly, seated weight kept on cushion."
+    },
+    {
+      "index": 18,
+      "scene": "undefeated",
+      "source_range": [
+        931,
+        985
+      ],
+      "output_range": [
+        466,
+        492
+      ],
+      "sampled_source_in_out": [
+        932,
+        984
+      ],
+      "left_source_neighbors": [
+        930,
+        931,
+        936
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "record_on_sign",
+      "camera_and_acting_direction": "Hold board so its changing claim reads as a boast about beating kids, without hiding Dad’s expression."
+    },
+    {
+      "index": 19,
+      "scene": "new_challenger",
+      "source_range": [
+        986,
+        1089
+      ],
+      "output_range": [
+        493,
+        544
+      ],
+      "sampled_source_in_out": [
+        986,
+        1088
+      ],
+      "left_source_neighbors": [
+        985,
+        986,
+        991
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "baby_reveal",
+      "camera_and_acting_direction": "Low angle on Baby Sister seated on rug. Establish feet contacting rug, her small scale and unique light hair."
+    },
+    {
+      "index": 20,
+      "scene": "new_challenger",
+      "source_range": [
+        1090,
+        1151
+      ],
+      "output_range": [
+        545,
+        575
+      ],
+      "sampled_source_in_out": [
+        1090,
+        1150
+      ],
+      "left_source_neighbors": [
+        1089,
+        1090,
+        1095
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "baby_call",
+      "camera_and_acting_direction": "Baby lifts her hand to call; retain gesture and raised arm silhouette."
+    },
+    {
+      "index": 21,
+      "scene": "new_challenger",
+      "source_range": [
+        1152,
+        1209
+      ],
+      "output_range": [
+        576,
+        604
+      ],
+      "sampled_source_in_out": [
+        1152,
+        1208
+      ],
+      "left_source_neighbors": [
+        1151,
+        1152,
+        1157
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "translation",
+      "camera_and_acting_direction": "Reveal older Redhead behind baby interpreting the call. He cannot hold her product or substitute for her claim."
+    },
+    {
+      "index": 22,
+      "scene": "new_challenger",
+      "source_range": [
+        1210,
+        1290
+      ],
+      "output_range": [
+        605,
+        645
+      ],
+      "sampled_source_in_out": [
+        1210,
+        1290
+      ],
+      "left_source_neighbors": [
+        1209,
+        1210,
+        1215
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "slow_board",
+      "camera_and_acting_direction": "Over baby’s shoulder facing Dad on couch: his board rises after her claim. Keep hand, board and reaction in one readable composition."
+    },
+    {
+      "index": 23,
+      "scene": "taking_over",
+      "source_range": [
+        1291,
+        1365
+      ],
+      "output_range": [
+        646,
+        682
+      ],
+      "sampled_source_in_out": [
+        1292,
+        1364
+      ],
+      "left_source_neighbors": [
+        1290,
+        1291,
+        1296
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "banana_transfer",
+      "camera_and_acting_direction": "Dad holds banana, next Baby Sister holds same banana, Dad points to her. Establish donor→receiver timing before reacquisition of the sign."
+    },
+    {
+      "index": 24,
+      "scene": "taking_over",
+      "source_range": [
+        1366,
+        1400
+      ],
+      "output_range": [
+        683,
+        700
+      ],
+      "sampled_source_in_out": [
+        1366,
+        1400
+      ],
+      "left_source_neighbors": [
+        1365,
+        1366,
+        1371
+      ],
+      "cut": "hard",
+      "location": "tv",
+      "shot": "tv_claim",
+      "camera_and_acting_direction": "Baby takes the television; keep the remote and screen distinct. Construct an original simple in-world TV graphic, no source texture."
+    },
+    {
+      "index": 25,
+      "scene": "taking_over",
+      "source_range": [
+        1401,
+        1437
+      ],
+      "output_range": [
+        701,
+        718
+      ],
+      "sampled_source_in_out": [
+        1402,
+        1436
+      ],
+      "left_source_neighbors": [
+        1400,
+        1401,
+        1406
+      ],
+      "cut": "hard",
+      "location": "drive",
+      "shot": "car_claim",
+      "camera_and_acting_direction": "Baby atop parked car. Roof provides support; no running car or implied unsafe driving. Blue house and parked car orient the cut."
+    },
+    {
+      "index": 26,
+      "scene": "taking_over",
+      "source_range": [
+        1438,
+        1481
+      ],
+      "output_range": [
+        719,
+        740
+      ],
+      "sampled_source_in_out": [
+        1438,
+        1480
+      ],
+      "left_source_neighbors": [
+        1437,
+        1438,
+        1443
+      ],
+      "cut": "hard",
+      "location": "drive",
+      "shot": "dad_claim",
+      "camera_and_acting_direction": "Widen: Dad stands left of same car, baby on roof, eye lines connect. Do not add a fall or leap where source uses a cut."
+    },
+    {
+      "index": 27,
+      "scene": "taking_over",
+      "source_range": [
+        1482,
+        1529
+      ],
+      "output_range": [
+        741,
+        764
+      ],
+      "sampled_source_in_out": [
+        1482,
+        1528
+      ],
+      "left_source_neighbors": [
+        1481,
+        1482,
+        1487
+      ],
+      "cut": "hard",
+      "location": "drive",
+      "shot": "on_head",
+      "camera_and_acting_direction": "After cut baby is supported on Dad’s head; re-parent after cut without crossing face. Dad walks clear of car."
+    },
+    {
+      "index": 28,
+      "scene": "taking_over",
+      "source_range": [
+        1530,
+        1568
+      ],
+      "output_range": [
+        765,
+        784
+      ],
+      "sampled_source_in_out": [
+        1530,
+        1568
+      ],
+      "left_source_neighbors": [
+        1529,
+        1530,
+        1535
+      ],
+      "cut": "hard",
+      "location": "kitchen",
+      "shot": "head_carry",
+      "camera_and_acting_direction": "Continue same contact through walk in kitchen; preserve attachment and avoid ceiling while maintaining kitchen identity."
+    },
+    {
+      "index": 29,
+      "scene": "taking_over",
+      "source_range": [
+        1569,
+        1635
+      ],
+      "output_range": [
+        785,
+        817
+      ],
+      "sampled_source_in_out": [
+        1570,
+        1634
+      ],
+      "left_source_neighbors": [
+        1568,
+        1569,
+        1574
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "late_sign",
+      "camera_and_acting_direction": "Return to sofa room: baby still on Dad, he presents board too late. Do not let board obscure baby or face in a critical witness."
+    },
+    {
+      "index": 30,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1636,
+        1683
+      ],
+      "output_range": [
+        818,
+        841
+      ],
+      "sampled_source_in_out": [
+        1636,
+        1682
+      ],
+      "left_source_neighbors": [
+        1635,
+        1636,
+        1641
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "mom_entry",
+      "camera_and_acting_direction": "Doorway reveals Mom coming inside holding a slipper. Arm not yet raised; sofa on opposite side."
+    },
+    {
+      "index": 31,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1684,
+        1746
+      ],
+      "output_range": [
+        842,
+        873
+      ],
+      "sampled_source_in_out": [
+        1684,
+        1746
+      ],
+      "left_source_neighbors": [
+        1683,
+        1684,
+        1689
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "mom_threat",
+      "camera_and_acting_direction": "Cut tighter to Mom raising the slipper. Keep the strap visible instead of confusing its silhouette with her hand."
+    },
+    {
+      "index": 32,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1747,
+        1804
+      ],
+      "output_range": [
+        874,
+        902
+      ],
+      "sampled_source_in_out": [
+        1748,
+        1804
+      ],
+      "left_source_neighbors": [
+        1746,
+        1747,
+        1752
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "baby_beats_mom",
+      "camera_and_acting_direction": "Baby atop Dad reacts to the slipper. Keep Dad’s worried eyeline distinct from baby’s signal."
+    },
+    {
+      "index": 33,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1805,
+        1871
+      ],
+      "output_range": [
+        903,
+        935
+      ],
+      "sampled_source_in_out": [
+        1806,
+        1870
+      ],
+      "left_source_neighbors": [
+        1804,
+        1805,
+        1810
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "slipper_release",
+      "camera_and_acting_direction": "Mom at right releases slipper to left, followed by empty hand. Project the arc off Mom’s silhouette. Dad still supports baby."
+    },
+    {
+      "index": 34,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1872,
+        1919
+      ],
+      "output_range": [
+        936,
+        959
+      ],
+      "sampled_source_in_out": [
+        1872,
+        1918
+      ],
+      "left_source_neighbors": [
+        1871,
+        1872,
+        1877
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "baby_catch",
+      "camera_and_acting_direction": "Baby now holds the same slipper above Dad’s head. Dad looks upward in alarm, not toward a second slipper."
+    },
+    {
+      "index": 35,
+      "scene": "slipper_and_help",
+      "source_range": [
+        1920,
+        2000
+      ],
+      "output_range": [
+        960,
+        1000
+      ],
+      "sampled_source_in_out": [
+        1920,
+        2000
+      ],
+      "left_source_neighbors": [
+        1919,
+        1920,
+        1925
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "help_board",
+      "camera_and_acting_direction": "Widen for the payoff: Dad’s board reads HELP; sister retains slipper. Establish both holders and neither label overlaps a face."
+    },
+    {
+      "index": 36,
+      "scene": "signoff",
+      "source_range": [
+        2001,
+        2107
+      ],
+      "output_range": [
+        1001,
+        1053
+      ],
+      "sampled_source_in_out": [
+        2002,
+        2106
+      ],
+      "left_source_neighbors": [
+        2000,
+        2001,
+        2006
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "jax_signoff",
+      "camera_and_acting_direction": "Older Redhead addresses camera. Dad and Mom stay background only; front hand does not obscure necklace or face."
+    },
+    {
+      "index": 37,
+      "scene": "signoff",
+      "source_range": [
+        2108,
+        2152
+      ],
+      "output_range": [
+        1054,
+        1076
+      ],
+      "sampled_source_in_out": [
+        2108,
+        2152
+      ],
+      "left_source_neighbors": [
+        2107,
+        2108,
+        2113
+      ],
+      "cut": "hard",
+      "location": "living",
+      "shot": "jax_own_board",
+      "camera_and_acting_direction": "Redhead presents a board for the final challenge. This one is his prop, not Dad’s board teleporting."
+    },
+    {
+      "index": 38,
+      "scene": "signoff",
+      "source_range": [
+        2153,
+        2164
+      ],
+      "output_range": [
+        1077,
+        1082
+      ],
+      "sampled_source_in_out": [
+        2154,
+        2164
+      ],
+      "left_source_neighbors": [
+        2152,
+        2153,
+        2158
+      ],
+      "cut": "hard",
+      "location": "tag",
+      "shot": "comic_sting",
+      "camera_and_acting_direction": "Original abstract bright native graphic hit for short terminal source flash, with no stock-/source-derived pixels, hazard or new narrative action."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+"""Single-slot, public-code/native-private V1.1 runner. Only actual authorized GitHub executes render."""
+from pathlib import Path
+import os,sys,json,time,hashlib,subprocess,urllib.request,zipfile,shutil,re
+import transport_probe as crypt
+def require(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def read(p):return json.loads(Path(p).read_bytes())
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def record(p,o):Path(p).write_bytes(crypt.canonical(o))
+def run(log,args):
+    with Path(log).open('ab') as f:r=subprocess.run([str(x) for x in args],stdout=f,stderr=subprocess.STDOUT)
+    require(r.returncode==0,'private native step failed; inspect encrypted diagnostics')
+def ctx():
+    e=crypt.envctx()
+    return {**e,'runner_name':os.environ['RUNNER_NAME']}
+def fetch(url):
+    q=urllib.request.Request(url+'?nonce='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'jax-runner-public-control'})
+    with urllib.request.urlopen(q,timeout=12) as res:return res.read(4_000_000)
+def wait_control(url,phase,expected,maxwait=900):
+    until=time.monotonic()+maxwait
+    while time.monotonic()<until:
+        try:
+            raw=fetch(url+'/'+phase+'.json')
+            bundle=json.loads(raw)
+            require(bundle['context']==ctx() and bundle['phase']==phase and bundle['basis']==expected,'stale control')
+            return bundle
+        except Exception:time.sleep(5)
+    raise RuntimeError('root decision absent or stale')
+def encrypt_checkpoint(src,dest,pub,phase,include):
+    src,dest=Path(src),Path(dest);zpath=dest.with_suffix('.zip')
+    with zipfile.ZipFile(zpath,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+        for p in sorted(src.rglob('*')):
+            if p.is_file() and not p.is_symlink() and include(p.relative_to(src)):z.write(p,p.relative_to(src).as_posix())
+    try:dest.write_bytes(crypt.encrypt(pub,zpath.read_bytes(),{**ctx(),'direction':phase}))
+    finally:zpath.unlink(missing_ok=True)
+def prep_bundle(stage,pub,output):
+    s=Path(stage);job=s/'scene';out=Path(output);out.mkdir(mode=0o700,parents=True,exist_ok=True)
+    native=read(job/'native.json');pre=read(s/'preflight-numeric.json')
+    require(pre['actual_native_sha256']==digest(job/'native.blend') and pre['full_snapshot_sha256']==digest(job/'native.json'),'preflight hash changed')
+    require(native['frame_range']==[0,113] and len(native['frames'])==114,'unexpected scene scope')
+    # No raw native, original asset, source still, source video, logs, or private records printed.
+    record(out/'preflight-public.json',{'context':ctx(),'native_sha256':pre['actual_native_sha256'],'snapshot_sha256':pre['full_snapshot_sha256'],'semantic_snapshot_sha256':pre['semantic_snapshot_sha256'],'semantic_donor_sha256':pre['semantic_donor_sha256'],'frames':114,'camera_count':pre['cameras'],'status':'actual native preflight, no render approval or picture'})
+    # Restricted native checkpoint available only encrypted for Root/A5 exact inspection.
+    encrypt_checkpoint(s,out/'prep-private.enc',pub,'prep-private',lambda p:p.parts[0]=='scene' or p.name=='preflight-numeric.json')
+def apply_init(stage,pub,output,url,tool):
+    w=Path(stage);job=w/'scene';out=Path(output);c=w/'controller';c.mkdir(exist_ok=False,mode=0o700)
+    expect={'native_sha256':digest(job/'native.blend'),'snapshot_sha256':digest(job/'native.json')}
+    b=wait_control(url,'preflight-approved',expect)
+    require(b['decision']=='native_physical_preflight_pass_for_v11_only','preflight not approved')
+    for rel,body in b['files'].items():
+        require(re.fullmatch(r'[a-zA-Z0-9_.-]+',rel),'invalid control file')
+        if rel in {'physical.json','root-native-proof.json','qa-native-proof.json'}:p=job/rel
+        else:p=c/rel
+        actual=body.encode('utf-8');require(crypt.digest(actual)==b['sha256'][rel],'control bytes changed');p.write_bytes(actual)
+    spec=read(job/'spec.json')
+    for name in ['physical.json','root-native-proof.json','qa-native-proof.json']:
+        if name not in spec['dependencies']:spec['dependencies'].append(name)
+    spec['dependencies']=sorted(set(spec['dependencies']));record(job/'spec.json',spec)
+    capacity=read(c/'capacity.json');e=ctx()
+    require(capacity['repository']==e['repository'] and capacity['workflow_commit']==e['workflow_commit'] and str(capacity['run_id'])==e['run_id'] and str(capacity['run_attempt'])==e['run_attempt'] and capacity['max_free_parallel_jobs']==1 and capacity['free_authorized'] is True,'invalid capacity')
+    pr=read(c/'job-provider-readback.json')
+    require(pr['run_id']==int(e['run_id']) and pr['runner_name']==e['runner_name'] and pr['status']=='in_progress' and int(pr['id'])>0,'wrong live job')
+    run(c/'private-stage.log',[sys.executable,tool,'init',job])
+    run(c/'private-stage.log',[sys.executable,tool,'checkpoint',job,w/'store','input-lock'])
+    receipt={'context':ctx(),'job_sha256':digest(job/'job.json'),'manifest_sha256':digest(w/'store/snapshots/input-lock.json'),'decision':'current frozen input, no rendered frames'}
+    record(out/'input-lock-public.json',receipt)
+    encrypt_checkpoint(w,out/'input-lock-private.enc',pub,'input-lock-private',lambda p:p.parts[0] in {'store','controller'})
+def render(stage,pub,output,url,tool):
+    w=Path(stage);job=w/'scene';c=w/'controller';out=Path(output);expect={'job_sha256':digest(job/'job.json'),'manifest_sha256':digest(w/'store/snapshots/input-lock.json')}
+    b=wait_control(url,'render-go',expect)
+    require(b['decision']=='render_v11_witness_only' and b['witness_ordinals']==[45,95] and b['restore_verified'] is True,'invalid/missing actual root go')
+    plan=c/'runner-plan.json'
+    run(c/'private-stage.log',[sys.executable,tool,'runner-partition',job,c/'capacity.json',plan,'--workers','1','--only','45:45','--only','95:95'])
+    e=ctx();pr=read(c/'job-provider-readback.json')
+    proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':digest(plan),'repository':e['repository'],'workflow_commit':e['workflow_commit'],'run_id':int(e['run_id']),'run_attempt':int(e['run_attempt']),'job_id':int(pr['id']),'job_key':e['job'],'runner_name':e['runner_name'],'status':'in_progress','job_evidence':{'path':'job-provider-readback.json','sha256':digest(c/'job-provider-readback.json')}}
+    record(c/'runner-proof.json',proof)
+    run(c/'private-stage.log',[sys.executable,tool,'render',job,'--threads','2','--runner-plan',plan,'--shard','shard-01','--runner-proof',c/'runner-proof.json'])
+    run(c/'private-stage.log',[sys.executable,tool,'plan',job,'--deep'])
+    receipt=read(job/'runner-receipt.json')
+    record(out/'witness-public-receipt.json',{'context':ctx(),'job_sha256':digest(job/'job.json'),'runner_receipt_sha256':digest(job/'runner-receipt.json'),'frame_ordinals':[45,95],'status':'actual rendered native witness data, QA pending'})
+    encrypt_checkpoint(w,out/'witness-private.enc',pub,'witness-private',lambda p:p.parts[0] in {'scene','controller'})
+def main():
+    op=sys.argv[1]
+    if op=='prep-bundle':prep_bundle(*sys.argv[2:])
+    elif op=='init':apply_init(*sys.argv[2:])
+    elif op=='render':render(*sys.argv[2:])
+    else:raise ValueError('unsupported action')
+if __name__=='__main__':main()
+

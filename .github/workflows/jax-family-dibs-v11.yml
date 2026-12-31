@@ -1,0 +1,119 @@
+name: JAX Family DIBS S01 actual native V1.1 (gated)
+on:
+  push:
+    branches: [jax-family-four-dibs-20261231]
+    paths: ['.github/workflows/jax-family-dibs-v11.yml']
+permissions:
+  contents: read
+jobs:
+  scene-witness:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout exact public-safe orchestration code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            family-production
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Existing authorized canonical source (ephemeral, no artifact)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b4cb036572b96b840bb7bb04b553ddd0688717d7
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            production-assets/source/slipper/
+            production-assets/source/teacher/TRANSPORT.json
+            production-assets/source/teacher/scripts/
+            production-assets/source/teacher/parts/cast/
+            production-assets/tools/frame-receipt/
+            production-v1-system/
+            assets/cast/dad/acc_63690008.png
+            assets/cast/jax/acc_14603381296.png
+            handoff/face/
+            lab/Dad-Tank-V2.blend
+            astra/pa10/fabric.py
+            astra/pa10/stage.py
+            JAX_FAMILY_REDHEAD.jpg
+      - name: Pinned free standard toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          python3 -m venv "$RUNNER_TEMP/jax-python"
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3
+          echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
+          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core
+      - name: Reconstruct authorized native and sample all 114 actual poses (no render)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python family-production/episodes/dibs/build_dibs.py --repo "$GITHUB_WORKSPACE/canonical" --stage "$RUNNER_TEMP/dibs" --blender blender
+          python family-production/episodes/dibs/verify_fresh.py --stage "$RUNNER_TEMP/dibs" --blender blender
+          python family-production/runner/public_v11_runner.py prep-bundle "$RUNNER_TEMP/dibs" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output"
+      - name: Upload public numerical evidence only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-preflight-numeric-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/preflight-public.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restricted exact native checkpoint, authenticated ciphertext only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-preflight-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/prep-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Await independent and Root approvals, initialize only exact current native
+        shell: bash
+        run: |
+          set -euo pipefail
+          python family-production/runner/public_v11_runner.py init "$RUNNER_TEMP/dibs" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output" "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-dibs-20261231/family-production/control/$GITHUB_RUN_ID" "$GITHUB_WORKSPACE/production-v1-system/v1.py"
+      - name: Upload current immutable job receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-input-lock-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-public.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restricted restorable input-lock ciphertext
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-input-lock-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Actual native witness render only after Root external restore and approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          python family-production/runner/public_v11_runner.py render "$RUNNER_TEMP/dibs" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output" "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-dibs-20261231/family-production/control/$GITHUB_RUN_ID" "$GITHUB_WORKSPACE/production-v1-system/v1.py"
+      - name: Actual witness receipt metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-witness-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-public-receipt.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restricted native witness archive, ciphertext only until QA
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-witness-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+

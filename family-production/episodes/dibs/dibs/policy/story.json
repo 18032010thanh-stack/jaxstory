@@ -1,0 +1,96 @@
+{
+  "episode": "DIBS",
+  "story": {
+    "house_rule": {
+      "source_range": [
+        0,
+        391
+      ],
+      "output_range": [
+        0,
+        195
+      ],
+      "meaning": "The quickest claimant wins. Mom ends a dispute; Dad silently enters with a board and trophy."
+    },
+    "undefeated": {
+      "source_range": [
+        392,
+        985
+      ],
+      "output_range": [
+        196,
+        492
+      ],
+      "meaning": "A cookie, bathroom, and comfy seat fall to Dad. The younger brother tries the couch while Dad sleeps and still loses; Redhead teases Dad."
+    },
+    "new_challenger": {
+      "source_range": [
+        986,
+        1290
+      ],
+      "output_range": [
+        493,
+        645
+      ],
+      "meaning": "Baby Sister discovers her own way to call dibs. Redhead translates. Father only notices after her call."
+    },
+    "taking_over": {
+      "source_range": [
+        1291,
+        1635
+      ],
+      "output_range": [
+        646,
+        817
+      ],
+      "meaning": "Sister beats Dad to his banana, television time and car, then claims Dad himself, riding on his head; his usual sign cannot keep up."
+    },
+    "slipper_and_help": {
+      "source_range": [
+        1636,
+        2000
+      ],
+      "output_range": [
+        818,
+        1000
+      ],
+      "meaning": "Mom enters with her slipper, baby calls first, Mom releases it and baby catches it. Defeated Dad silently changes his sign."
+    },
+    "signoff": {
+      "source_range": [
+        2001,
+        2164
+      ],
+      "output_range": [
+        1001,
+        1082
+      ],
+      "meaning": "Redhead invites the audience to a last round and displays his own board. A native abstract comic hit supplies the terminal sting, no stock footage."
+    }
+  },
+  "this_scene": {
+    "source": [
+      0,
+      227
+    ],
+    "output": [
+      0,
+      113
+    ],
+    "native": [
+      1,
+      114
+    ],
+    "intent": "Two brothers both reach for the SAME television remote; Mom steps in with a first-claim rule. Dad is not present until the next scene, source 228."
+  },
+  "vietnamese_dialogue_policy": {
+    "script": {
+      "path": "dialogue-script-vi.txt",
+      "sha256": "b37b9419e79bd573376e2bc85719c11f7a213cd964706db87fff34911462fd4c"
+    },
+    "planned_cues": {
+      "path": "dialogue-vi-cues-draft.json",
+      "sha256": "8bbf4a69a3c786a00d33779d67c785b6accf041f7b36e0e00a696310ab3b17c7"
+    }
+  }
+}

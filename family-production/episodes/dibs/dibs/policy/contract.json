@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "style": "stylized_3d_roblox_cartoon",
+  "duration_policy": "source_clock_unchanged",
+  "source_sha256": "2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
+  "source_clock_sha256": "292efd324f6695fd476b02cdcac4aaa49f01dd4689fa7f338bcd0dd08516e868",
+  "story_sha256": "0da5805ae90595cadfeb31e6ac60a9711e20b6877f64c840c824aa0a781ec439",
+  "donor_snapshot_sha256": "7d8e67136622a22d034886a6a591e59d92dc0a0a46e1b353177fbb3c50eaac82",
+  "source_roles": {
+    "Redhead": {
+      "source_actor_id": "older_tousled",
+      "role": "older son and first-person storyteller",
+      "family_role": "older_black_hair_son",
+      "story_lead": true,
+      "location": "right foreground, facing younger left of him",
+      "whole_source_role_rationale": "Shaggy tall hair; black long-sleeve/zip-front; right of opening siblings, late to cookie/couch, translates baby’s gesture, final direct address.",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      }
+    },
+    "YoungerBrother": {
+      "source_actor_id": "younger_short",
+      "role": "separate younger son",
+      "family_role": "younger_black_hair_brother",
+      "story_lead": false,
+      "location": "left foreground, facing older right of him",
+      "whole_source_role_rationale": "Short slick hair, short-sleeve dark tee; left opening, same actor at night; shirt front has text including “don’t make me mad”. Shirt back visible at F774.",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      }
+    },
+    "Mother": {
+      "source_actor_id": "mom",
+      "role": "establishes house rule, brings slipper",
+      "family_role": "other",
+      "story_lead": false,
+      "location": "between them upstage, then central rule-delivery face",
+      "whole_source_role_rationale": "Long light hair, light aqua sleeves and white lower outfit; center behind sons then enters screen right at end with slipper.",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "4186e7d6a93da10a49394b7f8b0bd785ed23f20afb93ab98987b6f55ae7e1ff3"
+      }
+    }
+  },
+  "targets": {
+    "Redhead": {
+      "donor_id": "TCH-REDHEAD-FAMILY",
+      "canonical_actor_id": "Redhead",
+      "family_role": "redhead_older_main",
+      "wardrobe": "preserve",
+      "outfit_intent": "Keep canonical red-black streetwear jacket, undershirt, star and jeans.",
+      "donor_source_actor_id": null,
+      "story_assignment": "lead",
+      "identity_overrides": {},
+      "outfit_elements": {
+        "outer": "red_black_streetwear_jacket",
+        "inner": "black_shirt",
+        "necklace": "star",
+        "pants": "jeans"
+      },
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "f2d07b95691f8cc95b99bf5cca399d797ada6d89bb2c8d423cdd10f7fe6dec85"
+      }
+    },
+    "YoungerBrother": {
+      "donor_id": "SL.CH.BROTHER",
+      "canonical_actor_id": "SL.CH.BROTHER",
+      "family_role": "younger_black_hair_brother",
+      "wardrobe": "new_design",
+      "outfit_intent": "New source-relevant chest graphic on black tee; preserve native dog graphic on back, all five other torso UV surfaces and all skin/hair.",
+      "donor_source_actor_id": "younger_short",
+      "story_assignment": "separate younger son",
+      "identity_overrides": {}
+    },
+    "Mother": {
+      "donor_id": "SL.CH.MOM_REAL",
+      "canonical_actor_id": "SL.CH.MOM_REAL",
+      "family_role": "other",
+      "wardrobe": "preserve",
+      "outfit_intent": "Keep exact approved mint and white clothes with platinum shoulder-length hair; glasses not worn for this source.",
+      "donor_source_actor_id": "mom",
+      "story_assignment": "establishes house rule, brings slipper",
+      "identity_overrides": {}
+    }
+  },
+  "mapping": {
+    "Redhead": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "Owner-directed older son recast from shaggy narrator to original canon Redhead."
+    },
+    "YoungerBrother": {
+      "actor": "YoungerBrother",
+      "change_intent": "retain_role",
+      "why": "Distinct actor role and intent physically seen in this source; not a label/body/color swap."
+    },
+    "Mother": {
+      "actor": "Mother",
+      "change_intent": "retain_role",
+      "why": "Distinct actor role and intent physically seen in this source; not a label/body/color swap."
+    }
+  },
+  "beats": [
+    {
+      "source_ordinals": [
+        0,
+        227
+      ],
+      "roles": [
+        "Redhead",
+        "YoungerBrother",
+        "Mother"
+      ],
+      "event": "Two brothers fight over a single TV remote. Mom intervenes.",
+      "intent": "House rule prevents fights. The next scene contrasts silent Dad versus spoken claims.",
+      "prop_ids": [
+        "remote"
+      ]
+    },
+    {
+      "source_ordinals": [
+        228,
+        391
+      ],
+      "roles": [],
+      "event": "Dad communicates by his board and trophy.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        392,
+        985
+      ],
+      "roles": [],
+      "event": "Three easy wins, the younger brother tries at dawn, and a boast.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        986,
+        1290
+      ],
+      "roles": [],
+      "event": "Sister learns to call; Jax translates; Dad is too late.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1291,
+        1635
+      ],
+      "roles": [],
+      "event": "The banana, TV, car and Dad himself become baby’s claims.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1636,
+        2000
+      ],
+      "roles": [],
+      "event": "Mom enters with a slipper; Baby claims it and Dad signs HELP.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2001,
+        2164
+      ],
+      "roles": [],
+      "event": "Jax invites a last round before the graphic accent.",
+      "intent": "Whole-source continuity; these actors/props are individually registered in the subsequent scene job and whole-source role proof rather than pretending they appear in this scene.",
+      "prop_ids": []
+    }
+  ],
+  "role_anchors": [
+    {
+      "scene": "s01-house-rule",
+      "role": "Redhead",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        1.79,
+        1.45,
+        2.7136
+      ],
+      "tolerance": 0.002,
+      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+    },
+    {
+      "scene": "s01-house-rule",
+      "role": "YoungerBrother",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        -1.79,
+        1.52,
+        2.8636
+      ],
+      "tolerance": 0.002,
+      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+    },
+    {
+      "scene": "s01-house-rule",
+      "role": "Mother",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        0,
+        5.11,
+        2.9536
+      ],
+      "tolerance": 0.002,
+      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+    }
+  ],
+  "project": {
+    "id": "jax_family",
+    "branch": "jax-family",
+    "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "lifecycle": "new",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "1ca53f4428466e847cec710aa652f53a0d4f2f93686b7c7c2bace9a2a47332c8"
+    }
+  },
+  "language_policy": {
+    "mode": "vietnamese_family_owner_explicit",
+    "script": "vi",
+    "voice": "vi",
+    "subtitle": "vi",
+    "episode_id": "family-four-dibs",
+    "why": "Current specific user direction covers all four supplied videos and permits existing BGM/SFX, requiring actual Vietnamese replacement dialogue and subtitles.",
+    "owner_approval": {
+      "path": "owner-language-approval.json",
+      "sha256": "4e880ad5636be6179144a0ff1631ee9a31c42f7660da9c4804d92a604a2ff4ef"
+    }
+  },
+  "dialogue_script": {
+    "path": "dialogue-script-vi.txt",
+    "sha256": "b37b9419e79bd573376e2bc85719c11f7a213cd964706db87fff34911462fd4c"
+  },
+  "script_language_review": "A4 trực tiếp rà 17 cue tiếng Việt: anh Jax kể xưng mình, phân biệt em trai và em gái, bố không nói bằng lời. Giữ bảng DIBS / HELP vật lý, chuyển nghĩa xí/cứu bố ở tiếng nói và phụ đề. Chưa thu/duyệt giọng thật."
+}

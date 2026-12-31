@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "assets": {
+    "original-house": {
+      "category": "environment",
+      "method": "self_build",
+      "provenance": "Authored from the empty native file for these four shots: full window opening, plaster structural piers, slab, rug, original sofa, television bench and outdoor tree/fence depth. No premade location.",
+      "fit_note": "Actual actor sweeps, home geometry, visibility and light relationship must be reviewed in this room at native world scale, no resized donor."
+    },
+    "mint-remote": {
+      "category": "specialized_small",
+      "method": "free_licensed",
+      "source_url": "https://mint.gg/free-3d-models/tv-remote-control",
+      "license": "CC0 1.0",
+      "license_evidence": {
+        "path": "asset-proof.json",
+        "sha256": "db54d9c2bab9f06809dc253ec516e517bc90c6610fcfa7f2865737a1d0c36a6a"
+      },
+      "search_attempts": [
+        {
+          "query": "CC0 slim black TV remote, buttons, source form, generic authority and output rights",
+          "outcome": "Mint GLB downloaded; 884368 bytes, three embedded PBR textures, correct form factor. Innerscene returned an unrelated warning mesh, rejected."
+        }
+      ],
+      "provenance": "Actual Mint CC0 remote read/download/parsed original file; audit asset-proof.json.",
+      "fit_note": "Held horizontally between block palms; approximately .29m in the custom scene units, surfaces checked at both grips."
+    },
+    "original-clock": {
+      "category": "other",
+      "method": "self_build",
+      "provenance": "Ordinary built-in background wall-clock housing and hands authored for this set.",
+      "fit_note": "Shallow wall-mounted late-morning indicator, above the arguing siblings, no commercial marks."
+    }
+  }
+}
