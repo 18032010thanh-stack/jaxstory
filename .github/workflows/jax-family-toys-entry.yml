@@ -1,4 +1,4 @@
-# Root activated exact R12 checked opening; render only after exact independent approval.
+# Root retry corrected job environment paths; render only after exact independent proof.
 name: Jax Family EP04 native Entry bounded approval
 on:
   push:
@@ -18,10 +18,14 @@ jobs:
     timeout-minutes: 50
     env:
       GH_TOKEN: ${{ github.token }}
-      JOB: ${{ runner.temp }}/ep04-toys-entry-job
-      PROOF: ${{ runner.temp }}/ep04-toys-provider-proof
       EP: batch/ep04-toys
     steps:
+      - name: Set private runtime paths on the actual runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RUNNER_TEMP"
+          printf 'JOB=%s/ep04-toys-entry-job\nPROOF=%s/ep04-toys-provider-proof\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
