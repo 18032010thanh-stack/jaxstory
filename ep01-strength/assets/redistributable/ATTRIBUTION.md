@@ -1,0 +1,6 @@
+# Licensed small assets: EP01 Strength
+These three exact GLBs are public redistributable sources, included solely so a GitHub runner can use the same 3D geometry without a third-party hotlink dependency. See the sibling episode `prop-source-lock.json` for original download links, byte counts and SHA-256. The stored originals are unchanged; only the downstream Blender scene adapts scale, materials or animation. No reference video/audio, face pack, donor rig, or private asset is included.
+
+- **Toothbrush** by Grab3D, [asset](https://grab3d.com/models/props/toothbrush/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Exact source GLB contains the toothbrush mesh and one attached material, no external dependencies. Rescaled/posed in scene.
+- **Banana** by Kenney, [asset](https://poly.pizza/m/5Z07I9KMob), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Curved single banana rescaled, with surface variation and animation in scene.
+- **Simple soccer football** by Smirnoff Alexander, [original model via Poly Pizza](https://poly.pizza/m/57u6P7Sr7K0), [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). Downstream Blender adaptation changes scale and adds animation; this credit must travel with exports using the model. No additional restrictions on the distributed source GLB.

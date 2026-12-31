@@ -6,7 +6,10 @@
     "license": "CC0 1.0 by Grab3D",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "notes": "Free native mesh; real blue toothbrush/bristles, normalized for bathroom action. Compared Poly by Google attribution asset and Hoplite CC0 authored variants before selecting available GLB.",
-    "credits": "Toothbrush by Grab3D, CC0 1.0, rescaled for interaction"
+    "credits": "Toothbrush by Grab3D, CC0 1.0, rescaled for interaction",
+    "checkout_path": "assets/redistributable/toothbrush.glb",
+    "checkout_byte_count": 834388,
+    "original_transport": "Unmodified original download bytes retained under the public source license for deterministic, authorized CI hydration."
   },
   "banana": {
     "source": "https://poly.pizza/m/5Z07I9KMob",
@@ -15,7 +18,10 @@
     "license": "CC0 1.0 by Kenney",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "notes": "Free curved banana with recognizable stylized silhouette. Actual Kenney model used with small material simplification; high-res Poly Haven bunch considered, but target single cartoon banana and repeated scene geometry is lighter here.",
-    "credits": "Banana by Kenney, CC0 1.0, size and surface adapted for scene"
+    "credits": "Banana by Kenney, CC0 1.0, size and surface adapted for scene",
+    "checkout_path": "assets/redistributable/banana.glb",
+    "checkout_byte_count": 10224,
+    "original_transport": "Unmodified original download bytes retained under the public source license for deterministic, authorized CI hydration."
   },
   "soccer": {
     "source": "https://poly.pizza/m/57u6P7Sr7K0",
@@ -24,6 +30,9 @@
     "license": "CC BY 3.0 by Smirnoff Alexander",
     "license_url": "https://creativecommons.org/licenses/by/3.0/",
     "notes": "Free credible pentagonal familiar black/white ball. Exact GLB same model preview; jersey likeness or stadium not imported. Used scaled with trajectory and rigid ball rotations; shrunk intentionally only in cartoon bite.",
-    "credits": "Simple soccer football by Smirnoff Alexander, CC BY 3.0 via Poly Pizza; size and animation added"
+    "credits": "Simple soccer football by Smirnoff Alexander, CC BY 3.0 via Poly Pizza; size and animation added",
+    "checkout_path": "assets/redistributable/soccer.glb",
+    "checkout_byte_count": 546684,
+    "original_transport": "Unmodified original download bytes retained under the public source license for deterministic, authorized CI hydration."
   }
 }
