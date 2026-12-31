@@ -14,6 +14,9 @@ p=argparse.ArgumentParser()
 p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
 p.add_argument('--stage',choices=['V1.1'],default='V1.1')
 p.add_argument('--portable',action='store_true',help='Top-level private stage job must own Dad donor and all source dependency data')
+p.add_argument('--act',default='full',choices=['full','s01-home','s02-park','s03-baby','s04-bananas','s05-pond-bench','s06-payoff'],
+               help='Keep one coherent job range; disjoint off-camera zones and definitely unused props excluded at build')
+
 arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 arg.output=arg.output.resolve()
 arg.dad=arg.dad.resolve()
@@ -35,6 +38,9 @@ S.world.node_tree.nodes.get('Background').inputs['Color'].default_value=(*color(
 S.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.46
 for mark in list(S.timeline_markers):S.timeline_markers.remove(mark)
 D=Dad(arg.dad);R=b.data.objects['Redhead']
+Dhead=b.data.objects['R6 | Head']
+assert 'Dad Misc 5' in {n.image.name for n in Dhead.active_material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image}, 'expected owner-approved Dad active neutral, not provisional Tank'
+assert b.data.objects.get('Dad | charcoal stringer') is None, 'no provisional overlay on owner-approved Dad'
 assert R.get('family_role')=='OLDER_BROTHER_MAIN'
 assert R['family_identity_upstream_sha256']=='e746369df2286098d4d48a17bb28948dd803257b1d404d13b0479870e87d8bdb'
 B2,bhead=support(R,'Brother_Shield',('201e26','edca91','222029'),'f3d39a','17151c',.82,'slick')
@@ -45,7 +51,7 @@ PLY1,phead=support(R,'Park_Player_Red',('ac4645','aa484b','404f63'),'bb845e','21
 PLY2,p2head=support(R,'Park_Player_Blue_Plaid',('526f9b','6184a8','353e4a'),'f2d2ac','d4b476',.86,'short')
 for o,hd,ids,skin,keep in [
     (R,b.data.objects['Redhead | Head'],(18,24,20,102,135),color('ffe0b2'),True),
-    (D,b.data.objects['R6 | Head'],(18,5,24,31,32,102,135),tuple(b.data.objects['R6 | Head'].active_material.diffuse_color[:3]),True),
+    (D,b.data.objects['R6 | Head'],(5,18,24,31,32,102,135),tuple(b.data.objects['R6 | Head'].active_material.diffuse_color[:3]),True),
     (B2,bhead,(134,24,20,87),color('f3d39a'),False),(SIS,shead,(52,114,128),color('fff0dd'),False),
     (KAR,khead,(67,18,102,87),color('eac8ad'),False),(SELL,vhead,(24,18),color('dfb17c'),False),
     (PLY1,phead,(24,18),color('bb845e'),False),(PLY2,p2head,(24,18),color('f2d2ac'),False),
@@ -459,7 +465,64 @@ for ob in ACTORS:
     for fc in ob.animation_data.action.fcurves:
         if fc.data_path=='["canonical_misc"]':
             for q in fc.keyframe_points:q.interpolation='CONSTANT'
-S.frame_start=1;S.frame_end=1458;S.camera=SHOTS[0][2];S.frame_set(1)
+S.frame_start=1;S.frame_end=1458
+if arg.act=='full':
+    S.camera=SHOTS[0][2]; S.frame_set(1)
+else:
+    acts=json.loads((HERE/'source-story.json').read_text())['acts']
+    a0=next(x for x in acts if x['id']==arg.act)
+    first,last=(q+1 for q in a0['output_ordinals'])
+    # Everything kept is authored natively; other disjoint room worlds are farther
+    # than every kept camera's clip range, so not useful to this act's physical compute.
+    groups=(P,) if arg.act=='s01-home' else (K,BT,L)
+    retired=set()
+    def outside(cam,vertices):
+        uv=[world_to_camera_view(S,cam,q) for q in vertices]
+        if all(q.z<=cam.data.clip_start for q in uv) or all(q.z>=cam.data.clip_end for q in uv):return True
+        return all(q.z>0 for q in uv) and (
+            all(q.x<-.035 for q in uv) or all(q.x>1.035 for q in uv) or
+            all(q.y<-.035 for q in uv) or all(q.y>1.035 for q in uv))
+    frame_cameras=[(f0,c) for f0,_,c,g in SHOTS if first<=f0<=last]
+    frame_checks=[]
+    for j0,(f0,c) in enumerate(frame_cameras):
+        end=frame_cameras[j0+1][0]-1 if j0+1<len(frame_cameras) else last
+        frame_checks.extend((k0,c) for k0 in sorted({f0,(f0+end)//2,end}))
+    pruning=[]
+    for g0 in groups:
+        cand=[ob for ob in g0.children_recursive if ob.type=='MESH']
+        first_conflict=None
+        for k0,c in frame_checks:
+            S.frame_set(k0)
+            for ob in cand:
+                if ob.hide_render:continue
+                if not outside(c,[ob.matrix_world@V(v) for v in ob.bound_box]):
+                    first_conflict=(k0,ob.name)
+                    break
+            if first_conflict:break
+        pruning.append({'attempted':g0.name,'native_frame_checks':len(frame_checks),'conservative_bound_conflict':first_conflict})
+        if not first_conflict:retired.update((g0,*g0.children_recursive))
+    room_active=(arg.act=='s01-home')
+    if room_active:retired.update(o for o in S.objects if o.get('park_sun'))
+    licensed_kept={
+        's01-home':{brush,sgn},'s02-park':{brush,sgn,ball},'s03-baby':{sgn},'s04-bananas':{sgn,TR,bn,*BBOX},
+        's05-pond-bench':{TR,bn,B6,*BBOX},'s06-payoff':{TR},
+    }[arg.act]
+    for ob in (sgn,brush,ball,bn,TR,B6,*BBOX):
+        if ob not in licensed_kept:retired.update((ob,*ob.children_recursive))
+    removed_camera_names={c.name for f0,name,c,g in SHOTS if f0<first or f0>last}
+    retired.update(o for o in S.objects if o.name in removed_camera_names)
+    for m in list(S.timeline_markers):
+        if not first<=m.frame<=last:S.timeline_markers.remove(m)
+    S.camera=next(cam for f0,name,cam,g in SHOTS if f0==first)
+    assert S.camera not in retired
+    flat=[(f0,n,c,g) for f0,n,c,g in SHOTS if first<=f0<=last]
+    # Lists used for the post-save index no longer retain removed datablocks.
+    SHOTS=flat
+    for ob in tuple(retired):
+        if ob.name in b.data.objects:b.data.objects.remove(ob,do_unlink=True)
+    S.frame_start=first;S.frame_end=last;S.frame_set(first)
+    S['exact_existing_source_output_ordinal_range']=a0['output_ordinals']
+    S['no_out_of_scope_geometry_reason']=json.dumps(pruning)
 arg.output.parent.mkdir(parents=True,exist_ok=True)
 b.context.preferences.filepaths.save_version=0
 b.ops.file.pack_all()
@@ -485,13 +548,13 @@ if arg.portable:
         assert bytes(im.packed_file.data)==blob
 b.ops.wm.save_as_mainfile(filepath=str(arg.output.resolve()),compress=True)
 index={"asset":"EP01 Strength", "stage":arg.stage,"status":"AUTHORING_NOT_QA_APPROVED","metadata_only":True,
-       "blender":b.app.version_string,"output_frame_count":1458, "native_resolution":[1080,1920],"native_fps":"30/1",
+       "blender":b.app.version_string,"production_scene_scope":arg.act,"native_frame_range":[S.frame_start,S.frame_end],"output_frame_count":1458, "native_resolution":[1080,1920],"native_fps":"30/1",
        "source_timing_public_safe":{"fps":"60/1","picture_seconds":"243/5","native_source_frames":2916,
                                      "mapping":"ordinal out n → source presentation ordinal 2n"},
        "shot_cameras":[{"native_frame":f,"camera":name,"set":g.name} for f,name,o,g in SHOTS],
        "literal_actor_roles":[o['family_actor_id'] for o in ACTORS],
        "technical_gates_unclaimed":["actual evaluated physical review", "current GitHub provider lease", "independent stage QA"],
-       "cast_source_references":{"lead":"TCH-REDHEAD canonical replacement","father":"unchanged native Tank rig; temporary weak arm shape as explicit story beat"},
+       "cast_source_references":{"lead":"TCH-REDHEAD canonical replacement","father":"Owner-approved Slipper-E canonical Tank rig and restored original auburn Pal; temporary weak arm shape is the explicit story beat, no bone modifications."},
        "never_upload_raw_native_or_original":True}
 arg.output.with_suffix('.index.json').write_text(json.dumps(index,indent=2)+'\n')
 print('Native authoring only:', len(SHOTS),'different camera beats;',len(list(S.objects)),'objects;',arg.output)

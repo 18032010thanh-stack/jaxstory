@@ -54,7 +54,11 @@ shape_anchors={
  'purchase_banana':'Same visible purchase banana',
  'second_contact':'Story hand-contact cue',
 }
-assert all(S.objects.get(n) and S.objects[n].type=='EMPTY' for n in shape_anchors.values())
+assert all(S.objects[n].type=='EMPTY' for n in shape_anchors.values() if n in S.objects)
+shape_anchors={k:n for k,n in shape_anchors.items() if n in S.objects}
+must_scene={'s01-home':{'fridge','toothbrush','sign'},'s02-park':{'toothbrush','sign','soccer'},'s03-baby':{'sign'},
+            's04-bananas':{'truck','held_banana','sign'},'s05-pond-bench':{'truck','held_banana','purchase_banana'},'s06-payoff':{'truck','second_contact'}}
+assert must_scene[scene_id]<=set(shape_anchors), (scene_id,shape_anchors)
 assert not set(shape_anchors.values())&seen
 seen|=set(shape_anchors.values())
 cameras=[o.name for o in S.objects if o.type=='CAMERA']
@@ -117,6 +121,26 @@ for ref in sorted(set(b.utils.blend_paths(absolute=True,packed=True))):
 for n in ('source-clock.json','source-story.json','prop-source-lock.json'):
     shutil.copyfile(HERE/n,job/n)
 ow('spec.json',spec)
+intent=json.loads((HERE/'camera-author-intents.json').read_text())
+cl=json.loads((HERE/'source-clock.json').read_text())
+ordinals=cl['output_to_source_ordinal']
+start,end=act['output_ordinals']
+marks=sorted((v.frame-1,v.camera.name) for v in S.timeline_markers if v.camera and start<=v.frame-1<=end)
+assert marks and marks[0][0]==start
+draft=[]
+for i,(l,n) in enumerate(marks):
+    h=marks[i+1][0]-1 if i+1<len(marks) else end
+    key=n.split()[0]
+    why,where,depth,goal,layers,moves,step,deg,min_hits=intent[key]
+    if i==0:why='scene_start'
+    draft.append({'range':[l,h],'source_ordinals':[ordinals[l],ordinals[h]],'camera':n,
+                  'camera_intent':goal,'location_id':where,'reason':why,'reason_detail':goal,
+                  'depth_context':depth,'depth_reason':layers,'depth_layers':layers,'minimum_distinct_art_hits':min_hits,
+                  'transition':'start' if not i else 'cut','motion_expected':moves,
+                  'continuous_path_limits':{'max_step_world':step,'max_turn_degrees':deg,'basis':'Authored native dolly/hold envelope; actual loaded comparison required.'},
+                  'view_reuse_reason':'Authored continuity cue if active: '+goal,
+                  'set_reuse_reason':'One physically continuous self-built household/park set with specific distinct visible zones and camera axes. '+layers})
+ow('cinematic-author-draft.json',{'schema':1,'scene':scene_id,'source_sha256':cl['source_sha256'],'status':'Needs actual locked source camera evidence, same-clock GitHub witnesses and independent review','segments':draft})
 # Actual approved roles never asserted here. A current completed style-collect plus
 # independent inspection and real source/style records are required before init.
 print('Inventory declared',len(out),len(art),len(cameras),'scene',scene_id,'; stage still ungated')

@@ -6,8 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 REPO='18032010thanh-stack/jaxstory'
-TANK_PIN='80a4d152e7f34c38513b5b0d8279552b41dc468f'
-TANK_SHA='185881115e4cac44fa2794e9909e5bda55c524f5e305a97e29e34d4876a322b4'
+DAD_CODE_REF='fab215a8b29ad0964e01d9b3727cef7dae5b00ac'
+DAD_CODE_BLOBS={'prepare_dad_approved.py':'bf803c61da7281cccf07f89c77d78b7860ea4a9b',
+                'extract_tank_approved.py':'6692b7119d66b12bbcd9ad2cdadcd6d3a525f705'}
 # Rear-corrected code revision; rendering gate still requires fresh review receipt.
 REDHEAD='3cae1d3ccaf444e69d6f0fa5a22933d5932502b9'
 CAST_PATH='batch/common_cast'
@@ -21,24 +22,26 @@ def req(stuff):
     actual=hashlib.sha256(data).hexdigest() if mode=='sha256' else hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
     if actual!=expected:raise RuntimeError("input failed exact digest "+dst.name)
     dst.write_bytes(data)
-p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--blender',default='blender')
+p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--blender',default='blender');p.add_argument('--scene',default='full')
 a=p.parse_args()
 out=a.root.resolve();out.mkdir(mode=0o700,parents=True)
 cp=out/'prep'/'redhead-code';cp.mkdir(parents=True)
+dadc=out/'prep'/'approved-dad-code';dadc.mkdir()
 pp=out/'prep'/'props';pp.mkdir()
 dst=out/'native';dst.mkdir()
 (dst/'deps').mkdir()
 download=f'https://raw.githubusercontent.com/{REPO}'
-T=out/'prep'/'Dad-Tank-V2.blend'
 fetches=[(f'{download}/{REDHEAD}/{CAST_PATH}/{n}',cp/n,h,'git-blob',32_000) for n,h in zip(NODE_FILES,NODE_BLOB)]
-fetches+=[(f'{download}/{TANK_PIN}/lab/Dad-Tank-V2.blend',T,TANK_SHA,'sha256',15_000_000)]
+fetches.extend((f'{download}/{DAD_CODE_REF}/batch/ep04-toys/{name}',dadc/name,sha,'git-blob',16_000) for name,sha in DAD_CODE_BLOBS.items())
 manifest=json.loads((HERE/'prop-source-lock.json').read_text())
 fetches.extend((v['download'],pp/(n+'.glb'),v['sha256'],'sha256',10_000_000) for n,v in manifest.items())
 with ThreadPoolExecutor(max_workers=6) as ex:list(ex.map(req,fetches))
 R=out/'prep'/'redhead-private'
 subprocess.run([sys.executable,str(cp/'prepare_redhead.py'),str(R),'--blender',a.blender],check=True)
-M=R/'Misc';D=dst/'deps'/'DadTank_JaxFamily_Donor.blend'
-subprocess.run([a.blender,'-b','--disable-autoexec','--python-exit-code','2','--python',str(HERE/'extract_tank.py'),'--',str(T),str(M),str(D)],check=True)
+M=R/'Misc';D=dst/'deps'/'DadTank_JaxFamily_ApprovedSlipperE.blend'
+dad_private=out/'prep'/'approved-dad-materialized'
+subprocess.run([sys.executable,str(dadc/'prepare_dad_approved.py'),str(dad_private),str(M),'--blender',a.blender],check=True)
+shutil.copyfile(dad_private/D.name,D)
 V=dst/'Strength_V11_WORKING.blend'
-subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V),'--portable'],check=True)
+subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V),'--portable','--act',a.scene],check=True)
 print('Actual Blender native episode prepared; no render and no QA approval claimed.')
