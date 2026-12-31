@@ -3,6 +3,10 @@
 import argparse, bisect, contextlib, fcntl, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
 from fractions import Fraction
 from pathlib import Path
+import style_guard as style
+import family_policy as family
+import runner_policy as runners
+import cinematic_guard as cinema
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "production-assets/tools/frame-receipt/frame_receipt.py"
@@ -116,11 +120,11 @@ def profile(spec, clock):
     must(clock["schema"]==SCHEMA and clock["output_fps"]=="30/1" and SHA.fullmatch(clock["source_sha256"]), "bad source clock")
     return a,b
 
-def tools():
+def tools(render=True):
     import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
-            "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender")),
-            "pillow_version":PIL.__version__}
+            "pinned_receipt_helper":digest(HELPER),**({"blender_binary":digest(exe("blender"))} if render else {}),
+            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py"),"runner_policy":digest(HERE/"runner_policy.py"),"cinematic_guard":digest(HERE/"cinematic_guard.py")}
 
 def init(root):
     with locked(root):
@@ -128,24 +132,36 @@ def init(root):
         spec = read(spec_file)
         clock = read(safe(root,spec["source_clock"]))
         a,b = profile(spec,clock)
+        if not family.fixture(spec):
+            must(spec.get("execution_policy")=="github_actions_only" and spec["backend"].startswith("github-actions-"),"production backend must be GitHub Actions only")
+            must(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_RUN_ID") and os.environ.get("GITHUB_REPOSITORY"),
+                 "lock production job on authorized GitHub runner runtime, no cloud render fallback")
         names = ["spec.json",spec["source_clock"],spec["native_blend"],*spec["dependencies"]]
         must(len(set(names))==len(names) and all(n not in {"job.json",".run.lock"} and
              not n.startswith(("chunks/","staging/","review/")) for n in names), "invalid or duplicate immutable input path")
+        style_state=style.validate(root,spec,clock)
         inventory = {n:digest(safe(root,n)) for n in names}
         job = {"schema":SCHEMA,"spec":spec,"files":inventory,"tools":tools(),
                "scope":"exact raw attempt lineage; art/physical QA is separate"}
+        if style_state is not None:job["style_state"]={k:v for k,v in style_state.items() if k!="fixed"}
         fresh(safe(root,"job.json"),job)
         return {"job_sha256":digest(root/"job.json"),"first":a,"last":b}
 
-def load_job(root, verify_tools=True):
+def load_job(root, verify_tools=False):
     j = read(safe(root,"job.json")); s = j["spec"]
     must(j["schema"]==SCHEMA, "unsupported job")
     for n,h in j["files"].items():
         must(digest(safe(root,n))==h, f"changed immutable input: {n}; create new attempt")
     must(read(safe(root,"spec.json"))==s, "spec differs from lock")
-    profile(s,read(safe(root,s["source_clock"])))
+    clock=read(safe(root,s["source_clock"]))
+    profile(s,clock)
+    state=style.validate(root,s,clock)
+    if state is not None:must(j["style_state"]=={k:v for k,v in state.items() if k!="fixed"},"stylized lock mismatch")
     if verify_tools:
         must(j["tools"]==tools(), "renderer/worker/tool identity changed; no automatic resume")
+    else:
+        must({k:v for k,v in j["tools"].items() if k!="blender_binary"}==tools(render=False),
+             "receipt/worker/tool identity changed; use pinned tooling")
     return j
 
 def receipt_call(action, root, directory, low, high):
@@ -172,7 +188,7 @@ def scan(root,job,deep=False):
             a,b=r["first"],r["last"]
             must(lo<=a<=b<=hi and re.fullmatch(rf"{a:08d}-{b:08d}-[0-9a-f]{{12}}",d.name), "invalid committed chunk range/name")
             files={f"render_{n:08d}.png" for n in range(a,b+1)}
-            optional={"receipt.json","blender.log","carry-evidence.json"}
+            optional={"receipt.json","blender.log","carry-evidence.json","runner-evidence.json"}
             must({x.name for x in d.iterdir()}-optional==files, "unexpected/absent chunk file")
             must(all(not x.is_symlink() and x.is_file() for x in d.iterdir()), "nonregular chunk content")
             must(r["schema"]==1 and r["kind"]=="raw" and r["lock_sha256"]==lock_sha and
@@ -198,11 +214,22 @@ def plan(root,deep=False):
                 "verification":"file_sha256+decoded_rgb" if deep else "file_sha256_against_verified_receipt",
                 "abandoned_staging_ignored":len(list(safe(root,"staging").glob("*")))}
 
-def run_render(root,threads,limit,only):
+def run_render(root,threads,limit,only,runner_plan=None,shard=None,runner_proof=None):
     must(1<=threads<=64 and limit>=0, "invalid threads/limit")
     with locked(root):
-        j=load_job(root); existing,miss=scan(root,j)
-        requested=set(miss)
+        j=load_job(root,verify_tools=True); existing,miss=scan(root,j)
+        synthetic=family.fixture(j["spec"])
+        binding=None;allowed=set(miss)
+        if not synthetic or any((runner_plan,shard,runner_proof)):
+            must(runner_plan and shard and runner_proof,"production render requires authorized GitHub runner plan, shard and proof; no cloud fallback")
+            binding,allowed=runners.binding(runner_plan,shard,runner_proof,digest(root/"job.json"),j["spec"]["output_ordinals"],synthetic)
+            bind=safe(root,"runner-binding.json")
+            if bind.exists():must(read(bind)==binding,"cannot resume shard on different unverified runner context")
+            else:
+                must(not existing,"runner shard must start from clean immutable job")
+                fresh(bind,binding)
+            must(set(existing)<=allowed,"worker has out-of-scope/overlapping frames")
+        requested=set(miss)&allowed
         if only:
             lo,hi=j["spec"]["output_ordinals"]
             requested=set()
@@ -212,10 +239,12 @@ def run_render(root,threads,limit,only):
                 a,b=map(int,m.groups())
                 must(lo<=a<=b<=hi,"--only outside job")
                 requested.update(range(a,b+1))
+            must(binding is None or requested<=allowed,"requested render outside authorized runner shard")
             requested.intersection_update(miss)
         batch=sorted(requested)
         if limit: batch=batch[:limit]
         if not batch:
+            if binding and set(existing)==allowed:seal_runner(root,binding,existing)
             return {"rendered":0,"verified":len(existing),"missing":ranges(miss)}
         first,last=j["spec"]["output_ordinals"]; s=j["spec"]
         groups=ranges(batch)
@@ -228,7 +257,7 @@ def run_render(root,threads,limit,only):
                        "-t",str(threads),"--python-exit-code","1","--python",str(HERE/"blender_worker.py"),
                        "--",str(root/"job.json"),str(stage),json.dumps(groups)],stdout=log,stderr=subprocess.STDOUT)
         must(proc.returncode==0, f"Blender exit {proc.returncode}; staged files are untrusted ({stage.name})")
-        load_job(root)  # any mid-render input change invalidates staged output
+        load_job(root,verify_tools=True)  # any mid-render input change invalidates staged output
         c=safe(root,"chunks"); c.mkdir(exist_ok=True)
         delivered=[]
         for a,b in groups:
@@ -242,8 +271,82 @@ def run_render(root,threads,limit,only):
             d.rename(destination)
             delivered.append(destination.name)
         shutil.rmtree(stage)
+        if binding:
+            all_frames,_=scan(root,j)
+            if set(all_frames)==allowed:seal_runner(root,binding,all_frames)
         return {"rendered":len(batch),"verified":len(existing)+len(batch),"missing":ranges(set(miss)-set(batch)),
                 "seconds":round(time.monotonic()-started,3),"threads":threads,"committed":delivered}
+
+def seal_runner(root,binding,frames):
+    receipt=runners.seal(binding,{k:v[1] for k,v in frames.items()})
+    dst=safe(root,"runner-receipt.json")
+    if dst.exists():must(read(dst)==receipt,"worker receipt changed")
+    else:fresh(dst,receipt)
+    return receipt
+
+def runner_provenance(root,j,frames):
+    if family.fixture(j["spec"]):return {}
+    job_sha=digest(root/"job.json");origins={}
+    for n,(f,row) in frames.items():
+        p=safe(f.parent,"runner-evidence.json")
+        must(p.is_file(),"actual provider-verified GitHub aggregate evidence missing; do not release local/raw worker output")
+        data=read(p);o=data["origins"][str(n)]
+        must(data["job_sha256"]==job_sha and o["provider"]=="github_actions" and not o["fixture_test_only"] and
+             o["raw_sha256"]==row["file_sha256"] and all(SHA.fullmatch(o[k]) for k in
+                ("plan_sha256","provider_results_sha256","runner_receipt_sha256","provider_readback_sha256","artifact_readback_sha256","common_rgb_witness")),
+             "frame GitHub provenance missing/changed")
+        prev=o["original_job_sha256"]
+        for link in o.get("carry_chain",[]):
+            must(link["old_job_sha256"]==prev and SHA.fullmatch(link["approval_sha256"]),"broken GitHub carry lineage")
+            prev=link["new_job_sha256"]
+        must(prev==job_sha,"GitHub evidence belongs to another job")
+        origins[n]=o
+    return origins
+
+def runner_partition(root,capacity,out,workers,scope):
+    with locked(root):
+        j=load_job(root);ok,miss=scan(root,j)
+        if ok:runner_provenance(root,j,ok)
+        only=None
+        if scope:
+            only=[]
+            for part in scope:
+                m=re.fullmatch(r"(\d+):(\d+)",part);must(m,"runner --only inclusive START:END")
+                only.append(list(map(int,m.groups())))
+        p=runners.make_plan(digest(root/"job.json"),j["spec"]["output_ordinals"],miss,capacity,workers,family.fixture(j["spec"]),only)
+        fresh(out,p);return {"plan_sha256":digest(out),"shards":p["shards"],"status":p["status"]}
+
+def runner_aggregate(root,plan_file,results_file,shard_dirs):
+    p=read(plan_file);names=sorted(p["shards"])
+    must(len(names)==len(shard_dirs) and len(set(shard_dirs))==len(names) and root not in shard_dirs,"one distinct authorized worker directory per shard")
+    with contextlib.ExitStack() as e:
+        for d in sorted([root,*shard_dirs]):e.enter_context(locked(d))
+        j=load_job(root);ok,miss=scan(root,j);h=digest(root/"job.json");fixture=family.fixture(j["spec"])
+        if ok:runner_provenance(root,j,ok)
+        need=runners.check_plan(p,h,j["spec"]["output_ordinals"],fixture)
+        must(need<=set(miss),"duplicate/overlapping aggregate outputs already committed")
+        receipts={};all_rows={}
+        for name,d in zip(names,shard_dirs):
+            wj=load_job(d);must(digest(d/"job.json")==h,"worker native/tool/render job differs")
+            raw,_=scan(d,wj,deep=True)
+            rp=safe(d,"runner-receipt.json");r=read(rp);b=read(safe(d,"runner-binding.json"))
+            must(r==runners.seal(b,{k:v[1] for k,v in raw.items()}),"worker receipt missing/different actual raw")
+            receipts[name]={**r,"receipt_sha256":digest(rp)};all_rows[name]=raw
+        owner,origins=runners.verify_provider_results(plan_file,results_file,receipts,h,j["spec"]["output_ordinals"],fixture)
+        chunks=safe(root,"chunks");chunks.mkdir(exist_ok=True)
+        staging=safe(root,"staging");staging.mkdir(exist_ok=True)
+        stage=Path(tempfile.mkdtemp(prefix="github-aggregate-",dir=staging))
+        try:
+            for a,b in ranges(need):
+                d=stage/f"{a:08d}-{b:08d}";d.mkdir()
+                for i in range(a,b+1):
+                    f,row=all_rows[owner[i]][i];copy_verified(f,d/f"render_{i:08d}.png",row["file_sha256"])
+                receipt_call("record",root,d,a,b);receipt_call("verify",root,d,a,b)
+                fresh(d/"runner-evidence.json",{"schema":1,"job_sha256":h,"origins":{str(i):origins[i] for i in range(a,b+1)}})
+            for a,b in ranges(need):(stage/f"{a:08d}-{b:08d}").rename(chunks/f"{a:08d}-{b:08d}-{uuid.uuid4().hex[:12]}")
+            return {"aggregated":len(need),"missing":ranges(set(miss)-need),"independent_shards":len(names),"fixture_test_only":fixture,
+                    "status":"provider proof consistency and actual RGB witness verified; not proof of external identity if supplied evidence false"}
+        finally:shutil.rmtree(stage)
 
 def copy_verified(src,dst,h):
     dst.parent.mkdir(parents=True,exist_ok=True)
@@ -265,6 +368,8 @@ def checkpoint(root,store,snapshot):
     with locked(root),locked(store):
         j=load_job(root); ok,miss=scan(root,j)
         files={"job.json",*j["files"]}
+        for n in ("runner-binding.json","runner-receipt.json"):
+            if safe(root,n).exists():files.add(n)
         for d in {p.parent for p,_ in ok.values()}:
             files.update(p.relative_to(root).as_posix() for p in d.iterdir())
         hashes={}
@@ -315,7 +420,9 @@ def carry_plan(previous,current,evidence=None):
         for path in sorted([previous,current]): es.enter_context(locked(path))
         old,new=load_job(previous),load_job(current)
         ok,_=scan(previous,old); current_ok,miss=scan(current,new)
+        old_origins=runner_provenance(previous,old,ok);runner_provenance(current,new,current_ok)
         a,b=old["spec"],new["spec"]
+        must(a.get("workflow","exact_v1")==b.get("workflow","exact_v1") and a.get("stage")==b.get("stage"),"carry across stage/mode forbidden")
         must(all(a[k]==b[k] for k in ("episode","scene","backend","engine","resolution","output_ordinals","blender_first_frame")),
              "render context differs; carry disallowed")
         must(old["files"][a["source_clock"]]==new["files"][b["source_clock"]],"source clock differs")
@@ -368,6 +475,12 @@ def carry_plan(previous,current,evidence=None):
                          "approval_sha256":digest(evidence),"reviewer":e["independent_qa"],"range":[l,r],
                          "old_raw_sha256":{str(i):ok[i][1]["file_sha256"] for i in range(l,r+1)},
                          "witnesses":e["witness_ordinals"],"approval":e,"old_signoffs_not_inherited":True})
+                    if old_origins:
+                        oo={}
+                        for i in range(l,r+1):
+                            o=json.loads(json.dumps(old_origins[i]));o.setdefault("carry_chain",[]).append({"old_job_sha256":h1,"new_job_sha256":h2,"approval_sha256":digest(evidence)})
+                            oo[str(i)]=o
+                        fresh(d/"runner-evidence.json",{"schema":1,"job_sha256":h2,"origins":oo})
                 for l,r in ranges(selected):
                     (stage/f"{l:08d}-{r:08d}").rename(c/f"{l:08d}-{r:08d}-{uuid.uuid4().hex[:12]}")
                 return {"carried":len(selected),"missing":ranges(set(miss)-selected),"status":"raw exact carry, scene review pending"}
@@ -407,11 +520,11 @@ def media_audit(silent,av,frames,resolution):
             "mute_sha256":digest(silent),"av_sha256":digest(av),"perceptual_audio":"not evaluated by this tool",
             "visual_approval":"not evaluated by this tool"}
 
-def encode_picture(frames,silent,log):
+def encode_picture(frames,silent,log,subtitle=False):
     p=subprocess.Popen(["ffmpeg","-hide_banner","-v","warning","-nostdin","-f","image2pipe","-framerate","30",
-        "-c:v","png","-i","-","-an","-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
+        "-c:v","png","-i","-","-an",*(["-vf","subtitles=captions.srt"] if subtitle else []),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
         "-threads","2","-video_track_timescale","30000","-movie_timescale","48000","-movflags","+faststart",str(silent)],
-        stdin=subprocess.PIPE,stdout=log,stderr=log)
+        stdin=subprocess.PIPE,stdout=log,stderr=log,cwd=silent.parent)
     try:
         with p.stdin:
             for f in frames:
@@ -424,6 +537,7 @@ def picture(root,out):
     must(not out.exists() and not out.is_relative_to(root),"picture needs a new directory outside job")
     with locked(root):
         j=load_job(root); ok,miss=scan(root,j,deep=True)
+        runner_provenance(root,j,ok)
         must(not miss,"scene is incomplete")
         frames=[ok[k][0] for k in sorted(ok)]
         out.parent.mkdir(parents=True,exist_ok=True)
@@ -442,13 +556,41 @@ def picture(root,out):
         finally:
             if stage.exists(): shutil.rmtree(stage)
 
-def compose(roots,wav,out):
+def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
     must(len(set(roots))==len(roots) and not out.exists(),"unique scene jobs and new output dir required")
     must(all(not out.is_relative_to(p) for p in roots),"episode output separate from attempts")
     with contextlib.ExitStack() as e:
         for p in sorted(roots): e.enter_context(locked(p))
         jobs=[load_job(p) for p in roots]
         specs=[j["spec"] for j in jobs]
+        mode={s.get("workflow","exact_v1") for s in specs}
+        must(len(mode)==1,"mixed production modes")
+        styled=mode=={style.MODE}
+        tests={family.fixture(s) for s in specs}
+        must(len(tests)==1,"test-only synthetic and production jobs cannot mix")
+        synthetic=next(iter(tests))
+        policies=[j.get("style_state",{}).get("audio_policy") for j in jobs]
+        policy=policies[0]
+        must(all(p==policy for p in policies),"different script/language/project policy")
+        needs_audio_evidence=styled or not synthetic
+        if needs_audio_evidence:
+            must(policy and audio_evidence,"production/staged audio provenance and locked script language required")
+        cinematic_report=None
+        if styled:
+            cinematic_report=cinema.review_episode([j["style_state"]["cinematic_report"] for j in jobs])
+            must(all(s.get("stage")=="V1.2" for s in specs),"only final V1.2 may compose")
+            must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
+            must(scene_reviews and len(scene_reviews)==len(jobs) and audio_evidence,"V1.2 needs QA scene reviews and audio evidence")
+            for rp,root,j in zip(scene_reviews,roots,jobs):
+                r=read(rp)
+                must(r.get("status")=="SCENE_REVIEW_PASS" and r.get("job_sha256")==digest(root/"job.json") and r.get("stage")=="V1.2","scene review absent/stale")
+                style.distinct(r["reviewers"])
+                review_path=style.ref(rp.parent,r["review_ref"])
+                expected=review_stage(root,review_path,None,False,existing_job=j)
+                must(r==expected,"scene approval missing/stale actual current proof")
+        else:
+            must(not scene_reviews,"stylized scene reviews not applicable to exact historic workflow")
+            if synthetic:must(not audio_evidence,"legacy synthetic fixture uses test-only signals, not production evidence")
         must(len({s["episode"] for s in specs})==1 and len({s["scene"] for s in specs})==len(roots),"one episode, unique scenes required")
         key=jobs[0]["files"][specs[0]["source_clock"]]
         resolution=specs[0]["resolution"]
@@ -457,6 +599,7 @@ def compose(roots,wav,out):
             a,b=s["output_ordinals"]
             must(a==end+1 and s["resolution"]==resolution and j["files"][s["source_clock"]]==key,"scene seam gap/overlap or clock mismatch")
             ok,miss=scan(root,j)
+            runner_provenance(root,j,ok)
             must(not miss,"missing actual scene frames")
             frames.extend(ok[k][0] for k in range(a,b+1));end=b
         clock=read(safe(roots[0],specs[0]["source_clock"]))
@@ -466,12 +609,18 @@ def compose(roots,wav,out):
             must(v.getnchannels()==2 and v.getframerate()==48000 and v.getnframes()==len(frames)*1600 and
                  v.getsampwidth() in {2,3},"mix must be exact-duration 48 kHz stereo PCM16/24 WAV")
         mix_hash=digest(wav)
+        ae=style.audio_validate(audio_evidence.parent,audio_evidence,wav,len(frames),clock["source_sha256"],policy,synthetic) if needs_audio_evidence else None
+        if ae:
+            must(ae["audio_candidate_ready"],"source mixed leakage unverified; cannot present replacement as final AV candidate")
+            if not synthetic:must(ae["production_provenance"]["production_audio_eligible"],"audio not production eligible")
         out.parent.mkdir(parents=True,exist_ok=True)
         stage=Path(tempfile.mkdtemp(prefix=".encode-",dir=out.parent))
         try:
-            silent,av=(stage/"V1-mute.mp4",stage/"V1-AV.mp4")
+            stem="V1.2" if styled else "V1"
+            silent,av=(stage/f"{stem}-mute.mp4",stage/f"{stem}-AV.mp4")
+            if ae:shutil.copyfile(ae["subtitle"],stage/"captions.srt")
             with (stage/"encode.log").open("wb") as log:
-                encode_picture(frames,silent,log)
+                encode_picture(frames,silent,log,subtitle=bool(ae))
                 subprocess.run(["ffmpeg","-v","warning","-nostdin","-i",str(silent),"-i",str(wav),"-map","0:v:0","-map","1:a:0",
                     "-c:v","copy","-c:a","aac","-b:a","192k","-video_track_timescale","30000","-movie_timescale","48000",
                     "-movflags","+faststart",str(av)],stdout=log,stderr=log,check=True)
@@ -479,12 +628,129 @@ def compose(roots,wav,out):
             receipt=media_audit(silent,av,len(frames),resolution)
             receipt.update({"mix_sha256":mix_hash,"job_sha256":[digest(p/"job.json") for p in roots],
                             "status":"technical preview only; visual/audio/story and rights review separate"})
+            if ae:
+                receipt["style_audio_evidence"]={k:v for k,v in ae.items() if k!="subtitle"}
+                receipt["subtitle_sha256"]=digest(stage/"captions.srt")
+                if styled:
+                    receipt["scene_review_sha256"]=[digest(p) for p in scene_reviews]
+                    receipt["stage"]="V1.2";receipt["cinematic_report"]=cinematic_report
+            receipt["fixture_test_only"]=synthetic
             fresh(stage/"media-receipt.json",receipt)
             must(not out.exists(),"episode output appeared during encode")
             stage.rename(out)
             return receipt
         finally:
             if stage.exists(): shutil.rmtree(stage)
+
+def cinematic_audit(roots):
+    jobs=[load_job(r) for r in roots]
+    must(jobs and all(j["spec"].get("workflow")==style.MODE for j in jobs),"cinematic audit requires initialized stylized jobs")
+    jobs.sort(key=lambda j:j["spec"]["output_ordinals"][0])
+    end=-1;first=jobs[0]
+    for j in jobs:
+        s=j["spec"];a,b=s["output_ordinals"]
+        must(a==end+1 and s["episode"]==first["spec"]["episode"] and s["stage"]==first["spec"]["stage"] and
+             j["files"][s["source_clock"]]==first["files"][first["spec"]["source_clock"]],
+             "cinematic audit requires contiguous same episode/source/stage jobs")
+        end=b
+    clock=read(safe(roots[0],read(safe(roots[0],"spec.json"))["source_clock"]))
+    must(end+1==len(clock["output_to_source_ordinal"]),"cinematic audit does not cover whole source")
+    return cinema.review_episode([j["style_state"]["cinematic_report"] for j in jobs])
+
+def collect_style(root,out,threads):
+    must(not out.exists() and 1<=threads<=64,"new native evidence path and valid threads required")
+    with locked(root):
+        s=read(safe(root,"spec.json"))
+        profile(s,read(safe(root,s["source_clock"])))
+        must(s.get("workflow")==style.MODE,"stylized collection requires staged specification")
+        out.parent.mkdir(parents=True,exist_ok=True)
+        before=digest(safe(root,s["native_blend"]))
+        tmp=out.with_name(f".{out.name}-{uuid.uuid4().hex}.tmp")
+        try:
+            subprocess.run([str(exe("blender")),"--disable-autoexec","-b",str(safe(root,s["native_blend"])),
+              "-t",str(threads),"--python-exit-code","1","--python",str(HERE/"style_collect.py"),"--",str(root),str(tmp)],check=True,stdout=subprocess.DEVNULL)
+            a=read(tmp)
+            must(a["native_sha256"]==before==digest(safe(root,s["native_blend"])),"native changed during actual evidence collection")
+            fresh(out,a)
+            return {"native_sha256":before,"snapshot_sha256":digest(out),"frames":len(a["frames"]),"scope":"actual native diagnostics, QA pending"}
+        finally:tmp.unlink(missing_ok=True)
+
+def style_witness(root,video,out,n):
+    must(not out.exists() and not out.is_relative_to(root),"witness must be fresh private directory")
+    with locked(root):
+        j=load_job(root);s=j["spec"];must(s.get("workflow")==style.MODE,"wrong workflow")
+        clock=read(safe(root,s["source_clock"]))
+        must(digest(video)==clock["source_sha256"],"wrong original source")
+        ok,_=scan(root,j);runner_provenance(root,j,ok);must(n in ok,"requested witness lacks committed actual render")
+        i=clock["output_to_source_ordinal"][n]
+        out.mkdir(parents=True)
+        raw,row=ok[n];dst=out/"modified.png";copy_verified(raw,dst,row["file_sha256"])
+        src=out/"source.png"
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(video),"-map","0:v:0","-vf",f"select=eq(n\\,{i})",
+          "-frames:v","1","-fps_mode","vfr",str(src)],check=True)
+        from PIL import Image
+        with Image.open(src) as im:im.verify()
+        must(digest(video)==clock["source_sha256"],"source changed during extraction")
+        p={"job_sha256":digest(root/"job.json"),"source_sha256":clock["source_sha256"],
+           "output_ordinal":n,"source_ordinal":i,"source_pts":clock["source_pts"][i],"source_time_base":clock["time_base"],
+           "source":{"path":"source.png","sha256":digest(src)},"modified":{"path":"modified.png","sha256":digest(dst)}}
+        fresh(out/"witness.json",p);return p
+
+def review_stage(root,review_file,out,lock11,existing_job=None):
+    with (locked(root) if existing_job is None else contextlib.nullcontext()):
+        j=load_job(root) if existing_job is None else existing_job;s=j["spec"];must(s.get("workflow")==style.MODE and s["stage"]==("V1.1" if lock11 else "V1.2"),"wrong stage for review")
+        q=read(review_file);proof_root=review_file.parent
+        style.distinct(q)
+        must(q["status"]=="PASS" and q["job_sha256"]==digest(root/"job.json") and q["contract_sha256"]==j["style_state"]["contract_sha256"],"review identity/status mismatch")
+        must(set(q["checks"])=={"role_identity","wardrobe_and_skin_hair","camera_acting_story","timing_humor","physical","stage_delta"} and
+             all(x["status"]=="PASS" and x["evidence"] for x in q["checks"].values()),"manual stage review incomplete")
+        ledger=style.ref(proof_root,q["issue_ledger"])
+        style.issues(style.read_issues(ledger),True)
+        ok,miss=scan(root,j,deep=True);runner_provenance(root,j,ok);clock=read(safe(root,s["source_clock"]))
+        seen=set();witnesses=[];witness_metadata=[]
+        for wr in q["witnesses"]:
+            wp=style.ref(proof_root,wr);w=read(wp)
+            n=w["output_ordinal"]
+            must(n in ok and n not in seen and w["job_sha256"]==q["job_sha256"] and w["source_sha256"]==clock["source_sha256"] and
+               w["source_ordinal"]==clock["output_to_source_ordinal"][n] and w["source_pts"]==clock["source_pts"][w["source_ordinal"]] and
+               w["source_time_base"]==clock["time_base"],"witness is not actual same-time source/current render")
+            style.ref(wp.parent,w["source"]);style.ref(wp.parent,w["modified"])
+            must(w["modified"]["sha256"]==ok[n][1]["file_sha256"],"review modified image not current committed render")
+            seen.add(n);witnesses.append(digest(wp));witness_metadata.append(w)
+        must(len(seen)>=min(2,s["output_ordinals"][1]-s["output_ordinals"][0]+1),"insufficient same-time actual witnesses")
+        if lock11:
+            state=style.validate(root,s,clock)
+            result={"schema":1,"stage":"V1.1","status":"LOCKED","job_sha256":q["job_sha256"],
+                    "fixed":state["fixed"],"fixed_sha256":state["fixed_sha256"],"art_sha256":state["art_sha256"],
+                    "review_sha256":digest(review_file),"witness_sha256":witnesses,"witness_metadata":witness_metadata,
+                    "reviewed_checks":q["checks"],"issue_ledger_sha256":digest(ledger),"reviewers":{k:q[k] for k in ("producer","qa","root")},"scope":"V1.1 fixed state; no V1.2 final approval"}
+        else:
+            must(not miss,"final scene review needs complete actual frames")
+            pic=style.ref(proof_root,q["scene_video"])
+            a,b=s["output_ordinals"]
+            must(probe_video(pic)=={"size":s["resolution"],"frames":b-a+1,"fps":"30/1"},"actual scene review picture clock differs")
+            pr=read(style.ref(proof_root,q["picture_receipt"]))
+            must(pr["job_sha256"]==q["job_sha256"] and pr["scene_video_sha256"]==digest(pic),"actual scene picture receipt stale")
+            must(q["whole_scene_muted_review"].strip() and q["actual_seam_review"].strip(),"full muted scene and actual seam review required")
+            must(out is None or out.parent==proof_root,"V1.2 review receipt must stay beside its inspectable proof")
+            result={"schema":1,"stage":"V1.2","status":"SCENE_REVIEW_PASS","job_sha256":q["job_sha256"],"scene_video_sha256":digest(pic),
+                "review_sha256":digest(review_file),"review_ref":{"path":review_file.name,"sha256":digest(review_file)},"witness_sha256":witnesses,"reviewers":{k:q[k] for k in ("producer","qa","root")},
+                "scope":"recorded manual scene approval; final assembled AV QA remains"}
+        if out is not None:fresh(out,result)
+        return {k:v for k,v in result.items() if k!="fixed"}
+
+def style_audio_check(manifest,wav,frames,source_sha,job=None,fixture_test=False):
+    policy=None
+    if job is not None:
+        with locked(job):
+            j=load_job(job);sp=j["spec"];clock=read(safe(job,sp["source_clock"]))
+            must(clock["source_sha256"]==source_sha and len(clock["output_to_source_ordinal"])==frames,"audio check source/clock differs from job")
+            must(not fixture_test or family.fixture(sp),"fixture flag cannot bypass production job policy")
+            fixture_test=family.fixture(sp)
+            policy=j.get("style_state",{}).get("audio_policy")
+            must(policy,"audio policy not locked")
+    result=style.audio_validate(manifest.parent,manifest,wav,frames,source_sha,policy,fixture_test)
+    return {k:str(v) if isinstance(v,Path) else v for k,v in result.items()}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="cmd",required=True)
@@ -493,24 +759,44 @@ def main():
         for arg in paths: q.add_argument(arg,type=lambda s:Path(os.path.abspath(s)))
         return q
     args("source","video","out")
+    q=args("cinematic-audit");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
+    q=args("style-collect","job","out");q.add_argument("--threads",type=int,default=2)
+    q=args("style-witness","job","video","out");q.add_argument("ordinal",type=int)
+    args("style-lock-v11","job","review","out")
+    args("style-review-v12","job","review","out")
+    args("style-issues","ledger")
+    args("style-issue-add","ledger","event")
+    q=args("style-audio-check","audio_evidence","wav");q.add_argument("frames",type=int);q.add_argument("source_sha256");q.add_argument("--job",type=Path);q.add_argument("--fixture-test",action="store_true")
     args("init","job");args("plan","job").add_argument("--deep",action="store_true")
-    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append")
+    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append");q.add_argument("--runner-plan",type=Path);q.add_argument("--shard");q.add_argument("--runner-proof",type=Path)
+    q=args("runner-partition","job","capacity","out");q.add_argument("--workers",type=int,required=True);q.add_argument("--only",action="append")
+    q=args("runner-aggregate","job","runner_plan","provider_results");q.add_argument("shard_dirs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
     args("carry-plan","previous","current")
     args("carry","previous","current","evidence")
     q=args("checkpoint","job","store");q.add_argument("snapshot")
     q=args("restore","store","destination");q.add_argument("snapshot");q.add_argument("manifest_sha256")
     args("picture","job","out")
-    q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
+    q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)));q.add_argument("--audio-evidence",type=Path);q.add_argument("--scene-review",action="append",type=Path)
     a=p.parse_args()
     actions={"source":lambda:source(a.video,a.out),
+             "cinematic-audit":lambda:cinematic_audit(a.jobs),
+             "style-collect":lambda:collect_style(a.job,a.out,a.threads),
+             "style-witness":lambda:style_witness(a.job,a.video,a.out,a.ordinal),
+             "style-lock-v11":lambda:review_stage(a.job,a.review,a.out,True),
+             "style-review-v12":lambda:review_stage(a.job,a.review,a.out,False),
+             "style-issues":lambda:style.issues(style.read_issues(a.ledger)),
+             "style-issue-add":lambda:style.append_issue(a.ledger,read(a.event)),
+             "style-audio-check":lambda:style_audio_check(a.audio_evidence.resolve(),a.wav,a.frames,a.source_sha256,a.job.resolve() if a.job else None,a.fixture_test),
              "init":lambda:init(a.job),"plan":lambda:plan(a.job,a.deep),
-             "render":lambda:run_render(a.job,a.threads,a.limit,a.only),
+             "render":lambda:run_render(a.job,a.threads,a.limit,a.only,a.runner_plan.resolve() if a.runner_plan else None,a.shard,a.runner_proof.resolve() if a.runner_proof else None),
+             "runner-partition":lambda:runner_partition(a.job,a.capacity,a.out,a.workers,a.only),
+             "runner-aggregate":lambda:runner_aggregate(a.job,a.runner_plan,a.provider_results,a.shard_dirs),
              "carry-plan":lambda:carry_plan(a.previous,a.current),
              "carry":lambda:carry_plan(a.previous,a.current,a.evidence),
              "checkpoint":lambda:checkpoint(a.job,a.store,a.snapshot),
              "restore":lambda:restore(a.store,a.snapshot,a.destination,a.manifest_sha256),
              "picture":lambda:picture(a.job,a.out),
-             "compose":lambda:compose(a.jobs,a.wav,a.out)}
+             "compose":lambda:compose(a.jobs,a.wav,a.out,a.audio_evidence.resolve() if a.audio_evidence else None,a.scene_review)}
     print(json.dumps(actions[a.cmd](),indent=2,ensure_ascii=False))
 
 if __name__=="__main__":

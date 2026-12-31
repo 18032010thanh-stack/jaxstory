@@ -3,5 +3,10 @@
   "repository": "18032010thanh-stack/jaxstory",
   "canonical_character_and_misc": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
   "verified_v1_snapshot": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310",
-  "frame_receipt": {"path": "production-assets/tools/frame-receipt/frame_receipt.py", "commit": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310"}
+  "frame_receipt": {
+    "path": "production-assets/tools/frame-receipt/frame_receipt.py",
+    "commit": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310"
+  },
+  "production_family_branch": "jax-family",
+  "family_pin_policy": "Read-only canonical family source; verify actual commit per episode, record in project.commit and proof. Historical Storytime pins below are not new Family actor defaults."
 }

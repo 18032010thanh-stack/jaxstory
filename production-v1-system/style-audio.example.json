@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source_sha256": "ACTUAL_SUPPLIED_SOURCE_SHA256",
+  "source_language": "en",
+  "voice_language": "en",
+  "subtitle_language": "en",
+  "dialogue_mode": "replace_source_dialogue_with_en_no_source_dialogue_overlay",
+  "producer": "ACTUAL_PRODUCER_ID",
+  "qa": "ACTUAL_QA_ID",
+  "root": "ACTUAL_ROOT_ID",
+  "subtitles": {
+    "path": "en.srt",
+    "sha256": "ACTUAL_EN_SUBTITLE_SHA256"
+  },
+  "voice": {
+    "path": "recorded-en.wav",
+    "sha256": "ACTUAL_EN_VO_SHA256"
+  },
+  "mix_sha256": "ACTUAL_PCM_MASTER_SHA256",
+  "rights_note": "Actual permitted source usage and VO rights evidence",
+  "voice_language_review": "Actual English pronunciation and meaning review",
+  "subtitle_language_review": "Actual English subtitle and cue review",
+  "dialogue_removal_review": "Actual source dialogue removal or approved English voice replacement, no dialogue overlay",
+  "perceptual_listening": "UNVERIFIED",
+  "stem_mode": "independent_source_stems",
+  "stem_provenance": "user_supplied_independent_stems",
+  "stem_authorization_note": "Actual verified source-stem proof, not guessed from a mixed MP4",
+  "claim_unchanged_source_bgm_sfx": true,
+  "bgm": {
+    "path": "supplied-bgm.wav",
+    "sha256": "ACTUAL_SOURCE_BGM_SHA256"
+  },
+  "sfx": {
+    "path": "supplied-sfx.wav",
+    "sha256": "ACTUAL_SOURCE_SFX_SHA256"
+  },
+  "script_language": "en",
+  "dialogue_script": {
+    "path": "dialogue-script-en.txt",
+    "sha256": "LOCKED_ACTUAL_ENGLISH_DIALOGUE_SCRIPT_SHA"
+  },
+  "script_language_review": "Actual English dialogue script review",
+  "fixture_test_only": false,
+  "audio_provenance": {
+    "policy": "recorded_or_authorized_audio_only_v1",
+    "generation_policy": "no_procedural_or_code_generated_music_sfx",
+    "components": {
+      "bgm": {
+        "asset": {
+          "path": "supplied-bgm.wav",
+          "sha256": "ACTUAL_SOURCE_BGM_SHA256"
+        },
+        "origin": "user_supplied_source",
+        "acquisition": "user_supplied_or_authorized_connected_file",
+        "source_sha256": "ACTUAL_SUPPLIED_SOURCE_SHA256",
+        "procedural_or_code_generated": false,
+        "note": "Actual supplied independent source stem, rights and identity checked",
+        "derivation_steps": [
+          "none"
+        ],
+        "rights_evidence": {
+          "path": "bgm-rights.json",
+          "sha256": "ACTUAL_RIGHTS_EVIDENCE_SHA"
+        },
+        "input_recordings": [
+          {
+            "path": "supplied-bgm.wav",
+            "sha256": "ACTUAL_SOURCE_BGM_SHA256"
+          }
+        ]
+      },
+      "sfx": {
+        "asset": {
+          "path": "supplied-sfx.wav",
+          "sha256": "ACTUAL_SOURCE_SFX_SHA256"
+        },
+        "origin": "user_supplied_source",
+        "acquisition": "user_supplied_or_authorized_connected_file",
+        "source_sha256": "ACTUAL_SUPPLIED_SOURCE_SHA256",
+        "procedural_or_code_generated": false,
+        "note": "Actual supplied independent source stem, rights and identity checked",
+        "derivation_steps": [
+          "none"
+        ],
+        "rights_evidence": {
+          "path": "sfx-rights.json",
+          "sha256": "ACTUAL_RIGHTS_EVIDENCE_SHA"
+        },
+        "input_recordings": [
+          {
+            "path": "supplied-sfx.wav",
+            "sha256": "ACTUAL_SOURCE_SFX_SHA256"
+          }
+        ]
+      },
+      "voice": {
+        "asset": {
+          "path": "recorded-en.wav",
+          "sha256": "ACTUAL_EN_VO_SHA256"
+        },
+        "origin": "actual_recorded_voice",
+        "acquisition": "actual_recording_with_permission",
+        "procedural_or_code_generated": false,
+        "note": "Actual authorized English voice recording",
+        "derivation_steps": [
+          "trim",
+          "convert"
+        ],
+        "rights_evidence": {
+          "path": "voice-rights.json",
+          "sha256": "ACTUAL_VOICE_RIGHTS_EVIDENCE_SHA"
+        },
+        "input_recordings": [
+          {
+            "path": "recorded-en-original.wav",
+            "sha256": "ACTUAL_VOICE_SOURCE_SHA"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 ## Jax, the older brother
 
-- Default protagonist: red-haired Jax, technical actor ID `Redhead`. He replaces the **older son** of the muscular father who was previously embodied by a black-haired, black-shirt actor. When the story says Jax, the lead, or Jax's first-person narration, map that lead role to Redhead.
+- Default protagonist in both V1.1 and V1.2: red-haired Jax, technical actor ID `Redhead`. He replaces the **older son** of the muscular father who was previously embodied by a black-haired, black-shirt actor. When the story says Jax, the lead, or Jax's first-person narration, map that lead role to Redhead.
 - Keep the approved red hair, skin tone, face, block proportions, native rig, and 3D cartoon style. Default outfit: detailed red-and-black patterned jacket, black inner shirt, star necklace and jeans. Use the approved [character reference](JAX_FAMILY_REDHEAD.jpg); no arbitrary changes.
 - The younger brother is a **separate child**, also black-haired and black-shirted in older source material. Do not identify him by hair/shirt alone or automatically map him to the older brother's former actor ID. Review the entire source story and source cast/rig to assign a stable distinct ID, role, relationship, actions and screen position. Do not conflate the two children or the muscular father.
 - The old technical `Lead` in Teacher remains a supporting character with original ID and rig. When adapting scenes, transfer the main plot actions, POV and reactions to Redhead; do not transfer unrelated roles or another character's dialogue. In Teacher, preserve the already-swapped desk positions and the new book set. If `recast()` or the swap is already present, do not perform it again.

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "fixture_test_only": false,
+  "plan_sha256": "ACTUAL_PLAN_SHA",
+  "root_id": "ACTUAL_ROOT_ID",
+  "jobs": {
+    "shard-01": {
+      "provider": "github_actions",
+      "status": "completed",
+      "conclusion": "success",
+      "run": {
+        "repository": "OWNER/AUTHORIZED_REPO",
+        "workflow_commit": "ACTUAL_COMMIT_SHA40",
+        "run_id": 0,
+        "run_attempt": 0,
+        "job_id": 0,
+        "job_key": "ACTUAL_JOB_KEY",
+        "runner_name": "ACTUAL_INDEPENDENT_RUNNER"
+      },
+      "receipt_sha256": "ACTUAL_RETURNED_RUNNER_RECEIPT_SHA",
+      "provider_readback_evidence": {"path": "provider-completed-job.json", "sha256": "ACTUAL_READBACK_SHA"},
+      "artifact_readback_evidence": {"path": "artifact-digest-readback.json", "sha256": "ACTUAL_ARTIFACT_TRANSPORT_VERIFICATION_SHA"}
+    }
+  }
+}

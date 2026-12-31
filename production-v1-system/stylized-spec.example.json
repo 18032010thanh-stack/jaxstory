@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "workflow": "stylized_stages",
+  "stage": "V1.1",
+  "episode": "episode-001",
+  "scene": "scene-01",
+  "attempt": "try-01",
+  "backend": "github-actions-ACTUAL_RUNNER_ENGINE_OS_DEVICE",
+  "source_clock": "source-clock.json",
+  "native_blend": "native.blend",
+  "style_contract": "contract.json",
+  "inventory": "inventory.json",
+  "native_evidence": "native.json",
+  "donor_snapshot": "donor.json",
+  "story_lock": "story.json",
+  "asset_ledger": "assets.json",
+  "physical_review": "physical.json",
+  "dependencies": [
+    "contract.json",
+    "inventory.json",
+    "native.json",
+    "donor.json",
+    "story.json",
+    "assets.json",
+    "physical.json",
+    "authoring.py",
+    "physical-evidence.json",
+    "dialogue-script-en.txt",
+    "canonical-donor-evidence.json",
+    "source-roles-evidence.json",
+    "redhead-outfit-witness.json",
+    "cinematic.json",
+    "source-camera-evidence.json"
+  ],
+  "output_ordinals": [
+    0,
+    119
+  ],
+  "blender_first_frame": 1,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "engine": "BLENDER_WORKBENCH",
+  "execution_policy": "github_actions_only",
+  "cinematic_plan": "cinematic.json"
+}
