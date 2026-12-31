@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "f8457f4f8d8d1ec0b804c910d4a00341c318b241",
+  "run_id": 53028476895,
+  "run_attempt": 1,
+  "job_id": 164198747901,
+  "native_sha256": "6b390ac7750770dd098cc2c3d52dc02fc065528fd2d8c8a0da7b9a943c317c7c",
+  "snapshot_sha256": "d1184d2ae4f4dc8ace3e59c91fa8ab6599d14c7865e3dfdf993c1d698d7618c4",
+  "donor_snapshot_sha256": "6fb7073a8a6b6f1c6ec046289db0994df892b7daa46a567ab52bbf11e9cdef4d",
+  "contract_sha256": "16bfcd1d9a192cfef5dc9c75b168c4a926dc74b9614d5efee906c107ec894104",
+  "authorized_output_range": [
+    0,
+    149
+  ],
+  "authorized_purpose": "s01_v11_whole_muted_motion_trial",
+  "locked_r13_equivalence_proof_sha256": "12086ddcb86bd3cf3c32e08372e52010bb8a2b821f8458cb1d64f299727d9ec1",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WHOLE_MUTED_MOTION_TRIAL",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Current distinct producer and independent A5 actual full proof affirm exact 150 frame scope. Root verified actual provider artifact identity, independent and producer current binding match, exact immutable accepted prior source lock and all thirteen current normalized hashes equal the locked approved map, and reviewed actual summary and separate QA physical evidence. Current root computer backend unavailable, so full raw member verification relies on both actual independent workers, not a claimed new root local scan. The exact evidence file digests are programmatically derived and immutable connector raw readback verified. Only one whole muted motion trial in same verified runner, durable first75 and all150 before optional packaging; no current actual motion or scene final pass.",
+  "evidence_commit": "3dc9e8e99a17b3a2599fbad792fcb866f09bc60e",
+  "evidence_files": {
+    "physical.json": "49231073f03e8f23245acd8eebfa6b8eddab66de0f3cee83057902b6fc2e4711",
+    "physical-evidence.json": "42a9c85c06e7033e2864c7c4bf76c21800571df32ffc8f25ec821a68f1badefd"
+  }
+}
