@@ -1,0 +1,83 @@
+name: Dad Strength gap-only raw RGB witnesses
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['.github/workflows/dad-strength-raw-rgb-witness.yml']
+permissions:
+  contents: read
+jobs:
+  witness:
+    if: github.event.repository.full_name == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {role: 'base_recovery', native: 'cafc7ec04d7b61be3b37a60b1780324dca56967f', first: 1482, last: 1961, f: '1601,1602,1721,1722,1841,1842', v: 'V2'}
+          - {role: 'pond', native: 'a2183af04ae2c961461949b8ce2bcffd46067c00', first: 1420, last: 1481, f: '1419,1420,1430', v: 'V1'}
+          - {role: 'pond', native: 'a2183af04ae2c961461949b8ce2bcffd46067c00', first: 1420, last: 1481, f: '1419,1420,1430', v: 'V2'}
+          - {role: 'hedge', native: '23beb17500a41da553f418e7c5951fb49513cbe5', first: 474, last: 613, f: '473,474,613,614', v: 'V1'}
+          - {role: 'hedge', native: '23beb17500a41da553f418e7c5951fb49513cbe5', first: 474, last: 613, f: '473,474,613,614', v: 'V2'}
+          - {role: 'counter', native: 'e7b0d106cdeb91eb9f2e585b4d8077b08a647a95', first: 2340, last: 2402, f: '2339,2340,2402,2403', v: 'V1'}
+          - {role: 'counter', native: 'e7b0d106cdeb91eb9f2e585b4d8077b08a647a95', first: 2340, last: 2402, f: '2339,2340,2402,2403', v: 'V2'}
+          - {role: 'rebound', native: 'a6d63dde3f407eb74bec9d5e2ac2ebddecc2ed63', first: 2551, last: 2659, f: '2550,2551,2659,2660', v: 'V1'}
+          - {role: 'rebound', native: 'a6d63dde3f407eb74bec9d5e2ac2ebddecc2ed63', first: 2551, last: 2659, f: '2550,2551,2659,2660', v: 'V2'}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.native }}
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+      - name: Reopen the pinned artwork and render only missing raw proof images
+        env:
+          DAD_VER: ${{ matrix.v }}
+          DAD_START: ${{ matrix.first }}
+          DAD_END: ${{ matrix.last }}
+          DAD_FRAMES: ${{ matrix.f }}
+          DAD_NATIVE: ${{ matrix.native }}
+          DAD_WITNESS_ROLE: ${{ matrix.role }}
+          DAD_PERCENT: '100'
+          DAD_SAMPLES: '4'
+          DAD_DENOISE: '1'
+          DAD_LOSSLESS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$DAD_NATIVE"
+          sha=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ready=0
+          for host in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+            if curl -fsSL --retry 1 --connect-timeout 15 --max-time 240 "$host/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/portable.xz" && echo "$sha  $RUNNER_TEMP/portable.xz" | sha256sum -c -; then ready=1; break; fi
+          done
+          test "$ready" = 1
+          tar -xf "$RUNNER_TEMP/portable.xz" -C "$RUNNER_TEMP"
+          python3 - <<'PY'
+          from pathlib import Path
+          d=Path('episodes/dad-strength-20261231'); original=(d/'run.sh').read_text()
+          lines=original.splitlines(True);matches=[i for i,l in enumerate(lines) if l.startswith('"$B" --disable-autoexec -b ') and '"$SRC/render.py" 2>&1 | tee picture.log' in l];assert len(matches)==1
+          # Preserve the complete original asset, motion, lighting, scene build and software check prefix as bytes.
+          # Only the render selection changes to the listed validation positions; none are used as delivery frames.
+          suffix='export DAD_TASK=probe_recovery_audit\n"$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/render.py" > witness_only.log 2>&1 || { tail -12 witness_only.log;exit 1; }\n'
+          (d/'witness_render_shell.sh').write_text(''.join(lines[:matches[0]])+suffix)
+          PY
+          bash episodes/dad-strength-20261231/witness_render_shell.sh
+          "$RUNNER_TEMP/dad-python/bin/python" - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          from PIL import Image
+          rt=Path(os.environ['RUNNER_TEMP']);d=rt/'dad-project/dad_strength/out'/('probe_recovery_audit-'+os.environ['DAD_VER']);dst=rt/'guarded-rgb-witness';dst.mkdir();items=[int(x) for x in os.environ['DAD_FRAMES'].split(',')];rows=[json.loads(l) for l in (d/'receipt.jsonl').read_text().splitlines()];assert [r['ordinal'] for r in rows]==items
+          for r in rows:
+           g=r['ordinal'];p=d/f'{g:05}.png';assert r['render_size']==[1080,1920] and r['samples']==4 and r['engine']=='CYCLES' and hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
+           im=Image.open(p).convert('RGB');r['rgb_sha256']=hashlib.sha256(im.tobytes()).hexdigest();im.save(dst/p.name,compress_level=7)
+           assert hashlib.sha256(Image.open(dst/p.name).convert('RGB').tobytes()).hexdigest()==r['rgb_sha256']
+          q={'source_native':os.environ['DAD_NATIVE'],'version':os.environ['DAD_VER'],'role':os.environ['DAD_WITNESS_ROLE'],'native_scope':[int(os.environ['DAD_START']),int(os.environ['DAD_END'])],'production_frames_replaced':0,'frames':rows};(dst/'identity.json').write_text(json.dumps(q,indent=2))
+          print('Verified raw reference range',items,'source',os.environ['DAD_NATIVE'])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-${{ matrix.v }}-${{ matrix.role }}-raw-witness
+          path: ${{ runner.temp }}/guarded-rgb-witness/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 4
