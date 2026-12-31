@@ -66,5 +66,14 @@ for ob in S.objects:
   item['noncontact_reason']='Cosmetic trim or non-contact set dressing excluded from triangle-pair checks; still retained in scene occlusion and camera visibility data.'
  art[n]=item
 assert len({*cameras,*props.values(),*art.keys(),*claims.keys()})==len(S.objects)
-out.write_text(json.dumps({'actors':people,'cameras':sorted(cameras),'prop_anchors':props,'art':art,'support_probes':[],'limits':'Loaded object classification only. Add fully calibrated support probes and independent reviewed intersections before release.'},indent=2)+'\n')
+probes=[]
+for id,a in people.items():
+ for p in a['parts']:
+  ob=S.objects[p['object']]
+  if ob.type!='MESH' or 'leg' not in ob.name.lower():continue
+  positions=[v.co for v in ob.data.vertices]
+  low=min(p.z for p in positions);bottom=[v for v in positions if v.z<low+.028]
+  local=[sum(v[i] for v in bottom)/len(bottom) for i in range(3)]
+  probes.append({'id':id+'::'+ob.name,'object':ob.name,'local_point':local,'distance':8.0})
+out.write_text(json.dumps({'actors':people,'cameras':sorted(cameras),'prop_anchors':props,'art':art,'support_probes':probes,'limits':'Loaded object classification and native sole probes only. Actual per-frame independent reviewed support, intersections and footing required before release.'},indent=2)+'\n')
 print(len(people),len(cameras),len(props),len(art),len(S.objects))

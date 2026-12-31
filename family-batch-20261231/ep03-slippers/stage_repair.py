@@ -86,6 +86,8 @@ def import_gift(n,filename,span,width,actor):
  pre=set(b.data.objects);b.ops.import_scene.gltf(filepath=str(f.resolve()));b.context.view_layer.update()
  allobj=set(b.data.objects)-pre
  meshes=[o for o in allobj if o.type=='MESH'];assert meshes
+ if filename=='sandwich.glb':
+  meshes=[o for o in meshes if 'right' in o.name.lower()];assert len(meshes)==1
  q=b.data.objects.new(n,None);S.collection.objects.link(q)
  s=[o.matrix_world@V(v) for o in meshes for v in o.bound_box]
  lo=V([min(p[i] for p in s) for i in range(3)]);hi=V([max(p[i] for p in s) for i in range(3)]);center=(lo+hi)/2
