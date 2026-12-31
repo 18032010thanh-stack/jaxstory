@@ -41,7 +41,7 @@ for root in roots:
  # the face material signature still protects its skin RGB. True segmentation requires an owner-approved material split.
  if not any('skin' in x.get('material_roles',{}).values() for x in parts):
   people[nick]['absent_regions']={'skin':'Skin and authorized facial projection share an inseparable single canonical head material. Face fingerprint includes exact clay skin RGB and topology. No region is dropped.'}
-semantic=['Blue exchange recipient gift','Original distinct pink pair on closet shelf','Mom first returned pink pair','Causal outgoing blue package','Wrap Dad tall box','Mailbox actual front hatch kinetic hinge','Lounge front door hinge','Narrator red wrapped gift','Gift wrapping-paper roll','Closet heavy hinge -1','Closet heavy hinge 1']
+semantic=['Blue exchange recipient gift','Original distinct pink pair on closet shelf','Mom first returned pink pair','Causal outgoing blue package','Wrap Dad tall box','Mailbox actual front hatch kinetic hinge','Lounge front door hinge','Narrator red wrapped gift','Gift wrapping-paper roll','Closet heavy hinge -1','Closet heavy hinge 1','Narrator gift lid mechanical hinge','Narrator gift gold bow anchor','Family hook table wrapped gift 0','Family hook table wrapped gift 1','Family hook table wrapped gift 2']
 for ob in S.objects:
  n=ob.name
  if n in claims:continue

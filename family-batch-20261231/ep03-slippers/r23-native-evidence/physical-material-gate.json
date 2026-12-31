@@ -1,0 +1,11 @@
+{
+  "status": "narrow source-contact regression gate only; independent A5 manual physical and actual video QA still required",
+  "active_diagnostic_sha256": "bd79a452033679e3e318d1acebc80850b45198077f1390b2911eb85ba96d97c4",
+  "actual_roll_support_sha256": "454bbfca0879f1edbf7623bfa6bc47c39d592f24f301cd14d1c4f575a08b7b33",
+  "pairs_for_independent_review": {
+    "actor_art": 12,
+    "distinct_prop_art": 10,
+    "same_assembly_pair_types": 86
+  },
+  "unexpected_material_pairs": []
+}

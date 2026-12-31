@@ -1,28 +1,174 @@
 {
-  "v11_animation_recipe_revision": 1,
-  "source_clock": {"source_fps":60,"source_frames":2361,"output_fps":30,"output_frames":1181,"source_end_fraction":"787/20","picture_end_fraction":"1181/30","max_picture_duration_difference_fraction":"1/60"},
+  "v11_animation_recipe_revision": 2,
+  "source_clock": {
+    "source_fps": 60,
+    "source_frames": 2361,
+    "output_fps": 30,
+    "output_frames": 1181,
+    "source_end_fraction": "787/20",
+    "picture_end_fraction": "1181/30",
+    "max_picture_duration_difference_fraction": "1/60"
+  },
   "visual_range_locks": [
-    {"first":0,"end":163,"sequence":"Holiday exchange rule, including a real handoff and the calendar read."},
-    {"first":164,"end":333,"sequence":"Scarf, socks, sandwich, and a concealed slipper parcel. Do not swap older and younger brothers."},
-    {"first":334,"end":463,"sequence":"Mom sees depleted wardrobe shelves; same cabinet in flashback, Dad packs the missing pink footwear into the actual outgoing gift."},
-    {"first":464,"end":691,"sequence":"Worldwide distribution motif; Dad's gleeful sign and narrator identifying the scope of the mishap."},
-    {"first":692,"end":1011,"sequence":"Mom gets slippers back from multiple locations; floor and porch accumulate parcels, one original heel and strap shape remains identifiable, extra returned pairs are copies."},
-    {"first":1012,"end":1180,"sequence":"Dad hides; Mom wraps him; a near-frontal OPEN DECEMBER 31ST label can be read, then narrator reacts."}
+    {
+      "first": 0,
+      "end": 163,
+      "sequence": "Source holiday exchange rule: older narrator/Mom/Grandma actual wrapping at table, date marker, stranger hands same blue parcel to narrator, then Mom takes it inside; narrator shocked because gifts cannot open before December 25. Dad and distinct younger child are not in opening view; their separate source later roles remain."
+    },
+    {
+      "first": 164,
+      "end": 333,
+      "sequence": "Scarf, socks, sandwich, and a concealed slipper parcel. Do not swap older and younger brothers."
+    },
+    {
+      "first": 334,
+      "end": 463,
+      "sequence": "Mom sees depleted wardrobe shelves; same cabinet in flashback, Dad packs the missing pink footwear into the actual outgoing gift."
+    },
+    {
+      "first": 464,
+      "end": 691,
+      "sequence": "Worldwide distribution motif; Dad's gleeful sign and narrator identifying the scope of the mishap."
+    },
+    {
+      "first": 692,
+      "end": 1011,
+      "sequence": "Mom gets slippers back from multiple locations; floor and porch accumulate parcels, one original heel and strap shape remains identifiable, extra returned pairs are copies."
+    },
+    {
+      "first": 1012,
+      "end": 1180,
+      "sequence": "Dad hides; Mom wraps him; a near-frontal OPEN DECEMBER 31ST label can be read, then narrator reacts."
+    }
   ],
   "actor_story_map": {
-    "Redhead": {"role":"older narrator", "donor":"TCH-REDHEAD", "notes":"No black older-lead meshes; exact approved red-black wardrobe at V1.1."},
-    "Brother": {"role":"younger black-haired black-shirt brother", "donor":"SL.CH.BROTHER", "notes":"Wraps the sandwich. Legs, head, expression and clothes not copied from older brother."},
-    "Mom": {"role":"mint / cream / platinum Mom", "donor":"SL.CH.MOM_REAL", "notes":"Closet and gift reaction stay the same character and hairstyle."},
-    "DadTank":{"role":"muscular burgundy Dad", "donor":"SL.CH.DAD_TANK","notes":"Exact adult muscular tank donor, not Nat or an ordinary shopper. Holiday bow is an explicit prop, not a haircut swap."},
-    "Grandma":{"role":"gray curls / round glasses / floral Grandma","donor":"new matching R6 actor","notes":"Gift socks, present in lounge; no Mom body swapped mid-shot."},
-    "Recipient A/B":{"role":"distinct neighbors with Christmas parcel handoffs","donor":"new matching R6 actors","notes":"No donor-family role collision, visible extras minimum."}
+    "Redhead": {
+      "role": "older narrator",
+      "donor": "TCH-REDHEAD",
+      "notes": "No black older-lead meshes; exact approved red-black wardrobe at V1.1."
+    },
+    "Brother": {
+      "role": "younger black-haired black-shirt brother",
+      "donor": "SL.CH.BROTHER",
+      "notes": "Wraps the sandwich. Legs, head, expression and clothes not copied from older brother."
+    },
+    "Mom": {
+      "role": "mint / cream / platinum Mom",
+      "donor": "SL.CH.MOM_REAL",
+      "notes": "Closet and gift reaction stay the same character and hairstyle."
+    },
+    "DadTank": {
+      "role": "muscular burgundy Dad",
+      "donor": "SL.CH.DAD_TANK",
+      "notes": "Exact adult muscular tank donor, not Nat or an ordinary shopper. Holiday bow is an explicit prop, not a haircut swap."
+    },
+    "Grandma": {
+      "role": "gray curls / round glasses / floral Grandma",
+      "donor": "new matching R6 actor",
+      "notes": "Gift socks, present in lounge; no Mom body swapped mid-shot."
+    },
+    "Recipient A/B": {
+      "role": "distinct neighbors with Christmas parcel handoffs",
+      "donor": "new matching R6 actors",
+      "notes": "No donor-family role collision, visible extras minimum."
+    }
   },
   "contact_ranges": {
-    "stranger_to_narrator":{"give":86,"shared_grip":[85,93],"receiver_hold":[94,128]},
-    "closet":{"reach":340,"held_motion":[341,353],"release":355,"mom_realizes_empty":364},
-    "original_sole":{"take":428,"reveal_box":452,"mail_slot":459,"screen_exit":463},
-    "mom_returns":{"first_lid_open":710,"first_visible_shoe":726,"hand_grip":739,"reaction_follows":740},
-    "dad_wrapping":{"bow_first":1012,"box_wall_raise":[1051,1083],"readable_tag":[1083,1125]}
+    "stranger_to_narrator": {
+      "giver_hold": [
+        62,
+        84
+      ],
+      "give": 86,
+      "shared_grip": [
+        85,
+        94
+      ],
+      "receiver_hold": [
+        95,
+        119
+      ],
+      "source_departure": [
+        95,
+        101
+      ]
+    },
+    "closet": {
+      "reach": 340,
+      "held_motion": [
+        341,
+        353
+      ],
+      "release": 355,
+      "mom_realizes_empty": 364
+    },
+    "original_sole": {
+      "take": 428,
+      "reveal_box": 452,
+      "mail_slot": 459,
+      "screen_exit": 463
+    },
+    "mom_returns": {
+      "first_lid_open": 710,
+      "first_visible_shoe": 726,
+      "hand_grip": 739,
+      "reaction_follows": 740
+    },
+    "dad_wrapping": {
+      "bow_first": 1012,
+      "box_wall_raise": [
+        1051,
+        1083
+      ],
+      "readable_tag": [
+        1083,
+        1125
+      ]
+    },
+    "narrator_to_mom_inside": {
+      "narrator_initial_hold": [
+        102,
+        119
+      ],
+      "mom_reaches": [
+        116,
+        119
+      ],
+      "shared_grip": [
+        120,
+        125
+      ],
+      "mom_receives": 126,
+      "mom_holds_near_face": [
+        126,
+        133
+      ],
+      "narrator_shock_misc_id": 102,
+      "narrator_reacts_after_receipt": 126
+    },
+    "opening_wrapping_roles": {
+      "source_view": [
+        0,
+        16
+      ],
+      "active_roles": [
+        "Redhead",
+        "Mom",
+        "Grandma"
+      ],
+      "not_source_present": [
+        "Brother",
+        "DadTank"
+      ],
+      "real_wrapping_parcels": [
+        "Narrator red wrapped gift",
+        "Family hook table wrapped gift 0",
+        "Family hook table wrapped gift 2"
+      ]
+    }
   },
-  "audio": {"status":"native source English mixed track only; independent stems and perceptual sound not verified","rules":"No audio synthesis; keep source private; build sound-bearing deliverable only with authorized inputs; separate mute deliverable remains required."}
+  "audio": {
+    "status": "native source English mixed track only; independent stems and perceptual sound not verified",
+    "rules": "No audio synthesis; keep source private; build sound-bearing deliverable only with authorized inputs; separate mute deliverable remains required."
+  }
 }

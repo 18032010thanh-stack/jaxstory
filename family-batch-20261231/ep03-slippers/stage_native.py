@@ -105,6 +105,45 @@ D['source_donor_coordinate_units_to_room']=.616
 D['normalization_fact']='9.687 donor units foot-to-hair * .616, locked across all frames; canonical rig and 1.39 root scale unchanged.'
 for o in [D,R,M,B,*actors.values()]:
  if o.animation_data:o.animation_data_clear()
+def activate_redhead_misc_live(ntr,material):
+ # Preserve canonical active Emission->Material Output, original HSV and facing/AO path;
+ # the approved face texture originally feeds HSV Color, not the disconnected Principled.
+ def upstream(node,seen):
+  if node.name in seen:return
+  seen.add(node.name)
+  for sock in node.inputs:
+   for link in sock.links:upstream(link.from_node,seen)
+ out=[n for n in ntr.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output]
+ assert len(out)==1 and len(out[0].inputs['Surface'].links)==1
+ shader=out[0].inputs['Surface'].links[0].from_node
+ assert shader.type=='EMISSION','Canonical Redhead active surface changed unexpectedly'
+ live=set();upstream(shader,live)
+ old=[n for n in ntr.nodes if n.type=='TEX_IMAGE' and n.name in live and n.image and n.image.name.startswith('Redhead Misc 18')]
+ assert len(old)==1,'No unique original live canonical Redhead Misc texture'
+ orig_tex=old[0];im=orig_tex.image;W,H=im.size
+ assert W and H and im.colorspace_settings.name=='Linear Rec.709'
+ corners=[tuple(im.pixels[(y*W+x)*4:(y*W+x)*4+4]) for x,y in ((0,0),(W-1,0),(0,H-1),(W-1,H-1))]
+ assert all(max(abs(k[j]-material.diffuse_color[j]) for j in range(4))<=1e-5 for k in corners),('Original Redhead uniform skin corners differ',corners,tuple(material.diffuse_color))
+ oldlinks=[l for l in orig_tex.outputs['Color'].links if l.to_node.name in live]
+ assert len(oldlinks)==1 and oldlinks[0].to_node.type=='HUE_SAT' and oldlinks[0].to_socket.name=='Color'
+ assert not any(l.to_node.name in live for l in orig_tex.outputs['Alpha'].links)
+ dest=oldlinks[0].to_socket
+ bs=next(n for n in ntr.nodes if n.type=='BSDF_PRINCIPLED')
+ chain=bs.inputs['Base Color'].links
+ assert len(chain)==1
+ selected=chain[0].from_socket
+ # Prior constructed chain uses exact authentic PNG alpha over exact approved uniform skin RGB,
+ # with original stepped Misc selection. Keep existing canonical old HSV/emission stylization.
+ for tx in [n for n in ntr.nodes if n.name.startswith('Authorized Misc source')]:
+  tx.interpolation=orig_tex.interpolation;tx.projection=orig_tex.projection;tx.extension=orig_tex.extension
+  for l in orig_tex.inputs['Vector'].links:ntr.links.new(l.from_socket,tx.inputs['Vector'])
+ ntr.links.remove(oldlinks[0]);ntr.links.new(selected,dest)
+ after=set();upstream(shader,after)
+ authored=[n.name for n in ntr.nodes if n.name.startswith('Authorized Misc source')]
+ assert authored and all(k in after for k in authored)
+ assert all(n.name in after for n in ntr.nodes if n.name.startswith('Active slot Misc'))
+ assert out[0].inputs['Surface'].links[0].from_node==shader
+
 def scene_pos(a,coords):
  if a is D:
   for f,x,y,zrot in coords:
@@ -165,7 +204,7 @@ for n,a in A.items():
  for o in [a,*a.children_recursive]:active(o,visible[n])
 # Original Misc texture selection; actual UVs from canonical meshes remain unaltered.
 track={
- 'red':[(0,117),(17,98),(37,34),(62,18),(102,24),(128,102),(314,23),(547,32),(580,5),(620,28),(643,99),(729,18),(766,47),(939,59),(1013,18),(1126,34),(1147,95)],
+ 'red':[(0,117),(17,98),(37,34),(62,18),(102,24),(126,102),(314,23),(547,32),(580,5),(620,28),(643,99),(729,18),(766,47),(939,59),(1013,18),(1126,34),(1147,95)],
  'mom':[(0,47),(102,1),(164,47),(334,47),(355,23),(364,102),(393,134),(511,28),(643,47),(692,47),(726,29),(740,1),(766,59),(915,102),(939,122),(1051,86),(1083,59)],
  'kid':[(0,47),(231,59),(250,34),(643,47)],
  'gm':[(0,47),(191,47),(213,1),(221,9),(314,47),(692,52),(766,47)],
@@ -190,6 +229,7 @@ for n,a in A.items():
   multiply=ntr.nodes.new('ShaderNodeMath');multiply.operation='MULTIPLY';ntr.links.new(tex.outputs['Alpha'],multiply.inputs[0]);ntr.links.new(ctrl.outputs[0],multiply.inputs[1])
   mix=ntr.nodes.new('ShaderNodeMixRGB');ntr.links.new(multiply.outputs[0],mix.inputs[0]);ntr.links.new(prev,mix.inputs[1]);ntr.links.new(tex.outputs['Color'],mix.inputs[2]);prev=mix.outputs[0]
  ntr.links.new(prev,oldcolor)
+ if n=='red':activate_redhead_misc_live(ntr,mt)
  for f,j in track[n]:head['current_misc_id']=j;head.keyframe_insert('["current_misc_id"]',frame=f)
  for fc in ntr.animation_data.action.fcurves:
   for kp in fc.keyframe_points:kp.interpolation='CONSTANT'

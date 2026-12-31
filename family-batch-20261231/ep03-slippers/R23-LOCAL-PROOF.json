@@ -1,0 +1,35 @@
+{
+  "status": "actual local native corrective candidate R23 + independently passed targeted native issue contexts; no actual fresh provider/still/video yet",
+  "native_sha256": "9e40cd6bedaa4141cbfaa3ea0318a05b529515d17b760a7c2342d3633b0ead2e",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "source_clock_sha256": "95a8f8d0dd855f4ff5923f0ddaec6ba754e046786f6e358bb50e278ab311a52e",
+  "local_narrow_native_actual": {
+    "ordinals": 164,
+    "material_unexpected": 0,
+    "different_active_actors": 0,
+    "wrap_checks": 25,
+    "source_custody_semantic_observations": 123,
+    "live_roles": 9,
+    "live_frames": 164,
+    "actual_original_misc_bytes_match": true,
+    "independently_rebuilt_neutral_protected_regions_exact": 54,
+    "actual_roll_table_support_gap_m": 0.0,
+    "actual_scope_object_counts": [
+      858,
+      793
+    ],
+    "same_all164_visible_state": true
+  },
+  "evidence_sha256": {
+    "active-all-story-physics.json": "bd79a452033679e3e318d1acebc80850b45198077f1390b2911eb85ba96d97c4",
+    "physical-material-gate.json": "aedee1cafaf270f6c5aca57a535fb84f1bd3b916903d8ec7fb86f61ec6246d1c",
+    "roll-support.json": "454bbfca0879f1edbf7623bfa6bc47c39d592f24f301cd14d1c4f575a08b7b33",
+    "wrap-semantic.json": "77aef1b2c79669d6065934cc35143890032874ba5120b0fb25f7972167f3aa99",
+    "custody-semantic.json": "5b77856e4252ad66eeff0ba3002edda042d316460e6bff75f5ca0d62c5eb4e00",
+    "live-face.json": "1a0a3fea151176a76b708be8f496acc29e6a4444fd16d6d3ee0858508b3336f9",
+    "active-s01-entire.json": "7d4731cb9aa5a0e9ea56191d1cb87eab6316733dceb1d13b0695df1e24e311a2",
+    "neutral-target-identity.json": "a452f4e093df51126e0cd9053c64f65d6de02e2ad0187041d0b3df80fc6f0595",
+    "scope-visibility.json": "03e602eec79ca14d30bce091b836e99e282590ef72c098186619c592055c03bc"
+  },
+  "source_stage": "S01 [0,163] unchanged clock; next actual GitHub independent gate then four bounded witnesses only"
+}

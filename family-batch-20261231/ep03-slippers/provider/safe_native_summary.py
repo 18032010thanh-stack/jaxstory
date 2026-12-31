@@ -39,8 +39,49 @@ assert active['frames']==list(range(164)) and not active['candidate_intersection
 wrap=json.loads((p/'wrap-semantic.json').read_text())
 assert wrap['ordinals']==list(range(37,62)) and not wrap['issues']
 (out/'wrap-semantic.json').write_text(json.dumps(wrap,indent=2)+'\n')
+scope_vis=json.loads((p/'scope-visibility.json').read_text())
+assert scope_vis['range']==[0,163] and scope_vis['before_frame_hashes']==scope_vis['after_frame_hashes'] and scope_vis['exact_all_164_visible_actor_anchor_light_camera_state_hash_parity']
+broad=json.loads((p/'active-all-story-physics.json').read_text())
+assert broad['ordinals']==list(range(164)) and broad['native_sha256']==d['native_sha256']
+roll_support=json.loads((p/'roll-support.json').read_text())
+assert roll_support['native_sha256']==d['native_sha256'] and roll_support['ordinals']==list(range(164)) and not roll_support['issues']
+material=json.loads((p/'physical-material-gate.json').read_text())
+assert not material['unexpected_material_pairs'] and material['active_diagnostic_sha256']==hashlib.sha256((p/'active-all-story-physics.json').read_bytes()).hexdigest() and material['actual_roll_support_sha256']==hashlib.sha256((p/'roll-support.json').read_bytes()).hexdigest()
+custody=json.loads((p/'custody-semantic.json').read_text())
+assert custody['native_sha256']==d['native_sha256'] and not custody['issues'] and custody['custody_ordinals']==list(range(62,134))
+live=json.loads((p/'live-face.json').read_text())
+assert live['native_sha256']==d['native_sha256'] and live['frame_range']==[0,163] and len(live['roles'])==9
+vis=json.loads((p/'official-pair-visibility.json').read_text())
+assert vis['native_sha256']==d['native_sha256'] and vis['official_snapshot_sha256']==summary['native_evidence_sha256'] and vis['ordinals']==list(range(164))
+# Same exact active candidate triangle count agreement with independently evaluated current role visibility.
+candidate_index={}
+for pair in broad['pairs']:
+ key=tuple(sorted((pair['actor_or_prop'],pair['other'])))
+ candidate_index[key]={int(f):count for f,count in pair['frames']}
+for pair in vis['pairs']:
+ assert not pair['active_count_disagreements'],('same-run active BVH count disagreement',pair['a'],pair['b'])
+ for f,count in pair['active']:
+  assert candidate_index.get(tuple(sorted((pair['a'],pair['b']))),{}).get(f)==count,('active official candidate omitted by actual broad diagnostic',pair['a'],pair['b'],f)
+for name in ('scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','official-pair-visibility.json'):
+ (out/name).write_bytes((p/name).read_bytes())
+summary['actual_scope_visibility_reduction']={'before':scope_vis['before'],'after':scope_vis['after'],'all164_exact_visible_state_parity':True}
+summary['actual_active_pair_types']=len(broad['pairs'])
+summary['actual_expected_contact_review_counts']=material['pairs_for_independent_review']
+summary['unexpected_material_pairs']=0
+summary['actual_live_face_roles_and_ordinals']=[9,164]
+summary['actual_source_custody_issues']=0
+summary['actual_official_visibility_candidate_events']=vis['official_candidate_events']
+(out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
 actual_donor=donor_path.read_bytes(); neutral=json.loads(actual_donor)
 assert receipt['actual_neutral_snapshot_sha256']==hashlib.sha256(actual_donor).hexdigest() and receipt['actual_neutral_native_sha256']==neutral['native_sha256']
+neutral_live=json.loads((p/'neutral-live-face.json').read_text())
+assert neutral_live['native_sha256']==neutral['native_sha256'] and neutral_live['frame_range']==[0,0] and set(neutral_live['roles'])==set(live['roles'])
+# Same source-canonical active shader and exact authorized input selection map; target may animate
+# authentic expressions during scene, but it must not swap actual rig or authored face-source bytes.
+for role in neutral_live['roles']:
+ assert neutral_live['roles'][role]['shader']==live['roles'][role]['shader']
+ assert neutral_live['roles'][role]['authorized_sources']==live['roles'][role]['authorized_sources']
+(out/'neutral-live-face.json').write_bytes((p/'neutral-live-face.json').read_bytes())
 assert neutral['method']=='actual-loaded-blender-style-v1' and neutral['frame_range']==[0,0]
 diffs=[(role,key) for role,dig in d['actor_identities'].items() for key,h in dig.items() if neutral['actor_identities'].get(role,{}).get(key)!=h]
 assert set(neutral['actor_identities'])==set(d['actor_identities'])

@@ -1,0 +1,1321 @@
+{
+  "status": "actual roll/table support context only, independent physical QA required",
+  "native_sha256": "9e40cd6bedaa4141cbfaa3ea0318a05b529515d17b760a7c2342d3633b0ead2e",
+  "ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
+  ],
+  "issues": [],
+  "rows": [
+    {
+      "ordinal": 0,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 1,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 2,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 3,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 4,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 5,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 6,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 7,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 8,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 9,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 10,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 11,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 12,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 13,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 14,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 15,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 16,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 17,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 18,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 19,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 20,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 21,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 22,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 23,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 24,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 25,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 26,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 27,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 28,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 29,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 30,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 31,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 32,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 33,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 34,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 35,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 36,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 37,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 38,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 39,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 40,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 41,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 42,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 43,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 44,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 45,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 46,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 47,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 48,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 49,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 50,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 51,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 52,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 53,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 54,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 55,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 56,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 57,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 58,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 59,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 60,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 61,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 62,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 63,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 64,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 65,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 66,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 67,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 68,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 69,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 70,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 71,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 72,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 73,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 74,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 75,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 76,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 77,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 78,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 79,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 80,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 81,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 82,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 83,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 84,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 85,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 86,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 87,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 88,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 89,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 90,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 91,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 92,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 93,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 94,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 95,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 96,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 97,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 98,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 99,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 100,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 101,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 102,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 103,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 104,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 105,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 106,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 107,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 108,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 109,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 110,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 111,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 112,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 113,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 114,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 115,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 116,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 117,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 118,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 119,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 120,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 121,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 122,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 123,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 124,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 125,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 126,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 127,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 128,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 129,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 130,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 131,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 132,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 133,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 134,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 135,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 136,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 137,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 138,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 139,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 140,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 141,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 142,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 143,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 144,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 145,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 146,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 147,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 148,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 149,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 150,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 151,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 152,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 153,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 154,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 155,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 156,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 157,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 158,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 159,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 160,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 161,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 162,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    },
+    {
+      "ordinal": 163,
+      "actual_support_gap_m": 0.0,
+      "footprint_on_table": true,
+      "actual_bvh_tangent_pairs": 6,
+      "visible": true
+    }
+  ]
+}
