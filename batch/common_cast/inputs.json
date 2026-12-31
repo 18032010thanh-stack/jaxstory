@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "repo": "18032010thanh-stack/jaxstory",
+  "branch_reference": "jax-family",
+  "approved_head": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "canonical_face_head": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "inputs": [
+    {
+      "path": "astra/pa10/stage.py",
+      "git_blob": "71ceaac73a9f519232b1f28cf701745249907dd7",
+      "size": 13935,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "astra/pa10/fabric.py",
+      "git_blob": "de1fe2e140623052508eb71b281bab6a0e435d70",
+      "size": 6008,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "production-assets/source/teacher/TRANSPORT.json",
+      "git_blob": "47176d69e89c4dd2f85bd82a3cc809873b7f9621",
+      "size": 2237,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "production-assets/source/teacher/scripts/restore_transport.py",
+      "git_blob": "4c9d9462a2d88c73214b441efce2056f237d4db8",
+      "size": 3174,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "production-assets/source/teacher/scripts/relink_project_misc.py",
+      "git_blob": "bb3ee9578b216e54d47f134758c52cbb6f20a903",
+      "size": 2155,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "production-assets/source/teacher/parts/cast/cast.tar.zst.part01",
+      "git_blob": "4832453a4885dde49a3425ad3e1ddf0f06deefd4",
+      "size": 4194304,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "production-assets/source/teacher/parts/cast/cast.tar.zst.part02",
+      "git_blob": "12e5a96dd67b1fe8397327ac7adc128e680e5ad7",
+      "size": 2000926,
+      "pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+    },
+    {
+      "path": "handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip",
+      "git_blob": "56b3a1e85ab8344bce2a63cc3ffa8ddb258703bc",
+      "size": 5414767,
+      "pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f"
+    }
+  ],
+  "native_c6_sha256": "bddd6cf7a2a739fd7d14a2920cca8d73e284af033abcaa3d68deda1f8a25531d",
+  "identity": "TCH-REDHEAD",
+  "role": "Redhead",
+  "protected_base_donor_sha256": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+  "protected_c6_appearance_sha256": "e746369df2286098d4d48a17bb28948dd803257b1d404d13b0479870e87d8bdb",
+  "expected_objects": 15,
+  "approved_fabric_index": 11,
+  "default_misc": 18,
+  "private_output": "Generated authoring donor contains restored face material; do not upload packed file publicly. Existing pinned upstream assets only."
+}
