@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "stage": "V1.1",
+  "status": "local native isolated issue fix only; fresh actual GitHub provider evidence and independent image approval required",
+  "episode": "ep03-slippers",
+  "scene": "s01",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "output_range": [
+    0,
+    163
+  ],
+  "prior_actual_provider_hold": {
+    "run": 53017985779,
+    "artifact": 18350763455,
+    "native_sha256": "d0d905c5f17f64dcc42e51aa03c5efe567cacf688e2040aece8ac6e2c29c689a",
+    "reason": "genuine but wrong panic Misc18 active in source positive porch beat"
+  },
+  "actual_local_native_sha256": "647ee34a95d0926ffa879159eb2c1d00c805932a340a294af5f82cf13fc3277a",
+  "only_source_cue_change": {
+    "output_range": [
+      62,
+      101
+    ],
+    "before_misc": 18,
+    "after_misc": 1,
+    "source_intent": "source positive wide-eyed open smile, not alarm",
+    "genuine_selected_image_sha256": "6da0747aacb433124e0efa680989f073ec288b865d944051059ca4f50e2368e0"
+  },
+  "actual_local_live_all9x164_evidence_sha256": "ce6378759984af87b9b4d281beb1ad907de8a749d18ed4264488b5572251dfb0",
+  "actual_local_frozen_164": {
+    "producer_evidence_sha256": "63ff7a22d1c1cccea4bb78565e53a75a3669fde3a1f4991199bb125c85f8f059",
+    "actual_geometry_state_differences": [],
+    "independent_a5_actual_frozen_evidence_sha256": "e6951491c833774aff05ad299802eadbeff5ab26324b9698b2f0d4fac5d451a1"
+  },
+  "actual_local_independent_canonical_neutral": {
+    "schema": 1,
+    "method": "Official exact collector reopened both local frozen R24 target and independent actual canonical donor, frame0 sample; target local evidence-only append provenance library weak reference included in exact dependency list. Provider reconstructs fresh direct source and must match independently.",
+    "target_native_sha256": "647ee34a95d0926ffa879159eb2c1d00c805932a340a294af5f82cf13fc3277a",
+    "neutral_native_sha256": "43a96d79da3e6c6d1c4e1781c3b197558dae19116d8199ea2b4c1a33516b9b54",
+    "target_snapshot_sha256": "89da58ed39cdd835493bfb2ceda600c53f20bbb54041e702e1c78f7bd7cadcd9",
+    "neutral_snapshot_sha256": "3e0e752760d2fa86b98085b09e2d2477c331cf19ca873fcba0ba5d56a88ef688",
+    "identity_fields_count": 54,
+    "identity_differences": [],
+    "local_append_provenance_dependency_sha256": "eef2d48571fd90eb9471a4cd5e6d49d2a289f65a8e6fd974780001b28e249526"
+  },
+  "actual_local_true_ground": {
+    "actual_evidence_sha256": "869d021ce1405e0afc1eca12c698d16a8291c14e55716eb536067ca8b80a3d06",
+    "source_action_role_frames": 240,
+    "row_nearer_grounded_sole_native_world_range": [
+      0.008800061419606209,
+      0.055470988154411316
+    ],
+    "all_individual_soles_native_world_range": [
+      0.008800061419606209,
+      0.08832255005836487
+    ],
+    "source_action_support_alerts": [],
+    "calendar_only_offscreen_support_alert_count": 30,
+    "calendar_only_example_native_world": [
+      134,
+      "Redhead",
+      [
+        -0.07890008389949799,
+        -0.07890008389949799
+      ]
+    ],
+    "round_summary": "Preserve frozen offscreen actor state; no all-270 grounding claim. Same-run official root anchor verification required."
+  },
+  "independent_a5_actual_live_source_evidence_sha256": "7e5b4f2140fc6bfe248fdff8b027499b908e627d575af761ac68b2d63b7b5a9b",
+  "workflow_draft_sha256": "44a6820fd9fd1c7304b20cf38c2196891208b650adb6f146e981b0903734669a",
+  "local_blender_render_count": 0
+}

@@ -50,5 +50,11 @@ for f in range(S.frame_start,S.frame_end+1):
   mid=int(on[0].name.rsplit(' ',1)[-1]);actual=h.evaluated_get(D).get('current_misc_id',h.get('current_misc_id'))
   assert mid==int(actual) and on[0].name in live,(f,role,'declared/live mismatch',mid,actual)
   records[role]['frame_selections'].append([f,mid,not h.evaluated_get(D).hide_render])
-out.write_text(json.dumps({'status':'actual authorized Misc live selector path and exact source bytes and every evaluated integer ordinal; independent expression/visual QA still required','native_sha256':sha(Path(b.data.filepath)),'frame_range':[S.frame_start,S.frame_end],'roles':records},indent=2)+'\n')
+expected_redhead=None
+if [S.frame_start,S.frame_end]==[0,163]:
+ expected_redhead=[{'range':[0,16],'misc':117,'source_intent':'pleasant family gift wrapping'}, {'range':[17,36],'misc':98,'source_intent':'calendar glance'}, {'range':[37,61],'misc':34,'source_intent':'delighted actual red gift wrapping grin'}, {'range':[62,101],'misc':1,'source_intent':'positive wide-eyed smile during stranger handoff (not panic)'}, {'range':[102,125],'misc':24,'source_intent':'confident narrator raises received blue gift'}, {'range':[126,163],'misc':102,'source_intent':'narrator shocked when Mom takes gift, then camera calendar reveal; no porch panic'}]
+ for f,mid,visible in records['Redhead']['frame_selections']:
+  expect=next(q['misc'] for q in expected_redhead if q['range'][0]<=f<=q['range'][1])
+  assert mid==expect,(f,'source-intent Redhead Misc differs',mid,expect)
+out.write_text(json.dumps({'status':'actual authorized Misc live selector path and exact source bytes and every evaluated integer ordinal; independent expression/visual QA still required','native_sha256':sha(Path(b.data.filepath)),'frame_range':[S.frame_start,S.frame_end],'roles':records,'source_intent_redhead_s01':expected_redhead},indent=2)+'\n')
 print('All nine actual live face shader paths / exact authorized Misc PNG bytes / all',S.frame_end-S.frame_start+1,'ordinals one-hot and declared match verified; no image render')

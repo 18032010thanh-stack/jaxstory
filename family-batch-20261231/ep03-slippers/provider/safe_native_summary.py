@@ -51,6 +51,20 @@ custody=json.loads((p/'custody-semantic.json').read_text())
 assert custody['native_sha256']==d['native_sha256'] and not custody['issues'] and custody['custody_ordinals']==list(range(62,134))
 live=json.loads((p/'live-face.json').read_text())
 assert live['native_sha256']==d['native_sha256'] and live['frame_range']==[0,163] and len(live['roles'])==9
+intent=live['source_intent_redhead_s01']
+assert [(z['range'],z['misc']) for z in intent]==[([0,16],117),([17,36],98),([37,61],34),([62,101],1),([102,125],24),([126,163],102)]
+ground=json.loads((p/'true-ground-support.json').read_text())
+assert ground['native_sha256']==d['native_sha256'] and ground['ordinals']==list(range(164))
+assert ground['source_action_role_frames']==240 and not ground['unexpected_source_action_support_rows']
+# Actual same runner native root transforms as well as true architecture support:
+# independently match official current fixed actor anchors, not a prior local/runner result.
+ground_anchor_max=0.
+for row in ground['rows']:
+ a=d['frames'][str(row['ordinal'])]['fixed']['actor_anchors'][row['role']]['root']
+ delta=sum((x-y)**2 for x,y in zip(row['actor_root_world'],a))**.5
+ ground_anchor_max=max(ground_anchor_max,delta)
+assert ground_anchor_max<1e-5
+assert len(ground['row_source_action_nearest_clearance_world'])==2
 vis=json.loads((p/'official-pair-visibility.json').read_text())
 assert vis['native_sha256']==d['native_sha256'] and vis['official_snapshot_sha256']==summary['native_evidence_sha256'] and vis['ordinals']==list(range(164))
 # Same exact active candidate triangle count agreement with independently evaluated current role visibility.
@@ -62,13 +76,21 @@ for pair in vis['pairs']:
  assert not pair['active_count_disagreements'],('same-run active BVH count disagreement',pair['a'],pair['b'])
  for f,count in pair['active']:
   assert candidate_index.get(tuple(sorted((pair['a'],pair['b']))),{}).get(f)==count,('active official candidate omitted by actual broad diagnostic',pair['a'],pair['b'],f)
-for name in ('scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','official-pair-visibility.json'):
+for name in ('scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','official-pair-visibility.json','true-ground-support.json'):
  (out/name).write_bytes((p/name).read_bytes())
 summary['actual_scope_visibility_reduction']={'before':scope_vis['before'],'after':scope_vis['after'],'all164_exact_visible_state_parity':True}
 summary['actual_active_pair_types']=len(broad['pairs'])
 summary['actual_expected_contact_review_counts']=material['pairs_for_independent_review']
 summary['unexpected_material_pairs']=0
 summary['actual_live_face_roles_and_ordinals']=[9,164]
+summary['actual_source_intent_redhead_s01']=intent
+summary['actual_true_ground_support']={'source_action_role_frames':ground['source_action_role_frames'],
+ 'nearer_sole_clearance_world':ground['row_source_action_nearest_clearance_world'],
+ 'actual_provider_root_anchor_max_delta_world':ground_anchor_max,
+ 'source_action_support_alerts':len(ground['unexpected_source_action_support_rows']),
+ 'calendar_only_offscreen_support_alerts':len(ground['calendar_only_nonpresented_support_alerts']),
+ 'calendar_only_is_excluded_from_visible_ground_gate_not_hidden_or_repaired':True}
+
 summary['actual_source_custody_issues']=0
 summary['actual_official_visibility_candidate_events']=vis['official_candidate_events']
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
