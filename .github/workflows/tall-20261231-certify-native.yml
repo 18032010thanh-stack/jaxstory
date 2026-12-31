@@ -21,7 +21,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,os
-          z=json.load(open('episodes/tall-20261231/ci/native-certification-request.json'));assert z['producer_run']==52871053559 and z['producer_commit']=='3311b97d42cbec0b98486c8e02d81395e3d865db';versions=z['variants'];assert versions and len(set(versions))==len(versions) and all(i in (1,2) for i in versions)
+          z=json.load(open('episodes/tall-20261231/ci/native-certification-request.json'));assert z['producer_run']==52871053559 and z['producer_commit']=='3311b97d42cbec0b98486c8e02d81395e3d865db';versions=z['variants'];assert versions and len(set(versions))==len(versions) and all(i in (1,2) for i in versions) and z.get('mode','completed-program') in ('early-complete-28','completed-program')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('versions='+json.dumps(versions)+'\n')
           PY
   actual:
@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
       - name: Standard software decoder only
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
-      - name: Validate actual 2924 full-resolution RGBs, all 28 original mobile shards, all 60Hz PTS, and each final decoded picture
+      - name: Require all 28 independently saved inputs, validate 2924 complete RGB, all mobile source YUV/PTS, deliver eight scenes
         run: python3 episodes/tall-20261231/ci/native_certify.py episodes/tall-20261231/ci/native-certification-request.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
