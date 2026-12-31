@@ -1,0 +1,36 @@
+name: Jax Family audio separation
+on:
+  push:
+    paths: ['family-audio/voice.m4a', '.github/workflows/isolate.yml']
+permissions:
+  contents: read
+jobs:
+  stems:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: family-audio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Separate the supplied recording on CPU
+        run: |
+          cd family-audio
+          echo '514dfc468f2f7951664243cfcdb5c2a1a33785476cc8966f4b6f8aa3c3b845b3  voice.m4a' | sha256sum -c -
+          sudo apt-get update -qq &
+          aptpid=$!
+          pip install -q torch==2.5.1+cpu torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          wait "$aptpid"
+          sudo apt-get install -qq -y ffmpeg >/dev/null
+          pip install -q 'numpy<2' 'demucs==4.0.1' soundfile
+          ffmpeg -v error -i voice.m4a -c:a pcm_s24le input.wav
+          OMP_NUM_THREADS=3 python -m demucs -d cpu --shifts 1 --overlap 0.5 --float32 -n htdemucs input.wav
+          python pack.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: family-stems
+          path: family-audio/stems/
+          retention-days: 1
