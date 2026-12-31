@@ -16,7 +16,22 @@ def reject(what,fn):
  else:raise RuntimeError('fixture wrong PASS: '+what)
 # Unsupported exposure of raw scene fixtures is prevented by running with no
 # external API/network helper. Artifacts purpose is only shape/metadata QA.
-steps=yaml.safe_load((here/'jax-family-strength-s01-motion-trial.yml').read_text())['jobs']['ep01-strength-native']['steps']
+workflow=(here/'jax-family-strength-s01-motion-trial.yml').read_text()
+job_recipe=yaml.safe_load(workflow)['jobs']['ep01-strength-native']
+steps=job_recipe['steps']
+artifact_name=job_recipe['env']['A1_MOTION_PRERENDER_ARTIFACT_NAME']
+assert artifact_name=='ep01-r13-S01-whole-motion-pre-render-ciphertext-only'
+byid={q['id']:q for q in steps if 'id' in q}
+assert byid['checkpoint']['with']['name']=='${{ env.A1_MOTION_PRERENDER_ARTIFACT_NAME }}'
+assert byid['partial_motion_checkpoint']['with']['name']=='ep01-r13-S01-first75-protected-checkpoint-ciphertext-only'
+assert byid['full_motion_checkpoint']['with']['name']=='ep01-r13-S01-all150-rendered-checkpoint-ciphertext-only'
+readback=next(q for q in steps if q.get('name','').startswith('Read back the exact uploaded checkpoint'))
+assert readback['env']['CHECKPOINT_ARTIFACT_ID']=='${{ steps.checkpoint.outputs.artifact-id }}'
+assert "assert p['name']==os.environ['A1_MOTION_PRERENDER_ARTIFACT_NAME']" in readback['run']
+assert "expected={'checkpoint.tar.zst.cms','checkpoint.sha256'}" in readback['run']
+assert 'ep01-s01-exact-native-checkpoint-ciphertext-only' not in workflow
+assert 'partial-motion75.tar.zst.cms' in byid['partial_motion_checkpoint']['with']['path']
+assert 'whole-motion150.tar.zst.cms' in byid['full_motion_checkpoint']['with']['path']
 for q in steps:
  if 'run' in q:subprocess.run(['bash','-n'],input=q['run'],text=True,check=True)
 order={k:next(i for i,q in enumerate(steps) if test(q)) for k,test in [

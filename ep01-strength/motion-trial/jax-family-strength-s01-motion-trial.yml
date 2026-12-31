@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 230
     env:
+      A1_MOTION_PRERENDER_ARTIFACT_NAME: ep01-r13-S01-whole-motion-pre-render-ciphertext-only
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -139,7 +140,7 @@ jobs:
         if: github.event_name == 'push' || inputs.phase == 'whole-trial'
         id: checkpoint
         with:
-          name: ep01-r13-S01-whole-motion-pre-render-ciphertext-only
+          name: ${{ env.A1_MOTION_PRERENDER_ARTIFACT_NAME }}
           path: |
             ${{ runner.temp }}/ep01-provider/outbound-only/checkpoint.tar.zst.cms
             ${{ runner.temp }}/ep01-provider/outbound-only/checkpoint.sha256
@@ -168,7 +169,7 @@ jobs:
           from pathlib import Path
           q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
           assert p['id']==int(sys.argv[2]) and not p['expired']
-          assert p['name']=='ep01-s01-exact-native-checkpoint-ciphertext-only'
+          assert p['name']==os.environ['A1_MOTION_PRERENDER_ARTIFACT_NAME']
           assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
           assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
           z=q/'durable.zip.part'
