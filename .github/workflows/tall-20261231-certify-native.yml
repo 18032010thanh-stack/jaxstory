@@ -1,0 +1,61 @@
+name: Tall — certify completed native 60Hz programs and export eight actual scenes, no Blender
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/native-certification-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  choose:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    outputs:
+      versions: ${{ steps.pick.outputs.versions }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - id: pick
+        run: |
+          python3 - <<'PY'
+          import json,os
+          z=json.load(open('episodes/tall-20261231/ci/native-certification-request.json'));assert z['producer_run']==52871053559 and z['producer_commit']=='3311b97d42cbec0b98486c8e02d81395e3d865db';versions=z['variants'];assert versions and len(set(versions))==len(versions) and all(i in (1,2) for i in versions)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('versions='+json.dumps(versions)+'\n')
+          PY
+  actual:
+    needs: choose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        v: ${{ fromJSON(needs.choose.outputs.versions) }}
+    env:
+      V: ${{ matrix.v }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - name: Standard software decoder only
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Validate actual 2924 full-resolution RGBs, all 28 original mobile shards, all 60Hz PTS, and each final decoded picture
+        run: python3 episodes/tall-20261231/ci/native_certify.py episodes/tall-20261231/ci/native-certification-request.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-verified-GH60-V${{ matrix.v }}-WHOLE-SILENT
+          path: ${{ runner.temp }}/certified-whole
+          retention-days: 10
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-verified-GH60-V${{ matrix.v }}-EIGHT-SCENES-SILENT
+          path: ${{ runner.temp }}/certified-scenes
+          retention-days: 10
+          compression-level: 0
+          if-no-files-found: error
