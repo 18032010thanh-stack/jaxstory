@@ -49,6 +49,7 @@ def main():
   assert (misc/f'texture.{n:04d}.png').is_file(),'Canonical numbered Misc files missing'
  fabric=root/'fabric';fabric.mkdir()
  subprocess.run([sys.executable,str(up/'astra/pa10/fabric.py')],cwd=fabric,check=True)
+ subprocess.run([sys.executable,str(HERE/'rear_wardrobe_redhead.py'),str(fabric)],check=True)
  subprocess.run([a.blender,'-b','--disable-autoexec','--python-exit-code','73','--python',str(HERE/'extract_redhead.py'),'--',
                  str(root/'cast/Teacher_C6_EDITABLE.blend'),str(misc),str(fabric),str(up/'astra/pa10/stage.py'),
                  str(ts/'scripts/relink_project_misc.py'),str(root/'Redhead_JaxFamily_Donor.blend')],check=True)

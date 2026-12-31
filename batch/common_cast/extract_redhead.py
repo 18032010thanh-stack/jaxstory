@@ -49,6 +49,21 @@ for n in tree.body:
 assert len(selected)==3
 exec(compile(ast.Module(body=selected,type_ignores=[]),str(stage_py),'exec'))
 dress();interior()
+rear_shader=runpy.run_path(str(Path(__file__).resolve().with_name('rear_wardrobe_redhead.py')))
+guard_parts=[o for o in keep if o.type=='MESH']
+def geometry_signature(o):
+    data=o.data
+    groups=[[list(v.co) for v in data.vertices],
+            [list(p.vertices) for p in data.polygons],
+            [[list(q.uv) for q in uv.data] for uv in data.uv_layers]]
+    return hashlib.sha256(json.dumps(groups,separators=(',',':')).encode()).hexdigest()
+geometry_before={o.name:geometry_signature(o) for o in guard_parts}
+original_front_before={i.name:sha(Path(b.path.abspath(i.filepath))) for i in b.data.images if i.filepath and Path(i.filepath).name in ('11-body.png','11-arm.png','11-L.png','11-R.png')}
+assert len(original_front_before)==4
+rear_shader_evidence=rear_shader['amend'](work)
+original_front_after={i.name:sha(Path(b.path.abspath(i.filepath))) for i in b.data.images if i.filepath and Path(i.filepath).name in ('11-body.png','11-arm.png','11-L.png','11-R.png')}
+assert original_front_before==original_front_after
+assert geometry_before=={o.name:geometry_signature(o) for o in guard_parts}
 assert all(old_world[o.name]==tuple(tuple(row) for row in o.matrix_basis) for o in keep if o!=root)
 for part,fx in [('Torso','body'),('Left Arm','arm'),('Right Arm','arm'),('Left Leg','L'),('Right Leg','R')]:
     ob=b.data.objects['Redhead | '+part]
@@ -75,6 +90,9 @@ r={
  'source_pack_sha256':sha(source),'approved_stage_sha256':sha(stage_py),'donor_sha256':sha(output),
  'objects':sorted(o.name for o in keep),
  'parts':old_world,
+ 'rear_shader_only':rear_shader_evidence,
+ 'original_front_unchanged_sha256':original_front_before,
+ 'unchanged_geometry_uv_sha256':geometry_before,
  'misc':faces,
  'fabric_sha256':{f.name:sha(f) for f in sorted(work.glob('11-*.png'))},
  'privacy':'Packed donor contains restored original identity face; authorized use only, never upload raw/packed donor, no environment loaded or rendered.',

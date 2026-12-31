@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": "JFX-RH-REAR-01",
+  "status": "CORRECTION_READY_REQUIRES_REAL_GITHUB_WITNESS_REVIEW",
+  "detected_in_actual_provider_run": "52999889606",
+  "symptom": "Anatomical rear repeats mirrored NIGHT lettering, the front-only star necklace and opening; jeans repeat their frontal projection.",
+  "root_cause": "The pinned outfit shader collapses Generated X/Z for every normal direction. The approved detailed frontal texture remains unchanged; there was no source-proven approved rear art.",
+  "authority": "Repository's approved JAX_FAMILY_REDHEAD.jpg is frontal. Existing approved Teacher asset source supplies exact frontal outfit; no independent prior approved rear pose/image was found at repo pin.",
+  "correction_scope": "Anatomical rear-only shader on jacket torso and two jeans parts, using unchanged original mesh/UVs and immutable front texture before existing toon lighting. Side/front/hair/face/geometry/rig/scale/movement not edited.",
+  "verification": "Compare actual 1080p GitHub RGB front and oblique against run 52999889606 on identical engine/camera setup. Rear must not show front necklace, opening, or mirrored words. Backpack-free red-black jacket rear seam and credible two separate denim patch pockets. Run independent QA and Root review; source episode role/animation not approved by this cast witness."
+}

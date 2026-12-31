@@ -24,3 +24,7 @@ python3 batch/common_cast/prepare_redhead.py "$RUNNER_TEMP/private-redhead" \
 ```
 
 The official Linux binary artifact is `blender-4.3.2-linux-x64.tar.xz` under `https://download.blender.org/release/Blender4.3/`; use the corresponding checksum in the official 4.3.2 release checksum file and verify before extraction. The job must set no provider variables artificially. Upload only from `redhead-witness`: three native-resolution PNGs and their non-sensitive receipt. Never upload `private-redhead` or its prep intermediates. This is not source story approval or an episode render. The default without `--render` opens the actual donor, evaluates cast and camera bounds and only writes the receipt, so it can be used privately for non-render validation.
+
+### Rear wardrobe regression JFX-RH-REAR-01
+
+Actual first provider witness run 52999889606 exposed the frontal projection on the anatomical rear. The project key is frontal; no approved prior rear was found. The rear surfaces use a genuine closed red-black jacket panel and sewn denim patch pockets. The exact authorized front files (including necklace) and side shading, original rig and pivot placement, UVs, skin and hair are unchanged. The small material only mask selects positive object-local Y true surface normals on the rear torso and back of the jeans. Review a new genuine GitHub witness before locking episode wardrobes. See `rear-regression.json`.
