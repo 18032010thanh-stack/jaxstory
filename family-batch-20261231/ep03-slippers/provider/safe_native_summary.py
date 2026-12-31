@@ -22,3 +22,7 @@ summary={'stage':'V1.1','episode':'ep03-slippers','scene':'s01','evidence_scope'
  'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
+
+active=json.loads((p/'active-s01-entire.json').read_text())
+assert active['frames']==list(range(164)) and not active['candidate_intersections']
+(out/'active-s01-entire.json').write_text(json.dumps(active,indent=2)+'\n')

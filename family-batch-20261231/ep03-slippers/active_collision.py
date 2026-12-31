@@ -16,6 +16,7 @@ def tree(ob,d):
   lo=[min(v[i] for v in pts) for i in range(3)];hi=[max(v[i] for v in pts) for i in range(3)]
   return (BVHTree.FromPolygons(pts,[tuple(p.vertices) for p in mesh.polygons]),(lo,hi))
  finally:e.to_mesh_clear()
+if S.frame_end<=200:frames=list(range(S.frame_start,S.frame_end+1))
 rows=[]
 for f in frames:
  S.frame_set(f);d=b.context.evaluated_depsgraph_get()

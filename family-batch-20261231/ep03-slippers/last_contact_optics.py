@@ -18,10 +18,20 @@ for f in [0,8,16]:
  xyz(f,'Redhead',-.56,2.23)
  key(f,'Redhead','rotation_euler',(0,0,m.radians(-10)))
  key(f,'Redhead Right Arm','rotation_euler',(m.radians(-17),m.radians(13),0))
-for f,a in [(62,119),(82,143),(86,146),(90,146),(101,131)]:
- state(f);key(f,'Lounge front door hinge','rotation_euler',(0,0,m.radians(a)))
-for f in [82,86,90,97,101]:
- state(f);key(f,'Redhead Left Arm','rotation_euler',(m.radians(-40),m.radians(-65),m.radians(-30)))
+# The full 164-integer check found old intermediate interpolation keys between previously sampled good poses.
+# The source already cuts to a fully open door at f62. Keep the leaf and the spare sleeve stable
+# for the entire continuous handoff; the active right hand still follows the shared contact animation.
+for n,v in [('Lounge front door hinge',(0,0,m.radians(146))),('Redhead Left Arm',tuple(m.radians(k) for k in (-40,-65,-30)))]:
+ ob=O[n]
+ for fc in ob.animation_data.action.fcurves:
+  if fc.data_path!='rotation_euler':continue
+  for i in reversed(range(len(fc.keyframe_points))):
+   kp=fc.keyframe_points[i]
+   if 62<=kp.co[0]<=101:fc.keyframe_points.remove(kp,fast=True)
+  fc.update()
+ for f in [62,101]:
+  state(f);key(f,ob,'rotation_euler',v)
+
 # Preserve intentional handle pull, then fully fold idle wrist away from shelving after release.
 pull=O['Closet cabinet pull'];saved=pull.location.copy();saved.y-=.108*U;pull.location=saved
 for f in range(338,350):

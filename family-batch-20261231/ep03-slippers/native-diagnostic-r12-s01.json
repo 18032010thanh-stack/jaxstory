@@ -1,0 +1,13 @@
+{
+  "s01_output_ordinals": [
+    0,
+    163
+  ],
+  "actual_native_test": "Blender evaluated active actor mesh/BVH overlap against principal porch, wrapping table, sofa and other inspected physical stage assets, every S01 output ordinal. Local no-render only.",
+  "loaded_scoped_native_sha256": "87ea61c339346144ca900a304c6cf58a5056a36a214080fc4fc62345f3fefb48",
+  "full_local_S01_native_ordinal_count": 164,
+  "detected_principal_active_intersections": 0,
+  "r11_before_fix_active_left_sleeve_overlaps": 28,
+  "change": "Remove old intermediate left-arm/door keys and hold the correct open leaf and spare forearm for the whole handoff, active right hand transform unchanged.",
+  "warning": "Conservative complete-range local diagnostic on chosen volumes, not official full scene style proof or independent artistic pass; no render or audio claim."
+}

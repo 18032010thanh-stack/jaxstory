@@ -69,6 +69,8 @@ jobs:
           cp -a "$input/packed-texture-deps" "$job/"
           mv "$job/native.blend" "$job/before-scoping.blend"
           blender -b "$job/before-scoping.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/s01_scope.py" -- "$job/native.blend"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/active_collision.py" -- "$job/active-s01-entire.json"
+          /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["frames"]==list(range(164)) and not p["candidate_intersections"], "HOLD: new active-volume intersection in S01"' "$job/active-s01-entire.json"
           blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/collect_inventory.py" -- "$job/inventory.json"
           /usr/bin/python3 "$EP/provider/s01_spec.py" "$job" "$EP" batch/language-policy-approval.json
           /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
