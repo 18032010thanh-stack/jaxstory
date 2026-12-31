@@ -1,0 +1,40 @@
+{
+  "revision": "R18D",
+  "scope": "source exact S05 whole native picture only, independent scene QA pending",
+  "new_ranges": [
+    [
+      1227,
+      1328
+    ],
+    [
+      1329,
+      1359
+    ],
+    [
+      1360,
+      1405
+    ],
+    [
+      1406,
+      1481
+    ]
+  ],
+  "source_cuts": [
+    1227,
+    1329,
+    1360,
+    1406,
+    1464,
+    1482
+  ],
+  "source_cause": "Baby actual handoff and upright sign, genuine vocal rings 1372–1405, Karen flies on cut1406. No invented sign hit.",
+  "source_sink": "fully below water by1470",
+  "new_physical_count": 255,
+  "previous_scenes": "S01–S04 frozen; no rerender",
+  "native_format": [
+    216,
+    384,
+    60
+  ],
+  "no_external_source_reference_or_audio": true
+}
