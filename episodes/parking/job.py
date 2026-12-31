@@ -1,10 +1,14 @@
 import os,sys,json,pathlib,subprocess as sp,shutil,math
 p=pathlib.Path('episodes/parking')
 if sys.argv[1]=='plan':
- key=(p/'RENDER_REQUEST.txt').read_text().strip().split()[0];mode={'FULL':'full','REVIEW':'review','SCENE':'scene'}.get(key,'canary')
+ key=(p/'RENDER_REQUEST.txt').read_text().strip().split()[0];mode={'FULL':'full','REVIEW':'review','SCENE':'scene','PATCH':'patch'}.get(key,'canary')
  records=[]
  for v in ('V1','V2'):
   if mode=='canary':records.append(dict(v=v,id=0,mode=mode,lo=1,hi=2771,w=540));continue
+  if mode=='patch':
+   bounds=[2275,2474,2580,2772]
+   for i,(a,z) in enumerate(zip(bounds,bounds[1:])):records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z-1,w=432,spp=2))
+   continue
   if mode=='review':
    # Source-meaningful parking chapters. Early entry, theft, taunt, squeak, nudge,
    # payoff and ID can be checked independently; only split the longest chapters.

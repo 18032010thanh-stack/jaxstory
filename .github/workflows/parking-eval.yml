@@ -44,16 +44,8 @@ jobs:
             assets/cast
             handoff/face
             episodes/parking
-      - name: Pinned official Blender (with OIDN)
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP"
-          curl --retry 2 -fsSLo portable.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
-          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  portable.tar.xz' | sha256sum -c -
-          tar -xJf portable.tar.xz
-          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
-          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
+      - name: Same official Blender with OIDN and verified mirror failover
+        run: bash episodes/parking/blender_install.sh
       - name: Ephemeral canonical inputs and cast hydration
         run: python3 episodes/parking/hydrate_resources.py
       - name: Build actual source-specific native

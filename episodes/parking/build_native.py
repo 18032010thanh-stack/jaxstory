@@ -419,6 +419,7 @@ for fr in range(1,frame(5.2)+1):
   K(obj,tm,'location',vv)
 for ob in [son,dad,*son.children]:linears(ob)
 
+sys.path.insert(0,str(P));from v2_end_patch import route_and_print;route_and_print(s)
 # The camera reads world positions. Shots share the one world, vehicles and actors.
 # Aim tuples: shot start, and story landmarks (weighted point products defined below),
 # stable world direction from subject, and requested vertical framing span in unit lengths.
@@ -561,6 +562,8 @@ else:
  if hasattr(s,'eevee'):s.eevee.taa_render_samples=int(os.environ.get('JAX_SPP','6'))
 s.render.film_transparent=False;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.compression=15;s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('JAX_THREADS','2'));s.render.use_persistent_data=True;s.render.use_compositing=False;s.render.use_sequencer=False
 s.render.filepath='//frames/f_';s.frame_set(1);s.camera=s.timeline_markers[0].camera
+if TWO:
+ sys.path.insert(0,str(P));from v2_end_patch import apply as apply_r06;apply_r06(s)
 s['camera_director']=version;s['map_sha256']='67e4d38004c58212c52f0a462712dbf6d6ef028e54e1d714bc166599c0d20f19'
 s['cast_ids']='SL.CH.SON; SL.CH.DAD_TANK; JAX stage.actor(Baby Sister), stage.actor(Driver) source-story guest fittings'
 s['action']='Parking dispute, queue contact, landed load, released bay';s['original_frame_count']=N
