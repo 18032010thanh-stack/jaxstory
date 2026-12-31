@@ -1,3 +1,11 @@
+# Jax Family · Nhánh `jax-family`
+
+**Jax tóc đỏ (`Redhead`) là nhân vật chính mặc định cho mọi tập mới.** Cậu tóc đen có ID cũ `Lead` là vai phụ. Dùng tạo hình áo đỏ đen, dây chuyền ngôi sao và quần jeans đã chốt. Quyết định này thay thế mô tả Jax áo xanh trong tài liệu cũ trên nhánh này.
+
+Khi làm nội dung có nhân vật, đọc [prompt Jax Family](JAX_FAMILY_MAIN.md) và xem [ảnh mẫu](JAX_FAMILY_REDHEAD.jpg). Giữ vai và tạo hình trên cho đến khi chủ dự án yêu cầu thay đổi.
+
+---
+
 # JAX Storytime
 
 Áp dụng cho nhánh kể chuyện `studio/jax-storytime`. Giữ riêng hàng đợi JAX Shorts.
