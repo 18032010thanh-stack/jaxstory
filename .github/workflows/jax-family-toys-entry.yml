@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: jax-family-ep04-toys-entry-v11
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   ep04-native:
     if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
@@ -46,7 +46,7 @@ jobs:
           expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
           bytes=368852356
           verified=no
-          for base in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender https://download.blender.org; do
+          for base in https://download.blender.org https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender; do
             printf 'Blender Foundation-listed archive source: %s\n' "$base"
             rm -f -- "$file.part"
             if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 150 --retry 1 --retry-delay 1 "$base/release/Blender4.3/$file" -o "$file.part" \
@@ -63,7 +63,7 @@ jobs:
           version="$("$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | sed -n '1p')"
           test "$version" = 'Blender 4.3.2'
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
-      - name: Reconstruct exact approved cast and R19 grounded opening with same-run motion and neutral donor evidence; no images
+      - name: Reconstruct exact approved cast and R20 active-source-face and R19 grounded opening with same-run motion and neutral donor evidence; no images
         run: |
           set -euo pipefail
           bash "$EP/gh_workflow_steps.sh" assemble
@@ -81,7 +81,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" await-review "$JOB" "$PROOF" --timeout 840
           bash "$EP/gh_workflow_steps.sh" contract
           /usr/bin/python3 production-v1-system/v1.py init "$JOB"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r19-v11
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r20-v11
           mkdir -p "$PROOF/outbound-only"
           cert="$PROOF/checkpoint-recipient.pem"
           curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
@@ -150,7 +150,7 @@ jobs:
           /usr/bin/python3 "$EP/provider_gate.py" bind "$JOB" "$PROOF"
           /usr/bin/python3 production-v1-system/v1.py render "$JOB" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json"
           /usr/bin/python3 "$EP/safe_witness_export.py" "$JOB" "$PROOF" "$RUNNER_TEMP/ep04-safe-witness"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r19-v11-witness
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$JOB" "$PROOF/private-store" ep04-entry-r20-v11-witness
           tar -C "$PROOF" -cf "$RUNNER_TEMP/ep04-entry-private-witness.tar" private-store
           openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep04-entry-private-witness.tar" -outform DER -out "$PROOF/outbound-only/witness-checkpoint.tar.cms" "$PROOF/checkpoint-recipient.pem"
           rm -f "$RUNNER_TEMP/ep04-entry-private-witness.tar"
