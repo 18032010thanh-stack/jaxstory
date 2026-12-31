@@ -1,7 +1,7 @@
 {
   "revision": "R10",
   "variants": [
-    1
+    2
   ],
   "sources": {
     "A": {
@@ -51,7 +51,7 @@
     "artifact": "Tall-curb-C-V{v}-scene-motion-review"
   },
   "bounded": {
-    "1": [
+    "2": [
       {
         "run_id": 52870005026,
         "sha": "a9d1ac9a6db84f739fc4331454fd3e5917c8793e",
@@ -60,6 +60,15 @@
         "filename": "TALL_F_MEMORY_V{v}_15fps.mp4",
         "first_sample": 36,
         "samples": 33
+      },
+      {
+        "run_id": 52870005026,
+        "sha": "a9d1ac9a6db84f739fc4331454fd3e5917c8793e",
+        "scene": "G",
+        "artifact": "Tall-R10-G-V{v}-bounded-motion-patch",
+        "filename": "TALL_G_APPROACH_V{v}_15fps.mp4",
+        "first_sample": 0,
+        "samples": 16
       }
     ]
   }
