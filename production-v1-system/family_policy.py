@@ -4,6 +4,7 @@ from pathlib import Path
 
 EN_MODE="english_family_default"
 HISTORIC_MODE="historic_vi_explicit"
+FAMILY_VI_MODE="vietnamese_family_owner_explicit"
 POLICY="recorded_or_authorized_audio_only_v1"
 GIT_SHA=re.compile(r"[0-9a-f]{40}")
 LEGACY_VI_SYSTEM="5f257f28e6833b210ae042c80d502872d387d43d"
@@ -34,7 +35,7 @@ def fixture(s):
     return s.get("synthetic_fixture") is True and s["resolution"]==[96,160]
 
 def language(root,c,s,deps):
-    """Pin actual English dialogue script and explicit historic exception, never infer language from UI chat."""
+    """Pin actual dialogue and episode-specific owner language approval; English remains default."""
     pol=c.get("language_policy")
     need(isinstance(pol,dict),"missing production language policy; English is default")
     lc=c["project"]["lifecycle"]
@@ -46,15 +47,28 @@ def language(root,c,s,deps):
              pol["why"].strip(),"Vietnamese not allowed by default; explicit historic episode exception required")
         locked_ref(root,pol["owner_approval"],deps)
         lang="vi"
+    elif mode==FAMILY_VI_MODE:
+        need(c["project"]["id"]=="jax_family" and lc=="new" and pol["episode_id"]==s["episode"] and
+             isinstance(pol.get("why"),str) and pol["why"].strip(),"Vietnamese Family override requires new-family exact episode")
+        approval=json.loads(locked_ref(root,pol["owner_approval"],deps).read_text())
+        need(approval.get("schema")==1 and approval.get("scope")=="episode_specific_owner_language_override" and
+             approval.get("project_id")=="jax_family" and approval.get("episode_id")==s["episode"] and
+             approval.get("source_sha256")==c["source_sha256"] and re.fullmatch(r"[0-9a-f]{64}",c["source_sha256"]) and
+             approval.get("script")==approval.get("voice")==approval.get("subtitle")=="vi" and
+             isinstance(approval.get("owner_message_ref"),str) and approval["owner_message_ref"].strip() and
+             isinstance(approval.get("decision"),str) and approval["decision"].strip(),
+             "owner Vietnamese approval must bind exact source, episode and all language fields")
+        lang="vi"
     else:raise ValueError("unknown production language policy")
     if c["project"]["id"]=="jax_family" and lc=="new":
-        need(mode==EN_MODE,"new Jax Family productions must be English")
+        need(mode in {EN_MODE,FAMILY_VI_MODE},"new Family requires English default or exact owner-approved Vietnamese episode")
     need(pol["script"]==pol["voice"]==pol["subtitle"]==lang,"script/voice/subtitle language must match locked policy")
     script_ref=c["dialogue_script"]
     locked_ref(root,script_ref,deps)
     need(c["script_language_review"].strip(),"actual script language review missing")
     return {"mode":mode,"delivery_language":lang,"dialogue_script_sha256":script_ref["sha256"],
-            "project_id":c["project"]["id"],"lifecycle":lc,"synthetic_fixture":fixture(s)}
+            "project_id":c["project"]["id"],"lifecycle":lc,"synthetic_fixture":fixture(s),
+            **({"owner_language_approval_sha256":pol["owner_approval"]["sha256"]} if mode==FAMILY_VI_MODE else {})}
 
 def family_roles(root,c,s,deps):
     project=c["project"];src,tgt,mp=c["source_roles"],c["targets"],c["mapping"]
