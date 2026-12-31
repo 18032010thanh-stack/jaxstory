@@ -1,0 +1,58 @@
+name: Jax Family Vietnamese voice and supplied-source sound edit
+on:
+  push:
+    branches: [jax-family-batch-20261231]
+    paths: ['.github/workflows/jax-family-vietnamese-audio.yml']
+permissions:
+  contents: read
+jobs:
+  edit:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        ep: [ep01-strength, ep02-parking, ep03-replacement, ep04-toys]
+    env:
+      EP: ${{ matrix.ep }}
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: batch/audio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install source-editing and speech tools
+        run: |
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu torchaudio==2.5.1+cpu
+          python -m pip install --quiet "numpy<2" demucs==4.0.1 soundfile piper-tts==1.9.3
+          ffmpeg -version | head -1
+      - name: Separate the owner-authorized recording, no external music
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/audio"
+          ffmpeg -nostdin -v error -i "batch/audio/inputs/$EP.m4a" -map 0:a:0 -ac 2 -ar 44100 "$RUNNER_TEMP/audio/$EP.wav"
+          python -m demucs.separate --two-stems vocals -n htdemucs -d cpu -j 1 --shifts 0 --overlap 0.25 -o "$RUNNER_TEMP/stems" "$RUNNER_TEMP/audio/$EP.wav"
+      - name: Download checked Vietnamese speech model, then dub and compose
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/audio"
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium
+          curl --fail --location --retry 3 "$base/vi_VN-vais1000-medium.onnx" -o vi_VN-vais1000-medium.onnx
+          curl --fail --location --retry 3 "$base/vi_VN-vais1000-medium.onnx.json" -o vi_VN-vais1000-medium.onnx.json
+          echo '8a5a85614964fd22ff77694a99048d12  vi_VN-vais1000-medium.onnx' | md5sum -c -
+          echo 'e134ef2bd72ef0a316de9b7285c52c93  vi_VN-vais1000-medium.onnx.json' | md5sum -c -
+          cd "$GITHUB_WORKSPACE"
+          python batch/audio/dub.py --episode "$EP" --manifest batch/audio/cues-vi.json --original "batch/audio/inputs/$EP.m4a" --bed "$RUNNER_TEMP/stems/htdemucs/$EP/no_vocals.wav" --vocals "$RUNNER_TEMP/stems/htdemucs/$EP/vocals.wav" --model "$RUNNER_TEMP/audio/vi_VN-vais1000-medium.onnx" --out "$RUNNER_TEMP/audio-out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vietnamese-audio-${{ matrix.ep }}
+          path: ${{ runner.temp }}/audio-out/
+          retention-days: 1
+          if-no-files-found: error
