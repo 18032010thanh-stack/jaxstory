@@ -68,22 +68,39 @@ elif sys.argv[1]=='seal':
   lineage.append({'task':t,'picture_sha':e['commit'],'actual_worker_run':rid,'orchestration_commit':worker_sha,'artifact_id':aid,'artifact_archive_sha256':dig})
  def match(a,b):
   with Image.open(a) as x, Image.open(b) as y:assert x.size==y.size==(432,768);return max(ImageStat.Stat(ImageChops.difference(x.convert('RGB'),y.convert('RGB'))).rms)
+ sig=cfg.get('indicator');sig_info=None
+ if sig is not None:
+  assert 'V1' in versions and re.fullmatch('[a-f0-9]{40}',sig['sha']);sr=int(sig['run']);assert run(sr)['head_sha']==sig['sha'] and run(sr)['path'].split('@')[0]=='.github/workflows/parking-eval.yml'
+  a,=[x for x in get('/runs/'+str(sr)+'/artifacts?per_page=100')['artifacts'] if x['name']=='pk-signal-V1-0' and not x['expired']];sigdir=scratch/'indicator';sigdir.mkdir()
+  with tempfile.TemporaryFile() as tmp:
+   with opener.open(req('/artifacts/'+str(a['id'])+'/zip'),timeout=180) as inp:shutil.copyfileobj(inp,tmp)
+   tmp.seek(0);dig=hashlib.file_digest(tmp,'sha256').hexdigest();assert not a.get('digest') or a['digest']=='sha256:'+dig;tmp.seek(0)
+   with zipfile.ZipFile(tmp) as z:
+    assert set(z.namelist())==allow_files
+    for f in allow_files:
+     with z.open(f) as inp,(sigdir/f).open('wb') as outf:shutil.copyfileobj(inp,outf)
+  task=json.loads((sigdir/'task.json').read_text());assert all(task[k]==v for k,v in dict(id=0,v='V1',mode='signal',lo=385,hi=421,w=432,spp=2).items());srec=json.loads((sigdir/'receipts.json').read_text());assert srec['picture_source_commit']==srec['worker_orchestration_commit']==srec['commit']==sig['sha'] and str(sr)==str(srec['worker_run_id'])==str(srec['run']) and srec['size']==[432,768] and srec['spp']==2 and srec['renderer']=='Blender 4.3.2 Cycles CPU/OIDN'
+  sigseq=[x for x in srec['ordinals_1_based'] if 385<=x[0]<=421];assert [x[0] for x in sigseq]==list(range(385,422));sig_info={'actual_worker_run':sr,'source_commit':sig['sha'],'artifact':int(a['id']),'artifact_archive_sha256':dig,'native_camera':sigseq[0][4]};assert all(x[4]==sigseq[0][4] for x in sigseq)
  for v in versions:
   segs=sorted((r for r in lineage if r['task']['v']==v),key=lambda r:r['task']['lo']);expected_next=1;ledger=[];seams=[];ls=[];first=None;prev=None
   for i,r in enumerate(segs):
-   t=r['task'];d=scratch/f"pk-{t['mode']}-{v}-{t['id']}";assert t['lo']==expected_next;expected_next=t['hi']+1;ls.append(d/'chunk.mkv');raw=json.loads((d/'receipts.json').read_text())['ordinals_1_based'];seq=[x for x in raw if t['lo']<=x[0]<=t['hi']];assert [x[0] for x in seq]==list(range(t['lo'],t['hi']+1));ledger+=seq
+   t=r['task'];d=scratch/f"pk-{t['mode']}-{v}-{t['id']}";assert t['lo']==expected_next;expected_next=t['hi']+1;ls.append(d/'chunk.mkv');raw=json.loads((d/'receipts.json').read_text())['ordinals_1_based'];seq=[x for x in raw if t['lo']<=x[0]<=t['hi']];assert [x[0] for x in seq]==list(range(t['lo'],t['hi']+1))
+   if sig_info and v=='V1' and t['lo']==311:
+    from insert_lossless import splice
+    assert t['hi']==520 and match(d/'identity.png',sigdir/'identity.png')<=1.0;sub=scratch/'V1-311-520-edited.mkv';proof=splice(ls[-1],sigdir/'chunk.mkv',sigdir/'before.png',sub);ls[-1]=sub;sig_info['replacement_rgb_proof']=proof;seq=seq[:385-311]+sigseq+seq[422-311:];assert [x[0] for x in seq]==list(range(311,521))
+   ledger+=seq
    if first is None:first=d
    if prev is not None:
     ident=match(first/'identity.png',d/'identity.png');boundary=match(prev/'last.png',d/'before.png');assert max(ident,boundary)<=1.0,(v,t['lo'],ident,boundary);seams.append([t['lo'],ident,boundary])
    prev=d
   assert expected_next==2772 and [x[0] for x in ledger]==list(range(1,2772));(out/(v+'-frame-receipts.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in ledger));lst=out/(v+'.list');lst.write_text(''.join("file '"+str(x.resolve())+"'\n" for x in ls));movie=out/f'PARKING_{v}_REVIEW_SILENT.mp4'
   sp.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(lst),'-vf','settb=1/60000,setpts=N*1000','-r','60','-force_key_frames','expr:eq(n,0)+eq(n,310)+eq(n,520)+eq(n,811)+eq(n,1279)+eq(n,1588)+eq(n,1877)+eq(n,2274)+eq(n,2579)','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-an','-movflags','+faststart','-video_track_timescale','60000',str(movie)],check=True);lst.unlink();pr=json.loads(sp.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(movie)]))['streams'][0];assert pr['nb_read_frames']=='2771' and pr['avg_frame_rate']=='60/1';
-  (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':patch['sha'],'earlier_source_commit_until_native_f2274':base['sha'],'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
+  (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':(sig['sha'] if sig_info and v=='V1' else patch['sha']),'earlier_source_commit_until_native_f2274_except_listed_insert':base['sha'],'indicator_override':(sig_info if v=='V1' else None),'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
  # Timing sources are actual GitHub-side steps and renderer receipts, not a token/credit estimate. Run-start lag includes dependency wait when no separate queue timestamp exists.
  from datetime import datetime
  def dt(x):return datetime.fromisoformat(x.replace('Z','+00:00')) if x else None
  def secs(x,y):return round((dt(y)-dt(x)).total_seconds(),3) if x and y else None
- worker_ids=sorted({z['actual_worker_run'] for z in lineage});timing=[]
+ worker_ids=sorted({z['actual_worker_run'] for z in lineage}|({sig_info['actual_worker_run']} if sig_info else set()));timing=[]
  for rid in worker_ids:
   rr=run(rid);jj=get('/runs/'+str(rid)+'/jobs?per_page=100')['jobs'];rows=[]
   for q in jj:
@@ -91,5 +108,5 @@ elif sys.argv[1]=='seal':
    steps=[{'name':ss['name'],'seconds':secs(ss.get('started_at'),ss.get('completed_at')),'conclusion':ss['conclusion']} for ss in q['steps']];rows.append({'job':q['name'],'job_id':q['id'],'conclusion':q['conclusion'],'actual_start_utc':q.get('started_at'),'actual_finished_utc':q.get('completed_at'),'run_creation_to_job_start_including_dependencies':secs(rr.get('created_at'),q.get('started_at')),'worker_wall_seconds':secs(q.get('started_at'),q.get('completed_at')),'steps':steps})
   timing.append({'run':rid,'created_utc':rr['created_at'],'workflow_started_utc':rr.get('run_started_at'),'jobs':rows})
  (out/'PARKING_RENDER_TIME.json').write_text(json.dumps({'scope':'All completed jobs in the picture runs whose verified packets are used. Overlapping worker seconds are not wall time. Native frame times are recorded independently in the per-frame ledgers. Request tokens/credits not supplied.', 'runs':timing},indent=2))
- (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 inclusive original; 2275..2771 inclusive corrected','shards':lineage},indent=2))
+ (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 inclusive original except the V1-only indicator interval if indicated; 2275..2771 inclusive corrected','indicator_override':sig_info,'shards':lineage},indent=2))
 else:raise ValueError(sys.argv[1])

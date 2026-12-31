@@ -18,12 +18,17 @@ if sys.argv[1]=='plan':
    bounds=[1,311,521,812,1020,1280,1589,1878,2073,2275,2580,2772]
    for i,(a,z) in enumerate(zip(bounds,bounds[1:])):records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z-1,w=432,spp=2))
    continue
+  if mode=='full':
+   # True cut/beat boundaries; isolate the most complex cart shots.
+   bounds=[1,242,521,722,913,1114,1281,1461,1587,1802,1962,2107,2275,2474,2580,2772]
+   for i,(a,z) in enumerate(zip(bounds,bounds[1:])):records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z-1,w=1080,spp=4))
+   continue
   if mode=='scene':qs=(1741,2218);num=2;w=540
   else:qs=(1,2771);num=12;w=1080
   for i in range(num):
    a=qs[0]+(qs[1]-qs[0]+1)*i//num;z=qs[0]+(qs[1]-qs[0]+1)*(i+1)//num-1
    records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z,w=w))
- with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':records},separators=(',',':'))+'\nmode='+mode+'\npicture_sha='+('e53aad9d95f6d7050758c650f45a70721734ddd6' if mode=='full' else os.environ['GITHUB_SHA'])+'\n')
+ with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':records},separators=(',',':'))+'\nmode='+mode+'\npicture_sha='+('f4432d3d4284498373e39f0f643d69f83774082a' if mode=='full' else os.environ['GITHUB_SHA'])+'\n')
 elif sys.argv[1]=='package':
  t=json.loads(os.environ['EP_TASK']);root=pathlib.Path(os.environ['RUNNER_TEMP'])/'parking';img=root/'render';out=pathlib.Path('delivery');out.mkdir();shutil.copy(img/'receipts.json',out/'receipts.json')
  if t['mode']=='canary':
