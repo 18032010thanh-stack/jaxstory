@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "only new EP01 Strength isolated provider runtime after explicit Root authorization, not central or any already locked run",
+  "official_stock_code_sha256": "93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1",
+  "verified_cache_code_sha256": "d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a",
+  "full_R7_stock_raw_parity": {
+    "revision": "R7",
+    "candidate_elapsed_seconds": 126.799,
+    "candidate_snapshot_sha256": "b61c0b600c881652ddd1531b3c11dc8bf637f9aa9b8ecb6fdb1f2329c1280d46",
+    "exact_counts": {
+      "frame_fixed": 150,
+      "diagnostics": 150,
+      "cinematic": 150
+    },
+    "stock_comparison": "COMPLETE_BYTE_IDENTICAL",
+    "physical_review": "HOLD; actual body clearance defects observed then repaired only on later revisions",
+    "usage": "Private experiment, not a production approval or official receipt; no render",
+    "official_stock_elapsed_seconds": 986.257,
+    "whole_stock_speedup_measured": 7.778,
+    "official_stock_native_sha256": "a4a75631e6c5ed2a51c646a315443893dd7260153232eead1ad65eeedbe59e65",
+    "stock_snapshot_sha256": "b61c0b600c881652ddd1531b3c11dc8bf637f9aa9b8ecb6fdb1f2329c1280d46",
+    "known_candidate_output_byte_count": 17143234
+  },
+  "full_R10_epoch_bounded_vs_previously_exact_variant": {
+    "complete_R10_existing_candidate_parity": true,
+    "actual_ordinal_count": 150,
+    "unchanged_bytes": 17119720,
+    "sha256": "f45521bee31da3b4e6ea4fd540d1c929fb525f81ff3a9b726f1874abede660d0",
+    "native_sha256": "a3e95c212d46fc1f78737ca4157e8a315e351dd740be979a7adbd65d74b6f15b",
+    "wall_seconds": 125.18400339599975,
+    "peak_RSS_kib": 633176,
+    "operator": "A1 private proposal before provider runtime activation"
+  },
+  "safety": "Actual evaluated local vertex/loop/poly/UV + region keys, exact world matrix for BVH; clear per-frame observed mesh hashes and discard only memoized digest values at cap. No change to pose, material checks, axes, collision or approval logic.",
+  "operation": "Verified-cache numeric-only by default. All renders require approved actual provider, exact physical gate, and stock fallback only by pinned old code digest. Inactive workflow draft; Root activation only.",
+  "stock_reference": "ep01-strength/proposed/style_collect_stock_reference.py",
+  "historical_dual_path": "ep01-strength/workflow-draft/jax-family-strength-s01-stock-parity.yml at preactivation commit ef5d74311ac98227cf41cae6a020e48e6c9fd4da or with restored exact stock as primary."
+}
