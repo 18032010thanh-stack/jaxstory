@@ -1,0 +1,220 @@
+{
+  "status": "producer draft bound to actual current GitHub neutral and target; independent A5/Root assembly pending",
+  "local_source_bound": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "redhead_input_sha256": "44a7d33fe3819cb62ab161a7cacb998f9593663406e39b2fbfba9d8d66c28f31",
+  "dad_source_sha256": "19573dc561b83144d6f6630251057d8cd1152d52cbf327f34c8040e27f3f4f76",
+  "mom_brother_approved_pack_sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+  "neutral_actual_snapshot_sha256": "16fd510e4601b1a42ea70fe985d5ef486059f06d0116906ac7fa9f662c04a68b",
+  "actual_local_target_snapshot_sha256": "bc294e55e44e174f1aa72083d7be0c9afbe10e6c8a339e43c9ea905f338d84ff",
+  "all9_actor_identity_signatures": {
+    "Brother": {
+      "face": "34516856c3961478a23ddfe80c2973368ae6dcdccd92a051992957ee393faf14",
+      "hair": "3d207a32842770d7aa655017745af81a19573c33b47104d9bd06ce443db8c1a8",
+      "rig": "bba0fc9cde448dcbfe8fe3e1af376a2656689bd43730b4a1c206846a56896156",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "412cde3360cd5ecf8690f141a004c0596ce6e90e87e59a41cc1a2395ad125db8",
+      "wardrobe_design": "3a371651910901cfe5d6a6b6d30068e17f56504f6122716ee237913c9784cb8c"
+    },
+    "DadTank": {
+      "face": "c87bd3753e9526759c6d949bebee669232f5559f4633d089a876ef4e1677457a",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Grandma": {
+      "face": "abd610d2c85c3f4d0fc4639d5e5bfa2db72e4db13dbb3403eab415e8c5cf7718",
+      "hair": "e93941ef06643478893e87d5cfed89611e03d4e318a63f3bd363cf3201144b42",
+      "rig": "e0d89ff2e32a24a9a540a1b8d77dbbbcc3706457268f2b30da4dcaa853068b43",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "9d2bd4584a10084ea752d43fad1f5d943e5228918bff43942e967aa8bd7e4040",
+      "wardrobe_design": "988df3efbb6c3bc0f7d1910b01026213dc1f41c83d0653e1ef7c1e7ed56d92d4"
+    },
+    "Mom": {
+      "face": "919ab2d43df0a70ab93d997cfb0ecb67f110a154d8958ffb65bda9294f87e593",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "db6e5c7ae8699c1cf93d969511492e98b163531953e6245f0fa3dc2500f455d9",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "799ca77b88be98cde589b6c60c607649ddd4738ebc7213139aee4df3413a4895",
+      "wardrobe_design": "888f25ed4198378ab536d7bb318c74c1851d43a8206b9f8ce45322d41209ddfd"
+    },
+    "Redhead": {
+      "face": "da03dea2110a4986785760bf05c16d8cbaea45efe2f6d72420b79ef6365c0d86",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "37accf48d1c3e0de568ae0b6d2a9592603cece2c0e56b4a9ba287a308c0cba2f",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "32c67affdd75cf74a77552a6b03cdfcdbefe26bc90ac9fbf214bfe8996c7db2a",
+      "wardrobe_design": "5d0312059218f1de6970412ef466467d8bb885a5e77fc511d9492065bc556d18"
+    },
+    "neighborA": {
+      "face": "ed6db18904d8eb2241724e269616c699ee8b9ca5a9c5591f6b4fe08f51f27323",
+      "hair": "6901b6dc8767ce98c386ee395e472a83ecdde63c3185b4c9123d588de987dbf1",
+      "rig": "1e01a7a85dcf14f98989713a7d223efbe8efaa5ededecc246afacbed87bda70b",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "331ecf4c4fc85af9af33962754a856d328754211745d321a81b1a5bac436bee3",
+      "wardrobe_design": "a1bb9554fded9273fab87e804fc57dbecafcda7ac7464c2869cfcd21748976d6"
+    },
+    "neighborB": {
+      "face": "a0b8c094c8b9906505be6ed5ebc4c75eea0815943b6fcabc131a933e49f27d96",
+      "hair": "867aa8fed912b15201478d2ce529f023d2398446ac9ab037bd9ac049f89d0baa",
+      "rig": "e2625e794282a7ebcfdce366fd578bc483062d9c252f5b7385de9a213d842a86",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "2a1751cb36ec6c3ef53c58db398b31533c7df856ec4a8b6cef60d98b1b6980e6",
+      "wardrobe_design": "9cd82c633cb2fae15faf04adb2f2823c447abb5fb6560d707a1359aa20c5543d"
+    },
+    "neighborC": {
+      "face": "73c91e474cc129e7b1f54f277ec190eaab8660f1629d881ae7fbcb1b5f8d87db",
+      "hair": "fdc7c6449769d525220e1d7ad3d43ae21c25452de382646fcf815378b0586dcc",
+      "rig": "66ef3edd8cffd7da2ee01e00f79830988039029bfc0758cccd23192a587dcb6c",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "3ae36b4d1605539ebf3a6cc249e63b9074061253a7bd51074cc329563f58847d",
+      "wardrobe_design": "be1c5dfd54aca0b2dfd329dae898b1aea9705ef20eef46844d104b91beab46c0"
+    },
+    "stranger": {
+      "face": "31eab618fafa5b0e6f707d3c314ddf1b5097be934f7a2f9f6b13d47e34c497fc",
+      "hair": "3750c03324e9aa61832d81cf3ffbceb191d5f23e6b63e802aac2a530d384c51c",
+      "rig": "5a5d85b2b671cb9f4a0557e9e8da7f761aaafe40ebad5a15627c6fd11f297bf6",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "76c9c133903aac4b579f886265e21626ba185cefb9bdb6f350f3f44170228c75",
+      "wardrobe_design": "1406f050e1051af04b30fe4000f6e6cc4347c92e39759a87b8b8e32f31edbf26"
+    }
+  },
+  "local_corrected_neutral_native_sha256": "43a96d79da3e6c6d1c4e1781c3b197558dae19116d8199ea2b4c1a33516b9b54",
+  "local_corrected_neutral_snapshot_sha256": "3e0e752760d2fa86b98085b09e2d2477c331cf19ca873fcba0ba5d56a88ef688",
+  "local_corrected_target_face_native_proof": "Current R25 exact local target all9 actual upstream selected authentic PNG and declared id match on all164; no old static output or rig change.",
+  "local_vs_actual_provider_region_differences": [
+    {
+      "actor": "Redhead",
+      "region": "wardrobe_appearance",
+      "local_sha": "32c67affdd75cf74a77552a6b03cdfcdbefe26bc90ac9fbf214bfe8996c7db2a",
+      "actual_provider_sha": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289"
+    },
+    {
+      "actor": "Redhead",
+      "region": "wardrobe_design",
+      "local_sha": "5d0312059218f1de6970412ef466467d8bb885a5e77fc511d9492065bc556d18",
+      "actual_provider_sha": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    }
+  ],
+  "prior_independent_actual_provider_canonical_matches": [
+    {
+      "run_id": 53010564574,
+      "artifact_id": 18348294309,
+      "snapshot_sha256": "3bc1dda557d2cf3caad32e412b58e1c7db5300dec41c2ce72e056253e6e3c2d3",
+      "redhead_actual_provider_signatures": {
+        "face": "71bfa93ba7293981befdad6babfcbffd4b9f054f3ecde36a10b24efeec4cc811",
+        "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+        "rig": "f1affd73df51488ec2a302c38413211bd937224e61ce0e14c0b5ccc8a8a8be22",
+        "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+        "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+      }
+    },
+    {
+      "run_id": 53012131667,
+      "artifact_id": 18350270217,
+      "snapshot_sha256": "aa084fcafdf68a889551cb1bd40867db4cda1a99e4f9e6ca666a82aab944b7a5",
+      "redhead_actual_provider_signatures": {
+        "face": "71bfa93ba7293981befdad6babfcbffd4b9f054f3ecde36a10b24efeec4cc811",
+        "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+        "rig": "f1affd73df51488ec2a302c38413211bd937224e61ce0e14c0b5ccc8a8a8be22",
+        "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+        "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+      }
+    }
+  ],
+  "cross_environment_raster_note": "A1 exact same rehydrate recipe has measured tiny runtime raster variation in sleeve/rear (one RGB pixel each on local rehydrate; not a new garment/rig). Current actual GH canonical equals two prior actual GH neutral provider records exactly; distinct from local byte signature. See independent A5 and Root reviews, do not assert local pixel parity.",
+  "actual_provider_approval_binding": {
+    "schema": 1,
+    "episode": "ep03-slippers",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "9f835f612af97e20016184ec6f8fbc068f7bacb1",
+    "run_id": 53031510870,
+    "run_attempt": 1,
+    "job_id": 164208821487,
+    "native_sha256": "ebff786778bb4c02660298cd0643b0e81a26dd7af7d96819a91b2fbe3e28e961",
+    "snapshot_sha256": "507ad75d68df9875a8b014a7933c5cc7e3c6547e3d959e3cfd7b1d3a0c1a4aa7",
+    "authorized_output_ordinals": [
+      0
+    ]
+  },
+  "actual_provider_neutral_sha256": "73541feb9746ebaf57d3623433e29f8b2117dc8dbfd98a5513a9b03643c395b8",
+  "actual_target_actor_signatures": {
+    "Brother": {
+      "face": "34516856c3961478a23ddfe80c2973368ae6dcdccd92a051992957ee393faf14",
+      "hair": "3d207a32842770d7aa655017745af81a19573c33b47104d9bd06ce443db8c1a8",
+      "rig": "bba0fc9cde448dcbfe8fe3e1af376a2656689bd43730b4a1c206846a56896156",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "412cde3360cd5ecf8690f141a004c0596ce6e90e87e59a41cc1a2395ad125db8",
+      "wardrobe_design": "3a371651910901cfe5d6a6b6d30068e17f56504f6122716ee237913c9784cb8c"
+    },
+    "DadTank": {
+      "face": "c87bd3753e9526759c6d949bebee669232f5559f4633d089a876ef4e1677457a",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Grandma": {
+      "face": "abd610d2c85c3f4d0fc4639d5e5bfa2db72e4db13dbb3403eab415e8c5cf7718",
+      "hair": "e93941ef06643478893e87d5cfed89611e03d4e318a63f3bd363cf3201144b42",
+      "rig": "e0d89ff2e32a24a9a540a1b8d77dbbbcc3706457268f2b30da4dcaa853068b43",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "9d2bd4584a10084ea752d43fad1f5d943e5228918bff43942e967aa8bd7e4040",
+      "wardrobe_design": "988df3efbb6c3bc0f7d1910b01026213dc1f41c83d0653e1ef7c1e7ed56d92d4"
+    },
+    "Mom": {
+      "face": "919ab2d43df0a70ab93d997cfb0ecb67f110a154d8958ffb65bda9294f87e593",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "db6e5c7ae8699c1cf93d969511492e98b163531953e6245f0fa3dc2500f455d9",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "799ca77b88be98cde589b6c60c607649ddd4738ebc7213139aee4df3413a4895",
+      "wardrobe_design": "888f25ed4198378ab536d7bb318c74c1851d43a8206b9f8ce45322d41209ddfd"
+    },
+    "Redhead": {
+      "face": "da03dea2110a4986785760bf05c16d8cbaea45efe2f6d72420b79ef6365c0d86",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "37accf48d1c3e0de568ae0b6d2a9592603cece2c0e56b4a9ba287a308c0cba2f",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    },
+    "neighborA": {
+      "face": "ed6db18904d8eb2241724e269616c699ee8b9ca5a9c5591f6b4fe08f51f27323",
+      "hair": "6901b6dc8767ce98c386ee395e472a83ecdde63c3185b4c9123d588de987dbf1",
+      "rig": "1e01a7a85dcf14f98989713a7d223efbe8efaa5ededecc246afacbed87bda70b",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "331ecf4c4fc85af9af33962754a856d328754211745d321a81b1a5bac436bee3",
+      "wardrobe_design": "a1bb9554fded9273fab87e804fc57dbecafcda7ac7464c2869cfcd21748976d6"
+    },
+    "neighborB": {
+      "face": "a0b8c094c8b9906505be6ed5ebc4c75eea0815943b6fcabc131a933e49f27d96",
+      "hair": "867aa8fed912b15201478d2ce529f023d2398446ac9ab037bd9ac049f89d0baa",
+      "rig": "e2625e794282a7ebcfdce366fd578bc483062d9c252f5b7385de9a213d842a86",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "2a1751cb36ec6c3ef53c58db398b31533c7df856ec4a8b6cef60d98b1b6980e6",
+      "wardrobe_design": "9cd82c633cb2fae15faf04adb2f2823c447abb5fb6560d707a1359aa20c5543d"
+    },
+    "neighborC": {
+      "face": "73c91e474cc129e7b1f54f277ec190eaab8660f1629d881ae7fbcb1b5f8d87db",
+      "hair": "fdc7c6449769d525220e1d7ad3d43ae21c25452de382646fcf815378b0586dcc",
+      "rig": "66ef3edd8cffd7da2ee01e00f79830988039029bfc0758cccd23192a587dcb6c",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "3ae36b4d1605539ebf3a6cc249e63b9074061253a7bd51074cc329563f58847d",
+      "wardrobe_design": "be1c5dfd54aca0b2dfd329dae898b1aea9705ef20eef46844d104b91beab46c0"
+    },
+    "stranger": {
+      "face": "31eab618fafa5b0e6f707d3c314ddf1b5097be934f7a2f9f6b13d47e34c497fc",
+      "hair": "3750c03324e9aa61832d81cf3ffbceb191d5f23e6b63e802aac2a530d384c51c",
+      "rig": "5a5d85b2b671cb9f4a0557e9e8da7f761aaafe40ebad5a15627c6fd11f297bf6",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "76c9c133903aac4b579f886265e21626ba185cefb9bdb6f350f3f44170228c75",
+      "wardrobe_design": "1406f050e1051af04b30fe4000f6e6cc4347c92e39759a87b8b8e32f31edbf26"
+    }
+  },
+  "neutral_identity_mismatches": []
+}
