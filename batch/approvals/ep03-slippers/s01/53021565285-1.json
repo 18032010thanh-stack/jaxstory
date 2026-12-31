@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "episode": "ep03-slippers",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "3a8951e7803c2eab54dbb6b5817e0a980edd4822",
+  "run_id": 53021565285,
+  "run_attempt": 1,
+  "job_id": 164175824283,
+  "native_sha256": "953ff2bc5f01804d1e7b0dfd24374d15f444b74b65f87f884179c670a9aff014",
+  "snapshot_sha256": "319d343ab71f344570a68d72999bdbb63951d57db41fb079a846a9f73beb9531",
+  "authorized_output_ordinals": [
+    0,
+    49,
+    90,
+    148
+  ],
+  "producer": "a3-family-wife",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct producer and A5 affirm fresh manifest-only current actual native. Root independently verified actual ZIP, same full 164 physical/visibility/custody/face/true-ground source-presented evidence, all54 current independent donor identities, prior static decorative orb order drift explicitly not old art equivalence. Current actual pinned manifest precheck verified 98 unique input names, 90 present hashes and eight exact independent pending review files; primary source-clock locked once. Only four actual still witnesses, no visual/art/motion/scene lock.",
+  "evidence_commit": "51685492a51f10d316207ef160c862d18f22305b",
+  "evidence_files": {
+    "camera-source-intents.json": "a4ecaa735ed78b08ecebd803d1963fa9d1b2b332308cda21344dfe7f670c3f28",
+    "canonical-donor-evidence.json": "727af76df4843b321e79026c5d9118cdb84eee144b60ddb52270867894743617",
+    "canonical-outfit-evidence.json": "0eec81dcd7296a6225bb791863a0c1e3523546265553fea8d39897bc9b071725",
+    "cinematic.json": "202c796a3b432079e86e36c8bff1a9ae1be87fce50d22bdebe06204393880b70",
+    "contract.json": "8dc30043e943051157d5419820ceffd3965aeaafd13507442ac4a7af9e2523a4",
+    "donor.json": "0b351139f564062700b2fdb8d46a500c9f70e47b67acb38ab430a79009797ba0",
+    "physical.json": "98fb69d10f2ebd414ba2445665e2526c4183ef2190abea9ee89dfcd5575f3489",
+    "role-source-evidence.json": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+  }
+}
