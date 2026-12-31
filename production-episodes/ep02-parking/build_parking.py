@@ -3,7 +3,7 @@ blender -b -t 4 --python-exit-code 1 --python build_parking.py -- UPSTREAM REDHE
 """
 import bpy as b, bmesh
 from mathutils import Vector as V, Quaternion as Q, Matrix as M
-import math, json, sys, random, importlib.util, shutil
+import math, json, sys, random, importlib.util, shutil, hashlib
 from pathlib import Path
 from math import sin, cos, pi, radians as rad
 P,RED,DAD,FACE,VERSION,OUT=sys.argv[sys.argv.index('--')+1:]
@@ -678,6 +678,17 @@ assert sum(1 for o in S.objects if o.type=='CAMERA')==len(camlist)
 assert len(cart_roots)==200 and len([o for o in S.objects if o.name=='Redhead'])==1
 assert not list(b.data.sounds)
 OUT.parent.mkdir(parents=True,exist_ok=True)
+# For stock packed inputs retain exact original bytes, but provide a real local
+# staging path checked by the deployed collector. Job scratch only, never release.
+locked=OUT.parent/'packed-locked-inputs';locked.mkdir(exist_ok=True,mode=0o700)
+for im in tuple(b.data.images):
+ if im.source!='FILE' or not im.packed_file:continue
+ data=bytes(im.packed_file.data)
+ ext=Path(im.filepath).suffix or '.png'
+ if len(ext)>8:ext='.png'
+ newpath=locked/(hashlib.sha256(data).hexdigest()+ext.lower())
+ if not newpath.exists():newpath.write_bytes(data)
+ im.unpack(method='REMOVE');im.filepath_raw=str(newpath);im.pack()
 b.ops.wm.save_as_mainfile(filepath=str(OUT),compress=True,relative_remap=True)
 evidence={
  'variant':VERSION,'canvas':[1080,1920,30],'frames':1386,'engine':'CYCLES','lights':2,
