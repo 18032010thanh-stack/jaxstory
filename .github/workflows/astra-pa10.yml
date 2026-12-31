@@ -1,25 +1,111 @@
-name: Repair mic insert from existing footage
+name: 'Astra · Teacher · C6 50 seconds with Vietnamese audio'
 on:
   push:
-    branches: [fix/astra-mic-insert]
+    branches: [test/astra-teacher50]
+    paths: ['astra/pa10/episode.py']
 permissions:
   contents: read
 jobs:
-  edit:
+  picture:
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == '18032010thanh-stack/jaxstory'
     runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      PAIR: ${{ matrix.pair }}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3746ed897be90fcdd2f0faa7ae89628c4bd4ce8d
           persist-credentials: false
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg >/dev/null
-          mkdir fixed
-          ffmpeg -v error -i Teacher.mp4 -filter_complex "[0:v]split=3[a][b][c];[a]trim=end_frame=177,setpts=PTS-STARTPTS[x];[b]trim=start_frame=168:end_frame=177,setpts=PTS-STARTPTS,format=yuv444p,zoompan=z='2.1+on*0.024':x='666-iw/zoom/2':y='1110-ih/zoom/2':d=4:s=1080x1920:fps=30,format=yuv420p,setsar=1[y];[c]trim=start_frame=213,setpts=PTS-STARTPTS[z];[x][y][z]concat=n=3:v=1:a=0[out]" -map '[out]' -map 0:a -c:a copy -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p -r 30 -movflags +faststart fixed/Teacher.mp4
-          ffmpeg -v error -i fixed/Teacher.mp4 -filter_complex 'fps=10,scale=288:512:flags=lanczos,split[u][v];[u]palettegen=max_colors=192[p];[v][p]paletteuse=dither=bayer:bayer_scale=4' -loop 0 fixed/Teacher.gif
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /astra/pa10/
+            /production-v1-system/
+            /production-assets/tools/frame-receipt/
+      - uses: actions/checkout@v4
+        with:
+          ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
+          path: pinned
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /production-assets/source/teacher/TRANSPORT.json
+            /production-assets/source/teacher/parts/cast/
+            /production-assets/source/teacher/scripts/
+            /production-assets/source/teacher/replay/teacher/cast_c1/Teacher_Cast_C6_look_audit.json
+            /production-assets/source/teacher-scene02/
+            /production-assets/source/teacher-scene03/
+            /production-assets/source/teacher-scene08/
+            /production-assets/source/teacher-scene10/
+      - name: Install Blender 4.3.2 and prepare the pinned inputs
+        run: bash astra/pa10/bootstrap.sh
+      - name: Animate and render 120 native frames
+        run: |
+          blender --disable-autoexec -b -t 4 --python-exit-code 1 --python astra/pa10/episode.py > "$RUNNER_TEMP/native.log" 2>&1 || {
+            grep -E '^(TypeError|ValueError|KeyError|RuntimeError|AttributeError|AssertionError|IndexError|NameError|OSError|FileNotFoundError|ReferenceError|ImportError):|episode.py", line' "$RUNNER_TEMP/native.log" | tail -8
+            exit 1
+          }
+      - name: Encode contiguous frames
+        run: |
+          starts=(300 420 540 660 780 900 1020 1140 1260 1380 1500)
+          first=${starts[PAIR]}
+          count=$((starts[PAIR+1]-first))
+          test "$(find "$RUNNER_TEMP/frames" -name '*.png' | wc -l)" -eq "$count"
+          ffmpeg -v error -framerate 30 -start_number "$first" -i "$RUNNER_TEMP/frames/%04d.png" -frames:v "$count" -an -c:v libx264 -crf 16 -maxrate 12M -bufsize 18M -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360 "$PAIR.mp4"
       - uses: actions/upload-artifact@v4
         with:
+          name: part-${{ matrix.pair }}
+          path: '${{ matrix.pair }}.mp4'
+          retention-days: 1
+          if-no-files-found: error
+  finish:
+    needs: picture
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: astra/pa10
+      - uses: actions/checkout@v4
+        with:
+          ref: 305fcfc46b1081684e3307cdb8055a6ae73dc023
+          path: library
+          persist-credentials: false
+          sparse-checkout: production-v2/audio-library/original
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: clips
+      - name: Retrieve the approved corrected opening
+        uses: actions/download-artifact@v4
+        with:
           name: Teacher-mic-fixed
-          path: fixed/
+          path: approved
+          github-token: ${{ github.token }}
+          run-id: 52974647169
+      - name: Vietnamese voices, SFX and approved opening
+        run: bash astra/pa10/finish.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teacher-50s-AV
+          path: result/Teacher50.mp4
           retention-days: 7
+          if-no-files-found: error
+      - name: Write only final MP4 to a new download branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tree=$(for f in Teacher50.mp4; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "result/$f")" "$f"; done | git mktree)
+          commit=$(git commit-tree "$tree" -m "Teacher 50s from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/delivery/astra-teacher50"
