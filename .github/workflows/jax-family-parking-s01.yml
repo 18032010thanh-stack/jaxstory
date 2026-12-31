@@ -1,5 +1,5 @@
-# Root retry corrected R12 scoped CLI argument; gated render only after exact independent proof.
-name: Jax Family EP02 actual provider-native V1.1 bounded approval
+# INERT REVIEW COPY. Only Root may install an active workflow.
+name: Jax Family EP02 R13 actual provider-native V1.1 retake
 on:
   push:
     branches: [jax-family-ep02-parking-20261231]
@@ -65,9 +65,38 @@ jobs:
           /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/sweep_s01_physical.py" -- "$job/s01-targeted-physical.json"
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/s01_face_preflight.py" -- "$job/s01-face-preflight.json"
-          /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
-          # Allowlist report; do not archive native, original paths/asset files or raw user media.
+          official=production-v1-system/style_collect.py
+          base=93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1
+          cached=d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a
+          printf '%s  %s\n' "$base" "$official" | sha256sum -c -
+          printf '%s  %s\n' "$cached" "$ep/style_collect_a1_verified.py" | sha256sum -c -
+          cp "$official" "$RUNNER_TEMP/ep02-stock-collector.py"
+          cp "$ep/style_collect_a1_verified.py" "$official"
+          chosen=cached
+          start=$(date +%s)
+          if ! /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3; then
+            cp "$RUNNER_TEMP/ep02-stock-collector.py" "$official"
+            chosen=stock
+            printf '%s  %s\n' "$base" "$official" | sha256sum -c -
+            /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
+          fi
+          printf '{"mode":"%s","actual_runtime_sha256":"%s","elapsed_seconds":%s,"ordinal_count":147}\n' \
+            "$chosen" "$(sha256sum "$official" | cut -d' ' -f1)" "$(( $(date +%s)-start ))" > "$job/collector-runtime.json"
+          # Rebuild a separate truly unposed official donor from pinned sources,
+          # not from the posed target or target hashes. One-ordinal stock proof
+          # uses the provider's same Blender/Pillow, not the cloud or a past run.
+          neutral="$RUNNER_TEMP/ep02-donor-only"
+          /usr/bin/python3 "$ep/prepare_exact_neutral.py" "$neutral" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --threads 3
+          cp -a production-v1-system "$RUNNER_TEMP/ep02-neutral-stock-system"
+          cp "$RUNNER_TEMP/ep02-stock-collector.py" "$RUNNER_TEMP/ep02-neutral-stock-system/style_collect.py"
+          # v1.py requires the repo-adjacent receipt helper even when collecting.
+          mkdir -p "$RUNNER_TEMP/production-assets/tools"
+          cp -a production-assets/tools/frame-receipt "$RUNNER_TEMP/production-assets/tools/"
+          /usr/bin/python3 "$RUNNER_TEMP/ep02-neutral-stock-system/v1.py" style-collect "$neutral" "$neutral/donor.json" --threads 3
+          # Allowlist numeric JSON; no native files, raw source media, or textures.
           /usr/bin/python3 "$ep/safe_native_summary.py" "$job" "$out"
+          /usr/bin/python3 "$ep/safe_neutral_summary.py" "$job" "$neutral" "$out"
+          cp "$job/collector-runtime.json" "$out/collector-runtime.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ep02-provider-v11-s01-native-numeric-only
@@ -80,6 +109,12 @@ jobs:
           ep=production-episodes/ep02-parking
           job="$RUNNER_TEMP/ep02-native"
           proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 - "$RUNNER_TEMP/ep02-safe-numeric/donor-provenance.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          evidence=json.loads(Path(sys.argv[1]).read_text())
+          assert evidence['status']=='EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING',evidence['mismatched_fields']
+          PY
           /usr/bin/python3 "$ep/provider_gate.py" await-review "$job" "$proof" --timeout 840
           /usr/bin/python3 production-v1-system/v1.py init "$job"
           /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep02-s01-v11
