@@ -1,0 +1,62 @@
+name: Dad Strength exact missing V2 outro camera views
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['.github/workflows/dad-strength-base-s08-missing-views.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  picture:
+    if: github.event.repository.full_name == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {first: 2403, last: 2467}
+          - {first: 2468, last: 2556}
+          - {first: 2810, last: 2915}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+      - name: Exact original native production with hash-verified portable
+        env:
+          DAD_VER: V2
+          DAD_START: ${{ matrix.first }}
+          DAD_END: ${{ matrix.last }}
+          DAD_PERCENT: '100'
+          DAD_SAMPLES: '4'
+          DAD_DENOISE: '1'
+          DAD_LOSSLESS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "cafc7ec04d7b61be3b37a60b1780324dca56967f"
+          sha=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ready=0
+          for mirror in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+            if curl -fsSL --retry 1 --connect-timeout 15 --max-time 240 "$mirror/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/portable.xz" && echo "$sha  $RUNNER_TEMP/portable.xz" | sha256sum -c - ; then ready=1; break; fi
+          done
+          test "$ready" = 1
+          tar -xf "$RUNNER_TEMP/portable.xz" -C "$RUNNER_TEMP"
+          # The original run.sh sees the exact official executable. No episode content/rig/lighting logic is replaced.
+          bash episodes/dad-strength-20261231/run.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-V2-${{ matrix.first }}-${{ matrix.last }}-rendered
+          path: ${{ runner.temp }}/approved_output/
+          if-no-files-found: error
+          retention-days: 4
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-V2-${{ matrix.first }}-${{ matrix.last }}-RGB-archive
+          path: ${{ runner.temp }}/rgb_master/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
