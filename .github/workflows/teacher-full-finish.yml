@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [master,compare,mute]
+        kind: [mirror,master,compare,mute]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -34,6 +34,21 @@ jobs:
           sudo apt-get install --no-install-recommends -y -qq ffmpeg fonts-dejavu-core >/tmp/install.log
           pip install -q numpy opencv-python-headless pillow
           grep -E '^(approved|native|pickup)=[0-9]+$' "$CI_STAGE/camera/ASSEMBLE" >> "$GITHUB_OUTPUT"
+      - name: Confirm all clean plates have been uploaded before downloading
+        if: steps.source.outputs.approved == steps.source.outputs.native
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RENDER_RUN: ${{ steps.source.outputs.approved }}
+        run: |
+          for attempt in {1..50}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN" --jq '.conclusion // .status')
+            case "$status" in
+              success) exit 0 ;;
+              failure|cancelled|timed_out) exit 1 ;;
+            esac
+            sleep 8
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -113,17 +128,19 @@ jobs:
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
-          for key in ('master','compare','mute'):
+          for key in ('master','mirror','compare','mute'):
               m=json.loads(Path(key+'.json').read_text())
               p=Path(m['file'])
               assert p.stat().st_size==m['bytes']<100*1024**2
               assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
               assert m['frames']==1480 and len(m['scenes'])==11
+              assert m['mirrored']==(key!='master')
+              assert m['captions'].startswith('none' if key=='mute' else 'V1')
           PY
           cp ../../source/teacher-v2/camera/NOTES-VI.md README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f --sparse -- *.mp4 *.jpg *.json README.md
+          git add -f --sparse -- *.mp4 *.jpg *.json *.srt README.md
           git diff --cached --quiet && exit 0
-          git commit -m 'TEACHER • 11 scenes, original cast, approved camera moves and daylight correction [skip ci]'
+          git commit -m 'TEACHER • V1 wardrobe and subtitles, Davis blazer, normal and final mirror variants [skip ci]'
           git push origin HEAD:"refs/heads/$GITHUB_REF_NAME"

@@ -1,11 +1,15 @@
 # TEACHER V2 · Bản đủ 11 cảnh
 
+[Bản lật ngang 1080p](TEACHER-V2-Blazer-Mirror.mp4) · [Phụ đề V1](TEACHER-V1-on-V2.srt)
+
+Ghép đủ tập trước khi lật hình. Chèn từng từ V1 sau cùng để chữ đọc xuôi. Không dùng lại cảnh đã có chữ V2.
+
 - [Phim dọc 1080 × 1920](TEACHER-V2-Blazer-Full.mp4) · [Đối chiếu ba cột](TEACHER-V2-Blazer-Compare.mp4) · [Điện thoại, bỏ tiếng và phụ đề](TEACHER-V2-Blazer-Mute.mp4)
 - [Đối chiếu màu ở ba mốc](Light-00-03-13.jpg) · [Các khung lân cận](Light-continuity.jpg) · [Bảng khung hình của 11 cảnh](Scenes.jpg) · [Kết quả kỹ thuật](master.json)
 
 ## Trang phục đã đổi
 
-Giữ nguyên toàn bộ tạo hình cậu học sinh chính Lead. Thầy Davis mặc blazer đỏ rượu vang, ve áo sẫm, sơ mi ngà, cà vạt vàng, có khăn túi và khuy đồng. Không quay lại áo len xanh hoặc chỉ đổi màu áo len. Giữ tay đổi sắc đúng lúc hoảng hốt. Dùng họa tiết và phối màu riêng cho bạn học, bìa sách và vở. Vỏ bộ đàm xanh cổ vịt, kẹp kim loại màu vàng, đèn hoạt động vẫn đỏ. Bảng màu trong costume.py thay vật liệu từng vật thể, không đổi màu hàng loạt theo vùng ảnh.
+Giữ nguyên toàn bộ tạo hình cậu học sinh chính Lead. Thầy Davis mặc blazer đỏ rượu vang, ve áo sẫm, sơ mi ngà, cà vạt vàng, có khăn túi và khuy đồng. Không quay lại áo len xanh hoặc chỉ đổi màu áo len. Giữ tay đổi sắc đúng lúc hoảng hốt. Giữ họa tiết V1 cho bạn học, giảm độ rực thân áo 12%. Đổi màu bìa sách và vở. Vỏ bộ đàm xanh cổ vịt, kẹp kim loại màu vàng, đèn hoạt động vẫn đỏ. Bảng màu trong costume.py thay vật liệu từng vật thể, không đổi màu hàng loạt theo vùng ảnh.
 
 ## Ghi chú lỗi cần tránh
 

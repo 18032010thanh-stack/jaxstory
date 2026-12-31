@@ -3,6 +3,7 @@ import os,sys,subprocess as sp,json,hashlib,math,shutil
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from light import *
+from captions_v1 import cue,paint,write_srt
 from functools import lru_cache
 assert os.environ['GITHUB_ACTIONS']=='true' and __debug__
 cv.setNumThreads(1)
@@ -68,13 +69,24 @@ def audio_sha(p,a):
 def banner(n,hold):
  im=Image.new('RGB',(1920,90),'#10151e');draw=ImageDraw.Draw(im)
  font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
- for x,title,label,color in [(20,'GỐC','TẠM DỪNG' if hold else '','#F5C469'),(654,'V2 TRƯỚC','GÓC CŨ','#B5C4EF'),(1288,'V2 • BLAZER',f'CẢNH {n:02}','#71E4C7')]:
+ for x,title,label,color in [(20,'GỐC','TẠM DỪNG' if hold else '','#F5C469'),(654,'V1','TẠM DỪNG' if hold else '','#B5C4EF'),(1288,'V2 • LẬT NGANG',f'CẢNH {n:02}','#71E4C7')]:
   draw.rounded_rectangle((x,24,x+7,65),3,fill=color)
   draw.text((x+25,44),title,fill='white',anchor='lm',font=ImageFont.truetype(font,35))
   draw.text((x+602,46),label,fill=color,anchor='rm',font=ImageFont.truetype(font,22))
  return np.asarray(im)[:,:,::-1]
 stats=verify_receipts()
-size,name,crf={'master':((1080,1920),'TEACHER-V2-Blazer-Full',16),'compare':((1920,1200),'TEACHER-V2-Blazer-Compare',17),'mute':((360,640),'TEACHER-V2-Blazer-Mute',17)}[kind]
+mirrored=kind in ('mirror','compare','mute')
+track=[cue(n,clock[i][0]) for n in range(1,12) for i in range(bounds[n-1],bounds[n])]
+assert len(track)==1480
+if kind=='master':write_srt(out/'TEACHER-V1-on-V2.srt',track)
+# First assemble the complete clean film without a generational loss. Mirror only in finishing.
+tag='mute' if kind=='mute' else 'AV'
+filenames=[base/f'{part:02}-{tag}.mp4' for n in range(1,12) for part in parts(n)]
+Path('parts.txt').write_text(''.join(f"file '{p}'\n" for p in filenames))
+sp.run(['ffmpeg','-v','error','-nostdin','-y','-f','concat','-safe','1','-i','parts.txt','-map','0:v','-c','copy','clean.mp4'],check=True)
+assert int(probe('clean.mp4')[0]['nb_frames'])==1480
+V=cap('clean.mp4')
+size,name,crf={'mirror':((1080,1920),'TEACHER-V2-Blazer-Mirror',16),'master':((1080,1920),'TEACHER-V2-Blazer-Full',16),'compare':((1920,1200),'TEACHER-V2-Blazer-Compare',17),'mute':((360,640),'TEACHER-V2-Blazer-Mute',17)}[kind]
 w,h=size
 final=out/(name+'.mp4')
 if kind!='mute':
@@ -85,17 +97,16 @@ enc=sp.Popen(cmd,stdin=sp.PIPE)
 targets=[0,19,58,90,108,390,612,1003,1020,1056]
 checks={};sheet={};contact=[]
 for n in range(1,12):
- tag='mute' if kind=='mute' else 'AV'
- ids=iter(parts(n));V=cap(base/f'{next(ids):02}-{tag}.mp4')
  for i in range(bounds[n-1],bounds[n]):
-  if n==1 and i in (55,77,99):
-   assert not V.grab();V.release();V=cap(base/f'{next(ids):02}-{tag}.mp4')
   ok,before=V.read();assert ok
   img=graded(before,i)
+  if mirrored:img=cv.flip(img,1)
+  if kind!='mute':
+   if img is before:img=img.copy()
+   paint(img,track[i])
   if kind=='compare':
    ok,frame=S.read();assert ok
    frame[:90]=banner(n,clock[i][1]>0)
-   frame[90:1178,654:1266]=frame[90:1178,1288:1900].copy()
    frame[90:1178,1288:1900]=cv.resize(img,(612,1088),interpolation=cv.INTER_AREA)
    frame[1178:]=(30,21,16)
    for x,col in zip([20,654,1288],[(105,196,245),(239,196,181),(199,228,113)]):
@@ -105,13 +116,14 @@ for n in range(1,12):
   elif kind=='master' and i in targets:
    S.set(cv.CAP_PROP_POS_FRAMES,i);ok,X=S.read();assert ok
    orig=X[90:1178,20:632]
+   paint(before,track[i])
    checks[i]={'reference':score(orig),'before':score(before),'lift':exposure(i)}
    sheet[i]=[cv.resize(x,(207,368),interpolation=cv.INTER_AREA) for x in (orig,before)]
   assert img.shape==(h,w,3)
   enc.stdin.write(img.tobytes())
- assert not V.grab()
- V.release()
  print(kind,n,'encoded',flush=True)
+assert not V.grab()
+V.release()
 enc.stdin.close();assert enc.wait()==0
 if kind=='mute':shutil.move('graded.mp4',final)
 else:
@@ -131,6 +143,10 @@ for i in range(1480):
  ok,frame=reader.read();assert ok
  small=cv.resize(frame,(90,160),interpolation=cv.INTER_AREA)
  contrast.append(float(cv.cvtColor(small,cv.COLOR_BGR2GRAY).std()))
+ if kind=='mirror' and i in (0,90,390,1020):
+  cv.imwrite(str(out/f'Mirror-{i:04}.jpg'),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
+ if kind=='compare' and i in (19,390,1020):
+  cv.imwrite(str(out/f'Compare-{i:04}.jpg'),cv.resize(frame,(960,600),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
  if kind=='master':
   if i in sheet:
    checks[i]['decoded']=score(frame)
@@ -156,6 +172,6 @@ if kind=='master':
  chart(list(trial.values()),'Light-00-03-13.jpg')
  chart([19,58,108,390,1003,1056],'Light-continuity.jpg')
  cv.imwrite(str(out/'Scenes.jpg'),np.vstack([np.hstack(contact[i:i+7]) for i in range(0,len(contact),7)]),[cv.IMWRITE_JPEG_QUALITY,93])
-report=dict(file=final.name,bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'original compare stream 0:a:1, hash verified',scenes=stats,measures=checks,trial_to_full=trial)
+report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'V1 original word cues after orientation',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'original compare stream 0:a:1, hash verified',scenes=stats,measures=checks,trial_to_full=trial)
 (out/(kind+'.json')).write_text(json.dumps(report,indent=2))
 print(final,final.stat().st_size,report['sha256'])
