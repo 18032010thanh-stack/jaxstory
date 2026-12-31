@@ -56,7 +56,9 @@ def official():
    raw=next(p.glob('*_RGB.mkv'));look=next(p.glob('*_SILENT_1080p60.mp4'));rr=rp/raw.name;mo=mp/look.name;raw.rename(rr);look.rename(mo);ys=frames(mo,'yuv420p');assert len(ys)==n;rrparts.append((rr,n));moparts.append((mo,n));ed.append((mo,n));y+=ys;allrgb+=[x['rgb_sha256'] for x in fr]
    auth={'run':str(rid),'sha':sha};ps=H(p/'proof.json');row=dict(scene=tag,artifact=name,actual_producer=auth,range=[start,end-1],source_proof_sha=ps,previously_verified_frames_reused=cp['prior_verified_reuse_count'])
    if upstream:
-    ur=next(x for x in upstream['verified_program_sources'] if x['artifact']==name);assert ur['actual_producer']==auth and ur['source_proof_sha']==ps and ur['range']==[start,end-1]
+    ur=next(x for x in upstream['verified_program_sources'] if x['artifact']==name);assert ur['scene']==tag and ur['source_proof_sha']==ps and ur['range']==[start,end-1]
+    # Original homogeneous 3311b97 manifest records its producer at program level. Later/heterogeneous rows bind it per input. In both cases independently authenticated archive run/SHA and its signed proof above must match.
+    asserted_source=ur['actual_producer'] if 'actual_producer' in ur else {'run':upstream['run'],'sha':upstream['commit']};assert asserted_source==auth and (cp['producer_run'],cp['producer_sha'])==(asserted_source['run'],asserted_source['sha'])
    sourcerows.append(row);packets.append(dict(name=name,id=a['id'],original_archive_digest=a.get('digest'),range=[start,end-1],original_mobile_sha=H(mo),source_mobile_decoded_YUV_hash_root=hashes_for_list(ys),source_receipt_sha256=ps))
    shutil.rmtree(p)
   assert len(y)==hi-off;by_scene.append((tag,off,hi,ed,y));all_expected+=y
