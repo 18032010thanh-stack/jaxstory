@@ -34,3 +34,18 @@ The orchestrator only compiles, opens native, evaluates and writes diagnostics:
 Witness priorities, not an automatic approval: S02 178/222/256 (objects in real hands); S03 340/349/393/428/455 (handle, bare cabinet, same pink pair, actual mailbox); S04 511/555/625; S05 726/732/739/811/946; S06 1066/1073/1104/1149. Actual full source-to-render and silent-story checks are mandatory before V1.1 lock. V1.2 will be separate art-only and will not silently change the now-measured cast, acting, clock, camera or causal contact.
 
 Film outputs remain 1080x1920@30; no extra duration, do not equate successful native evaluation with finished video.
+
+## Verified exact collector caching and S02 visibility scope
+
+For the next complete coherent S02 window only, use the exact A1 cache candidate pin `345cf4cb06b304b25ebe117296f3be50f03945b3`, SHA256 `d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a`. A3 independently compared the original stock and candidate on actual reopened scoped R13 native frames59–64 across the true wrap-to-porch cut: entire raw JSON byte-identical SHA256 `fb65efb9cb6e5ae395c114f84356e605b92f7b18291afa9bb20b457ae8fd5763` from 110.401s to 28.044s (3.94x observed on this local six-frame case, not final render speed).
+
+R18 S02 conservative scope: preserve all original actor hierarchy objects and all semantic empties. Remove only 78 permanently hide_render leaf geometry objects with no noncollection ID consumers/drivers/constraints and 34 unused cameras with no remaining consumers. All170 actual before/after visible-object, protected actor, semantic-anchor, lights and active-camera numeric state hashes match exactly. Full actual cache sample at 222 additionally matches protected actor identities, all fixed cast/anchor/prop state, all780 retained art geometry/material/transform hashes, active camera, all five actual native ray outcomes and no new solid/near flags. The sample 20.402s to 18.023s is the observed scope-only case, not a full-scope estimate. Actual scope saves 1156→1044 objects and seven cameras.
+
+Invoke after independently recreating full R18 in a private folder alongside correct exact packed texture dependencies:
+
+```sh
+blender -b native-r18-later.blend --disable-autoexec -t 3 --python-exit-code 1 -P scope_s02_visible.py -- native-r18-s02-scoped.blend
+blender -b native-r18-s02-scoped.blend --disable-autoexec -t 3 --python-exit-code 1 -P collect_inventory_later.py -- s02-inventory-r18-scoped.json
+```
+
+Later inventory explicitly locks scarf, socks, half sandwich, carton/hinges and other recognized world/returned gift motion roots as semantic anchors (55 total), not silently art-unlocked motion. Exact source-safe receipts in `scope-optimization-evidence-r18.json` and `later-evidence/`. No active R13 workflow modified, no images rendered by these tests; this is a verified optimization candidate for root-controlled next official provider collect.

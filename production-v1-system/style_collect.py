@@ -70,7 +70,35 @@ def art_images(m):
         return out
     return sorted(visit(m.node_tree),key=str)
 
-def geometry(mesh,role_by_slot=None):
+_LOCAL_GEO={}
+_LOCAL_GEO_LIMIT=4096
+_OBJECT_MESH_FP={}
+_TREE_LOCAL={}
+
+def store_exact_local_geometry(sig,value):
+    # Only immutable, fully recomputable canonical digests are evicted.
+    # Bound memory even in many-read/shape-changing native jobs.
+    if len(_LOCAL_GEO)>=_LOCAL_GEO_LIMIT:_LOCAL_GEO.clear()
+    _LOCAL_GEO[sig]=value
+
+def exact_mesh_fast_fp(mesh):
+    # Every position, actual topology and protected active UV is read from
+    # the evaluated Blender mesh. Raw float distinctions can only reduce cache
+    # hits; unchanged raw fields imply unchanged existing geometry() payload.
+    h=hashlib.sha256()
+    def foreach(seq,k,typecode,m):
+        ar=array.array(typecode,[0])*m
+        if m:seq.foreach_get(k,ar)
+        h.update(k.encode());h.update(m.to_bytes(8,'little'));h.update(ar.tobytes())
+    foreach(mesh.vertices,'co','f',3*len(mesh.vertices))
+    foreach(mesh.loops,'vertex_index','i',len(mesh.loops))
+    for k in ('loop_start','loop_total','material_index'):
+        foreach(mesh.polygons,k,'i',len(mesh.polygons))
+    uv=mesh.uv_layers.active
+    if uv:foreach(uv.data,'uv','f',2*len(uv.data))
+    return h.digest()
+
+def geometry_uncached(mesh,role_by_slot=None):
     # Per-material protected regions: include actual linked vertices, topology, UV.
     ou={}
     uv=mesh.uv_layers.active
@@ -81,6 +109,11 @@ def geometry(mesh,role_by_slot=None):
         if uv:record.append([val(uv.data[k].uv) for k in poly.loop_indices])
         ou.setdefault(role,[]).append(record)
     return {r:sha(rows) for r,rows in ou.items()}
+
+def geometry(mesh,role_by_slot=None):
+    sig=(exact_mesh_fast_fp(mesh), None if role_by_slot is None else tuple(sorted(role_by_slot.items())))
+    if sig not in _LOCAL_GEO:store_exact_local_geometry(sig,geometry_uncached(mesh,role_by_slot))
+    return _LOCAL_GEO[sig]
 
 def bone_rest(o):
     if o.type!="ARMATURE":return None
@@ -93,7 +126,12 @@ def object_state(o,deps):
         row["rest"]=bone_rest(o);row["pose"]=sorted([b.name,matrix(b.matrix),b.rotation_mode] for b in ev.pose.bones)
     if o.type=="MESH":
         mesh=ev.to_mesh()
-        try:row["evaluated_geometry"]=geometry(mesh)
+        try:
+            fp=exact_mesh_fast_fp(mesh)
+            _OBJECT_MESH_FP[o.name]=fp
+            sig=(fp,None)
+            if sig not in _LOCAL_GEO:store_exact_local_geometry(sig,geometry_uncached(mesh))
+            row["evaluated_geometry"]=_LOCAL_GEO[sig]
         finally:ev.to_mesh_clear()
         row["materials"]=[mat(s.material) for s in ev.material_slots]
     return row
@@ -114,10 +152,17 @@ def art_state(o,deps):
     return r
 
 def tree_for(o,deps):
-    e=o.evaluated_get(deps);mesh=e.to_mesh()
+    e=o.evaluated_get(deps)
+    # At this point actual object_state evaluation already observed same depsgraph mesh.
+    k=(_OBJECT_MESH_FP.get(o.name),tuple(tuple(q) for q in e.matrix_world))
+    prev=_TREE_LOCAL.get(o.name)
+    if k[0] is not None and prev is not None and prev[0]==k:return prev[1]
+    mesh=e.to_mesh()
     try:
         verts=[e.matrix_world@v.co for v in mesh.vertices]
-        return BVHTree.FromPolygons(verts,[list(p.vertices) for p in mesh.polygons],all_triangles=False) if mesh.polygons else None
+        tree=BVHTree.FromPolygons(verts,[list(p.vertices) for p in mesh.polygons],all_triangles=False) if mesh.polygons else None
+        if k[0] is not None:_TREE_LOCAL[o.name]=(k,tree)
+        return tree
     finally:e.to_mesh_clear()
 
 def solid_inside(o,d,origin):
@@ -229,6 +274,8 @@ for actor,a in sorted(actors.items()):
     identities[actor]={k:sha(v) for k,v in protected.items()}
 frames={};all_diagnostics={};cinematic={}
 for n in range(first,last+1):
+    # No stale previous-frame fingerprints can reach BVH if code order evolves.
+    _OBJECT_MESH_FP.clear()
     frame=spec["blender_first_frame"]+n-first
     if not s.frame_start<=frame<=s.frame_end:raise ValueError("missing native timeline")
     s.frame_set(frame);d=bpy.context.evaluated_depsgraph_get()
