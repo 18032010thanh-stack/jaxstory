@@ -1,0 +1,36 @@
+{
+  "revision": "R15I",
+  "scope": "Only 185 new S02 source QA retake pictures, all others frozen",
+  "ranges": [
+    [
+      297,
+      384
+    ],
+    [
+      385,
+      443
+    ],
+    [
+      444,
+      459
+    ],
+    [
+      475,
+      496
+    ]
+  ],
+  "frozen_actual_prior": [
+    [
+      460,
+      474
+    ],
+    [
+      497,
+      536
+    ]
+  ],
+  "prior_scene": "R15E",
+  "private_source_audio": false,
+  "review_only": true,
+  "parent": "462dc20298d72dae2137453cab5ac31d6c967bbd"
+}
