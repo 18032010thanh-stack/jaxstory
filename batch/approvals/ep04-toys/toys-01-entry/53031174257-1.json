@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "25c0a62bea3305c6077d6ab9cac934bbd0d0b96b",
+  "run_id": 53031174257,
+  "run_attempt": 1,
+  "job_id": 164207697105,
+  "native_sha256": "b3d6285cdb2f5a135e0f8cec3b7388dd38f6c8a528cb22e68c8e1b1448b52df8",
+  "snapshot_sha256": "5d80656eada8cde4e11533a02ef4558e5983ccb4c319008f5b9d86b40d6a377a",
+  "same_run_neutral_snapshot_sha256": "a8ed8e3610d0d8e15b8ae729e700e7684cdc7460a6d19eeec4d7966521a6447a",
+  "same_run_visibility_sha256": "40535764108c70a194e5ad3f12e9e85260d6542d044c812c45b412a5a4b836d1",
+  "same_run_opening_motion_sha256": "dba626a0ad43e1b1a8d6f737611626b562caaa0b0ed98a1a3d3cfb4b6a3cdf3c",
+  "same_run_opening_visual_logic_sha256": "3a7a7557ad58af493192c6910251d01bbf6a853d7adc6df565d915842f65e3ec",
+  "same_run_r24_focal_probe_sha256": "10b31f02dd3775b89c09e6a40db791c77ff4acba9a494556eb21a89cf929fce9",
+  "same_run_r24_physical_focal_sha256": "2d42bcbcedcb1b7299fee60ff9c264d8ecadec644556da4db643cbcc9c33dee4",
+  "current_actual_face_witness_sha256": "c8b7be3f05ecc887e9c4fe5e234780691877c085e8959c3331a38df827dc28d4",
+  "neutral_actual_face_witness_sha256": "f63adcb5e70b77fd74a4547f42aae1897b75c12dfe9917d15a99cd369102c9fd",
+  "authorized_output_ordinals": [
+    143,
+    196
+  ],
+  "producer": "a4-toys-producer",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct current producer and A5 affirmed exact actual R25. Root independently verified current provider ZIP and complete current full219 data, all54 current independent donor identities, actual collision/visibility/face/physical payloads exact prior modulo current IDs, unchanged strict cinematic depths, same exact actual UV and centered support. Only scoped light power art changed; three current directional focal sampled powers 80/29/60 actual, fourth broad 37 from pinned source and independent local read rather than falsely claimed same-run focal reading. Actual fresh image exposure still unverified. All four immutable evidence files SHA and size derived and raw connector readback verified. Only two still witnesses 143/196; source motion and visual shade remain open, no lock.",
+  "evidence_commit": "7148b29388e7dde6ecb71cb3f88ca9f92f059620",
+  "evidence_files": {
+    "redhead-outfit-witness.json": "e62bcd96f4003e245937e1feabeeb7649436167e59e8d44b585b804b0f486683",
+    "canonical-donor-evidence.json": "43ea6c91772696363a1f7a9e74d86b89319c72c687aeeb1e0300e85b90b6adf8",
+    "physical-native-review.json": "002de9b05d5bac35725788fc44f995d82250f6f41cfbf6a2f528abad52a3ebeb",
+    "physical.json": "3d6a42419a0f27ae8990eac85018e77bcc9c9c296533e42fe692e4dbd860e573"
+  }
+}
