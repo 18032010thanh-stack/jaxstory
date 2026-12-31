@@ -9,3 +9,18 @@ python3 batch/common_cast/prepare_redhead.py /authorized/private/fresh-redhead
 ```
 
 Requires Blender 4.3.2, Python/Pillow/NumPy, Zstd, and DejaVu Sans Bold. Optional `--verified-local-inputs` accepts a repo-shaped cache of exactly the same verified input blobs. Output: packed `Redhead_JaxFamily_Donor.blend` and inventory JSON; do not commit the packed file or face archive, and do not attach it to a public artifact or log. Actual native open/evaluation, asset verification and private actor authoring may be done before render. Production Blender image rendering is only on root-verified, free authorized GitHub Actions. QA must still inspect actual genuine motion and render, and source role correspondence. This recipe does not establish licensing beyond the authorized project use or independently verify a release for redistribution.
+
+## GitHub-only rendered cast witness
+
+Root must allocate a real authorized free standard Ubuntu runner. Provision exact official Blender 4.3.2 (Linux x64), xz/zstd, Python Pillow/NumPy and DejaVu Sans Bold, then run:
+
+```sh
+python3 batch/common_cast/prepare_redhead.py "$RUNNER_TEMP/private-redhead" \
+  --blender "$BLENDER"
+"$BLENDER" --background --disable-autoexec --threads 4 \
+  "$RUNNER_TEMP/private-redhead/Redhead_JaxFamily_Donor.blend" \
+  --python-exit-code 1 --python batch/common_cast/witness_redhead.py -- \
+  "$RUNNER_TEMP/redhead-witness" --render
+```
+
+The official Linux binary artifact is `blender-4.3.2-linux-x64.tar.xz` under `https://download.blender.org/release/Blender4.3/`; use the corresponding checksum in the official 4.3.2 release checksum file and verify before extraction. The job must set no provider variables artificially. Upload only from `redhead-witness`: three native-resolution PNGs and their non-sensitive receipt. Never upload `private-redhead` or its prep intermediates. This is not source story approval or an episode render. The default without `--render` opens the actual donor, evaluates cast and camera bounds and only writes the receipt, so it can be used privately for non-render validation.
