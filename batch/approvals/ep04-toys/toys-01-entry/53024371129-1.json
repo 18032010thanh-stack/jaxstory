@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "047b9e23cfc73b2ca881d80e02873e96663ef9d7",
+  "run_id": 53024371129,
+  "run_attempt": 1,
+  "job_id": 164185113040,
+  "native_sha256": "551ed9756675057ef5a148a34fd600b8c57a0c9d454f5176135902898c6e76c1",
+  "snapshot_sha256": "7feb4be1040ad4af73bd1d10807a3278214aac110eb17660bc793bab49606092",
+  "same_run_neutral_snapshot_sha256": "5cd881901dceab52944527b586cb15cbcea3992d3ec8f721a95f5d2880ec6c8a",
+  "same_run_visibility_sha256": "e0e0b1b4a9021523dfe6039a10bf4f8e5358e849519c219c6d9ddf9a17fbc490",
+  "same_run_opening_motion_sha256": "1fecea96a70da9f0efde9be349e608c0846a68bdc5df1e1b9de84592f095db7b",
+  "same_run_opening_visual_logic_sha256": "754a33400530b2e0b017ed902111fc26ad01fca91e16d86925da25d36ab1e445",
+  "current_actual_face_witness_sha256": "3b0ced7f95757fb9e9b21a2796d8e4a2c8c288705fa7fea45cc04c3875886b8b",
+  "neutral_actual_face_witness_sha256": "fede60d1ecfa431a0e58ee1bec887865b6961cf10ebd34314a19d128b030425b",
+  "authorized_output_ordinals": [
+    16,
+    143,
+    196
+  ],
+  "producer": "a4-toys-producer",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct current producer and A5 affirm exact actual R23. Root independently inspected actual ZIP and complete 219-frame current data, all54 current independent protected cast identities, 91/2780 collision groups/events with 9 intentional active/82 hidden, no architecture/near flags, actual 69 live-only targeted visual preflight no failures, source face 59/39/59 and three true environment/role framing/gaze/prop/neck witnesses, unchanged strict cinematic policy positive. Prior visual 007–011 stay open pending actual new pixels. Bounded 16/143/196 only, no artistic, motion or scene lock.",
+  "evidence_commit": "5529a84b70d36a67af3ea2c83c6a534f9142c7cb",
+  "evidence_files": {
+    "canonical-donor-evidence.json": "46154818c6a6d6e0ab300eddad6de4a5ae0946ebdd6540736cfb1a0011400506",
+    "physical-native-review.json": "cd3b23c497167dbca3d6906ed9f0d87960e25868972b32a1f36e8d066e59166a",
+    "physical.json": "51f4578286e278e860f047d1da8ba6aca8d09bf5ad4b5b79be918cb9b924ba68",
+    "redhead-outfit-witness.json": "14a5678f1f4bd0ec743050038ab485e739c4095b207b47a374f9843bca16529b"
+  }
+}
