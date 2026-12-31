@@ -117,8 +117,10 @@ def profile(spec, clock):
     return a,b
 
 def tools():
+    import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
-            "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender"))}
+            "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender")),
+            "pillow_version":PIL.__version__}
 
 def init(root):
     with locked(root):
@@ -157,11 +159,12 @@ def receipt_call(action, root, directory, low, high):
         must(result["complete"] and not result["untrusted_extra"], "incomplete or unexpected frame receipt")
     return result
 
-def scan(root,job):
+def scan(root,job,deep=False):
     lo,hi = job["spec"]["output_ordinals"]
     verified = {}
     chunks = safe(root,"chunks")
     if chunks.exists():
+        lock_sha=digest(root/"job.json")
         for d in sorted(chunks.iterdir()):
             must(d.is_dir() and not d.is_symlink(), "unexpected non-directory in committed chunks")
             dpath = safe(root,d.relative_to(root).as_posix())
@@ -172,27 +175,48 @@ def scan(root,job):
             optional={"receipt.json","blender.log","carry-evidence.json"}
             must({x.name for x in d.iterdir()}-optional==files, "unexpected/absent chunk file")
             must(all(not x.is_symlink() and x.is_file() for x in d.iterdir()), "nonregular chunk content")
-            receipt_call("verify",root,d,a,b)
+            must(r["schema"]==1 and r["kind"]=="raw" and r["lock_sha256"]==lock_sha and
+                 r["pattern"]==PAT and r["recorded_count"]==b-a+1 and not r["missing_at_record"] and
+                 set(r["frames"])=={str(n) for n in range(a,b+1)},"frame receipt identity/range mismatch")
+            if deep: receipt_call("verify",root,d,a,b)
             for n in range(a,b+1):
                 must(n not in verified, f"duplicate committed ordinal {n}")
                 row=r["frames"][str(n)]
-                must([row["width"],row["height"]]==job["spec"]["resolution"], "frame dimensions differ from lock")
-                verified[n]=(d/row["file"],row)
+                must([row["width"],row["height"]]==job["spec"]["resolution"] and
+                     SHA.fullmatch(row["decoded_rgb_sha256"]), "frame dimensions or RGB digest differ from lock")
+                fname=f"render_{n:08d}.png"
+                f=safe(d,fname)
+                must(row["file"]==fname and f.stat().st_size==row["bytes"] and digest(f)==row["file_sha256"],
+                     f"recorded frame corrupt/changed: ordinal {n}")
+                verified[n]=(f,row)
     return verified, sorted(set(range(lo,hi+1))-set(verified))
 
-def plan(root):
+def plan(root,deep=False):
     with locked(root):
-        j=load_job(root); ok,miss=scan(root,j)
+        j=load_job(root); ok,miss=scan(root,j,deep)
         return {"job_sha256":digest(root/"job.json"),"verified":len(ok),"missing":ranges(miss),"complete":not miss,
+                "verification":"file_sha256+decoded_rgb" if deep else "file_sha256_against_verified_receipt",
                 "abandoned_staging_ignored":len(list(safe(root,"staging").glob("*")))}
 
-def run_render(root,threads,limit):
+def run_render(root,threads,limit,only):
     must(1<=threads<=64 and limit>=0, "invalid threads/limit")
     with locked(root):
         j=load_job(root); existing,miss=scan(root,j)
-        batch=miss[:limit] if limit else miss
+        requested=set(miss)
+        if only:
+            lo,hi=j["spec"]["output_ordinals"]
+            requested=set()
+            for part in only:
+                m=re.fullmatch(r"(\d+):(\d+)",part)
+                must(m is not None,"--only must be inclusive START:END")
+                a,b=map(int,m.groups())
+                must(lo<=a<=b<=hi,"--only outside job")
+                requested.update(range(a,b+1))
+            requested.intersection_update(miss)
+        batch=sorted(requested)
+        if limit: batch=batch[:limit]
         if not batch:
-            return {"rendered":0,"verified":len(existing),"missing":[]}
+            return {"rendered":0,"verified":len(existing),"missing":ranges(miss)}
         first,last=j["spec"]["output_ordinals"]; s=j["spec"]
         groups=ranges(batch)
         # One persistent Blender load per invocation; staged output never counts as complete.
@@ -283,14 +307,14 @@ def restore(store,snapshot,dst,expected_sha):
     finally:
         if stage.exists(): shutil.rmtree(stage)
 
-def carry_plan(previous,current):
+def carry_plan(previous,current,evidence=None):
     # It is deliberately advisory: a machine can verify hashes, not whether a producer
     # evaluated every cast, lighting, scene and dependency influence on the pixels.
     must(previous!=current, "different attempts required")
     with contextlib.ExitStack() as es:
         for path in sorted([previous,current]): es.enter_context(locked(path))
         old,new=load_job(previous),load_job(current)
-        ok,_=scan(previous,old); _,miss=scan(current,new)
+        ok,_=scan(previous,old); current_ok,miss=scan(current,new)
         a,b=old["spec"],new["spec"]
         must(all(a[k]==b[k] for k in ("episode","scene","backend","engine","resolution","output_ordinals","blender_first_frame")),
              "render context differs; carry disallowed")
@@ -306,6 +330,49 @@ def carry_plan(previous,current):
         for k in miss:
             h=o.get(str(k))
             if k in ok and isinstance(h,str) and SHA.fullmatch(h) and h==n.get(str(k)): candidate.append(k)
+        if evidence is not None:
+            e=read(evidence)
+            h1,h2=digest(previous/"job.json"),digest(current/"job.json")
+            must(e["old_job_sha256"]==h1 and e["new_job_sha256"]==h2 and
+                 all(SLUG.fullmatch(e[k]) for k in ("independent_qa","root","producer")) and
+                 len({e["independent_qa"],e["root"],e["producer"]})==3 and
+                 e["loaded_state_equivalence_reviewed"] is True and e["basis_note"].strip(),
+                 "carry approval not bound to these jobs or no independent review")
+            approved=set()
+            lo,hi=b["output_ordinals"]
+            for l,r in e["ranges"]:
+                must(type(l) is int and type(r) is int and lo<=l<=r<=hi,"invalid carry scope")
+                chosen=set(range(l,r+1))
+                must(not approved.intersection(chosen),"overlapping carry scope")
+                must(all(i in ok and o.get(str(i)) and SHA.fullmatch(o[str(i)]) and o[str(i)]==n.get(str(i)) for i in chosen),
+                     "changed or unknown loaded state in carry scope")
+                anchors=[i for i in e["witness_ordinals"] if i in chosen and i in current_ok
+                         and not (current_ok[i][0].parent/"carry-evidence.json").exists()]
+                must(anchors and all(ok[i][1]["decoded_rgb_sha256"]==current_ok[i][1]["decoded_rgb_sha256"] for i in anchors),
+                     "carry range missing exact freshly rendered RGB witness")
+                approved.update(chosen)
+            selected=set(candidate).intersection(approved)
+            must(selected and approved.intersection(miss)==selected,"no eligible missing frames or unverified carry scope")
+            staging=safe(current,"staging");staging.mkdir(exist_ok=True)
+            stage=Path(tempfile.mkdtemp(prefix="carry-",dir=staging))
+            c=safe(current,"chunks"); c.mkdir(exist_ok=True)
+            try:
+                for l,r in ranges(selected):
+                    d=stage/f"{l:08d}-{r:08d}";d.mkdir()
+                    for i in range(l,r+1):
+                        f,row=ok[i]
+                        copy_verified(f,d/f"render_{i:08d}.png",row["file_sha256"])
+                    receipt_call("record",current,d,l,r)
+                    receipt_call("verify",current,d,l,r)
+                    fresh(d/"carry-evidence.json",{"old_job_sha256":h1,"new_job_sha256":h2,
+                         "approval_sha256":digest(evidence),"reviewer":e["independent_qa"],"range":[l,r],
+                         "old_raw_sha256":{str(i):ok[i][1]["file_sha256"] for i in range(l,r+1)},
+                         "witnesses":e["witness_ordinals"],"approval":e,"old_signoffs_not_inherited":True})
+                for l,r in ranges(selected):
+                    (stage/f"{l:08d}-{r:08d}").rename(c/f"{l:08d}-{r:08d}-{uuid.uuid4().hex[:12]}")
+                return {"carried":len(selected),"missing":ranges(set(miss)-selected),"status":"raw exact carry, scene review pending"}
+            finally:
+                shutil.rmtree(stage)
         return {"candidate_ranges":ranges(candidate),"render_required":ranges(set(miss)-set(candidate)),
                 "status":"proposal only; no frame copied or approved",
                 "requirements":"Independent QA must review actual loaded input equivalence, render current matching RGB witnesses and certify only unchanged ranges; no carry of old release approvals."}
@@ -340,6 +407,41 @@ def media_audit(silent,av,frames,resolution):
             "mute_sha256":digest(silent),"av_sha256":digest(av),"perceptual_audio":"not evaluated by this tool",
             "visual_approval":"not evaluated by this tool"}
 
+def encode_picture(frames,silent,log):
+    p=subprocess.Popen(["ffmpeg","-hide_banner","-v","warning","-nostdin","-f","image2pipe","-framerate","30",
+        "-c:v","png","-i","-","-an","-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
+        "-threads","2","-video_track_timescale","30000","-movie_timescale","48000","-movflags","+faststart",str(silent)],
+        stdin=subprocess.PIPE,stdout=log,stderr=log)
+    try:
+        with p.stdin:
+            for f in frames:
+                with f.open("rb") as b: shutil.copyfileobj(b,p.stdin)
+    finally:
+        code=p.wait()
+    must(code==0,"picture encode failed")
+
+def picture(root,out):
+    must(not out.exists() and not out.is_relative_to(root),"picture needs a new directory outside job")
+    with locked(root):
+        j=load_job(root); ok,miss=scan(root,j,deep=True)
+        must(not miss,"scene is incomplete")
+        frames=[ok[k][0] for k in sorted(ok)]
+        out.parent.mkdir(parents=True,exist_ok=True)
+        stage=Path(tempfile.mkdtemp(prefix=".picture-",dir=out.parent))
+        try:
+            mp4=stage/"scene-mute.mp4"
+            with (stage/"encode.log").open("wb") as log: encode_picture(frames,mp4,log)
+            p=probe_video(mp4)
+            must(p=={"size":j["spec"]["resolution"],"frames":len(frames),"fps":"30/1"},"scene video clock mismatch")
+            p.update({"job_sha256":digest(root/"job.json"),"scene_video_sha256":digest(mp4),
+                      "output_ordinals":j["spec"]["output_ordinals"],"status":"actual scene picture; independent review pending"})
+            fresh(stage/"picture-receipt.json",p)
+            must(not out.exists(),"scene output appeared during encode")
+            stage.rename(out)
+            return p
+        finally:
+            if stage.exists(): shutil.rmtree(stage)
+
 def compose(roots,wav,out):
     must(len(set(roots))==len(roots) and not out.exists(),"unique scene jobs and new output dir required")
     must(all(not out.is_relative_to(p) for p in roots),"episode output separate from attempts")
@@ -369,17 +471,7 @@ def compose(roots,wav,out):
         try:
             silent,av=(stage/"V1-mute.mp4",stage/"V1-AV.mp4")
             with (stage/"encode.log").open("wb") as log:
-                p=subprocess.Popen(["ffmpeg","-hide_banner","-v","warning","-nostdin","-f","image2pipe","-framerate","30",
-                    "-c:v","png","-i","-","-an","-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
-                    "-threads","2","-video_track_timescale","30000","-movie_timescale","48000","-movflags","+faststart",str(silent)],
-                    stdin=subprocess.PIPE,stdout=log,stderr=log)
-                try:
-                    with p.stdin:
-                        for f in frames:
-                            with f.open("rb") as b: shutil.copyfileobj(b,p.stdin)
-                finally:
-                    code=p.wait()
-                must(code==0,"picture encode failed")
+                encode_picture(frames,silent,log)
                 subprocess.run(["ffmpeg","-v","warning","-nostdin","-i",str(silent),"-i",str(wav),"-map","0:v:0","-map","1:a:0",
                     "-c:v","copy","-c:a","aac","-b:a","192k","-video_track_timescale","30000","-movie_timescale","48000",
                     "-movflags","+faststart",str(av)],stdout=log,stderr=log,check=True)
@@ -401,19 +493,23 @@ def main():
         for arg in paths: q.add_argument(arg,type=lambda s:Path(os.path.abspath(s)))
         return q
     args("source","video","out")
-    args("init","job"); args("plan","job")
-    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0)
+    args("init","job");args("plan","job").add_argument("--deep",action="store_true")
+    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append")
     args("carry-plan","previous","current")
+    args("carry","previous","current","evidence")
     q=args("checkpoint","job","store");q.add_argument("snapshot")
     q=args("restore","store","destination");q.add_argument("snapshot");q.add_argument("manifest_sha256")
+    args("picture","job","out")
     q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
     a=p.parse_args()
     actions={"source":lambda:source(a.video,a.out),
-             "init":lambda:init(a.job),"plan":lambda:plan(a.job),
-             "render":lambda:run_render(a.job,a.threads,a.limit),
+             "init":lambda:init(a.job),"plan":lambda:plan(a.job,a.deep),
+             "render":lambda:run_render(a.job,a.threads,a.limit,a.only),
              "carry-plan":lambda:carry_plan(a.previous,a.current),
+             "carry":lambda:carry_plan(a.previous,a.current,a.evidence),
              "checkpoint":lambda:checkpoint(a.job,a.store,a.snapshot),
              "restore":lambda:restore(a.store,a.snapshot,a.destination,a.manifest_sha256),
+             "picture":lambda:picture(a.job,a.out),
              "compose":lambda:compose(a.jobs,a.wav,a.out)}
     print(json.dumps(actions[a.cmd](),indent=2,ensure_ascii=False))
 

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "episode": "episode-001",
+  "scene": "scene-01",
+  "attempt": "try-01",
+  "backend": "cloud-blender-4.3.2-cpu",
+  "source_clock": "source-clock.json",
+  "native_blend": "native.blend",
+  "dependencies": ["scene-ledger-locked-input.json", "authoring.py"],
+  "output_ordinals": [0, 119],
+  "blender_first_frame": 1,
+  "resolution": [1080, 1920],
+  "engine": "BLENDER_WORKBENCH"
+}

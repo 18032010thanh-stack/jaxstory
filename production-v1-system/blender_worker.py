@@ -7,6 +7,12 @@ job= json.loads(Path(args[0]).read_text())
 stage=Path(args[1]); groups=json.loads(args[2]); spec=job["spec"]
 scene=bpy.context.scene
 r=scene.render
+root=Path(args[0]).resolve().parent
+allowed={(root/name).resolve() for name in job["files"]}
+for reference in bpy.utils.blend_paths(absolute=True,packed=True):
+    linked=Path(reference).resolve()
+    if linked not in allowed or not linked.is_file():
+        raise ValueError("unlocked/unavailable unpacked Blender dependency; pack or declare exact relative file")
 if (r.engine != spec["engine"] or [r.resolution_x,r.resolution_y]!=spec["resolution"]
     or r.resolution_percentage != 100 or r.fps!=30 or r.fps_base!=1 or scene.camera is None
     or r.use_border or r.use_multiview or r.use_sequencer and scene.sequence_editor is not None and len(scene.sequence_editor.sequences_all)>0):

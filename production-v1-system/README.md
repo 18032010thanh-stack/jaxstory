@@ -1,9 +1,78 @@
-# JAX Storytime V1 production system
+# JAX Storytime — System V1
 
-This is infrastructure only: no new episode authorized, no V2 work, no copying previous scenes. The canonical rig and matching Character/Misc assets are read-only, pinned in [pins.json](pins.json). Past V1 deliverables are historical examples, not default inputs or accepted releases for a new episode.
+Bộ công cụ thực thi cho Dot điều phối dựng V1. Không dựng tập mới, không làm V2, không thêm phase pre-render. Nhánh này không sửa các nhánh production cũ.
 
-Use a new episode ID and new source-specific sets and motion; use an existing character only if identity, rig, hair, wardrobe and source look match. No T1, old maps, old scene/camera imports or old experiments. Reuse generic techniques and verified tooling, not content. Build only visible 3D plus required support, swept volume, reflections, shadows and occlusion.
+Đọc [quy trình](OPERATIONS.md) để phân công năm private agent + Root và duyệt cảnh; [pins](pins.json) trỏ đúng nhân vật/rig/Misc gốc; [scene ledger](scene-ledger.example.json) gộp câu chuyện, lỗi, QA và checkpoint. [Release index](release-index.json) chỉ ghi phiên bản V1 đã được duyệt thật, không lấy bản thử làm mặc định.
 
-Repository stores public-safe code, docs, recipe pointers and verified release index. Keep rights-restricted frames, source footage, native assets, faces, audio, credentials and access URLs in authorized private storage, not public GitHub. Use a central writer, expected remote HEAD, non-force advance and exact readback. V1 and V2 branches remain unchanged.
+## Chạy thử đầu vào thật của công cụ
 
-Implementation and smoke testing tracked on this branch. See the final README update for the tested entry point.
+Cần Linux, Python 3.10+ với Pillow, Blender 4.3.2 đã thử và FFmpeg/ffprobe (libx264 + AAC). Dùng GitHub plugin hoặc CLI; giữ đúng hai thư mục bên dưới khi tải có chọn lọc:
+
+```sh
+git clone --filter=blob:none --sparse --branch studio/v1-production-system-20261231 \
+  https://github.com/18032010thanh-stack/jaxstory.git jax-v1-system
+cd jax-v1-system
+git sparse-checkout set production-v1-system production-assets/tools/frame-receipt
+python3 production-v1-system/smoke_test.py /tmp/jax-v1-smoke-new
+```
+
+Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đúng commit và thư mục helper; không cần hydrate 1+ GB tài sản cũ. Nếu thiếu Python Pillow/Blender/FFmpeg hoặc runner, báo đúng phần không thể chạy. Test tạo clip/khối 3D tổng hợp, không cần tài sản riêng của bạn. Thư mục output phải chưa tồn tại. Đây không phải benchmark của tập thật.
+
+## Mỗi tập: dữ liệu riêng, không đẩy lên public
+
+1. `mkdir -p private-work/scene-01/try-01`. Dùng
+   `python3 production-v1-system/v1.py source /path/to/authorized-source.mp4 private-work/scene-01/try-01/source-clock.json`.
+   ffprobe lập bảng PTS thật theo timebase; map mỗi k ở k/30 đến frame nguồn hiện hành. Ví dụ CFR 60 → 30 lấy ordinal 0,2,4…; sai lệch thời lượng do lượng tử hóa cuối tối đa dưới một frame output. Không làm optical interpolation. Cần xác minh riêng nguồn có clock lỗi/thiếu PTS.
+2. Producer tạo packed `native.blend` source-specific với active scene camera, animation đã dựng theo mapping, dọc 1080×1920/30; chọn engine cần thiết theo hình thực. Copy [spec mẫu](spec.example.json) sang `spec.json`, sửa inclusive output ordinals 0-based, Blender frame khởi đầu, engine/backend và deps. Deps là **file thật bên trong thư mục job**; thêm authoring scripts, pin/lock, source-related evidence cần phục hồi. Tool không tự chép raw source; nguồn vẫn lưu ở kho private hợp lệ. Đóng và mở lại thử cast/Misc/props cho đúng. Worker chạy autoexec off; phải bake hoặc chuẩn bị rig/data bằng quy trình được phép nếu replay cần handler ngoài. Không nạp script nhúng tùy tiện.
+3. Nếu chạy từ repo root, đặt `V=production-v1-system/v1.py`, `J=private-work/scene-01/try-01`, `B=private-backup-staging`. Dùng:
+
+   ```sh
+   python3 "$V" init "$J"
+   python3 "$V" checkpoint "$J" "$B" input-lock
+   python3 "$V" plan "$J"
+   python3 "$V" render "$J" --threads 2 --limit 16
+   python3 "$V" checkpoint "$J" "$B" chunk-001
+   python3 "$V" render "$J" --threads 2
+   python3 "$V" plan "$J" --deep
+   python3 "$V" picture "$J" private-work/review-scene-01
+   ```
+
+   Trước batch nặng, chuyển snapshot/object của `input-lock` tới kho riêng được phép, tải lại thử và chạy restore sạch. Làm tương tự định kỳ khi có chunk mới; mỗi snapshot tái dùng các object cùng hash. `checkpoint` là staging local, **không** tự upload hoặc chứng minh lưu ngoài máy. Cần giữ cả `snapshots/` và `objects/` trong kho thật. Sử dụng authorized provider; ghi riêng ID/biên nhận tải lại và digest. Lần resume:
+
+   ```sh
+   python3 "$V" restore private-downloaded-store private-work/scene-01/try-01-restored chunk-001 MANIFEST_SHA256
+   python3 "$V" render private-work/scene-01/try-01-restored --threads 2
+   ```
+
+   `MANIFEST_SHA256` lấy từ receipt đã sao lưu, không tự đọc hash từ bản tải không tin cậy rồi gọi đó là kiểm chứng. Job lock bao gồm bytes native, deps, clock, engine, backend, executable và tools. Nếu đổi input phải tạo attempt mới; không sửa lock cũ. Tool tách staging (kể cả frame viết dở) khỏi chunk committed đã decode/hash; resume chỉ giữ chunk exact, re-render các ordinal chưa commit. `plan` dùng SHA bytes đối với receipt đã decode; `--deep` kiểm lại decoded RGB. Verifier không thay QA hình.
+
+4. QA5 xem `scene-mute.mp4` tại kích thước điện thoại, root kiểm độc lập, lưu evidence đúng job và video hash; kiểm actual seam khi có cảnh kế. Sau cảnh và cả tập qua review, chuẩn bị mix đã được phép 48 kHz stereo PCM WAV đúng 1600 sample/kênh/frame. Ghép đúng thứ tự:
+
+   ```sh
+   python3 "$V" compose /path/to/authorized-mix.wav private-work/V1-output \
+     private-work/scene-01/try-01 private-work/scene-02/try-01
+   ```
+
+   `compose` yêu cầu phủ đủ source map, không lỗ/chồng; một encode hình từ raw, mux AV không encode lại hình, kiểm decoded picture SHA hai MP4, 30fps PTS và sample clock. `V1-mute.mp4` và `V1-AV.mp4` trước hết là ứng viên kỹ thuật. Chỉ đưa vào release index khi review người thật/AI độc lập trên video thực đã đúng phạm vi; không gán nghe bằng tai từ thông số. Cue sync, loudness/true peak và license cần người làm audio kiểm, tool này không tự xác minh nội dung âm thanh.
+
+## Sửa phạm vi, giữ đúng phần đạt
+
+- Frame chưa xuất hiện trong chunk committed không được đếm, kể cả Blender đã viết file thử. Hai process trên cùng job khóa bằng flock; parallel chỉ trên job độc lập hoặc phối hợp bằng người điều phối, không dùng shared lock host làm distributed lock. Một lần gọi `render` giữ một phiên Blender; `--limit` theo chi phí mất batch, `--only 120:149` dùng cho phạm vi inclusive.
+- Attempt mới mặc định không thừa hưởng bất kỳ frame hay kết quả QA nào. Nếu có evidence từ **actual loaded evaluated state** cho toàn bộ ảnh hưởng render (cast, pose, rig/Misc, camera, set/props, material/light, effects, settings, backend), khóa file digest qua spec field `"evaluated_states":"states.json"` và thêm file vào `dependencies` của cả hai attempt. Format tối thiểu: `{"method":"loaded-evaluated-render-state-v1","frame_states":{"0":"SHA256_OF_FULL_EVALUATED_STATE"}}`. Công cụ không tự suy ra equivalence cho một scene thật. Fixture chỉ fingerprint khối/camera/vật liệu đơn giản của test.
+- `carry-plan OLD NEW` báo candidate khi state hashes khớp. Producer render fresh witness của attempt mới trong mỗi khoảng sẽ giữ, QA5 và Root so RGB exact qua native/receipt và duyệt phạm vi. `carry OLD NEW EVIDENCE.json` chỉ copy những ordinal chưa render, giữ exact bytes và provenance khi identity, reviewer khác producer, range, hashes và **fresh** matching witness cùng đạt. Mẫu evidence dưới đây. Không tự cấp evidence, không carry nếu ánh sáng toàn cảnh/sim/render deps thay đổi không chứng minh được. Rerender phần còn thiếu rồi xem cả cảnh + seam; PASS cũ không chuyển sang.
+
+```json
+{
+  "old_job_sha256": "<actual old job.json SHA256>",
+  "new_job_sha256": "<actual new job.json SHA256>",
+  "producer": "agent-2",
+  "independent_qa": "agent-5",
+  "root": "coordinator",
+  "loaded_state_equivalence_reviewed": true,
+  "basis_note": "<actual locked evidence and justification for scope>",
+  "ranges": [[0, 32]],
+  "witness_ordinals": [0]
+}
+```
+
+Không chép code/biên nhận làm chứng nhận: thiếu shot, thay rig/camera, nghe chưa kiểm, kho chưa tải lại, runner chưa chạy đều ghi thật. Không tải nhạc có bản quyền từ ngoài; chỉ sử dụng âm thanh nguyên bản hoặc quyền đã xác minh.
