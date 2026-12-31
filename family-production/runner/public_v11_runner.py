@@ -39,7 +39,7 @@ def prep_bundle(stage,pub,output):
     require(pre['actual_native_sha256']==digest(job/'native.blend') and pre['full_snapshot_sha256']==digest(job/'native.json'),'preflight hash changed')
     require(native['frame_range']==[0,113] and len(native['frames'])==114,'unexpected scene scope')
     # No raw native, original asset, source still, source video, logs, or private records printed.
-    record(out/'preflight-public.json',{'context':ctx(),'native_sha256':pre['actual_native_sha256'],'snapshot_sha256':pre['full_snapshot_sha256'],'semantic_snapshot_sha256':pre['semantic_snapshot_sha256'],'semantic_donor_sha256':pre['semantic_donor_sha256'],'frames':114,'camera_count':pre['cameras'],'status':'actual native preflight, no render approval or picture'})
+    record(out/'preflight-public.json',{'context':ctx(),'native_sha256':pre['actual_native_sha256'],'snapshot_sha256':pre['full_snapshot_sha256'],'semantic_snapshot_sha256':pre['semantic_snapshot_sha256'],'semantic_donor_sha256':pre['semantic_donor_sha256'],'frames':114,'camera_count':pre['cameras'],'field_hash_disagreements':pre.get('field_hash_disagreements',{}),'fresh_independent_physics':pre.get('fresh_independent_physics',{}),'status':'actual native preflight, no render approval or picture'})
     # Restricted native checkpoint available only encrypted for Root/A5 exact inspection.
     encrypt_checkpoint(s,out/'prep-private.enc',pub,'prep-private',lambda p:p.parts[0]=='scene' or p.name=='preflight-numeric.json')
 def apply_init(stage,pub,output,url,tool):
@@ -53,7 +53,7 @@ def apply_init(stage,pub,output,url,tool):
         else:p=c/rel
         actual=body.encode('utf-8');require(crypt.digest(actual)==b['sha256'][rel],'control bytes changed');p.write_bytes(actual)
     spec=read(job/'spec.json')
-    for name in ['physical.json','root-native-proof.json','qa-native-proof.json']:
+    for name in ['physical.json','root-native-proof.json','qa-native-proof.json','fresh-true-contact.json','fresh-snapshot-audit.json']:
         if name not in spec['dependencies']:spec['dependencies'].append(name)
     spec['dependencies']=sorted(set(spec['dependencies']));record(job/'spec.json',spec)
     capacity=read(c/'capacity.json');e=ctx()
@@ -79,11 +79,20 @@ def render(stage,pub,output,url,tool):
     receipt=read(job/'runner-receipt.json')
     record(out/'witness-public-receipt.json',{'context':ctx(),'job_sha256':digest(job/'job.json'),'runner_receipt_sha256':digest(job/'runner-receipt.json'),'frame_ordinals':[45,95],'status':'actual rendered native witness data, QA pending'})
     encrypt_checkpoint(w,out/'witness-private.enc',pub,'witness-private',lambda p:p.parts[0] in {'scene','controller'})
+def failure(stage,pub,output):
+    w=Path(stage);out=Path(output);out.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if w.exists():
+        paths=[p for p in w.rglob('*') if p.is_file() and not p.is_symlink() and
+                (p.name.endswith(('.log','.private-log','.local-log')))]
+        selected={p.relative_to(w) for p in paths if p.stat().st_size<=8*1024*1024}
+        encrypt_checkpoint(w,out/'failure-private.enc',pub,'failure-private',lambda p:p in selected)
+    record(out/'failure-public.json',{'context':ctx(),'status':'failed stage; detailed diagnostic private','render_approval':False})
 def main():
     op=sys.argv[1]
     if op=='prep-bundle':prep_bundle(*sys.argv[2:])
     elif op=='init':apply_init(*sys.argv[2:])
     elif op=='render':render(*sys.argv[2:])
+    elif op=='failure':failure(*sys.argv[2:])
     else:raise ValueError('unsupported action')
 if __name__=='__main__':main()
 

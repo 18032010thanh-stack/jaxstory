@@ -46,20 +46,24 @@ jobs:
           set -euo pipefail
           test "$GITHUB_ACTIONS" = true
           python3 -m venv "$RUNNER_TEMP/jax-python"
-          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3 numpy==2.3.5
+          "$RUNNER_TEMP/jax-python/bin/python" -c 'import numpy,PIL; print("Pinned authoring deps:",numpy.__version__,PIL.__version__)'
           echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
           curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
           echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core
+          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core fonts-dejavu-extra
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf
+          test -f family-production/episodes/dibs/common/redhead/prepare_redhead.py
       - name: Reconstruct authorized native and sample all 114 actual poses (no render)
         shell: bash
         run: |
           set -euo pipefail
+          python family-production/runner/runner_preflight.py --repo "$GITHUB_WORKSPACE/canonical" --stage-parent "$RUNNER_TEMP" --builder family-production/episodes/dibs/common/redhead/prepare_redhead.py --blender blender
           python family-production/episodes/dibs/build_dibs.py --repo "$GITHUB_WORKSPACE/canonical" --stage "$RUNNER_TEMP/dibs" --blender blender
-          python family-production/episodes/dibs/verify_fresh.py --stage "$RUNNER_TEMP/dibs" --blender blender
           python family-production/runner/public_v11_runner.py prep-bundle "$RUNNER_TEMP/dibs" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output"
       - name: Upload public numerical evidence only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -117,3 +121,18 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      - name: Restricted diagnostic on failure, no raw public logs
+        if: failure()
+        shell: bash
+        run: |
+          if test -d "$RUNNER_TEMP/dibs"; then
+            python family-production/runner/public_v11_runner.py failure "$RUNNER_TEMP/dibs" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output"
+          fi
+      - name: Restricted encrypted failure receipt
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-failure-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/failure-private.enc
+          retention-days: 1
+          if-no-files-found: ignore
