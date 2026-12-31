@@ -104,49 +104,95 @@ def expressions(r,head,ids,skin,misc,preserve_first=False):
     for to in targets:link(node.outputs[0],to)
 def face(r,f,v):
     r['canonical_misc']=v;k(r,f,'["canonical_misc"]')
+def dad_original_hair_response():
+    """Episode-local lighting response, on the exact approved Pal's active carrier."""
+    ob=b.data.objects['Pal Hair | 63690008']
+    ma=ob.active_material
+    tr=ma.node_tree;out=next(n for n in tr.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output)
+    bs=out.inputs['Surface'].links[0].from_node
+    assert bs.type=='BSDF_PRINCIPLED'
+    base=bs.inputs['Base Color']; old=base.links[0].from_socket
+    img=old.node.image
+    assert img.name=='Pal Hair authorized 63690008, copper color trim' and img.packed_file
+    import hashlib
+    raw=np.empty(img.size[0]*img.size[1]*4,np.float32);img.pixels.foreach_get(raw)
+    digest=hashlib.sha256(raw.tobytes()).hexdigest()
+    assert digest=='1df0290592e72828b7d5a925510770ff2e7169eb462c3ff93ffd035ee7680c71',digest
+    x=tr.nodes.new('ShaderNodeHueSaturation');x.name='FAM01 Pal exact original pigment, lower warm diffuse response'
+    x.inputs['Hue'].default_value=.5;x.inputs['Saturation'].default_value=1
+    x.inputs['Value'].default_value=.67;x.inputs['Fac'].default_value=1
+    tr.links.new(old,x.inputs['Color']);tr.links.new(x.outputs['Color'],base)
+    bs.inputs['Specular IOR Level'].default_value=.11;bs.inputs['Roughness'].default_value=.74
+    ob['ep01_pal_original_decoded_pixel_sha256']=digest
+
 def native_weak_shape(D):
-    """Episode weak-state contour on the original native rest geometry only.
-    The original powerful body is exactly shape value zero after the same cue.
-    No skeleton, hair, face, surface material, limb length, mesh base or actor
-    scale changes. Stronger arm narrowing and slight chest narrowing remove the
-    misleading round shoulder in the weak opening silhouette.
+    """Source-required temporary silhouette on the exact original R6 actor.
+
+    Both pinned original Dad rigs have the same sculpt and no supplied weak key.
+    Derive smooth local section contour only, not a second character: all base
+    vertices, topology, UV, dimensions of the skeleton/hands, and original rig
+    transforms remain unmodified. The complete powered geometry is value zero.
     """
     b.context.view_layer.update()
     weak=[]
+    def smooth(a,b,x):
+        t=max(0.,min(1.,(x-a)/(b-a)))
+        return t*t*(3-2*t)
+    def sections(o,n):
+        basis=o.shape_key_add(name='Original exact Dad Basis',from_mix=False)
+        key=o.shape_key_add(name=n,from_mix=False)
+        W=o.matrix_world.copy();inv=W.inverted()
+        return basis,key,W,inv
     for side in ('Left','Right'):
+        sign=1 if side=='Right' else -1
         o=b.data.objects[side+' Arm | sculpt']; bone=D.pose.bones[side+' Arm']
-        key=o.shape_key_add(name='Canonical muscular basis',from_mix=False)
-        state=o.shape_key_add(name='Weak contour before banana',from_mix=False)
-        W=o.matrix_world.copy(); inv=W.inverted()
-        p0=D.matrix_world@bone.head; p1=D.matrix_world@bone.tail
-        d=p1-p0; ll=d.length
-        uv=d.normalized()
-        for i,v in enumerate(key.data):
-            q=W@v.co
-            axial=(q-p0).dot(uv)
-            center=p0+uv*axial
-            u=max(0,min(1,axial/ll))
-            # Smoothest taper along original limb axis. The rigid wrist hinge,
-            # distal attachment and full-strength geometry remain intact.
-            f=.58+.36*u**2+.08*max(0,-axial/.48)
-            q=center+(q-center)*min(.97,f)
+        basis,state,W,inv=sections(o,'Story weak arm (original wrist and socket)')
+        p0=D.matrix_world@bone.head;p1=D.matrix_world@bone.tail
+        d=p1-p0;ll=d.length;axis=d.normalized()
+        for i,v in enumerate(basis.data):
+            q=W@v.co; axial=(q-p0).dot(axis); u=axial/ll
+            # Smooth cylindrical upper arm around the native bone. Bias the
+            # surface inward at the shoulder seam only, preserve the wrist join.
+            f=.40+.56*smooth(.53,1.0,u)
+            f+=.05*(1-smooth(-.20,.18,u))
+            center=p0+axis*axial
+            inward=.34*(1-smooth(.07,.59,u))
+            q=center+(q-center)*min(.978,f)+V((-sign*inward,0,0))
             state.data[i].co=inv@q
-        state.value=1
-        weak.append(state)
+        state.value=1;weak.append(state)
+        o=b.data.objects[side+' Leg | sculpt'];bone=D.pose.bones[side+' Leg']
+        basis,state,W,inv=sections(o,'Story weak trouser volume (original shoes and hips)')
+        p0=D.matrix_world@bone.head;p1=D.matrix_world@bone.tail
+        axis=(p1-p0).normalized();ll=(p1-p0).length
+        for i,v in enumerate(basis.data):
+            q=W@v.co; axial=(q-p0).dot(axis); u=axial/ll
+            center=p0+axis*axial
+            # Feet and support geometry retained at the exact original value.
+            f=.66+.34*smooth(.61,.94,u)+.08*(1-smooth(-.21,.16,u))
+            state.data[i].co=inv@(center+(q-center)*min(1.,f))
+        state.value=1;weak.append(state)
     o=b.data.objects['Torso | sculpt']
-    key=o.shape_key_add(name='Canonical broad torso basis',from_mix=False)
-    state=o.shape_key_add(name='Weak upper-body contour before banana',from_mix=False)
-    W=o.matrix_world.copy();inv=W.inverted()
-    zmin=min((W@q.co).z for q in key.data); zmax=max((W@q.co).z for q in key.data)
-    center=D.matrix_world@V((0,0,0))
-    for i,v in enumerate(key.data):
-        q=W@v.co; f=(q.z-zmin)/(zmax-zmin)
-        upper=math.sin(math.pi*max(0,min(1,f)))**.75
-        q.x=center.x+(q.x-center.x)*(1-.24*upper)
-        q.y=center.y+(q.y-center.y)*(1-.20*upper)
+    basis,state,W,inv=sections(o,'Story weak torso (smooth ribcage and exact neck seam)')
+    base=[W@q.co for q in basis.data];lo=min(q.z for q in base);high=max(q.z for q in base)
+    anchor=D.matrix_world@V((0,0,0))
+    def lerpkeys(x,knots):
+        for (l,u),(r,v) in zip(knots,knots[1:]):
+            if x<=r:return u+(v-u)*smooth(l,r,x)
+        return knots[-1][1]
+    for i,q in enumerate(base):
+        u=(q.z-lo)/(high-lo)
+        xx=q.x-anchor.x; yy=q.y-anchor.y
+        # A source-observed smooth skinny cloth silhouette replaces visible
+        # relief while weak. Harmonic ellipse leaves a small residual from the
+        # original surface; hip/neck seams interpolate back toward their base.
+        angle=math.atan2(yy*.95,xx*.61)
+        target_w=lerpkeys(u,[(0,.37),(.13,.89),(.43,1.04),(.68,1.21),(.84,1.29),(.94,.93),(1,.62)])
+        target_d=lerpkeys(u,[(0,.30),(.14,.48),(.45,.50),(.70,.60),(.84,.57),(.96,.54),(1,.45)])
+        strength=.82*smooth(.02,.15,u)*(1-smooth(.88,.98,u))
+        q.x=anchor.x+xx*(1-strength)+target_w*math.cos(angle)*strength
+        q.y=anchor.y+yy*(1-strength)+target_d*math.sin(angle)*strength
         state.data[i].co=inv@q
-    state.value=1
-    weak.append(state)
+    state.value=1;weak.append(state)
     return weak
 
 def exact_palm_target(r,side,target,local_palm):

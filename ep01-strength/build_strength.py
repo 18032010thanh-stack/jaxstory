@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from strength_core import *
 from strength_sets import kitchen,bath,living,park,placard,truck
-from strength_cast import Dad,support,expressions,face,native_weak_shape,exact_palm_target
+from strength_cast import Dad,support,expressions,face,native_weak_shape,exact_palm_target,dad_original_hair_response
 p=argparse.ArgumentParser()
 p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
 p.add_argument('--stage',choices=['V1.1'],default='V1.1')
@@ -43,6 +43,7 @@ D=Dad(arg.dad);R=b.data.objects['Redhead']
 Dhead=b.data.objects['R6 | Head']
 assert 'Dad Misc 5' in {n.image.name for n in Dhead.active_material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image}, 'expected owner-approved Dad active neutral, not provisional Tank'
 assert b.data.objects.get('Dad | charcoal stringer') is None, 'no provisional overlay on owner-approved Dad'
+dad_original_hair_response()
 assert R.get('family_role')=='OLDER_BROTHER_MAIN'
 assert R['family_identity_upstream_sha256']=='e746369df2286098d4d48a17bb28948dd803257b1d404d13b0479870e87d8bdb'
 B2,bhead=support(R,'Brother_Shield',('201e26','edca91','222029'),'f3d39a','17151c',.82,'slick')
@@ -111,7 +112,20 @@ pins={
  'soccer':'c22a18f072d7b864badc88d55cc7a57f35b197cc1d9ce85348fc3239133acb1e',
 }
 for n,f0 in models.items():assert hashlib.sha256(f0.read_bytes()).hexdigest()==pins[n]
-brush=import_model(models['toothbrush'],'Single real blue toothbrush',None,.87)
+brush=import_model(models['toothbrush'],'Single real blue toothbrush',None,1.46)
+# Keep the exact purchased-free mesh, UV, bristles, normal and roughness carrier.
+# Give the allowed CC0 handle the explicit cobalt family brush color in the source.
+brushmesh=next(o for o in brush.children_recursive if o.type=='MESH')
+bmat=brushmesh.active_material.node_tree
+bout=next(n for n in bmat.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output)
+bp=bout.inputs['Surface'].links[0].from_node;col=bp.inputs['Base Color']
+original=col.links[0].from_socket;coord=bmat.nodes.new('ShaderNodeTexCoord');coord.object=brush
+sep=bmat.nodes.new('ShaderNodeSeparateXYZ');trim=bmat.nodes.new('ShaderNodeMapRange')
+trim.clamp=True;trim.inputs['From Min'].default_value=.36;trim.inputs['From Max'].default_value=.46
+trim.inputs['To Min'].default_value=.95;trim.inputs['To Max'].default_value=0
+tint=bmat.nodes.new('ShaderNodeMixRGB');tint.name='Cobalt handle only; licensed original brush head'
+tint.inputs[2].default_value=(*color('1255d9'),1)
+for o,i in [(coord.outputs['Object'],sep.inputs[0]),(sep.outputs['X'],trim.inputs['Value']),(trim.outputs[0],tint.inputs[0]),(original,tint.inputs[1]),(tint.outputs[0],col)]:bmat.links.new(o,i)
 ball=import_model(models['soccer'],'Single real white-black soccer ball',None,1.38)
 bn=import_model(models['banana'],'Food-story hero held banana',None,1.37,'edc743')
 TR=truck(P,models['banana'])
@@ -194,8 +208,8 @@ def shot(sec,n,g,xyz,to,lens,end=None):
 shot(0,'01A Fridge pull, low profile',K,(.86,-15.66,7.30),(-2.92,-.68,4.27),24.,
      (1.20,(1.12,-15.20,7.15),(-3.02,-.62,4.18)))
 shot(1.235,'01B Gravity payoff',K,(.20,-13.85,6.78),(-2.95,-.70,3.58),27.)
-shot(1.66,'01C Tiny effort, bath on axis',BT,(1.5,-14.85,7.55),(-.38,-.12,4.34),25.2,
-     (2.6,(1.82,-14.30,7.43),(-.20,-.18,4.30)))
+shot(1.66,'01C Tiny effort, bath on axis',BT,(2.75,-14.12,7.72),(.08,-.06,4.43),25.2,
+     (2.6,(2.78,-13.95,7.52),(.16,-.13,4.39)))
 shot(2.63,'01D Last straw oversized placard',L,(.50,-13.8,7.4),(0,.1,4.6),28)
 shot(3.95,'01E Fridge open, Jax realizes',K,(-12.80,-4.76,6.52),(-2.65,-1.62,3.59),26.5)
 fade_at(D,1,False)
@@ -217,14 +231,14 @@ setq(FD,1,uq(0,0,0));setq(FD,frame(3.9),uq(0,0,0));setq(FD,frame(3.95),uq(0,0,-7
 # Toothbrush starts supported on the rim before the grab; the hand walks it back down.
 fade_at(brush,frame(1.66),False);fade_at(brush,frame(2.63),True)
 for s0,lean,arm,hh in [(1.66,-4,-18,8),(1.82,-11,-24,12),(2.01,-10,-27,14),(2.31,-10,-27,14),(2.53,-1,-30,10),(2.60,-2,-21,12)]:
-    d(frame(s0),BT,(-2.0,-.43),90,lean,left=-10,right=arm,legs=(4,-6),head=(hh,0,-5),ex=135)
-    if s0<1.80:loc=relative(BT,(1.05,.7,3.58))
-    else:loc=hand(D,'Right')+V((.27,.01,0.06))
-    target(brush,frame(s0),loc,(0,-7 if s0>2.29 else -1,4))
+    d(frame(s0),BT,(-.95,-.43),90,lean,left=-10,right=arm,legs=(4,-6),head=(hh,0,-5),ex=135)
+    if s0<1.80:loc=relative(BT,(.33,.56,3.61))
+    else:loc=hand(D,'Right')+V((.38,0,.06))
+    target(brush,frame(s0),loc,(0,-7 if s0>2.29 else -1,-11))
 fade_at(sgn,frame(2.63),False);fade_at(sgn,frame(3.94),True)
-for s0,y,lean,la,ra,dl,dr,state in [(2.63,.0,0,-42,-42,0,0,18),(2.86,.0,0,-44,-40,0,0,18),(3.08,.0,-2,-53,-34,0,-5,18),(3.21,.15,-10,-65,-90,-12,20,102),(3.39,.2,-54,-129,-92,-14,-26,102),(3.66,1.18,-83,-124,-98,-22,-30,31),(3.91,1.2,-85,-123,-100,-22,-28,31)]:
-    d(frame(s0),L,(0,y),0,lean,left=la,right=ra,legs=(dl,dr),head=(9,0,-2),ex=state,ground=.067)
-    h=hand(D,'Left');target(sgn,frame(s0),h,(3,4 if s0<3.21 else 41,180))
+for s0,y,lean,la,ra,dl,dr,state in [(2.63,.0,2,-57,-48,0,0,18),(2.86,.0,4,-62,-47,0,0,18),(3.08,.0,0,-70,-44,0,-5,18),(3.21,.15,-10,-65,-90,-12,20,102),(3.39,.2,-54,-129,-92,-14,-26,102),(3.66,1.18,-83,-124,-98,-22,-30,31),(3.91,1.2,-85,-123,-100,-22,-28,31)]:
+    d(frame(s0),L,(0,y),0,lean,left=la,right=ra,lroll=21 if s0<3.21 else 0,rroll=-14 if s0<3.21 else 0,legs=(dl,dr),head=(1 if s0<3.21 else 9,0,-2),ex=state,ground=.067)
+    h=hand(D,'Left');target(sgn,frame(s0),h,(3,4 if s0<3.21 else (22 if s0<3.39 else 41),180))
 fade_at(D,frame(3.94),True)
 fade_at(R,frame(3.95),False)
 for s0,ra,fl,h,e in [(3.95,-13,0,24,135),(4.08,-57,7,31,135),(4.23,-111,14,-22,135),(4.46,-126,28,-12,135),(4.76,-123,28,-6,135),(4.9,-125,25,-6,135)]:
@@ -533,7 +547,9 @@ if arg.act in ('full','s01-home'):
     # Only the rest/approach frames are corrected; actual grasp travel is unchanged.
     binfo=[]
     for fi in range(frame(1.66),frame(1.82)):
-        S.frame_set(fi); dep=b.context.evaluated_depsgraph_get()
+        S.frame_set(fi)
+        brush.location=relative(BT,(.33,.56,3.605))
+        b.context.view_layer.update();dep=b.context.evaluated_depsgraph_get()
         need=0
         for ob in (z for z in brush.children_recursive if z.type=='MESH'):
             ev=ob.evaluated_get(dep);me=ev.to_mesh()
@@ -583,16 +599,72 @@ for i in range(frame(1.233),frame(1.44)+1):
         for n0 in ('Right Arm','Right Hand'):k(D.pose.bones[n0],i,'rotation_quaternion')
     post_release.append([i,solved,round(float(hand(D,'Right').x),6)])
 S['actual_right_palm_free_release_arc']=json.dumps(post_release)
+# The opening chart is physically lifted above the worried face; we raise
+# only the native left wrist through the actor's reachable annulus and taper
+# back into the existing backward-fall pose before the source fall witness.
+sign_weak_load=[]; raw_sign_palm=[]
+for fi in range(frame(2.63),frame(3.28)+1):
+    S.frame_set(fi);b.context.view_layer.update()
+    arm=D.pose.bones['Left Arm'];wrist=D.pose.bones['Left Hand']
+    raw_sign_palm.append((fi,hand(D,'Left'),arm.rotation_quaternion.copy(),wrist.rotation_quaternion.copy()))
+for fi,pose,armq,wristq in raw_sign_palm:
+    S.frame_set(fi)
+    ti=(fi-1)/30
+    w=1-min(1,max(0,(ti-3.095)/.185));w=w*w*(3-2*w)
+    arm=D.pose.bones['Left Arm'];wrist=D.pose.bones['Left Hand']
+    arm.rotation_quaternion=armq;wrist.rotation_quaternion=wristq
+    b.context.view_layer.update()
+    wanted=V((L.location.x-1.39,L.location.y-3.25,6.55))
+    move=pose.lerp(wanted,w)
+    # Keep the leading board corner inside the view during the 4-frame wobble.
+    cen=(ti-3.106)/.19
+    if 0<cen<1: move.x+=.51*math.sin(math.pi*cen)**2
+    shoulder=(D.matrix_world@arm.matrix).translation;wr=(D.matrix_world@wrist.matrix).translation
+    p=(wr-shoulder).length;q=(hand(D,'Left')-wr).length
+    direction=move-shoulder
+    allowed=min(p+q-.04,max(abs(p-q)+.04,direction.length))
+    if w>0.00001:
+        move=shoulder+direction.normalized()*allowed
+        yes=exact_palm_target(D,'Left',move,(.261,.270,-.027))
+    else:yes=True
+    if yes:
+        k(arm,fi,'rotation_quaternion');k(wrist,fi,'rotation_quaternion')
+    sign_weak_load.append([fi,yes,list(hand(D,'Left'))])
+assert all(x[1] for x in sign_weak_load),sign_weak_load
+S['actual_weak_sign_high_owned_palm']=json.dumps(sign_weak_load)
 for holder,t0,t1 in [(D,2.633,3.91),(D,5,7.50),(D,7.54,9.90),(D,14.02,20.32),(SIS,20.34,24.53),(SIS,29.30,32.49)]:
     for fi in range(frame(t0),frame(t1)+1):
         S.frame_set(fi)
         pos(sgn,fi,hand(holder,'Left'))
-for t0,t1 in [(1.82,2.6),(17.25,20.31)]:
-    for fi in range(frame(t0),frame(t1)+1):
-        S.frame_set(fi)
-        h=hand(D,'Right')
-        dp=V((.27,.01,.06)) if t1<3 else V((-.02,-.30,.03))
-        pos(brush,fi,h+dp)
+# Map the actual authored brush-handle cross-section into the physical palm.
+# One smooth constrained motion starts from the real rim, strains, then sets
+# the brush down. Targets are fixed authored reach on the actual ceramic lip.
+bath_brush_contacts=[]
+if arg.act in ('full','s01-home'):
+    authored=[(1.66,(-.46,.61,4.11)),(1.75,(-.31,.65,3.96)),(1.80,(-.15,.66,3.80)),
+              (1.82,(-.10,.66,3.74)),(1.95,(-.01,.62,3.96)),(2.11,(.04,.57,4.17)),
+              (2.31,(.04,.57,4.19)),(2.47,(.01,.60,3.98)),(2.60,(-.10,.65,3.68))]
+    def authored_bath_pose(i):
+        ts=(i-1)/30
+        for (a,x),(b,y) in zip(authored,authored[1:]):
+            if ts<=b:
+                o=min(1,max(0,(ts-a)/(b-a)));o=o*o*(3-2*o)
+                return V(x).lerp(V(y),o)
+        return V(authored[-1][-1])
+    for fi in range(frame(1.66),frame(2.6)+1):
+        S.frame_set(fi);b.context.view_layer.update()
+        aim0=relative(BT,authored_bath_pose(fi))
+        solved=exact_palm_target(D,'Right',aim0,(-.261,.270,-.027))
+        if solved:
+            for n0 in ('Right Arm','Right Hand'):k(D.pose.bones[n0],fi,'rotation_quaternion')
+        h=hand(D,'Right');rot=brush.rotation_quaternion.copy()
+        grip=V((-.243,.030,-.017))*(1.46/.87)
+        if fi>=frame(1.82):pos(brush,fi,h-rot@grip)
+        bath_brush_contacts.append([fi,solved,list(h)])
+    assert all(r0[1] for r0 in bath_brush_contacts),bath_brush_contacts
+S['actual_bath_brush_contact_path']=json.dumps(bath_brush_contacts)
+for fi in range(frame(17.25),frame(20.31)+1):
+    S.frame_set(fi);h=hand(D,'Right');pos(brush,fi,h+V((-.02,-.30,.03)))
 S['fridge_palm_exact_verified_frames']=fridge_hit
 S['fridge_palm_unreachable_frames_pending']=fridge_unreachable
 setlines(S.objects)

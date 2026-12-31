@@ -104,10 +104,10 @@ for n in ('DAD | R6','Redhead','Brother_Shield','Baby_Sister','Karen_Blue'):
 ow('inventory.json',{'schema':1,'actors':out,'art':art,'prop_anchors':shape_anchors,'cameras':cameras,'support_probes':probe})
 spec={
  'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep01-strength','scene':scene_id,
- 'attempt':'r11-bounded-proof','backend':'github-actions-ubuntu-cycles-cpu','source_clock':'source-clock.json',
+ 'attempt':'r12-bounded-proof','backend':'github-actions-ubuntu-cycles-cpu','source_clock':'source-clock.json',
  'native_blend':Path(b.data.filepath).name,'style_contract':'contract.json','inventory':'inventory.json',
  'native_evidence':'native.json','donor_snapshot':'donor.json','story_lock':'source-story.json','asset_ledger':'assets.json',
- 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json','source-cues-native-review.json','fridge-focused-native-physical.json','live-misc-surface-proof.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
+ 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json','source-cues-native-review.json','fridge-focused-native-physical.json','live-misc-surface-proof.json','native-story-prop-proof.json','weak_section_closure.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
  'output_ordinals':act['output_ordinals'],'blender_first_frame':1+act['output_ordinals'][0],
  'resolution':[1080,1920],'engine':'CYCLES','execution_policy':'github_actions_only','cinematic_plan':'cinematic.json'
 }

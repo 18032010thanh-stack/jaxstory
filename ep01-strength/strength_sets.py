@@ -68,6 +68,9 @@ def kitchen():
     return K, f, dr, h
 def bath():
     G=room('Upstairs mint bathroom',(90,0),'a9d9bf',('eeeee4','d9e2db'))
+    # Balance authentic warm Dad skin/cloth under a neutral key, not a new texture.
+    b.data.lights['Upstairs mint bathroom key'].energy=2900
+    b.data.lights['Upstairs mint bathroom fill'].energy=1100
     for x in range(-12,13,2):
         for y in range(-10,13,2):
             if (x+y)//2%2==0:B('Bathroom porcelain check',(x,y,.012),(1.97,1.97,.021),'dce6df',G,.015)
@@ -87,6 +90,8 @@ def bath():
     return G
 def living():
     G=room('Family mint living room',(180,0),'b4d7bc',('ae6e46','a56742'))
+    b.data.lights['Family mint living room key'].energy=2900
+    b.data.lights['Family mint living room fill'].energy=1100
     window(G,'Living quartered airy window',-4.3,7.3,7,4.0)
     B('Living television oak credenza',(6,9.8,1.18),(7,2.4,2.35),'7e4f37',G)
     B('Living screen black edge',(6,9.85,3.85),(6.45,.28,3.74),'252932',G)
@@ -168,10 +173,10 @@ def park(art=1):
     return G,pond
 def placard():
     R=E('One physical reversible family placard')
-    B('Pine sign handle',(0,0,1.05),(.19,.22,2.42),'a97449',R,.06)
-    B('Two-sided ivory sign plate',(0,0,2.44),(3.95,.17,1.5),'f4f3ea',R)
-    text('Visible BACK OFF','BACK OFF!', (0,-.11,2.44),.59,'b5383e',R)
-    text('Reverse help','HELP!', (0,.11,2.44),.65,'b5383e',R,rot=(pi/2,0,pi))
+    B('Pine sign handle',(0,0,1.49),(.20,.22,3.29),'8c5528',R,.06)
+    B('Two-sided ivory sign plate',(0,0,3.33),(4.64,.17,1.68),'a4d1db',R)
+    text('Visible BACK OFF','BACK OFF!', (0,-.11,3.33),.73,'a6222b',R)
+    text('Reverse help','HELP!', (0,.11,3.33),.94,'9e1c26',R,rot=(pi/2,0,pi))
     return R
 def truck(g,banana_filepath):
     T=E('Banana vendor truck',(0,0,0),g)
