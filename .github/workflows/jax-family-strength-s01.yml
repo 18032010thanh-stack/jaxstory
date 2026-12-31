@@ -1,0 +1,162 @@
+# Root activated verified exact-cache isolated A1 provider, gated same-job witnesses.
+name: Jax Family EP01 S01 verified-cache bounded V1.1 approval
+on:
+  push:
+    branches: [jax-family-ep01-strength-20261231]
+    paths: ['.github/workflows/jax-family-strength-s01.yml']
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [numeric-only, bounded-witness]
+        default: numeric-only
+        required: true
+        description: Proof first by default; bounded witness additionally waits for live Root/A5 approval.
+      reader:
+        type: choice
+        options: [verified-cache, stock]
+        default: verified-cache
+        required: true
+        description: Exact approved A1 cache by default; pinned stock is an explicit fallback.
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep01-strength-native
+  cancel-in-progress: false
+jobs:
+  ep01-strength-native:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ep01-strength
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Install approved Blender runtime with official checksum
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 -o blender.sha256
+          curl --fail --location --retry 3 "https://download.blender.org/release/Blender4.3/$file" -o "$file"
+          grep "$file$" blender.sha256 | sha256sum -c -
+          tar xf "$file"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Pin the exact proven A1 reader or checked stock fallback, no render
+        run: |
+          set -euo pipefail
+          ep=ep01-strength
+          /usr/bin/python3 "$ep/workflow-draft/choose_native_reader.py" "${{ inputs.reader || 'verified-cache' }}" production-v1-system/style_collect.py "$ep/proposed/style_collect_stock_reference.py" "$ep/proposed/verified-a1-runtime.json" "$RUNNER_TEMP/ep01-native-reader-choice.json"
+      - name: Hydrate exact canonical actors and authored scope, no render
+        run: |
+          set -euo pipefail
+          ep=ep01-strength
+          out="$RUNNER_TEMP/ep01-native"
+          /usr/bin/python3 "$ep/prepare_strength.py" "$out" --blender blender --scene s01-home
+          J="$out/native"
+          cp batch/language-policy-approval.json "$J/owner-language-approval.json"
+          cp "$ep/dialogue-vi.srt" "$J/dialogue-vi.srt"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/make_stage_inputs.py" -- "$J" s01-home
+          blender -b "$J/cast-neutral.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/collect_donor.py" -- "$J"
+      - name: Complete scene preflight and exact neutral donor, no pixels
+        run: |
+          set -euo pipefail
+          ep=ep01-strength
+          J="$RUNNER_TEMP/ep01-native/native"
+          V=production-v1-system/v1.py
+          (
+            mv "$J/spec.json" "$J/pre-neutral-actual-spec.json"
+            trap 'mv -f -- "$J/pre-neutral-actual-spec.json" "$J/spec.json"' EXIT
+            cp "$J/neutral-collection-spec.json" "$J/spec.json"
+            /usr/bin/python3 "$V" style-collect "$J" "$J/donor.json" --threads 2
+          )
+          /usr/bin/python3 "$V" style-collect "$J" "$J/native.json" --threads 3
+          /usr/bin/python3 "$ep/stage_metadata.py" "$J"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/trace_native_visibility.py" -- "$J/native.json" "$J/actual-candidate-visibility.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/face_and_prop_bounds.py" -- "$J/actual-face-and-prop-bounds.json"
+          /usr/bin/python3 "$ep/workflow-draft/safe_native_summary.py" "$J" "$RUNNER_TEMP/ep01-safe-numeric"
+          cp "$RUNNER_TEMP/ep01-native-reader-choice.json" "$RUNNER_TEMP/ep01-safe-numeric/actual-native-reader-choice.json"
+          /usr/bin/python3 "$ep/workflow-draft/physical_review_draft.py" "$RUNNER_TEMP/ep01-safe-numeric" "$RUNNER_TEMP/ep01-safe-numeric/physical-review-draft.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-r10-provider-native-numeric-only
+          path: ${{ runner.temp }}/ep01-safe-numeric/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Independent native approval and official job lock
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        run: |
+          set -euo pipefail
+          ep=ep01-strength
+          J="$RUNNER_TEMP/ep01-native/native"
+          P="$RUNNER_TEMP/ep01-provider"
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$ep/workflow-draft/provider_gate.py" await-review "$J" "$P" --timeout 840
+          /usr/bin/python3 "$V" init "$J"
+          /usr/bin/python3 "$V" checkpoint "$J" "$P/private-store" ep01-s01-v11
+          mkdir -p "$P/outbound-only"
+          cert="$P/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
+          printf '%s  %s\n' '4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a' "$cert" | sha256sum --check --status
+          tar -C "$P" -cf - private-store | zstd -q -2 -T2 | openssl cms -encrypt -binary -stream -aes-256-gcm -outform DER -out "$P/outbound-only/checkpoint.tar.zst.cms" "$cert"
+          sha256sum "$P/outbound-only/checkpoint.tar.zst.cms" | cut -d' ' -f1 > "$P/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        id: checkpoint
+        with:
+          name: ep01-s01-exact-native-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep01-provider/outbound-only/checkpoint.tar.zst.cms
+            ${{ runner.temp }}/ep01-provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        with:
+          name: ep01-s01-exact-native-checkpoint-ciphertext-only
+          path: ${{ runner.temp }}/ep01-ciphertext-readback
+      - name: Actual two selected V1.1 witness frames with provider binding
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        run: |
+          set -euo pipefail
+          ep=ep01-strength
+          J="$RUNNER_TEMP/ep01-native/native"
+          P="$RUNNER_TEMP/ep01-provider"
+          V=production-v1-system/v1.py
+          persisted="$RUNNER_TEMP/ep01-ciphertext-readback/checkpoint.tar.zst.cms"
+          test -n "${{ steps.checkpoint.outputs.artifact-id }}"
+          test "$(sha256sum "$persisted" | cut -d' ' -f1)" = "$(cat "$P/outbound-only/checkpoint.sha256")"
+          cmp "$persisted" "$P/outbound-only/checkpoint.tar.zst.cms"
+          /usr/bin/python3 "$V" runner-partition "$J" "$P/capacity.json" "$P/plan.json" --workers 1 --only 13:13 --only 125:125
+          /usr/bin/python3 "$ep/workflow-draft/provider_gate.py" bind "$J" "$P"
+          /usr/bin/python3 "$V" render "$J" --threads 4 --runner-plan "$P/plan.json" --shard shard-01 --runner-proof "$P/runner-proof.json"
+          /usr/bin/python3 "$ep/workflow-draft/safe_witness_export.py" "$J" "$P" "$RUNNER_TEMP/ep01-safe-witness"
+          /usr/bin/python3 "$V" checkpoint "$J" "$P/private-store" ep01-s01-v11-witness
+          tar -C "$P" -cf - private-store | zstd -q -2 -T2 | openssl cms -encrypt -binary -stream -aes-256-gcm -outform DER -out "$P/outbound-only/witness-checkpoint.tar.zst.cms" "$P/checkpoint-recipient.pem"
+          sha256sum "$P/outbound-only/witness-checkpoint.tar.zst.cms" | cut -d' ' -f1 > "$P/outbound-only/witness-checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        with:
+          name: ep01-s01-render-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep01-provider/outbound-only/witness-checkpoint.tar.zst.cms
+            ${{ runner.temp }}/ep01-provider/outbound-only/witness-checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        with:
+          name: ep01-r10-actual-github-two-witnesses-and-receipts
+          path: ${{ runner.temp }}/ep01-safe-witness/
+          if-no-files-found: error
+          retention-days: 3
