@@ -77,7 +77,7 @@ def compose(s,c,n,f,k,i):
  if n==20 and k>=13:
   t=ease(1427,1463);slide=.23*t;magnify=.036*t
  if not (slide or height or roll or magnify):return
- q=c.matrix_world.to_quaternion();E=c.matrix_world.translation
+ q=c.matrix_world.to_quaternion();E=c.matrix_world.translation.copy()
  d=q@V((0,0,-1));move=q@V((slide,0,height))
  if move.length>.0001:
   hit=s.ray_cast(b.context.evaluated_depsgraph_get(),E,move.normalized(),distance=move.length+.035)
@@ -86,3 +86,6 @@ def compose(s,c,n,f,k,i):
  ori=d.rotation_difference((focus*d-move).normalized())@q@Q((0,0,1),math.radians(roll))
  c.matrix_world=ori.to_matrix().to_4x4();c.location=E+move;c.data.lens*=1+magnify
  b.context.view_layer.update()
+ # Blender mathutils returns a live view. A camera update must not move the saved pivot.
+ assert (c.matrix_world.translation-E-move).length<.0002, (n,i,tuple(E),tuple(move),tuple(c.location))
+ assert (c.matrix_world.translation-E).length<.7 and c.matrix_world.translation.length>.0001, (n,i,tuple(c.location))

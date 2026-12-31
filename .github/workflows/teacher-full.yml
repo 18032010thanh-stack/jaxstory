@@ -14,11 +14,30 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
   CI_STAGE: production-v2/source/teacher-v2
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - id: plan
+        run: |
+          python3 - <<'PYCODE'
+          import os,json
+          from pathlib import Path
+          ids=json.loads((Path(os.environ['CI_STAGE'])/'camera/RENDER').read_text().splitlines()[0])
+          assert isinstance(ids,list) and ids and all(type(n)==int and 1<=n<=11 for n in ids) and len(set(ids))==len(ids)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('ids='+json.dumps(ids),file=f)
+          PYCODE
   scene:
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
-        scene: [4, 10, 11, 3, 7, 2, 9, 6]
+        scene: ${{ fromJSON(needs.plan.outputs.ids) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

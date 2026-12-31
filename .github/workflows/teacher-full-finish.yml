@@ -1,0 +1,106 @@
+name: TEACHER • full V2 color, verify and sync
+on:
+  push:
+    branches: [studio/teacher-v2-full-camera]
+    paths: ['production-v2/source/teacher-v2/camera/ASSEMBLE']
+permissions:
+  contents: read
+  actions: read
+env:
+  CI_STAGE: production-v2/source/teacher-v2
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  finish:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [master,compare,mute]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-v2/source/teacher-v2/camera
+            teacher-comparison
+      - name: Prepare video tools and read pinned render IDs
+        id: source
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y -qq ffmpeg fonts-dejavu-core >/tmp/install.log
+          pip install -q numpy opencv-python-headless pillow
+          grep -E '^(approved|native)=[0-9]+$' "$CI_STAGE/camera/ASSEMBLE" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.approved }}
+          pattern: scene-*
+          merge-multiple: true
+          path: scenes
+      - uses: actions/download-artifact@v4
+        if: steps.source.outputs.approved != steps.source.outputs.native
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.native }}
+          pattern: scene-*
+          merge-multiple: true
+          path: scenes
+      - name: Grade, assemble and decode all 1480 pictures
+        run: python "$CI_STAGE/camera/master.py" "${{ matrix.kind }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-${{ matrix.kind }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: matrix.kind == 'master'
+        with:
+          name: light-report
+          path: |
+            delivery/*.jpg
+            delivery/master.json
+  sync:
+    needs: finish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            production-v2/delivery/teacher-camera
+            production-v2/source/teacher-v2/camera
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verified-*
+          merge-multiple: true
+          path: production-v2/delivery/teacher-camera
+      - name: Check file digests and store complete V2 on the review branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'studio/teacher-v2-full-camera'
+          cd production-v2/delivery/teacher-camera
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          for key in ('master','compare','mute'):
+              m=json.loads(Path(key+'.json').read_text())
+              p=Path(m['file'])
+              assert p.stat().st_size==m['bytes']<100*1024**2
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
+              assert m['frames']==1480 and len(m['scenes'])==11
+          PY
+          cp ../../source/teacher-v2/camera/NOTES-VI.md README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f --sparse -- *.mp4 *.jpg *.json README.md
+          git diff --cached --quiet && exit 0
+          git commit -m 'TEACHER • 11 scenes, original cast, approved camera moves and daylight correction [skip ci]'
+          git push origin HEAD:"refs/heads/$GITHUB_REF_NAME"
