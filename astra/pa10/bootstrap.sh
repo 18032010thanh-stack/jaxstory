@@ -23,3 +23,6 @@ unzip -qo panel.zip -d panel
 src="$base/pinned/production-assets/source"
 python3 "$src/teacher/scripts/restore_transport.py" --group cast --output "$work" > restore.log
 /usr/bin/python3 "$base/astra/pa10/fabric.py"
+for scene in scene02 scene03 scene08 scene10; do
+  python3 "$src/teacher-$scene/scripts/restore_transport.py" --group "$scene" --output "$work" >> restore.log
+done

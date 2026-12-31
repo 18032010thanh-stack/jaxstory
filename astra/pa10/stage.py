@@ -148,39 +148,85 @@ def interior():
         link(shader.outputs[0],out.inputs['Surface'])
 
 order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead Davis Principal'.split()
-S=cast
-for obj in list(S.objects):obj.hide_render=True
-C=b.data.objects.new('Portrait',b.data.cameras.new('Portrait'))
-S.collection.objects.link(C)
-S.camera=C
-C.data.type='ORTHO'
-C.data.dof.use_dof=False
-r=S.render
-r.engine='CYCLES'
-S.cycles.samples=5
-S.cycles.use_denoising=False
-r.resolution_x=640
-r.resolution_y=880
-r.resolution_percentage=100
-r.pixel_aspect_x=r.pixel_aspect_y=1
-r.film_transparent=True
-r.use_border=False
-r.image_settings.file_format='PNG'
-r.image_settings.color_mode='RGBA'
-r.image_settings.color_depth='8'
-r.use_stamp=False
-items={}
-for role,entry in audit.items():
-    root=next(o for o in b.data.objects if o.get('cast_id')==entry['id'])
-    objs=[root,*root.children_recursive]
-    for o in objs:
-        if o.name not in S.objects:S.collection.objects.link(o)
-        o.hide_render=True
-    root.location=(0,0,0)
-    root.rotation_mode='XYZ'
-    root.rotation_euler=(0,0,0)
-    changes=[]
-    if role in order:
+def recast():
+    roots=[next(o for o in S.objects if o.get('cast_id')==audit[r]['id']) for r in ('Lead','Redhead')]
+    def swap(a,z,attr):
+        x=getattr(a,attr).copy()
+        y=getattr(z,attr).copy()
+        setattr(a,attr,y)
+        setattr(z,attr,x)
+    swap(*roots,'matrix_world')
+    def part(role,k):return b.data.objects[role+' | '+k]
+    for k in ['Head','Torso','Left Arm','Right Arm','Left Leg','Right Leg']:
+        swap(part('Lead',k).parent,part('Redhead',k).parent,'matrix_basis')
+    swap_face=[part(r,'Head').active_material.node_tree.nodes.active for r in ('Lead','Redhead')]
+    a,z=swap_face
+    a.image,z.image=z.image,a.image
+    b.context.view_layer.update()
+def books():
+    old=[o for o in S.objects if o.name.startswith('Book hard cover') and o.parent and o.parent.name.startswith('Book ')]
+    if not old:return
+    desk=old[0].parent.parent
+    slab=next(o for o in desk.children if 'desktop' in o.name)
+    z=max((slab.matrix_local@V(v)).z for v in slab.bound_box)
+    for cover in old:
+        parent=cover.parent
+        for ob in list(parent.children_recursive)+[parent]:b.data.objects.remove(ob,do_unlink=True)
+    def mat(c):
+        m=b.data.materials.new('School '+c)
+        m.diffuse_color=tuple((int(c[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
+        return m
+    ivory=mat('fff3d5')
+    gilt=mat('ffc96b')
+    ink=mat('183354')
+    def place(o,p,m):
+        o.parent=root
+        o.location=p
+        o.data.materials.append(m)
+    def box(name,p,size,m,r=.005):
+        b.ops.mesh.primitive_cube_add(size=1)
+        o=b.context.object
+        o.name=name
+        for v in o.data.vertices:v.co=V([a*d for a,d in zip(v.co,size)])
+        place(o,p,m)
+        mod=o.modifiers.new('Soft binding','BEVEL')
+        mod.width=r
+        mod.segments=3
+    font=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+    for i,(title,col,w,d,h,angle) in enumerate([('ALGEBRA','203e69',1.12,.91,.30,-2),('PHYSICS','b94c39',1.06,.84,.26,4),('SCIENCE','167778',1.09,.87,.29,-4),('MATH','315888',1.01,.81,.24,3)]):
+        root=b.data.objects.new('Westview '+title,None)
+        S.collection.objects.link(root)
+        root.parent=desk
+        root.location=(-.899+.015*(i%2),.018,z)
+        root.rotation_euler.z=math.radians(angle)
+        cloth=mat(col)
+        for height in (.014,h-.014):box('Cloth cover',(0,0,height),(w,d,.028),cloth,.011)
+        box('Paper',(0,.008,h/2),(w-.045,d-.061,h-.056),ivory)
+        box('Binding',(0,-d/2+.022,h/2),(w,.066,h),cloth,.024)
+        for j in range(1,5):
+            box('Leaf edge',(w/2-.022,0,.028+(h-.056)*j/5),(.003,d-.08,.004),mat('d3af82'),.001)
+        for x in (-w/2+.064,w/2-.064,w/2-.097):
+            box('Foil',(x,-d/2-.012,h/2),(.015,.005,h-.05),gilt,.002)
+        def label(t,p,sz,top=False):
+            cr=b.data.curves.new(t,'FONT')
+            cr.body=t;cr.font=font;cr.align_x='CENTER';cr.align_y='CENTER';cr.size=sz;cr.extrude=.001
+            ob=b.data.objects.new(t,cr);S.collection.objects.link(ob)
+            place(ob,p,ivory)
+            if not top:ob.rotation_euler.x=math.pi/2
+        label(title,(.005,-d/2-.015,h/2),.127 if i!=3 else .155)
+        if i==3:
+            box('Top band',(0,-.30,h+.002),(w-.025,.043,.004),gilt)
+            label('MATH',(0,.08,h+.004),.235,True)
+            label('WESTVIEW',(0,-.13,h+.004),.075,True)
+        if i in (0,2):
+            box('Ribbon',(w/2-.017,.11,h*.42),(.14,.085,.009),gilt)
+        z+=h
+    b.context.view_layer.update()
+
+
+def dress():
+    for role in order:
+        if not S.objects.get(role+' | Torso'):continue
         for k in ['Torso','Left Arm','Right Arm']+(['Left Leg','Right Leg'] if role=='Redhead' else []):
             ob=b.data.objects[role+' | '+k]
             for slot in ob.material_slots:
@@ -188,24 +234,102 @@ for role,entry in audit.items():
                     m=slot.material.copy()
                     part='body' if k=='Torso' else ('arm' if 'Arm' in k else k[0])
                     m['fabric']=f'{order.index(role)}-{part}.png'
-                    changes.append((slot,m))
-    items[role]=(objs,changes)
-interior()
-for role,(objs,changes) in items.items():
-    for o in objs:o.hide_render=False
+                    slot.link='OBJECT'
+                    slot.material=m
+
+def stage_key():
+    if tag in ('listen','chorus','speaker'):
+        recast()
+        books()
+    dress()
+    for ob in list(S.objects):
+        if ob.name.startswith('Original expanding golden ring'):hide_group(ob.name)
+        if ob.name.startswith(('Wearable live light','Wearable red inset')):
+            m=b.data.materials.new('Active LED')
+            m.diffuse_color=(1,.003,.001,1)
+            ob.active_material=m
+    interior()
+    C.data.dof.use_dof=False
+    cy.samples=8
+    cy.use_denoising=False
+    if tag=='westview':
+        S.world=b.data.worlds.new('Morning sky')
+        S.world.color=(.36,.69,1)
+        C.data.lens*=.84
+        return
+    if tag in ('question','smile','press','live'):
+        h=ctr(b.data.objects['Davis | Head'])
+        if tag=='question':
+            aim((1.85,-10.4,5.1),h,29,.49,.46)
+        elif tag=='smile':
+            aim((-2.42,-7.4,4.88),h,40,.51,.415)
+        elif tag=='press':
+            q=ctr(b.data.objects['Console red dome button'])
+            aim((-2.2,-5.92,6.66),q,32,.47,.59)
+        else:
+            q=ctr(b.data.objects['Wearable live light'])
+            aim(q+V((-.40,-1.59,.18)),q,24,.58,.45)
+    elif tag in ('call','caught'):
+        h=ctr(b.data.objects['Davis | Head'])
+        C.data.lens*=.94 if tag=='caught' else .89
+    else:
+        h=ctr(b.data.objects['Redhead | Head'])
+        if tag=='speaker':
+            q=ctr(b.data.objects['Black speaker dust cap'])
+            aim((6.52,-8,7.86),q,24.5,.49,.345)
+        elif tag=='listen':
+            aim((1.2,-7.25,6.04),h,35,.545,.40)
+        else:
+            aim((6.15,-10.85,7.65),h,24.6,.43,.465)
+
+for start,k,stem,tag in cuts:
+    scene_num=stem[1:3]
+    S=restore(work/'native'/(stem+'.blend'),None if tag=='westview' else 'teacher-scene'+scene_num)
+    C=S.camera
+    for o in S.objects:
+        if o.get('cast_id'): assert roles[o['cast_id']]==identity(o)
+    S.frame_start=1
+    S.frame_end=300
+    S.frame_set(k+1)
+    for t,_,_,label in cuts: S.timeline_markers.new(label,frame=t+1)
+    S['review_key']=k
+    S['review_pose']=stem
+    S['cut_map']=json.dumps(cuts)
+    r=S.render
+    r.engine='CYCLES'
+    r.fps=30
+    r.fps_base=1
+    r.resolution_x=1080
+    r.resolution_y=1920
+    r.resolution_percentage=100
+    r.pixel_aspect_x=r.pixel_aspect_y=1
+    r.film_transparent=False
+    r.use_border=r.use_multiview=r.use_sequencer=False
+    r.use_stamp=False
+    r.filepath='//review.png'
+    r.image_settings.file_format='PNG'
+    r.image_settings.color_mode='RGB'
+    cy=S.cycles
+    cy.device='CPU'
+    cy.samples=12
+    cy.use_adaptive_sampling=True
+    cy.adaptive_threshold=.055
+    cy.adaptive_min_samples=4
+    cy.max_bounces=4
+    cy.diffuse_bounces=2
+    cy.glossy_bounces=2
+    cy.sample_clamp_indirect=3.5
+    cy.use_denoising=True
+    cy.denoiser='OPENIMAGEDENOISE'
+    stage_key()
     b.context.view_layer.update()
-    pts=[o.matrix_world@V(v) for o in objs if o.type=='MESH' for v in o.bound_box]
-    z=[v.z for v in pts]
-    x=[v.x for v in pts]
-    target=V(((max(x)+min(x))/2,0,(max(z)+min(z))/2))
-    C.location=target+V((0,-25,1.3))
-    C.rotation_euler=(target-C.location).to_track_quat('-Z','Y').to_euler()
-    C.data.ortho_scale=max((max(x)-min(x))*880/640,max(z)-min(z))*1.09
-    for version in range(1+bool(changes)):
-        if version:
-            for slot,m in changes:
-                slot.link='OBJECT'
-                slot.material=m
-        r.filepath=str(work/f'{role}-{version}.png')
-        b.ops.render.render(write_still=True)
-    for o in objs:o.hide_render=True
+    for font in list(b.data.fonts):
+        if font.packed_file or font.name.startswith('Bfont') or font.filepath in ('','<builtin>'):
+            continue
+        if not Path(b.path.abspath(font.filepath)).is_file():
+            replacement=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+            font.user_remap(replacement)
+            b.data.fonts.remove(font)
+    b.ops.file.pack_all()
+    b.ops.wm.save_as_mainfile(filepath=str(work/'job'/f'key-{k}.blend'),compress=True)
+    print('Prepared',tag,k,flush=True)
