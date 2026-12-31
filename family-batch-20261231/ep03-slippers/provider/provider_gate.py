@@ -3,6 +3,7 @@ Approval is data, never downloaded executable code. Waits only in the already
 admitted job that produced these exact native and numeric evidence bytes.
 """
 from pathlib import Path
+import witness_scope
 import argparse,base64,hashlib,json,os,re,subprocess,time
 from datetime import datetime, timezone
 
@@ -48,7 +49,7 @@ def gate_expected(e,job,provider_read,d):
  need(d['native_sha256']==sha(job/r['native_blend']) and d['frame_range']==r['output_ordinals'],'Native evidence does not bind exact runner bytes')
  return {'schema':1,'episode':'ep03-slippers','scene':'s01','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
          'run_id':int(e['GITHUB_RUN_ID']),'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'job_id':provider_read['job']['id'],
-         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'authorized_output_ordinals':[0,49,90,148]}
+         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'authorized_output_ordinals':list(witness_scope.ORDINALS)}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
@@ -103,7 +104,7 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==[[0,0],[49,49],[90,90],[148,148]] and len(plan['shards'])==1,'Root admitted only four exact S01 witness frames')
+ need(plan['core']==witness_scope.core() and len(plan['shards'])==1,'Root admitted only three exact source-specific S01 retake witness frames')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "current reopened local native source readability correction and independently reviewed actual geometry evidence; no actual new rendered image, motion or full stage approval",
+  "episode": "ep03-slippers",
+  "scene": "s01",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "source_output_range": [
+    0,
+    163
+  ],
+  "bounded_fresh_actual_witnesses_only": [
+    0,
+    49,
+    90
+  ],
+  "prior_actual_witness_hold": {
+    "run": 53021565285,
+    "job": 164175824283,
+    "job_sha256": "1ea819c3c4cf84b131aefb85f4fe7ce2de2fd1f46cc8ce8db6a472825938eaf3",
+    "actual_artifact": 18352673799,
+    "actual_artifact_zip_sha256": "97208c4db74ffa5a15e7e80220572c79dbc2ae1d8a26aa152f12051ca209c4b4",
+    "stable_visual_ids": [
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "actual_local_native_sha256": "2d51ad28db912313a06662be2bc22a4ad69fbf065b3142d98d4b5462b98d9da6",
+  "actual_reopened_source_optical_proof_sha256": "c301c609724d77a1b2cf532c5e84f9ef371cdff648a8ab9ab1af26cf8ebe6954",
+  "actual_old_source_optical_baseline_sha256": "a16511ebbae9dcce79d50c829fa9c35d6738fb15c3289aa1def10368229b10d2",
+  "all112_source_optical_observations_no_issues": true,
+  "actual_f0_hook_actor_vertical_fill_old_new": [
+    0.36173513531684875,
+    0.72581597417593
+  ],
+  "actual_f0_new_genuine_source_heads": [
+    {
+      "role": "Redhead",
+      "actual_head_ndc": [
+        0.24994008243083954,
+        0.6731235384941101,
+        10.401086807250977
+      ],
+      "actual_first_hit_own_role": true,
+      "first_visible_hit": "Redhead | Head"
+    },
+    {
+      "role": "Mom",
+      "actual_head_ndc": [
+        0.7431833148002625,
+        0.7315937280654907,
+        11.619095802307129
+      ],
+      "actual_first_hit_own_role": true,
+      "first_visible_hit": "Mom hair / crown"
+    },
+    {
+      "role": "Grandma",
+      "actual_head_ndc": [
+        0.46796751022338867,
+        0.48985394835472107,
+        6.238950729370117
+      ],
+      "actual_first_hit_own_role": true,
+      "first_visible_hit": "Grandma silver back cap"
+    }
+  ],
+  "actual_f0_49_true_original_window_depth_ray_counts": [
+    18,
+    9
+  ],
+  "actual_f49_gift_own_surface_samples": 404,
+  "actual_f49_own_roll_rays": 86,
+  "actual_f49_gold_bands_visible": [
+    "Narrator gift gold ribbon bow wing -1",
+    "Narrator gift gold ribbon bow wing 1",
+    "Narrator gift gold ribbon front",
+    "Narrator gift gold ribbon top",
+    "Narrator gift knot",
+    "Narrator gift second gold ribbon"
+  ],
+  "actual_f49_genuine_face_visible_surfaces": 5,
+  "actual_f90_source_blue_gift_own_surface_ray_old_new": [
+    0,
+    21
+  ],
+  "actual_f90_genuine_receiver_face_actual_samples": 6,
+  "actual_f90_source_misc": 1,
+  "actual_source_actor_prop_motion_164_frozen_and_calendar_30_isolated": {
+    "scope": "actual reopened before/after protected actor matrices/rig joints/source custody/primary prop state all164, plus exact calendar camera/lighting/paper selection/exterior hidden all30; source intentional ribbon animation and optical/set changes excluded, no RGB-equivalence claim",
+    "old_native_sha256": "647ee34a95d0926ffa879159eb2c1d00c805932a340a294af5f82cf13fc3277a",
+    "new_native_sha256": "2d51ad28db912313a06662be2bc22a4ad69fbf065b3142d98d4b5462b98d9da6",
+    "tracked_objects": 216,
+    "actor_diffs": [],
+    "calendar_diffs": [],
+    "actual_optical_preflight_sha256": "c301c609724d77a1b2cf532c5e84f9ef371cdff648a8ab9ab1af26cf8ebe6954",
+    "actual_prior_frozen_snapshot_sha256": "0c882e2b9e9ff77a542437393fc3ece1d187df71267871fe2eb7e8e4acc7802e",
+    "actual_current_frozen_snapshot_sha256": "37ae4884e90854dea618fd25263605b90b7d30f6e810cd0861f1f0fc6aa5bb63"
+  },
+  "actual_current_independent_original_donor54_match": {
+    "actual_native_sha256": "2d51ad28db912313a06662be2bc22a4ad69fbf065b3142d98d4b5462b98d9da6",
+    "independent_original_neutral_native_sha256": "43a96d79da3e6c6d1c4e1781c3b197558dae19116d8199ea2b4c1a33516b9b54",
+    "target_official_local_sample_sha256": "5654f24a9917596fdac9949b0e673a08baf7c25e35814b079a1b5c848c6b63ca",
+    "neutral_actual_sample_sha256": "3e0e752760d2fa86b98085b09e2d2477c331cf19ca873fcba0ba5d56a88ef688",
+    "all54_actual_target_vs_neutral": true,
+    "mismatches": []
+  },
+  "actual_local_source_geometry_checks": {
+    "active-all-r25.json": "ea78a6f5be0ed87832f1e9bdf6f17e3bda4a757576d82dd85d050e853caee423",
+    "physical-gate-r25.json": "fd60e511bc89d648c3c2ded223913bda007671fc57dca0c4b3773bb5e563a89c",
+    "active-r25.json": "7d4731cb9aa5a0e9ea56191d1cb87eab6316733dceb1d13b0695df1e24e311a2",
+    "wrap-r25.json": "752346c7e922c7d33573bc138e39642179bdc3099f60362767a29c9c722e3184",
+    "roll-r25.json": "09a95c042d8c1a143fa884918beaf8577f16c9fdd2bec7a728a5f09afe0af87d",
+    "custody-r25.json": "fcd06eaa9e95ae5d7bf5d73d17402440340594a9545a2e71180772406c29684c",
+    "live-face-r25.json": "273783d01c028591fe92e15f72990583e9bf0cd042a4c835746a686983b0976f",
+    "true-ground-r25.json": "458d4a7db33c121b1663bf2907a97e047d065f1ea3d1d5105a5a476b039f1fad"
+  },
+  "actual_independent_qa_local_optical_evidence_sha256": "a438283bde5354ddeeb64fffa206b540282d56f7d27e870dbfce9d6d3b323d39",
+  "actual_independent_qa_calendar_3630_visible_rays_evidence_sha256": "778b7e06134a1ac2850832c488804782a3cc865a1079e00ec2131798b3104d0e",
+  "actual_independent_qa_all164_physical_sha256": "d26b760a2236585fd11d2001fa591ce86539b8361e8aa8bd3b3b55a862da780b",
+  "new_original_visual_pattern_and_window_depth_no_reused_source_image": true,
+  "cast_materials_or_rigs_changed": false,
+  "synthetic_receipt_scope_regression_pass": {
+    "scope": "synthetic receipt/IO regression only, not a producer approval, renderer result or actual provider fixture; no synthetic image retained or published",
+    "expected_output_ordinals": [
+      0,
+      49,
+      90
+    ],
+    "checks": {
+      "synthetic_positive_exact_three_export": true,
+      "unexpected_fourth_png_rejected": true,
+      "missing_png_rejected": true,
+      "stale_four_frame_plan_rejected": true,
+      "stale_four_frame_receipt_rejected": true,
+      "tampered_picture_rejected_before_packaging": true,
+      "pure_gate_expected_exact_scope": true,
+      "stale_four_count_gate_rejected": true,
+      "scope_cli_actual_three": true,
+      "actual_workflow_partition_then_encrypted_checkpoint_upload_then_packaging": true
+    },
+    "check_count": 10
+  },
+  "inert_workflow_proposal_sha256": "fba426ca37cbe6cdd25b43ff40949274fb9896f1d5a6d16350b23fc176e8af62",
+  "local_render_count": 0
+}

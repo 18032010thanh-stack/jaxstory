@@ -69,6 +69,15 @@ for row in ground['rows']:
  ground_anchor_max=max(ground_anchor_max,delta)
 assert ground_anchor_max<1e-5
 assert len(ground['row_source_action_nearest_clearance_world'])==2
+optical=json.loads((p/'actual-visual-rays.json').read_text())
+assert optical['native_sha256']==d['native_sha256'] and not optical['issues'] and not optical['baseline_diagnostic_only']
+opt_rows={r['ordinal']:r for r in optical['observations']}
+assert set(opt_rows)=={*range(17),*range(37,102),*range(134,164)}
+assert opt_rows[0]['actor_vertical_fill']>=.62
+assert opt_rows[0]['actual_window_depth']['actual_exterior_hit_count']>0
+assert opt_rows[49]['actual_window_depth']['actual_exterior_hit_count']>0 and opt_rows[49]['actual_gold_ribbon_visible_mesh_names'] and opt_rows[49]['actual_paper_roll']['visible_surface_rays']>0
+assert opt_rows[90]['source_visible_blue_gift']['visible_surface_rays']>=8 and opt_rows[90]['actual_receiver_face']['actual_selected_misc']==1 and opt_rows[90]['actual_receiver_face']['actual_face_visible_count']>=3
+assert all(opt_rows[f]['original_roll_pattern_restored']==0. and not opt_rows[f]['new_window_depth_objects_render_enabled'] for f in range(134,164))
 vis=json.loads((p/'official-pair-visibility.json').read_text())
 assert vis['native_sha256']==d['native_sha256'] and vis['official_snapshot_sha256']==summary['native_evidence_sha256'] and vis['ordinals']==list(range(164))
 # Same exact active candidate triangle count agreement with independently evaluated current role visibility.
@@ -80,7 +89,7 @@ for pair in vis['pairs']:
  assert not pair['active_count_disagreements'],('same-run active BVH count disagreement',pair['a'],pair['b'])
  for f,count in pair['active']:
   assert candidate_index.get(tuple(sorted((pair['a'],pair['b']))),{}).get(f)==count,('active official candidate omitted by actual broad diagnostic',pair['a'],pair['b'],f)
-for name in ('scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','official-pair-visibility.json','true-ground-support.json'):
+for name in ('scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','official-pair-visibility.json','true-ground-support.json','actual-visual-rays.json'):
  (out/name).write_bytes((p/name).read_bytes())
 summary['actual_scope_visibility_reduction']={'before':scope_vis['before'],'after':scope_vis['after'],'all164_exact_visible_state_parity':True}
 summary['actual_active_pair_types']=len(broad['pairs'])
@@ -88,6 +97,12 @@ summary['actual_expected_contact_review_counts']=material['pairs_for_independent
 summary['unexpected_material_pairs']=0
 summary['actual_live_face_roles_and_ordinals']=[9,164]
 summary['actual_source_intent_redhead_s01']=intent
+summary['actual_source_optical_surface_preflight']={'actual_observation_count':len(opt_rows),'issues':optical['issues'],
+ 'f0_actor_vertical_fill':opt_rows[0]['actor_vertical_fill'],'f0_actual_exterior_depth_rays':opt_rows[0]['actual_window_depth']['actual_exterior_hit_count'],
+ 'f49_actual_roll_own_surface_rays':opt_rows[49]['actual_paper_roll']['visible_surface_rays'],'f49_actual_gold_ribbon_visible_mesh_names':opt_rows[49]['actual_gold_ribbon_visible_mesh_names'],
+ 'f90_actual_blue_gift_surface_rays':opt_rows[90]['source_visible_blue_gift']['visible_surface_rays'],'f90_actual_receiver_face_visible_samples':opt_rows[90]['actual_receiver_face']['actual_face_visible_count'],
+ 'f134_163_calendar_optical_state_original_restored':True,'no_actual_visual_pixel_claim_before_independent_actual_retakes':True}
+
 summary['actual_true_ground_support']={'source_action_role_frames':ground['source_action_role_frames'],
  'nearer_sole_clearance_world':ground['row_source_action_nearest_clearance_world'],
  'actual_provider_root_anchor_max_delta_world':ground_anchor_max,
