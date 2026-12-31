@@ -1,7 +1,7 @@
 """Native episode authoring only. No render. Use GitHub Actions for all images.
 blender -b --python-exit-code 1 --python build_toys.py -- STAGE_ROOT REDHEAD DAD MISC PROPS v11 TOYS.blend
 """
-import bpy as b, math as m, json, sys, random, hashlib, importlib.util
+import bpy as b, math as m, json, sys, random, hashlib, importlib.util, os
 from pathlib import Path
 from mathutils import Vector as V, Quaternion as Q
 from math import pi, sin, cos, radians as rad
@@ -13,7 +13,7 @@ b.ops.wm.read_factory_settings(use_empty=True)
 S=b.context.scene; C=S.collection
 S.name='Jax Family | For the Baby'; S.frame_start=1; S.frame_end=1200; S.render.fps=30;S.render.fps_base=1
 S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=100
-S.render.engine='BLENDER_EEVEE_NEXT';S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGB';S.render.image_settings.compression=45
+S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=12 if ART else 8;S.cycles.use_denoising=True;S.cycles.max_bounces=4;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=2;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGB';S.render.image_settings.compression=45
 S.render.use_persistent_data=True
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.33 if ART else 0
 S.world=b.data.worlds.new('Soft daylight');S.world.use_nodes=True
@@ -143,8 +143,23 @@ mom=minor('WindowMom','mom','e8e5e8','efbdab','78afcd',.82,[(0,18),(27,20),(27.4
 ff1=minor('RespondingFirefighterA','dad','674b42','efb78a','364255',.75,[(0,18),(34.3,5)])
 ff2=minor('RespondingFirefighterB','mom','393649','c08860','364255',.71,[(0,18),(34.4,5)])
 walkers=[minor('Commuter'+str(i),'dad' if i%2 else 'rosa','4c4239','d79e79',c,.72+i*.04,[(0,20)]) for i,c in enumerate(('a05d39','315464','586843'))]
+for a in [red,baby,mom,ff1,ff2,*walkers]:
+ for o in [a,*a.children_recursive]:
+  if o.type=='EMPTY':
+   o['native_rest_matrix_basis_json']=json.dumps([[float(v) for v in q] for q in o.matrix_basis])
+   o['native_parent_name_at_intake']=o.parent.name if o.parent else ''
+   o['native_rotation_mode_at_intake']=o.rotation_mode
 for o in [mom,ff1,ff2,*walkers]:
  o['scene_support_actor']=True
+if path:=os.getenv('TOYS_DONOR_SNAPSHOT'):
+ # Same cast input in a true independently reloadable cast-only native file. It is
+ # a neutral baseline, not an outfit approval or publication of the packed rig.
+ tmp=b.data.cameras.new('Neutral cast evidence camera data'); ca=b.data.objects.new('Neutral cast evidence camera',tmp);C.objects.link(ca)
+ ca.location=(0,-18,7);ca.rotation_euler=(V((0,0,2.9))-ca.location).to_track_quat('-Z','Y').to_euler();S.camera=ca
+ b.context.preferences.filepaths.save_version=0
+ b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(Path(path).resolve()),compress=True)
+ b.data.objects.remove(ca,do_unlink=True);b.data.cameras.remove(tmp)
+
 # Distinct locations authored from blank geometry on one stage; no complete map import.
 FLOOR='a88467'; ivory='f0dbcc'; oak='a5664a'; dark='685244'; blush='e2aab8'; rose='b15664'; moss='789f53'; asphalt='626b76'; sky='9ccbe3'
 entry=empty('SET Entry and stairless hall')
@@ -364,7 +379,7 @@ place(red,redloc)
 dadloc=[
  (0,0,8.61,dz,0),(0.30,0,7.98,dz,0),(.76,.02,7.11,dz,0),(1.04,.02,6.58,dz,0),(1.44,.02,6.22,dz,0),
  (1.47,.02,5.92,dz,-7),(2.14,.29,5.91,dz,-10),(2.98,.30,5.92,dz,-10),
- (3.02,.58,4.51,dz,-20),(3.28,.65,4.17,dz,-19,17),(3.57,.83,3.87,dz,-22,27),(4.12,.59,4.09,dz,-17,4),
+ (3.02,.58,4.51,dz,-20),(3.28,.65,4.17,dz,-19,45),(3.57,.83,3.84,dz,-22,58),(4.12,.59,4.09,dz,-17,4),
  (4.15,.4,4.65,dz,-13),(5.66,.36,4.68,dz,-13),(5.70,-.93,3.61,1.18,0,87),(7.29,-.85,3.54,1.18,0,88),
  (7.33,159.1,4.72,dz,-17),(8.94,159.11,4.72,dz,-18),(8.97,30.28,4.46,1.18,0,85),(9.98,30.33,4.39,1.18,0,85),
  (10.0,30.33,4.39,1.18,0,85),(10.80,30.33,4.38,1.18,0,84),(10.83,29.9,2.89,dz,-14),(12.49,29.89,2.86,dz,-15),
@@ -382,7 +397,7 @@ def dhead(rows):
  for t,y,p in rows:dp('Head',t,p,y)
 def arms(rows):
  for t,l,r,spread in rows:
-  dp('Left Arm',t,l,0,-spread);dp('Right Arm',t,r,0,spread)
+  dp('Left Arm',t,-l,0,-spread);dp('Right Arm',t,-r,0,spread)
   dp('Left Hand',t,-8 if l>55 else 0);dp('Right Hand',t,-8 if r>55 else 0)
 dhead([(0,-8,3),(.76,2,-4),(1.47,9,8),(2.25,-7,4),(3.02,-13,-12),(3.56,1,-28),(4.16,4,-5),(5.35,-6,11),(5.73,7,32),(6.5,-7,23),(7.33,10,7),(8.97,13,27),(9.77,-8,31),(10.81,-13,11),(11.65,-6,2),(12.5,-13,18),(13.82,-13,3),(17.67,5,27),(19.53,-4,2),(20.97,-8,22),(22.1,13,20),(23.14,7,16),(31.03,7,30),(32.67,-9,28),(36.87,-8,8),(38.64,4,16),(39.23,-8,-16)])
 arms([(0,56,56,14),(.75,57,57,15),(1.42,58,57,15),(1.47,74,72,18),(2.35,74,73,16),(3.00,8,14,8),(3.24,9,25,12),(3.53,13,46,18),(3.72,22,66,20),(4.16,62,104,19),(5.14,56,106,19),(5.70,62,62,18),(6.11,71,82,19),(6.54,74,89,18),(6.97,65,68,14),(7.33,77,77,16),(8.94,73,77,16),(8.97,68,75,18),(9.36,70,82,20),(9.78,63,77,15),(10.01,62,63,13),(10.42,63,72,16),(10.83,16,57,-23),(11.43,52,60,-31),(12.49,40,42,-20),(12.51,63,63,19),(13.1,70,73,17),(13.94,61,63,16),(17.67,15,55,-17),(19.55,31,22,2),(20.97,65,38,15),(21.66,55,49,10),(22.05,55,32,10),(23.15,49,52,10),(30.98,57,58,13),(31.21,77,77,13),(32.62,91,91,19),(33.48,96,97,14),(36.87,74,73,18),(38.18,74,73,19),(38.22,60,60,14),(38.71,96,98,9),(39.21,127,131,5),(39.98,131,131,6)])
@@ -405,8 +420,8 @@ babyloc=[
  (5.69,1.35,2.0,bsz*.73,-15,-10),(7.31,1.35,2.02,bsz*.73,-17,-10),(7.33,156.99,1.91,bsz*.73,11,-12),(8.95,156.97,1.91,bsz*.73,14,-10),
  (8.98,31.59,2.28,bsz*.73,14,-12),(12.49,31.6,2.3,bsz*.73,12,-12),
  (12.51,31.05,1.27,bsz*.74,23,-12),(13.99,31.03,1.26,bsz*.74,24,-11),(14.02,31.13,1.75,bsz*.73,13,-8),(16.50,31.12,1.76,bsz*.73,13,-8),
- (16.53,59.35,2.98,bsz*.73+1.02,0,-11),(17.63,59.31,2.97,bsz*.73+1.02,0,-12),(17.65,59.31,2.97,bsz*.73+1.02,0,-12),
- (19.51,59.36,2.99,bsz*.73+1.02,7,-10),(19.53,-.54,3.91,bsz*.65,0,37),(19.91,-.47,2.87,bsz*.64,-1,43),(20.29,-.42,1.65,bsz*.62,-4,39),
+ (16.53,59.35,2.98,bsz*.73+1.02,0,-11),(17.63,59.31,2.97,bsz*.73+1.02,0,-12),(17.65,31.51,1.34,bsz*.75,0,-9),
+ (18.49,31.20,1.16,bsz*.74,-12,-12),(19.51,31.26,1.48,bsz*.74,7,-9),(19.53,-.54,3.91,bsz*.65,0,37),(19.91,-.47,2.87,bsz*.64,-1,43),(20.29,-.42,1.65,bsz*.62,-4,39),
  (20.32,59.48,2.51,bsz*.74+1.02,-12,-10),(20.94,59.48,2.50,bsz*.74+1.02,-17,-9),
  (20.97,31.08,1.16,bsz*.73,-18,-9),(21.31,30.92,1.46,bsz*.78,-48,5),(21.73,30.88,1.50,bsz*.74,-45,-7),(22.04,31.10,1.20,bsz*.73,-24,-15),(23.13,31.08,1.17,bsz*.73,-22,-13),
  (23.16,160.7,5.33,bsz*.74,-14,-9),(35.29,160.7,5.33,bsz*.74,-14,-9),(35.31,160.7,-2.45,bsz*.60,13,42),
@@ -441,8 +456,29 @@ def support(o,parts,clear,times):
 stones={round(t,6) for t,*_ in redloc+dadloc+babyloc}
 def stance_times(step,a=0,end=40):return set(round(i/30,6) for i in range(round(a*30),round(end*30),step))|{q for q in stones if a<=q<=end}
 support(red,[b.data.objects['Redhead | '+s+' Leg'] for s in ('Left','Right')],lambda t: .045 if 0<=t<7.31 or 7.33<=t<16.52 or 17.66<=t<19.52 or 20.97<=t<23.15 else .182 if 23.15<=t<27 else .001,stance_times(5))
-dadbody=[x for x in dad.children_recursive if x.type=='MESH' and ('sculpt' in x.name or x.name=='R6 | Head')]
-support(dad,dadbody,lambda t:.05 if t<23.15 else .001,stance_times(5))
+dadbody=[x for x in dad.children_recursive if x.type=='MESH']
+standing_dad_shell=[x for x in dadbody if x.name not in {'Left Arm | sculpt','Right Arm | sculpt','Left Hand | sculpt','Right Hand | sculpt'}]
+support(dad,standing_dad_shell,lambda t:.05 if t<23.15 else .001,stance_times(1))
+support(baby,[x for x in baby.children_recursive if x.type=='MESH'],
+ lambda t:1.02 if 16.53<=t<17.65 or 20.31<=t<20.97 else .036 if t<23.15 else .006,stance_times(2))
+# Solve native shoulders from real prop/contact targets. Playback does not require a script handler.
+def aim_dad(side, world):
+ pb=dad.pose.bones[side+' Arm']
+ parent=pb.parent.matrix@pb.parent.bone.matrix_local.inverted()
+ basis=dad.matrix_world@parent@pb.bone.matrix_local
+ d=basis.inverted()@V(world)
+ pb.rotation_quaternion=V((0,1,0)).rotation_difference(d)
+def aim_range(a,c,fn,ss=('Left','Right')):
+ for fr in range(f(a),f(c)+1):
+  t=(fr-1)/30;S.frame_set(fr);b.context.view_layer.update()
+  for side in ss:
+   p=dad.pose.bones[side+' Arm'];aim_dad(side,fn(t,side));p.keyframe_insert('rotation_quaternion',frame=fr)
+linear(dad,method='LINEAR')
+aim_range(0,1.31,lambda t,s:((-.89 if s=='Left' else .89),dad.location.y-1.37,3.83))
+aim_range(3.43,4.14,lambda t,s:(.91,2.61+max(0,t-3.60)*1.2,.83+max(0,t-3.50)*5.9),('Right',))
+aim_range(5.72,7.28,lambda t,s:((-.60 if s=='Left' else .60)-.90,-.35-max(0,t-5.73)*.50,1.08))
+aim_range(31.04,33.87,lambda t,s:(159+(-.95 if s=='Left' else .95),-3.54-max(0,t-32.60)*.33,1.44))
+
 def D(side):return dad.matrix_world@dad.pose.bones[side+' Hand'].matrix@V((-.261 if side=='Right' else .261,.270,-.027))
 def palm(role,side):
  a=limb(role,side+' Arm');o=next(x for x in a.children if x.type=='MESH')
@@ -462,7 +498,10 @@ on(toy,0,1.31,lambda t:mid(D('Left'),D('Right'))+V((0,-.18,-.13)),yaw=-14)
 S.frame_set(f(1.31));pp=toy.location.copy()
 for t,p,y,px in [(1.34,pp,-14,0),(1.44,(.64,2.58,.053),-13,0),(3.19,(.64,2.58,.053),-13,0),(3.50,(.64,2.58,.053),-13,0)]:
  placement(toy,t,p,y,px)
-on(toy,3.53,5.65,lambda t:D('Right')+V((-.57,-.12,-.07)),yaw=-24)
+def latch_toy(t):
+ u=max(0,min(1,(t-3.50)/.28));u=u*u*(3-2*u)
+ return V((.64,2.58,.053)).lerp(D('Right')+V((-.33,-.16,-.24)),u)
+on(toy,3.53,5.66,latch_toy,yaw=-19)
 placement(toy,5.7,(-.88,-1.05,.047),3);placement(toy,6.96,(-.83,-1.91,.047),8);placement(toy,7.31,(-.82,-1.96,.047),8)
 placement(toy,19.53,(-.49,2.56,.034),-12);placement(toy,20.29,(-.40,.67,.034),-5);placement(toy,20.32,(58.13,2.41,1.06),3);placement(toy,20.95,(58.13,2.41,1.06),3)
 visible(toy,0,7.33)
@@ -475,7 +514,7 @@ on(not_yet,4.15,5.68,lambda t:D('Left')+V((-.22,-.20,.24)),yaw=2);visible(not_ye
 on(train_sign,7.33,8.95,dsign,yaw=-6);visible(train_sign,7.33,8.97)
 on(rating,15.57,16.50,rsign,yaw=1);visible(rating,15.57,16.53)
 on(still,36.87,38.20,dsign,yaw=-6);visible(still,36.87,38.23)
-placement(train,7.33,(158.76,.98,.045),0);placement(train,8.96,(158.76,.98,.045),0)
+placement(train,7.33,(158.76,.98,.045),0);placement(train,8.93,(158.76,.98,.045),0)
 for i in range(15):
  t=8.97+i*.125;a=pi*.82+i*.121;placement(train,t,(29+2.42*cos(a),1+2.42*sin(a),.054),90+a*180/pi)
 visible(train,7.33,10.82)
@@ -506,30 +545,30 @@ specs=[
  ('01F Prone push below eye level',5.7,7.3167,(4.83,-5.58,2.17),(.95,.6,1.46),(4.58,-5.34,2.08),(.55,.53,1.46),31),
  ('02A New red engine comes out',7.3167,8.9667,(165.86,-5.34,4.79),(159.29,2.93,2.52),(165.54,-4.73,4.59),(159.45,2.85,2.50),32),
  ('02B New toy same behavior',8.9667,10,(34.06,-3.82,2.18),(29.96,1.90,1.10),(33.74,-4.12,2.21),(30.04,1.72,1.17),31),
- ('02C Engineer hat irony',10,10.8167,(30.05,-1.14,2.0),(30.41,1.36,1.34),(30.1,-.83,1.97),(30.43,1.35,1.39),43),
+ ('02C Engineer hat irony',10,10.8167,(32.88,-6.60,2.94),(30.28,-1.55,1.78),(32.71,-6.28,2.82),(30.22,-1.60,1.77),33),
  ('02D Collector weekend spread',10.8167,12.5167,(34.10,-5.93,5.19),(29.54,3.80,3.26),(33.80,-4.76,5.23),(29.36,3.72,3.02),32),
  ('02E Teddy withheld',12.5167,14.0167,(33.54,-3.72,3.12),(29.86,1.98,2.30),(33.21,-3.11,3.14),(29.88,1.87,2.28),35),
  ('02F Reaction before grade',14.0167,15.7167,(26.34,-2.1,3.74),(25.75,2.60,3.56),(26.18,-1.82,3.61),(25.63,2.57,3.51),47),
  ('02G Physical report card',15.7167,16.5333,(25.73,-2.38,3.90),(25.45,2.45,2.86),(25.70,-2.26,3.86),(25.45,2.41,2.80),38),
  ('03A Crib no toys complaint',16.5333,17.65,(61.8,-4.75,4.98),(58.80,2.7,2.80),(61.44,-4.48,4.79),(58.87,2.66,2.64),36),
- ('03B Dad surrounded',17.65,18.5,(33.85,-1.9,3.56),(29.92,3.95,2.14),(33.82,-1.77,3.61),(30.10,3.92,2.22),37),
- ('03C Narrator anticipates test',18.5,19.5333,(26.22,-2.48,3.84),(25.67,2.59,3.59),(26.2,-2.06,3.82),(25.62,2.54,3.61),43),
+ ('03B Dad surrounded',17.65,18.5,(34.80,-4.70,4.37),(30.01,1.98,1.71),(34.54,-4.40,4.37),(30.06,2.04,1.74),34),
+ ('03C Narrator anticipates test',18.5,19.5333,(26.85,-3.35,4.01),(26.55,2.49,3.43),(26.72,-3.11,3.96),(26.49,2.46,3.44),35),
  ('03D Baby takes actual toy',19.5333,20.3167,(3.39,-3.85,2.28),(-.53,2.88,1.03),(3.28,-4.07,2.22),(-.42,1.87,.94),35),
  ('03E Toys behind physical rails',20.3167,20.9667,(63,-4.24,4.16),(58.77,2.50,2.02),(62.79,-4.18,4.08),(58.82,2.52,2.0),32),
  ('03F Child takes Dad’s hat',20.9667,22.0333,(34.97,-2.56,2.58),(30.69,1.58,1.14),(34.45,-2.48,2.54),(30.62,1.58,1.12),34),
- ('03G Bare floor sulk',22.0333,23.15,(28.02,-3.56,2.26),(30.02,1.72,1.18),(28.13,-3.67,2.27),(30.07,1.69,1.15),35),
+ ('03G Bare floor sulk',22.0333,23.15,(27.1,-7.02,3.53),(30.20,1.23,1.93),(27.23,-6.64,3.37),(30.21,1.16,1.85),32),
  ('04A Where did everyone go',23.15,24.95,(102.3,1.9,5.78),(111.12,8.14,3.16),(103.6,2.35,5.49),(112.18,8.38,2.98),28),
  ('04B Nobody arrives',24.95,26.2167,(120.00,2.68,4.49),(116.05,8.26,3.10),(118.83,2.62,4.26),(115.27,8.31,2.92),32),
  ('04C Walking wheels irony',26.2167,27.0,(113.7,-2.1,3.62),(116.07,6.02,2.24),(117.17,-1.93,3.72),(118.08,5.63,2.25),30),
  ('04D Curtain reveal',27.0,27.8,(84.87,-5.18,4.73),(85.14,3.3,3.20),(85.03,-4.75,4.70),(85.18,3.5,3.27),30),
  ('05A Outdoor collection scale',27.8,29.65,(180.8,-17.0,32.1),(159.0,4.7,2.50),(177.8,-14.6,29.0),(159.0,4.4,2.10),36),
  ('05B A vehicle in every row',29.65,31.0333,(141.67,-2.4,4.93),(148.81,10.47,2.67),(142.11,-1.97,4.8),(149.17,11.6,2.60),36),
- ('05C Same posture as the toy',31.0333,32.6,(163.42,1.81,2.84),(158.78,-4.9,1.35),(163.27,1.46,2.74),(158.82,-4.88,1.38),30),
+ ('05C Same posture as the toy',31.0333,32.6,(163.44,-7.40,3.23),(158.63,-4.22,2.20),(163.29,-7.50,3.08),(158.60,-4.24,2.17),31),
  ('05D Real truck punchline',32.6,33.9,(165.54,-1.52,4.04),(159.02,-6.45,2.10),(165.89,-1.78,4.07),(159.01,-6.58,2.0),31),
  ('05E Real firefighters consent',33.9,35.3,(167.15,-10.53,7.8),(159.24,-5.25,5.45),(166.74,-10.26,7.69),(159.14,-5.15,5.43),37),
  ('05F Toddler reclaims test',35.3,36.8667,(166.17,-12.0,2.73),(160.19,-5.19,1.59),(165.89,-11.46,2.63),(160.57,-5.31,1.57),29),
  ('05G Denied all over again',36.8667,38.2167,(163.79,-7.83,4.1),(159.52,-.15,2.68),(163.27,-7.34,4.03),(159.51,-.19,2.63),31),
- ('05H Dad found a bigger toy',38.2167,40,(152.3,-13.65,6.51),(157.8,1.95,4.33),(152.42,-12.94,6.67),(157.9,2.0,4.70),34),
+ ('05H Dad found a bigger toy',38.2167,40,(149.39,-13.21,6.76),(157.82,1.11,4.61),(149.73,-12.84,6.91),(157.82,1.26,4.97),32),
 ]
 def cam(n,t0,t1,p0,x0,p1,x1,lens):
  d=b.data.cameras.new(n);d.lens=lens;d.sensor_fit='HORIZONTAL';d.clip_start=.06;d.clip_end=180

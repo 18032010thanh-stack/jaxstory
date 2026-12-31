@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Intended only as composed step of authorized owner workflow, not a dispatch file.
+# Sequential phases can be separate executable GitHub jobs with verified lineage.
+# Never upload packed cast/native or the owner's source/audio.
+set -euo pipefail
+: "${GITHUB_ACTIONS:?Actions only}" "${GITHUB_RUN_ID:?Actual provider ID required}" "${RUNNER_TEMP:?Actual runner temp required}"
+test "$GITHUB_ACTIONS" = true
+test "${GITHUB_REPOSITORY:?}" = 18032010thanh-stack/jaxstory
+repo="$(git rev-parse --show-toplevel)"
+here="$repo/batch/ep04-toys"
+v="$repo/production-v1-system/v1.py"
+case "${1:?phase}" in
+  assemble)
+    : "${JOB:?Private, new temporary job folder}" "${NATIVE_DIR:?Private, new temporary native inputs folder}"
+    python3 "$here/runner_prepare.py" "$NATIVE_DIR" --blender blender --stage "${STAGE:-v11}"
+    install -D -m 600 "$NATIVE_DIR/native.blend" "$JOB/native.blend"
+    install -D -m 600 "$here/source-clock.json" "$JOB/source-clock.json"
+    install -D -m 600 "$here/dialogue-vi.srt" "$JOB/dialogue-vi.srt"
+    install -D -m 600 "$repo/batch/language-policy-approval.json" "$JOB/language-policy-approval.json"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/author_inventory.py" -- "$JOB/inventory.json"
+    cp "$here/source-beats.json" "$JOB/source-beats.json"; cp "$here/prop_sources.json" "$JOB/prop_sources.json"
+    cp "$here/stage-spec-template.json" "$JOB/spec.json"
+    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/entry_cinematic.py" -- "$JOB"
+    ;;
+  collect)
+    : "${JOB:?Job scope and complete spec required}"
+    python3 "$v" style-collect "$JOB" "$JOB/native-evidence.json" --threads 2
+    ;;
+  init)
+    : "${JOB:?Physical-review signed by independent QA and root, contract, donor proof, story and cinematic plan required}"
+    python3 "$v" init "$JOB"
+    ;;
+  partition)
+    : "${JOB:?Canonical initialized job}" "${CAPACITY:?Owner and root verified actual provider capacity JSON}" "${PLAN:?Output runner plan}"
+    : "${START_ORDINAL:?}" "${END_ORDINAL:?}"
+    python3 "$v" runner-partition "$JOB" "$CAPACITY" "$PLAN" --workers 1 --only "$START_ORDINAL:$END_ORDINAL"
+    ;;
+  render)
+    : "${SHARD_JOB:?}" "${PLAN:?}" "${SHARD:?}" "${RUNNER_PROOF:?Actual matching policy proof, no synthetic values}"
+    python3 "$v" render "$SHARD_JOB" --threads 2 --runner-plan "$PLAN" --shard "$SHARD" --runner-proof "$RUNNER_PROOF"
+    ;;
+  *) exit 64 ;;
+esac

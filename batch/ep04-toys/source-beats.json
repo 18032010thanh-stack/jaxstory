@@ -1,0 +1,18 @@
+{
+ "episode": "EP04",
+ "clock": "2400 source frames at 60; 1200 at 30; 40s",
+ "roles": {
+  "narrator": "Source older black-haired brother follows sister; recast intentionally as canonical Redhead, not younger brother.",
+  "father": "Shared muscular DadTank; stated beneficiary is the baby but the repeated tester of both toy and full vehicle.",
+  "baby": "Distinct younger sister with white hair, black shirt and white bottom garment. Not a brother nor replacement for Redhead.",
+  "mother": "Long white-haired woman in blue opens the curtain around 27s.",
+  "others": "Distinct commuter and two firefighters roles; no additional siblings."
+ },
+ "beats": [
+  {"ord":[0,438],"id":"entry","goal":"Dad wants the red toy engine for himself while claiming it is for his daughter.","cause":"Dad carries the toy engine through the doorway, sets it down, interrupts baby's reach, holds sign and gets down to test it.","payoff":"The toy moves under Dad's control instead of the proposed owner.","locations":"doorway and uninterrupted red-runner hallway"},
+  {"ord":[439,990],"id":"collector","goal":"Repeat the excuse with a separate new train; let the collection escalate and draw an explicit report-card punchline.","cause":"Outdoor train handover claim, then indoor track test, tiny engineer cap, toy room filled, still no toy for baby.","payoff":"Redhead shows the family rating: all toys passed but Dad fails sharing.","locations":"front walkway and playroom"},
+  {"ord":[991,1388],"id":"takeback","goal":"Baby demands turn-taking and acts on it herself.","cause":"Baby protests, pushes toys away and corrals them behind her crib, actually takes the tiny hat from Dad, Dad deflates.","payoff":"The literally empty floor makes the reversal legible without hearing the protest.","locations":"nursery, playroom and entry hallway"},
+  {"ord":[1389,1667],"id":"silent_town","goal":"Narrator discovers where the ordinary traffic went.","cause":"Empty morning street, residents carrying steering wheels, Mom pulls open curtains.","payoff":"The camera waits until the curtain opening before large-scale reveal.","locations":"empty roadway, bus shelter and family window"},
+  {"ord":[1668,2399],"id":"full_size","goal":"Repeat the opening prop excuse on an absurd new scale.","cause":"All cars in rows, Dad in the same belly-testing stance, independent full-size truck, actual firefighters cheer, baby reaches again.","payoff":"Dad's renewed testing sign and silent full-size passenger jet lift are visual callbacks. Hold natural ending to exact 40s, no extraneous unrelated source transition.","locations":"family lawn and house exterior"}
+ ]
+}
