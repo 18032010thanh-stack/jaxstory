@@ -1,0 +1,25 @@
+name: Tall — cancel just the obsolete queued texture-runtime test
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/supersede-52870693576.txt']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  own_queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Only one verified superseded own-head run, and preserve anything with actual picture
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY";r=52870693576
+          gh api "repos/$repo/actions/runs/$r" > /tmp/old.json
+          jq -e '.head_sha=="17293ae087cf80426503b6521d609f076b6b43c5" and .head_branch=="episode/20261231-tall-v1-v2" and .path==".github/workflows/tall-20261231-production.yml"' /tmp/old.json
+          if jq -e '.status=="completed"' /tmp/old.json >/dev/null;then exit 0;fi
+          artifacts=$(gh api "repos/$repo/actions/runs/$r/artifacts" --jq '.total_count')
+          rightnow=$(gh api "repos/$repo/actions/runs/$r/jobs?per_page=100" --jq '[.jobs[].steps[]? | select((.name | startswith("Chunk ")) and (.status=="in_progress" or .conclusion=="success"))] | length')
+          if [ "$artifacts" = 0 ] && [ "$rightnow" = 0 ];then gh api -X POST "repos/$repo/actions/runs/$r/cancel";else echo "Native work found; keep everything and do nothing.";fi
