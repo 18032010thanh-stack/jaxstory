@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "d3d7dab6ab956d7072122ca544103612fcafb94f",
+  "run_id": 53025764555,
+  "run_attempt": 1,
+  "job_id": 164189759172,
+  "native_sha256": "b44baf97287b2efa8baaadc3a59d6441037f9a5f28577306c794157064904c8c",
+  "snapshot_sha256": "44701567f84e4cdc1990b49a9d19a86e741e2941538e5c52d65b3ecf74060998",
+  "donor_snapshot_sha256": "0775f7566afd5cc6253e65143e03041de07d2b6ae491aca248cd84d8093e8a41",
+  "contract_sha256": "0692630e76a003958de4a8501dff21253cb940a7b9a2c871749e9261a8eead03",
+  "authorized_output_ordinals": [
+    13,
+    63,
+    90,
+    107
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Distinct current producer and A5 affirmed fresh packaging-only R13 retry. Root independently verified actual new archive, all complete source/physical/camera/identity/ceiling and active original Misc payloads match prior actual substantive evidence (only current transport identifiers differ); all 48 current neutral identities exact. Expected scope is exactly four. All immutable approval bytes were derived programmatically, committed and independently raw-readback hash/size verified; completed raw checkpoint now precedes raster export. Actual visual closure remains pending new pixels, no stage or motion lock.",
+  "evidence_commit": "627cb22553952038bf164c4629068003a310c853",
+  "evidence_files": {
+    "physical-evidence.json": "2db60747b1eec01404956d3fc061e0f87cc4b7a6b4ff5a8f32085b8234960204",
+    "physical.json": "60f31a0860da3b623d7dfba181b1c5ee2a9c81b78e7471731ff91c9b4d2a64f0"
+  }
+}
