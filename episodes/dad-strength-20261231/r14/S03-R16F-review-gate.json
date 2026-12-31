@@ -1,0 +1,32 @@
+{
+  "revision": "R16F",
+  "purpose": "Revised whole scene S03 physical native review, independent QA pending",
+  "source_ordinals": [
+    537,
+    860
+  ],
+  "cuts": [
+    537,
+    608,
+    679,
+    728,
+    795,
+    861
+  ],
+  "scope": "true stationary shield five body deflections, source goal framing, visible two-hand catch and lip, local source surfaces",
+  "body_impact_ordinals": [
+    622,
+    641,
+    650,
+    662,
+    674
+  ],
+  "native_format": [
+    216,
+    384,
+    60
+  ],
+  "new_native_count": 324,
+  "previous_scenes": "frozen S01 S02; no re-render",
+  "no_external_source_reference_or_audio": true
+}
