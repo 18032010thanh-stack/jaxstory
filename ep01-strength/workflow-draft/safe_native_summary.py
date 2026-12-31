@@ -21,7 +21,7 @@ summary={'stage':'V1.1','episode':'ep01-strength','scene':'s01-home','evidence_s
  'approval_status':'PENDING_A5_AND_ROOT','render_state':'NOT_STARTED'}
 assert len(d['frames'])==len(d['diagnostics'])==150
 with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
-for filename in ('donor.json','cinematic.json','contract.json','source-roles-evidence.json','actual-candidate-visibility.json'):
+for filename in ('donor.json','cinematic.json','contract.json','source-roles-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json'):
  q=p/filename
  assert q.is_file() and not q.is_symlink()
  (out/filename).write_bytes(q.read_bytes())

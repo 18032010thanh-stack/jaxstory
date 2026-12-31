@@ -62,10 +62,11 @@ jobs:
           /usr/bin/python3 "$V" style-collect "$J" "$J/native.json" --threads 3
           /usr/bin/python3 "$ep/stage_metadata.py" "$J"
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/trace_native_visibility.py" -- "$J/native.json" "$J/actual-candidate-visibility.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/face_and_prop_bounds.py" -- "$J/actual-face-and-prop-bounds.json"
           /usr/bin/python3 "$ep/workflow-draft/safe_native_summary.py" "$J" "$RUNNER_TEMP/ep01-safe-numeric"
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-r9-provider-native-numeric-only
+          name: ep01-r10-provider-native-numeric-only
           path: ${{ runner.temp }}/ep01-safe-numeric/
           if-no-files-found: error
           retention-days: 3
@@ -126,7 +127,7 @@ jobs:
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-r9-actual-github-two-witnesses-and-receipts
+          name: ep01-r10-actual-github-two-witnesses-and-receipts
           path: ${{ runner.temp }}/ep01-safe-witness/
           if-no-files-found: error
           retention-days: 3

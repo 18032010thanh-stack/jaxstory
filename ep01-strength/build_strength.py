@@ -175,11 +175,18 @@ def target(obj,f,loc,angles=(0,0,0),scale=None):
 SHOTS=[]
 def shot(sec,n,g,xyz,to,lens,end=None):
     f=frame(sec)
-    o=camera(n,g,xyz,to,lens)
+    # FAM01-S01-DADFRUSTUM-001: preserve all object/actor trajectories,
+    # correct camera composition by calibrated yaw, lens and a small optical
+    # vertical bias. This is not a rig, scale or action workaround.
+    bias={'01A':(33.0,14.0,.028),'01B':(28.5,6.4,0.0),'01C':(31.0,10.4,.041),
+          '01D':(25.5,8.4,.033),'01E':(29.5,-2.5,0.0)}.get(n.split()[0],(lens,0.0,0.0))
+    o=camera(n,g,xyz,to,bias[0]);o.data.shift_y=bias[2]
+    qcorr=Q((0,1,0),rad(bias[1]))
+    o.rotation_quaternion=o.rotation_quaternion@qcorr
     S.timeline_markers.new(n,frame=f).camera=o
     if end:
         k(o,f,'location','rotation_quaternion')
-        f2=frame(end[0]);o.location=end[1];aim(o,end[2]);k(o,f2,'location','rotation_quaternion')
+        f2=frame(end[0]);o.location=end[1];aim(o,end[2]);o.rotation_quaternion=o.rotation_quaternion@qcorr;k(o,f2,'location','rotation_quaternion')
     SHOTS.append((f,n,o,g))
     return o
 

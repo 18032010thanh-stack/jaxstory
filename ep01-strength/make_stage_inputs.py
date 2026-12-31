@@ -107,7 +107,7 @@ spec={
  'attempt':'held-native-r2','backend':'github-actions-ubuntu-cycles-cpu','source_clock':'source-clock.json',
  'native_blend':Path(b.data.filepath).name,'style_contract':'contract.json','inventory':'inventory.json',
  'native_evidence':'native.json','donor_snapshot':'donor.json','story_lock':'source-story.json','asset_ledger':'assets.json',
- 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
+ 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
  'output_ordinals':act['output_ordinals'],'blender_first_frame':1+act['output_ordinals'][0],
  'resolution':[1080,1920],'engine':'CYCLES','execution_policy':'github_actions_only','cinematic_plan':'cinematic.json'
 }
