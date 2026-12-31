@@ -2,7 +2,7 @@ name: 'Astra · Teacher · 10 stills'
 on:
   push:
     branches: [test/astra-teacher-pa-10-01]
-    paths: ['astra/pa10/cuts.json']
+    paths: ['astra/pa10/stage.py']
 permissions:
   contents: read
 jobs:

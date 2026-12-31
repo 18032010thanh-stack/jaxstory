@@ -219,10 +219,13 @@ for start,k,stem,tag in cuts:
         C.data.lens*=.84
         C.data.dof.use_dof=False
     b.context.view_layer.update()
-    for f in b.data.fonts:
-        if f.filepath and not f.packed_file and 'Bfont' not in f.filepath:
-            if not Path(b.path.abspath(f.filepath)).is_file():
-                f.filepath='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    for font in list(b.data.fonts):
+        if font.packed_file or font.name.startswith('Bfont') or font.filepath in ('','<builtin>'):
+            continue
+        if not Path(b.path.abspath(font.filepath)).is_file():
+            replacement=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+            font.user_remap(replacement)
+            b.data.fonts.remove(font)
     b.ops.file.pack_all()
     b.ops.wm.save_as_mainfile(filepath=str(work/'job'/f'key-{k}.blend'),compress=True)
     print('Prepared',tag,k,flush=True)
