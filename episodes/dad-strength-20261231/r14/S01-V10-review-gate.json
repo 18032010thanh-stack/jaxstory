@@ -1,0 +1,31 @@
+{
+  "revision": "R14V10",
+  "scope": "V1 S01 only BOUNDED QA material + HELP motion",
+  "ranges": [
+    [
+      0,
+      49
+    ],
+    [
+      50,
+      105
+    ],
+    [
+      106,
+      167
+    ],
+    [
+      168,
+      235
+    ]
+  ],
+  "frozen_outro": [
+    236,
+    296
+  ],
+  "clock_fps": 60,
+  "private_source_and_audio": false,
+  "review_only": true,
+  "renderer": "Cycles CPU 4.3.2 216x384 native,3spp OIDN",
+  "previous": "1f1107e9a0e789cb5c16d8c0f9cd132125c802c4"
+}
