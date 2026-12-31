@@ -1,0 +1,82 @@
+'''Recover only absent approved ranges and join the two real 60 Hz native pictures. A two-range edit decision list deliberately keeps working R05 footage. Original picture revision, corrective picture revision, runner, overlap and archive hashes are verified independently.''' 
+import hashlib,json,os,re,shutil,subprocess as sp,sys,tempfile,urllib.request as u,zipfile
+from pathlib import Path
+from urllib.parse import urlsplit
+root=Path(os.environ.get('GITHUB_WORKSPACE','.')).resolve();repo='18032010thanh-stack/jaxstory';branch='episode/parking-v1-v2-20261231';api='https://api.github.com/repos/'+repo+'/actions';token=os.environ['GH_TOKEN'];current=int(os.environ['GITHUB_RUN_ID']);ctl=root/'controller/episodes/parking';cfg=json.loads((ctl/'HYBRID_REQUEST.json').read_text());H={};assert os.environ['GITHUB_REPOSITORY']==repo
+base=cfg['base'];patch=cfg['patch'];assert all(re.fullmatch('[a-f0-9]{40}',spec['sha']) for spec in (base,patch));assert base['sha']!=patch['sha']
+class Safe(u.HTTPRedirectHandler):
+ def redirect_request(self,req,fp,code,msg,headers,newurl):
+  z=super().redirect_request(req,fp,code,msg,headers,newurl)
+  if z and urlsplit(req.full_url).netloc!=urlsplit(newurl).netloc:z.remove_header('Authorization')
+  if z:assert z.full_url.startswith('https://')
+  return z
+opener=u.build_opener(Safe());
+def req(path):return u.Request(api+path,headers={'Authorization':'Bearer '+token,'User-Agent':'parking-native-hash-verifier','Accept':'application/vnd.github+json'})
+def get(path):return json.load(opener.open(req(path),timeout=60))
+def run(r):
+ if r not in H:H[r]=get('/runs/'+str(r));assert H[r]['head_branch']==branch
+ return H[r]
+def plan():
+ expected={};ranges={'review':[1,311,521,812,1020,1280,1589,1878,2073,2275],'patch':[2275,2474,2580,2772]}
+ for mode,spc in [('review',base),('patch',patch)]:
+  for v in ['V1','V2']:
+   for i,(a,b) in enumerate(zip(ranges[mode],ranges[mode][1:])):expected[(mode,v,i)]=dict(v=v,id=i,mode=mode,lo=a,hi=b-1,spp=2,w=432,source=spc['sha'])
+ return expected
+expected=plan();allow_files={'receipts.json','task.json','chunk.mkv','before.png','identity.png','last.png'}
+def harvest(extra=False):
+ found={};live=[]
+ for mode,spc in [('review',base),('patch',patch)]:
+  ids=list(dict.fromkeys([int(spc['run'])]+list(map(int,spc.get('aux',[])))));orig=run(ids[0]);assert orig['head_sha']==spc['sha'] and orig['path'].split('@')[0]=='.github/workflows/parking-eval.yml'
+  ids+=([current] if extra else [])
+  for ix,rid in enumerate(ids):
+   j=run(rid)
+   if ix>0:assert j['path'].split('@')[0] in ('.github/workflows/parking-recover.yml','.github/workflows/parking-hybrid.yml')
+   for a in get('/runs/'+str(rid)+'/artifacts?per_page=100')['artifacts']:
+    if a['expired']:continue
+    m=re.fullmatch(r'pk-'+mode+r'-(V[12])-(\d+)',a['name']);
+    if not m:continue
+    k=(mode,m[1],int(m[2]));
+    if k in expected and k not in found:found[k]=(a,rid,j['head_sha'])
+   if j['status']!='completed' and rid!=current:
+    data=get('/runs/'+str(rid)+'/jobs?per_page=100')['jobs'];
+    for job in data:
+     if job['status']=='completed':continue
+     m=re.fullmatch((re.escape(mode) if rid==int(spc['run']) else '(?:recover|hybrid '+re.escape(mode)+')')+r' - (V[12]) - (\d+)',job['name']);
+     if m:live.append((mode,m[1],int(m[2])))
+ return found,set(live)
+if sys.argv[1]=='plan':
+ found,live=harvest();missing=set(expected)-set(found);unfinished=sorted(missing&live);assert not unfinished,('existing corresponding render still active; do not duplicate',unfinished);todo=sorted(missing)
+ for r in (base,patch):assert run(int(r['run']))['status']=='completed' or not any(expected[k]['source']==r['sha'] for k in todo), 'source batch not yet terminal; do not duplicate missing packets'
+ tasks=[expected[k] for k in todo];print('24 distinct original derived ranges, ready',len(found),'; missing',todo)
+ with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('do_repair='+str(int(bool(tasks)))+'\nmatrix='+json.dumps({'include':tasks or [expected[('patch','V2',0)]]},separators=(',',':'))+'\n')
+elif sys.argv[1]=='provenance':
+ t=json.loads(os.environ['EP_TASK']);p=Path(os.environ['RUNNER_TEMP'])/'parking/render/receipts.json';e=json.loads(p.read_text());assert e['run']==str(current) and e['commit']==t['source'];e['actual_worker_run']=current;e['orchestrator_commit']=os.environ['GITHUB_SHA'];p.write_text(json.dumps(e,separators=(',',':')))
+elif sys.argv[1]=='seal':
+ from PIL import Image,ImageChops,ImageStat
+ found,_=harvest(extra=True);assert set(found)==set(expected),(set(expected)-set(found));scratch=Path('parts');scratch.mkdir();out=Path('movies');out.mkdir();lineage=[]
+ for k,(a,rid,worker_sha) in sorted(found.items()):
+  name=a['name'];aid=int(a['id']);d=scratch/name;d.mkdir();t=expected[k]
+  with tempfile.TemporaryFile() as tmp:
+   with opener.open(req('/artifacts/'+str(aid)+'/zip'),timeout=180) as src:shutil.copyfileobj(src,tmp)
+   tmp.seek(0);dig=hashlib.file_digest(tmp,'sha256').hexdigest();assert not a.get('digest') or a['digest']=='sha256:'+dig;tmp.seek(0)
+   with zipfile.ZipFile(tmp) as z:
+    assert set(z.namelist())==allow_files
+    for f in allow_files:
+     with z.open(f) as src,(d/f).open('wb') as dst:shutil.copyfileobj(src,dst)
+  actual=json.loads((d/'task.json').read_text());e=json.loads((d/'receipts.json').read_text());assert all(actual[x]==t[x] for x in ('id','v','mode','lo','hi','w','spp'));assert e['run']==str(rid) and e['commit']==t['source'] and e['spp']==2 and e['size']==[432,768] and e['version']==t['v'] and e['renderer']=='Blender 4.3.2 Cycles CPU/OIDN'
+  lineage.append({'task':t,'picture_sha':e['commit'],'actual_worker_run':rid,'orchestration_commit':worker_sha,'artifact_id':aid,'artifact_archive_sha256':dig})
+ def match(a,b):
+  with Image.open(a) as x, Image.open(b) as y:assert x.size==y.size==(432,768);return max(ImageStat.Stat(ImageChops.difference(x.convert('RGB'),y.convert('RGB'))).rms)
+ for v in ('V1','V2'):
+  segs=sorted((r for r in lineage if r['task']['v']==v),key=lambda r:r['task']['lo']);expected_next=1;ledger=[];seams=[];ls=[];first=None;prev=None
+  for i,r in enumerate(segs):
+   t=r['task'];d=scratch/f"pk-{t['mode']}-{v}-{t['id']}";assert t['lo']==expected_next;expected_next=t['hi']+1;ls.append(d/'chunk.mkv');raw=json.loads((d/'receipts.json').read_text())['ordinals_1_based'];seq=[x for x in raw if t['lo']<=x[0]<=t['hi']];assert [x[0] for x in seq]==list(range(t['lo'],t['hi']+1));ledger+=seq
+   if first is None:first=d
+   if prev is not None:
+    ident=match(first/'identity.png',d/'identity.png');boundary=match(prev/'last.png',d/'before.png');assert max(ident,boundary)<=1.0,(v,t['lo'],ident,boundary);seams.append([t['lo'],ident,boundary])
+   prev=d
+  assert expected_next==2772 and [x[0] for x in ledger]==list(range(1,2772));(out/(v+'-frame-receipts.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in ledger));lst=out/(v+'.list');lst.write_text(''.join("file '"+str(x.resolve())+"'\n" for x in ls));movie=out/f'PARKING_{v}_REVIEW_SILENT.mp4'
+  sp.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(lst),'-vf','settb=1/60000,setpts=N*1000','-r','60','-force_key_frames','expr:eq(n,0)+eq(n,310)+eq(n,520)+eq(n,811)+eq(n,1279)+eq(n,1588)+eq(n,1877)+eq(n,2274)+eq(n,2579)','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-an','-movflags','+faststart','-video_track_timescale','60000',str(movie)],check=True);lst.unlink();pr=json.loads(sp.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(movie)]))['streams'][0];assert pr['nb_read_frames']=='2771' and pr['avg_frame_rate']=='60/1';
+  (out/(v+'-QA.json')).write_text(json.dumps({'mode':'review','decoded':pr['nb_read_frames'],'dimensions':[432,768],'run_id':str(current),'source_commit':patch['sha'],'earlier_source_commit_until_native_f2274':base['sha'],'native_frame_range':[1,2771],'seams':seams,'checksum':hashlib.sha256(movie.read_bytes()).hexdigest()},indent=2))
+ (out/'PARKING_PRODUCTION_LINEAGE.json').write_text(json.dumps({'actual_join_run':current,'orchestrator_commit':os.environ['GITHUB_SHA'],'original_recipe':base['sha'],'corrected_recipe':patch['sha'],'edit':'1..2274 inclusive original; 2275..2771 inclusive corrected','shards':lineage},indent=2))
+else:raise ValueError(sys.argv[1])
