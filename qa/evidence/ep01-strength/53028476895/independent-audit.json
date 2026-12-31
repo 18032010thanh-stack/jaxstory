@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "A5 independent actual whole-motion pre-render native review only; no motion, image or stage pass",
+  "qa": "a5-family-qa",
+  "run": 53028476895,
+  "job": 164198747901,
+  "artifact": 18355213106,
+  "archive_sha256": "b7596c67601733dcfd4171cf4067c60276b5400b88d91c4eda8ad7176044c63f",
+  "native_sha256": "6b390ac7750770dd098cc2c3d52dc02fc065528fd2d8c8a0da7b9a943c317c7c",
+  "snapshot_sha256": "d1184d2ae4f4dc8ace3e59c91fa8ab6599d14c7865e3dfdf993c1d698d7618c4",
+  "donor_sha256": "6fb7073a8a6b6f1c6ec046289db0994df892b7daa46a567ab52bbf11e9cdef4d",
+  "equivalence_sha256": "12086ddcb86bd3cf3c32e08372e52010bb8a2b821f8458cb1d64f299727d9ec1",
+  "actual_evaluated_frames": 150,
+  "all48_same_provider_independent_donor_fields_exact": true,
+  "actual_named_pairs": 23,
+  "candidate_occurrences": 1874,
+  "source_intended_visible": 212,
+  "render_hidden": 1662,
+  "actual_roof_rays": 1360,
+  "actual_roof_void": 0,
+  "actual_sign_roof_clear_frames": 39,
+  "exact_canonical_substantive_reports_equal_prior_accepted_R13": 13,
+  "prior_actual_stills_verified": true,
+  "draft_sha256": "6311a47b7b2f443eaeda5b2d33bf05405df727d796a7e7c8acf9c505b917647e",
+  "authorized_trial_range": [
+    0,
+    149
+  ],
+  "purpose": "s01_v11_whole_muted_motion_trial"
+}
