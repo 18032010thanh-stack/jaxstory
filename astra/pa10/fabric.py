@@ -83,3 +83,42 @@ for i,c in enumerate(colors):
     rect(0,361,512,76,'#121017');rect(0,387,512,13,red)
     line([(60,305),(337,115),(247,217),(462,138),(147,349)],'#1a0e17',19)
   im.save(f'{i}-{part}.png')
+# Staff shirts use the same C6 torso and sleeve coordinates.
+for i in (12,13):
+ for part in ('body','arm'):
+  teacher=i==12
+  cloth='#29496a' if teacher else '#662435'
+  shade='#162f4d' if teacher else '#431628'
+  shirt='#d9ecf4' if teacher else '#fff9ef'
+  tie='#c47821' if teacher else '#17384a'
+  im=Image.new('RGB',(512,512),shirt if teacher and part=='arm' else cloth)
+  d=ImageDraw.Draw(im)
+  if part=='arm':
+   if teacher:
+    rect(0,367,512,63,'#b9d5e6');rect(0,373,512,5,'#fcffff')
+    d.ellipse((383,389,402,408),'#577898')
+   else:
+    rect(0,402,512,38,shirt)
+    for j in range(3):d.ellipse((74,294+35*j,95,315+35*j),'#d0a76b')
+  else:
+   depth=178 if teacher else 260
+   poly([(95,0),(417,0),(256,depth)],shirt)
+   poly([(219,0),(293,0),(271,50),(241,50)],tie)
+   poly([(241,48),(271,48),(286,depth-47),(256,depth),(226,depth-47)],tie)
+   for s in (-1,1):
+    poly([(256+s*31,0),(256+s*107,0),(256+s*79,85),(256+s*16,47)],'#ffffff')
+   if teacher:
+    for width,col in [(29,shade),(12,'#edc886')]:
+     line([(96,0),(256,depth),(416,0)],col,width)
+    rect(0,462,512,50,shade);rect(0,473,512,7,'#edc886')
+    rect(345,218,104,13,shade);rect(363,177,10,42,'#f3cd86')
+   else:
+    for s in [-1,1]:
+     poly([(256+s*138,0),(256+s*185,64),(256+s*131,85),(256+s*165,116),(256,303)],shade)
+     line([(256+s*137,0),(256,270)],'#a75957',5)
+     rect(46 if s==-1 else 350,380,116,22,shade)
+    poly([(358,193),(395,163),(405,176),(439,156),(457,193)],shirt)
+    rect(343,193,127,14,shade)
+    line([(256,274),(256,512)],shade,6)
+    for y0 in (322,427):d.ellipse((243,y0,269,y0+26),'#d8ad65')
+  im.save(f'{i}-{part}.png')

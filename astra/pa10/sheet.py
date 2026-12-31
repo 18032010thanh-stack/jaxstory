@@ -22,8 +22,8 @@ def sheet(indices,cols,name):
   label(x+30,y+47,f'{i+1:02}    '+{'Lead':'Lead · Nhân vật chính cũ','Redhead':'Redhead · Nhân vật chính mới','Principal':'Principal · Hiệu trưởng','Davis':'Thầy Davis'}.get(role,role),29)
   for v in (0,1):
    xx=x+24+v*444
-   d.rounded_rectangle((xx,y+85,xx+424,y+607),14,('#f1f3f6' if not v or i>=12 else '#e5f3f0'))
-   if v and i>=12:
+   d.rounded_rectangle((xx,y+85,xx+424,y+607),14,('#f1f3f6' if not v or i>=14 else '#e5f3f0'))
+   if v and i>=14:
     label(xx+212,y+345,'Giữ nguyên áo V1',27,'#607081','mm')
     continue
    im=Image.open(src/f'{role}-{v}.png').convert('RGBA')
@@ -34,3 +34,5 @@ def sheet(indices,cols,name):
 sheet(range(14),2,'Teacher-C6.png')
 for j in range(0,14,4):sheet(range(j,min(j+4,14)),2,f'Cast-{j+1:02}.png')
 for ver in (0,1): (out/f"Redhead-{ver}.png").write_bytes((src/f"Redhead-{ver}.png").read_bytes())
+for staff in ['Davis','Principal']:
+ (out/f'{staff}.png').write_bytes((src/f'{staff}-1.png').read_bytes())

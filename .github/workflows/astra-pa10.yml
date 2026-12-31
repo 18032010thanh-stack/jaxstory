@@ -1,7 +1,7 @@
-name: 'Astra · Teacher · C6 new garments'
+name: 'Astra · Teacher · C6 faculty wardrobe'
 on:
   push:
-    branches: [test/astra-wardrobe-v3]
+    branches: [test/astra-staff-v4]
     paths: ['astra/pa10/stage.py']
 permissions:
   contents: read

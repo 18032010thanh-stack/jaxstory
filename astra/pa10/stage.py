@@ -147,7 +147,7 @@ def interior():
         link(col,shader.inputs[0])
         link(shader.outputs[0],out.inputs['Surface'])
 
-order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead'.split()
+order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead Davis Principal'.split()
 S=cast
 for obj in list(S.objects):obj.hide_render=True
 C=b.data.objects.new('Portrait',b.data.cameras.new('Portrait'))
