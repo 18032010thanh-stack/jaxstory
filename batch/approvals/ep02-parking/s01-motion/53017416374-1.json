@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "0b7e6b1fdd30b7a66c00049746be961ac68207e8",
+  "run_id": 53017416374,
+  "run_attempt": 1,
+  "job_id": 164161934746,
+  "native_sha256": "0a60657637bbb58f98231e060d59be94b0954169f3e34aa504a70aa24d0baa77",
+  "snapshot_sha256": "3ca25f89887eec6bb5341a72b40055bf40bbcedb9274fa2d0a76e89eb75895c1",
+  "authorized_output_ordinal_range": [
+    0,
+    146
+  ],
+  "authorization_scope": "whole_s01_v11_motion",
+  "accepted_r14_basis_sha256": "f29bf8a08900c625aa69f2801ef7ad5f4fef3d5ece856677f1caba9ea0ed60be",
+  "current_equivalence_sha256": "d5ab5df0b699de38bf81de38c106dcf5c2616dd5ee81af3b82b83a037b6bfe36",
+  "producer": "a2-family-parking",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WHOLE_SCENE_MOTION_TRIAL",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Current fresh actual same-provider native147 every evaluated state/diagnostic/cinematic and supplemental exact previous actual R14 still-approved basis, except actual native/inventory transport SHA, same genuine current unposed neutral all24. Independent A5 and producer explicitly affirm full current coherent S01 motion scope, Root verified actual exact current source and numerical evidence plus previous approved two real images/closed visual issues. Authorizes all147 real GitHub motion-trial frames inclusive0–146 only, not prior approval carry or whole-motion/style/final pass. Actual complete provider receipts, silent playback and independent QA required.",
+  "evidence_commit": "920af4b4c73b98e09a653e5ed1f2458b946fdf80",
+  "evidence_files": {
+    "physical.json": "862a70234b1e35d04c5f07754856463d280bf0c0b5593a8600777eb19e65ba76",
+    "contract.json": "f0e5ad9a8b0a320a54a11e7b1d0f858639dea5be6dfb8867bc3a280dde60c3b8",
+    "donor.json": "fc04b7e1e0a6e8eae475879fd991554d98a8cee7f093562f1463569a95898ee2",
+    "cinematic.json": "8f6c293c1fa7f2e33d5b831e0cf5db2878f68f7f64b58116e93ad8e2c2c01c5a",
+    "role-source-evidence.json": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3",
+    "canonical-donor-evidence.json": "30fde34a8ea7a82362fc011e7a6113ceeae1e05abffbb888a8666ef4cdc94c7c",
+    "canonical-outfit-evidence.json": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a",
+    "camera-source-intents.json": "80487f178e310ac7a17c00aa9dc41af533c5ce26c6504c1499061e09a45a9d2b"
+  }
+}
