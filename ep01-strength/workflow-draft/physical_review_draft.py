@@ -23,6 +23,7 @@ proposed={
  ('Pine sign handle','Two-sided ivory sign plate'):'Physical attached handle/board assembly; interlock is not character or architecture penetration.',
  ('Right Arm | sculpt','Fridge lower functional pull'):'Outer projecting actual pull near hand/arm when actively attempting fridge, not opaque cabinet or freezer shell.',
  ('Right Hand | sculpt','Fridge lower functional pull'):'Intentional pull grasp; actual native Tank upper/wrist rotations. Release precedes leaving cabinet.',
+ ('Right Hand | sculpt','Fridge projecting grip attachment'):'The separate projecting fixture bracket belongs to that same lower handle held by the native palm; only actual bounded fixture contact, no door/shell/cabinet permission.',
  ('Right Hand | sculpt','toothbrush_body'):'Intended known small actual brush handle contact, bakes source pose and held period via palm anchor. Counter should remain unpenetrated.'
 }
 groups=collections.defaultdict(lambda:{'visible':[],'render_hidden':[]})

@@ -15,21 +15,255 @@
     "player_blue": "Park_Player_Blue_Plaid"
   },
   "source_roles": {
-    "older_son": {"seconds_seen": [4.2,5.33,10.45,17.62,47.02], "relationship": "oldest son, narrator; distinctive spiky black hair/black zip front in the source; direct first-person commentary and visible last response; not the slogan-shirt brother", "source_style_id":"strength-original-narrator-oldest"},
-    "dad": {"seconds_seen": [0.42,2.33,7.55,16.00,27.56,28.91,30.69,45.72], "relationship": "father; same auburn swept crown, tank/black legs in weak and restored phases; contrast happens on banana, no character swap", "source_style_id":"strength-original-dad"},
-    "younger_brother": {"seconds_seen": [5.67,9.30,11.58,12.58], "relationship": "separate younger brother, slick short black hair/slogan sleeveless shirt, intervenes to shield Dad and eats ball; not the black zip narrator", "source_style_id":"strength-original-younger-slogan-shirt"},
-    "baby_sister": {"seconds_seen": [5.6,20.69,22.55,23.24,35.36,39.39], "relationship": "tiny white-haired baby daughter; raises sign, babbles; leaves bench to buy more bananas", "source_style_id":"strength-original-baby"},
-    "karen": {"seconds_seen": [14.63,16,23.83,35.03,43.23,45.72], "relationship": "same blond blue-cardigan park antagonist, before pushes Dad and after the lifting gag cannot move him", "source_style_id":"strength-original-karen"},
-    "truck_vendor": {"seconds_seen": [25.6,30.2,39.39], "relationship": "same uniformed cap-wearing vendor in cab and selling baby the banana", "source_style_id":"strength-original-vendor"},
-    "player_red": {"seconds_seen": [13.5,33.2], "relationship": "unaffiliated park bystander in red top; keep individual styling/background remit", "source_style_id":"strength-original-red-park-player"},
-    "player_blue": {"seconds_seen": [13.5,33.2], "relationship": "unaffiliated blond plaid neighbor/soccer bystander; separate from Karen/vendor", "source_style_id":"strength-original-blue-park-player"}
+    "older_son": {
+      "seconds_seen": [
+        4.2,
+        5.33,
+        10.45,
+        17.62,
+        47.02
+      ],
+      "relationship": "oldest son, narrator; distinctive spiky black hair/black zip front in the source; direct first-person commentary and visible last response; not the slogan-shirt brother",
+      "source_style_id": "strength-original-narrator-oldest"
+    },
+    "dad": {
+      "seconds_seen": [
+        0.42,
+        2.33,
+        7.55,
+        16.0,
+        27.56,
+        28.91,
+        30.69,
+        45.72
+      ],
+      "relationship": "father; same auburn swept crown, tank/black legs in weak and restored phases; contrast happens on banana, no character swap",
+      "source_style_id": "strength-original-dad"
+    },
+    "younger_brother": {
+      "seconds_seen": [
+        5.67,
+        9.3,
+        11.58,
+        12.58
+      ],
+      "relationship": "separate younger brother, slick short black hair/slogan sleeveless shirt, intervenes to shield Dad and eats ball; not the black zip narrator",
+      "source_style_id": "strength-original-younger-slogan-shirt"
+    },
+    "baby_sister": {
+      "seconds_seen": [
+        5.6,
+        20.69,
+        22.55,
+        23.24,
+        35.36,
+        39.39
+      ],
+      "relationship": "tiny white-haired baby daughter; raises sign, babbles; leaves bench to buy more bananas",
+      "source_style_id": "strength-original-baby"
+    },
+    "karen": {
+      "seconds_seen": [
+        14.63,
+        16,
+        23.83,
+        35.03,
+        43.23,
+        45.72
+      ],
+      "relationship": "same blond blue-cardigan park antagonist, before pushes Dad and after the lifting gag cannot move him",
+      "source_style_id": "strength-original-karen"
+    },
+    "truck_vendor": {
+      "seconds_seen": [
+        25.6,
+        30.2,
+        39.39
+      ],
+      "relationship": "same uniformed cap-wearing vendor in cab and selling baby the banana",
+      "source_style_id": "strength-original-vendor"
+    },
+    "player_red": {
+      "seconds_seen": [
+        13.5,
+        33.2
+      ],
+      "relationship": "unaffiliated park bystander in red top; keep individual styling/background remit",
+      "source_style_id": "strength-original-red-park-player"
+    },
+    "player_blue": {
+      "seconds_seen": [
+        13.5,
+        33.2
+      ],
+      "relationship": "unaffiliated blond plaid neighbor/soccer bystander; separate from Karen/vendor",
+      "source_style_id": "strength-original-blue-park-player"
+    }
   },
   "acts": [
-    {"id":"s01-home","output_ordinals":[0,149],"description":"Weakness hook and empty fridge","beats":[[0,"Dad pulls against immovable fridge then sits/falls; fixed handle, connected contact, arms react only after effort."],[50,"Even the tiny blue toothbrush is too much."],[79,"The sign is one held physical object, then Dad falls while its height emphasizes the gag."],[119,"Jax sees the genuinely empty fridge; visibly explains the missing bananas."]]},
-    {"id":"s02-park","output_ordinals":[150,609],"description":"Family protects Dad and Karen repeats humiliation","beats":[[150,"Establish family relationships and real Sunny Park geography."],[220,"Soccer ball hits → Dad flies into shrub, not before contact."],[270,"Younger slogan-shirt boy shields Dad and no-sells, catches and bites the soccer ball."],[398,"Blonde woman initiates confrontation; same weak father falls like a leaf."],[518,"Jax contrasts bullying with previously established tiny toothbrush."]]},
-    {"id":"s03-baby","output_ordinals":[610,737],"description":"Baby owns the sign; colorful fictional pulse and pond fall","beats":[[610,"Smallest child takes one upright sign; real possession transfer."],[678,"Babble then stylized rings, followed by Karen's trajectory."],[702,"Continuous wide follow leads to same lake and visible ripples."]]},
-    {"id":"s04-bananas","output_ordinals":[738,977],"description":"Banana truck, recovery and absurd lift","beats":[[738,"Diegetic truck arrival establishes same route and real cart."],[779,"Dad crawls, snags and eats a genuine banana."],[858,"After the bite, show weak-to-muscular geometry with same face, hair, rig and role."],[880,"Actual palms support same lifted chassis; grass and truck tires define scale."],[937,"Fruit falls from elevated truck and lands in the visible park."]]},
-    {"id":"s05-pond-bench","output_ordinals":[978,1200],"description":"Antagonist missed the lift; sister shops","beats":[[978,"Underwater absence represented by bubbles while real bananas appear on water."],[1039,"She climbs past the actual stone edge."],[1057,"Dad calmly eats, tiny sister shares same bench."],[1110,"Antagonist scans for the sister."],[1149,"Empty bench seat, then sister buying a banana independently."]]},
-    {"id":"s06-payoff","output_ordinals":[1201,1457],"description":"Second contact fails; shadow and narrator finish","beats":[[1201,"Same woman approaches restored father on bench."],[1278,"Second contact does not move him; her own reaction comes afterward."],[1329,"Father rises with increasing shadow over her."],[1405,"Redhead returns front as comedic aside, ending at unchanged picture clock."]]}
+    {
+      "id": "s01-home",
+      "output_ordinals": [
+        0,
+        149
+      ],
+      "description": "Weakness hook and empty fridge",
+      "beats": [
+        [
+          0,
+          "Weak Dad holds the fixed low handle through the source-supported first attempt; release, knees give way beside the still closed fridge into a supported seated defeat with arms raised."
+        ],
+        [
+          50,
+          "Even the tiny blue toothbrush is too much."
+        ],
+        [
+          79,
+          "The sign is one held physical object, then Dad falls while its height emphasizes the gag."
+        ],
+        [
+          119,
+          "Jax sees the genuinely empty fridge; visibly explains the missing bananas."
+        ]
+      ]
+    },
+    {
+      "id": "s02-park",
+      "output_ordinals": [
+        150,
+        609
+      ],
+      "description": "Family protects Dad and Karen repeats humiliation",
+      "beats": [
+        [
+          150,
+          "Establish family relationships and real Sunny Park geography."
+        ],
+        [
+          220,
+          "Soccer ball hits → Dad flies into shrub, not before contact."
+        ],
+        [
+          270,
+          "Younger slogan-shirt boy shields Dad and no-sells, catches and bites the soccer ball."
+        ],
+        [
+          398,
+          "Blonde woman initiates confrontation; same weak father falls like a leaf."
+        ],
+        [
+          518,
+          "Jax contrasts bullying with previously established tiny toothbrush."
+        ]
+      ]
+    },
+    {
+      "id": "s03-baby",
+      "output_ordinals": [
+        610,
+        737
+      ],
+      "description": "Baby owns the sign; colorful fictional pulse and pond fall",
+      "beats": [
+        [
+          610,
+          "Smallest child takes one upright sign; real possession transfer."
+        ],
+        [
+          678,
+          "Babble then stylized rings, followed by Karen's trajectory."
+        ],
+        [
+          702,
+          "Continuous wide follow leads to same lake and visible ripples."
+        ]
+      ]
+    },
+    {
+      "id": "s04-bananas",
+      "output_ordinals": [
+        738,
+        977
+      ],
+      "description": "Banana truck, recovery and absurd lift",
+      "beats": [
+        [
+          738,
+          "Diegetic truck arrival establishes same route and real cart."
+        ],
+        [
+          779,
+          "Dad crawls, snags and eats a genuine banana."
+        ],
+        [
+          858,
+          "After the bite, show weak-to-muscular geometry with same face, hair, rig and role."
+        ],
+        [
+          880,
+          "Actual palms support same lifted chassis; grass and truck tires define scale."
+        ],
+        [
+          937,
+          "Fruit falls from elevated truck and lands in the visible park."
+        ]
+      ]
+    },
+    {
+      "id": "s05-pond-bench",
+      "output_ordinals": [
+        978,
+        1200
+      ],
+      "description": "Antagonist missed the lift; sister shops",
+      "beats": [
+        [
+          978,
+          "Underwater absence represented by bubbles while real bananas appear on water."
+        ],
+        [
+          1039,
+          "She climbs past the actual stone edge."
+        ],
+        [
+          1057,
+          "Dad calmly eats, tiny sister shares same bench."
+        ],
+        [
+          1110,
+          "Antagonist scans for the sister."
+        ],
+        [
+          1149,
+          "Empty bench seat, then sister buying a banana independently."
+        ]
+      ]
+    },
+    {
+      "id": "s06-payoff",
+      "output_ordinals": [
+        1201,
+        1457
+      ],
+      "description": "Second contact fails; shadow and narrator finish",
+      "beats": [
+        [
+          1201,
+          "Same woman approaches restored father on bench."
+        ],
+        [
+          1278,
+          "Second contact does not move him; her own reaction comes afterward."
+        ],
+        [
+          1329,
+          "Father rises with increasing shadow over her."
+        ],
+        [
+          1405,
+          "Redhead returns front as comedic aside, ending at unchanged picture clock."
+        ]
+      ]
+    }
   ]
 }

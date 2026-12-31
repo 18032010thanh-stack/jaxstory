@@ -178,8 +178,8 @@ def shot(sec,n,g,xyz,to,lens,end=None):
     # FAM01-S01-DADFRUSTUM-001: preserve all object/actor trajectories,
     # correct camera composition by calibrated yaw, lens and a small optical
     # vertical bias. This is not a rig, scale or action workaround.
-    bias={'01A':(33.0,14.0,.028),'01B':(28.5,6.4,0.0),'01C':(31.0,10.4,.041),
-          '01D':(25.5,8.4,.033),'01E':(29.5,-2.5,0.0)}.get(n.split()[0],(lens,0.0,0.0))
+    bias={'01A':(24.0,0.0,0.0),'01B':(27.0,0.0,.016),'01C':(25.2,0.0,.02),
+          '01D':(24.0,5.5,.033),'01E':(26.5,0.0,.015)}.get(n.split()[0],(lens,0.0,0.0))
     o=camera(n,g,xyz,to,bias[0]);o.data.shift_y=bias[2]
     qcorr=Q((0,1,0),rad(bias[1]))
     o.rotation_quaternion=o.rotation_quaternion@qcorr
@@ -191,21 +191,28 @@ def shot(sec,n,g,xyz,to,lens,end=None):
     return o
 
 # S01: the three escalating humiliations that reveal the missing bananas.
-shot(0,'01A Fridge pull, low profile',K,(-9.2,-13.7,7.7),(-.6,.4,4.6),37,(1.13,(-8.6,-12.7,7.6),(-.5,.1,4.5)))
-shot(1.15,'01B Gravity payoff',K,(-7.3,-16.8,8.8),(-4.2,-.20,4.10),31)
-shot(1.66,'01C Tiny effort, bath on axis',BT,(-8.9,-10.6,8.5),(1.0,.35,4.25),34,(2.6,(-7.3,-9.93,8.2),(.8,.2,4.3)))
+shot(0,'01A Fridge pull, low profile',K,(.86,-15.66,7.30),(-2.92,-.68,4.27),24.,
+     (1.20,(1.12,-15.20,7.15),(-3.02,-.62,4.18)))
+shot(1.235,'01B Gravity payoff',K,(.20,-13.85,6.78),(-2.95,-.70,3.58),27.)
+shot(1.66,'01C Tiny effort, bath on axis',BT,(1.5,-14.85,7.55),(-.38,-.12,4.34),25.2,
+     (2.6,(1.82,-14.30,7.43),(-.20,-.18,4.30)))
 shot(2.63,'01D Last straw oversized placard',L,(.50,-13.8,7.4),(0,.1,4.6),28)
-shot(3.95,'01E Fridge open, Jax realizes',K,(-9.85,-14.16,7.50),(-1.8,-.05,4.68),32)
+shot(3.95,'01E Fridge open, Jax realizes',K,(-12.80,-4.76,6.52),(-2.65,-1.62,3.59),26.5)
 fade_at(D,1,False)
-for s0,x,y,lean,arm,emotion in [(0,-3.4,-.80,-10,-20,135),(.19,-3.38,-.8,-13,-31,135),(.42,-3.31,-.8,-12,-32,18),(.76,-3.19,-.8,-11,-31,18),(1.03,-3.15,-.8,-8,-28,18)]:
-    d(frame(s0),K,(x,y),90,lean,left=-13,right=arm,legs=(4,-7),head=(8,0,-8),ex=emotion)
-    if s0==.42:
-        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-4.09))
-        FH.location.y=float(gr.y-(FR.location.y+FD.location.y))
-        FH.location.z=float(gr.z)
-        S['fridge_contact_target_at_0_42']=tuple(gr)
-for s0,x,y,z,lp,rp,l0,l1,state in [(1.06,-3.20,-.80,-9,-18,-27,7,-13,18),(1.10,-4.43,-.80,-10,-25,-30,12,-13,18),(1.15,-5.33,-.80,-12,-44,-49,12,-15,102),(1.22,-6.16,-.80,-12,-95,-87,-11,-40,102),(1.29,-6.64,-.80,-14,-140,-124,-28,-49,102),(1.40,-6.76,-.80,-15,-135,-127,-73,-80,102),(1.64,-6.78,-.80,-16,-135,-127,-75,-81,135)]:
-    d(frame(s0),K,(x,y),90,z,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state,ground=.012)
+# Native forward weighted lean and neck anatomically looking down toward the
+# low handle, over a distinct weak silhouette. Keep the prop stable, solve palm.
+for s0,x,y,lean,arm,emotion in [(0,-3.54,-.80,11,-23,135),(.19,-3.50,-.8,14,-34,135),(.42,-3.43,-.8,17,-38,18),
+                             (.76,-3.32,-.8,15,-34,18),(1.03,-3.31,-.8,14,-32,18),(1.20,-3.29,-.8,14,-32,18)]:
+    d(frame(s0),K,(x-1.22,y-.35),90,lean,left=-10,right=arm,legs=(0,-7),head=(14,0,-4),ex=emotion)
+S['fridge_contact_target_is_fixed_to_external_pull_face']=True
+# The actual gag here is a small knee buckle beside the closed fridge. The
+# camera reorients to confirm the raised hands and seated frame, not a slide
+# across the room. Physical palm release precedes the body settling.
+for s0,x,y,pitch,lp,rp,l0,l1,state in [
+    (1.233,-4.68,-1.15,12,-38,-48,-5,-9,102),(1.28,-4.90,-1.15,8,-69,-82,-22,-28,102),
+    (1.35,-4.94,-1.15,4,-110,-122,-44,-53,102),(1.43,-4.91,-1.15,-1,-151,-157,-70,-78,102),
+    (1.54,-4.87,-1.15,-3,-162,-164,-81,-85,135),(1.64,-4.86,-1.15,-3,-156,-160,-83,-84,135)]:
+    d(frame(s0),K,(x,y),90,pitch,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state,ground=.012)
 setq(FD,1,uq(0,0,0));setq(FD,frame(3.9),uq(0,0,0));setq(FD,frame(3.95),uq(0,0,-79))
 # Toothbrush starts supported on the rim before the grab; the hand walks it back down.
 fade_at(brush,frame(1.66),False);fade_at(brush,frame(2.63),True)
@@ -545,14 +552,37 @@ if arg.act in ('full','s01-home'):
 # Constrain important semantic props to the actual evaluated hand throughout
 # source-observed holds, not just disconnected sampled keyframes.
 fridge_hit=[];fridge_unreachable=[]
-for i in range(frame(.40),frame(1.04)+1):
+for i in range(frame(.23),frame(1.20)+1):
     S.frame_set(i);b.context.view_layer.update()
-    target_handle=FH.matrix_world.translation.copy()
+    # Exterior of the real lower grip, not its occluding interior center.
+    target_handle=FH.matrix_world@V((-.232,-.091,-.225))
     if exact_palm_target(D,'Right',target_handle,(-.261,.270,-.027)):
         for n0 in ('Right Arm','Right Hand'):
             k(D.pose.bones[n0],i,'rotation_quaternion')
         fridge_hit.append(i)
     else:fridge_unreachable.append(i)
+# After the actual hold releases, recoil is a cuff/forearm arc away from the
+# freezer plane, not an arm teleport or an exemption for solid penetration.
+# Keep native shoulder-to-palm radial length and solve only rotations.
+post_release=[]
+for i in range(frame(1.233),frame(1.44)+1):
+    S.frame_set(i);b.context.view_layer.update()
+    shoulder=(D.matrix_world@D.pose.bones['Right Arm'].matrix).translation
+    current=hand(D,'Right')
+    direct=current-shoulder
+    x0=min(current.x,-1.75)-shoulder.x
+    # Deliberate tiny outside arc while preserving the intentional upward sweep.
+    y0=direct.y-.17
+    yz=math.hypot(y0,direct.z)
+    target0=shoulder+V((x0,y0,direct.z))*1
+    if yz>1e-5 and abs(x0)<direct.length-.001:
+        qscale=math.sqrt(direct.length**2-x0*x0)/yz
+        target0=shoulder+V((x0,y0*qscale,direct.z*qscale))
+    solved=exact_palm_target(D,'Right',target0,(-.261,.270,-.027))
+    if solved:
+        for n0 in ('Right Arm','Right Hand'):k(D.pose.bones[n0],i,'rotation_quaternion')
+    post_release.append([i,solved,round(float(hand(D,'Right').x),6)])
+S['actual_right_palm_free_release_arc']=json.dumps(post_release)
 for holder,t0,t1 in [(D,2.633,3.91),(D,5,7.50),(D,7.54,9.90),(D,14.02,20.32),(SIS,20.34,24.53),(SIS,29.30,32.49)]:
     for fi in range(frame(t0),frame(t1)+1):
         S.frame_set(fi)

@@ -86,13 +86,13 @@ for o in S.objects:
         cat='prop';aid='sign';check=o.type=='MESH'
     elif any(k in a for k in ('Morning kitchen','Upstairs mint bathroom','Family mint living room','Sunny Park frame-built entrance, pitch and pond')):
         cat='environment';aid='set'
-        solid_keywords=('floor',' wall','cabinet','counter','fridge','sink','basin','porcelain','ground','slab','column','pond','bench','picket','slide','goal','rug','shrub')
+        solid_keywords=('floor',' wall','ceiling','cabinet','counter','fridge','sink','basin','porcelain','ground','slab','column','pond','bench','picket','slide','goal','rug','shrub')
         check=o.type=='MESH' and any(k in name for k in solid_keywords)
         if not check:reason='Small authored decoration/trim away from published actor supports; inspect actual ray occlusions separately.'
     if not check and o.type=='MESH' and not reason:reason='Non-solid authored graphic/VFX boundary, no actor support or interaction claim.'
     item={'category':cat,'collision_check':check,'noncontact_reason':reason}
     if aid:item['asset_id']=aid
-    if o.type=='MESH' and any(x in name for x in (' wall','column','fridge ivory body','cabinet','sink pedestal')):
+    if o.type=='MESH' and any(x in name for x in (' wall','ceiling','column','fridge ivory body','cabinet','sink pedestal')):
         item['solid_containment']=True;item['closed_solid']=True
     art[o.name]=item
 probe=[]
@@ -104,10 +104,10 @@ for n in ('DAD | R6','Redhead','Brother_Shield','Baby_Sister','Karen_Blue'):
 ow('inventory.json',{'schema':1,'actors':out,'art':art,'prop_anchors':shape_anchors,'cameras':cameras,'support_probes':probe})
 spec={
  'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep01-strength','scene':scene_id,
- 'attempt':'held-native-r2','backend':'github-actions-ubuntu-cycles-cpu','source_clock':'source-clock.json',
+ 'attempt':'r11-bounded-proof','backend':'github-actions-ubuntu-cycles-cpu','source_clock':'source-clock.json',
  'native_blend':Path(b.data.filepath).name,'style_contract':'contract.json','inventory':'inventory.json',
  'native_evidence':'native.json','donor_snapshot':'donor.json','story_lock':'source-story.json','asset_ledger':'assets.json',
- 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
+ 'physical_review':'physical.json','dependencies':['contract.json','inventory.json','native.json','donor.json','source-story.json','assets.json','physical.json','physical-evidence.json','actual-candidate-visibility.json','actual-face-and-prop-bounds.json','source-cues-native-review.json','fridge-focused-native-physical.json','live-misc-surface-proof.json','cinematic.json','owner-language-approval.json','dialogue-vi.srt','source-roles-evidence.json','redhead-outfit-witness.json','canonical-donor-evidence.json','provider-staging-inputs.json','source-camera-evidence.json','prop-source-lock.json'],
  'output_ordinals':act['output_ordinals'],'blender_first_frame':1+act['output_ordinals'][0],
  'resolution':[1080,1920],'engine':'CYCLES','execution_policy':'github_actions_only','cinematic_plan':'cinematic.json'
 }

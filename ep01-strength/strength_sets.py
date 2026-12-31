@@ -29,6 +29,14 @@ def clock(g,x,z):
     B(n+' minute',(x+.034,12.32,z+.19),(.05,.045,.45),'3d3941',g).rotation_euler.y=.14
 def kitchen():
     K=room('Morning kitchen', (0,0),'ead996',('efebd6','e0d9ba'))
+    # Actual painted ceiling replaces out-of-set gray; all production key/fill
+    # in this set are below it so the house remains credible, not an open stage.
+    B('Morning kitchen real matte ceiling',(0,0,11.91),(27.87,30.0,.18),'dbe3da',K,.02)
+    key=b.data.objects['Morning kitchen key'];fill=b.data.objects['Morning kitchen fill']
+    key.location=(1.4,-8.6,10.80);aim(key,(-2.05,-.55,4.2))
+    key.data.energy=1550;key.data.size=8.0;key.data.color=(1.0,.94,.85)
+    fill.location=(7.4,-1.6,9.1);aim(fill,(-2.1,.05,4.8))
+    fill.data.energy=840;fill.data.size=6.5;fill.data.color=(.87,.92,1.0)
     for x in (-10,-6,-2,2,6,10):
         B('Kitchen blue shaker cabinet',(x,11.3,1.45),(3.8,2.9,2.9),'6fa6ba',K)
         B('Kitchen inset frame',(x,9.79,1.48),(3.37,.19,2.5),'83becf',K)
@@ -36,7 +44,7 @@ def kitchen():
     B('Kitchen stone service counter',(0,11.06,3),(24.4,3.09,.24),'526b79',K)
     window(K,'Kitchen sunlight window',-6,7.0,7.0,4.0)
     clock(K,5.2,9.2)
-    f=E('Actual two-door refrigerator',(4.2,.55,0),K)
+    f=E('Actual two-door refrigerator',(2.592,.55,0),K)
     # Physically hollow larder facing -X, not opaque fake interior cube.
     B('Fridge ivory rear structural panel',(1.80,0,4.23),(.32,4.85,8.46),'e4edf1',f,.095)
     for y in (-2.31,2.31):
@@ -51,9 +59,9 @@ def kitchen():
     B('Fridge real divider at freezer floor',(-.39,0,5.22),(3.81,4.20,.18),'e3edf1',f)
     dr=E('Fridge lower authentic hinge',(-2.79,2.20,0),f)
     B('Fridge lower heavy steel door',(0,-2.19,2.65),(.46,4.43,4.88),'fffbed',dr,.12)
-    h=B('Fridge lower functional pull',(-1.30,-3.70,3.16),(.53,.25,1.25),'83969b',dr,.14)
-    for z in (2.64,3.69):
-        B('Fridge projecting grip attachment',(-.82,-3.70,z),(.55,.18,.17),'83969b',dr,.055)
+    h=B('Fridge lower functional pull',(-1.30,-3.409,4.225),(.53,.25,1.25),'83969b',dr,.14)
+    for z in (3.70,4.75):
+        B('Fridge projecting grip attachment',(-.82,-3.409,z),(.55,.18,.17),'83969b',dr,.055)
     B('Fridge top freezer',(-2.80,0,6.75),(.45,4.45,3.19),'f9fbec',f,.12)
     B('Freezer brushed pull',(-3.51,-1.49,6.55),(.33,.28,1.03),'83969b',f,.13)
     t=text('Tiny family fridge magnet','♥',(-3.06,.5,4.17),.33,'b84544',f,rot=(pi/2,0,-pi/2))

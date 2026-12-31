@@ -105,24 +105,48 @@ def expressions(r,head,ids,skin,misc,preserve_first=False):
 def face(r,f,v):
     r['canonical_misc']=v;k(r,f,'["canonical_misc"]')
 def native_weak_shape(D):
-    """Actual story-dependent weak body contour, not shrinking pose/bones/rig."""
+    """Episode weak-state contour on the original native rest geometry only.
+    The original powerful body is exactly shape value zero after the same cue.
+    No skeleton, hair, face, surface material, limb length, mesh base or actor
+    scale changes. Stronger arm narrowing and slight chest narrowing remove the
+    misleading round shoulder in the weak opening silhouette.
+    """
     b.context.view_layer.update()
     weak=[]
     for side in ('Left','Right'):
-        o=b.data.objects[side+' Arm | sculpt']
+        o=b.data.objects[side+' Arm | sculpt']; bone=D.pose.bones[side+' Arm']
         key=o.shape_key_add(name='Canonical muscular basis',from_mix=False)
         state=o.shape_key_add(name='Weak contour before banana',from_mix=False)
-        W=o.matrix_world.copy();inv=W.inverted()
-        p=D.matrix_world@D.pose.bones[side+' Arm'].head
+        W=o.matrix_world.copy(); inv=W.inverted()
+        p0=D.matrix_world@bone.head; p1=D.matrix_world@bone.tail
+        d=p1-p0; ll=d.length
+        uv=d.normalized()
         for i,v in enumerate(key.data):
-            n=W@v.co
-            # Keep shoulder joint and hand attachment intact; change local silhouette
-            # around the arm axis, smooth strength blend restores original native mesh.
-            z=(p.z-n.z)/3.25; s=.70+.23*(abs(min(1,max(0,z))-.5)*2)**2
-            n.x=p.x+(n.x-p.x)*s;n.y=p.y+(n.y-p.y)*s
-            state.data[i].co=inv@n
+            q=W@v.co
+            axial=(q-p0).dot(uv)
+            center=p0+uv*axial
+            u=max(0,min(1,axial/ll))
+            # Smoothest taper along original limb axis. The rigid wrist hinge,
+            # distal attachment and full-strength geometry remain intact.
+            f=.58+.36*u**2+.08*max(0,-axial/.48)
+            q=center+(q-center)*min(.97,f)
+            state.data[i].co=inv@q
         state.value=1
         weak.append(state)
+    o=b.data.objects['Torso | sculpt']
+    key=o.shape_key_add(name='Canonical broad torso basis',from_mix=False)
+    state=o.shape_key_add(name='Weak upper-body contour before banana',from_mix=False)
+    W=o.matrix_world.copy();inv=W.inverted()
+    zmin=min((W@q.co).z for q in key.data); zmax=max((W@q.co).z for q in key.data)
+    center=D.matrix_world@V((0,0,0))
+    for i,v in enumerate(key.data):
+        q=W@v.co; f=(q.z-zmin)/(zmax-zmin)
+        upper=math.sin(math.pi*max(0,min(1,f)))**.75
+        q.x=center.x+(q.x-center.x)*(1-.24*upper)
+        q.y=center.y+(q.y-center.y)*(1-.20*upper)
+        state.data[i].co=inv@q
+    state.value=1
+    weak.append(state)
     return weak
 
 def exact_palm_target(r,side,target,local_palm):
