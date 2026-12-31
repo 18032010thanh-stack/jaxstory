@@ -36,12 +36,12 @@ for root in roots:
    if not ob.material_slots:raise ValueError('unclassified naked mesh '+ob.name)
    p['material_roles']={str(i):typ for i,_ in enumerate(ob.material_slots)}
   parts.append(p)
- people[nick]={'parts':parts}
+ people[nick]={'parts':sorted(parts,key=lambda item:item['part_id'])}
  # Shared canonical R6 uses the same texture/material slot for skin and authentic face;
  # the face material signature still protects its skin RGB. True segmentation requires an owner-approved material split.
  if not any('skin' in x.get('material_roles',{}).values() for x in parts):
   people[nick]['absent_regions']={'skin':'Skin and authorized facial projection share an inseparable single canonical head material. Face fingerprint includes exact clay skin RGB and topology. No region is dropped.'}
-semantic=['Blue exchange recipient gift','Original distinct pink pair on closet shelf','Mom first returned pink pair','Causal outgoing blue package','Wrap Dad tall box','Mailbox actual front hatch kinetic hinge','Lounge front door hinge','Closet heavy hinge -1','Closet heavy hinge 1']
+semantic=['Blue exchange recipient gift','Original distinct pink pair on closet shelf','Mom first returned pink pair','Causal outgoing blue package','Wrap Dad tall box','Mailbox actual front hatch kinetic hinge','Lounge front door hinge','Narrator red wrapped gift','Gift wrapping-paper roll','Closet heavy hinge -1','Closet heavy hinge 1']
 for ob in S.objects:
  n=ob.name
  if n in claims:continue

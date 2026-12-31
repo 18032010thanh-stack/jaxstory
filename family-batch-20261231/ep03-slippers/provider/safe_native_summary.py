@@ -2,7 +2,7 @@
 import collections,gzip,hashlib,json,os,sys
 import provider_gate
 from pathlib import Path
-p,out=map(Path,sys.argv[1:]);out.mkdir(exist_ok=True)
+p,out,donor_path=map(Path,sys.argv[1:]);out.mkdir(exist_ok=True)
 assert os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')=='18032010thanh-stack/jaxstory'
 n=(p/'native.json').read_bytes();d=json.loads(n)
 assert d['method']=='actual-loaded-blender-style-v1' and d['frame_range']==[0,163]
@@ -26,3 +26,13 @@ with gzip.open(out/'native-numeric.json.gz','wb') as z:z.write(n)
 active=json.loads((p/'active-s01-entire.json').read_text())
 assert active['frames']==list(range(164)) and not active['candidate_intersections']
 (out/'active-s01-entire.json').write_text(json.dumps(active,indent=2)+'\n')
+
+wrap=json.loads((p/'wrap-semantic.json').read_text())
+assert wrap['ordinals']==list(range(37,62)) and not wrap['issues']
+(out/'wrap-semantic.json').write_text(json.dumps(wrap,indent=2)+'\n')
+actual_donor=donor_path.read_bytes(); neutral=json.loads(actual_donor)
+assert neutral['method']=='actual-loaded-blender-style-v1' and neutral['frame_range']==[0,0]
+diffs=[(role,key) for role,dig in d['actor_identities'].items() for key,h in dig.items() if neutral['actor_identities'].get(role,{}).get(key)!=h]
+assert set(neutral['actor_identities'])==set(d['actor_identities'])
+(out/'donor.json').write_bytes(actual_donor)
+(out/'neutral-donor-summary.json').write_text(json.dumps({'native_donor_sha':neutral['native_sha256'],'snapshot_sha256':hashlib.sha256(actual_donor).hexdigest(),'neutral_identity_mismatches':diffs,'status':'numeric identity check, independent QA pending'},indent=2)+'\n')

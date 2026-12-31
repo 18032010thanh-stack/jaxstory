@@ -7,7 +7,7 @@ permissions:
   actions: read
 concurrency:
   group: jax-family-ep03-v11-provider
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   ep03-native:
     if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
@@ -71,10 +71,19 @@ jobs:
           blender -b "$job/before-scoping.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/s01_scope.py" -- "$job/native.blend"
           blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/active_collision.py" -- "$job/active-s01-entire.json"
           /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["frames"]==list(range(164)) and not p["candidate_intersections"], "HOLD: new active-volume intersection in S01"' "$job/active-s01-entire.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/wrap_semantic_check.py" -- "$job/wrap-semantic.json"
+          /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["ordinals"]==list(range(37,62)) and not p["issues"], "HOLD: semantic wrapping scene failed"' "$job/wrap-semantic.json"
           blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/collect_inventory.py" -- "$job/inventory.json"
-          /usr/bin/python3 "$EP/provider/s01_spec.py" "$job" "$EP" batch/language-policy-approval.json
+          /usr/bin/python3 "$EP/provider/s01_spec.py" "$job" "$EP" batch/language-policy-approval.json"
+          neutral="$RUNNER_TEMP/ep03-neutral"
+          mkdir "$neutral"
+          blender -b "$input/slippers-selfbuilt-sets.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/neutral_donor.py" -- "$input/canonical-donors/redhead-approved.blend" "$input/canonical-donors/mom-brother.blend" "$input/canonical-donors/muscular-dad.blend" "$RUNNER_TEMP/approved-redhead/Misc" "$RUNNER_TEMP/ep03-native/props" "$neutral/before.blend"
+          blender -b "$neutral/before.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/portable_native.py" -- "$neutral/portable"
+          blender -b "$neutral/portable/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/collect_inventory.py" -- "$neutral/portable/inventory.json"
+          /usr/bin/python3 "$EP/provider/neutral_spec.py" "$neutral/portable" "$EP/source-clock.json"
+          /usr/bin/python3 production-v1-system/v1.py style-collect "$neutral/portable" "$neutral/portable/donor.json" --threads 3
           /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
-          /usr/bin/python3 "$EP/provider/safe_native_summary.py" "$job" "$RUNNER_TEMP/ep03-safe-numeric"
+          /usr/bin/python3 "$EP/provider/safe_native_summary.py" "$job" "$RUNNER_TEMP/ep03-safe-numeric" "$neutral/portable/donor.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ep03-provider-v11-s01-native-numeric-only
@@ -88,6 +97,7 @@ jobs:
           EP=family-batch-20261231/ep03-slippers
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert not d["neutral_identity_mismatches"], "HOLD: independent native donor identities differ"' "$RUNNER_TEMP/ep03-safe-numeric/neutral-donor-summary.json"
           /usr/bin/python3 "$EP/provider/provider_gate.py" await-review "$job" "$proof" --timeout 840
           /usr/bin/python3 production-v1-system/v1.py init "$job"
           /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-s01-v11
@@ -123,7 +133,7 @@ jobs:
           test -n "${{ steps.backup.outputs.artifact-id }}"
           test "$(sha256sum "$restored/checkpoint.tar.cms" | cut -d' ' -f1)" = "$(cat "$proof/outbound-only/checkpoint.sha256")"
           cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
-          /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 0:0 --only 90:90 --only 148:148
+          /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 0:0 --only 49:49 --only 90:90 --only 148:148
           /usr/bin/python3 "$EP/provider/provider_gate.py" bind "$job" "$proof"
           /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json"
           /usr/bin/python3 "$EP/provider/safe_witness_export.py" "$job" "$proof" "$RUNNER_TEMP/ep03-safe-witness"
@@ -142,7 +152,7 @@ jobs:
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
-          name: ep03-v11-s01-actual-github-three-witnesses-and-receipts
+          name: ep03-v11-s01-actual-github-four-witnesses-and-receipts
           path: ${{ runner.temp }}/ep03-safe-witness/
           if-no-files-found: error
           retention-days: 3

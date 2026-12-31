@@ -39,9 +39,25 @@ def cube(n,p,d,mt,parent=None,bevel=.012):
   z=o.modifiers.new('Local craft edges','BEVEL');z.width=bevel;z.segments=3
  return o
 def shp(n,p,a,mt,par=None):
- b.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8)
- o=b.context.object;o.name=n;o.parent=par;o.location=p;o.scale=a;o.data.materials.append(mt)
- for f in o.data.polygons:f.use_smooth=True
+ # New self-authored hair detail and ribbon shapes use explicit deterministic sphere topology.
+ # The original approved cast geometry is never passed through this generator.
+ N=16;RINGS=8
+ vertices=[(0,0,1)]
+ for j in range(1,RINGS):
+  t=m.pi*j/RINGS
+  for i in range(N):
+   g=m.tau*i/N;vertices.append((m.sin(t)*m.cos(g),m.sin(t)*m.sin(g),m.cos(t)))
+ bottom=len(vertices);vertices.append((0,0,-1))
+ faces=[(0,1+i,1+(i+1)%N) for i in range(N)]
+ for j in range(RINGS-2):
+  for i in range(N):
+   k=1+j*N+i;l=1+j*N+(i+1)%N
+   faces.append((l,k,k+N,l+N))
+ base=1+(RINGS-2)*N
+ faces.extend((bottom,base+(i+1)%N,base+i) for i in range(N))
+ me=b.data.meshes.new(n);me.from_pydata(vertices,[],faces);me.materials.append(mt)
+ o=b.data.objects.new(n,me);S.collection.objects.link(o);o.parent=par;o.location=p;o.scale=a
+ for f in me.polygons:f.use_smooth=True
  return o
 def text(n,val,p,size,mt,par):
  c=b.data.curves.new(n,'FONT');c.body=val;c.size=size;c.align_x='CENTER';c.align_y='CENTER';c.space_line=.86;c.extrude=.00075;c.materials.append(mt)

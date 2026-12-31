@@ -5,8 +5,8 @@ from PIL import Image
 job,proof,out=map(Path,sys.argv[1:]);out.mkdir(exist_ok=True)
 assert os.getenv('GITHUB_ACTIONS')=='true'
 pngs=list((job/'chunks').glob('*/render_*.png'))
-assert len(pngs)==3
-assert {int(f.stem.split('_')[1]) for f in pngs}=={0,90,148}
+assert len(pngs)==4
+assert {int(f.stem.split('_')[1]) for f in pngs}=={0,49,90,148}
 for p in pngs:
  with Image.open(p) as im:
   assert im.size==(1080,1920) and im.mode in {'RGB','RGBA'};im.verify()
