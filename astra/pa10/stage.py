@@ -76,14 +76,6 @@ def recast():
     swap_face=[part(r,'Head').active_material.node_tree.nodes.active for r in ('Lead','Redhead')]
     a,z=swap_face
     a.image,z.image=z.image,a.image
-    # Use the original black zip-up on the new lead, including the C6 UVs.
-    for k in ('Torso','Left Arm','Right Arm'):
-        src=part('Lead',k)
-        dst=part('Redhead',k)
-        dst.data=src.data.copy()
-        for slot in dst.material_slots:
-            slot.link='OBJECT'
-            slot.material=src.active_material
     palette='345775 B4CBD6 917483 8B5249 406682 486C5D B37949 49546B 978493 4C777A A06557'.split()
     for role,color in zip('Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue'.split(),palette):
         for k in ('Torso','Left Arm','Right Arm'):
