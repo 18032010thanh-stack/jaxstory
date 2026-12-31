@@ -49,8 +49,14 @@ jobs:
           "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3 numpy==2.3.5
           "$RUNNER_TEMP/jax-python/bin/python" -c 'import numpy,PIL; print("Pinned authoring deps:",numpy.__version__,PIL.__version__)'
           echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
-          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
-          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ok=0
+          for url in 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' 'https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz'; do
+            if curl -fLsS --retry 2 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "$url" -o "$RUNNER_TEMP/blender.tar.xz" && echo "$expected  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then
+              ok=1; break
+            fi
+          done
+          test "$ok" = 1
           tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
           sudo apt-get update -qq
