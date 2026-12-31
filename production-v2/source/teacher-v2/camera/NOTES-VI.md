@@ -33,3 +33,7 @@ Bản thử 15,10 giây bị tối ở đầu lớp, ngoại cảnh sân trườ
 ### Lỗi vị trí máy đã chặn
 
 Khi thay ma trận quay của Blender, giá trị translation đọc trực tiếp cũng có thể đổi theo ma trận. Ở lần thử nội bộ đầu, máy ở cảnh 10 đã nhảy về gần gốc tọa độ. Luôn chụp bản sao vị trí trước khi quay. Kiểm tra vị trí thế giới sau cập nhật bằng vị trí ban đầu cộng độ dịch đã duyệt, sai số dưới 0,0002 đơn vị Blender. Với tám cảnh mới, độ dịch bổ sung không vượt 0,7 đơn vị. Loại bỏ bản dựng sai, không tái sử dụng các tệp tạm của lần đó.
+
+### Khôi phục khi máy dựng mới bị lỗi
+
+Nếu máy dựng không tải được Blender 4.3.2, dùng bản sao phát hành đã kiểm tra SHA-256 trong install.sh. Không bỏ qua kiểm tra mã. Khi thay 41 khung diễn phản ứng ở cảnh 3, tạo đầy đủ cả thư mục cha của earlier/03 trước khi sao lưu. Giữ từng kết quả đã đạt theo mã lần chạy. Chỉ chạy lại phần bị thiếu, sau đó kiểm tra đúng đủ 1.480 khung ở lần ghép.
