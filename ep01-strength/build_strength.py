@@ -14,6 +14,7 @@ p=argparse.ArgumentParser()
 p.add_argument('dad',type=Path);p.add_argument('misc',type=Path);p.add_argument('props',type=Path);p.add_argument('output',type=Path)
 p.add_argument('--stage',choices=['V1.1'],default='V1.1')
 p.add_argument('--portable',action='store_true',help='Top-level private stage job must own Dad donor and all source dependency data')
+p.add_argument('--cast-neutral',type=Path,help='Optional pre-animation protected evidence native; never publicly upload')
 p.add_argument('--act',default='full',choices=['full','s01-home','s02-park','s03-baby','s04-bananas','s05-pond-bench','s06-payoff'],
                help='Keep one coherent job range; disjoint off-camera zones and definitely unused props excluded at build')
 
@@ -57,6 +58,46 @@ for o,hd,ids,skin,keep in [
     (PLY1,phead,(24,18),color('bb845e'),False),(PLY2,p2head,(24,18),color('f2d2ac'),False),
 ]:
     expressions(o,hd,ids,skin,arg.misc,keep)
+def pack_stage_data():
+    b.ops.file.pack_all()
+    if arg.portable:
+        # The existing v1 style collector deliberately checks every path referenced
+        # by the active .blend, even old packed PNG paths and weak append provenance.
+        # Move the content to job-local locked deps; preserve bytes and avoid public trace.
+        dep=arg.output.parent/'deps';dep.mkdir(exist_ok=True)
+        for im in b.data.images:
+            if not im.filepath:continue
+            if not im.packed_file:
+                raise ValueError('a native texture remains unpacked: '+im.name)
+            blob=bytes(im.packed_file.data)
+            digest=hashlib.sha256(blob).hexdigest()
+            ext=Path(im.filepath).suffix.lower()
+            if ext not in ('.png','.jpg','.jpeg','.tiff','.exr'):ext='.png'
+            dest=dep/(digest[:26]+ext)
+            if dest.exists():assert dest.read_bytes()==blob
+            else:dest.write_bytes(blob)
+            im.unpack(method='REMOVE')
+            im.filepath=str(dest.resolve())
+            im.pack()
+            assert bytes(im.packed_file.data)==blob
+if arg.cast_neutral:
+    # Temporary protected actor-only .blend: built before source motion or art.
+    # Save a copy without repopulating the active construction's path or viewport.
+    neutral=arg.cast_neutral.resolve()
+    assert neutral.parent==arg.output.parent and neutral!=arg.output and not neutral.exists()
+    b.context.preferences.filepaths.save_version=0
+    nm=camera('Neutral actual cast geometry',None,(0,-16,8),(0,0,4),32)
+    for g0 in (R,B2,SIS,KAR,SELL,PLY1,PLY2):
+        g0.rotation_mode='QUATERNION'
+        for q0 in ('Left Arm','Right Arm','Left Leg','Right Leg','Head'):
+            b.data.objects[g0.name+' '+q0].rotation_mode='QUATERNION'
+    D.rotation_mode='QUATERNION'
+    S.camera=nm
+    S.frame_start=1;S.frame_end=1;S.frame_set(1)
+    pack_stage_data()
+    b.ops.wm.save_as_mainfile(filepath=str(neutral),copy=True,compress=True)
+    b.data.objects.remove(nm,do_unlink=True)
+    S.frame_start=1;S.frame_end=1458
 W=native_weak_shape(D)
 set_weak=lambda f,v:[(setattr(k0,'value',v),k0.keyframe_insert(data_path='value',frame=f,group='Source strength contour')) for k0 in W]
 K,FR,FD,FH=kitchen()
@@ -143,20 +184,20 @@ def shot(sec,n,g,xyz,to,lens,end=None):
 
 # S01: the three escalating humiliations that reveal the missing bananas.
 shot(0,'01A Fridge pull, low profile',K,(-9.2,-13.7,7.7),(-.6,.4,4.6),37,(1.13,(-8.6,-12.7,7.6),(-.5,.1,4.5)))
-shot(1.15,'01B Gravity payoff',K,(-4.7,-13.6,8.8),(-2.3,-.1,3.78),31)
+shot(1.15,'01B Gravity payoff',K,(-7.3,-16.8,8.8),(-4.2,-.20,4.10),31)
 shot(1.66,'01C Tiny effort, bath on axis',BT,(-8.9,-10.6,8.5),(1.0,.35,4.25),34,(2.6,(-7.3,-9.93,8.2),(.8,.2,4.3)))
 shot(2.63,'01D Last straw oversized placard',L,(.50,-13.8,7.4),(0,.1,4.6),28)
-shot(3.95,'01E Fridge open, Jax realizes',K,(-7.8,-10.9,7.4),(1,.9,4.8),36)
+shot(3.95,'01E Fridge open, Jax realizes',K,(-9.85,-14.16,7.50),(-1.8,-.05,4.68),32)
 fade_at(D,1,False)
 for s0,x,y,lean,arm,emotion in [(0,-3.4,-.80,-10,-20,135),(.19,-3.38,-.8,-13,-31,135),(.42,-3.31,-.8,-12,-32,18),(.76,-3.19,-.8,-11,-31,18),(1.03,-3.15,-.8,-8,-28,18)]:
     d(frame(s0),K,(x,y),90,lean,left=-13,right=arm,legs=(4,-7),head=(8,0,-8),ex=emotion)
     if s0==.42:
-        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-3.21))
+        gr=hand(D,'Right');FR.location.x+=float(gr.x-(FR.location.x-3.75))
         FH.location.y=float(gr.y-(FR.location.y+FD.location.y))
         FH.location.z=float(gr.z)
         S['fridge_contact_target_at_0_42']=tuple(gr)
-for s0,x,y,z,lp,rp,l0,l1,state in [(1.17,-3.15,-.80,-1,-93,-91,12,-13,18),(1.29,-3.42,-.80,14,-144,-130,34,-58,102),(1.40,-3.74,-.80,22,-139,-134,-79,-81,102),(1.64,-3.74,-.80,21,-139,-134,-80,-81,135)]:
-    d(frame(s0),K,(x,y),90,z,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state)
+for s0,x,y,z,lp,rp,l0,l1,state in [(1.17,-3.77,-.80,-9,-92,-89,12,-13,18),(1.29,-5.62,-.80,-13,-140,-124,-28,-49,102),(1.40,-6.72,-.80,-15,-135,-127,-73,-80,102),(1.64,-6.78,-.80,-16,-135,-127,-75,-81,135)]:
+    d(frame(s0),K,(x,y),90,z,left=lp,right=rp,legs=(l0,l1),head=(10,0,-7),ex=state,ground=.012)
 setq(FD,1,uq(0,0,0));setq(FD,frame(3.9),uq(0,0,0));setq(FD,frame(3.95),uq(0,0,-79))
 # Toothbrush starts supported on the rim before the grab; the hand walks it back down.
 fade_at(brush,frame(1.66),False);fade_at(brush,frame(2.63),True)
@@ -167,13 +208,13 @@ for s0,lean,arm,hh in [(1.66,-4,-18,8),(1.82,-11,-24,12),(2.01,-10,-27,14),(2.31
     target(brush,frame(s0),loc,(0,-7 if s0>2.29 else -1,4))
 fade_at(sgn,frame(2.63),False);fade_at(sgn,frame(3.94),True)
 for s0,y,lean,la,ra,dl,dr,state in [(2.63,.0,0,-42,-42,0,0,18),(2.86,.0,0,-44,-40,0,0,18),(3.08,.0,-2,-53,-34,0,-5,18),(3.21,.15,-10,-65,-90,-12,20,102),(3.39,.2,-54,-129,-92,-14,-26,102),(3.66,1.18,-83,-124,-98,-22,-30,31),(3.91,1.2,-85,-123,-100,-22,-28,31)]:
-    d(frame(s0),L,(0,y),0,lean,left=la,right=ra,legs=(dl,dr),head=(9,0,-2),ex=state)
-    h=hand(D,'Left');target(sgn,frame(s0),h,(3,4 if s0<3.21 else -55,180))
+    d(frame(s0),L,(0,y),0,lean,left=la,right=ra,legs=(dl,dr),head=(9,0,-2),ex=state,ground=.067)
+    h=hand(D,'Left');target(sgn,frame(s0),h,(3,4 if s0<3.21 else 41,180))
 fade_at(D,frame(3.94),True)
 fade_at(R,frame(3.95),False)
 for s0,ra,fl,h,e in [(3.95,-13,0,24,135),(4.08,-57,7,31,135),(4.23,-111,14,-22,135),(4.46,-126,28,-12,135),(4.76,-123,28,-6,135),(4.9,-125,25,-6,135)]:
-    CPOSE(R,frame(s0),K,(-1.7,-1.75),44,la=-11,ra=ra,fl=fl,hy=h,ex=e)
-CPOSE(R,frame(4.967),K,(-1.7,-1.75),44,la=-11,ra=-125,fl=25,hy=-6,ex=135)
+    CPOSE(R,frame(s0),K,(-4.8,-2.95),44,la=-11,ra=ra,fl=fl,hy=h,ex=e)
+CPOSE(R,frame(4.967),K,(-4.8,-2.95),44,la=-11,ra=-125,fl=25,hy=-6,ex=135)
 # S02: protected entrance, first ball humiliation, shield bite, Karen tests him.
 shot(5.00,'02A Family arrival through close brick',P,(-13,-5.4,8),(1,6.2,4.5),33,(6.19,(-11.1,-4.2,7.25),(1.1,5.9,4.48)))
 shot(6.22,'02B Sunny Park family geography',P,(.7,-13.4,8.65),(1.1,4.8,4.7),31)
@@ -525,27 +566,7 @@ else:
     S['no_out_of_scope_geometry_reason']=json.dumps(pruning)
 arg.output.parent.mkdir(parents=True,exist_ok=True)
 b.context.preferences.filepaths.save_version=0
-b.ops.file.pack_all()
-if arg.portable:
-    # The existing v1 style collector deliberately checks every path referenced
-    # by the active .blend, even old packed PNG paths and weak append provenance.
-    # Move the content to job-local locked deps; preserve bytes and avoid public trace.
-    dep=arg.output.parent/'deps';dep.mkdir(exist_ok=True)
-    for im in b.data.images:
-        if not im.filepath:continue
-        if not im.packed_file:
-            raise ValueError('a native texture remains unpacked: '+im.name)
-        blob=bytes(im.packed_file.data)
-        digest=hashlib.sha256(blob).hexdigest()
-        ext=Path(im.filepath).suffix.lower()
-        if ext not in ('.png','.jpg','.jpeg','.tiff','.exr'):ext='.png'
-        dest=dep/(digest[:26]+ext)
-        if dest.exists():assert dest.read_bytes()==blob
-        else:dest.write_bytes(blob)
-        im.unpack(method='REMOVE')
-        im.filepath=str(dest.resolve())
-        im.pack()
-        assert bytes(im.packed_file.data)==blob
+pack_stage_data()
 b.ops.wm.save_as_mainfile(filepath=str(arg.output.resolve()),compress=True)
 index={"asset":"EP01 Strength", "stage":arg.stage,"status":"AUTHORING_NOT_QA_APPROVED","metadata_only":True,
        "blender":b.app.version_string,"production_scene_scope":arg.act,"native_frame_range":[S.frame_start,S.frame_end],"output_frame_count":1458, "native_resolution":[1080,1920],"native_fps":"30/1",

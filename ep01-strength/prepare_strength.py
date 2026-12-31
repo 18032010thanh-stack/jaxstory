@@ -43,5 +43,5 @@ dad_private=out/'prep'/'approved-dad-materialized'
 subprocess.run([sys.executable,str(dadc/'prepare_dad_approved.py'),str(dad_private),str(M),'--blender',a.blender],check=True)
 shutil.copyfile(dad_private/D.name,D)
 V=dst/'Strength_V11_WORKING.blend'
-subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V),'--portable','--act',a.scene],check=True)
+subprocess.run([a.blender,'-b','--disable-autoexec',str(R/'Redhead_JaxFamily_Donor.blend'),'--threads','2','--python-exit-code','2','--python',str(HERE/'build_strength.py'),'--',str(D),str(M),str(pp),str(V),'--portable','--act',a.scene,'--cast-neutral',str(dst/'cast-neutral.blend')],check=True)
 print('Actual Blender native episode prepared; no render and no QA approval claimed.')

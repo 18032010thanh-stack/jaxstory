@@ -11,10 +11,18 @@
         "$BLENDER" -b --disable-autoexec "$J/Strength_V11_WORKING.blend" --threads 2 --python-exit-code 1 --python "$E/make_stage_inputs.py" -- "$J" s01-home
         cp "$GITHUB_WORKSPACE/batch/language-policy-approval.json" "$J/owner-language-approval.json"
         cp "$E/dialogue-vi.srt" "$J/dialogue-vi.srt"
+        "$BLENDER" -b --disable-autoexec "$J/cast-neutral.blend" --threads 2 --python-exit-code 1 --python "$E/collect_donor.py" -- "$J"
+        # In this fresh private work root, before any concurrent/read-locked init:
+        ( mv "$J/spec.json" "$J/pre-neutral-actual-spec.json"
+          trap 'mv -f "$J/pre-neutral-actual-spec.json" "$J/spec.json"' EXIT
+          cp "$J/neutral-collection-spec.json" "$J/spec.json"
+          python3 "$V" style-collect "$J" "$J/donor.json" --threads 2
+        )
         python3 "$V" style-collect "$J" "$J/native.json" --threads 2
+        python3 "$E/stage_metadata.py" "$J"
 
    Select the relevant coherent act ID from source-story.json for each independent attempt. Every existing referenced Blender image and append donor path is re-homed in native/deps, with byte preservation assertions; make_stage_inputs rejects any dependency outside native/deps. Do not upload any native/deps files or native .blend publicly. Their presence is required in protected stage storage, not safe public media. Only safe receipts/artifacts explicitly intended for publication are eligible.
-3. Inspect actual native frames/collisions and independently sign the missing style/physical/actor donor/asset/camera proofs listed in spec.json, using the system schemas. Each technical dep must exist; evidence intentionally never claims an unresolved defect PASS. Existing shared canonical Redhead cast-only provider run 53000847590 independently fixed/verified rearward projection (JFX-RH-REAR-01); it is not an episode artistic pass.
+3. Inspect actual native frames/collisions and independently review the factual style/donor/asset/camera inputs and independently sign the still-missing physical proofs listed in spec.json, using the system schemas. Each technical dep must exist; evidence intentionally never claims an unresolved defect PASS. Existing shared canonical Redhead cast-only provider run 53000847590 independently fixed/verified rearward projection (JFX-RH-REAR-01); it is not an episode artistic pass.
 4. After independent physical approval and validated locked dependencies, initialize with the existing system. In an actual allocated provider runtime, Root reads matching live repository/run/job workflow identity and plans with that true capacity. A witness-only V1.1 initial scope selects evidence-rich frames, e.g. 13:13 and 125:125 (ordinals, not Blender frame indices).
 
         python3 "$V" init "$J"

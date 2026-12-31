@@ -2,7 +2,7 @@
 This does not mark physical PASS, fabricate witnesses, initialize, or render.
 It is run on the actual reopened scene by Blender only, no rendering.
 """
-import hashlib,json,shutil,sys
+import hashlib,json,os,shutil,sys
 from pathlib import Path
 import bpy as b
 HERE=Path(__file__).resolve().parent
@@ -121,6 +121,11 @@ for ref in sorted(set(b.utils.blend_paths(absolute=True,packed=True))):
 for n in ('source-clock.json','source-story.json','prop-source-lock.json'):
     shutil.copyfile(HERE/n,job/n)
 ow('spec.json',spec)
+has_provider=(os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GITHUB_RUN_ID','').isdigit() and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted')
+ow('provider-staging-inputs.json',{'kind':'Native authoring and structural inventory only; not actual rendered frame or provider capacity receipt.',
+                                  'execution_surface':'actual-github-workspace-env-candidate' if has_provider else 'authorized-private-nonrender',
+                                  'provider_env':{k:os.environ.get(k) for k in ('GITHUB_REPOSITORY','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_SHA','GITHUB_JOB')} if has_provider else {},
+                                  'native_input_sha256':hashlib.sha256(Path(b.data.filepath).read_bytes()).hexdigest()})
 intent=json.loads((HERE/'camera-author-intents.json').read_text())
 cl=json.loads((HERE/'source-clock.json').read_text())
 ordinals=cl['output_to_source_ordinal']

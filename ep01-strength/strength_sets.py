@@ -37,19 +37,23 @@ def kitchen():
     window(K,'Kitchen sunlight window',-6,7.0,7.0,4.0)
     clock(K,5.2,9.2)
     f=E('Actual two-door refrigerator',(4.2,.55,0),K)
-    B('Fridge ivory body',(0,0,4.23),(3.92,4.85,8.46),'e4edf1',f,.2)
-    # Push door against a real jamb, actual empty interior opaque only behind its open cavity.
-    B('Fridge deeply shaded interior',(-2.0,0,4.31),(.10,4.26,7.22),'acbbc1',f)
-    for y in (-2.10,2.10):
-        B('Fridge white inner upright',(-2.46,y,4.12),(.88,.20,7.80),'edf5f3',f)
+    # Physically hollow larder facing -X, not opaque fake interior cube.
+    B('Fridge ivory rear structural panel',(1.80,0,4.23),(.32,4.85,8.46),'e4edf1',f,.095)
+    for y in (-2.31,2.31):
+        B('Fridge ivory continuous side',(0,y,4.23),(3.92,.23,8.46),'e4edf1',f,.09)
+    for z in (.16,8.28):
+        B('Fridge ivory structural cap',(0,0,z),(3.92,4.66,.32),'e4edf1',f,.09)
+    B('Fridge deeply shaded rear liner',(1.62,0,4.31),(.10,4.26,7.22),'acbbc1',f)
+    for y in (-2.20,2.20):
+        B('Fridge stiff jamb facing door',(-2.34,y,4.12),(1.03,.19,7.80),'edf5f3',f)
     for z in (1.1,2.9,4.1):
-        B('Fridge empty blue glass shelf',(-2.5,0,z),(1,4.10,.11),'86b1ba',f)
-    B('Fridge empty interior top',(-2.44,0,6.27),(.96,4.20,.18),'e3edf1',f)
+        B('Fridge empty blue glass shelf',(-.29,0,z),(3.57,4.10,.11),'86b1ba',f)
+    B('Fridge real divider at freezer floor',(-.39,0,5.22),(3.81,4.20,.18),'e3edf1',f)
     dr=E('Fridge lower authentic hinge',(-2.79,2.20,0),f)
     B('Fridge lower heavy steel door',(0,-2.19,2.65),(.46,4.43,4.88),'fffbed',dr,.12)
-    h=B('Fridge lower functional pull',(-.42,-3.70,3.16),(.35,.29,1.25),'83969b',dr,.14)
+    h=B('Fridge lower functional pull',(-.96,-3.70,3.16),(.57,.29,1.25),'83969b',dr,.14)
     B('Fridge top freezer',(-2.80,0,6.75),(.45,4.45,3.19),'f9fbec',f,.12)
-    B('Freezer brushed pull',(-3.20,-1.49,6.55),(.33,.28,1.03),'83969b',f,.13)
+    B('Freezer brushed pull',(-3.51,-1.49,6.55),(.33,.28,1.03),'83969b',f,.13)
     t=text('Tiny family fridge magnet','♥',(-3.06,.5,4.17),.33,'b84544',f,rot=(pi/2,0,-pi/2))
     return K, f, dr, h
 def bath():

@@ -19,7 +19,7 @@ def extrema(ob):
 R=role('Redhead');D=role('DAD | R6')
 B=role('Brother_Shield');T=role('Banana vendor truck')
 markers=sorted((m.frame,m.camera.name) for m in S.timeline_markers if m.camera)
-assert len(markers)==35 and S.frame_end==1458
+assert 3<=len(markers)<=35 and 1<=S.frame_start<=S.frame_end<=1458
 pivots=['Head','Left Arm','Right Arm','Left Leg','Right Leg','Torso']
 actors=[D,R,B,role('Baby_Sister'),role('Karen_Blue'),role('Banana_Seller')]
 dom={
@@ -45,6 +45,7 @@ def A(name):return next(x for x in actors if x['family_actor_id']==name)
 rows=[]
 ranges=[]
 frames=sorted(set([1,1458]+[i for x,(f,n) in enumerate(markers) for i in (f,max(1,f-1),((markers[x+1][0] if x<len(markers)-1 else 1459)+f)//2)]+[int(round(t*30))+1 for t in [.42,1.03,1.4,1.66,2.31,2.60,3.08,3.66,4.7,7.55,8.3,10.45,11.36,12.39,16,17.4,20.69,22.84,23.41,24.4,27.56,28.78,29.13,29.73,30.10,30.69,32.62,35.59,39.54,43.23,43.41,44.68,45.33,46.84,48.5]]))
+frames=[f for f in frames if S.frame_start<=f<=S.frame_end]
 for f in frames:
   S.frame_set(f)
   deps=b.context.evaluated_depsgraph_get()
@@ -98,7 +99,7 @@ for f in frames:
   rows.append(rec)
 j={"method":"actual_reopened_blender_numeric_sample","status":"NO_RENDER_NOT_APPROVED",
    "native_sha256":hashlib.sha256(Path(b.data.filepath).read_bytes()).hexdigest(),"actual_checked_frames":len(rows),
-   "cast":{o['family_actor_id']:{'root':o.name,'has_rig':o.type=='ARMATURE','scale':vec(o.scale)} for o in actors}, "cameras":len(markers),"rows":rows}
+   "cast":{o['family_actor_id']:{'root':o.name,'has_rig':o.type=='ARMATURE','scale':vec(o.scale)} for o in actors}, "cameras":len(markers),"source_actual_frozen_range":[S.frame_start-1,S.frame_end-1], "rows":rows}
 out.write_text(json.dumps(j,indent=2)+'\n')
 counts={}
 for r in rows:
