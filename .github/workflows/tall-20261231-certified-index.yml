@@ -1,0 +1,28 @@
+name: Tall — preserve verified original frame hash indices (metadata only)
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/native-hash-delivery.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  index:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - name: Read numeric indices only via strict original-archive byte ranges; verify against independent native certificate
+        run: python3 episodes/tall-20261231/ci/frame_hash_index.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-verified-5848-original-RGB-hashes-only
+          path: ${{ runner.temp }}/original-rgb-checksums/
+          retention-days: 30
+          if-no-files-found: error
