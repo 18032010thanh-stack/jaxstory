@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "scene": "s01",
+  "segments": [
+    {
+      "range": [
+        0,
+        68
+      ],
+      "source_ordinals": [
+        0,
+        136
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "1ae3e481039ef4a4fe7591d4bb99c28652ea014881460b061c8e80482f635a12"
+      },
+      "camera_intent": "Tracking hook with front of actual baby toy and family escort depth.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "scene_start",
+      "reason_detail": "First seconds: tiny driver operates toy at sidewalk scale with adults accompanying.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.061,
+        "max_turn_degrees": 3.5,
+        "basis": "Authored 2.19-world-unit tracking arc over 69 output frames, auto-clamped translation; allowable eased peak with margin, not arbitrary jump."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Show near toy wheels and actual distant storefront/lot, no flat crop.",
+      "depth_layers": "Near toy car, family middle, storefront / lot beyond.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same source walk on one continuous sidewalk."
+    },
+    {
+      "range": [
+        69,
+        146
+      ],
+      "source_ordinals": [
+        138,
+        292
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "1ae3e481039ef4a4fe7591d4bb99c28652ea014881460b061c8e80482f635a12"
+      },
+      "camera_intent": "Widen and move ahead for escort silhouette before the story enters the parking lot.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "spatial_reorientation",
+      "reason_detail": "Purposeful reveal of family movement and lot depth as framing changes in actual reference, not a repeated caption cut.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.105,
+        "max_turn_degrees": 4.5,
+        "basis": "Authored 4.38-world-unit tracked view over 78 output frames; still no motion across the hard cut."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Depth is held by true lot/store/obstacle positions beyond protagonist start, not a duplicated graphic stage.",
+      "depth_layers": "Near walkway, three traveling roles, far occupied vehicles and plaza.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same coherent original shopping plaza with path continuity."
+    }
+  ]
+}

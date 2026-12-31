@@ -1,0 +1,40 @@
+{
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "scene": "s01",
+  "output_ordinal_ranges": [
+    [
+      0,
+      68
+    ],
+    [
+      69,
+      146
+    ]
+  ],
+  "actual_reference_inspected_privately": true,
+  "source_photo_publication": false,
+  "motivated_camera_choices": [
+    {
+      "range": [
+        0,
+        68
+      ],
+      "source_native_ordinal_range": [
+        0,
+        136
+      ],
+      "visual_basis": "Original promptly shows pink car and toddler coexisting with much larger escorts; use one tracking lens narrowing the distraction without losing the child face or whole outline."
+    },
+    {
+      "range": [
+        69,
+        146
+      ],
+      "source_native_ordinal_range": [
+        138,
+        292
+      ],
+      "visual_basis": "Original action widens during family walk, contextualizing escort and storefront before full bays enter the next scene. Cinematic lower tracking angle reads all three distinct roles and real scale/floor contact."
+    }
+  ]
+}
