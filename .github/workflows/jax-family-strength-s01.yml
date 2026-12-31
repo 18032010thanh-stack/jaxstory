@@ -1,6 +1,6 @@
-# Inactive corrected 6-witness draft only. Root controls exact workflow activation.
+# Inactive corrected 6-witness R12 draft only. Root controls exact workflow activation.
 # Root retry exact licensed asset checkout hydration verified, same proven cache and bounded approval.
-name: Jax Family EP01 S01 corrected R11 bounded 6-frame V1.1 approval
+name: Jax Family EP01 S01 corrected R12 bounded 6-frame V1.1 approval
 on:
   push:
     branches: [jax-family-ep01-strength-20261231]
@@ -104,12 +104,14 @@ jobs:
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/face_and_prop_bounds.py" -- "$J/actual-face-and-prop-bounds.json"
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/r11_precise_subject_cues.py" --python "$ep/fridge_clearance_and_support.py" -- "$J/source-cues-native-review.json" "$J/fridge-focused-native-physical.json"
           blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/live_misc_surface_probe.py" -- "$J/live-misc-surface-proof.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/precise_weak_prop_review.py" -- "$J/native-story-prop-proof.json"
+          blender -b "$J/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$ep/weak_section_closure_probe.py" -- "$J/weak_section_closure.json"
           /usr/bin/python3 "$ep/workflow-draft/safe_native_summary.py" "$J" "$RUNNER_TEMP/ep01-safe-numeric"
           cp "$RUNNER_TEMP/ep01-native-reader-choice.json" "$RUNNER_TEMP/ep01-safe-numeric/actual-native-reader-choice.json"
           /usr/bin/python3 "$ep/workflow-draft/physical_review_draft.py" "$RUNNER_TEMP/ep01-safe-numeric" "$RUNNER_TEMP/ep01-safe-numeric/physical-review-draft.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-r11-provider-native-numeric-only
+          name: ep01-r12-provider-native-numeric-only
           path: ${{ runner.temp }}/ep01-safe-numeric/
           if-no-files-found: error
           retention-days: 3
@@ -216,7 +218,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
         with:
-          name: ep01-r11-actual-github-six-witnesses-and-receipts
+          name: ep01-r12-actual-github-six-witnesses-and-receipts
           path: ${{ runner.temp }}/ep01-safe-witness/
           if-no-files-found: error
           retention-days: 3
