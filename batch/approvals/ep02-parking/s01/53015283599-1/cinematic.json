@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "scene": "s01",
+  "segments": [
+    {
+      "range": [
+        0,
+        68
+      ],
+      "source_ordinals": [
+        0,
+        136
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "80487f178e310ac7a17c00aa9dc41af533c5ce26c6504c1499061e09a45a9d2b"
+      },
+      "camera_intent": "Low 16.52 mm full toy-scale tracking centers actual tiny driver, full toy and original supporting family; genuine baby-only current light is inside native scene.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "scene_start",
+      "reason_detail": "First causal image establishes that the very small child genuinely drives her own pink car while her larger family walks beside it.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.082468,
+        "max_turn_degrees": 0.157909,
+        "basis": "Original locked paced author curve; actual evaluated provider maximum within-shot 0.065357m, 0.006702deg. No interpolation across source-aligned cut."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Full moving toy, visible driver and real grounded escorts with actual plaza support.",
+      "depth_layers": "Park pavement foreground, toy father and lead at three depths, parking lot background",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "One coherent family and plaza for subsequent stall conflict."
+    },
+    {
+      "range": [
+        69,
+        146
+      ],
+      "source_ordinals": [
+        138,
+        292
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "80487f178e310ac7a17c00aa9dc41af533c5ce26c6504c1499061e09a45a9d2b"
+      },
+      "camera_intent": "Unchanged elevated 19 mm three-quarter establishing move; live parking occupancy, market access and clear marked routes.",
+      "location_id": "parking-storefront-contiguous",
+      "reason": "spatial_reorientation",
+      "reason_detail": "Story-motivated hard cut after the hook maps occupied rows and the exact blue sedan stall before it frees up.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.083698,
+        "max_turn_degrees": 0.216994,
+        "basis": "Original locked paced author curve; actual evaluated provider maximum within-shot 0.066409m, 0.056774deg. No interpolation across source-aligned cut."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Shows independently authored store facade, clock and two actual occupied marked vehicle rows; keeper proof verifies five vehicles.",
+      "depth_layers": "Near occupied row, front marked occupied row, moving toy and escorts, actual doorway/clock and market fascia at far wall.",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same coherent original shopping plaza with path continuity and persistent single parking target."
+    }
+  ]
+}
