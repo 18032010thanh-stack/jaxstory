@@ -144,6 +144,7 @@ ff1=minor('RespondingFirefighterA','dad','674b42','efb78a','364255',.75,[(0,18),
 ff2=minor('RespondingFirefighterB','mom','393649','c08860','364255',.71,[(0,18),(34.4,5)])
 walkers=[minor('Commuter'+str(i),'dad' if i%2 else 'rosa','4c4239','d79e79',c,.72+i*.04,[(0,20)]) for i,c in enumerate(('a05d39','315464','586843'))]
 for a in [red,baby,mom,ff1,ff2,*walkers]:
+ a.rotation_mode='QUATERNION'
  for o in [a,*a.children_recursive]:
   if o.type=='EMPTY':
    o['native_rest_matrix_basis_json']=json.dumps([[float(v) for v in q] for q in o.matrix_basis])
@@ -157,7 +158,10 @@ if path:=os.getenv('TOYS_DONOR_SNAPSHOT'):
  tmp=b.data.cameras.new('Neutral cast evidence camera data'); ca=b.data.objects.new('Neutral cast evidence camera',tmp);C.objects.link(ca)
  ca.location=(0,-18,7);ca.rotation_euler=(V((0,0,2.9))-ca.location).to_track_quat('-Z','Y').to_euler();S.camera=ca
  b.context.preferences.filepaths.save_version=0
+ S.frame_set(1);b.context.view_layer.update()
  b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(Path(path).resolve()),compress=True)
+ if os.getenv('TOYS_DONOR_ONLY')=='1':
+  print('TOYS_NATIVE_DONOR_ONLY: independently reopenable neutral baseline, NO RENDER');raise SystemExit(0)
  b.data.objects.remove(ca,do_unlink=True);b.data.cameras.remove(tmp)
 
 # Distinct locations authored from blank geometry on one stage; no complete map import.
@@ -468,16 +472,26 @@ def aim_dad(side, world):
  basis=dad.matrix_world@parent@pb.bone.matrix_local
  d=basis.inverted()@V(world)
  pb.rotation_quaternion=V((0,1,0)).rotation_difference(d)
-def aim_range(a,c,fn,ss=('Left','Right')):
- for fr in range(f(a),f(c)+1):
+def aim_range(a,c,fn,ss=('Left','Right'),floor=None):
+ for fr in range(f(a),f(c)+1,2):
   t=(fr-1)/30;S.frame_set(fr);b.context.view_layer.update()
   for side in ss:
-   p=dad.pose.bones[side+' Arm'];aim_dad(side,fn(t,side));p.keyframe_insert('rotation_quaternion',frame=fr)
+   p=dad.pose.bones[side+' Arm'];target=V(fn(t,side));aim_dad(side,target)
+   if floor is not None:
+    for _ in range(4):
+     b.context.view_layer.update();ev=b.context.evaluated_depsgraph_get()
+     mesh=[o.evaluated_get(ev) for o in dadbody if o.name.startswith((side+' Arm',side+' Hand'))]
+     z=min((o.matrix_world@V(q)).z for o in mesh for q in o.bound_box)
+     if z>=floor-.005:break
+     target.z+=max(.07,(floor-z)*.65);aim_dad(side,target)
+   p.keyframe_insert('rotation_quaternion',frame=fr)
 linear(dad,method='LINEAR')
-aim_range(0,1.31,lambda t,s:((-.89 if s=='Left' else .89),dad.location.y-1.37,3.83))
-aim_range(3.43,4.14,lambda t,s:(.91,2.61+max(0,t-3.60)*1.2,.83+max(0,t-3.50)*5.9),('Right',))
-aim_range(5.72,7.28,lambda t,s:((-.60 if s=='Left' else .60)-.90,-.35-max(0,t-5.73)*.50,1.08))
-aim_range(31.04,33.87,lambda t,s:(159+(-.95 if s=='Left' else .95),-3.54-max(0,t-32.60)*.33,1.44))
+aim_range(0,1.39,lambda t,s:((-.89 if s=='Left' else .89),dad.location.y-1.37,3.83-min(1,t)*.15))
+aim_range(3.43,4.14,lambda t,s:(.91,2.61+max(0,t-3.60)*1.2,.75+max(0,t-3.50)*5.9),('Right',),.055)
+aim_range(5.70,7.30,lambda t,s:((-.60 if s=='Left' else .60)-.90,-.35-max(0,t-5.73)*.50,1.49),floor=.055)
+aim_range(8.97,10.79,lambda t,s:(30.10+(-.72 if s=='Left' else .83),-.43-.14*sin(t*7),1.36+.050*sin(t*3)),floor=.055)
+aim_range(20.97,23.13,lambda t,s:(30.29+(-.93 if s=='Left' else .91),-.70+.1*sin(t*4),1.73),floor=.055)
+aim_range(31.04,33.87,lambda t,s:(159+(-.95 if s=='Left' else .95),-3.54-max(0,t-32.60)*.33,1.44),floor=.006)
 
 def D(side):return dad.matrix_world@dad.pose.bones[side+' Hand'].matrix@V((-.261 if side=='Right' else .261,.270,-.027))
 def palm(role,side):
@@ -493,10 +507,10 @@ def mid(a,c):return (a+c)*.5
 def dsign(t):return mid(D('Left'),D('Right'))+V((0,-.22,.22))
 def rsign(t):return mid(palm('Redhead','Left'),palm('Redhead','Right'))+V((0,-.24,.18))
 b.context.view_layer.update()
-on(toy,0,1.31,lambda t:mid(D('Left'),D('Right'))+V((0,-.18,-.13)),yaw=-14)
+on(toy,0,1.39,lambda t:mid(D('Left'),D('Right'))+V((0,-.18,-.13)),yaw=-14)
 # Same same-toy state persists across close-up, excuse, reaching and blocked contact.
-S.frame_set(f(1.31));pp=toy.location.copy()
-for t,p,y,px in [(1.34,pp,-14,0),(1.44,(.64,2.58,.053),-13,0),(3.19,(.64,2.58,.053),-13,0),(3.50,(.64,2.58,.053),-13,0)]:
+S.frame_set(f(1.39));pp=toy.location.copy()
+for t,p,y,px in [(1.39,pp,-14,0),(1.46,(.64,2.58,.053),-13,0),(3.19,(.64,2.58,.053),-13,0),(3.50,(.64,2.58,.053),-13,0)]:
  placement(toy,t,p,y,px)
 def latch_toy(t):
  u=max(0,min(1,(t-3.50)/.28));u=u*u*(3-2*u)
@@ -529,6 +543,9 @@ on(hat,21.30,23.13,lambda t:palm('BabySister','Right')+V((0,-.12,.06)),yaw=-12)
 for t,p,y in [(31.03,(0,-7.76,.002),0),(32.57,(0,-7.76,.002),0),(33.89,(.02,-8.08,.002),0),(38.21,(.02,-8.08,.002),0)]:
  placement(engine,t,p,y)
 visible(engine,31.03,40)
+# Dad is absent from the street/curtain setup; he is revealed on the lawn only when source establishes him.
+for o in [dad,*dad.children_recursive]:
+ key(o,'hide_render',23.15,True);key(o,'hide_render',31.03,False);linear(o,{'hide_render'},'CONSTANT')
 def plane_underhand(t):
  p=mid(D('Left'),D('Right'))
  return (p.x,p.y+.32,p.z-.01)

@@ -16,7 +16,6 @@ COMMON_FILES={
  'prepare_redhead.py':'96edabbbadf5ce1b888195e0f7e15f43d0c66056',
  'rear_wardrobe_redhead.py':'95306156501a7a21225a8302151c0d5bb295fe8',
 }
-DAD_SHA='185881115e4cac44fa2794e9909e5bda55c524f5e305a97e29e34d4876a322b4'
 def fetch(url,path,hexsum,mode,size=None):
  path.parent.mkdir(parents=True,exist_ok=True)
  req=urllib.request.Request(url,headers={'User-Agent':'Jax-Family-EP04-Pinned-Source'})
@@ -35,14 +34,14 @@ def main():
  for n,h in COMMON_FILES.items():jobs.append((REPO+CENTRAL+'/'+COMMON+n,w/'common-recipe'/n,h,'git'))
  for d in json.loads((HERE/'actor-stage-inputs.json').read_text()):jobs.append((d['url'],w/'stage'/d['path'],d['verified'],'git',d['bytes']))
  for name,d in json.loads((HERE/'prop_sources.json').read_text()).items():jobs.append((d['url'],w/'props'/(name+'.glb'),d['sha256'],'sha256',d['bytes']))
- jobs.append((REPO+'80a4d152e7f34c38513b5b0d8279552b41dc468f/lab/Dad-Tank-V2.blend',w/'dad-upstream.blend',DAD_SHA,'sha256'))
  with ThreadPoolExecutor(5) as pool:list(pool.map(lambda q:fetch(*q),jobs))
  r=w/'private-redhead'
  subprocess.run([sys.executable,str(w/'common-recipe/prepare_redhead.py'),str(r),'--blender',a.blender],check=True)
  def blender(script,*argv):
   subprocess.run([a.blender,'-b','-t','4','--disable-autoexec','--python-exit-code','1','--python',str(HERE/script),'--',*map(str,argv)],check=True)
- dar=w/'dad-private.blend'
- blender('extract_tank.py',w/'dad-upstream.blend',r/'Misc',dar)
+ d=w/'private-approved-dad'
+ subprocess.run([sys.executable,str(HERE/'prepare_dad_approved.py'),str(d),str(r/'Misc'),'--blender',a.blender],check=True)
+ dar=d/'DadTank_JaxFamily_ApprovedSlipperE.blend'
  native=w/'native.blend';os.environ['TOYS_DONOR_SNAPSHOT']=str(w/'neutral-cast-private.blend');blender('build_toys.py',w/'stage',r/'Redhead_JaxFamily_Donor.blend',dar,r/'Misc',w/'props',a.stage,native)
  assert native.is_file()
  print('EP04 assembly completed without rendering; native remains private.')
