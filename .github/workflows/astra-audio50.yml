@@ -1,7 +1,7 @@
 name: Teacher 50s stereo sound edit
 on:
   push:
-    branches: [test/astra-audio50]
+    branches: [test/astra-bgm50]
     paths: ['astra/pa10/remix.py','.github/workflows/astra-audio50.yml']
 permissions:
   contents: write
@@ -31,22 +31,22 @@ jobs:
           python3 library/production-v2/audio-library/original/restore.py --output bank
           mkdir out
           /usr/bin/python3 astra/pa10/remix.py
-          ffmpeg -v error -i source/Teacher50.mp4 -i stereo.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart out/Teacher50-stereo.mp4
-          for f in source/Teacher50.mp4 out/Teacher50-stereo.mp4; do
+          ffmpeg -v error -i source/Teacher50.mp4 -i stereo.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart out/Teacher50-music.mp4
+          for f in source/Teacher50.mp4 out/Teacher50-music.mp4; do
             ffmpeg -v error -i "$f" -map 0:v -c copy -f hash - > "$f.hash"
           done
           cmp source/*.hash out/*.hash
           rm out/*.hash
-          ffprobe -v error -show_entries stream=duration,channels,nb_frames,sample_rate out/Teacher50-stereo.mp4
-          ffmpeg -hide_banner -i out/Teacher50-stereo.mp4 -vn -af volumedetect -f null - 2>&1 | tail -6
+          ffprobe -v error -show_entries stream=duration,channels,nb_frames,sample_rate out/Teacher50-music.mp4
+          ffmpeg -hide_banner -i out/Teacher50-music.mp4 -vn -af volumedetect -f null - 2>&1 | tail -6
       - uses: actions/upload-artifact@v4
         with:
           path: out
-          name: Teacher50-stereo
+          name: Teacher50-music
       - name: Publish separate download
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           tree=$(for f in out/*; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$f")" "${f##*/}"; done | git mktree)
           commit=$(git commit-tree "$tree" -m "Teacher audio mix $GITHUB_SHA")
-          git push origin "$commit:refs/heads/delivery/astra-teacher50-stereo"
+          git push origin "$commit:refs/heads/delivery/astra-teacher50-music"

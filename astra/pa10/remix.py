@@ -47,21 +47,32 @@ for scene,f,event,name,g,p in [
 ('mother',1384,'Mời má con','comedy_dry_pop',-10,-.13),
 ('end',1482,'Loa phát câu cuối','Teacher_V2_pa_crackle_custom',-11,0)]:
     cue(scene,f,event,name,g,p)
-# Edit the non-looping score at scene breaks, starting on beats.
-for start,end,beat,g in [(0,298,0,-16),(304,598,24,-16),(661,788,48,-18),(830,965,60,-17),(1040,1177,68,-17),(1181,1225,76,-19),(1230,1379,78,-17)]:
-    a=start*1600;b=end*1600;k=round(beat*60/138*R)
-    x=music[k:k+b-a].copy()
-    x[:1440]*=np.linspace(0,1,1440)[:,None]
-    x[-7200:]*=np.linspace(1,0,7200)[:,None]
-    gain=min(g,-32-20*np.log10(np.sqrt(np.mean(x*x))))
-    bed[a:b]=x*db(gain)
-    w.writerow(['score',start,f'to frame {end}, beat {beat}','Teacher_V1_138',round(gain,2),0,a])
-for a,b in [(1.0,1.48),(3.21,4.23),(5.32,5.58),(5.85,6.52),(7.04,8.55),(12.91,13.96),(18.78,19.74),(24.78,26),(29.95,31.98),(38.06,38.81),(43.12,44.5)]:
+# Return to the opening motif as the test is revealed, then play the full ending.
+def beat(n):return round(n*R*60/138)
+cut=beat(48);back=beat(24);fade=round(.06*R)
+bed[:cut]=music[:cut]
+bed[cut:cut+len(music)-back]=music[back:]
+u=np.linspace(0,1,fade)[:,None]
+bed[cut-fade:cut]=music[cut-fade:cut]*(1-u)+music[back-fade:back]*u
+w.writerow(['score',0,'Opening to beat 48','Teacher_V1_138',0,0,0])
+w.writerow(['score',round(cut/1600),'Return to beat 24 through finale','Teacher_V1_138',0,0,cut])
+# Keep a short natural tail under the last speaker shot.
+bed[cut+len(music)-back-int(.18*R):cut+len(music)-back]*=np.linspace(1,0,int(.18*R))[:,None]
+sf.write('out/Teacher50-BGM.flac',bed,R,subtype='PCM_16')
+with zipfile.ZipFile('out/JAX-Audio-Teacher50.zip','w') as archive:
+    for f in root.rglob('*'):
+        if f.is_file() and f.suffix!='.zip':archive.write(f,str(f.relative_to(root)))
+    archive.write('out/Teacher50-BGM.flac','EDITS/Teacher50-BGM.flac')
+    archive.writestr('EDITS/README.txt','Teacher50, 48 kHz stereo. Original Teacher V1 138 BPM score, beat 48 returns to beat 24. No speech or effects. Original manifests cover the original bank only.')
+gain=min(-2,-26-20*np.log10(np.sqrt(np.mean(bed*bed))))
+bed*=db(gain)
+w.writerow(['music_bus',0,'Music level','Teacher_V1_138',round(gain,2),0,0])
+for a,b in [(1.0,1.48),(3.21,4.23),(5.32,5.58),(5.85,6.52),(7.04,8.55),(12.91,13.96),(18.78,19.74),(24.78,26),(29.95,31.98),(38.06,38.81),(32.98,34.52),(43.12,44.5),(46.04,47.33),(48.55,49.45)]:
     i,j=round(a*R),round(b*R)
-    bed[i-3600:i]*=np.linspace(1,.19,3600)[:,None]
-    bed[i:j]*=.19
-    bed[j:j+10080]*=np.linspace(.19,1,10080)[:,None]
-    w.writerow(['duck',round(a*30),f'until {b}s','Teacher_V1_138',-14.42,0,i])
+    bed[i-3600:i]*=np.linspace(1,.39,3600)[:,None]
+    bed[i:j]*=.39
+    bed[j:j+10080]*=np.linspace(.39,1,10080)[:,None]
+    w.writerow(['duck',round(a*30),f'until {b}s','Teacher_V1_138',-8.18,0,i])
 log.close()
 mix=voice[:,None]+bed+fx
 mix*=.87/max(.88,np.max(abs(mix)))
