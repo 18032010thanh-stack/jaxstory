@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "actor": "Redhead",
+  "role": "older brother main",
+  "outfit_elements": {
+    "outer": "red_black_streetwear_jacket",
+    "inner": "black_shirt",
+    "necklace": "star",
+    "pants": "jeans"
+  },
+  "previous_actual_independent_pass": "Corrected shared cast only independently approved by A5; ancient unrelated scene not reused",
+  "prior_corrected_actual_github_cast_view_evidence": {
+    "kind": "cast-only native neutral witness; no scene or episode approval",
+    "actor": "Redhead",
+    "source_inventory_sha256": "30c795b94072d9eb826da5cdcfe991d677caa695c313fdcb6a01160d6449e4e5",
+    "role": "older brother main",
+    "misc_id": 18,
+    "blender": "4.3.2",
+    "engine": "CYCLES CPU",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "samples": 12,
+    "denoise": true,
+    "views": {
+      "front": {
+        "portrait_uv_bounds": [
+          0.051763493567705154,
+          0.13536617159843445,
+          0.9482362866401672,
+          0.8447025418281555
+        ],
+        "yaw_from_front": 0,
+        "lens_mm": 54,
+        "png_sha256": "4a648ae933aedac2802ce4e8c523eb608a16b7b4ed41343b73498c3bf0529cbc"
+      },
+      "oblique": {
+        "portrait_uv_bounds": [
+          0.11310898512601852,
+          0.11604060232639313,
+          0.9369727969169617,
+          0.8554467558860779
+        ],
+        "yaw_from_front": 38,
+        "lens_mm": 54,
+        "png_sha256": "fbaa964e126535411948fd94e916d3713078eef36500cf2912c47e0a768a71dc"
+      },
+      "rear": {
+        "portrait_uv_bounds": [
+          0.051763977855443954,
+          0.13536617159843445,
+          0.9482367038726807,
+          0.8487102389335632
+        ],
+        "yaw_from_front": 180,
+        "lens_mm": 54,
+        "png_sha256": "690458e135b4ab6ff39a452fe8fb44f213928ed3a39b6070dfb7ef0aa2eca3b5"
+      }
+    },
+    "mode": "render",
+    "provider": {
+      "GITHUB_REPOSITORY": "18032010thanh-stack/jaxstory",
+      "GITHUB_RUN_ID": "53000847590",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_JOB": "cast",
+      "GITHUB_SHA": "bab9fb13b88b5293988854e6a07163b913f2a0b7",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_OS": "Linux"
+    }
+  },
+  "exact_current_provider_binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "693c670ef87bd37dfe4ff54bb52dab0f86db5dc4",
+    "run_id": 53025332163,
+    "run_attempt": 1,
+    "job_id": 164188317150,
+    "native_sha256": "7979bb07402583d1944667a8defc7f15c370265a9fe487928beae6c47a8b69d5",
+    "snapshot_sha256": "f154c016e59d0ce5e98b239ee62d848f4c312585a0db219717a0c7a51483ba26",
+    "same_run_neutral_snapshot_sha256": "502b06bf002e6ff4bef1a6b9c24b7e9c32624601688b30856ae9dc3999d915d7",
+    "same_run_visibility_sha256": "879c8da7bdcf4d1ab268e6b4edddfafa7d5d02575acf9ffccb069e7e2e3ba4cd",
+    "same_run_opening_motion_sha256": "937fe7c89b084879edc878e79342d054eb52d2e077470b7ebaee4d581cd4523e",
+    "same_run_opening_visual_logic_sha256": "a90b4503c3042c4f9a78baea294f0dd55db2779e4ccf4fde7f7593d3ad86c927",
+    "current_actual_face_witness_sha256": "ba3d43225880c282b50eb492152bb06272a0aa6a52d900806d74d4ba2004df1c",
+    "neutral_actual_face_witness_sha256": "7898b00cfed443b50b808d292b391159b2c3fb0621cd2a8854a56399f380aa86",
+    "authorized_output_ordinals": [
+      16,
+      143,
+      196
+    ]
+  },
+  "reviewed_current_protected_identity": {
+    "face": "20afeacd5734c36c61d30d3736fe9fa346166aedadeb5d26f162b48018b7a670",
+    "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+    "rig": "7dd39512859000f4d2713554dfc6047998b1aba839d5d6f403d3fe5ae8a40f02",
+    "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+    "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+  },
+  "same_job_independent_protected_identity": {
+    "face": "20afeacd5734c36c61d30d3736fe9fa346166aedadeb5d26f162b48018b7a670",
+    "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+    "rig": "7dd39512859000f4d2713554dfc6047998b1aba839d5d6f403d3fe5ae8a40f02",
+    "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+    "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+  },
+  "current_project_actor_donor_equivalence": true,
+  "current_render_reachable_authentic_misc_verified_not_outfit_change": {
+    "17": {
+      "source_ordinal": 32,
+      "rendered_actor_texture_ids": {
+        "Redhead | Head": 47,
+        "R6 | Head": 59,
+        "BabySister | Head": 44
+      }
+    },
+    "144": {
+      "source_ordinal": 286,
+      "rendered_actor_texture_ids": {
+        "Redhead | Head": 32,
+        "R6 | Head": 39,
+        "BabySister | Head": 44
+      }
+    }
+  },
+  "scope": "Canonical actual prior shared corrected cast, plus exact genuine R23 protected outfit and reachable authorized face state. No new scene/visual QA claim."
+}
