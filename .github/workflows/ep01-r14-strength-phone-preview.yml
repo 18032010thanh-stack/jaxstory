@@ -1,0 +1,255 @@
+# Root-authorized released standard lane: independent current native gate before preview pixels.
+name: EP01 R14 S01 full phone motion QA ONLY
+on:
+  push:
+    branches: [jax-family-ep01-strength-r14-phone-inert-20270101]
+    paths: [.github/workflows/ep01-r14-strength-phone-preview.yml]
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [numeric-only, phone-motion-only]
+        default: numeric-only
+        required: true
+        description: Verified current numeric first. Full phone motion requires its own A5 and Root authorization.
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep01-strength-r14-phone-preview-only
+  cancel-in-progress: false
+jobs:
+  ep01-strength-r14-phone:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.ref == 'refs/heads/jax-family-ep01-strength-r14-phone-inert-20270101'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EP01: ep01-strength
+      TOOLS: ep01-strength/preview-r14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ep01-strength
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Export actual host-relative private paths
+        run: |
+          set -euo pipefail
+          printf 'JV=%s\nPROOF=%s\n' "$RUNNER_TEMP/ep01-r14-phone/native" "$RUNNER_TEMP/ep01-r14-provider-proof" >> "$GITHUB_ENV"
+      - name: Install approved Blender runtime with official checksum
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          # Exact Linux x64 archive from the Blender 4.3.2 official SHA-256 list.
+          # Do not make a separate hot-path request for the already verified digest.
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          bytes=368852356
+          verified=no
+          for base in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender https://download.blender.org; do
+            printf 'Blender Foundation-listed archive source: %s\n' "$base"
+            rm -f -- "$file.part"
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 150 --retry 1 --retry-delay 1 "$base/release/Blender4.3/$file" -o "$file.part" \
+              && test "$(stat -c %s "$file.part")" = "$bytes" \
+              && printf '%s  %s\n' "$expected" "$file.part" | sha256sum --check --status; then
+              mv -- "$file.part" "$file"
+              verified=yes
+              break
+            fi
+          done
+          test "$verified" = yes
+          printf '%s  %s\n' "$expected" "$file" | sha256sum --check
+          tar xf "$file" --no-same-owner
+          version="$("$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | sed -n '1p')"
+          test "$version" = 'Blender 4.3.2'
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Verify exact execution mode and construct source scene without rendering
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$TOOLS/install_exact_preview_fork.py" "$V"
+          /usr/bin/python3 "$EP01/workflow-draft/choose_native_reader.py" verified-cache production-v1-system/style_collect.py "$EP01/proposed/style_collect_stock_reference.py" "$EP01/proposed/verified-a1-runtime.json" "$RUNNER_TEMP/ep01-native-reader-choice.json"
+          for f in build_strength.py strength_cast.py strength_core.py strength_sets.py source_motion.py source_footwork.py source_integer_transfers.py source_stance_subframes.py face_and_prop_bounds.py source-story.json camera-author-intents.json make_stage_inputs.py stage_metadata.py live_misc_surface_probe.py ceiling_source_cues.py r11_precise_subject_cues.py precise_weak_prop_review.py fridge_clearance_and_support.py; do
+            test -f "$TOOLS/source-overlay/$f"
+            cp "$TOOLS/source-overlay/$f" "$EP01/$f"
+          done
+          /usr/bin/python3 "$EP01/prepare_strength.py" "$RUNNER_TEMP/ep01-r14-phone" --blender blender --scene s01-home
+          cp batch/language-policy-approval.json "$JV/owner-language-approval.json"
+          cp "$EP01/dialogue-vi.srt" "$JV/dialogue-vi.srt"
+          blender -b "$JV/Strength_V11_WORKING.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$EP01/make_stage_inputs.py" -- "$JV" s01-home
+          blender -b "$JV/cast-neutral.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/collect_donor.py" -- "$JV"
+          blender -b "$JV/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$TOOLS/phone_scope.py" -- "$JV"
+          /usr/bin/python3 "$TOOLS/preview_spec.py" normal-staging "$JV"
+          /usr/bin/python3 "$TOOLS/preview_spec.py" neutral-staging "$JV"
+      - name: Exact current preview-native source, independent neutral and full physical preflight
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          N="$JV/Strength_S01_R14_PHONE_QA_ONLY.blend"
+          (
+            mv "$JV/spec.json" "$JV/prior-preview-spec.json"
+            trap 'mv -f -- "$JV/prior-preview-spec.json" "$JV/spec.json"' EXIT
+            cp "$JV/neutral-collection-spec.json" "$JV/spec.json"
+            /usr/bin/python3 "$V" style-collect "$JV" "$JV/donor.json" --threads 2
+          )
+          /usr/bin/python3 "$V" style-collect "$JV" "$JV/native.json" --threads 3
+          /usr/bin/python3 "$EP01/stage_metadata.py" "$JV"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/trace_native_visibility.py" -- "$JV/native.json" "$JV/actual-candidate-visibility.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/face_and_prop_bounds.py" -- "$JV/actual-face-and-prop-bounds.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/r11_precise_subject_cues.py" --python "$EP01/fridge_clearance_and_support.py" -- "$JV/source-cues-native-review.json" "$JV/fridge-focused-native-physical.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/live_misc_surface_probe.py" -- "$JV/live-misc-surface-proof.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/precise_weak_prop_review.py" -- "$JV/native-story-prop-proof.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/weak_section_closure_probe.py" -- "$JV/weak_section_closure.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/ceiling_source_cues.py" -- "$JV/ceiling-source-cues.json"
+          blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$TOOLS/causal_native_preflight.py" -- "$JV/causal-frame-native.json"
+          blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$TOOLS/causal_subframes_s01.py" -- "$JV/causal-subframe-native.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$TOOLS/check_gait.py" -- "$JV/grounded-gait-probe.json"
+          /usr/bin/python3 "$TOOLS/preview_actual_admission.py" "$JV"
+          /usr/bin/python3 "$TOOLS/publish_numeric_only.py" "$JV" "$RUNNER_TEMP/ep01-r14-safe-numeric"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-r14-S01-phone-complete-numeric-only
+          path: ${{ runner.temp }}/ep01-r14-safe-numeric/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Require current exact A5 and Root preview-only authorization, then bind one real runner
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$TOOLS/preview_provider_gate.py" await-review "$JV" "$PROOF" --timeout 840
+          /usr/bin/python3 "$V" init "$JV"
+          mkdir -p "$PROOF/durable"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$PROOF/checkpoint-recipient.pem"
+          printf '%s  %s\n' 4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a "$PROOF/checkpoint-recipient.pem" | sha256sum --check --status
+          /usr/bin/python3 "$V" runner-partition "$JV" "$PROOF/capacity.json" "$PROOF/plan.json" --workers 1 --only 0:148
+          /usr/bin/python3 "$TOOLS/preview_provider_gate.py" bind "$JV" "$PROOF"
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" prepare 0 "$JV" "$PROOF" "$PROOF/durable/block-00" "$PROOF/checkpoint-recipient.pem"
+      - id: block00
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-phone-prerender-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r14-provider-proof/durable/block-00/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Independent exact no-pixel native checkpoint readback before any preview render
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        env:
+          ARTIFACT_ID: ${{ steps.block00.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" readback 0 "$JV" "$PROOF/durable/block-00" "$ARTIFACT_ID"
+      - name: Actual full phone scene block 1 · 0–49
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$V" render "$JV" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json" --only 0:49
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" prepare 1 "$JV" "$PROOF" "$PROOF/durable/block-01" "$PROOF/checkpoint-recipient.pem"
+      - id: block01
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-phone-block-01-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r14-provider-proof/durable/block-01/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Exact durable provider readback 1 before any rendering continues
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        env:
+          ARTIFACT_ID: ${{ steps.block01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" readback 1 "$JV" "$PROOF/durable/block-01" "$ARTIFACT_ID"
+      - name: Actual full phone scene block 2 · 50–99
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$V" render "$JV" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json" --only 50:99
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" prepare 2 "$JV" "$PROOF" "$PROOF/durable/block-02" "$PROOF/checkpoint-recipient.pem"
+      - id: block02
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-phone-block-02-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r14-provider-proof/durable/block-02/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Exact durable provider readback 2 before any rendering continues
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        env:
+          ARTIFACT_ID: ${{ steps.block02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" readback 2 "$JV" "$PROOF/durable/block-02" "$ARTIFACT_ID"
+      - name: Actual full phone scene block 3 · 100–148
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$V" render "$JV" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json" --only 100:148
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" prepare 3 "$JV" "$PROOF" "$PROOF/durable/block-03" "$PROOF/checkpoint-recipient.pem"
+      - id: block03
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-phone-block-03-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r14-provider-proof/durable/block-03/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Exact durable provider readback 3 before any rendering continues
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        env:
+          ARTIFACT_ID: ${{ steps.block03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" readback 3 "$JV" "$PROOF/durable/block-03" "$ARTIFACT_ID"
+      - name: Verify exact whole unsigned runner receipts and three durable blocks
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" final-receipts "$JV" "$PROOF" "$PROOF/safe-confirmed-blocks"
+      - id: sealed_motion
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-phone-original-sealed-motion-receipts-NOT-FINAL
+          path: ${{ runner.temp }}/ep01-r14-provider-proof/safe-confirmed-blocks/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify independent provider readback of the sealed full raw-motion receipts
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        env:
+          ARTIFACT_ID: ${{ steps.sealed_motion.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/durable_phone_blocks.py" readback-receipts "$JV" "$PROOF" "$ARTIFACT_ID"
+      - name: Export actual 149-frame phone mute preview, not a production export
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$TOOLS/preview_only_mux.py" "$JV" "$PROOF" "$RUNNER_TEMP/ep01-r14-phone-only"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'phone-motion-only'
+        with:
+          name: ep01-r14-S01-149frames-432x768-MUTE-QA-ONLY-NOT-FINAL
+          path: ${{ runner.temp }}/ep01-r14-phone-only/
+          if-no-files-found: error
+          retention-days: 3
