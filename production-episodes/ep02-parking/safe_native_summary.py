@@ -17,6 +17,12 @@ lotpath=p/'r14-occupancy-full-sweep.json';lot=json.loads(lotpath.read_text())
 assert lot['native_sha256']==hashlib.sha256((p/'Parking_full_v11.blend').read_bytes()).hexdigest()
 assert not lot['crosswalk_static_geometry_pairs'] and not lot['vehicle_right_bay_future_clearance_candidates']
 shutil.copyfile(lotpath,out/lotpath.name);supplement[lotpath.name]=hashlib.sha256(lotpath.read_bytes()).hexdigest()
+spec=json.loads((p/'spec.json').read_text())
+if spec.get('production_trial_kind')=='whole_s01_v11_motion':
+ eq=p/'r14-motion-equivalence.json';e=json.loads(eq.read_text())
+ assert e['actual_new_native_sha256']==d['native_sha256'] and e['actual_new_snapshot_sha256']==hashlib.sha256(n).hexdigest()
+ for f in [eq,p/'r14-motion-basis.json']:
+  shutil.copyfile(f,out/f.name);supplement[f.name]=hashlib.sha256(f.read_bytes()).hexdigest()
 
 prov=provider_gate.provider(provider_gate.env());evidence=provider_gate.gate_expected(provider_gate.env(),p,prov,d)
 hits=collections.defaultdict(list)

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "status": "Approved R14 two actual images only; equal current numeric state is a motion-trial precondition and never a new approval",
+  "old_accepted_actual_provider": {
+    "schema": 1,
+    "episode": "ep02-parking",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "622e6b7e62b9d74b729b8abb89b3f4dcbf22b6dd",
+    "run_id": 53015283599,
+    "run_attempt": 1,
+    "job_id": 164154824767,
+    "native_sha256": "a735d654949687474f8e1a3311138bb222a411c844462491c6a003c4ac4e5b83",
+    "snapshot_sha256": "045e9439e184a00f18893b2cb55535cd0a85043e467f5bb1cf2b07345921ac58",
+    "authorized_output_ordinals": [
+      16,
+      105
+    ]
+  },
+  "actual_witness_job_sha256": "af4b1610e8b29a35f1f09979c75188bd0447d9ca18581bc8dc9d6a72dd810218",
+  "actual_witness_frame_hashes": {
+    "16": {
+      "file_sha256": "42249793be1cdea67637b3b67266f6701ae2b5d9e227c912bacdfaa0873de762",
+      "rgb_sha256": "ca3e66ed1e251522d228d7a220d2bcabd67297cb8a776e12d6af3010b4eee1cc"
+    },
+    "105": {
+      "file_sha256": "9a370301917d094d343e10fb60f51375c1f3f3f797d22609478c8680980bf06d",
+      "rgb_sha256": "5a0d20b77c032e03e7b3feda302996d0a5f566f5494bf049be0008b9e69ce2cf"
+    }
+  },
+  "exact_evaluated_state_sections": {
+    "actor_identities": "2d889db7a0cc1e2a14e0e16fd119bc52bde5922b1f9f853e061b7b5d76aeb0c9",
+    "blender_first_frame": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "camera_render_mapping": "60d08f0e68f24a998a34a1c69cc23c2f2770acad5454279ede1176350252bba5",
+    "cameras": "bb2d9a64d75117890a7fb23abdbc2358ff03344c074e63c1e27d03170b3c0a58",
+    "cinematic": "df6814996b9e9b988d130f2c7f9adfbdbda67d76255382a2953f0f710e36f622",
+    "diagnostics": "eb465e15f20457a523dbd58e30c0343e5a25fe8d079c157035ed978fb0d7a1bd",
+    "engine": "26ee40d79f12aecad9c58ac64feef5edb443f16cc16bd80ab42943092322eaa4",
+    "fps": "18acb1b7f7fddd6874d3fa34f15b1c4f92e1f820ba5c76cdd7b6818aabde4b59",
+    "frame_range": "759a3b39d47de9189b1fbd5f834559daedede6201d40072b034fa410c6f686c0",
+    "frames": "84f44699d17b80a626616eb7dbf24da34fc45cd9c796d290575d81155bc9a93b",
+    "limits": "56066d76c282a2e24591082fad167e9ebb0f0d2873324b77dc82eb1ca1fa2454",
+    "method": "2a3389d430957bd7b9625d236619561860f19e3be31a7586e34407e56e60b03a",
+    "prop_anchors": "af70a8be0df49707f726d63192075e3234d6e816960c006909b88349f8dcf2d9",
+    "resolution": "7e85e79137305d377e77d0946416b237ada61adccd7c1f41a7fe9cbaed103b35",
+    "roles": "9edbe4fceafdb78945d5fb26ebb208182baf5e76a34714ee125f47c1dd7f9d5f",
+    "schema": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  }
+}

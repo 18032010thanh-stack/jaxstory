@@ -9,6 +9,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('job',type=Path);ap.add_argument('--native',default='Parking_v11.blend')
  ap.add_argument('--part',type=int,default=0,help='0: all source; 1..8: narrative scene number')
+ ap.add_argument('--whole-s01-motion',action='store_true',help='Fresh exact R14 whole S01 motion trial only; not an automatic approval')
  ns=ap.parse_args();p=ns.job.resolve();m=p/ns.native
  src=load(p/'source-clock.json');rep=load(m.with_suffix('.native.json'))
  if src['source_sha256']!='4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555':raise ValueError('Wrong supplied source bytes')
@@ -42,12 +43,18 @@ def main():
  deps=['inventory.json','native.json','donor.json','contract.json','story.json','assets.json','physical.json','cinematic.json',
    'build_parking.py','collector-runtime.json','parking.vi.srt','language-policy-approval.json','role-source-evidence.json','canonical-donor-evidence.json',
    'canonical-outfit-evidence.json','ASSET_PROVENANCE.md','camera-source-intents.json',numeric_name,'locked-paths.json','s01-targeted-physical.json','s01-face-preflight.json','r14-occupancy-full-sweep.json',*subjects]
+ if ns.whole_s01_motion:
+  assert ns.part==1 and [a,z]==[0,146]
+  deps.extend(['r14-motion-basis.json','r14-motion-equivalence.json'])
  deps=list(dict.fromkeys(deps))
  spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep02-parking','scene':scene,'attempt':'a2-r14-live-material-occupied-lot-face-fill',
    'backend':'github-actions-ubuntu-24-cycles-cpu-blender-4.3.2','source_clock':'source-clock.json','native_blend':m.name,
    'style_contract':'contract.json','inventory':'inventory.json','native_evidence':'native.json','donor_snapshot':'donor.json',
    'story_lock':'story.json','asset_ledger':'assets.json','physical_review':'physical.json','cinematic_plan':'cinematic.json',
    'dependencies':deps,'output_ordinals':[a,z],'blender_first_frame':a+1,'resolution':[1080,1920],'engine':'CYCLES','execution_policy':'github_actions_only'}
+ if ns.whole_s01_motion:
+  spec['production_trial_kind']='whole_s01_v11_motion'
+  spec['attempt']='a2-r14-whole-s01-motion-fresh-provider'
  (p/'spec.json').write_text(json.dumps(spec,indent=2)+'\n')
  print(json.dumps({'collect_only':True,'scene':scene,'ordinals':[a,z],'dependency_count':len(deps),'await_exact_review':True}))
 if __name__=='__main__':main()

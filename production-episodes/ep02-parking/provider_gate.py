@@ -46,15 +46,24 @@ def gate_expected(e,job,provider_read,d):
  r=read(job/'spec.json')
  need(r['episode']=='ep02-parking' and r['scene']=='s01' and r['output_ordinals']==[0,146],'Only full S01 window admitted')
  need(d['native_sha256']==sha(job/r['native_blend']) and d['frame_range']==r['output_ordinals'],'Native evidence does not bind exact runner bytes')
- return {'schema':1,'episode':'ep02-parking','scene':'s01','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
+ basis={'schema':1,'episode':'ep02-parking','scene':'s01','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
          'run_id':int(e['GITHUB_RUN_ID']),'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'job_id':provider_read['job']['id'],
-         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'authorized_output_ordinals':[16,105]}
+         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json')}
+ if r.get('production_trial_kind')=='whole_s01_v11_motion':
+  v=read(job/'r14-motion-equivalence.json')
+  need(v['actual_new_native_sha256']==basis['native_sha256'] and v['actual_new_snapshot_sha256']==basis['snapshot_sha256'],
+       'Full motion trial equality proof does not bind to current native')
+  return {**basis,'authorized_output_ordinal_range':[0,146],'authorization_scope':'whole_s01_v11_motion',
+          'accepted_r14_basis_sha256':sha(job/'r14-motion-basis.json'),'current_equivalence_sha256':sha(job/'r14-motion-equivalence.json')}
+ need('production_trial_kind' not in r,'Unrecognized provider trial kind')
+ return {**basis,'authorized_output_ordinals':[16,105]}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
  ids=[g.get(k) for k in ('producer','qa','root')]
  need(all(isinstance(i,str) and bool(re.fullmatch(r'[a-z][a-z0-9-]{1,50}',i)) for i in ids) and len(set(ids))==3,'Separate actual producer, QA and Root required')
- need(g.get('decision')=='PASS_NATIVE_FOR_V11_WITNESSES' and g.get('free_authorized') is True and g.get('max_free_parallel_jobs')==1,'No exact affirmative free one-lane V1.1 authorization')
+ expect='PASS_NATIVE_FOR_V11_WHOLE_SCENE_MOTION_TRIAL' if required.get('authorization_scope')=='whole_s01_v11_motion' else 'PASS_NATIVE_FOR_V11_WITNESSES'
+ need(g.get('decision')==expect and g.get('free_authorized') is True and g.get('max_free_parallel_jobs')==1,'No exact affirmative free one-lane V1.1 authorization')
  need(isinstance(g.get('why'),str) and len(g['why'].strip())>=15,'Missing actual approving rationale')
  need(COMMIT.fullmatch(g.get('evidence_commit','')) and isinstance(g.get('evidence_files'),dict) and set(g['evidence_files'])==REQUIRED,'Exact immutable evidence files required')
  need(all(SHA.fullmatch(v) for v in g['evidence_files'].values()),'Approval files must be pinned to byte checksums')
@@ -62,7 +71,8 @@ def validate_approval(g,required):
 def await_root(job,out,seconds):
  e=env();data=read(job/'native.json')
  pr=provider(e);exp=gate_expected(e,job,pr,data)
- name=f"batch/approvals/ep02-parking/s01/{exp['run_id']}-{exp['run_attempt']}.json"
+ channel="s01-motion" if exp.get('authorization_scope')=='whole_s01_v11_motion' else "s01"
+ name=f"batch/approvals/ep02-parking/{channel}/{exp['run_id']}-{exp['run_attempt']}.json"
  out.mkdir(exist_ok=True)
  write(out/'approval-request.json',{**exp,'required_review_files':sorted(REQUIRED),'deadline_seconds':seconds,'expected_path':name,'root_branch':CENTRAL})
  print(f"Awaiting exact A5 and Root approval in {name} up to {seconds}s",flush=True)
@@ -103,7 +113,8 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==[[16,16],[105,105]] and len(plan['shards'])==1,'Root admitted only two exact S01 witness frames')
+ desired=[[0,146]] if exp.get('authorization_scope')=='whole_s01_v11_motion' else [[16,16],[105,105]]
+ need(plan['core']==desired and len(plan['shards'])==1,'Provider actual one-lane core differs from exact Root/A5 approval scope')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],
