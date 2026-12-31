@@ -5,12 +5,14 @@ on:
     paths: ['episodes/parking/RENDER_REQUEST.txt']
 permissions:
   contents: read
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       mode: ${{ steps.plan.outputs.mode }}
+      picture_sha: ${{ steps.plan.outputs.picture_sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -33,12 +35,14 @@ jobs:
       JAX_SPP: ${{ matrix.spp || 4 }}
       JAX_W: ${{ matrix.w }}
       EP_TASK: ${{ toJSON(matrix) }}
+      PICTURE_SHA: ${{ needs.plan.outputs.picture_sha }}
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '4'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          ref: ${{ needs.plan.outputs.picture_sha }}
           sparse-checkout: |
             scripts
             assets/cast
@@ -51,11 +55,16 @@ jobs:
       - name: Build actual source-specific native
         run: |
           ROOT="$RUNNER_TEMP/parking"
+          test "$(git rev-parse HEAD)" = "$PICTURE_SHA"
           blender -b --disable-autoexec -t 4 --python-exit-code 73 -P episodes/parking/build_native.py -- "${{ matrix.v }}" "$ROOT/episode.blend" "$ROOT/common" "$ROOT/props"
       - name: Reopen native and render selected actual frame ordinals
         run: |
-          blender -b "$RUNNER_TEMP/parking/episode.blend" --disable-autoexec -t 4 --python-exit-code 74 -P episodes/parking/worker_render.py >/tmp/parking-blender.log 2>&1 || { tail -100 /tmp/parking-blender.log; exit 1; }
+          GITHUB_SHA="$PICTURE_SHA" blender -b "$RUNNER_TEMP/parking/episode.blend" --disable-autoexec -t 4 --python-exit-code 74 -P episodes/parking/worker_render.py >/tmp/parking-blender.log 2>&1 || { tail -100 /tmp/parking-blender.log; exit 1; }
           tail -10 /tmp/parking-blender.log
+          python3 - <<'PYWORKER'
+          import os,json,pathlib
+          f=pathlib.Path(os.environ['RUNNER_TEMP'])/'parking/render/receipts.json';r=json.loads(f.read_text());assert r['commit']==os.environ['PICTURE_SHA'];r['picture_source_commit']=os.environ['PICTURE_SHA'];r['worker_orchestration_commit']=os.environ['GITHUB_SHA'];r['worker_run_id']=os.environ['GITHUB_RUN_ID'];f.write_text(json.dumps(r,separators=(',',':')))
+          PYWORKER
           python3 episodes/parking/job.py package
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -78,14 +87,170 @@ jobs:
           pattern: pk-${{ needs.plan.outputs.mode }}-*
           path: results
       - name: Match per-worker source/settings/overlap then deliver MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
           python3 -m venv "$RUNNER_TEMP/check"; "$RUNNER_TEMP/check/bin/pip" -q install Pillow==11.3.0
-          "$RUNNER_TEMP/check/bin/python" episodes/parking/stitch.py
+          GITHUB_SHA="${{ needs.plan.outputs.picture_sha }}" "$RUNNER_TEMP/check/bin/python" episodes/parking/stitch.py
+          if [ "${{ needs.plan.outputs.mode }}" = full ]; then python3 episodes/parking/full_transfer.py "${{ needs.plan.outputs.picture_sha }}"; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: parking-${{ needs.plan.outputs.mode }}-picture-masters
           path: movies/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-small-receipts
+          path: |
+            movies/*.json
+            movies/*.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/00.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-00
+          path: transfer/00.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/01.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-01
+          path: transfer/01.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/02.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-02
+          path: transfer/02.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/03.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-03
+          path: transfer/03.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/04.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-04
+          path: transfer/04.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/05.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-05
+          path: transfer/05.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/06.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-06
+          path: transfer/06.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/07.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-07
+          path: transfer/07.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/08.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-08
+          path: transfer/08.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/09.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-09
+          path: transfer/09.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/10.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-10
+          path: transfer/10.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/11.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-11
+          path: transfer/11.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/12.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-12
+          path: transfer/12.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/13.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-13
+          path: transfer/13.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/14.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-14
+          path: transfer/14.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/15.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-15
+          path: transfer/15.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/16.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-16
+          path: transfer/16.blk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: needs.plan.outputs.mode == 'full' && hashFiles('transfer/17.blk') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parking-full-transfer-17
+          path: transfer/17.blk
           if-no-files-found: error
           compression-level: 0
           retention-days: 30

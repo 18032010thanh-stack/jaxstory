@@ -8,7 +8,7 @@ def api(path):
 def actual(run):
  if run not in calls:calls[run]=api('/runs/'+str(run))
  v=calls[run];assert v['head_branch']==branch and v['path'].split('@')[0]==(origin_wf if run==orig else repair_wf)
- if run==orig:assert v['head_sha']==rev
+ if run==orig:assert v['head_sha']==cfg.get('original_orchestration_sha',rev)
  return v
 def jobs(run):return api('/runs/'+str(run)+'/jobs?per_page=100')['jobs']
 def artifacts(run):return api('/runs/'+str(run)+'/artifacts?per_page=100')['artifacts']

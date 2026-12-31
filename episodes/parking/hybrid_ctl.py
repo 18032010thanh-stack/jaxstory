@@ -3,6 +3,7 @@ import hashlib,json,os,re,shutil,subprocess as sp,sys,tempfile,urllib.request as
 from pathlib import Path
 from urllib.parse import urlsplit
 root=Path(os.environ.get('GITHUB_WORKSPACE','.')).resolve();repo='18032010thanh-stack/jaxstory';branch='episode/parking-v1-v2-20261231';api='https://api.github.com/repos/'+repo+'/actions';token=os.environ['GH_TOKEN'];current=int(os.environ['GITHUB_RUN_ID']);ctl=root/'controller/episodes/parking';cfg=json.loads((ctl/'HYBRID_REQUEST.json').read_text());H={};assert os.environ['GITHUB_REPOSITORY']==repo
+versions=tuple(cfg.get('versions',['V1','V2']));assert versions and len(set(versions))==len(versions) and set(versions)<={'V1','V2'}
 base=cfg['base'];patch=cfg['patch'];assert all(re.fullmatch('[a-f0-9]{40}',spec['sha']) for spec in (base,patch));assert base['sha']!=patch['sha']
 class Safe(u.HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
@@ -19,7 +20,7 @@ def run(r):
 def plan():
  expected={};ranges={'review':[1,311,521,812,1020,1280,1589,1878,2073,2275],'patch':[2275,2474,2580,2772]}
  for mode,spc in [('review',base),('patch',patch)]:
-  for v in ['V1','V2']:
+  for v in versions:
    for i,(a,b) in enumerate(zip(ranges[mode],ranges[mode][1:])):expected[(mode,v,i)]=dict(v=v,id=i,mode=mode,lo=a,hi=b-1,spp=2,w=432,source=spc['sha'])
  return expected
 expected=plan();allow_files={'receipts.json','task.json','chunk.mkv','before.png','identity.png','last.png'}
@@ -47,8 +48,8 @@ def harvest(extra=False):
 if sys.argv[1]=='plan':
  found,live=harvest();missing=set(expected)-set(found);unfinished=sorted(missing&live);assert not unfinished,('existing corresponding render still active; do not duplicate',unfinished);todo=sorted(missing)
  for r in (base,patch):assert run(int(r['run']))['status']=='completed' or not any(expected[k]['source']==r['sha'] for k in todo), 'source batch not yet terminal; do not duplicate missing packets'
- tasks=[expected[k] for k in todo];print('24 distinct original derived ranges, ready',len(found),'; missing',todo)
- with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('do_repair='+str(int(bool(tasks)))+'\nmatrix='+json.dumps({'include':tasks or [expected[('patch','V2',0)]]},separators=(',',':'))+'\n')
+ tasks=[expected[k] for k in todo];print(len(expected),'distinct original derived ranges, ready',len(found),'; missing',todo)
+ with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('do_repair='+str(int(bool(tasks)))+'\nv1='+str(int('V1' in versions))+'\nv2='+str(int('V2' in versions))+'\nmatrix='+json.dumps({'include':tasks or [next(iter(expected.values()))]},separators=(',',':'))+'\n')
 elif sys.argv[1]=='provenance':
  t=json.loads(os.environ['EP_TASK']);p=Path(os.environ['RUNNER_TEMP'])/'parking/render/receipts.json';e=json.loads(p.read_text());assert e['run']==str(current) and e['commit']==t['source'];e['actual_worker_run']=current;e['orchestrator_commit']=os.environ['GITHUB_SHA'];p.write_text(json.dumps(e,separators=(',',':')))
 elif sys.argv[1]=='seal':
@@ -67,7 +68,7 @@ elif sys.argv[1]=='seal':
   lineage.append({'task':t,'picture_sha':e['commit'],'actual_worker_run':rid,'orchestration_commit':worker_sha,'artifact_id':aid,'artifact_archive_sha256':dig})
  def match(a,b):
   with Image.open(a) as x, Image.open(b) as y:assert x.size==y.size==(432,768);return max(ImageStat.Stat(ImageChops.difference(x.convert('RGB'),y.convert('RGB'))).rms)
- for v in ('V1','V2'):
+ for v in versions:
   segs=sorted((r for r in lineage if r['task']['v']==v),key=lambda r:r['task']['lo']);expected_next=1;ledger=[];seams=[];ls=[];first=None;prev=None
   for i,r in enumerate(segs):
    t=r['task'];d=scratch/f"pk-{t['mode']}-{v}-{t['id']}";assert t['lo']==expected_next;expected_next=t['hi']+1;ls.append(d/'chunk.mkv');raw=json.loads((d/'receipts.json').read_text())['ordinals_1_based'];seq=[x for x in raw if t['lo']<=x[0]<=t['hi']];assert [x[0] for x in seq]==list(range(t['lo'],t['hi']+1));ledger+=seq

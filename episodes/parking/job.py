@@ -20,7 +20,7 @@ if sys.argv[1]=='plan':
   for i in range(num):
    a=qs[0]+(qs[1]-qs[0]+1)*i//num;z=qs[0]+(qs[1]-qs[0]+1)*(i+1)//num-1
    records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z,w=w))
- with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':records},separators=(',',':'))+'\nmode='+mode+'\n')
+ with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':records},separators=(',',':'))+'\nmode='+mode+'\npicture_sha='+('e53aad9d95f6d7050758c650f45a70721734ddd6' if mode=='full' else os.environ['GITHUB_SHA'])+'\n')
 elif sys.argv[1]=='package':
  t=json.loads(os.environ['EP_TASK']);root=pathlib.Path(os.environ['RUNNER_TEMP'])/'parking';img=root/'render';out=pathlib.Path('delivery');out.mkdir();shutil.copy(img/'receipts.json',out/'receipts.json')
  if t['mode']=='canary':

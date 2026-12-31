@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.go.outputs.matrix }}
+      v1: ${{ steps.go.outputs.v1 }}
+      v2: ${{ steps.go.outputs.v2 }}
       do_repair: ${{ steps.go.outputs.do_repair }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -110,14 +112,16 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - if: needs.plan.outputs.v1 == '1'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: parking-corrected-V1-small-transfer
           path: movies/PARKING_V1_REVIEW_SILENT.mp4
           if-no-files-found: error
           compression-level: 0
           retention-days: 10
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - if: needs.plan.outputs.v2 == '1'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: parking-corrected-V2-small-transfer
           path: movies/PARKING_V2_REVIEW_SILENT.mp4
