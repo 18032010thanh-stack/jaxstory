@@ -37,7 +37,7 @@ for n in ('build_parking.py','source-clock.json','inputs.json','prepare_parking.
  assert (ep/n).is_file()
 assert not (ep/'s02-numeric'/'patched-local-r14-s02-preview.py').exists()
 for n,h in {'build_parking.py':'47d2484ba8d6a3612fb0300afb41ad4622233155920916ea7908c9da75f2a7ef',
-  'inputs.json':'b71a8853ec03d79dbb22f4b6ec442fc6f14249ffddcbe4e4428e184f8f61cc2c',
+  'inputs.json':'b71a8853ec03d79dbb22f4b6ec442bc6f14249ffddcbe4e4428e184f8f61cc2c',
   'source-clock.json':'6fa70c6b977491fa5920d690f41c8997ffd3eb7c2b640ca9d46df9d5f4459398',
   'prepare_parking.py':'a53d315a593cf7fc6716183a642566657836660247ad30d98689f3b8f1710a8b',
   'prepare_dad_approved.py':'3ee5db5ce9e94195ac1de3cb1e055d9158a35ad46fa4b30479ff77ce58c888c9',
