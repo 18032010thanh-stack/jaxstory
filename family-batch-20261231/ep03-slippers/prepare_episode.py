@@ -3,7 +3,7 @@ Pass local/private authorized donor inputs and genuine Misc source from the batc
 It intentionally has no GitHub dispatch logic or direct credential usage.
 """
 from pathlib import Path
-import argparse,hashlib,subprocess,sys
+import argparse,hashlib,subprocess,sys,shutil
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--work',required=True,type=Path)
 p.add_argument('--blender',required=True,type=Path)
@@ -26,13 +26,21 @@ def script(name,*paths,blend=None):
  subprocess.run(b,check=True)
 source=work/'props'
 subprocess.run([sys.executable,str(package/'prepare_props.py'),str(source)],check=True)
-support=work/'private-mom-brother.blend'
+case=work/'private-style-input';case.mkdir()
+donors=case/'canonical-donors';donors.mkdir()
+red=donors/'redhead-approved.blend';dad=donors/'muscular-dad.blend'
+shutil.copyfile(a.redhead,red);shutil.copyfile(a.dad,dad)
+support=donors/'mom-brother.blend'
 script('extract_family_support.py',a.misc,support,blend=a.slipper_cast_e)
-sets=work/'slippers-selfbuilt-sets.blend'
+sets=case/'slippers-selfbuilt-sets.blend'
 script('build_slippers.py',sets,source/'earth.png')
-draft=work/'slippers-draft-r1.blend'
-script('stage_native.py',a.redhead,support,a.dad,a.misc,source,draft,blend=sets)
-ins=work/'slippers-draft-r2.blend'
+draft=case/'slippers-draft-r1.blend'
+script('stage_native.py',red,support,dad,a.misc,source,draft,blend=sets)
+ins=case/'slippers-draft-r2.blend'
 script('stage_repair.py',source,ins,blend=draft)
-script('preflight.py',work/'preflight.json',blend=ins)
-print(ins)
+retargeted=case/'slippers-draft-r5-contacts.blend'
+script('stage_contacts.py',retargeted,blend=ins)
+script('preflight.py',work/'preflight.json',blend=retargeted)
+script('collect_inventory.py',work/'inventory.json',blend=retargeted)
+script('portable_native.py',case,blend=retargeted)
+print(case/'native.blend')

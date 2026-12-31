@@ -14,7 +14,7 @@ def u(v):return V(v)*U
 def key(o,p,v,f):
  setattr(o,p,v);o.keyframe_insert(p,frame=f)
 def append(f):
- with b.data.libraries.load(str(f.resolve()),link=False) as (a,z):z.objects=a.objects
+ with b.data.libraries.load(str(f.resolve()),link=False,relative=True) as (a,z):z.objects=a.objects
  for o in z.objects:
   if o and o.name not in S.objects:S.collection.objects.link(o)
  return z.objects

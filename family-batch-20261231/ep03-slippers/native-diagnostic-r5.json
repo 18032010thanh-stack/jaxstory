@@ -1,0 +1,328 @@
+{
+  "review_basis": "native r5 before clean corrected Redhead reload; counts from actual Blender reopen; no render",
+  "status": "HOLD_FOR_GITHUB_WITNESSES_AND_FULL_NATIVE_QA",
+  "sampled_camera_points": 123,
+  "sampled_camera_or_ground_flags": 0,
+  "native_inventory": {
+    "roles": 9,
+    "cameras": 41,
+    "prop_anchors": 9,
+    "art_objects": 846
+  },
+  "limited_grip_checks": [
+    {
+      "event": "doorstep-gift",
+      "frame": 81,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0127
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 85,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 87,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 90,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 93,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 95,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.0089
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "doorstep-gift",
+      "frame": 100,
+      "evidence": [
+        {
+          "label": "giver",
+          "gap_m": 0.1536
+        },
+        {
+          "label": "receiver",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "wardrobe-door arc",
+      "frame": 340,
+      "evidence": [
+        {
+          "label": "Mom palm-to-handle",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "wardrobe-door arc",
+      "frame": 342,
+      "evidence": [
+        {
+          "label": "Mom palm-to-handle",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "wardrobe-door arc",
+      "frame": 345,
+      "evidence": [
+        {
+          "label": "Mom palm-to-handle",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "wardrobe-door arc",
+      "frame": 349,
+      "evidence": [
+        {
+          "label": "Mom palm-to-handle",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "wardrobe-door arc",
+      "frame": 353,
+      "evidence": [
+        {
+          "label": "Mom palm-to-handle",
+          "gap_m": 0.1498
+        }
+      ]
+    },
+    {
+      "event": "original wardrobe slippers",
+      "frame": 424,
+      "evidence": [
+        {
+          "label": "Dad palm-to-strap",
+          "gap_m": 0.1103
+        }
+      ]
+    },
+    {
+      "event": "original wardrobe slippers",
+      "frame": 428,
+      "evidence": [
+        {
+          "label": "Dad palm-to-strap",
+          "gap_m": 0.0098
+        }
+      ]
+    },
+    {
+      "event": "original wardrobe slippers",
+      "frame": 432,
+      "evidence": [
+        {
+          "label": "Dad palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "original wardrobe slippers",
+      "frame": 437,
+      "evidence": [
+        {
+          "label": "Dad palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "original wardrobe slippers",
+      "frame": 445,
+      "evidence": [
+        {
+          "label": "Dad palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "outgoing parcel before release",
+      "frame": 446,
+      "evidence": [
+        {
+          "label": "Dad palm-to-parcel",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "outgoing parcel before release",
+      "frame": 452,
+      "evidence": [
+        {
+          "label": "Dad palm-to-parcel",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "outgoing parcel before release",
+      "frame": 456,
+      "evidence": [
+        {
+          "label": "Dad palm-to-parcel",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "outgoing parcel before release",
+      "frame": 459,
+      "evidence": [
+        {
+          "label": "Dad palm-to-parcel",
+          "gap_m": 0.0274
+        }
+      ]
+    },
+    {
+      "event": "outgoing parcel before release",
+      "frame": 463,
+      "evidence": [
+        {
+          "label": "Dad palm-to-parcel",
+          "gap_m": 0.1019
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 726,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 735,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 739,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 753,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 765,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    },
+    {
+      "event": "returned slipper right hand",
+      "frame": 790,
+      "evidence": [
+        {
+          "label": "Mom palm-to-strap",
+          "gap_m": 0.0
+        }
+      ]
+    }
+  ],
+  "limited_diagnostics_not_pass": [
+    "Source/target actual rendered side by sides pending",
+    "V1.1 requires full native evaluation, neutral canonical donor binding and independent proof",
+    "Voice mix and source stem leakage not reviewed",
+    "Outward mailbox hatch authored; optical and geometric release review pending"
+  ]
+}

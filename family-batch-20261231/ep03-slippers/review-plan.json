@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "episode": "FAM03-replacement",
+  "source": {
+    "sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+    "frames": 2361,
+    "fps": "60/1",
+    "duration": "787/20",
+    "source_review_method": "All 39.35 s inspected, 157 time-indexed 4fps thumbnails, exact frame-map and native cuts, targeted caption OCR for comic line and CTA."
+  },
+  "output": {"fps": "30/1", "first_ordinal":0,"last_ordinal":1180,"rational_map":"source-clock.json","duration":"1181/30"},
+  "status": "HOLD_UNTIL_ACTUAL_INDEPENDENT_NATIVE_AND_GITHUB_REVIEW",
+  "qa": {
+    "producer": "A3",
+    "independent": "A5",
+    "coordinator": "Root",
+    "claims_not_made": ["paid or cloud output", "any first attempt is final", "all native physical contacts approved", "audio listening approved", "independent unchanged stems"],
+    "visual_required": [
+      {"frame": 0, "source_frame": 0, "gate":"Older narrator Redhead exact outfit distinct from younger; actual table and two other roles."},
+      {"frame": 90, "source_frame":180,"gate":"Shared parcel hold, true doorway aperture, frame visible hands; repeated role/eye direction."},
+      {"frame": 245, "source_frame":490,"gate":"Distinct younger Brother and real 3D sandwich as separate role/prop."},
+      {"frame": 347, "source_frame":694,"gate":"Mom's grip on moving hinge and actual doorway volume; platinum identity."},
+      {"frame": 431, "source_frame":862,"gate":"Dad intent, original slippers source physically in left hand."},
+      {"frame": 455, "source_frame":910,"gate":"Dad/blue parcel target actual hinged mailbox, checked from source diagonal."},
+      {"frame": 746, "source_frame":1492,"gate":"Slipper shape visibly held in Mom hand; eyes and mouth readable."},
+      {"frame": 948, "source_frame":1896,"gate":"Original strap echoed in new pairs on grounded rug; national flag palette readable."},
+      {"frame": 1102, "source_frame":2204,"gate":"Main payoff tag steady and near-frontal, Mom wrap causality clear, Dad head still visible."},
+      {"frame": 1150, "source_frame":2300,"gate":"Redhead final joke and Dad behind; no camera coincidence against tag or render clipped head."}
+    ],
+    "muted_motion": "Evaluate full film on a 360x640-sized screen without sound and without prior plot briefing. Test gift rule -> theft -> copies returned -> Dad is the gift. A landscape capture or a clean still does not replace this check.",
+    "may_render_only_on": "authorized GitHub Actions; actual job and artifact readback required"
+  }
+}
