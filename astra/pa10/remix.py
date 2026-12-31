@@ -48,7 +48,7 @@ for scene,f,event,name,g,p in [
 ('end',1482,'Loa phát câu cuối','Teacher_V2_pa_crackle_custom',-11,0)]:
     cue(scene,f,event,name,g,p)
 # Edit the non-looping score at scene breaks, starting on beats.
-for start,end,beat,g in [(0,298,0,-16),(304,598,24,-16),(661,788,48,-18),(830,965,60,-17),(1040,1177,68,-17),(1181,1225,76,-19),(1230,1379,80,-17)]:
+for start,end,beat,g in [(0,298,0,-16),(304,598,24,-16),(661,788,48,-18),(830,965,60,-17),(1040,1177,68,-17),(1181,1225,76,-19),(1230,1379,78,-17)]:
     a=start*1600;b=end*1600;k=round(beat*60/138*R)
     x=music[k:k+b-a].copy()
     x[:1440]*=np.linspace(0,1,1440)[:,None]
