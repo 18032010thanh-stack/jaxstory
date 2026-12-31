@@ -368,7 +368,8 @@ def expression(obj,skin,states):
  # Layer native transparent RGBA face drawings; no newly drawn or synthetic expressions.
  original=obj.data.materials[0]; new=original.copy();new.name=obj.name+' authentic stepped Misc'
  obj.data.materials[0]=new;new.use_nodes=True
- nt=new.node_tree;bs=nt.nodes.get('Principled BSDF');rgb=(*linear(skin),1)
+ nt=new.node_tree;bs=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+ rgb=tuple(bs.inputs['Base Color'].default_value) if skin is None else (*linear(skin),1)
  for link in list(bs.inputs['Base Color'].links):nt.links.remove(link)
  solid=nt.nodes.new('ShaderNodeRGB');solid.outputs[0].default_value=rgb;pix=solid.outputs[0]
  for i in sorted(set(v for _,v in states)):
@@ -387,7 +388,7 @@ def expression(obj,skin,states):
  nt.links.new(pix,bs.inputs['Base Color']);new['authorized_misc_ids']=sorted(set(v for _,v in states))
  obj['face_component']='Misc canonical alpha over native UV';new.diffuse_color=rgb
 expression(b.data.objects['Redhead | Head'],'ffe0b2',[(0,18),(3.7,1),(6.0,18),(9.0,20),(11.9,99),(13.93,18),(15.55,113),(17.67,20),(20.07,24),(21.4,18),(24.33,39),(26.6,20),(31.32,102),(33.4,52),(35.3,102),(37.9,18),(40.5,47),(41.9,1),(43.45,18),(44.97,47)])
-expression(b.data.objects['R6 | Head'],'d1864e',[(0,18),(6.0,5),(9.0,31),(11.9,32),(16.3,31),(21.5,18),(26.5,5),(31.4,102),(36.3,32),(39.1,18)])
+expression(b.data.objects['R6 | Head'],None,[(0,18),(6.0,5),(9.0,31),(11.9,32),(16.3,31),(21.5,18),(26.5,5),(31.4,102),(36.3,32),(39.1,18)])
 expression(baby_face,'9cbfda',[(0,47),(5.8,98),(9.0,20),(11.72,17),(13.26,23),(14.0,20),(17.67,17),(21.25,102),(22.45,47),(26.2,17),(30.1,5),(31.3,52),(34.5,8),(38.5,18),(40.13,47),(41.03,23),(42.0,47),(43.25,1)])
 expression(karen_face,'f1b18d',[(0,8),(8.85,5),(11.85,8),(13.3,17),(17.65,5),(20.83,8),(22.72,133),(24.28,121),(25.02,8),(32.4,20),(34.1,102),(36.1,39),(41.9,99)])
 # Vehicle paths use stage width and independently measured contact/clearance anchors.

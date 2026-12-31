@@ -47,7 +47,7 @@ jobs:
           git -C "$RUNNER_TEMP/cast-checkout" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/cast-checkout" rev-parse HEAD)" = "$pin"
           ep=production-episodes/ep02-parking
-          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/extract_canonical_dad.py" --threads 3 --variant v11
+          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11
       - name: Whole selected narrative scope, genuine official style collector (no pixels)
         run: |
           set -euo pipefail

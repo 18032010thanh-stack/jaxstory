@@ -21,7 +21,7 @@ is loaded. No rights-restricted file is attached to this checkpoint.
   actual same-source private comparisons may be used for an approval. Owner-confirmed latest delivery language is Vietnamese VO and captions.
   Preserve only verified source BGM/SFX from the mixed supplied media; do not
   superimpose Vietnamese voice over audible English or claim clean stems without
-  evidence. Full source-derived Vietnamese dialogue and SRT are in separate owner-private storage. No
+  evidence. The new adapted Vietnamese dialogue and SRT are approved project text; raw original media remain private. No
   music/SFX synthesis or user media upload. Clean-bed and listening QA pending.
 
 Evidence still required: selected actual V1.1 imagery from GitHub; official lock
