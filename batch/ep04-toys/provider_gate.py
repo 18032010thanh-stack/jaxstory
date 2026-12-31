@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 REPO='18032010thanh-stack/jaxstory'
 CENTRAL='jax-family-batch-20261231'
+WITNESS_SCOPE=(143,196)
 REQUIRED={'physical.json','physical-native-review.json','canonical-donor-evidence.json','redhead-outfit-witness.json'}
 SHA=re.compile(r'[0-9a-f]{64}')
 COMMIT=re.compile(r'[0-9a-f]{40}')
@@ -51,8 +52,10 @@ def gate_expected(e,job,provider_read,d):
          'same_run_neutral_snapshot_sha256':sha(job/'donor.json'),'same_run_visibility_sha256':sha(job/'provider-candidate-visibility.json'),
          'same_run_opening_motion_sha256':sha(job/'opening-motion-numeric.json'),
          'same_run_opening_visual_logic_sha256':sha(job/'opening-visual-logic.json'),
+         'same_run_r24_focal_probe_sha256':sha(job/'opening-r24-focal-proof.json'),
+         'same_run_r24_physical_focal_sha256':sha(job/'opening-r24-physical-focal.json'),
          'current_actual_face_witness_sha256':sha(job/'live-face-witness.json'), 'neutral_actual_face_witness_sha256':sha(job/'neutral-face-witness.json'),
-         'authorized_output_ordinals':[16,143,196]}
+         'authorized_output_ordinals':list(WITNESS_SCOPE)}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
@@ -107,7 +110,7 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native-evidence.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==[[16,16],[143,143],[196,196]] and len(plan['shards'])==1,'Root admitted only three exact EP04 Entry witness frames')
+ need(plan['core']==[[i,i] for i in WITNESS_SCOPE] and len(plan['shards'])==1,'Root admitted only two exact R24 corrective EP04 witness frames')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],
@@ -115,6 +118,10 @@ def bind(job,out):
    'job_evidence':file(out/'job-provider-readback.json')}
  write(out/'runner-proof.json',proof)
 def main():
+ import sys
+ if sys.argv[1:]==['scope-arguments']:
+  print('\n'.join(f'--only\n{i}:{i}' for i in WITNESS_SCOPE))
+  return
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('phase',choices=('await-review','bind'))
  p.add_argument('job',type=Path);p.add_argument('provider_dir',type=Path)

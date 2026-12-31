@@ -18,6 +18,10 @@ assert md['native_sha256']==d['native_sha256'] and md['official_output_ordinals'
 assert md['active_prop_pairs']['frames']==219 and md['architecture']['frames']==219
 look=(p/'opening-visual-logic.json').read_bytes();ld=json.loads(look)
 assert ld['native_sha256']==d['native_sha256'] and not ld['material_visual_logic_flags'] and len(ld['frame_rows'])==69 and set(map(str,range(172,221)))<=set(ld['frame_rows'])
+focal=(p/'opening-r24-focal-proof.json').read_bytes();fd=json.loads(focal)
+assert fd['native_sha256']==d['native_sha256'] and not fd['hard_failures']
+physical_focal=(p/'opening-r24-physical-focal.json').read_bytes();pd=json.loads(physical_focal)
+assert pd['native_sha256']==d['native_sha256'] and not pd['physical_flags']
 liveface=(p/'live-face-witness.json').read_bytes();lf=json.loads(liveface)
 neutralface=(p/'neutral-face-witness.json').read_bytes();nf=json.loads(neutralface)
 assert lf['mode']=='opening' and lf['total_verified_native_frames']==219 and lf['native_sha256']==d['native_sha256']
@@ -52,6 +56,8 @@ for name,expected in [('native-evidence.json',n),('donor.json',neutral)]:
  assert reader['actual_full_snapshot_sha256']==hashlib.sha256(expected).hexdigest()
  (out/(name+'.reader.json')).write_text(json.dumps(reader,indent=2)+'\n')
 (out/'same-run-opening-visual-logic.json').write_bytes(look)
+(out/'same-run-r24-focal-proof.json').write_bytes(focal)
+(out/'same-run-r24-physical-focal.json').write_bytes(physical_focal)
 (out/'same-run-live-face-witness.json').write_bytes(liveface)
 (out/'same-run-neutral-face-witness.json').write_bytes(neutralface)
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')

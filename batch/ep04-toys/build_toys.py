@@ -641,6 +641,11 @@ if hp:=os.getenv('TOYS_TANK_PLANT_SOLVER'):
  new=importlib.util.module_from_spec(sp);sp.loader.exec_module(new)
  visual_fix=new.apply(globals())
  OUT.with_suffix('.r23_opening_authoring.json').write_text(json.dumps(visual_fix,indent=2)+'\n')
+ for name in ('r24_tight_light','r24_palm_custody'):
+  sp=importlib.util.spec_from_file_location(name,Path(__file__).resolve().with_name(name+'.py'))
+  mod=importlib.util.module_from_spec(sp);sp.loader.exec_module(mod)
+  mod.apply()
+
 S.frame_set(1);b.context.view_layer.update()
 b.context.preferences.filepaths.save_version=0
 b.ops.file.pack_all()
