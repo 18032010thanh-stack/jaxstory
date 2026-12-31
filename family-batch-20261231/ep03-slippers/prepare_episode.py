@@ -1,0 +1,38 @@
+"""Hydrate source-verified roles and compile FAM03 native scene, never render.
+Pass local/private authorized donor inputs and genuine Misc source from the batch runner contract.
+It intentionally has no GitHub dispatch logic or direct credential usage.
+"""
+from pathlib import Path
+import argparse,hashlib,subprocess,sys
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--work',required=True,type=Path)
+p.add_argument('--blender',required=True,type=Path)
+p.add_argument('--redhead',required=True,type=Path)
+p.add_argument('--dad',required=True,type=Path)
+p.add_argument('--slipper-cast-e',required=True,type=Path)
+p.add_argument('--misc',required=True,type=Path)
+p.add_argument('--threads',type=int,default=2)
+a=p.parse_args()
+package=Path(__file__).resolve().parent
+work=a.work.resolve()
+assert not work.exists(),'choose unused local or runner-private working directory'
+assert a.redhead.is_file() and a.dad.is_file() and a.slipper_cast_e.is_file() and a.misc.is_dir()
+assert a.redhead.with_suffix('.inventory.json').is_file(),'Use verified canonical donor with inventory beside output'
+for i in (a.redhead,a.dad,a.slipper_cast_e):print(i.name,hashlib.sha256(i.read_bytes()).hexdigest(),flush=True)
+work.mkdir(parents=True)
+def script(name,*paths,blend=None):
+ b=[str(a.blender.resolve()),'-b']+[str(blend.resolve())] if blend else [str(a.blender.resolve()),'-b','--factory-startup']
+ b+=['-t',str(a.threads),'--disable-autoexec','--python-exit-code','1','-P',str(package/name),'--',*map(lambda f:str(Path(f).resolve()),paths)]
+ subprocess.run(b,check=True)
+source=work/'props'
+subprocess.run([sys.executable,str(package/'prepare_props.py'),str(source)],check=True)
+support=work/'private-mom-brother.blend'
+script('extract_family_support.py',a.misc,support,blend=a.slipper_cast_e)
+sets=work/'slippers-selfbuilt-sets.blend'
+script('build_slippers.py',sets,source/'earth.png')
+draft=work/'slippers-draft-r1.blend'
+script('stage_native.py',a.redhead,support,a.dad,a.misc,source,draft,blend=sets)
+ins=work/'slippers-draft-r2.blend'
+script('stage_repair.py',source,ins,blend=draft)
+script('preflight.py',work/'preflight.json',blend=ins)
+print(ins)

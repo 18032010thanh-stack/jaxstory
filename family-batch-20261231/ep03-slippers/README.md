@@ -16,3 +16,11 @@ blender -b --factory-startup -t 2 --disable-autoexec --python-exit-code 1 \
 ```
 
 Keep source pictures, audio, exact footage paths and attachments, private facial projections, and native casts containing them out of this public repository. Do not assume a set screenshot, native reopen, or GitHub done status implies an approved performance. The planned first evidence is an actual owner-approved GitHub Actions run, visual contact/causal checks at the listed times, phone-size mute playback and correction evidence.
+
+## Authorized Vietnamese batch
+
+This episode uses the explicitly approved `owner_vi_batch_20261231` policy on the shared current batch. Translated Vietnamese script, SRT, and timestamped VO draft are in `dialogue/`. Original spoken English is replaced only when an approved Vietnamese voice and verified usable original BGM/SFX are available. All raw original media remain private.
+
+`prepare_episode.py` hydrates valid authorized donors and six pinned props and creates the native episode draft (no rendering). It expects a **new** working directory, reviewed Redhead rear-r3 donor with its inventory, exact Mom/Brother original Slipper Cast E, muscular Dad donor, and original Misc directory. Draft camera and recovery script remain editable. Run actual independent stage QA and GitHub admission before render.
+
+Do not reconstitute a prior set. No protected raw facial material, old audio pack, raw source footage, or raw sound is in this checkpoint.

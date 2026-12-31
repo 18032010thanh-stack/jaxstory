@@ -4,6 +4,8 @@ from pathlib import Path
 
 EN_MODE="english_family_default"
 HISTORIC_MODE="historic_vi_explicit"
+BATCH_VI_MODE="owner_vi_batch_20261231"
+BATCH_VI_SOURCE_SHA={"a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2", "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555", "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e", "bec65d22c3fa37d9287e748764ccd1527f938602351d0ecd555df628fea14e4b"}
 POLICY="recorded_or_authorized_audio_only_v1"
 GIT_SHA=re.compile(r"[0-9a-f]{40}")
 LEGACY_VI_SYSTEM="5f257f28e6833b210ae042c80d502872d387d43d"
@@ -46,9 +48,19 @@ def language(root,c,s,deps):
              pol["why"].strip(),"Vietnamese not allowed by default; explicit historic episode exception required")
         locked_ref(root,pol["owner_approval"],deps)
         lang="vi"
+    elif mode==BATCH_VI_MODE:
+        need(c["project"]["id"]=="jax_family" and lc=="new" and pol["episode_id"]==s["episode"] and
+             pol["batch_id"]=="jax-family-batch-20261231" and pol["why"].strip(),"Vietnamese override limited to explicitly authorized current Jax Family batch")
+        approval=json.loads(locked_ref(root,pol["owner_approval"],deps).read_text())
+        need(approval.get("batch_id")=="jax-family-batch-20261231" and approval.get("language")=="vi" and
+             approval.get("explicit_owner_approval") is True and set(approval.get("source_sha256",[]))==BATCH_VI_SOURCE_SHA,
+             "scoped owner authorization evidence missing/mismatched")
+        clock=json.loads((root/s["source_clock"]).read_text())
+        need(clock.get("source_sha256") in BATCH_VI_SOURCE_SHA,"Vietnamese exception is for the four authorized source files only")
+        lang="vi"
     else:raise ValueError("unknown production language policy")
     if c["project"]["id"]=="jax_family" and lc=="new":
-        need(mode==EN_MODE,"new Jax Family productions must be English")
+        need(mode in {EN_MODE,BATCH_VI_MODE},"new Jax Family productions default to English except explicit locked current-batch override")
     need(pol["script"]==pol["voice"]==pol["subtitle"]==lang,"script/voice/subtitle language must match locked policy")
     script_ref=c["dialogue_script"]
     locked_ref(root,script_ref,deps)
