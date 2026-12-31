@@ -1,0 +1,62 @@
+name: Tall fidelity R12 — bounded source-directed opening motion review (silent)
+on:
+  push:
+    branches: ['episode/20261231-tall-fidelity-r12']
+    paths: ['episodes/tall-20261231/ci/fidelity-a-review-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  true_review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      EP_SEG: A
+      EP_VER: '1'
+      EP_LOCK: none
+      EP_THREADS: '4'
+      LP_NUM_THREADS: '4'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GH_TOKEN: ${{ github.token }}
+      TAG: A
+      VER: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Verify explicit bounded review request and declare isolated scratch
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          echo "FIDELITY_D=$RUNNER_TEMP/fidelity-a" >> "$GITHUB_ENV"
+          echo "FIDELITY_CANONICAL_A_INPUT=$RUNNER_TEMP/exact-native/A-V1.blend" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json
+          q=json.load(open('episodes/tall-20261231/ci/fidelity-a-review-request.json'));assert q=={'variant':1,'scene':'A','source_inclusive':[0,382],'sample_hz':15,'native_dimensions':[216,384],'scope':'bounded-silent-artist-review-not-approved-final'}
+          PY
+      - name: SHA-check and install official already authorized studio renderer
+        run: bash "$EP_ROOT/ci/install_blender.sh"
+      - name: Restore canonical original studio assets and verified scene roles
+        run: bash "$EP_ROOT/ci/exact_atlas_runtime.sh"
+      - name: Reconstruct canonical base without uploading native
+        run: /usr/bin/python3 "$EP_ROOT/ci/production_hd.py" prepare
+      - name: Check exact original approved source hair and existing numeric recipe
+        run: /usr/bin/python3 "$EP_ROOT/ci/fidelity-approved-hair-assets.py"
+      - name: Build and reopen the new source-directed scene without releasing native
+        run: |
+          test -s "$FIDELITY_CANONICAL_A_INPUT"
+          xvfb-run -a blender -b -t 4 --disable-autoexec --python-exit-code 1 -P "$EP_ROOT/ci/fidelity-r12g.py"
+          xvfb-run -a blender -b "$FIDELITY_D/native-r12g/TALL_A_V1_R12.blend" -t 4 --disable-autoexec --python-exit-code 1 -P "$EP_ROOT/ci/fidelity-a-i.py"
+      - name: Render whole 6.383s logical scene at 15 native samples/s for independent review
+        run: xvfb-run -a blender -b "$FIDELITY_D/native-r12i/TALL_A_V1_R12.blend" -t 4 --disable-autoexec --python-exit-code 1 -P "$EP_ROOT/ci/fidelity-a-motion.py"
+      - name: Verify exact 96 independent ordinal samples and encode silent video without source input
+        run: /usr/bin/python3 "$EP_ROOT/ci/fidelity-a-verify.py"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-R12-A-V1-TRUE-SILENT-15Hz-logic-review
+          path: ${{ runner.temp }}/fidelity-a-deliver/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
