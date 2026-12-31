@@ -2,7 +2,7 @@
 Requires GitHub Actions for construction offered as runner proof, or --authoring-only
 for a local numeric audit. Do not upload the generated .blend or cast source zip.
 """
-import argparse, hashlib, json, os, subprocess, sys, urllib.request
+import argparse, hashlib, json, os, subprocess, sys, urllib.request, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -14,9 +14,11 @@ COMMON_FILES={
  'extract_redhead.py':'46252e7bef1265f5237933c46d3853a80e3ecfe9',
  'inputs.json':'8dd8ead2baceb9ca7623ba842a3ea980d93d0e54',
  'prepare_redhead.py':'96edabbbadf5ce1b888195e0f7e15f43d0c66056',
- 'rear_wardrobe_redhead.py':'95306156501a7a21225a8302151c0d5bb295fe8',
+ 'rear_wardrobe_redhead.py':'95306156501a7a21225a8302151c0ed5bb295fe8',
 }
 def fetch(url,path,hexsum,mode,size=None):
+ if mode not in ('git','sha256') or not re.fullmatch('[0-9a-f]{40}' if mode=='git' else '[0-9a-f]{64}',hexsum):
+  raise ValueError(f'Malformed pinned digest for {path.name}')
  path.parent.mkdir(parents=True,exist_ok=True)
  req=urllib.request.Request(url,headers={'User-Agent':'Jax-Family-EP04-Pinned-Source'})
  with urllib.request.urlopen(req,timeout=90) as r: d=r.read((size or 30*1024*1024)+1)
