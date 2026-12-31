@@ -1,0 +1,58 @@
+name: 'Astra · Teacher · 10 stills'
+on:
+  push:
+    branches: [test/astra-teacher-pa-10-01]
+    paths: ['astra/pa10/cuts.json']
+permissions:
+  contents: read
+jobs:
+  stills:
+    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == '18032010thanh-stack/jaxstory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /astra/pa10/
+            /production-v1-system/
+            /production-assets/tools/frame-receipt/
+      - uses: actions/checkout@v4
+        with:
+          ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
+          path: pinned
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /production-assets/source/teacher/TRANSPORT.json
+            /production-assets/source/teacher/parts/cast/
+            /production-assets/source/teacher/scripts/
+            /production-assets/source/teacher/replay/teacher/cast_c1/Teacher_Cast_C6_look_audit.json
+            /production-assets/source/teacher-scene02/
+            /production-assets/source/teacher-scene03/
+            /production-assets/source/teacher-scene08/
+            /production-assets/source/teacher-scene10/
+      - name: Install Blender 4.3.2 and prepare the pinned inputs
+        run: bash astra/pa10/bootstrap.sh
+      - name: Assemble ten native keys on a common timebase
+        run: |
+          blender --disable-autoexec -b -t 4 --python-exit-code 1 --python astra/pa10/stage.py > "$RUNNER_TEMP/native.log" 2>&1 || {
+            grep -E '^(TypeError|ValueError|KeyError|RuntimeError|AttributeError|AssertionError|IndexError|NameError|OSError|FileNotFoundError|ReferenceError|ImportError):|stage.py", line' "$RUNNER_TEMP/native.log" | tail -8
+            exit 1
+          }
+      - name: One V1 sparse batch with frame receipts
+        run: /usr/bin/python3 astra/pa10/batch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teacher-Astra-10-PNG
+          path: delivery/*.png
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
