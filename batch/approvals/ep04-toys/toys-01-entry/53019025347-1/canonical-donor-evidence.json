@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "case": "old approved reusable original cast lineage plus new actual 9-role neutral re-open",
+  "project": {
+    "repo": "18032010thanh-stack/jaxstory",
+    "branch": "jax-family",
+    "original_exact_pin": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+  },
+  "canonical_cast_lineage_prior_only": {
+    "dad": {
+      "approval_upstream_sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+      "native_sha256": "19573dc561b83144d6f6630251057d8cd1152d52cbf327f34c8040e27f3f4f76",
+      "canonical_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+      "pal_actual_packed_pixels_sha256": "1df0290592e72828b7d5a925510770ff2e7169eb462c3ff93ffd035ee7680c71",
+      "provenance": "Owner approved Slipper CAST_E; official hydrate exact 80a4d152e7f34c38513b5b0d8279552b41dc468f"
+    },
+    "redhead": {
+      "native_sha256": "44a7d33fe3819cb62ab161a7cacb998f9593663406e39b2fbfba9d8d66c28f31",
+      "canonical_face_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+      "case": "Teacher-C6 with approved exact indexed wardrobe 11 and rear region correction only, exact GH provider witness run 53000847590"
+    }
+  },
+  "exact_current_provider_binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "b3d8e201f9bb150a2267094eaa59591731ae4847",
+    "run_id": 53019025347,
+    "run_attempt": 1,
+    "job_id": 164167328160,
+    "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+    "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+    "same_run_neutral_snapshot_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+    "same_run_visibility_sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d",
+    "same_run_opening_motion_sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141",
+    "current_actual_face_witness_sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17",
+    "neutral_actual_face_witness_sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62",
+    "authorized_output_ordinals": [
+      16,
+      143
+    ]
+  },
+  "same_provider_independent_donor_loaded_actual_native_sha256": "77cd21b5ab5c0cb338c046bfb23b804fb7182584f2b845019003cd90bb37df80",
+  "provider_stage_native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+  "genuinely_same_identity_by_current_actor_and_protected_region": {
+    "BabySister": {
+      "face": "fd6660520036e4f3d608271dedcadf23031badb0d9eac1762bda04022bd6c836",
+      "hair": "2f2522b74ec6c21600fa34efcb0f9825288eff6b93eeab5060901e00834794cd",
+      "rig": "77e7d77a1baeb3f8347dfd3a434d76d8195759ba80396d3cf8d8f84ed28a26d3",
+      "skin": "565a846dbebabbabe0a9aff6d3869bd68a8595ba8e445623e81d4fa7587cf335",
+      "wardrobe_appearance": "f687494db00754650687f3fc9409c41bb9778db3e1d351032520ea8a4f57f606",
+      "wardrobe_design": "90ba929ab95d19cdde435062fdf1fd8cfad4b849781b061dc225e43792927a18"
+    },
+    "Commuter0": {
+      "face": "74b18f971ef8d2768482e3de429bf9f92ab37b33b14fb4cf938cbaebca7274c9",
+      "hair": "189bc9ea2a368a7fa42ad0b49d96dbe776359d1d76972b4adc9c85636d9437fe",
+      "rig": "8d0e1a7865d3a9d7b3d5f87f6dd0db780b17788a888cbfaecd71051c4028474a",
+      "skin": "82970b7e8b940d71339cdc1062d88fa4612e95969a546f53436d145b43d7ce4a",
+      "wardrobe_appearance": "24e4cee17dc149854cde02e1a3904299561e7c3230133a0a443402eef88ccdf5",
+      "wardrobe_design": "a73e6ad8225a351f70f1dbb75146a42b3860b4c6b615948f1d5c52fc32686ba3"
+    },
+    "Commuter1": {
+      "face": "51132b6d9e2e1930fd922f488b6db530ffb6912074180179d27842991cbe6244",
+      "hair": "542bf7cc010e9fc9115713d86862e4163535bdbbbdb653a4c3c160c00ec1804e",
+      "rig": "898f443235cd3e0580479230734b6db683b911fcd78e92abd84d1ea6a3ef6e13",
+      "skin": "560a175d0f602ff82046c5c944a32778d5ad3251423dee59b7376cfd31df618e",
+      "wardrobe_appearance": "f24f8d401b39940d1992c0b56783de5d8ac9e8a5433a2509bfe04b1ef6bb9364",
+      "wardrobe_design": "da102322e3e8fc248d7b7344995f1c0c07c9907507a4063447276ce02b5d9f5e"
+    },
+    "Commuter2": {
+      "face": "a0fb70c8b8c29406a12e0468d424defd965b83690a33a16b22548d5797dcf26b",
+      "hair": "3f6e6a5c21391943b36a3906ad8dd53eabf2555bc524abaa012afc202e2c9a0a",
+      "rig": "e85c0f2c9c70fc854919dee44428ae5268ddcbeb773ced98712fcae82427c237",
+      "skin": "44a76a36fd54d1aa346ba33634b013bdbc3bd15c24de1c75581722fe34f6ad91",
+      "wardrobe_appearance": "4b8c27c9d8a793f8590baf9e0d6909e689cf52e5ce5f3e50a9fc36d3762e1727",
+      "wardrobe_design": "63e17829c5c74c09576ea5f6dda3083764d09ae3b9881eef1a54f59e757cd1ed"
+    },
+    "DadTank": {
+      "face": "08df9e67d350b9dfc10b12e785709dd95cb2084a9ab9398b001aba82d977c98b",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Redhead": {
+      "face": "20afeacd5734c36c61d30d3736fe9fa346166aedadeb5d26f162b48018b7a670",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "7dd39512859000f4d2713554dfc6047998b1aba839d5d6f403d3fe5ae8a40f02",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    },
+    "RespondingFirefighterA": {
+      "face": "cffbfcc8710854363a0a26779057efc42ae0c8fb3355d5df8c8930086bab29b3",
+      "hair": "b747a450f300061fde11cdcfbd888ef9b81b3774aaa42b906fe6f2c3c7944aa4",
+      "rig": "64f51e467e2f336508b98a51f00b7854265670a36d52a93251ea5e3e73ee57d0",
+      "skin": "01eae32fc5d196ac96a11fdf12d08903d7716829e9e81996af7bfef868e3e004",
+      "wardrobe_appearance": "dbb769fb808c0c20c10f40936307e3aaea84dce6b9e3cafb62c2bb00b73aa4f2",
+      "wardrobe_design": "0dff623e02d552b3e406366053652cb847dfcd01899b30dadb4ce909834eb9d0"
+    },
+    "RespondingFirefighterB": {
+      "face": "21fc8351e1c3a470c37d66e2af1f5459b85aa3ec49707a545849a726c06ef67d",
+      "hair": "af6cc46b998da3b54ef6fd5a4b8f40ff8935a957d2e77121b8d5f72f59b84047",
+      "rig": "a5ef135b227e79f2f5926c46c6ad208766e2440cc2d4e3f832637b0b516b6800",
+      "skin": "5744d4e3208c58cf76524d7b2b19a578bb0644d2e7f82d79af70d5e97e245b66",
+      "wardrobe_appearance": "68166b490a8ab05990de5a266bede3e7d79a6b8bc45f6d1b1489a28ea6db2deb",
+      "wardrobe_design": "a0b23deac46a555bb4681cbb7604223a829f1c1874440c38cc408454378040fb"
+    },
+    "WindowMom": {
+      "face": "4cb20fd42b9c49cdf6bf2780b36af822ad10c510d37eb56f23bccca416de6ea4",
+      "hair": "d183e1e7ad747aabf7591a5678a492ecd5af715b03ba391c7d06503a1bc8139c",
+      "rig": "092a4b4bb1fbaad08c7918fb8ed2619413e3f4e85b06e59aa9f7a4c14cbe2e76",
+      "skin": "6db0b200157b850eaf47212f8960edd870ec28e5fe88d2c732430734adc221fb",
+      "wardrobe_appearance": "05faa791ba7ec0c0169d07776aad0ba4a6958f6de8bf84b3b7179eb6ad508be3",
+      "wardrobe_design": "ec56b0b21ee2911ce3a1cce7ac3ffd183aba8d34e3a6236ece24ad8e5b0b4f53"
+    }
+  },
+  "all9_exact_current_donor_differences": {
+    "BabySister": [],
+    "Commuter0": [],
+    "Commuter1": [],
+    "Commuter2": [],
+    "DadTank": [],
+    "Redhead": [],
+    "RespondingFirefighterA": [],
+    "RespondingFirefighterB": [],
+    "WindowMom": []
+  },
+  "cast_identity": {
+    "Redhead": "correct older brother main; source black-haired older son intentionally mapped to exact approved red-black Redhead",
+    "DadTank": "genuine original canon Slipper-E muscular father, exact correct auburn Pal and original rig, no retarget",
+    "BabySister": "white-haired baby sister, separate identity from older brother or any younger brother"
+  },
+  "neutral_actual_live_faces_original_archive_cue_ids": {
+    "Redhead | Head": 47,
+    "R6 | Head": 59,
+    "BabySister | Head": 44
+  },
+  "scope": "Previously verified approved cast and newly exact provider neutral identity only, not a current witness PNG or style acceptance."
+}

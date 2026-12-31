@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "actual_provider_binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "b3d8e201f9bb150a2267094eaa59591731ae4847",
+    "run_id": 53019025347,
+    "run_attempt": 1,
+    "job_id": 164167328160,
+    "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+    "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+    "same_run_neutral_snapshot_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+    "same_run_visibility_sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d",
+    "same_run_opening_motion_sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141",
+    "current_actual_face_witness_sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17",
+    "neutral_actual_face_witness_sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62",
+    "authorized_output_ordinals": [
+      16,
+      143
+    ]
+  },
+  "current_same_job_physical_reader_method": "actual-loaded-blender-style-v1 + actual loaded visible world geometry",
+  "explicit_producer_affirmation": "Producer family_toys finds no known native material veto to only bounded V1.1 actual outputs16/143 on this exact current basis; not a stage, motion, visual, or final approval.",
+  "independent_a5_existing_numeric_audit_sha256": "7b0552b46901c10ea64c96e113e43fba0b7714910b31074e23a154d9b908bb1b",
+  "independent_a5_audit": {
+    "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+    "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+    "neutral_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+    "all_actual_protected_fields": 54,
+    "fresh_eval_219_equal_previous": true,
+    "current_same_run_donor_parity": true,
+    "candidate_groups": 47,
+    "candidate_occurrences": 2119,
+    "active": 9,
+    "hidden": 38,
+    "minima": {
+      "Torso | sculpt": 0.04049985110759735,
+      "Left Leg | sculpt": 0.16126923263072968,
+      "Right Leg | sculpt": 0.07472909986972809,
+      "Left Arm | sculpt": 0.14269515872001648,
+      "Right Arm | sculpt": 0.1380544900894165,
+      "Left Hand | sculpt": 0.07179425656795502,
+      "Right Hand | sculpt": 0.05471585690975189,
+      "P01 unique carry-size fire engine mesh 0": 0.046000003814697266
+    },
+    "true_source_faces": {
+      "16": {
+        "Redhead | Head": 47,
+        "R6 | Head": 59,
+        "BabySister | Head": 44
+      },
+      "143": {
+        "Redhead | Head": 32,
+        "R6 | Head": 39,
+        "BabySister | Head": 44
+      }
+    },
+    "cinematic_report": {
+      "segments": 6,
+      "possible_camera_preset_pairs": [
+        [
+          "toys-01-entry",
+          [
+            44,
+            90
+          ],
+          "toys-01-entry",
+          [
+            171,
+            218
+          ]
+        ]
+      ],
+      "scope": "diagnostics for human/agent motion/story/world QA; no universal cuts/min or pixel target"
+    },
+    "camera_axis_delta": {
+      "position_distance": 4.445935949790571,
+      "forward_deg": 2.875276858719137,
+      "height_difference": -1.789999962
+    },
+    "draft_sha256": "5706d728a9825110b41b38749ee47ef3ab45c138a7b232ed47dd98a3d80320c5",
+    "binding": {
+      "schema": 1,
+      "episode": "EP04",
+      "scene": "toys-01-entry",
+      "repository": "18032010thanh-stack/jaxstory",
+      "workflow_commit": "b3d8e201f9bb150a2267094eaa59591731ae4847",
+      "run_id": 53019025347,
+      "run_attempt": 1,
+      "job_id": 164167328160,
+      "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+      "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+      "same_run_neutral_snapshot_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+      "same_run_visibility_sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d",
+      "same_run_opening_motion_sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141",
+      "current_actual_face_witness_sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17",
+      "neutral_actual_face_witness_sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62",
+      "authorized_output_ordinals": [
+        16,
+        143
+      ]
+    },
+    "provider_zip_sha256": "6aa561a3d1b130c877855a622f4d13e96360744c1778022c68ebea33fe164ccb",
+    "visual_scope": "No pixels yet, actual current two witness authorization only"
+  },
+  "exact_r21_r22_substantive_raw_payload_proof_sha256": "77e29e2f5e346d2a0ab29d2eaf7f9601d55cca45d87f87deaff9a8cf8398ea23",
+  "reviewed_219_real_active_pairs": [
+    [
+      "First claim sign lacquered placard",
+      "First claim sign print border",
+      47,
+      44,
+      90,
+      12
+    ],
+    [
+      "First claim sign print border",
+      "First claim sign neutral print",
+      47,
+      44,
+      90,
+      12
+    ],
+    [
+      "First gate sign lacquered placard",
+      "First gate sign print border",
+      46,
+      125,
+      170,
+      12
+    ],
+    [
+      "First gate sign print border",
+      "First gate sign neutral print",
+      46,
+      125,
+      170,
+      12
+    ],
+    [
+      "Left Hand | sculpt",
+      "First claim sign lacquered placard",
+      33,
+      44,
+      86,
+      70
+    ],
+    [
+      "Left Hand | sculpt",
+      "First gate sign lacquered placard",
+      46,
+      125,
+      170,
+      92
+    ],
+    [
+      "Left Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      92,
+      0,
+      218,
+      530
+    ],
+    [
+      "Right Hand | sculpt",
+      "First claim sign lacquered placard",
+      47,
+      44,
+      90,
+      154
+    ],
+    [
+      "Right Hand | sculpt",
+      "P01 unique carry-size fire engine mesh 0",
+      166,
+      0,
+      218,
+      537
+    ]
+  ],
+  "full_raw_pair_candidates": 47,
+  "raw_pair_occurrences": 2119,
+  "actual_architecture_intersections": [],
+  "genuine_source_bound_faces": {
+    "17": {
+      "source_ordinal": 32,
+      "rendered_actor_texture_ids": {
+        "Redhead | Head": 47,
+        "R6 | Head": 59,
+        "BabySister | Head": 44
+      }
+    },
+    "144": {
+      "source_ordinal": 286,
+      "rendered_actor_texture_ids": {
+        "Redhead | Head": 32,
+        "R6 | Head": 39,
+        "BabySister | Head": 44
+      }
+    }
+  },
+  "actual_official_cinematic_preflight": {
+    "scene": "toys-01-entry",
+    "segments": [
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          0,
+          22
+        ],
+        "transition": "start",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01A Arrival silhouette",
+          "forward": [
+            -0.479832619,
+            0.876216352,
+            -0.044784069
+          ],
+          "lens": 32.0,
+          "ortho_scale": 6.0,
+          "position": [
+            6.130000114,
+            -3.914999962,
+            3.675000191
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.021505229,
+            0.03928281,
+            0.998996735
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 2,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          23,
+          43
+        ],
+        "transition": "cut",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01B Carryable toy register",
+          "forward": [
+            -0.121428505,
+            0.99241662,
+            -0.019089043
+          ],
+          "lens": 27.0,
+          "ortho_scale": 6.0,
+          "position": [
+            0.800000012,
+            -1.339999914,
+            4.605000019
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.00231206,
+            0.018948507,
+            0.999817848
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 2,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          44,
+          90
+        ],
+        "transition": "cut",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01C Dad announces recipient",
+          "forward": [
+            -0.123224661,
+            0.988422692,
+            -0.088522553
+          ],
+          "lens": 30.0,
+          "ortho_scale": 6.0,
+          "position": [
+            1.085000038,
+            -6.494999886,
+            4.295000076
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.010946088,
+            0.087843165,
+            0.9960742
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 1,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          91,
+          124
+        ],
+        "transition": "cut",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01D Small hand intercepted",
+          "forward": [
+            -0.390280426,
+            0.919218898,
+            -0.052133411
+          ],
+          "lens": 25.0,
+          "ortho_scale": 6.0,
+          "position": [
+            4.316666603,
+            -5.002222061,
+            2.643333197
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.020310402,
+            0.048014373,
+            0.99864018
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 2,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          125,
+          170
+        ],
+        "transition": "cut",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01E Excuse sign and lifted toy",
+          "forward": [
+            0.123296618,
+            0.986060381,
+            -0.111727297
+          ],
+          "lens": 33.0,
+          "ortho_scale": 6.0,
+          "position": [
+            -0.677333355,
+            -5.657333374,
+            4.843777657
+          ],
+          "type": "PERSP",
+          "up": [
+            0.013873972,
+            0.110862553,
+            0.993739009
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          171,
+          218
+        ],
+        "transition": "cut",
+        "location_id": "new-entry-hall",
+        "mid_camera": {
+          "active": "01F Prone push below eye level",
+          "forward": [
+            -0.080774054,
+            0.994768977,
+            -0.062532544
+          ],
+          "lens": 30.0,
+          "ortho_scale": 6.0,
+          "position": [
+            0.889999986,
+            -10.559999466,
+            2.505000114
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.005049929,
+            0.062328313,
+            0.998042941
+          ]
+        },
+        "set_structure": "2f1e8de7b8e275ffb4c07df1e44882a1efcd27fc736d8d59bba3916c51fac207",
+        "actual_distinct_art_hits": 1,
+        "view_reuse_reason": "Preserve the near-frontal established toy/corridor axis as an intentional visual rhyme with 01C: source ordinals 88–178 show Dad proudly holding the board upright; source 342–436 enter almost the same frontal relation but he is now belly-down pushing the same toy. The distinct low camera steps back and down so toy, grounded Dad and runner read together; not repeated framing or the same camera preset.",
+        "set_reuse_reason": ""
+      }
+    ]
+  },
+  "quality_limit": "Numeric current review for bounded actual GitHub stills only. Do not release a visual clip or whole style lock without images and motion/audio QA."
+}

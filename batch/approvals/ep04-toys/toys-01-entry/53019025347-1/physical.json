@@ -1,0 +1,658 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "method": "actual_loaded_native_review",
+  "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+  "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+  "producer": "a4-family-toys",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "evidence": [
+    {
+      "path": "native-evidence.json",
+      "sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff"
+    },
+    {
+      "path": "provider-candidate-visibility.json",
+      "sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d"
+    },
+    {
+      "path": "opening-motion-numeric.json",
+      "sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141"
+    },
+    {
+      "path": "live-face-witness.json",
+      "sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17"
+    },
+    {
+      "path": "neutral-face-witness.json",
+      "sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        218
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Actual current all219 active architecture sweep zero hits. Prone all49 including neighbor native torso .04049985+ vs rug .036; arms≥.13805 hands≥.054715, actual toy wheels ≥.046. Current same-run motion exact preceding R21 reviewed state. Real continuous playback still required."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Current exact 47 groups/2119 mathematical events; all active9 individually recognized five genuine palms→held object and four own sign assembly, 38 hidden-only. Actual f44 left and right palms overlap253/444 supported same engine, both forearms0; active actor body/unique object sweep has only the five same source hand grips."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Actual complete219 current same-provider active actor/unique prop vs room/door geometry no architecture collisions. All formal geometry rows zero current near/contained camera flags and actual pairs individually dispositioned. Current actual material semantics and original rig maintained."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Current provider full219 camera trajectory/geometry same exact preceding physically reviewed state. All six cinematic segment mid-cameras independently reproduced from actual current native output and depth counts2/2/1/2/3/1. Actual source axis rhyme with lowered/back view now has specific justification; strict actual provider cinematic preflight PASS. Mouth/sign/prop readability must be inspected on actual bounded pictures."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Actual current same-run motion/frustum evidence exact reviewed prior physical state, real per-source actor/prop projections and sightline checks. Current true face active selections actual47/59/44 at output16 and32/39/44 at143; official source PNG verified from previous exact state and fresh genuine same-run current material routing. Visual expression/lighting readability from actual pixels still pending."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Actual whole219 current evaluated frames/diagnostics/cinematic/actor identities and same-run visibility/motion/face/donor substantive dictionaries identical to previous actual provider R21; source clock mapped16→32 and143→286. Native/donor binary serialization differs, genuinely separate current donor all54 identity fields exact. Same authored six source cuts; current actual strict movie guard passes. Actual witness-only scope [16,143]; whole video/seams/acting check still pending and not approved by this numerical gate."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "First claim sign lacquered placard",
+          "art": "First claim sign print border",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider permanent same-sign shell/border/printed face assembly paired12, not separate object penetration or source actor crossing.",
+          "visible_ordinal_count": 47,
+          "hidden_count": 172,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 219,
+          "max_visible_triangle_candidates": 12
+        },
+        {
+          "actor": "First claim sign print border",
+          "art": "First claim sign neutral print",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider permanent same-sign shell/border/printed face assembly paired12, not separate object penetration or source actor crossing.",
+          "visible_ordinal_count": 47,
+          "hidden_count": 172,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 219,
+          "max_visible_triangle_candidates": 12
+        },
+        {
+          "actor": "First gate sign lacquered placard",
+          "art": "First gate sign print border",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider permanent same-sign shell/border/printed face assembly paired12, not separate object penetration or source actor crossing.",
+          "visible_ordinal_count": 46,
+          "hidden_count": 173,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 219,
+          "max_visible_triangle_candidates": 12
+        },
+        {
+          "actor": "First gate sign print border",
+          "art": "First gate sign neutral print",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider permanent same-sign shell/border/printed face assembly paired12, not separate object penetration or source actor crossing.",
+          "visible_ordinal_count": 46,
+          "hidden_count": 173,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 219,
+          "max_visible_triangle_candidates": 12
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First gate sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 29,
+          "actual_first_ordinal": 96,
+          "actual_last_ordinal": 124,
+          "actual_ordinal_count": 29,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First gate sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 26,
+          "actual_first_ordinal": 96,
+          "actual_last_ordinal": 122,
+          "actual_ordinal_count": 26,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "First gate sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 26,
+          "actual_first_ordinal": 96,
+          "actual_last_ordinal": 122,
+          "actual_ordinal_count": 26,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider active scoped source physical grip: original native palms on exact held outer sign shell or same unique carry-size fire engine. No other body/environment penetration. Full current active BVH and source custody evidence checked.",
+          "visible_ordinal_count": 33,
+          "hidden_count": 3,
+          "actual_first_ordinal": 44,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 36,
+          "max_visible_triangle_candidates": 70
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 93,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First gate sign lacquered placard",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider active scoped source physical grip: original native palms on exact held outer sign shell or same unique carry-size fire engine. No other body/environment penetration. Full current active BVH and source custody evidence checked.",
+          "visible_ordinal_count": 46,
+          "hidden_count": 4,
+          "actual_first_ordinal": 121,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 50,
+          "max_visible_triangle_candidates": 92
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First gate sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 122,
+          "actual_last_ordinal": 124,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First gate sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 122,
+          "actual_last_ordinal": 124,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "P01 unique carry-size fire engine mesh 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider active scoped source physical grip: original native palms on exact held outer sign shell or same unique carry-size fire engine. No other body/environment penetration. Full current active BVH and source custody evidence checked.",
+          "visible_ordinal_count": 92,
+          "hidden_count": 0,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 92,
+          "max_visible_triangle_candidates": 530
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 80,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 80,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 77,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 77,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 79,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 79,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "P01 unique carry-size fire engine mesh 0",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 6,
+          "actual_first_ordinal": 36,
+          "actual_last_ordinal": 41,
+          "actual_ordinal_count": 6,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead hair",
+          "art": "First gate sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 69,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 91,
+          "actual_ordinal_count": 69,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead hair",
+          "art": "First gate sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 8,
+          "actual_first_ordinal": 82,
+          "actual_last_ordinal": 89,
+          "actual_ordinal_count": 8,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead hair",
+          "art": "First gate sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 10,
+          "actual_first_ordinal": 80,
+          "actual_last_ordinal": 89,
+          "actual_ordinal_count": 10,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Head",
+          "art": "First gate sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 27,
+          "actual_first_ordinal": 64,
+          "actual_last_ordinal": 90,
+          "actual_ordinal_count": 27,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Left Arm",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 8,
+          "actual_first_ordinal": 179,
+          "actual_last_ordinal": 186,
+          "actual_ordinal_count": 8,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Left Arm",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 7,
+          "actual_first_ordinal": 180,
+          "actual_last_ordinal": 186,
+          "actual_ordinal_count": 7,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Left Arm",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 7,
+          "actual_first_ordinal": 180,
+          "actual_last_ordinal": 186,
+          "actual_ordinal_count": 7,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Torso",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 3,
+          "actual_first_ordinal": 180,
+          "actual_last_ordinal": 182,
+          "actual_ordinal_count": 3,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Torso",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 1,
+          "actual_first_ordinal": 181,
+          "actual_last_ordinal": 181,
+          "actual_ordinal_count": 1,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Redhead | Torso",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 1,
+          "actual_first_ordinal": 181,
+          "actual_last_ordinal": 181,
+          "actual_ordinal_count": 1,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 2,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 2,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 2,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 2,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 2,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 2,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider active scoped source physical grip: original native palms on exact held outer sign shell or same unique carry-size fire engine. No other body/environment penetration. Full current active BVH and source custody evidence checked.",
+          "visible_ordinal_count": 47,
+          "hidden_count": 2,
+          "actual_first_ordinal": 44,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 49,
+          "max_visible_triangle_candidates": 154
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 2,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 2,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 2,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 92,
+          "actual_ordinal_count": 2,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "P01 unique carry-size fire engine mesh 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current same-provider active scoped source physical grip: original native palms on exact held outer sign shell or same unique carry-size fire engine. No other body/environment penetration. Full current active BVH and source custody evidence checked.",
+          "visible_ordinal_count": 166,
+          "hidden_count": 0,
+          "actual_first_ordinal": 0,
+          "actual_last_ordinal": 218,
+          "actual_ordinal_count": 166,
+          "max_visible_triangle_candidates": 537
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 70,
+          "actual_first_ordinal": 92,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 70,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 19,
+          "actual_first_ordinal": 92,
+          "actual_last_ordinal": 124,
+          "actual_ordinal_count": 19,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 20,
+          "actual_first_ordinal": 92,
+          "actual_last_ordinal": 124,
+          "actual_ordinal_count": 20,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 55,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 55,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 55,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 55,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 55,
+          "actual_first_ordinal": 91,
+          "actual_last_ordinal": 170,
+          "actual_ordinal_count": 55,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First gate sign lacquered placard",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 27,
+          "actual_first_ordinal": 94,
+          "actual_last_ordinal": 121,
+          "actual_ordinal_count": 27,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First gate sign neutral print",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 27,
+          "actual_first_ordinal": 94,
+          "actual_last_ordinal": 121,
+          "actual_ordinal_count": 27,
+          "max_visible_triangle_candidates": 0
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First gate sign print border",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual exact current same-provider candidate occurrences evaluated render-hidden at least one contributor. Not a visible structure or actor penetration.",
+          "visible_ordinal_count": 0,
+          "hidden_count": 27,
+          "actual_first_ordinal": 94,
+          "actual_last_ordinal": 121,
+          "actual_ordinal_count": 27,
+          "max_visible_triangle_candidates": 0
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "b3d8e201f9bb150a2267094eaa59591731ae4847",
+    "run_id": 53019025347,
+    "run_attempt": 1,
+    "job_id": 164167328160,
+    "native_sha256": "e6eaa13ec1d0b2fd17f8c80e201c68c4771754c84bf2f5025a199b7c82b73d44",
+    "snapshot_sha256": "b334ff28b8de7db1270df0a74ebebd513976b22c0fa970ed3605bf3d7ac26f71",
+    "same_run_neutral_snapshot_sha256": "dbcaaae03b57aae377b8773d984e4088b09f6b9cc3e64edb52e3a7a941aae1ff",
+    "same_run_visibility_sha256": "75b70dae10f68be17e276121c25039afc0658eb0d53544ea3e009fb66730302d",
+    "same_run_opening_motion_sha256": "943cb73f2b721f6bc0bc46d89750c4d7814ec892d5ee0a2805e0ab0de8397141",
+    "current_actual_face_witness_sha256": "cc268b2cca373410a4c8c105da7b3d86969ecb72e9106bd7050c681e878d5c17",
+    "neutral_actual_face_witness_sha256": "c1db2166dd079ffe19516349590272aecd361534a90bc2af72d033ee751ece62",
+    "authorized_output_ordinals": [
+      16,
+      143
+    ]
+  },
+  "scope": "Bounded native authorization for actual witness output16/143 only. No old signature reused; no image or scene lock."
+}
