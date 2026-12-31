@@ -1,0 +1,131 @@
+{
+  "status": "inert_unactivated_qa_only_no_pixels",
+  "candidate_local_1080_sha256": "47293ccce4ca112cc36375ca1c86ee1ae38a4650fdbce2ca542b3081c45fa8e5",
+  "candidate_local_432_clone_sha256": "889cd252b90e698e954855ad34f13fca32e5f4e271ec115cfde40547e2843a84",
+  "files": {
+    "README.md": {
+      "sha256": "0dfcbb52bb014dfc97f1f5ed9c567b732f16a1bba61990d157c5f68d6edc1640",
+      "bytes": 2025
+    },
+    "causal_native_preflight.py": {
+      "sha256": "3be02046f35ef9fdf1eed5d8f77e816e87c78723876a716bb9718d502c3fd94f",
+      "bytes": 9075
+    },
+    "causal_subframes_s01.py": {
+      "sha256": "314137e474c2bda8e47fef7884eab535231567cda78fa89321bdb31d8aae58b3",
+      "bytes": 1624
+    },
+    "check_gait.py": {
+      "sha256": "1379f885075bc70cdead8017aceffc2167b7d1928a9d574249e8a4b88be7b113",
+      "bytes": 2527
+    },
+    "durable_phone_blocks.py": {
+      "sha256": "a35d917f136ae44f4edeb93beb2ef7acc91222542e949069060e26efbb927f13",
+      "bytes": 10513
+    },
+    "gha-ep01-r14-432-phone-motion-INERT.yml": {
+      "sha256": "c1d49cb9414ac282b155245291259422b7e02db3bc6c9b7d83357eb857742abb",
+      "bytes": 13374
+    },
+    "install_exact_preview_fork.py": {
+      "sha256": "16d2efd1511f14968c8ae5e525641ae041da7f837db617f3564f42fd6283e8a6",
+      "bytes": 3691
+    },
+    "phone_scope.py": {
+      "sha256": "acecc9f17c06616ca4510eb0089effc01b48e49580795b1998a4b310bef03717",
+      "bytes": 1613
+    },
+    "preview_actual_admission.py": {
+      "sha256": "d89e20abbf4e9d5abe2111ab8ad61d2a29b9d0a2bf87222f18f5c5b515646975",
+      "bytes": 7467
+    },
+    "preview_only_mux.py": {
+      "sha256": "9c40174e616253c39dded1d3892a6eb95e1d76b824120b95cf1b8798a3849aca",
+      "bytes": 6828
+    },
+    "preview_provider_gate.py": {
+      "sha256": "a786d3bf3bea4b7adb3aa2b60c915baa6abd4fd3d13d1b3795927e634e709504",
+      "bytes": 8904
+    },
+    "preview_spec.py": {
+      "sha256": "b1d70b4338c768904aef67fdbb905e1e3461cd913a3da7e80dd0c9f361676f75",
+      "bytes": 2142
+    },
+    "publish_numeric_only.py": {
+      "sha256": "338f60dac37f377dd5a4843c81c3425c7bf3ab22cd867cbfd58cd67e07c7e277",
+      "bytes": 1911
+    },
+    "source-overlay/build_strength.py": {
+      "sha256": "612b2e24fce74218c0bcca9187ba9e39e573298da805a1341939350999328060",
+      "bytes": 52555
+    },
+    "source-overlay/camera-author-intents.json": {
+      "sha256": "eecc645b7a2ed987c25fb168b087a334e4dd1c2926b55e7468f1071c4407451f",
+      "bytes": 10264
+    },
+    "source-overlay/ceiling_source_cues.py": {
+      "sha256": "9fb43c6bff9c84a4286e6a35ac1fbb5141d1adbf752a78c3db768b3c643c3dd9",
+      "bytes": 4738
+    },
+    "source-overlay/face_and_prop_bounds.py": {
+      "sha256": "4254f2d3056afb45f7513bf304aa7c88f4b1080daa31ccbb23fb97ba133f333f",
+      "bytes": 3159
+    },
+    "source-overlay/fridge_clearance_and_support.py": {
+      "sha256": "aea052b7702b19a33780352a8bc979899d2b6920090f4068b0080980cff401b2",
+      "bytes": 3413
+    },
+    "source-overlay/live_misc_surface_probe.py": {
+      "sha256": "9e68fed9b60a60e0ed3d278632f100a9c398300968c08c9e715bef214c855897",
+      "bytes": 5317
+    },
+    "source-overlay/make_stage_inputs.py": {
+      "sha256": "ddac4f5985c2b38385fc220c27596e8174c38bf93ef4af82786ff08b69c320dc",
+      "bytes": 10437
+    },
+    "source-overlay/precise_weak_prop_review.py": {
+      "sha256": "9021144b0e77a97de5ce071e5e7d6df06993b49db021c26c9c9e6fb2dfb93593",
+      "bytes": 6135
+    },
+    "source-overlay/r11_precise_subject_cues.py": {
+      "sha256": "7cd0b45211d18fff07d0d6c12753bc3a0a04fd2029cc78189bd930db8e483a65",
+      "bytes": 5767
+    },
+    "source-overlay/source-story.json": {
+      "sha256": "ca8c845bbc989810f358234d7f82eff1cf6749553785ccddbab1b5fa4fbead64",
+      "bytes": 7791
+    },
+    "source-overlay/source_footwork.py": {
+      "sha256": "cc4adc843c0f0f9b447bf2c83fab0ae3374a50f338ba1f608354c3b2ce25c71d",
+      "bytes": 10084
+    },
+    "source-overlay/source_integer_transfers.py": {
+      "sha256": "606ee65d55f828676d848d38256fd000e9e96339fcf0c45e6c4ebad6dae06fd0",
+      "bytes": 5605
+    },
+    "source-overlay/source_motion.py": {
+      "sha256": "612fe2cb02cc2fde302c62e81ceb3bbf2a768aa9b05077886005371852caf70c",
+      "bytes": 6601
+    },
+    "source-overlay/source_stance_subframes.py": {
+      "sha256": "530ace61d5e25635775d22f52d8d2512bd45bd9a3566b6a32823f30670060d41",
+      "bytes": 4428
+    },
+    "source-overlay/stage_metadata.py": {
+      "sha256": "3bfa80956e42bc368a0926932501109aea2d81480b8b1a1d6fa38f29109bcc49",
+      "bytes": 9079
+    },
+    "source-overlay/strength_cast.py": {
+      "sha256": "ec7ccb9c8ebc65ca42f65f0dfe65b0503542125b0ea977f9482eb3f18f5ac7d3",
+      "bytes": 15528
+    },
+    "source-overlay/strength_core.py": {
+      "sha256": "4a247f08ee32ba543a874ba2f4767c0e9bae68d65ecf709835a0bea4db372908",
+      "bytes": 6476
+    },
+    "source-overlay/strength_sets.py": {
+      "sha256": "74d5809fb329a794b7c107e877b1e95e49e61ffd992ae5219c10fe5a95270e44",
+      "bytes": 13265
+    }
+  }
+}
