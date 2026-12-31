@@ -76,37 +76,41 @@ def recast():
     swap_face=[part(r,'Head').active_material.node_tree.nodes.active for r in ('Lead','Redhead')]
     a,z=swap_face
     a.image,z.image=z.image,a.image
-    for ob in roots[1].children_recursive:
-        if ob.type!='MESH' or ob==part('Redhead','Head'):continue
-        if 'hair' in ob.name.lower() or ob not in [part('Redhead',k) for k in ('Torso','Left Arm','Right Arm','Left Leg','Right Leg')]:
-            for slot in ob.material_slots:
-                if not slot.material:continue
-                r,g,blue,_=slot.material.diffuse_color
-                if r>g*1.25 or 'hair' in ob.name.lower():
-                    m=b.data.materials.new('Auburn')
-                    m.diffuse_color=(.19+.58*r,.021+.092*r,.011+.021*r,1)
+    colors='000000 B96E32 583574 DD9959 265470 864152 352D51 61382B 395484 765039 CD894F 392C54'.split()
+    for idx,role in enumerate('Redhead Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue'.split()):
+        root=next(o for o in S.objects if o.get('cast_id')==audit[role]['id'])
+        if idx:
+            rgb=[(int(colors[idx][n:n+2],16)/255)**2.2 for n in (0,2,4)]
+            for ob in root.children_recursive:
+                if ob.type!='MESH' or ob in [part(role,k) for k in ('Head','Torso','Left Arm','Right Arm','Left Leg','Right Leg')]:continue
+                if any(key in ob.name.lower() for key in ('glass','bow','earring','badge','hat','necklace')):continue
+                for slot in ob.material_slots:
+                    if not slot.material:continue
+                    strength=.8+.52*max(slot.material.diffuse_color[:3])
+                    hair=b.data.materials.new(role+' locks')
+                    hair.diffuse_color=tuple(v*strength for v in rgb)+(1,)
                     slot.link='OBJECT'
-                    slot.material=m
-    for k in ['Torso','Left Arm','Right Arm']:
-        ob=part('Redhead',k)
-        garment='body' if k=='Torso' else 'arm'
-        m=b.data.materials.new('Westview '+k)
-        m.use_nodes=True
-        nt=m.node_tree
-        tex=nt.nodes.new('ShaderNodeTexImage')
-        tex.image=b.data.images.load(str(work/(garment+'.png')))
-        tex.image.pack()
-        tex.extension='EXTEND'
-        coord=nt.nodes.new('ShaderNodeTexCoord')
-        split=nt.nodes.new('ShaderNodeSeparateXYZ')
-        uv=nt.nodes.new('ShaderNodeCombineXYZ')
-        nt.links.new(coord.outputs['Generated'],split.inputs[0])
-        nt.links.new(split.outputs['X'],uv.inputs['X'])
-        nt.links.new(split.outputs['Z'],uv.inputs['Y'])
-        nt.links.new(uv.outputs[0],tex.inputs[0])
-        for slot in ob.material_slots:
-            slot.link='OBJECT'
-            slot.material=m
+                    slot.material=hair
+        for k in ['Torso','Left Arm','Right Arm']:
+            ob=part(role,k)
+            garment='body' if k=='Torso' else 'arm'
+            m=b.data.materials.new('Westview '+k)
+            m.use_nodes=True
+            nt=m.node_tree
+            tex=nt.nodes.new('ShaderNodeTexImage')
+            tex.image=b.data.images.load(str(work/(str(idx)+garment+'.png')))
+            tex.image.pack()
+            tex.extension='EXTEND'
+            coord=nt.nodes.new('ShaderNodeTexCoord')
+            split=nt.nodes.new('ShaderNodeSeparateXYZ')
+            uv=nt.nodes.new('ShaderNodeCombineXYZ')
+            nt.links.new(coord.outputs['Generated'],split.inputs[0])
+            nt.links.new(split.outputs['X'],uv.inputs['X'])
+            nt.links.new(split.outputs['Z'],uv.inputs['Y'])
+            nt.links.new(uv.outputs[0],tex.inputs[0])
+            for slot in ob.material_slots:
+                slot.link='OBJECT'
+                slot.material=m
     b.context.view_layer.update()
 
 def interior():
