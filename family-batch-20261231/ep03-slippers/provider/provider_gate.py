@@ -87,6 +87,12 @@ def await_root(job,out,seconds):
   target=job/f
   need(not target.exists() and not target.is_symlink(),'Approval would overwrite an existing job dependency')
   target.write_bytes(raw)
+ # The exact unmodified cinematic guard already checked current native against this source plan.
+ # Independent review cannot weaken source-declared minima or alter the locked source evidence.
+ strict=read(job/'s01-source-cinematic-strict.json');cinema=read(job/'cinematic.json');before=read(job/'cinematic-pre-advertise.json')
+ need(before['actual_native_sha256']==exp['native_sha256'] and before['actual_snapshot_sha256']==exp['snapshot_sha256'] and before['strict_source_plan_sha256']==sha(job/'s01-source-cinematic-strict.json'),'Pre-advertisement cinematic actual native/plan binding changed')
+ need(sha(job/'camera-source-intents.json')==before['source_camera_evidence_sha256'],'Approved source camera evidence differs from strict actual preflight')
+ need(len(cinema['segments'])==len(strict['segments']) and all(all(a[k]==b[k] for k in ('range','source_ordinals','depth_context','minimum_distinct_art_hits','source_evidence')) for a,b in zip(cinema['segments'],strict['segments'])),'Approved camera evidence weakens/changes actual source depth criteria')
  phy=read(job/'physical.json')
  need(all(phy.get(k)==v for k,v in zip(('producer','qa','root'),ids)) and phy.get('status')=='PASS'
       and phy.get('native_sha256')==exp['native_sha256'] and phy.get('snapshot_sha256')==exp['snapshot_sha256'],

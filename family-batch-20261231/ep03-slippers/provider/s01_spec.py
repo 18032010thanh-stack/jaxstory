@@ -13,7 +13,8 @@ dsts={
  'asset-pins.json':ep/'asset-pins.json',
  'dialogue-script-vi.txt':ep/'dialogue/dialogue-script-vi.txt',
  'subtitle-vi.srt':ep/'dialogue/subtitle-vi.srt',
- 'voice-cues-vi.json':ep/'dialogue/voice-cues-vi.json'
+ 'voice-cues-vi.json':ep/'dialogue/voice-cues-vi.json',
+ 's01-source-cinematic-strict.json':ep/'provider/s01-source-cinematic-strict.json'
 }
 for file,en in dsts.items():shutil.copyfile(en,p/file)
 clock=json.loads((p/'source-clock.json').read_text())
@@ -36,8 +37,8 @@ for name,row in art.items():
  if row['category'] not in ('light','effect'):assert row['asset_id'] in A,(name,row)
 (p/'assets.json').write_text(json.dumps({'schema':1,'assets':A},indent=2)+'\n')
 reviews=['physical.json','contract.json','donor.json','cinematic.json','role-source-evidence.json','canonical-donor-evidence.json','canonical-outfit-evidence.json','camera-source-intents.json']
-deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','collector-receipt.json','scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','neutral-live-face.json','official-pair-visibility.json','true-ground-support.json','actual-visual-rays.json','private-texture-dependencies.json',*[n for n in dsts if n!='source-clock.json'],*reviews,*d]
-spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep03-slippers','scene':'s01','attempt':'a3-r25',
+deps=['inventory.json','native.json','assets.json','scope.json','active-s01-entire.json','wrap-semantic.json','collector-receipt.json','scope-visibility.json','active-all-story-physics.json','roll-support.json','physical-material-gate.json','custody-semantic.json','live-face.json','neutral-live-face.json','official-pair-visibility.json','true-ground-support.json','actual-visual-rays.json','cinematic-pre-advertise.json','private-texture-dependencies.json',*[n for n in dsts if n!='source-clock.json'],*reviews,*d]
+spec={'schema':1,'workflow':'stylized_stages','stage':'V1.1','episode':'ep03-slippers','scene':'s01','attempt':'a3-r26',
       'backend':'github-actions-ubuntu-24-cycles-cpu-blender-4.3.2','source_clock':'source-clock.json',
       'native_blend':'native.blend','style_contract':'contract.json','inventory':'inventory.json','native_evidence':'native.json',
       'donor_snapshot':'donor.json','story_lock':'story.json','asset_ledger':'assets.json','physical_review':'physical.json',

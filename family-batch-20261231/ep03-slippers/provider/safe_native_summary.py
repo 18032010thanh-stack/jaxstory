@@ -78,6 +78,17 @@ assert opt_rows[0]['actual_window_depth']['actual_exterior_hit_count']>0
 assert opt_rows[49]['actual_window_depth']['actual_exterior_hit_count']>0 and opt_rows[49]['actual_gold_ribbon_visible_mesh_names'] and opt_rows[49]['actual_paper_roll']['visible_surface_rays']>0
 assert opt_rows[90]['source_visible_blue_gift']['visible_surface_rays']>=8 and opt_rows[90]['actual_receiver_face']['actual_selected_misc']==1 and opt_rows[90]['actual_receiver_face']['actual_face_visible_count']>=3
 assert all(opt_rows[f]['original_roll_pattern_restored']==0. and not opt_rows[f]['new_window_depth_objects_render_enabled'] for f in range(134,164))
+cinema=json.loads((p/'cinematic-pre-advertise.json').read_text())
+assert cinema['status'].startswith('PASS actual unmodified official source-relative camera guard')
+assert cinema['actual_native_sha256']==d['native_sha256'] and cinema['actual_snapshot_sha256']==summary['native_evidence_sha256']
+assert cinema['strict_source_plan_sha256']==hashlib.sha256((p/'s01-source-cinematic-strict.json').read_bytes()).hexdigest()
+assert cinema['official_guard_sha256']==hashlib.sha256(Path('production-v1-system/cinematic_guard.py').read_bytes()).hexdigest()
+assert cinema['unchanged_source_minima']==[2,1,1,2,1,1]
+assert len(cinema['official_report']['segments'])==6 and cinema['official_report']['segments'][0]['actual_distinct_art_hits']>=2
+assert all(all(q['object'] is not None for q in row['rays']) for row in cinema['actual_hook_coarse_rays'])
+(out/'cinematic-pre-advertise.json').write_bytes((p/'cinematic-pre-advertise.json').read_bytes())
+(out/'s01-source-cinematic-strict.json').write_bytes((p/'s01-source-cinematic-strict.json').read_bytes())
+summary['actual_pre_advertisement_official_cinematic_guard']={'status':cinema['status'],'strict_source_minima':cinema['unchanged_source_minima'],'actual_midpoint_art_counts':[q['actual_distinct_art_hits'] for q in cinema['official_report']['segments']],'actual_guard_sha256':cinema['official_guard_sha256'],'actual_pre_advertise_sha256':hashlib.sha256((p/'cinematic-pre-advertise.json').read_bytes()).hexdigest(),'no_review_or_image_permission':True}
 vis=json.loads((p/'official-pair-visibility.json').read_text())
 assert vis['native_sha256']==d['native_sha256'] and vis['official_snapshot_sha256']==summary['native_evidence_sha256'] and vis['ordinals']==list(range(164))
 # Same exact active candidate triangle count agreement with independently evaluated current role visibility.
