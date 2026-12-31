@@ -179,6 +179,8 @@ d=empty('Entry door swung away from hand path',(2.52,8,0),entry);d.rotation_eule
 box('Door real thickness',(2.13,0,3.36),(4.24,.19,6.69),'924c37',d,.08)
 for zz in (1.33,4.39):box('Door inset panel',(2.11,-.11,zz),(3.76,.09,2.15),'b06a4a',d,.08)
 ball('Bronze knob',(3.95,-.19,3.27),(.13,.11,.13),'d0a565',d)
+cs=importlib.util.spec_from_file_location('ep04_entry_clearance',Path(__file__).resolve().with_name('entry_clearance.py'))
+clearance=importlib.util.module_from_spec(cs);cs.loader.exec_module(clearance);clearance.apply(b.data.objects)
 box('Entry hall inner panel',(-7.46,1,3.75),(.19,15,7.5),ivory,entry)
 box('Entry hall outer panel',(7.46,1,3.75),(.19,15,7.5),ivory,entry)
 box('Entry rug',(0,.31,.018),(8,8,.036),'a54848',entry,.06)

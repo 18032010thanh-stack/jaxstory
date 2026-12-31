@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "Actual Blender dependency-graph BVH verification only; no rendering or episode/physical stage QA approval.",
+  "comparison": "R6 actual native doorway intermittently intersected shoulders and head/hair. R7 adjusts wall/casing/lintel/hinge geometry only; the camera and cast stay unchanged.",
+  "opening_frame_indices_blender": [
+    1,
+    44
+  ],
+  "verification": "Within the bounded doorway gate, actual evaluated Dad polygon meshes compared against evaluated wall, casing, lintel and door leaf mesh BVHs on every 30fps source-mapped frame.",
+  "r7_pair_intersections": 0,
+  "frame_count": 44,
+  "raw_log_sha256": "707399edadaa029954905a5864f6cfae52167dd50a564cbac3b44331ee0b17ef",
+  "evidence_native_sha256": "dd7da5359cc2efee0d7f60da8dc9fb8572f836dc377225f0679dcf2f60bf9583",
+  "asset_rights": "Numeric evidence only; the native file with original packed licensed face/hair assets is not in this repository."
+}

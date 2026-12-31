@@ -1,0 +1,14 @@
+# EP04 V1.2 art plan, gated by approved V1.1
+
+The lock freezes camera movement, callouts/actor identities, all story beats, floor levels/support, transport object anchors, timing and the Vietnamese voices/subtitles. No movement changes in this art revision. These planned changes are scenery/finish only; render results are not yet approved.
+
+| Area | Visible upgrade | What to protect |
+| --- | --- | --- |
+| Entry and test hallway | Shallow stained threshold edge, warmer pastel two-tone wall, some simple handmade frame artwork hung out of action lanes, colored matted maple strips and softer broad wall bounce. Keep the same actual open door and clean side silhouette. | Same rug world support surface, door aperture and toy hand clearance. Do not move a wall to fake a camera angle. Keep baby readable separately from the red toy. |
+| Front train walkway | Use outdoor sun-to-fill contrast and low planted backdrop that leaves the license-pinned toy train's original geometry visible. | Keep the train distinct from red pumper (unique asset ID/colors and purpose), same semantic ground anchor, and same outdoor-to-playroom cut timing. |
+| Playroom and train | Soft porcelain highlights from daylight and softer millwork; background decoration detail has no contact or required placement and should not visually override held toy, narrator sign or tiny cap. | Props involving custody must use existing original anchors. Toy pile developed behind the wall of action, not across actor paws or crouch route. |
+| Crib/nursery | Warm moon/night contrast and a neutral bounce patch to keep face, hand and rail in layers. Isolate a soft pink set versus graphite teen jacket alone. | Actual crib rails, tray support plane and key crib reveal remain unchanged; no magic stick-through for walls or crib. |
+| Street and interior curtain | Add 2–3 small self-built facades (visible dimensions only), subtle asphalt material and shadow on the empty roadway. Use familiar lavender/wood house palette behind lawn to spatially connect interiors. | Empty deliberately then commuters readable, no incidental running car spoils reveal. Keep actual window and designed curtain motion and glimpse. |
+| Sorted lawn, full pumper and jet | Soft green patch-foliage outside push zone; improve weathered curb and persistent recognizable house. Truck should read clearly bigger and remain separate from toy; passenger jet only appears on final visual payoff. | Stable vehicle rows/color reading, match source cue on truck/waving and obey true floor contact from V1.1. No extra decor blocks sign, baby, wheels or eyelines, no plane scale cheats. |
+
+Review same-time private source/render images and the actual muted assembled motion at 360-pixel-wide phone review. Restore previous scene state if added detail violates protected actor/contact geometry or view; V1.1 is locked, not traded against a prettier still.
