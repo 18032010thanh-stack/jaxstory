@@ -46,9 +46,11 @@ def from_state(s,w):
  ct['project']['canonical_donor_evidence']=rf('canonical-donor-evidence.json');ct['donor_snapshot_sha256']=h(s/'donor-native.json')
  outfit=j(s/'redhead-outfit-witness.json');fresh=j(w/'redhead/proof/actor-clean-reopen.json');outfit.update(file_bytes=num['actor_native_bytes'],sha256=num['actor_native_sha256'],verified_actual_reopened_rig=fresh['rig_geometry_hash'])
  write(s/'redhead-outfit-witness.json',outfit);ct['targets']['Redhead']['outfit_witness']=rf('redhead-outfit-witness.json')
- write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.add('physical.json');spc['dependencies']=sorted(deps)
+ write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.add('physical.json')
+ primary=['spec.json',spc['source_clock'],spc['native_blend']];deps.difference_update(primary);spc['dependencies']=sorted(deps)
+ immutable=primary+spc['dependencies'];ck(len(immutable)==len(set(immutable)),'duplicate immutable scene input')
  for k in ('source_clock','native_blend','style_contract','inventory','native_evidence','donor_snapshot','story_lock','asset_ledger','cinematic_plan'):
-  entry=spc[k];ck((s/entry).is_file() and (entry in deps or k=='native_blend'),'unbound current scene input: '+k)
+  entry=spc[k];ck((s/entry).is_file() and entry in immutable,'unbound current scene input: '+k)
  write(s/'spec.json',spc)
  def sem(st):return {k:v for k,v in st.items() if k not in {'native_sha256'}}
  def dig(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
