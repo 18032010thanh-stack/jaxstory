@@ -1,0 +1,25 @@
+{
+  "revision": "R16D",
+  "purpose": "Complete physical native S03 review only; QA pending",
+  "source_ordinals": [
+    537,
+    860
+  ],
+  "cuts": [
+    537,
+    608,
+    679,
+    728,
+    795,
+    861
+  ],
+  "native_format": [
+    216,
+    384,
+    60
+  ],
+  "new_native_count": 324,
+  "no_external_source_reference_or_audio": true,
+  "previous_scenes": "frozen S01 and S02; no re-render",
+  "scene_native_local_sha": "verify private separately"
+}
