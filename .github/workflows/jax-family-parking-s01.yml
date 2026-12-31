@@ -1,5 +1,5 @@
 # INERT REVIEW COPY. Only Root may install an active workflow.
-name: Jax Family EP02 R13 actual provider-native V1.1 retake
+name: Jax Family EP02 R14 active face and parking retake
 on:
   push:
     branches: [jax-family-ep02-parking-20261231]
@@ -65,6 +65,7 @@ jobs:
           /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/sweep_s01_physical.py" -- "$job/s01-targeted-physical.json"
           blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/s01_face_preflight.py" -- "$job/s01-face-preflight.json"
+          blender -b "$job/Parking_full_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/r14_occupancy_preflight.py" -- "$job/r14-occupancy-full-sweep.json"
           official=production-v1-system/style_collect.py
           base=93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1
           cached=d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a
