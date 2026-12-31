@@ -7,16 +7,32 @@ permissions:
   contents: read
   actions: read
 jobs:
-  editorial:
+  choose:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      matrix: {variant: [1, 2]}
+    outputs:
+      variants: ${{ steps.pick.outputs.variants }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           sparse-checkout: episodes/tall-20261231/ci
           persist-credentials: false
+      - id: pick
+        run: |
+          echo "variants=$(jq -c .variants episodes/tall-20261231/ci/stitch-sources.json)" >> "$GITHUB_OUTPUT"
+  editorial:
+    needs: choose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        variant: ${{ fromJSON(needs.choose.outputs.variants) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - name: Install matching decoder and encoder
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Fetch only approved-lineage authored scenes by their producing run and SHA
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,19 +47,21 @@ jobs:
           V: ${{ matrix.variant }}
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
           cd "$RUNNER_TEMP/stage"
           dest="$RUNNER_TEMP/final/TALL_V${V}_WHOLE_SILENT_REVIEW.mp4"
           # Raw stream bytes are retained; durations specified on the original 15Hz grid and output time base is explicitly normalized.
-          ffmpeg -v error -f concat -safe 0 -i edit.ffconcat -c:v copy -an -video_track_timescale 15360 -movflags +faststart "$dest"
+          if [ -f NORMALIZE ];then
+            ffmpeg -v error -f concat -safe 0 -i edit.ffconcat -vf 'setpts=N/(15*TB)' -r 15 -c:v libx264 -profile:v high -pix_fmt yuv420p -preset fast -crf 15 -an -video_track_timescale 15360 -movflags +faststart "$dest"
+          else
+            ffmpeg -v error -f concat -safe 0 -i edit.ffconcat -c:v copy -an -video_track_timescale 15360 -movflags +faststart "$dest"
+          fi
           python3 "$GITHUB_WORKSPACE/episodes/tall-20261231/ci/audit_encoded_clock.py" "$dest"
           ffmpeg -v error -i "$dest" -f null -
           cp assembly_receipt.json "$RUNNER_TEMP/final/"
           cd "$RUNNER_TEMP/final"; sha256sum *.mp4 > sha256.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: Tall-R8-V${{ matrix.variant }}-COMPLETE-SILENT-REVIEW
+          name: Tall-R9-V${{ matrix.variant }}-COMPLETE-SILENT-REVIEW
           path: ${{ runner.temp }}/final/
           if-no-files-found: error
           retention-days: 10

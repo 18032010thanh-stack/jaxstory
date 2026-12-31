@@ -1,0 +1,62 @@
+name: Tall curb punchline - last 15 review frames only
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/curb-trigger.txt', '.github/workflows/tall-20261231-curb.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  picture:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [1, 2]
+        group: [C]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      EP_THREADS: '4'
+      EP_VER: ${{ matrix.variant }}
+      EP_GROUP: ${{ matrix.group }}
+      EP_PERCENT: '25'
+      EP_ENGINE: BLENDER_EEVEE_NEXT
+      EP_SAMPLES: '2'
+      EP_STEP: '4'
+      EP_LOCK: none
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Set isolated workspace
+        shell: bash
+        run: |
+          echo "EP_ROOT=$GITHUB_WORKSPACE/episodes/tall-20261231" >> "$GITHUB_ENV"
+          echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          echo "EP_OUTPUT=$RUNNER_TEMP/original-image-review" >> "$GITHUB_ENV"
+      - name: Standard Blender 4.3.2, Mesa and encoder
+        shell: bash
+        run: |
+          bash "$EP_ROOT/ci/install_blender.sh"
+      - name: Verify independently pinned project inputs and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$EP_ROOT/ci/materialize.py"
+      - name: Generate, clean reopen and render actual animated scenes
+        shell: bash
+        run: bash "$EP_ROOT/ci/curb.sh"
+      - name: Hash final pictures
+        run: cd "$RUNNER_TEMP/deliver" && sha256sum *.mp4 > pictures.sha256
+      - name: Original rendered review only, not source or native intermediates
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-curb-${{ matrix.group }}-V${{ matrix.variant }}-scene-motion-review
+          path: ${{ runner.temp }}/deliver/
+          if-no-files-found: error
+          retention-days: 3

@@ -73,7 +73,28 @@ def Cc():
   pose(kids[2],2.78,RA=(-101,28,1),LA=(-92,-22,4));pose(kids[2],3.17,RA=(-115,18,5),LA=(-103,-31,-3));pose(kids[2],3.52,RA=(-83,25,4),LA=(-94,-28,2));face(kids[2],3.51,89)
  rows=[((-1,0,15.4),(13,-42,8),37,'The school bus becomes his skateboard'),((.0,-.7,2.67),(2,-8,1.0),44,'Passengers behind the rail'),((1.2,0,13.3),(-13,-34,-4),38,'Arms balance as bus rolls'),((1,0,14),(11,-44,8),36,'Bus rounds the corner'),((2,0,13),(-11,-42,7),39,'Skateboard in wide'),((5.0,-.8,2.68),(-4,-12,.6),46,'Terrified students start grinning')]
  alt=[((-1,0,9),(-15,-33,1),36,'Start at the rolling wheels, reveal the rider'),((0,-1,2.8),(4,-7.8,0),46,'Inside their moving bus'),((1,0,15),(16,-37,4),38,'Bank toward the curb'),((3,0,13),(16,-43,9),35,'Balance slips and recovers'),((3,0,14),(13,-40,-2),38,'Scale against the roof'),((4.8,0,2.7),(5.3,-11,2.1),44,'Panic turns into delight')]
- shotseq([644,749,817,852,857,898],644,rows,VER==2,alt);save()
+ shotseq([644,749,817,852,857,898],644,rows,VER==2,alt)
+ # Match the source's explicit ellipsis at global frame 898: they are now on the curb, in front of the *same* bus. Unchanged riding footage ends immediately before this cut.
+ girl=actor('Family','PD_MOM',.42,5.05,-3.92,.13,-2);wardrobe_color(girl,{'hair':'6d4736','top':'648ca2','pants':'394955'},'C / brown-haired schoolgirl, open-arm cheer')
+ for ob in girl['base'].children_recursive:
+  if ob.type=='MESH':
+   key(ob,0,'hide_render',True,'CONSTANT');key(ob,254/60,'hide_render',False,'CONSTANT')
+ for j,kid in enumerate(kids):
+  base=kid['base'];saved=base.location.copy();pos(base,0,saved,'CONSTANT');pos(base,253/60,saved,'CONSTANT')
+  for f in range(255,316):
+   S.frame_set(f);b.context.view_layer.update();u=(f-255)/60;wx=[3.48,4.36,6.34][j];wy=[-3.03,-2.59,-3.21][j];rise=max(0,sin((u-.1*j)*pi*1.7))*.10
+   here=V((wx,wy,.13+rise));pos(base,(f-1)/60,bus.matrix_world.inverted()@here,'LINEAR')
+  for tt,rr in [(254/60,(-65,17,-3)),(4.64,(-137,20,3)),(5.04,(-105,15,-1)),(5.23,(-121,17,2))]:pose(kid,tt,RA=rr,LA=(-99+8*j,-20,-1),H=(-8+j*2,0,4-j*7));face(kid,tt,89 if j!=1 else 2)
+ for tt,h,la,ra,z in [(254/60,(-3,0,2),(-74,-28,-3),(-54,12,0),.13),(4.45,(-8,0,4),(-125,-25,-4),(-63,17,2),.20),(4.68,(-13,2,2),(-152,-29,-2),(-77,21,1),.29),(4.93,(-5,1,-4),(-115,-22,-5),(-63,16,3),.13),(5.23,(-8,-2,7),(-146,-24,1),(-72,18,0),.16)]:
+  pose(girl,tt,H=h,LA=la,RA=ra);face(girl,tt,89);pos(girl['base'],tt,(5.08,-3.88,z))
+ if VER==2:
+  # Her classmate still has the lunch tin caught inside the bus, raises it as a trophy on the curb.
+  press=emp('The catching pupil holds up the lunch tin',(.47,-.24,-1.36),kids[2]['j']['Right Arm'])
+  for f in range(255,316):
+   S.frame_set(f);b.context.view_layer.update();pos(box,(f-1)/60,bus.matrix_world.inverted()@press.matrix_world.translation,'LINEAR')
+ marks=sorted(S.timeline_markers,key=lambda m:m.frame)
+ track_motion(marks[-1],255,315,lambda f,u:(5.1,-3.48,1.53+.12*u),((1.58,-11.90,1.54) if VER==1 else (-3.63,-10.95,1.02)),36 if VER==1 else 35)
+ save()
 def D():
  load_cast();backdrop();g=g_actor(0,6,.15,-2);r=actor('Reporter','PD_MOM',.47,1.0,-4.2,.16,105);wardrobe_color(r,{'hair':'dac481','top':'9fc8e3','pants':'d7c39a'},'TALL-REPORTER: blonde with blue microphone jacket; named independently from the mother')
  # The microphone is represented by a small mounted studio capsule and square broadcaster flag; no branded markings.
