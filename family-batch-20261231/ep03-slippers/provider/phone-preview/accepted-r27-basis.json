@@ -1,0 +1,119 @@
+{
+  "status": "Accepted actual R27 source baseline with explicit required R28 calendar action correction before nonproduction whole source phone proof only",
+  "accepted_source_commit": "9f835f612af97e20016184ec6f8fbc068f7bacb1",
+  "accepted_raw_job_sha256": "621ca2b488bffe7222cd9bbd0d330204e8b888dd061f79e92ccdc0d80abfc169",
+  "accepted_actual_render_artifact_zip_sha256": "56269ae0cb2c04a1b95c0b51b480a971d3722d53b10dea0464d785d99fcee388",
+  "accepted_actual_native_sha256": "ebff786778bb4c02660298cd0643b0e81a26dd7af7d96819a91b2fbe3e28e961",
+  "accepted_actual_snapshot_sha256": "507ad75d68df9875a8b014a7933c5cc7e3c6547e3d959e3cfd7b1d3a0c1a4aa7",
+  "accepted_actual_provider_run_id": 53031510870,
+  "accepted_actual_provider_job_id": 164208821487,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "output_ordinals": [
+    0,
+    163
+  ],
+  "accepted_original_resolution": [
+    1080,
+    1920
+  ],
+  "allowed_phone_preview_resolution": [
+    432,
+    768
+  ],
+  "allowed_engine": "CYCLES",
+  "source_code_accepted_git_blob_sha1": {
+    "prepare_episode.py": "b846c3ff1a44463002e20c65e64f50277f1a29ee",
+    "prepare_props.py": "3daab578e47cd5264188f041d33cbe8c306eefbc",
+    "extract_family_support.py": "50bceb0e4a866f8bdf73b23912c2aa59a4ea17b9",
+    "build_slippers.py": "69a13dc74598e17d2cc4f113b042936d28104a49",
+    "stage_native.py": "c65952190aa059e06511691bced500c8b434ac74",
+    "stage_repair.py": "887eafa6fd6740045dd6fde6c721d3b21ab0e2b2",
+    "stage_contacts.py": "4157c8b7548be8aa9829ef3a1d34191b192dee54",
+    "seam_repair.py": "fa9af4f583488824755e641fb6136a51ff8bd895",
+    "last_contact_optics.py": "8713c5b5ab8579f11e82917033dd9e72a7005f5f",
+    "wrapping_props_r13.py": "618674fb4a1bf9ffee58250888cb7b2bc2040cef",
+    "opening_physical_r21.py": "ccb869725adc35e29e15c08b575fa3cc0e11ef0c",
+    "opening_final_r22.py": "b497f1093f8cb6090adc0a2181014b8e46e49864",
+    "opening_clear_single_r23.py": "4fff2da47ca4b499f89c4b8b9f1ad25ca7de4ab0",
+    "opening_optical_r25.py": "567175367c6fad3b6818e1a83e7d1caf1a15cab1",
+    "opening_context_r26.py": "e3f2a5adc3f1c78d52c037e1661afd9e66b55921",
+    "opening_hook_light_r27.py": "e96aca4fd6665b1758afa2dacf001ba01341b18b",
+    "portable_native.py": "2596f3ddc92ed45e104ae700d82d87f7afa0f53a",
+    "preflight.py": "6f0c3cb0de585b7746e003ee1e5d5c215a831025",
+    "active_collision.py": "09f4acb5982209945c387fd8e784eee7716deb85",
+    "seam_eval.py": "723a4ebd661d6e8b252291500a82a2ab6c2225b9",
+    "collect_inventory.py": "c8b5f6c52326f5a2072c697ec507d606ad465a4b",
+    "provider/prepare_cast_e.py": "73a060010a1ac7a646f4d8655f221c5d65b977c1",
+    "provider/neutral_donor.py": "167c526bcc7ba483316a9375221bd50545411437",
+    "asset-pins.json": "369ff551464a00ac01ef1ef83080c6ce02988ab0",
+    "source-clock.json": "6ecc2e3909fd60772db7b1bf70ab891c34854b22",
+    "provider/s01_scope.py": "ea5066281d0e0ed44a659ec0e9a1b64cb5ab799f",
+    "provider/scope_s01_hidden_leaf.py": "b939b3fe1207986ae0f8e26aa9a8f527bb767540",
+    "provider/hook_shade_loaded_preflight.py": "81769387596ddb7ae5b911f8f748bc1a349a3591",
+    "provider/actual_render_visibility_r25.py": "55b8d700f50714267fc772ef06171fdbff8a3563"
+  },
+  "semantic_hashes": {
+    "actor_identities": "43f5ba163dfc868e5db6339de2490cbca7093cca223aa2876c5ef576f2d84236",
+    "fixed_original_outside_arm_delta": "0006f0af9184125d4e56faf19f6ea8168927ec68b4865f4cef89a7df768acf20",
+    "actual_diagnostics_outside_calendar": "8e3ef3cbf2a5d212969bd375f669e5cbc5722d7d851c14bf6bf2c23f758177ff",
+    "actual_cinematic_outside_page_rays": "335122585a9c3ddc8b32ad336d231b31c67f5788d05993b8e28062acd22abe02",
+    "source_camera_render_mapping": "60d08f0e68f24a998a34a1c69cc23c2f2770acad5454279ede1176350252bba5",
+    "all164_shade_light_exact_state_hashes": "b268f7a8eb3841bda357c68005f8ae13ed1ce64a55fc81b3d21359531ed4e365",
+    "actual112_source_optics": "6e7eab0cc5aa70817609b61c146ad669ae57759906688ad7d54cfcf5bdbb59c7",
+    "active_physical_outside_calendar": "8e3fc37d49607019356b92a6166beda1d00593e1ccfc6a73320b802a7f430c9f",
+    "official_visible_outside_calendar": "6dfa1081e86bee7afb63b548b7afc300a4d0572e2e9f1fb0d2c40d2c3c5504f0",
+    "official_hidden_outside_calendar": "2d3fc79fa449af5193fdb91e4862e2affc4b268b4e6fd26d402d88387b5b3ce0",
+    "actual_custody": "a166a9effd4856d60e5ce5afcfd2268207a64dd5f6c25eca5cc0da89a31db160",
+    "live_face": "bd071280f5ede75bc574f07afd6cdce18474c74ef5f6f798f91ef47ad4fc53d8",
+    "true_ground": "08a5ff07dff9244f9dbbf8f2dc4d73425c6506a34ad123397830279d57fe49ad",
+    "wrap_semantic": "b9c27e66d0fa669a04ada0465bcd01c1cf55eac198b18c89fd8b826c9c612aed"
+  },
+  "nonmaterial_known_cross_provider_art_ordering_limitation": "Fresh actual provider static sphere primitive raw polygon/index ordering signatures can differ; authoritative same source code, exact actor/fixed/camera/physical/source light, face and causal optics comparison; no full raw art hash/pixel match or production carry claim.",
+  "accepted_original_unmasked_semantic_hashes": {
+    "actor_identities": "43f5ba163dfc868e5db6339de2490cbca7093cca223aa2876c5ef576f2d84236",
+    "full164_fixed": "e5512779371c33a9c97869eb1bfe23d7ab4569625d384a35a3e55871cb20e0e0",
+    "full164_diagnostics": "574491891fc5c61e5c09be91c9001fc4c9eafd0957e8a60af08a642557b722c7",
+    "full164_cinematic_camera_rays": "4f91eb8ae47d58a792e03d3d6c9657b8162840b005bc4a32eecb3e4942c00246",
+    "source_camera_render_mapping": "60d08f0e68f24a998a34a1c69cc23c2f2770acad5454279ede1176350252bba5",
+    "all164_shade_light_exact_state_hashes": "b268f7a8eb3841bda357c68005f8ae13ed1ce64a55fc81b3d21359531ed4e365",
+    "actual112_source_optics": "6e7eab0cc5aa70817609b61c146ad669ae57759906688ad7d54cfcf5bdbb59c7",
+    "active_physical": "1384c4f20e8ce110a1cf1544e91bb00c09d2d89256c9f121f7c01afcdb4938e7",
+    "official_visibility_pairs": "6cea74bca2e0d98fa60d2f385396b7d5c8b93fa8de04b530d9855cfaf3abcecb",
+    "actual_custody": "a166a9effd4856d60e5ce5afcfd2268207a64dd5f6c25eca5cc0da89a31db160",
+    "live_face": "bd071280f5ede75bc574f07afd6cdce18474c74ef5f6f798f91ef47ad4fc53d8",
+    "true_ground": "08a5ff07dff9244f9dbbf8f2dc4d73425c6506a34ad123397830279d57fe49ad",
+    "wrap_semantic": "b9c27e66d0fa669a04ada0465bcd01c1cf55eac198b18c89fd8b826c9c612aed"
+  },
+  "R28_explicit_allowed_delta": {
+    "source_ordinals": [
+      17,
+      36
+    ],
+    "source_pulse_peaks": [
+      19,
+      20,
+      23,
+      26,
+      27,
+      32,
+      33
+    ],
+    "only_existing_objects": [
+      "Redhead Right Arm",
+      "Redhead | Right Arm"
+    ],
+    "new_actual_3D_page": [
+      "Calendar day-count physical top hinge",
+      "Calendar actual hinged day-count paper leaf"
+    ],
+    "accepted_prior_still_source_ordinals_preserved": [
+      0,
+      49,
+      90,
+      148
+    ],
+    "local_author_basis_sha256": "9caa240e6bf1ddbb86ce786ffde506b091dd7a7d06e6cf8fb2184a01d0d77631",
+    "local_actual_source_motion_author_evidence_sha256": "accdafaeb7f4a4385fe82d6098b2d78f29868cb8a6b84f38d29fb5c6281fb036",
+    "no_new_renderer_permission": true
+  }
+}

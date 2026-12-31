@@ -1,0 +1,360 @@
+# INERT R28 exact nonproduction 432×768 full S01 phone motion only; root activation and current independent provider gate mandatory.
+name: Jax Family EP03 Slippers actual R28 whole S01 muted phone motion preview ONLY
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep03-v11-provider
+  cancel-in-progress: true
+jobs:
+  ep03-native:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OMP_THREAD_LIMIT: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+            family-batch-20261231/ep03-slippers
+      - name: Verify exact open Blender 4.3.2 runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          # Exact Linux x64 archive from the Blender 4.3.2 official SHA-256 list.
+          # Do not make a separate hot-path request for the already verified digest.
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          bytes=368852356
+          verified=no
+          for base in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender https://download.blender.org; do
+            printf 'Blender Foundation-listed archive source: %s\n' "$base"
+            rm -f -- "$file.part"
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 150 --retry 1 --retry-delay 1 "$base/release/Blender4.3/$file" -o "$file.part" \
+              && test "$(stat -c %s "$file.part")" = "$bytes" \
+              && printf '%s  %s\n' "$expected" "$file.part" | sha256sum --check --status; then
+              mv -- "$file.part" "$file"
+              verified=yes
+              break
+            fi
+          done
+          test "$verified" = yes
+          printf '%s  %s\n' "$expected" "$file" | sha256sum --check
+          tar xf "$file" --no-same-owner
+          version="$("$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | sed -n '1p')"
+          test "$version" = 'Blender 4.3.2'
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Recreate approved original donors and current authored native, no render
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          /usr/bin/python3 "$EP/provider/phone-preview/accepted_preview_basis.py" source-code "$EP"
+          /usr/bin/python3 "$EP/provider/phone-preview/install_exact_phone_preview_fork.py" production-v1-system/v1.py
+          function pin_sparse() {
+            local dst="$1" pin="$2" folder="$3"
+            git -c init.defaultBranch=stage init "$dst"
+            git -C "$dst" sparse-checkout set "$folder"
+            git -C "$dst" fetch --depth=1 --filter=blob:none https://github.com/18032010thanh-stack/jaxstory.git "$pin"
+            git -C "$dst" checkout --detach FETCH_HEAD
+            test "$(git -C "$dst" rev-parse HEAD)" = "$pin"
+          }
+          pin_sparse "$RUNNER_TEMP/redhead-code" 3cae1d3ccaf444e69d6f0fa5a22933d5932502b9 batch/common_cast
+          pin_sparse "$RUNNER_TEMP/dad-code" fab215a8b29ad0964e01d9b3727cef7dae5b00ac batch/ep04-toys
+          /usr/bin/python3 "$RUNNER_TEMP/redhead-code/batch/common_cast/prepare_redhead.py" "$RUNNER_TEMP/approved-redhead" --blender "$(which blender)"
+          /usr/bin/python3 "$RUNNER_TEMP/dad-code/batch/ep04-toys/prepare_dad_approved.py" "$RUNNER_TEMP/approved-dad" "$RUNNER_TEMP/approved-redhead/Misc" --blender "$(which blender)"
+          /usr/bin/python3 "$EP/provider/prepare_cast_e.py" "$RUNNER_TEMP/Slipper_Cast_Authoring.blend"
+          /usr/bin/python3 "$EP/prepare_episode.py" --work "$RUNNER_TEMP/ep03-native" --blender "$(which blender)"             --redhead "$RUNNER_TEMP/approved-redhead/Redhead_JaxFamily_Donor.blend"             --dad "$RUNNER_TEMP/approved-dad/DadTank_JaxFamily_ApprovedSlipperE.blend"             --slipper-cast-e "$RUNNER_TEMP/Slipper_Cast_Authoring.blend"             --misc "$RUNNER_TEMP/approved-redhead/Misc" --threads 3
+      - name: Whole S01 native scope (164 ordinals), official loaded Blender collector
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          input="$RUNNER_TEMP/ep03-native/private-style-input"
+          job="$RUNNER_TEMP/ep03-s01"
+          mkdir "$job"
+          cp "$input"/{private-texture-dependencies.json,native.blend} "$job/"
+          cp -a "$input/packed-texture-deps" "$job/"
+          mv "$job/native.blend" "$job/before-scoping.blend"
+          blender -b "$job/before-scoping.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/s01_scope.py" -- "$job/before-hidden-leaf-scope.blend"
+          blender -b "$job/before-hidden-leaf-scope.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/scope_s01_hidden_leaf.py" -- "$job/native.blend"
+          mv "$job/native.scope.json" "$job/scope-visibility.json"
+          pp="$EP/provider/phone-preview"
+          mv "$job/native.blend" "$job/r27-before-calendar.blend"
+          blender -b "$job/r27-before-calendar.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$pp/calendar_frozen_collect.py" -- "$job/old-calendar-state.json"
+          blender -b "$job/r27-before-calendar.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$pp/calendar_leaf_motion_r28.py" -- "$job/r28-calendar.blend"
+          mv "$job/r28-calendar.calendar-motion.json" "$job/calendar-motion-author.json"
+          blender -b "$job/r28-calendar.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/phone_preview_native.py" -- "$job/native.blend" "$job/phone-native-resolution-proof.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/calendar_frozen_collect.py" -- "$job/current-calendar-state.json"
+          /usr/bin/python3 "$pp/compare_calendar_frozen.py" "$job/old-calendar-state.json" "$job/current-calendar-state.json" "$job/calendar-frozen-delta.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/calendar_motion_loaded_preflight.py" -- "$job/calendar-motion-loaded.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/probe_full_source_beats_r28.py" -- "$job/complete-source-causal-supplement.json"
+          /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1]));assert not d["issues"] and len(d["actual_omitted_beat_visibility_observations"])==52' "$job/complete-source-causal-supplement.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/active_collision.py" -- "$job/active-s01-entire.json"
+          /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["frames"]==list(range(164)) and not p["candidate_intersections"], "HOLD: new active-volume intersection in S01"' "$job/active-s01-entire.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/wrap_semantic_check.py" -- "$job/wrap-semantic.json"
+          /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["ordinals"]==list(range(37,62)) and not p["issues"], "HOLD: semantic wrapping scene failed"' "$job/wrap-semantic.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$pp/collect_inventory_r28_calendar.py" -- "$job/inventory.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/active_all_story_physics_sweep.py" -- "$job/inventory.json" "$job/active-all-story-physics.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/roll_support_geometry.py" -- "$job/roll-support.json"
+          /usr/bin/python3 "$pp/physical_material_gate_r28_calendar.py" "$job/active-all-story-physics.json" "$job/roll-support.json" "$job/physical-material-gate.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/custody_semantic_check.py" -- "$job/custody-semantic.json"
+          /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1]));assert not d["issues"], "HOLD: source custody/actual support or framing failed"' "$job/custody-semantic.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/face_live_preflight.py" -- "$RUNNER_TEMP/approved-redhead/Misc" "$job/live-face.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/true_ground_support.py" -- "$job/true-ground-support.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/actual_render_visibility_r25.py" -- "$job/actual-visual-rays.json"
+          cp "$input/slippers-r27-opening-shade.shade-light-source.json" "$job/shade-light-source.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/hook_shade_loaded_preflight.py" -- "$job/shade-light-source.json" "$job/shade-light-loaded.json"
+          /usr/bin/python3 "$pp/s01_phone_spec.py" "$job" "$EP" "batch/language-policy-approval.json"
+          neutral="$RUNNER_TEMP/ep03-neutral"
+          mkdir "$neutral"
+          blender -b "$input/slippers-selfbuilt-sets.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/neutral_donor.py" -- "$input/canonical-donors/redhead-approved.blend" "$input/canonical-donors/mom-brother.blend" "$input/canonical-donors/muscular-dad.blend" "$RUNNER_TEMP/approved-redhead/Misc" "$RUNNER_TEMP/ep03-native/props" "$neutral/before.blend"
+          blender -b "$neutral/before.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/portable_native.py" -- "$neutral/portable"
+          blender -b "$neutral/portable/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/collect_inventory.py" -- "$neutral/portable/inventory.json"
+          /usr/bin/python3 "$pp/neutral_phone_spec.py" "$neutral/portable" "$EP/source-clock.json"
+          blender -b "$neutral/portable/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/face_live_preflight.py" -- "$RUNNER_TEMP/approved-redhead/Misc" "$job/neutral-live-face.json"
+          /usr/bin/python3 "$EP/provider/collector_with_stock_fallback.py" --system production-v1-system --neutral "$neutral/portable" --job "$job" --threads 3
+          /usr/bin/python3 "$EP/provider/cinematic_pre_advertise.py" "$job" production-v1-system "$EP/provider/s01-source-cinematic-strict.json" "$job/cinematic-pre-advertise.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/official_visibility_evidence.py" -- "$job/native.json" "$job/inventory.json" "$job/official-pair-visibility.json"
+          /usr/bin/python3 "$pp/accepted_preview_basis.py" actual "$job" "$job/preview-native-equivalence.json"
+          /usr/bin/python3 "$pp/safe_native_phone_summary.py" "$job" "$RUNNER_TEMP/ep03-safe-numeric" "$neutral/portable/donor.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep03-r28-phone-s01-provider-native-numeric-only
+          path: ${{ runner.temp }}/ep03-safe-numeric/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Require exact independent A5 + Root reviews; official scene init
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert not d["neutral_identity_mismatches"], "HOLD: independent native donor identities differ"' "$RUNNER_TEMP/ep03-safe-numeric/neutral-donor-summary.json"
+          /usr/bin/python3 "$EP/provider/phone-preview/provider_phone_motion_gate.py" await-review "$job" "$proof" --timeout 840
+          /usr/bin/python3 production-v1-system/v1.py init "$job"
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-r28-s01-phone-initial
+          mkdir -p "$proof/outbound-only"
+          cert="$proof/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
+          echo "4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a  $cert" | sha256sum -c -
+          tar -C "$proof" -cf "$RUNNER_TEMP/ep03-s01-private-native.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep03-s01-private-native.tar" -outform DER -out "$proof/outbound-only/checkpoint.tar.cms" "$cert"
+          rm -f "$RUNNER_TEMP/ep03-s01-private-native.tar"
+          sha256sum "$proof/outbound-only/checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        id: backup
+        with:
+          name: ep03-r28-phone-s01-initial-native-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/outbound-only/checkpoint.tar.cms
+            ${{ runner.temp }}/ep03-provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - name: Read back the exact uploaded checkpoint from GitHub with bounded propagation retries
+        env:
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+          CHECKPOINT_UPLOAD_DIGEST: ${{ steps.backup.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          a="$CHECKPOINT_ARTIFACT_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
+          d="$RUNNER_TEMP/ep03-retrieved-ciphertext"
+          mkdir -p "$d"
+          # The upload action can return an ID before the read path has indexed it.
+          # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 - "$d" "$a" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
+          assert p['id']==int(sys.argv[2]) and not p['expired']
+          assert p['name']=='ep03-r28-phone-s01-initial-native-checkpoint-ciphertext-only'
+          assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert p['digest']=='sha256:'+digest
+          upload=os.environ.get('CHECKPOINT_UPLOAD_DIGEST','').removeprefix('sha256:')
+          if upload: assert upload==digest
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as out, a.open(n) as inner:
+                      import shutil
+                      shutil.copyfileobj(inner,out)
+          print('Exact GitHub artifact archive readback matched live provider digest:', digest)
+          PY
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
+      - name: Verify initial exact native checkpoint and bind one whole source preview plan
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          restored="$RUNNER_TEMP/ep03-retrieved-ciphertext"
+          test -n "${{ steps.backup.outputs.artifact-id }}"
+          test "$(sha256sum "$restored/checkpoint.tar.cms" | cut -d' ' -f1)" = "$(cat "$proof/outbound-only/checkpoint.sha256")"
+          cmp "$restored/checkpoint.sha256" "$proof/outbound-only/checkpoint.sha256"
+          cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
+          /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 0:163
+          /usr/bin/python3 "$EP/provider/phone-preview/provider_phone_motion_gate.py" bind "$job" "$proof"
+      - name: Real same-runner raw preview block 01 (0:40), checkpoint before next block
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 0:40
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" prepare 1 "$job" "$proof" "$proof/durable/part-01" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block01
+        with:
+          name: ep03-r28-s01-phone-motion-block-01-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/durable/part-01/block.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/durable/part-01/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Exact actual external same-run archive verification for block 01
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 1 "$job" "$proof/durable/part-01" "$BLOCK_ARTIFACT_ID"
+      - name: Real same-runner raw preview block 02 (41:81), checkpoint before next block
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 41:81
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" prepare 2 "$job" "$proof" "$proof/durable/part-02" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block02
+        with:
+          name: ep03-r28-s01-phone-motion-block-02-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/durable/part-02/block.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/durable/part-02/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Exact actual external same-run archive verification for block 02
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 2 "$job" "$proof/durable/part-02" "$BLOCK_ARTIFACT_ID"
+      - name: Real same-runner raw preview block 03 (82:122), checkpoint before next block
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 82:122
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" prepare 3 "$job" "$proof" "$proof/durable/part-03" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block03
+        with:
+          name: ep03-r28-s01-phone-motion-block-03-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/durable/part-03/block.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/durable/part-03/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Exact actual external same-run archive verification for block 03
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 3 "$job" "$proof/durable/part-03" "$BLOCK_ARTIFACT_ID"
+      - name: Real same-runner raw preview block 04 (123:163), checkpoint before next block
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 123:163
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" prepare 4 "$job" "$proof" "$proof/durable/part-04" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block04
+        with:
+          name: ep03-r28-s01-phone-motion-block-04-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep03-provider/durable/part-04/block.tar.zst.cms
+            ${{ runner.temp }}/ep03-provider/durable/part-04/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Exact actual external same-run archive verification for block 04
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block04.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          job="$RUNNER_TEMP/ep03-s01"
+          proof="$RUNNER_TEMP/ep03-provider"
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" readback 4 "$job" "$proof/durable/part-04" "$BLOCK_ARTIFACT_ID"
+      - name: Preserve exact actual sealed whole raw job evidence before optional preview movie encoding
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          /usr/bin/python3 "$EP/provider/phone-preview/phone_durable_motion_blocks.py" final-receipts "$RUNNER_TEMP/ep03-s01" "$RUNNER_TEMP/ep03-provider" "$RUNNER_TEMP/ep03-phone-final-raw-receipts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep03-r28-phone-preview-real-full164-raw-render-receipts-only
+          path: ${{ runner.temp }}/ep03-phone-final-raw-receipts/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Encode and fully decode exact whole actual silent phone QA preview only
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          /usr/bin/python3 "$EP/provider/phone-preview/export_s01_phone_preview.py" "$RUNNER_TEMP/ep03-s01" "$RUNNER_TEMP/ep03-provider" "$RUNNER_TEMP/ep03-phone-final-raw-receipts" "$RUNNER_TEMP/ep03-phone-final-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep03-slippers-S01-whole-phone-muted-QA-preview-NOT-FINAL
+          path: ${{ runner.temp }}/ep03-phone-final-preview/
+          if-no-files-found: error
+          retention-days: 3
