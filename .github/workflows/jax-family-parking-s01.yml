@@ -1,4 +1,4 @@
-# Root activated corrected R12; supersede HOLD R06 without image rendering.
+# Root retry corrected R12 scoped CLI argument; gated render only after exact independent proof.
 name: Jax Family EP02 actual provider-native V1.1 bounded approval
 on:
   push:
