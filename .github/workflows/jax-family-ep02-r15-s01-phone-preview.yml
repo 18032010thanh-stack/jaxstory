@@ -1,0 +1,375 @@
+# Root-authorized exact branch one standard runner; fresh independent native gate before any pixels.
+name: Jax Family EP02 R15 exact-coherent phone preview only
+on:
+  push:
+    branches:
+      - 'jax-family-ep02-r15-phone-prep-20270101'
+    paths:
+      - '.github/workflows/jax-family-ep02-r15-s01-phone-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep02-r15-s01-phone-preview
+  cancel-in-progress: false
+jobs:
+  ep02-native:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      A2_PHONE_OFFICIAL_FORK_PATH: ${{ runner.temp }}/ep02-r15-phone-fork
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-episodes/ep02-parking
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Install known successful Blender runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 -o blender.sha256
+          curl --fail --location --retry 3 "https://download.blender.org/release/Blender4.3/$file" -o "$file"
+          grep "$file$" blender.sha256 | sha256sum -c -
+          tar xf "$file"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Hydrate approved cast, original props and fresh native, no render
+        run: |
+          set -euo pipefail
+          repo=https://github.com/18032010thanh-stack/jaxstory.git
+          pin=3cae1d3ccaf444e69d6f0fa5a22933d5932502b9
+          git -c init.defaultBranch=stage init "$RUNNER_TEMP/cast-checkout"
+          git -C "$RUNNER_TEMP/cast-checkout" sparse-checkout set batch/common_cast
+          git -C "$RUNNER_TEMP/cast-checkout" fetch --depth=1 --filter=blob:none "$repo" "$pin"
+          git -C "$RUNNER_TEMP/cast-checkout" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/cast-checkout" rev-parse HEAD)" = "$pin"
+          ep=production-episodes/ep02-parking
+          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11 --scope s01
+      - name: Exact original input rehydration and new source intent numerics (no pixels)
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          a2="$ep/s01-r15-phone-preview-inert"
+          job="$RUNNER_TEMP/ep02-native"
+          out="$RUNNER_TEMP/ep02-safe-numeric"
+          stock="$RUNNER_TEMP/ep02-stock"
+          mkdir "$out"
+          cp -a production-v1-system "$stock"
+          cp -a production-v1-system "$A2_PHONE_OFFICIAL_FORK_PATH"
+          mkdir -p "$RUNNER_TEMP/production-assets/tools"
+          cp -a production-assets/tools/frame-receipt "$RUNNER_TEMP/production-assets/tools/"
+          base=93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1
+          cached=d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a
+          printf '%s  %s\n' "$base" "$stock/style_collect.py" | sha256sum -c -
+          printf '%s  %s\n' "$cached" "$ep/style_collect_a1_verified.py" | sha256sum -c -
+          cp "$ep/style_collect_a1_verified.py" "$stock/style_collect.py"
+          cp "$ep/style_collect_a1_verified.py" "$A2_PHONE_OFFICIAL_FORK_PATH/style_collect.py"
+          /usr/bin/python3 "$a2/install_a2_exact_phone_preview_fork.py" "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py"
+          cp "$ep"/{source-clock.json,build_parking.py,parking.vi.srt,story.json,ASSET_PROVENANCE.md,r14-motion-basis.json} "$job/"
+          cp batch/language-policy-approval.json "$job/"
+          cp "$a2/r15-authored-motion.json" "$job/"
+          echo 'bc6266ace154ebabb2e2fb219b42f906c5b5ae02a00471ff03a30ea6fb42738d  '"$job/r15-authored-motion.json" | sha256sum -c -
+          face_helper="$ep/s01_face_preflight.py"
+          old="$job/Parking_v11.blend"
+          r1080="$job/R15_Actor_And_Story_Authorized_Motion.blend"
+          r432="$job/Parking_R15_Phone_Motion_Preview.blend"
+          opts=(--disable-autoexec -t 3 --python-exit-code 22 --python)
+          blender -b "$old" "${opts[@]}" "$ep/stage_inventory.py" -- "$job"
+          blender -b "$old" "${opts[@]}" "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
+          /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1 --whole-s01-motion
+          if ! /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3; then
+            cp production-v1-system/style_collect.py "$stock/style_collect.py"
+            /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3
+          fi
+          /usr/bin/python3 "$a2/r15_verify_allowed_source_basis.py" "$job" "$job/r15-authoring-source-admission.json"
+          blender -b "$old" "${opts[@]}" "$a2/r15_replay_motion_numeric_without_geometry_substitution.py" -- "$job/r15-authored-motion.json" "$job/r15-authoring-source-admission.json" "$r1080"
+          blender -b "$r1080" "${opts[@]}" "$a2/make_a2_phone_profile_native.py" -- "$r432" "$job/Parking_v11.native.json"
+          mv "$job/native.json" "$RUNNER_TEMP/ep02-stock-base-native.json"
+          blender -b "$r432" "${opts[@]}" "$ep/stage_inventory.py" -- "$job"
+          blender -b "$r432" "${opts[@]}" "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
+          /usr/bin/python3 "$a2/a2_phone_stage_collect_spec.py" "$job" --native Parking_R15_Phone_Motion_Preview.blend --part 1 --phone
+          blender -b "$r432" "${opts[@]}" "$a2/a2_phone_true_physical_prop_sweep.py" -- "$job/r15-actual-whole-props.json"
+          cp "$job/r15-actual-whole-props.json" "$job/s01-targeted-physical.json"
+          blender -b "$r432" "${opts[@]}" "$a2/a2_phone_actual_complete_optics.py" -- "$job/r15-actual-whole-optics.json" "$face_helper"
+          cp "$job/r15-actual-whole-optics.json" "$job/s01-face-preflight.json"
+          blender -b "$r432" "${opts[@]}" "$a2/a2_phone_actual_world_sole_readback.py" -- "$job/r15-actual-world-ground.json"
+          blender -b "$job/Parking_full_v11.blend" "${opts[@]}" "$ep/r14_occupancy_preflight.py" -- "$job/r14-occupancy-full-sweep.json"
+          mode=cached; start=$(date +%s)
+          if ! /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" style-collect "$job" "$job/native.json" --threads 3; then
+            cp production-v1-system/style_collect.py "$A2_PHONE_OFFICIAL_FORK_PATH/style_collect.py"
+            mode=stock
+            /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" style-collect "$job" "$job/native.json" --threads 3
+          fi
+          printf '{"mode":"%s","actual_runtime_sha256":"%s","elapsed_seconds":%s,"ordinal_count":147}\n' "$mode" "$(sha256sum "$A2_PHONE_OFFICIAL_FORK_PATH/style_collect.py"|cut -d' ' -f1)" "$(( $(date +%s)-start ))" > "$job/collector-runtime.json"
+          neutral="$RUNNER_TEMP/ep02-separate-canonical-neutral"
+          /usr/bin/python3 "$ep/prepare_exact_neutral.py" "$neutral" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --threads 3
+          blender -b "$neutral/Authorized_Cast_Only.blend" "${opts[@]}" "$a2/a2_independent_neutral_verified_opening_misc.py"
+          /usr/bin/python3 production-v1-system/v1.py style-collect "$neutral" "$neutral/donor.json" --threads 3
+          /usr/bin/python3 "$a2/a2_phone_status_bind.py" "$job"
+          /usr/bin/python3 "$a2/a2_phone_safe_native_summary.py" "$job" "$out"
+          /usr/bin/python3 "$a2/a2_phone_safe_neutral_summary.py" "$job" "$neutral" "$out"
+          cp "$job/collector-runtime.json" "$out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-r15-phone-fresh-native-numeric-only
+          path: ${{ runner.temp }}/ep02-safe-numeric/
+          if-no-files-found: error
+          retention-days: 4
+      - name: Bounded exact A5 and Root approval; official exact preview render job init (not scene lock)
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 - "$RUNNER_TEMP/ep02-safe-numeric/donor-provenance.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          evidence=json.loads(Path(sys.argv[1]).read_text())
+          assert evidence['status']=='EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING',evidence['mismatched_fields']
+          PY
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_provider_gate.py" await-review "$job" "$proof" --timeout 840
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" init "$job"
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" checkpoint "$job" "$proof/private-store" ep02-s01-r15-phone-preview
+          mkdir -p "$proof/outbound-only"
+          cert="$proof/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
+          echo "4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a  $cert" | sha256sum -c -
+          # Existing Root recovery public cert only. No private decrypt key enters the provider.
+          tar -C "$proof" -cf "$RUNNER_TEMP/ep02-s01-private-native.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep02-s01-private-native.tar" -outform DER -out "$proof/outbound-only/checkpoint.tar.cms" "$cert"
+          rm -f "$RUNNER_TEMP/ep02-s01-private-native.tar"
+          sha256sum "$proof/outbound-only/checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        id: backup
+        with:
+          name: ep02-r15-phone-exact-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.tar.cms
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - name: Read back the exact uploaded checkpoint from GitHub with bounded propagation retries
+        env:
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          a="$CHECKPOINT_ARTIFACT_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
+          d="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          mkdir -p "$d"
+          # The upload action can return an ID before the read path has indexed it.
+          # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 - "$d" "$a" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
+          assert p['id']==int(sys.argv[2]) and not p['expired']
+          assert p['name']=='ep02-r15-phone-exact-checkpoint-ciphertext-only'
+          assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert p['digest']=='sha256:'+digest
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as out, a.open(n) as inner:
+                      import shutil
+                      shutil.copyfileobj(inner,out)
+          print('Exact GitHub artifact archive readback matched live provider digest:', digest)
+          PY
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
+
+      - name: Bind whole [0,146] once to one exact runner and verify same immutable pre-render checkpoint
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          restored="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 0:146
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_provider_gate.py" bind "$job" "$proof"
+          mkdir -m 700 "$proof/durable"
+      - name: Actual same-runner raw block 01 (0:48) and encrypted official checkpoint
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          umask 077
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 0:48
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py" prepare 1 "$job" "$proof" "$proof/durable/part-01" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block01
+        with:
+          name: ep02-r15-phone-motion-block-01-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-01/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-01/block-public-attestation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify actual same-provider durable raw block 01 before the next action
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          test -n "$BLOCK_ARTIFACT_ID"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 production-episodes/ep02-parking/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py readback 1 "$RUNNER_TEMP/ep02-native" "$proof/durable/part-01" "$BLOCK_ARTIFACT_ID"
+      - name: Actual same-runner raw block 02 (49:97) and encrypted official checkpoint
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          umask 077
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 49:97
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py" prepare 2 "$job" "$proof" "$proof/durable/part-02" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block02
+        with:
+          name: ep02-r15-phone-motion-block-02-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-02/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-02/block-public-attestation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify actual same-provider durable raw block 02 before the next action
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          test -n "$BLOCK_ARTIFACT_ID"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 production-episodes/ep02-parking/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py readback 2 "$RUNNER_TEMP/ep02-native" "$proof/durable/part-02" "$BLOCK_ARTIFACT_ID"
+      - name: Actual same-runner raw block 03 (98:146) and encrypted official checkpoint
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          umask 077
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$A2_PHONE_OFFICIAL_FORK_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 98:146
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py" prepare 3 "$job" "$proof" "$proof/durable/part-03" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block03
+        with:
+          name: ep02-r15-phone-motion-block-03-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-03/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-03/block-public-attestation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify actual same-provider durable raw block 03 before the next action
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          test -n "$BLOCK_ARTIFACT_ID"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 production-episodes/ep02-parking/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py readback 3 "$RUNNER_TEMP/ep02-native" "$proof/durable/part-03" "$BLOCK_ARTIFACT_ID"
+
+      - name: Official exact complete 147 single-runner receipts already durable; no optional video encode
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          /usr/bin/python3 "$ep/s01-r15-phone-preview-inert/a2_phone_durable_same_runner.py" final-receipts "$RUNNER_TEMP/ep02-native" "$RUNNER_TEMP/ep02-provider" "$RUNNER_TEMP/ep02-safe-final-block-receipts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-r15-phone-motion-final-runner-receipts-only
+          path: ${{ runner.temp }}/ep02-safe-final-block-receipts/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Validate complete actual whole run and prepare raw packets before optional encoding
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 production-episodes/ep02-parking/s01-r15-phone-preview-inert/a2_phone_export_raw_first.py "$RUNNER_TEMP/ep02-native" "$RUNNER_TEMP/ep02-provider" "$RUNNER_TEMP/ep02-phone-raw"
+      - uses: actions/upload-artifact@v4
+        id: raw-meta
+        with:
+          name: ep02-r15-phone-exact-raw-receipts
+          path: ${{ runner.temp }}/ep02-phone-raw/motion-meta/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: raw-block1
+        with:
+          name: ep02-r15-phone-raw-block-1
+          path: ${{ runner.temp }}/ep02-phone-raw/motion-raw-1/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: raw-block2
+        with:
+          name: ep02-r15-phone-raw-block-2
+          path: ${{ runner.temp }}/ep02-phone-raw/motion-raw-2/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: raw-block3
+        with:
+          name: ep02-r15-phone-raw-block-3
+          path: ${{ runner.temp }}/ep02-phone-raw/motion-raw-3/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: raw-block4
+        with:
+          name: ep02-r15-phone-raw-block-4
+          path: ${{ runner.temp }}/ep02-phone-raw/motion-raw-4/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Encode optional mute phone preview only after the actual raw packets are durable
+        id: phone-encode
+        continue-on-error: true
+        env:
+          META_ID: ${{ steps.raw-meta.outputs.artifact-id }}
+          B1_ID: ${{ steps.raw-block1.outputs.artifact-id }}
+          B2_ID: ${{ steps.raw-block2.outputs.artifact-id }}
+          B3_ID: ${{ steps.raw-block3.outputs.artifact-id }}
+          B4_ID: ${{ steps.raw-block4.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 production-episodes/ep02-parking/s01-r15-phone-preview-inert/a2_phone_preview_encode_after_raw.py "$RUNNER_TEMP/ep02-phone-raw" "$RUNNER_TEMP/ep02-phone-raw/motion-meta" "$RUNNER_TEMP/ep02-phone-preview"
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.phone-encode.outcome == 'success' }}
+        with:
+          name: ep02-r15-whole-s01-mute-phone-preview-only
+          path: ${{ runner.temp }}/ep02-phone-preview/
+          if-no-files-found: error
+          retention-days: 7
