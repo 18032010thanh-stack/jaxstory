@@ -1,6 +1,8 @@
 # JAX Storytime — System V1
 
-Bộ công cụ thực thi cho Dot điều phối dựng V1. Không dựng tập mới, không làm V2, không thêm phase pre-render. Nhánh này không sửa các nhánh production cũ.
+**Default for new stylized productions: direct V1.1 → V1.2.** [Open the executable staged workflow and invariant/QA/audio instructions](STYLIZED_STAGES.md). The exact-source V1 workflow below remains the compatible legacy mode; it is not a compulsory first film before V1.1.
+
+Bộ công cụ thực thi cho Dot điều phối dựng V1. Nhánh hệ thống không dựng tập mới và không đụng tới V2 cũ. Quy trình V1.1/V1.2 mới không có bản V1 y hệt trước hoặc phase pre-render riêng. Nhánh này không sửa các nhánh production cũ.
 
 Đọc [quy trình](OPERATIONS.md) để phân công năm private agent + Root và duyệt cảnh; [pins](pins.json) trỏ đúng nhân vật/rig/Misc gốc; [scene ledger](scene-ledger.example.json) gộp câu chuyện, lỗi, QA và checkpoint. [Release index](release-index.json) chỉ ghi phiên bản V1 đã được duyệt thật, không lấy bản thử làm mặc định.
 

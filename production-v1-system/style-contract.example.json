@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "style": "stylized_3d_roblox_cartoon",
+  "duration_policy": "source_clock_unchanged",
+  "source_sha256": "ACTUAL_SOURCE_SHA",
+  "source_clock_sha256": "ACTUAL_CLOCK_SHA",
+  "story_sha256": "ACTUAL_STORY_SHA",
+  "donor_snapshot_sha256": "ACTUAL_DONOR_EVIDENCE_SHA",
+  "source_roles": {
+    "lead": {"source_actor_id": "original-black-hair", "role": "original protagonist", "location": "front desk"},
+    "peer": {"source_actor_id": "original-red-hair", "role": "original peer", "location": "third desk"}
+  },
+  "targets": {
+    "red": {
+      "donor_id": "ACTUAL_PINNED_DONOR_ID",
+      "donor_source_actor_id": "original-red-hair",
+      "wardrobe": "new_design",
+      "outfit_intent": "owner-approved red/black streetwear and jeans; preserve red hair, facial identity, skin and rig",
+      "identity_overrides": {}
+    },
+    "black": {
+      "donor_id": "ACTUAL_PINNED_DONOR_ID",
+      "donor_source_actor_id": "original-black-hair",
+      "wardrobe": "new_design",
+      "outfit_intent": "source-style simple new garment; preserve hair, facial identity, skin and rig",
+      "identity_overrides": {}
+    }
+  },
+  "mapping": {
+    "lead": {"actor": "red", "change_intent": "deliberate_role_swap", "why": "owner-directed protagonist/seat swap, retains source lead's story/actions"},
+    "peer": {"actor": "black", "change_intent": "deliberate_role_swap", "why": "owner-directed reciprocal role and location"}
+  },
+  "beats": [
+    {"source_ordinals": [0, 239], "roles": ["lead", "peer"], "event": "ACTUAL_SOURCE_ACTION", "intent": "ACTUAL_CAUSAL_INTENT_AND_PAYOFF", "prop_ids": []}
+  ]
+}

@@ -1,5 +1,7 @@
 # Quy trình sản xuất V1 (không phải master prompt)
 
+Quy tắc chung V1 này tiếp tục áp dụng. Với dự án stylized mới, dùng [V1.1/V1.2 direct stage lock](STYLIZED_STAGES.md) thay yêu cầu dựng V1 đúng từng camera cũ; giữ source story/timing, thay đổi có hợp đồng explicit. Không bỏ QA hoặc backup.
+
 ## Một luồng, một người chịu trách nhiệm mỗi cảnh
 
 - Kiểm video nguồn thật, đọc quyền và manifest. Xem trọn nguồn, mô tả người muốn gì, nguyên nhân → hành động → phản ứng → nhịp giữ → cú đùa. Đánh dấu source ordinal/PTS và chỗ khuất chưa chắc. Chia cảnh theo hành động, không chia theo từng cut.

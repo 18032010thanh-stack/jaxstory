@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Actual Blender stylized stage integration fixture; no project/production audio/QA claims."""
+import argparse, copy, hashlib, json, shutil, subprocess, sys, wave, array
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+
+def run(args,fail=None):
+    p=subprocess.run([str(a) for a in args],capture_output=True,text=True,timeout=150)
+    if fail:
+        if not p.returncode or fail not in p.stderr:raise RuntimeError(f"expected {fail}: {p.stdout}\n{p.stderr}")
+    elif p.returncode:raise RuntimeError(f"command failed: {args}\n{p.stdout}\n{p.stderr}")
+    return p
+def cli(*a,fail=None):return run([sys.executable,HERE/"v1.py",*a],fail=fail)
+def result(*a):return json.loads(cli(*a).stdout)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def obj(p):return json.loads(p.read_text())
+def write(p,x):p.write_text(json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+def ref(base,p):return {"path":p.relative_to(base).as_posix(),"sha256":sha(p)}
+def actors():
+    return {"lead":{"source_actor_id":"black-source","role":"original lead","location":"front desk"},
+            "peer":{"source_actor_id":"red-source","role":"original peer","location":"row three"}}
+def master_template(clock,story,donor):
+    return {"schema":1,"style":"stylized_3d_roblox_cartoon","duration_policy":"source_clock_unchanged",
+      "source_sha256":obj(clock)["source_sha256"],"source_clock_sha256":sha(clock),"story_sha256":sha(story),
+      "donor_snapshot_sha256":sha(donor),"source_roles":actors(),
+      "targets":{"red":{"donor_id":"fixture-red","donor_source_actor_id":"red-source","wardrobe":"new_design","outfit_intent":"new red/black tailored jacket and jeans"},
+                 "black":{"donor_id":"fixture-black","donor_source_actor_id":"black-source","wardrobe":"new_design","outfit_intent":"new simple blue tailoring"}},
+      "mapping":{"lead":{"actor":"red","change_intent":"deliberate_role_swap","why":"red-haired actor intentionally takes lead location/actions"},
+                 "peer":{"actor":"black","change_intent":"deliberate_role_swap","why":"former lead occupies red actor position"}},
+      "beats":[{"source_ordinals":[0,7],"roles":["lead","peer"],"event":"synthetic two-person stance shift","intent":"fixture movement only","prop_ids":["book"]}]}
+
+def setup(base,variant,stage,clock,story):
+    j=base/variant;j.mkdir()
+    shutil.copyfile(clock,j/"source-clock.json");shutil.copyfile(story,j/"story.json")
+    run(["blender","--disable-autoexec","-b","-t","2","--python-exit-code","1","--python",HERE/"style_fixture_blend.py","--",j/"native.blend",variant])
+    s={"schema":1,"episode":"synthetic-style","scene":"scene-01","attempt":variant,"backend":"fixture-cpu",
+       "workflow":"stylized_stages","stage":stage,"source_clock":"source-clock.json","native_blend":"native.blend",
+       "style_contract":"contract.json","inventory":"inventory.json","native_evidence":"native.json","donor_snapshot":"donor.json",
+       "story_lock":"story.json","asset_ledger":"assets.json","physical_review":"physical.json",
+       "dependencies":["contract.json","inventory.json","native.json","donor.json","story.json","assets.json","physical.json","actual-probe-note.txt"],
+       "output_ordinals":[0,3],"blender_first_frame":1,"resolution":[96,160],"engine":"BLENDER_WORKBENCH","synthetic_fixture":True}
+    if stage=="V1.2":s["v11_lock"]="v11-lock.json";s["dependencies"].append("v11-lock.json")
+    write(j/"spec.json",s)
+    result("style-collect",j,j/"native.json")
+    return j
+
+def fill(j,contract,donor,lock=None):
+    write(j/"contract.json",contract);shutil.copyfile(donor,j/"donor.json")
+    if lock:shutil.copyfile(lock,j/"v11-lock.json")
+    inv=obj(j/"inventory.json")
+    assets={k:{"category":"architecture" if k in {"floor","backdrop"} else "other","method":"self_build","provenance":"synthetic fixture; actual Blender cube",
+      "fit_note":"fixture authored size; not production asset"} for k in {v["asset_id"] for v in inv["art"].values()}}
+    write(j/"assets.json",{"schema":1,"assets":assets})
+    (j/"actual-probe-note.txt").write_text("Synthetic mechanical fixture assertions only; see actual native loaded diagnostics. Not a production QA pass.\n")
+    snap=obj(j/"native.json")
+    checks={k:{"status":"PASS","basis":"synthetic fixture-only protocol assertion; actual native diagnostics"} for k in ["ground_support","prop_contact_collision","environment_collision","frustum","occlusion","continuity"]}
+    write(j/"physical.json",{"producer":"fixture-producer","qa":"fixture-qa","root":"fixture-root","status":"PASS",
+         "method":"actual_loaded_native_review","native_sha256":snap["native_sha256"],"snapshot_sha256":sha(j/"native.json"),
+         "evidence":[ref(j,j/"actual-probe-note.txt")],"ranges":[{"range":[0,3],"checks":checks,"reviewed_intersections":[]}]})
+
+def scene_review(base,j,video,stage):
+    folder=base/("review"+stage.replace(".",""));folder.mkdir()
+    receipt=[]
+    for n in (0,3):
+        d=folder/f"witness-{n}"
+        result("style-witness",j,video,d,n)
+        receipt.append(ref(folder,d/"witness.json"))
+    ledger=folder/"issues.jsonl";ledger.write_text("")
+    proof={"producer":"fixture-producer","qa":"fixture-qa","root":"fixture-root","status":"PASS",
+           "job_sha256":sha(j/"job.json"),"contract_sha256":sha(j/"contract.json"),
+           "checks":{r:{"status":"PASS","evidence":"synthetic fixture assertion, not a real aesthetic approval"} for r in
+              ("role_identity","wardrobe_and_skin_hair","camera_acting_story","timing_humor","physical","stage_delta")},
+           "issue_ledger":ref(folder,ledger),"witnesses":receipt}
+    if stage=="V1.2":
+        result("picture",j,folder/"scene")
+        proof.update(scene_video=ref(folder,folder/"scene/scene-mute.mp4"),picture_receipt=ref(folder,folder/"scene/picture-receipt.json"),
+                     whole_scene_muted_review="fixture-only protocol evidence",actual_seam_review="single fixture scene, no junction")
+    path=folder/"review.json";write(path,proof)
+    out=folder/"approval.json"
+    result("style-lock-v11" if stage=="V1.1" else "style-review-v12",j,path,out)
+    return out
+
+def audio(base,source_sha,valid_job,scene):
+    d=base/"audio";d.mkdir();n=4*1600
+    def pcm(name,s):
+        p=d/name
+        with wave.open(str(p),"wb") as f:f.setnchannels(2);f.setframerate(48000);f.setsampwidth(2);f.writeframes(array.array("h",s).tobytes())
+        return p
+    samples=[[i%20-10 for i in range(n*2)],[30 if i%200==0 else 0 for i in range(n*2)],[5 if i%8==0 else -5 for i in range(n*2)]]
+    bg,sf,vo=[pcm(name,x) for name,x in zip(("fixture-bgm.wav","fixture-sfx.wav","fixture-vo.wav"),samples)]
+    mix=pcm("fixture-sum.wav",[sum(x) for x in zip(*samples)])
+    sub=d/"vi.srt";sub.write_text("1\n00:00:00,000 --> 00:00:00,120\nXin chào\n",encoding="utf-8")
+    m={"schema":1,"source_sha256":source_sha,"source_language":"en","voice_language":"vi","subtitle_language":"vi",
+       "dialogue_mode":"replace_en_with_vi_no_source_dialogue_overlay","producer":"fixture-producer","qa":"fixture-qa","root":"fixture-root",
+       "subtitles":ref(d,sub),"voice":ref(d,vo),"mix_sha256":sha(mix),"rights_note":"synthetic numeric test signals, no music or real dialogue",
+       "voice_language_review":"fixture structural assertion only; no actual speech","subtitle_language_review":"synthetic Vietnamese text",
+       "dialogue_removal_review":"fixture synthetic separate signals; no actual conversation","perceptual_listening":"UNVERIFIED",
+       "stem_mode":"independent_source_stems","bgm":ref(d,bg),"sfx":ref(d,sf),"stem_provenance":"user_supplied_independent_stems",
+       "stem_authorization_note":"synthetic fixture stand-in, no production source","claim_unchanged_source_bgm_sfx":True}
+    manifest=d/"audio.json";write(manifest,m)
+    assert result("style-audio-check",manifest,mix,4,source_sha)["source_bgm_sfx_claim"]
+    bad=copy.deepcopy(m);bad["voice_language"]="en";write(d/"bad-lang.json",bad)
+    cli("style-audio-check",d/"bad-lang.json",mix,4,source_sha,fail="language/source contract")
+    bad=copy.deepcopy(m);bad["stem_mode"]="mixed_or_separated_unverified";write(d/"bad-mixed.json",bad)
+    cli("style-audio-check",d/"bad-mixed.json",mix,4,source_sha,fail="cannot claim identical")
+    bad["claim_unchanged_source_bgm_sfx"]=False;bad["limitation_note"]="synthetic unverified mix";bad["leakage_status"]="UNVERIFIED_NOT_SEPARABLE";write(d/"honest-mixed.json",bad)
+    assert not result("style-audio-check",d/"honest-mixed.json",mix,4,source_sha)["source_bgm_sfx_claim"]
+    damaged=pcm("bad-sum.wav",[sum(x)+1 for x in zip(*samples)]);bad=copy.deepcopy(m);bad["mix_sha256"]=sha(damaged);write(d/"bad-sum.json",bad)
+    cli("style-audio-check",d/"bad-sum.json",damaged,4,source_sha,fail="master altered")
+    wrongsub=d/"bad.srt";wrongsub.write_text("1\n00:00:00,000 --> 00:00:01,000\nXin chào\n");bad=copy.deepcopy(m);bad["subtitles"]=ref(d,wrongsub);write(d/"bad-srt.json",bad)
+    cli("style-audio-check",d/"bad-srt.json",mix,4,source_sha,fail="subtitle exceeds")
+    return result("compose",mix,base/"final-technical",valid_job,"--audio-evidence",manifest,"--scene-review",scene)
+
+def issue_test(base):
+    l=base/"sample-issues.jsonl";e=base/"event.json"
+    state={"issue_id":"wrong-skin","event":"FAIL","by":"fixture-qa","role":"qa","timestamp_utc":"2026-12-31T15:00:00Z",
+           "basis_sha256":"a"*64,"rule":"skin-lock","source_pts":"1/30","subject":"red","evidence":"fixture digest","reason":"unexpected skin tint"}
+    def add(data,bad=None):
+        write(e,data);p=cli("style-issue-add",l,e,fail=bad)
+        return json.loads(p.stdout) if not bad else None
+    add(state);add({**state,"issue_id":"cover-up"},bad="repeat defect")
+    state.update(event="ACK",by="fixture-producer",role="producer",root_cause="shared material",fix_plan="separate protected slot");add(state)
+    state.update(event="FIX",fix="new garment region",regression_prevention="protected slot check",retest_evidence="fresh synthetic basis")
+    add(state,bad="same submission");state["basis_sha256"]="b"*64;add(state)
+    state.update(event="PASS",by="fixture-producer",role="qa")
+    add(state,bad="not self-pass");state["by"]="fixture-qa";assert add(state)["closed"]
+
+def main(base):
+    base.mkdir(parents=True)
+    source=base/"synthetic-source.mp4";clock=base/"clock.json";story=base/"story.json"
+    run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=size=96x160:rate=60","-frames:v","8","-c:v","libx264","-threads","1","-pix_fmt","yuv420p",source])
+    result("source",source,clock);write(story,{"story":"test-only two actors role swap with stable intent"})
+    donor=setup(base,"donor","V1.1",clock,story)/"native.json"
+    c=master_template(clock,story,donor)
+    v11=setup(base,"v11","V1.1",clock,story);fill(v11,c,donor)
+    bad=copy.deepcopy(c);bad["mapping"]["lead"]["change_intent"]="retain_role";write(v11/"contract.json",bad)
+    cli("init",v11,fail="implicit actor swap")
+    write(v11/"contract.json",c)
+    # Policy evidence isn't an online search test; missing search fails.
+    oldassets=obj(v11/"assets.json");badassets=copy.deepcopy(oldassets);badassets["assets"]["book"]["category"]="specialized_small";badassets["assets"]["book"]["search_attempts"]=[];write(v11/"assets.json",badassets)
+    cli("init",v11,fail="documented real search first")
+    write(v11/"assets.json",oldassets)
+    result("init",v11);r=result("render",v11,"--threads",2,"--only","0:0","--only","3:3")
+    assert r["rendered"]==2
+    lock=scene_review(base,v11,source,"V1.1")
+    print("V1.1 actual two witnesses, lock recorded, no full V1 beforehand",flush=True)
+    for variant,stage,reason in [
+        ("skin","V1.1","protected skin changed"),("hair","V1.1","protected hair changed"),("tint","V1.1","tint-only"),
+        ("camera","V1.2","V1.2 changed locked"),("motion","V1.2","V1.2 changed locked"),("ward","V1.2","V1.2 changed locked"),
+        ("collision","V1.2","unreviewed evaluated intersection")]:
+        j=setup(base,variant,stage,clock,story);fill(j,c,donor,lock if stage=="V1.2" else None)
+        cli("init",j,fail=reason);print("Rejected "+variant,flush=True)
+    v12=setup(base,"v12","V1.2",clock,story);fill(v12,c,donor,lock)
+    old=obj(v12/"physical.json");bad=copy.deepcopy(old);bad["ranges"][0]["checks"].pop("occlusion");write(v12/"physical.json",bad)
+    cli("init",v12,fail="physical checks missing");write(v12/"physical.json",old)
+    result("init",v12)
+    s11=obj(v11/"job.json")["style_state"];s12=obj(v12/"job.json")["style_state"]
+    assert s11["fixed_sha256"]==s12["fixed_sha256"] and s11["art_sha256"]!=s12["art_sha256"]
+    checkpoint=result("checkpoint",v12,base/"store","pre-render")
+    recovered=base/"v12-recovered";result("restore",base/"store",recovered,"pre-render",checkpoint["manifest_sha256"])
+    assert result("render",recovered,"--threads",2)["rendered"]==4
+    review=scene_review(base,recovered,source,"V1.2")
+    media=audio(base,obj(clock)["source_sha256"],recovered,review)
+    issue_test(base)
+    summary={"actual_stage11_frames":2,"actual_stage12_frames":4,"fixed_sha256":s11["fixed_sha256"],
+             "art_sha256_changed":True,"stage12_checkpoint_restored":True,"media":media,
+             "negative_tests":["implicit actor swap","missing specialized search","skin recolor","hair recolor","tint-only",
+                "V1.2 camera","V1.2 motion","V1.2 wardrobe","actual unreviewed geometry intersection","missing occlusion check","wrong VO language",
+                "mixed source falsely claimed equal","altered audio sum","subtitle beyond duration","repeat issue identity","unchanged fix","QA self-pass"],
+             "scope":"synthetic actual Blender/FFmpeg and protocol fixtures; no production actor, sound, art or independent human approval"}
+    write(base/"style-result.json",summary);print(json.dumps(summary,ensure_ascii=False,indent=2))
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("output",type=Path);main(p.parse_args().output.resolve())

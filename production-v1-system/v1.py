@@ -3,6 +3,7 @@
 import argparse, bisect, contextlib, fcntl, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
 from fractions import Fraction
 from pathlib import Path
+import style_guard as style
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "production-assets/tools/frame-receipt/frame_receipt.py"
@@ -120,7 +121,7 @@ def tools():
     import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
             "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender")),
-            "pillow_version":PIL.__version__}
+            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py")}
 
 def init(root):
     with locked(root):
@@ -131,9 +132,11 @@ def init(root):
         names = ["spec.json",spec["source_clock"],spec["native_blend"],*spec["dependencies"]]
         must(len(set(names))==len(names) and all(n not in {"job.json",".run.lock"} and
              not n.startswith(("chunks/","staging/","review/")) for n in names), "invalid or duplicate immutable input path")
+        style_state=style.validate(root,spec,clock)
         inventory = {n:digest(safe(root,n)) for n in names}
         job = {"schema":SCHEMA,"spec":spec,"files":inventory,"tools":tools(),
                "scope":"exact raw attempt lineage; art/physical QA is separate"}
+        if style_state is not None:job["style_state"]={k:v for k,v in style_state.items() if k!="fixed"}
         fresh(safe(root,"job.json"),job)
         return {"job_sha256":digest(root/"job.json"),"first":a,"last":b}
 
@@ -143,7 +146,10 @@ def load_job(root, verify_tools=True):
     for n,h in j["files"].items():
         must(digest(safe(root,n))==h, f"changed immutable input: {n}; create new attempt")
     must(read(safe(root,"spec.json"))==s, "spec differs from lock")
-    profile(s,read(safe(root,s["source_clock"])))
+    clock=read(safe(root,s["source_clock"]))
+    profile(s,clock)
+    state=style.validate(root,s,clock)
+    if state is not None:must(j["style_state"]=={k:v for k,v in state.items() if k!="fixed"},"stylized lock mismatch")
     if verify_tools:
         must(j["tools"]==tools(), "renderer/worker/tool identity changed; no automatic resume")
     return j
@@ -316,6 +322,7 @@ def carry_plan(previous,current,evidence=None):
         old,new=load_job(previous),load_job(current)
         ok,_=scan(previous,old); current_ok,miss=scan(current,new)
         a,b=old["spec"],new["spec"]
+        must(a.get("workflow","exact_v1")==b.get("workflow","exact_v1") and a.get("stage")==b.get("stage"),"carry across stage/mode forbidden")
         must(all(a[k]==b[k] for k in ("episode","scene","backend","engine","resolution","output_ordinals","blender_first_frame")),
              "render context differs; carry disallowed")
         must(old["files"][a["source_clock"]]==new["files"][b["source_clock"]],"source clock differs")
@@ -407,11 +414,11 @@ def media_audit(silent,av,frames,resolution):
             "mute_sha256":digest(silent),"av_sha256":digest(av),"perceptual_audio":"not evaluated by this tool",
             "visual_approval":"not evaluated by this tool"}
 
-def encode_picture(frames,silent,log):
+def encode_picture(frames,silent,log,subtitle=False):
     p=subprocess.Popen(["ffmpeg","-hide_banner","-v","warning","-nostdin","-f","image2pipe","-framerate","30",
-        "-c:v","png","-i","-","-an","-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
+        "-c:v","png","-i","-","-an",*(["-vf","subtitles=vi.srt"] if subtitle else []),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","18",
         "-threads","2","-video_track_timescale","30000","-movie_timescale","48000","-movflags","+faststart",str(silent)],
-        stdin=subprocess.PIPE,stdout=log,stderr=log)
+        stdin=subprocess.PIPE,stdout=log,stderr=log,cwd=silent.parent)
     try:
         with p.stdin:
             for f in frames:
@@ -442,13 +449,25 @@ def picture(root,out):
         finally:
             if stage.exists(): shutil.rmtree(stage)
 
-def compose(roots,wav,out):
+def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
     must(len(set(roots))==len(roots) and not out.exists(),"unique scene jobs and new output dir required")
     must(all(not out.is_relative_to(p) for p in roots),"episode output separate from attempts")
     with contextlib.ExitStack() as e:
         for p in sorted(roots): e.enter_context(locked(p))
         jobs=[load_job(p) for p in roots]
         specs=[j["spec"] for j in jobs]
+        mode={s.get("workflow","exact_v1") for s in specs}
+        must(len(mode)==1,"mixed production modes")
+        styled=mode=={style.MODE}
+        if styled:
+            must(all(s.get("stage")=="V1.2" for s in specs),"only final V1.2 may compose")
+            must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
+            must(scene_reviews and len(scene_reviews)==len(jobs) and audio_evidence,"V1.2 needs QA scene reviews and audio evidence")
+            for rp,root,j in zip(scene_reviews,roots,jobs):
+                r=read(rp)
+                must(r.get("status")=="SCENE_REVIEW_PASS" and r.get("job_sha256")==digest(root/"job.json") and r.get("stage")=="V1.2","scene review absent/stale")
+                style.distinct(r["reviewers"])
+        else:must(not audio_evidence and not scene_reviews,"stylized evidence not applicable to exact workflow")
         must(len({s["episode"] for s in specs})==1 and len({s["scene"] for s in specs})==len(roots),"one episode, unique scenes required")
         key=jobs[0]["files"][specs[0]["source_clock"]]
         resolution=specs[0]["resolution"]
@@ -466,12 +485,15 @@ def compose(roots,wav,out):
             must(v.getnchannels()==2 and v.getframerate()==48000 and v.getnframes()==len(frames)*1600 and
                  v.getsampwidth() in {2,3},"mix must be exact-duration 48 kHz stereo PCM16/24 WAV")
         mix_hash=digest(wav)
+        ae=style.audio_validate(audio_evidence.parent,audio_evidence,wav,len(frames),clock["source_sha256"]) if styled else None
         out.parent.mkdir(parents=True,exist_ok=True)
         stage=Path(tempfile.mkdtemp(prefix=".encode-",dir=out.parent))
         try:
-            silent,av=(stage/"V1-mute.mp4",stage/"V1-AV.mp4")
+            stem="V1.2" if styled else "V1"
+            silent,av=(stage/f"{stem}-mute.mp4",stage/f"{stem}-AV.mp4")
+            if styled:shutil.copyfile(ae["subtitle"],stage/"vi.srt")
             with (stage/"encode.log").open("wb") as log:
-                encode_picture(frames,silent,log)
+                encode_picture(frames,silent,log,subtitle=styled)
                 subprocess.run(["ffmpeg","-v","warning","-nostdin","-i",str(silent),"-i",str(wav),"-map","0:v:0","-map","1:a:0",
                     "-c:v","copy","-c:a","aac","-b:a","192k","-video_track_timescale","30000","-movie_timescale","48000",
                     "-movflags","+faststart",str(av)],stdout=log,stderr=log,check=True)
@@ -479,12 +501,98 @@ def compose(roots,wav,out):
             receipt=media_audit(silent,av,len(frames),resolution)
             receipt.update({"mix_sha256":mix_hash,"job_sha256":[digest(p/"job.json") for p in roots],
                             "status":"technical preview only; visual/audio/story and rights review separate"})
+            if styled:
+                receipt["style_audio_evidence"]={k:v for k,v in ae.items() if k!="subtitle"}
+                receipt["subtitle_sha256"]=digest(stage/"vi.srt")
+                receipt["scene_review_sha256"]=[digest(p) for p in scene_reviews]
+                receipt["stage"]="V1.2"
             fresh(stage/"media-receipt.json",receipt)
             must(not out.exists(),"episode output appeared during encode")
             stage.rename(out)
             return receipt
         finally:
             if stage.exists(): shutil.rmtree(stage)
+
+def collect_style(root,out,threads):
+    must(not out.exists() and 1<=threads<=64,"new native evidence path and valid threads required")
+    with locked(root):
+        s=read(safe(root,"spec.json"))
+        profile(s,read(safe(root,s["source_clock"])))
+        must(s.get("workflow")==style.MODE,"stylized collection requires staged specification")
+        out.parent.mkdir(parents=True,exist_ok=True)
+        before=digest(safe(root,s["native_blend"]))
+        tmp=out.with_name(f".{out.name}-{uuid.uuid4().hex}.tmp")
+        try:
+            subprocess.run([str(exe("blender")),"--disable-autoexec","-b",str(safe(root,s["native_blend"])),
+              "-t",str(threads),"--python-exit-code","1","--python",str(HERE/"style_collect.py"),"--",str(root),str(tmp)],check=True,stdout=subprocess.DEVNULL)
+            a=read(tmp)
+            must(a["native_sha256"]==before==digest(safe(root,s["native_blend"])),"native changed during actual evidence collection")
+            fresh(out,a)
+            return {"native_sha256":before,"snapshot_sha256":digest(out),"frames":len(a["frames"]),"scope":"actual native diagnostics, QA pending"}
+        finally:tmp.unlink(missing_ok=True)
+
+def style_witness(root,video,out,n):
+    must(not out.exists() and not out.is_relative_to(root),"witness must be fresh private directory")
+    with locked(root):
+        j=load_job(root);s=j["spec"];must(s.get("workflow")==style.MODE,"wrong workflow")
+        clock=read(safe(root,s["source_clock"]))
+        must(digest(video)==clock["source_sha256"],"wrong original source")
+        ok,_=scan(root,j);must(n in ok,"requested witness lacks committed actual render")
+        i=clock["output_to_source_ordinal"][n]
+        out.mkdir(parents=True)
+        raw,row=ok[n];dst=out/"modified.png";copy_verified(raw,dst,row["file_sha256"])
+        src=out/"source.png"
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(video),"-map","0:v:0","-vf",f"select=eq(n\,{i})",
+          "-frames:v","1","-fps_mode","vfr",str(src)],check=True)
+        from PIL import Image
+        with Image.open(src) as im:im.verify()
+        must(digest(video)==clock["source_sha256"],"source changed during extraction")
+        p={"job_sha256":digest(root/"job.json"),"source_sha256":clock["source_sha256"],
+           "output_ordinal":n,"source_ordinal":i,"source_pts":clock["source_pts"][i],"source_time_base":clock["time_base"],
+           "source":{"path":"source.png","sha256":digest(src)},"modified":{"path":"modified.png","sha256":digest(dst)}}
+        fresh(out/"witness.json",p);return p
+
+def review_stage(root,review_file,out,lock11):
+    with locked(root):
+        j=load_job(root);s=j["spec"];must(s.get("workflow")==style.MODE and s["stage"]==("V1.1" if lock11 else "V1.2"),"wrong stage for review")
+        q=read(review_file);proof_root=review_file.parent
+        style.distinct(q)
+        must(q["status"]=="PASS" and q["job_sha256"]==digest(root/"job.json") and q["contract_sha256"]==j["style_state"]["contract_sha256"],"review identity/status mismatch")
+        must(set(q["checks"])=={"role_identity","wardrobe_and_skin_hair","camera_acting_story","timing_humor","physical","stage_delta"} and
+             all(x["status"]=="PASS" and x["evidence"] for x in q["checks"].values()),"manual stage review incomplete")
+        ledger=style.ref(proof_root,q["issue_ledger"])
+        style.issues(style.read_issues(ledger),True)
+        ok,miss=scan(root,j,deep=True);clock=read(safe(root,s["source_clock"]))
+        seen=set();witnesses=[]
+        for wr in q["witnesses"]:
+            wp=style.ref(proof_root,wr);w=read(wp)
+            n=w["output_ordinal"]
+            must(n in ok and n not in seen and w["job_sha256"]==q["job_sha256"] and w["source_sha256"]==clock["source_sha256"] and
+               w["source_ordinal"]==clock["output_to_source_ordinal"][n] and w["source_pts"]==clock["source_pts"][w["source_ordinal"]] and
+               w["source_time_base"]==clock["time_base"],"witness is not actual same-time source/current render")
+            style.ref(wp.parent,w["source"]);style.ref(wp.parent,w["modified"])
+            must(w["modified"]["sha256"]==ok[n][1]["file_sha256"],"review modified image not current committed render")
+            seen.add(n);witnesses.append(digest(wp))
+        must(len(seen)>=min(2,s["output_ordinals"][1]-s["output_ordinals"][0]+1),"insufficient same-time actual witnesses")
+        if lock11:
+            state=style.validate(root,s,clock)
+            result={"schema":1,"stage":"V1.1","status":"LOCKED","job_sha256":q["job_sha256"],
+                    "fixed":state["fixed"],"fixed_sha256":state["fixed_sha256"],"art_sha256":state["art_sha256"],
+                    "review_sha256":digest(review_file),"witness_sha256":witnesses,
+                    "reviewers":{k:q[k] for k in ("producer","qa","root")},"scope":"V1.1 fixed state; no V1.2 final approval"}
+        else:
+            must(not miss,"final scene review needs complete actual frames")
+            pic=style.ref(proof_root,q["scene_video"])
+            a,b=s["output_ordinals"]
+            must(probe_video(pic)=={"size":s["resolution"],"frames":b-a+1,"fps":"30/1"},"actual scene review picture clock differs")
+            pr=read(style.ref(proof_root,q["picture_receipt"]))
+            must(pr["job_sha256"]==q["job_sha256"] and pr["scene_video_sha256"]==digest(pic),"actual scene picture receipt stale")
+            must(q["whole_scene_muted_review"].strip() and q["actual_seam_review"].strip(),"full muted scene and actual seam review required")
+            result={"schema":1,"stage":"V1.2","status":"SCENE_REVIEW_PASS","job_sha256":q["job_sha256"],"scene_video_sha256":digest(pic),
+                "review_sha256":digest(review_file),"witness_sha256":witnesses,"reviewers":{k:q[k] for k in ("producer","qa","root")},
+                "scope":"recorded manual scene approval; final assembled AV QA remains"}
+        fresh(out,result)
+        return {k:v for k,v in result.items() if k!="fixed"}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="cmd",required=True)
@@ -493,6 +601,13 @@ def main():
         for arg in paths: q.add_argument(arg,type=lambda s:Path(os.path.abspath(s)))
         return q
     args("source","video","out")
+    q=args("style-collect","job","out");q.add_argument("--threads",type=int,default=2)
+    q=args("style-witness","job","video","out");q.add_argument("ordinal",type=int)
+    args("style-lock-v11","job","review","out")
+    args("style-review-v12","job","review","out")
+    args("style-issues","ledger")
+    args("style-issue-add","ledger","event")
+    q=args("style-audio-check","audio_evidence","wav");q.add_argument("frames",type=int);q.add_argument("source_sha256")
     args("init","job");args("plan","job").add_argument("--deep",action="store_true")
     q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append")
     args("carry-plan","previous","current")
@@ -500,9 +615,16 @@ def main():
     q=args("checkpoint","job","store");q.add_argument("snapshot")
     q=args("restore","store","destination");q.add_argument("snapshot");q.add_argument("manifest_sha256")
     args("picture","job","out")
-    q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
+    q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)));q.add_argument("--audio-evidence",type=Path);q.add_argument("--scene-review",action="append",type=Path)
     a=p.parse_args()
     actions={"source":lambda:source(a.video,a.out),
+             "style-collect":lambda:collect_style(a.job,a.out,a.threads),
+             "style-witness":lambda:style_witness(a.job,a.video,a.out,a.ordinal),
+             "style-lock-v11":lambda:review_stage(a.job,a.review,a.out,True),
+             "style-review-v12":lambda:review_stage(a.job,a.review,a.out,False),
+             "style-issues":lambda:style.issues(style.read_issues(a.ledger)),
+             "style-issue-add":lambda:style.append_issue(a.ledger,read(a.event)),
+             "style-audio-check":lambda: {k:str(v) if isinstance(v,Path) else v for k,v in style.audio_validate(a.audio_evidence.resolve().parent,a.audio_evidence.resolve(),a.wav,a.frames,a.source_sha256).items()},
              "init":lambda:init(a.job),"plan":lambda:plan(a.job,a.deep),
              "render":lambda:run_render(a.job,a.threads,a.limit,a.only),
              "carry-plan":lambda:carry_plan(a.previous,a.current),
@@ -510,7 +632,7 @@ def main():
              "checkpoint":lambda:checkpoint(a.job,a.store,a.snapshot),
              "restore":lambda:restore(a.store,a.snapshot,a.destination,a.manifest_sha256),
              "picture":lambda:picture(a.job,a.out),
-             "compose":lambda:compose(a.jobs,a.wav,a.out)}
+             "compose":lambda:compose(a.jobs,a.wav,a.out,a.audio_evidence.resolve() if a.audio_evidence else None,a.scene_review)}
     print(json.dumps(actions[a.cmd](),indent=2,ensure_ascii=False))
 
 if __name__=="__main__":
