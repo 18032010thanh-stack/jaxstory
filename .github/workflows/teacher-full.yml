@@ -29,7 +29,7 @@ jobs:
           import os,json
           from pathlib import Path
           ids=json.loads((Path(os.environ['CI_STAGE'])/'camera/RENDER').read_text().splitlines()[0])
-          assert isinstance(ids,list) and ids and all(type(n)==int and 1<=n<=11 for n in ids) and len(set(ids))==len(ids)
+          assert isinstance(ids,list) and ids and all(type(n)==int and 1<=n<=14 for n in ids) and len(set(ids))==len(ids)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('ids='+json.dumps(ids),file=f)
           PYCODE
   scene:

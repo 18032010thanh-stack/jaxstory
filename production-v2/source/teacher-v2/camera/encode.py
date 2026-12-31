@@ -66,6 +66,8 @@ def subtitle(im,i):
 def video_cmd(p,w,h,crf):
  return ['ffmpeg','-nostdin','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-crf',str(crf),'-video_track_timescale','60000',str(p)]
 def bounds(n):
+ chunks={1:(0,55),12:(55,77),13:(77,99),14:(99,120)}
+ if n in chunks:return chunks[n]
  a,z=SCENES[n-1];k=z-z%2
  return MAP[a+a%2], MAP[k]+EXTRA.get(k,(0,))[0]+1
 def receipts():

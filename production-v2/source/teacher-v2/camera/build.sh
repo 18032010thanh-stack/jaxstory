@@ -17,8 +17,11 @@ render() {
   echo "Render native Blender job $job"
   blender -t 3 --disable-autoexec -b --python-exit-code 97 -P "$script" -- "$job" full "$@" >>build.log 2>&1
 }
-cp camera/{reaction.py,replace_reaction.py} .
+cp camera/{reaction.py,replace_reaction.py,costume.py} .
 export JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out"
+sed -i '/^from lens import compose/a from costume import setup as dress_scene' render_v2.py
+sed -i '/^  poses=acting/i\  dress_scene(s)' render_v2.py
+sed -i 's/render.threads=2/render.threads=4/' render_v2.py
 case "$1" in
  2) render render_v2.py 2 ;;
  3) render render_v2.py 3; render render_v2.py 4; render reaction.py 4 574 576; python3 replace_reaction.py ;;
@@ -28,10 +31,14 @@ case "$1" in
  9) render render_v2.py 13; render render_v2.py 14 ;;
  10) render exterior.py 15; render render_v2.py 16; render render_v2.py 17 ;;
  11) render render_v2.py 18; render render_v2.py 19; render render_v2.py 20; render exterior.py 21 ;;
- 1) render render_v2.py 0; render render_v2.py 1 110; render exterior.py 1 ;;
+ 1) render render_v2.py 0 ;;
+ 12) render render_v2.py 1 110; render exterior.py 1 $(seq 110 2 152) ;;
+ 13) render exterior.py 1 $(seq 154 2 196) ;;
+ 14) render exterior.py 1 $(seq 198 2 238) ;;
  5) render render_v2.py 8 ;;
  8) render render_v2.py 12 ;;
  *) exit 2 ;;
 esac
 JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out" python3 encode.py "$1"
 cat receipts/*_full.jsonl > "scene-out/scene-$1.jsonl"
+cp costume.jsonl "scene-out/look-$1.jsonl"
