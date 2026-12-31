@@ -2,32 +2,25 @@
   "schema": 1,
   "episode": "EP04",
   "source_sha256": "bec65d22c3fa37d9287e748764ccd1527f938602351d0ecd555df628fea14e4b",
-  "timebase": "30/1 native presentation frames; exact owner source ordinal map qualifies story",
+  "timebase": "Source 60 CFR, output 30 CFR, exact owner video; output o, source 2o, Blender ordinal o+1",
+  "unreproduced_source_description": "Hand-keyed official facial choice based on visibly witnessed exact attached source video; do not export original images outside private QA.",
   "actors": {
     "Redhead | Head": [
       {
         "blender_frame": 1,
-        "misc_id": 18
+        "misc_id": 47
       },
       {
-        "blender_frame": 49,
-        "misc_id": 20
+        "blender_frame": 126,
+        "misc_id": 32
       },
       {
-        "blender_frame": 99,
-        "misc_id": 17
+        "blender_frame": 185,
+        "misc_id": 102
       },
       {
-        "blender_frame": 131,
-        "misc_id": 99
-      },
-      {
-        "blender_frame": 177,
-        "misc_id": 20
-      },
-      {
-        "blender_frame": 226,
-        "misc_id": 18
+        "blender_frame": 221,
+        "misc_id": 47
       },
       {
         "blender_frame": 328,
@@ -85,27 +78,15 @@
     "R6 | Head": [
       {
         "blender_frame": 1,
-        "misc_id": 18
-      },
-      {
-        "blender_frame": 46,
-        "misc_id": 5
-      },
-      {
-        "blender_frame": 97,
-        "misc_id": 24
+        "misc_id": 59
       },
       {
         "blender_frame": 126,
-        "misc_id": 31
+        "misc_id": 39
       },
       {
-        "blender_frame": 173,
-        "misc_id": 32
-      },
-      {
-        "blender_frame": 221,
-        "misc_id": 18
+        "blender_frame": 172,
+        "misc_id": 59
       },
       {
         "blender_frame": 276,
@@ -151,23 +132,7 @@
     "BabySister | Head": [
       {
         "blender_frame": 1,
-        "misc_id": 18
-      },
-      {
-        "blender_frame": 51,
-        "misc_id": 47
-      },
-      {
-        "blender_frame": 92,
-        "misc_id": 1
-      },
-      {
-        "blender_frame": 114,
-        "misc_id": 20
-      },
-      {
-        "blender_frame": 160,
-        "misc_id": 17
+        "misc_id": 44
       },
       {
         "blender_frame": 223,
@@ -206,5 +171,115 @@
         "misc_id": 18
       }
     ]
-  }
+  },
+  "opening_source_intent": [
+    {
+      "label": "01A/B arrival and toy register",
+      "blender_frames": [
+        1,
+        44
+      ],
+      "verified_source_ordinals": [
+        0,
+        32,
+        84
+      ],
+      "role_notes": {
+        "DadTank": "Closed crescent eyes and horizontal white-tooth smile, official Misc59. Baby mostly behind; older not foreground. No fear."
+      }
+    },
+    {
+      "label": "01C recipient sign",
+      "blender_frames": [
+        45,
+        91
+      ],
+      "verified_source_ordinals": [
+        88,
+        126,
+        178
+      ],
+      "role_notes": {
+        "DadTank": "Same closed proud smile Misc59.",
+        "Redhead": "Older source actor has neutral dot eyes and a simple smile at left, closest official Misc47.",
+        "BabySister": "Mostly back-facing."
+      }
+    },
+    {
+      "label": "01D baby reach and Dad reclaim",
+      "blender_frames": [
+        92,
+        125
+      ],
+      "verified_source_ordinals": [
+        182,
+        210,
+        242
+      ],
+      "role_notes": {
+        "BabySister": "Large solid eyes and broad filled curved smile despite the withheld prop, genuine Misc44.",
+        "DadTank": "Not the focal face; carry expression continuity until next cut."
+      }
+    },
+    {
+      "label": "01E not yet testing",
+      "blender_frames": [
+        126,
+        171
+      ],
+      "verified_source_ordinals": [
+        250,
+        286,
+        338
+      ],
+      "role_notes": {
+        "DadTank": "Rightward glance, left sweat drops and flat mouth: exact official Misc39, not mirrored40 or dead31.",
+        "Redhead": "Dot eyes and triangular nose, neutral deadpan reaction, official Misc32.",
+        "BabySister": "Back-facing in source; no added fear."
+      }
+    },
+    {
+      "label": "01F Dad tests prone and older notices",
+      "blender_frames": [
+        172,
+        220
+      ],
+      "verified_source_ordinals": [
+        342,
+        356,
+        368,
+        374,
+        392,
+        436
+      ],
+      "role_notes": {
+        "DadTank": "Returns to exact cheerful crescent-eyed white-teeth grin from cut, Misc59.",
+        "Redhead": "Initially face turned down; by source368 begins the visible alarm, wide eyes and open black mouth best matched by authorized Misc102."
+      }
+    }
+  ],
+  "opening_witness_intent": [
+    {
+      "source_ordinal": 32,
+      "output_ordinal": 16,
+      "blender_frame": 17,
+      "expected_actual_ids": {
+        "Redhead | Head": 47,
+        "R6 | Head": 59,
+        "BabySister | Head": 44
+      },
+      "story_test": "Proud happy Dad, not panic; other non-focal faces merely have compatible state."
+    },
+    {
+      "source_ordinal": 286,
+      "output_ordinal": 143,
+      "blender_frame": 144,
+      "expected_actual_ids": {
+        "Redhead | Head": 32,
+        "R6 | Head": 39,
+        "BabySister | Head": 44
+      },
+      "story_test": "Dad evades to right over a testing board, live pupils and sweat; older beside is deadpan; Baby back-facing source."
+    }
+  ]
 }
