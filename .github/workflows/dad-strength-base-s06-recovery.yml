@@ -1,0 +1,87 @@
+name: Dad Strength exact base S06 recovery
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['.github/workflows/dad-strength-base-s06-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  picture:
+    if: github.event.repository.full_name == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {first: 1482, last: 1601}
+          - {first: 1602, last: 1721}
+          - {first: 1722, last: 1841}
+          - {first: 1842, last: 1961}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+      - name: Exact original native production with hash-verified portable
+        env:
+          DAD_VER: V2
+          DAD_START: ${{ matrix.first }}
+          DAD_END: ${{ matrix.last }}
+          DAD_PERCENT: '100'
+          DAD_SAMPLES: '4'
+          DAD_DENOISE: '1'
+          DAD_LOSSLESS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "cafc7ec04d7b61be3b37a60b1780324dca56967f"
+          sha=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ready=0
+          for mirror in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+            if curl -fsSL --retry 1 --connect-timeout 15 --max-time 240 "$mirror/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/portable.xz" && echo "$sha  $RUNNER_TEMP/portable.xz" | sha256sum -c - ; then ready=1; break; fi
+          done
+          test "$ready" = 1
+          tar -xf "$RUNNER_TEMP/portable.xz" -C "$RUNNER_TEMP"
+          # The original run.sh sees the exact official executable. No episode content/rig/lighting logic is replaced.
+          bash episodes/dad-strength-20261231/run.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-S06-native-part-${{ matrix.first }}
+          path: |
+            ${{ runner.temp }}/approved_output/
+            ${{ runner.temp }}/rgb_master/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+  join:
+    needs: picture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+      - name: Check direct adjacent RGB at all three split boundaries and join
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; fi
+          python3 episodes/dad-strength-20261231/recover_s06_join.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-V2-1482-1961-rendered
+          path: ${{ runner.temp }}/dad-recovered-rendered/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-V2-1482-1961-RGB-archive
+          path: ${{ runner.temp }}/dad-recovered-rgb/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
