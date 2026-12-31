@@ -1,0 +1,8 @@
+﻿id,start_s,end_s,sound,usage,gain_dB,file,type
+NF01,0,8.92,Nền giới thiệu,Đặt dưới giọng kể khi giới thiệu luật chơi,-18,NF01.flac,side_filtered
+NF02,9.23,9.97,Phản ứng đám đông,Đặt sau khi cả lớp nhận ra sự cố,-15,NF02.flac,side_mixed
+NF03,11.18,16.3,Nền đối lập,Đệm cho đoạn hé lộ tính cách,-18,NF03.flac,side_filtered
+NF04,17.61,24.04,Nền hội thoại,Đệm đối thoại ngắn,-18,NF04.flac,side_filtered
+NF05,25.61,26.27,Âm xẹt kim loại,Đặt theo cú giật hoặc chuyển động đột ngột,-17,NF05.flac,side_mixed
+NF06,26.58,27.19,Âm trầm rung,Nhấn lúc xuất hiện sự cố,-16,NF06.flac,side_mixed
+NF07,29.48,37.99,Nền đoạn kết,Hạ nền trước câu cuối,-18,NF07.flac,side_filtered
