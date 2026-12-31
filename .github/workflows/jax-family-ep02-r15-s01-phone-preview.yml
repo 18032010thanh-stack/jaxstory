@@ -20,7 +20,6 @@ jobs:
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
-      A2_PHONE_OFFICIAL_FORK_PATH: ${{ runner.temp }}/ep02-r15-phone-fork
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +32,7 @@ jobs:
       - name: Install known successful Blender runtime
         run: |
           set -euo pipefail
+          printf 'A2_PHONE_OFFICIAL_FORK_PATH=%s/ep02-r15-phone-fork\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           sudo apt-get -o Acquire::Retries=3 update -qq
           sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
           cd "$RUNNER_TEMP"
