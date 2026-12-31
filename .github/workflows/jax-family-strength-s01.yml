@@ -200,14 +200,23 @@ jobs:
           test -n "${{ steps.checkpoint.outputs.artifact-id }}"
           test "$(sha256sum "$persisted" | cut -d' ' -f1)" = "$(cat "$P/outbound-only/checkpoint.sha256")"
           cmp "$persisted" "$P/outbound-only/checkpoint.tar.zst.cms"
-          /usr/bin/python3 "$V" runner-partition "$J" "$P/capacity.json" "$P/plan.json" --workers 1 --only 13:13 --only 63:63 --only 90:90 --only 107:107
+          witness_args="$(/usr/bin/python3 "$ep/workflow-draft/witness_scope.py" --runner-partition-args)"
+          mapfile -t only <<< "$witness_args"
+          /usr/bin/python3 "$V" runner-partition "$J" "$P/capacity.json" "$P/plan.json" --workers 1 "${only[@]}"
           /usr/bin/python3 "$ep/workflow-draft/provider_gate.py" bind "$J" "$P"
           /usr/bin/python3 "$V" render "$J" --threads 4 --runner-plan "$P/plan.json" --shard shard-01 --runner-proof "$P/runner-proof.json"
-          /usr/bin/python3 "$ep/workflow-draft/safe_witness_export.py" "$J" "$P" "$RUNNER_TEMP/ep01-safe-witness"
+      - name: Seal exact already-rendered checkpoint before raster export
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        run: |
+          set -euo pipefail
+          J="$RUNNER_TEMP/ep01-native/native"
+          P="$RUNNER_TEMP/ep01-provider"
+          V=production-v1-system/v1.py
           /usr/bin/python3 "$V" checkpoint "$J" "$P/private-store" ep01-s01-v11-witness
           tar -C "$P" -cf - private-store | zstd -q -2 -T2 | openssl cms -encrypt -binary -stream -aes-256-gcm -outform DER -out "$P/outbound-only/witness-checkpoint.tar.zst.cms" "$P/checkpoint-recipient.pem"
           sha256sum "$P/outbound-only/witness-checkpoint.tar.zst.cms" | cut -d' ' -f1 > "$P/outbound-only/witness-checkpoint.sha256"
-      - uses: actions/upload-artifact@v4
+      - id: render_checkpoint
+        uses: actions/upload-artifact@v4
         if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
         with:
           name: ep01-s01-render-checkpoint-ciphertext-only
@@ -216,6 +225,12 @@ jobs:
             ${{ runner.temp }}/ep01-provider/outbound-only/witness-checkpoint.sha256
           if-no-files-found: error
           retention-days: 3
+      - name: Validate and export only exact current proven raster and receipts
+        if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
+        run: |
+          set -euo pipefail
+          test -n "${{ steps.render_checkpoint.outputs.artifact-id }}"
+          /usr/bin/python3 ep01-strength/workflow-draft/safe_witness_export.py "$RUNNER_TEMP/ep01-native/native" "$RUNNER_TEMP/ep01-provider" "$RUNNER_TEMP/ep01-safe-witness"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' || inputs.phase == 'bounded-witness'
         with:
