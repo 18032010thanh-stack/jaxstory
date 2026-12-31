@@ -1,0 +1,42 @@
+{
+  "revision": "R17F",
+  "scope": "164 visual retake frames only from independent S04 review; frozen 202 actual R17D frames",
+  "new_ranges": [
+    [
+      861,
+      905
+    ],
+    [
+      1000,
+      1047
+    ],
+    [
+      1048,
+      1083
+    ],
+    [
+      1192,
+      1226
+    ]
+  ],
+  "frozen_ranges": [
+    [
+      906,
+      999
+    ],
+    [
+      1084,
+      1191
+    ]
+  ],
+  "frozen_producer_run": 52969552075,
+  "frozen_producer_sha": "84f52539e4550408db6ac55f765475579a38733a",
+  "previous_scenes": "S01 S02 S03 frozen, no render",
+  "native_format": [
+    216,
+    384,
+    60
+  ],
+  "no_external_source_reference_or_audio": true,
+  "independent_scene_approval": "pending whole review"
+}
