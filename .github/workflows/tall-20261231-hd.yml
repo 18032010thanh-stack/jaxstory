@@ -1,0 +1,83 @@
+name: Tall — native 1080p60 hold/confirmation or independent scene candidates
+on:
+  push:
+    branches: ['episode/20261231-tall-v1-v2']
+    paths: ['episodes/tall-20261231/ci/hd-render-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  choose:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    outputs:
+      shots: ${{ steps.pick.outputs.shots }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231/ci
+          persist-credentials: false
+      - id: pick
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          req=json.load(open('episodes/tall-20261231/ci/hd-render-request.json'))
+          shots=req['shots'];assert 1<=len(shots)<=18;assert req['scope']=='private-review-derived-silent-only'
+          for q in shots:
+           assert set(q)=={'scene','v','first','last','mode','recipe','samples'} and q['scene'] in list('ABCDEFGH') and q['v'] in (1,2) and q['samples'] in (2,4) and q['recipe'] in ('3e4450f0448fae4de9511a2ba808745c6a4f80c4','ef44a4105987704550a1a1b0dae96b5a624a2565')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('shots='+json.dumps(shots,separators=(',',':'))+'\n')
+          PY
+  scene:
+    needs: choose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.choose.outputs.shots) }}
+    env:
+      EP_SEG: ${{ matrix.shot.scene }}
+      EP_VER: ${{ matrix.shot.v }}
+      HD_START: ${{ matrix.shot.first }}
+      HD_STOP: ${{ matrix.shot.last }}
+      HD_MODE: ${{ matrix.shot.mode }}
+      RECIPE_SHA: ${{ matrix.shot.recipe }}
+      EP_SAMPLES: ${{ matrix.shot.samples }}
+      EP_ENGINE: BLENDER_EEVEE_NEXT
+      EP_THREADS: '4'
+      EP_PERCENT: '100'
+      EP_QUALITY: master
+      EP_STEP: '1'
+      EP_LOCK: none
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: episodes/tall-20261231
+          persist-credentials: false
+      - name: Pin the scene's published recipe; no user file enters the runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          ep=$GITHUB_WORKSPACE/episodes/tall-20261231
+          echo "EP_ROOT=$ep" >> "$GITHUB_ENV"; echo "JAX_COMMON=$RUNNER_TEMP/jax-deps" >> "$GITHUB_ENV"
+          git fetch --no-tags --depth 1 origin "$RECIPE_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$RECIPE_SHA"
+          git checkout "$RECIPE_SHA" -- episodes/tall-20261231/code
+      - name: Install SHA-checked official Blender with Mesa and FFmpeg
+        run: bash "$EP_ROOT/ci/install_blender.sh"
+      - name: Rehydrate studio cast and exact T1 privately
+        run: /usr/bin/python3 "$EP_ROOT/ci/materialize.py"
+      - name: Render every native motion sample, round-trip RGB losslessly, create quiet MP4
+        run: /usr/bin/python3 "$EP_ROOT/ci/hd_candidate.py"
+      - name: Original rendered images only; no native, original film, or mixed audio
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Tall-HD-${{ matrix.shot.scene }}-V${{ matrix.shot.v }}-${{ matrix.shot.first }}-${{ matrix.shot.last }}-${{ matrix.shot.mode }}
+          path: ${{ runner.temp }}/deliver/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
