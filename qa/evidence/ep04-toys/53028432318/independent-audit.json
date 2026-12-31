@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "A5 independent actual pre-render numerical review only: current two corrective witnesses, no image or stage pass",
+  "qa": "a5-family-qa",
+  "run": 53028432318,
+  "job": 164198599190,
+  "artifact": 18355549765,
+  "archive_sha256": "9798598089124ecd8eef94d41d0d2c46d5a525a27a95be3a6b3bb9d03de34ea2",
+  "native_sha256": "c6eab396a4889ba8cf9c7c50058cb118f7c501bd44eb431a13a2d90e8e76715c",
+  "snapshot_sha256": "b497e915e99766133cee602dc128d2c85993b94a36bd0e8cb6e8b040ba5098d5",
+  "donor_sha256": "1c33879aac52868e242981c8879cf101f367bb97582ed90c5e8b6b75b28417fe",
+  "actual_evaluated_frames": 219,
+  "all54_current_independent_donor_fields_exact": true,
+  "actual_candidate_groups": 92,
+  "candidate_occurrences": 2822,
+  "source_intended_visible_occurrences": 570,
+  "visible_pair_types": 9,
+  "hidden_only_pair_types": 83,
+  "camera_midpoint_distinct_art_counts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+  ],
+  "active_architecture_hits": 0,
+  "actual_uv_focal_54_rows": 54,
+  "actual_uv_focal_flags": 0,
+  "actual_source_uv_features_six_direct_head_hit": true,
+  "actual_prone_49_eye_teeth_and_light_clear": true,
+  "minimum_actual_post_cut_palm_near_underside_vertices": 433,
+  "actual_source286_palm_projected_fraction": 0.5009169664441581,
+  "actual_source286_sign_width_fraction": 0.3946903496980667,
+  "actual_pre_cut_source_fixed_actor_props_and_active_camera_equal_prior": true,
+  "draft_sha256": "84c7bb1b111a746fd1f065656efef43f1a9b46d9d249b6282e3b0a9dd2dec7d2",
+  "authorized_trial_ordinals": [
+    143,
+    196
+  ]
+}
