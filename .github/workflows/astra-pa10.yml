@@ -1,16 +1,21 @@
-name: 'Astra · Teacher · C6 approved wardrobe - 10 stills'
+name: 'Astra · Teacher · C6 first ten seconds with Vietnamese audio'
 on:
   push:
-    branches: [test/astra-approved-intro]
-    paths: ['astra/pa10/stage.py']
+    branches: [test/astra-c6-video10]
+    paths: ['astra/pa10/video.py']
 permissions:
   contents: read
 jobs:
-  stills:
+  picture:
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [0, 1, 2, 3, 4]
     if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == '18032010thanh-stack/jaxstory'
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 150
     env:
+      PAIR: ${{ matrix.pair }}
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -41,18 +46,58 @@ jobs:
             /production-assets/source/teacher-scene10/
       - name: Install Blender 4.3.2 and prepare the pinned inputs
         run: bash astra/pa10/bootstrap.sh
-      - name: Assemble ten native keys on a common timebase
+      - name: Animate and render two native shots
         run: |
-          blender --disable-autoexec -b -t 4 --python-exit-code 1 --python astra/pa10/stage.py > "$RUNNER_TEMP/native.log" 2>&1 || {
-            grep -E '^(TypeError|ValueError|KeyError|RuntimeError|AttributeError|AssertionError|IndexError|NameError|OSError|FileNotFoundError|ReferenceError|ImportError):|stage.py", line' "$RUNNER_TEMP/native.log" | tail -8
+          blender --disable-autoexec -b -t 4 --python-exit-code 1 --python astra/pa10/video.py > "$RUNNER_TEMP/native.log" 2>&1 || {
+            grep -E '^(TypeError|ValueError|KeyError|RuntimeError|AttributeError|AssertionError|IndexError|NameError|OSError|FileNotFoundError|ReferenceError|ImportError):|video.py", line' "$RUNNER_TEMP/native.log" | tail -8
             exit 1
           }
-      - name: One V1 sparse batch with frame receipts
-        run: /usr/bin/python3 astra/pa10/batch.py
+      - name: Encode contiguous frames
+        run: |
+          starts=(0 66 129 177 240 300)
+          first=${starts[PAIR]}
+          count=$((starts[PAIR+1]-first))
+          test "$(find "$RUNNER_TEMP/frames" -name '*.png' | wc -l)" -eq "$count"
+          ffmpeg -v error -framerate 30 -start_number "$first" -i "$RUNNER_TEMP/frames/%04d.png" -frames:v "$count" -an -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p -video_track_timescale 90000 "$PAIR.mp4"
       - uses: actions/upload-artifact@v4
         with:
-          name: Teacher-C6-Intro-10
-          path: delivery/*.png
+          name: part-${{ matrix.pair }}
+          path: '${{ matrix.pair }}.mp4'
+          retention-days: 1
           if-no-files-found: error
-          compression-level: 0
+  finish:
+    needs: picture
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: astra/pa10
+      - uses: actions/checkout@v4
+        with:
+          ref: 305fcfc46b1081684e3307cdb8055a6ae73dc023
+          path: library
+          persist-credentials: false
+          sparse-checkout: production-v2/audio-library/original
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: clips
+      - name: Vietnamese voices, school effects, MP4 and GIF
+        run: bash astra/pa10/assemble.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teacher-10s-AV
+          path: result/
           retention-days: 7
+          if-no-files-found: error
+      - name: Write only MP4 and GIF to a new download branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tree=$(for f in Teacher.gif Teacher.mp4; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "result/$f")" "$f"; done | git mktree)
+          commit=$(git commit-tree "$tree" -m "Teacher C6 video preview from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/delivery/astra-c6-video10"
