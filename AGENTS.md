@@ -1,8 +1,12 @@
-# Jax Family · Nhánh `jax-family`
+# Jax Family — branch `jax-family`
 
-**Jax tóc đỏ (`Redhead`) là nhân vật chính mặc định cho mọi tập mới.** Cậu tóc đen có ID cũ `Lead` là vai phụ. Dùng tạo hình áo đỏ đen, dây chuyền ngôi sao và quần jeans đã chốt. Quyết định này thay thế mô tả Jax áo xanh trong tài liệu cũ trên nhánh này.
+**These current project rules take precedence over historical Storytime instructions below.**
 
-Khi làm nội dung có nhân vật, đọc [prompt Jax Family](JAX_FAMILY_MAIN.md) và xem [ảnh mẫu](JAX_FAMILY_REDHEAD.jpg). Giữ vai và tạo hình trên cho đến khi chủ dự án yêu cầu thay đổi.
+- Read [Jax Family main character and family role lock](JAX_FAMILY_MAIN.md) and [approved character reference](JAX_FAMILY_REDHEAD.jpg) before creating any story, image or video. Redhead is the main older brother; the former black-haired lead is not automatically the distinct younger brother. Keep the approved red-and-black jacket, black inner shirt, star necklace and jeans.
+- English only for audience-facing scripts, voice, captions and subtitles; use Vietnamese only when talking with the owner.
+- **No code-generated music or sound effects in new production.** Use authorized source audio, licensed recordings or recorded Foley. Code is allowed to edit/convert/mix existing audio, not to synthesize production BGM/SFX. Approved voice tooling/recording may provide English speech; never claim source audio is clean if it is not. Do not use the retired procedural audio library.
+- Use full-source cast/role mapping before wardrobe or camera changes. Preserve identity, skin, hair, rig and Misc unless a deliberate approved change is recorded. Use stylized 3D cartoon Roblox, not realism. When applying the updated system, stage V1.1 locks cast/outfit, cinematic camera, performance and timing; V1.2 is art/prop/lighting/material only and rechecks actual interactions. See the versioned [production-system branch](https://github.com/18032010thanh-stack/jaxstory/tree/studio/v1-production-system-20261231/production-v1-system). Existing episode approvals and narrower owner-directed image tests remain distinct; don't re-render or rewrite old episodes unnecessarily.
+
 
 ---
 

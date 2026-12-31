@@ -1,11 +1,20 @@
-# Jax Family · Prompt nhân vật chính
+# Jax Family — Main character and family role lock
 
-Từ nay, ở mọi tập trên nhánh `jax-family`, hãy dùng **Jax tóc đỏ (ID vai trong mã dựng là `Redhead`)** làm nhân vật chính, trừ khi chủ dự án yêu cầu đổi. Áp dụng cho kịch bản, phân cảnh, ảnh, video và ảnh bìa. Khi kịch bản ghi “Jax”, “nhân vật chính” hoặc lời kể “tôi” của Jax, hãy giao vai đó cho cậu tóc đỏ. Giữ đúng người nói trong lời thoại của các nhân vật khác.
+**Scope:** every new episode on `jax-family`, including scripts, storyboards, stills, films and thumbnails.
 
-Giữ tóc đỏ, màu da, gương mặt, tỉ lệ khối và phong cách hoạt hình 3D đã duyệt. Trang phục mặc định gồm áo khoác họa tiết đỏ đen, áo trong đen, dây chuyền ngôi sao và quần jeans. Giữ nhận diện này qua các góc máy, biểu cảm và bối cảnh.
+## Jax, the older brother
 
-Nhân vật tóc đen mang tên kỹ thuật `Lead` trong dữ liệu V1 nay là vai phụ. Giữ nguyên ID và rig gốc. Khi chuyển cảnh V1 sang Jax Family, giao hành động chính, góc nhìn và phản ứng của Jax cho `Redhead`. Trong lớp Teacher, giữ vị trí đã đổi giữa hai bạn và bộ sách mới. Nếu cảnh đã gọi `recast()` hoặc đã đổi chỗ, giữ nguyên để tránh hoán đổi ngược.
+- Default protagonist: red-haired Jax, technical actor ID `Redhead`. He replaces the **older son** of the muscular father who was previously embodied by a black-haired, black-shirt actor. When the story says Jax, the lead, or Jax's first-person narration, map that lead role to Redhead.
+- Keep the approved red hair, skin tone, face, block proportions, native rig, and 3D cartoon style. Default outfit: detailed red-and-black patterned jacket, black inner shirt, star necklace and jeans. Use the approved [character reference](JAX_FAMILY_REDHEAD.jpg); no arbitrary changes.
+- The younger brother is a **separate child**, also black-haired and black-shirted in older source material. Do not identify him by hair/shirt alone or automatically map him to the older brother's former actor ID. Review the entire source story and source cast/rig to assign a stable distinct ID, role, relationship, actions and screen position. Do not conflate the two children or the muscular father.
+- The old technical `Lead` in Teacher remains a supporting character with original ID and rig. When adapting scenes, transfer the main plot actions, POV and reactions to Redhead; do not transfer unrelated roles or another character's dialogue. In Teacher, preserve the already-swapped desk positions and the new book set. If `recast()` or the swap is already present, do not perform it again.
 
-Đối chiếu [video Teacher đã chốt](family-audio/Teacher50-JaxFamily.mp4) ở giây 4 và 12. Ảnh dưới đây là khung hình giây 12.
+Reference: [Teacher50 Jax Family](family-audio/Teacher50-JaxFamily.mp4) at 4s and 12s. The approved frame is included below.
 
-![Jax tóc đỏ mặc áo đỏ đen, đeo dây chuyền ngôi sao](JAX_FAMILY_REDHEAD.jpg)
+![Redhead Jax, red-black jacket and star necklace](JAX_FAMILY_REDHEAD.jpg)
+
+## Language and audio
+
+All audience-facing deliverables are in **English**: script, narration, dialogue, captions, and subtitles. Vietnamese is reserved for conversation with the project owner.
+
+**Do not synthesize music or sound effects with code.** No procedural Foley, oscillators/noise-generated effects, synthetic laugh or code-composed score in new productions. Use actual user-supplied audio where authorized, properly licensed recordings, or recorded Foley. Audio editing, trimming, mixing, separation and encoding do not constitute generation. Use an approved voice tool or recorded voice for spoken English; do not invent a clone of the source speaker. Keep source BGM/SFX only if actually supplied, cleared, suitable and separable; never claim clean stems when they are mixed. Do not fetch or reconstruct protected music. The retired procedural audio bank is forbidden for new episodes. Historical output is not a current asset recommendation.
