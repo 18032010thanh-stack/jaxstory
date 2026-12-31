@@ -22,6 +22,10 @@ echo "Native base built; applying scoped motion correction UTC $(date -u +%T)"
 if [ "$DAD_START" -le 1481 ] && [ "$DAD_END" -ge 1434 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/pond_patch.py" > pond.log 2>&1 || { tail -12 pond.log;exit 1; }
 fi
+# The grounded park foliage spans the boundary of two original cuts. Everything else is the prior immutable scene.
+if [ "$DAD_START" -le 607 ] && [ "$DAD_END" -ge 480 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/hedge_catch_patch.py" > hedge.log 2>&1 || { tail -12 hedge.log;exit 1; }
+fi
 # Only touch scoped beats. All reference and cast inputs stay transient; only numerical recipes are versioned.
 if [ "$DAD_START" -le 1717 ] && [ "$DAD_END" -ge 1624 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/banana_bite_patch.py" > fruit.log 2>&1 || { tail -12 fruit.log;exit 1; }
