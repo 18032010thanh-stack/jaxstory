@@ -11,8 +11,20 @@ if [[ "$1" == blender ]]; then
   cd /tmp
   url=https://download.blender.org/release/Blender4.3
   file=blender-4.3.2-linux-x64.tar.xz
-  curl --connect-timeout 20 --max-time 140 -fLsS --retry 4 --retry-all-errors --retry-delay 4 "$url/$file" -o "$file"
-  curl --connect-timeout 20 --max-time 140 -fLsS --retry 4 --retry-all-errors --retry-delay 4 "$url/blender-4.3.2.sha256" | grep "$file$" | sha256sum -c -
+  # Blender's public release mirrors distribute the identical, checksummed archive.
+  fetch_blender(){
+    local target="$1" base
+    for base in "$url" https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3 https://mirrors.dotsrc.org/blender/release/Blender4.3; do
+      if curl --connect-timeout 20 --max-time 150 -fLsS "$base/$target" -o "$target.part"; then
+        mv "$target.part" "$target"
+        return
+      fi
+    done
+    return 1
+  }
+  fetch_blender blender-4.3.2.sha256
+  fetch_blender "$file"
+  grep "$file$" blender-4.3.2.sha256 | sha256sum -c -
   tar xf "$file"
   echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
 fi
