@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "283a9ec09f810c4f858046b92c4d12ed8b7e5fa9",
+  "run_id": 53010564574,
+  "run_attempt": 1,
+  "job_id": 164139063401,
+  "native_sha256": "34329be45b9dfbffd4878888ba9da44e645e1dd0b8accc8de96cbd37a48f38d2",
+  "snapshot_sha256": "2542dc07f96e0d13e7ba0562f0c9a7e12b62f1a83648f4e9ebd01afe941a537f",
+  "donor_snapshot_sha256": "3bc1dda557d2cf3caad32e412b58e1c7db5300dec41c2ce72e056253e6e3c2d3",
+  "contract_sha256": "ee8926c1eafddf175a7be64e66c520d88d3111633b35d8d45b1ea40a876d3717",
+  "authorized_output_ordinals": [
+    13,
+    125
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Actual same-provider current 150-frame official numeric evidence from verified exact full-parity collector, 48 same independent neutral protected fields and contract match; independent QA, producer and Root reviewed all 27 pairs/1886 occurrences with actual visibility (six intended visible contact/assembly families, 21 wholly hidden), ground support, complete source head/hero geometry and source fridge/empty-shelf context. Only two bounded real GitHub images [13,125] authorized, no image/art/motion/scene-lock/final decision.",
+  "evidence_commit": "84159af954566b525d2eda72dfce69c8191d6357",
+  "evidence_files": {
+    "physical.json": "ac833cba74378d8e523680f63fa80b2fa41400cb493875d8983f453c49156551",
+    "physical-evidence.json": "1857b9b6ee4bec1351548529766ea97bce5d3552205ab25d309138b92e04ec9d"
+  }
+}
