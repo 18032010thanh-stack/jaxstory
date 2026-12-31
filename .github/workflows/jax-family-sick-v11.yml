@@ -35,6 +35,9 @@ jobs:
             production-v1-system/
             assets/cast/dad/acc_63690008.png
             assets/cast/jax/acc_14603381296.png
+            assets/cast/jax/avatar.json
+            scripts/stage.py
+            production-assets/source/teacher/replay/teacher/frozen_shared/shared_cast.py
             handoff/face/
             lab/Dad-Tank-V2.blend
             astra/pa10/fabric.py
@@ -64,6 +67,9 @@ jobs:
           test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
           test -r /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf
           test -f family-production/shared/cast-suite/redhead/prepare_redhead.py
+          test -f canonical/assets/cast/jax/avatar.json
+          test -f canonical/scripts/stage.py
+          test -f canonical/production-assets/source/teacher/replay/teacher/frozen_shared/shared_cast.py
       - name: Reconstruct authorized native and sample all 134 actual poses (no render)
         shell: bash
         run: |
@@ -135,6 +141,8 @@ jobs:
         run: |
           if test -d "$RUNNER_TEMP/sick-s05"; then
             python family-production/runner/public_v11_sick_runner.py failure "$RUNNER_TEMP/sick-s05" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output"
+          elif test -d "$RUNNER_TEMP/jax-cast"; then
+            python family-production/runner/public_v11_sick_runner.py failure "$RUNNER_TEMP/jax-cast" family-production/runner/recipient-public.pem "$RUNNER_TEMP/jax-output"
           fi
       - name: Restricted encrypted failure receipt
         if: failure()
