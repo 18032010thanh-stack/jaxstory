@@ -1,0 +1,41 @@
+﻿scene,frame,event,asset_id,gain_dB,pan,onset_sample
+hook,2,Thầy bị mời,soft_low_pulse_v01,-8,0,3200
+class,100,Giơ tay,Teacher_V2_cloth_movement_custom,-11,0.2,160000
+live,178,Lộ mic áo,soft_low_pulse_v02,-9,0,284800
+class,302,Quay nhìn,short_whip_v01,-10,-0.28,483200
+class,310,Cả lớp chuyển động,cloth_fold_v02,-12,0.35,496000
+class,350,Phản ứng tóc đỏ,Teacher_V2_reaction_punctuation_custom,-11,0,560000
+call,420,Chuyển về điện thoại,pa_crackle_v02,-15,0.12,672000
+call,562,Nhấn câu Ai mà biết,rubber_cartoon_v02,-14,0,899200
+test,608,Giở đề,Teacher_V2_paper_flutter_custom,-7,-0.18,972800
+test,643,Giấy hạ xuống,Teacher_V2_paper_contact_custom,-9,-0.3,1028800
+test,747,Lộ yêu cầu xác minh,soft_low_pulse_v01,-9,0,1195200
+test,795,Ngẩng mặt,short_whip_v03,-12,0.12,1272000
+test,896,Trượt tờ đề,paper_swipe,-11,0.26,1433600
+test,907,Cắt sang bạn cùng lớp,comedy_dry_pop,-11,0.14,1451200
+mic,995,Nhận ra đèn đỏ,Teacher_V2_reaction_punctuation_custom,-7,0,1592000
+mic,1012,Thầy tái mặt,soft_low_pulse_v02,-8,0,1619200
+answer,1150,Giơ tay,cloth_fold_v01,-12,-0.14,1840000
+answer,1181,Cả lớp đồng thanh,short_whip_v02,-12,0.14,1889600
+father,1237,Bước trái,tile_v01,-10,-0.4,1979200
+father,1256,Bước phải,tile_v02,-11,-0.26,2009600
+father,1274,Đưa sổ,paper_flip_v02,-10,-0.16,2038400
+mother,1384,Mời má con,comedy_dry_pop,-10,-0.13,2214400
+end,1482,Loa phát câu cuối,Teacher_V2_pa_crackle_custom,-11,0,2371200
+score,0,Opening to beat 48,Teacher_V1_138,0,0,0
+score,626,Return to beat 24 through finale,Teacher_V1_138,0,0,1001739
+music_bus,0,Music level,Teacher_V1_138,-2,0,0
+duck,30,until 1.48s,Teacher_V1_138,-8.18,0,48000
+duck,96,until 4.23s,Teacher_V1_138,-8.18,0,154080
+duck,160,until 5.58s,Teacher_V1_138,-8.18,0,255360
+duck,176,until 6.52s,Teacher_V1_138,-8.18,0,280800
+duck,211,until 8.55s,Teacher_V1_138,-8.18,0,337920
+duck,387,until 13.96s,Teacher_V1_138,-8.18,0,619680
+duck,563,until 19.74s,Teacher_V1_138,-8.18,0,901440
+duck,743,until 26s,Teacher_V1_138,-8.18,0,1189440
+duck,898,until 31.98s,Teacher_V1_138,-8.18,0,1437600
+duck,1142,until 38.81s,Teacher_V1_138,-8.18,0,1826880
+duck,989,until 34.52s,Teacher_V1_138,-8.18,0,1583040
+duck,1294,until 44.5s,Teacher_V1_138,-8.18,0,2069760
+duck,1381,until 47.33s,Teacher_V1_138,-8.18,0,2209920
+duck,1456,until 49.45s,Teacher_V1_138,-8.18,0,2330400
