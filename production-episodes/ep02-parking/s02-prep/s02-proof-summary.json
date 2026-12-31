@@ -1,0 +1,54 @@
+{
+  "scope": "S02_ONLY_PREP_NATIVE_NOT_RENDERED_OR_APPROVED",
+  "replace_live_s01": false,
+  "base_branch_commit": "b7d8353b38c351164b504f5a5e90301178d7e022",
+  "s02_output_1based_range": [
+    148,
+    295
+  ],
+  "source_clock_mapping": "source_ordinal=2*output_ordinal",
+  "current_audit_candidate_sha256": "79a9ae48bb8d55fa525823d62711e180ecc92bb42b950e35117bc047a8c6d97f",
+  "native_physical_sweep_sha256": "1f2fb67f8d390bdd5057274cd0a62bdfee947780542d2b6bf3c942b00dcdca28",
+  "actual_frames_evaluated": 148,
+  "original_prep_candidate_pairs": 70,
+  "remaining_candidate_pairs": [
+    {
+      "groups": [
+        "dad",
+        "arch"
+      ],
+      "names": [
+        "Left Leg | sculpt",
+        "Store walk"
+      ],
+      "first": 150,
+      "last": 287,
+      "frames": 93,
+      "count_max": 4
+    },
+    {
+      "groups": [
+        "dad",
+        "arch"
+      ],
+      "names": [
+        "Right Leg | sculpt",
+        "Store walk"
+      ],
+      "first": 160,
+      "last": 295,
+      "frames": 17,
+      "count_max": 4
+    }
+  ],
+  "cut_test_sha256": "9464fd1106e4fa7dbfa9fbebdb440aa6e4d85b67fac29813712fb633caa89760",
+  "source_story_first_blender_frame_after_cut": 148,
+  "observed_center_step_max_world_units": 0.07424760123232937,
+  "unknowns": [
+    "actual current image composition",
+    "actual applied source-vs-render",
+    "independent A5 and Root review",
+    "actual GitHub provider proof",
+    "no S01 lock inheritance"
+  ]
+}
