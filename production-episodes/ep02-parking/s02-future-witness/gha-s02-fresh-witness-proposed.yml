@@ -1,0 +1,150 @@
+# INERT. No active path, no job until Root explicitly installs entire exact SHA.
+name: Jax Family EP02 S02 native then bounded camera/contact witnesses
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep02-s02-camera-contact
+  cancel-in-progress: true
+jobs:
+  ep02-s02-witness:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 43
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-episodes/ep02-parking
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Install known successful Blender runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 -o blender.sha256
+          curl --fail --location --retry 3 "https://download.blender.org/release/Blender4.3/$file" -o "$file"
+          grep "$file$" blender.sha256 | sha256sum -c -
+          tar xf "$file"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Reopen corrected actual S02 native, exact five cameras, source seats and neutral cast (no pixels)
+        run: |
+          set -euo pipefail
+          umask 077
+          ep=production-episodes/ep02-parking/s02-future-witness
+          /usr/bin/python3 "$ep/s02_fresh_provider.py" "$RUNNER_TEMP/ep02-s02-witness"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-s02-v11-current-camera-contact-full148-numeric-only
+          path: ${{ runner.temp }}/ep02-s02-witness/public-safe/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact independent fresh Root/A5 approval of bounded witnesses only, then official init
+        run: |
+          set -euo pipefail
+          umask 077
+          ep=production-episodes/ep02-parking/s02-future-witness
+          trial="$RUNNER_TEMP/ep02-s02-witness"
+          job="$trial/target"
+          proof="$trial/provider"
+          /usr/bin/python3 - "$trial/public-safe/donor-provenance.json" <<'PYCHECK'
+          import json,sys
+          from pathlib import Path
+          d=json.loads(Path(sys.argv[1]).read_text())
+          assert d['status']=='EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING',d['mismatched_fields']
+          PYCHECK
+          /usr/bin/python3 "$ep/s02_provider_gate.py" await-review "$job" "$proof" --timeout 840
+          /usr/bin/python3 production-v1-system/v1.py init "$job"
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep02-s02-v11-camera-contact
+          mkdir -p "$proof/outbound-only"
+          cert="$proof/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem' -o "$cert"
+          echo "4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a  $cert" | sha256sum -c -
+          tar -C "$proof" -cf "$trial/private-exact-native.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$trial/private-exact-native.tar" -outform DER -out "$proof/outbound-only/checkpoint.tar.cms" "$cert"
+          rm -f "$trial/private-exact-native.tar"
+          sha256sum "$proof/outbound-only/checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        id: backup
+        with:
+          name: ep02-s02-v11-camera-contact-exact-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-s02-witness/provider/outbound-only/checkpoint.tar.cms
+            ${{ runner.temp }}/ep02-s02-witness/provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - name: Read back the exact uploaded checkpoint from GitHub with bounded propagation retries
+        env:
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          a="$CHECKPOINT_ARTIFACT_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
+          d="$RUNNER_TEMP/ep02-s02-retrieved-ciphertext"
+          mkdir -p "$d"
+          # The upload action can return an ID before the read path has indexed it.
+          # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 - "$d" "$a" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
+          assert p['id']==int(sys.argv[2]) and not p['expired']
+          assert p['name']=='ep02-s02-v11-camera-contact-exact-checkpoint-ciphertext-only'
+          assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert p['digest']=='sha256:'+digest
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as out, a.open(n) as inner:
+                      import shutil
+                      shutil.copyfileobj(inner,out)
+          print('Exact GitHub artifact archive readback matched live provider digest:', digest)
+          PY
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
+      - name: Official GitHub render of seven exact source-locked S02 witnesses, no video encode
+        run: |
+          set -euo pipefail
+          trial="$RUNNER_TEMP/ep02-s02-witness"
+          ep=production-episodes/ep02-parking/s02-future-witness
+          job="$trial/target"
+          proof="$trial/provider"
+          restored="$RUNNER_TEMP/ep02-s02-retrieved-ciphertext"
+          test "$(sha256sum "$restored/checkpoint.tar.cms" | cut -d' ' -f1)" = "$(cat "$proof/outbound-only/checkpoint.sha256")"
+          cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
+          /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 147:147 --only 163:163 --only 196:196 --only 239:239 --only 265:265 --only 271:271 --only 294:294
+          /usr/bin/python3 "$ep/s02_provider_gate.py" bind "$job" "$proof"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json"
+          /usr/bin/python3 "$ep/stage_actual_raw_before_any_movie.py" "$job" "$proof" "$trial/safe-witness"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-s02-v11-seven-actual-camera-contact-raw-witnesses
+          path: ${{ runner.temp }}/ep02-s02-witness/safe-witness/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
