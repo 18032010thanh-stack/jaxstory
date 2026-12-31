@@ -8,6 +8,8 @@
 - Use full-source cast/role mapping before wardrobe or camera changes. Preserve identity, skin, hair, rig and Misc unless a deliberate approved change is recorded. Use stylized 3D cartoon Roblox, not realism. When applying the updated system, stage V1.1 locks cast/outfit, cinematic camera, performance and timing; V1.2 is art/prop/lighting/material only and rechecks actual interactions. See the versioned [production-system branch](https://github.com/18032010thanh-stack/jaxstory/tree/studio/v1-production-system-20261231/production-v1-system). Existing episode approvals and narrower owner-directed image tests remain distinct; don't re-render or rewrite old episodes unnecessarily.
 
 
+- **Production rendering is GitHub Actions only.** Use multiple independent authorized free runners in parallel when helpful and genuinely available; divide jobs or verified non-overlapping frame ranges, pin source/native/tool/settings, collect exact receipts and reject missing or duplicate frames. Do not use the Dot cloud computer for production rendering or pretend a cloud render is a GitHub run. If runner capacity, permission, source details, or another material decision is missing, ask the owner rather than guessing. Do not pay for capacity or bypass limits. The coordinator assigns distinct work to available subagents, avoids idle duplication and gathers useful improvements without interrupting active runners.
+
 ---
 
 # JAX Storytime
