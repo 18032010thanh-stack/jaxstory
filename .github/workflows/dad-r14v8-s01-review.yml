@@ -1,0 +1,128 @@
+name: Dad R14V8 S01 source matched first 236 native review
+on:
+  push:
+    branches: ['jax/dad-strength-20261231']
+    paths: ['episodes/dad-strength-20261231/r14/S01-V8-review-gate.json']
+permissions:
+  contents: read
+jobs:
+  native-motion:
+    if: github.event.repository.full_name == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        # Only documented original source camera cuts. No interpolation or duplicate scene render.
+        include:
+          - {first: 0, last: 49}
+          - {first: 50, last: 105}
+          - {first: 106, last: 167}
+          - {first: 168, last: 235}
+    steps:
+      - name: Preflight encoder before any image work
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sparse-checkout: episodes/dad-strength-20261231
+          persist-credentials: false
+          path: donor-code
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: episodes/dad-strength-20261231/r14
+          persist-credentials: false
+          path: episode-art
+      - name: Compile permitted original native inputs and apply isolated art/pose recipe
+        env:
+          DAD_VER: V1
+          DAD_START: '0'
+          DAD_END: '296'
+          DAD_PERCENT: '20'
+          DAD_SAMPLES: '2'
+          DAD_DENOISE: '1'
+          DAD_LOSSLESS: '0'
+        run: |
+          set -euo pipefail
+          test "$(git -C donor-code rev-parse HEAD)" = cafc7ec04d7b61be3b37a60b1780324dca56967f
+          sha=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ready=0
+          for mirror in https://download.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender https://mirrors.ocf.berkeley.edu/blender; do
+            if curl -fsSL --retry 1 --connect-timeout 15 --max-time 240 "$mirror/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$RUNNER_TEMP/art-blender.xz" && echo "$sha  $RUNNER_TEMP/art-blender.xz" | sha256sum -c - ; then ready=1; break; fi
+          done
+          test "$ready" = 1
+          tar -xf "$RUNNER_TEMP/art-blender.xz" -C "$RUNNER_TEMP"
+          python3 - <<'PY'
+          from pathlib import Path
+          d=Path('donor-code/episodes/dad-strength-20261231');original=(d/'run.sh').read_text();l=original.splitlines(True);hits=[i for i,line in enumerate(l) if line.startswith('"$B" --disable-autoexec -b ') and '"$SRC/render.py" 2>&1 | tee picture.log' in line];assert len(hits)==1
+          (d/'materialize-native-only.sh').write_text(''.join(l[:hits[0]])+'\necho Complete pinned original native input only\n')
+          PY
+          bash donor-code/episodes/dad-strength-20261231/materialize-native-only.sh
+          export DAD_ART_ROOT="$RUNNER_TEMP/isolated-r14"; mkdir -p "$DAD_ART_ROOT/native" "$DAD_ART_ROOT/qa" "$DAD_ART_ROOT/out"
+          export DAD_ART_CUTS="$GITHUB_WORKSPACE/donor-code/episodes/dad-strength-20261231/cuts.json"
+          AR="$GITHUB_WORKSPACE/episode-art/episodes/dad-strength-20261231/r14"
+          B="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          cp "$RUNNER_TEMP/dad-project/dad_strength/out/DAD_STRENGTH_V1.blend" "$DAD_ART_ROOT/native/V1.blend"
+          for pair in "V1:r14_art_base:ART_R14" "V1_ART_R14:r14b_lean_block:ART_R14B" "V1_ART_R14B:r14c_source_profile:ART_R14C" "V1_ART_R14C:r14d_contact_surface:ART_R14D" "V1_ART_R14D:r14e_exact_grip:ART_R14E" "V1_ART_R14E:r14f_s01_source_shots:ART_R14F" "V1_ART_R14F:r14g_outdoor_source:ART_R14G" "V1_ART_R14G:r14h_fix_raycast_shoulders:ART_R14H" "V1_ART_R14H:r14i_world_obstacle:ART_R14I" "V1_ART_R14I:r14j_multilandmark:ART_R14J" "V1_ART_R14J:r14k_source_props:ART_R14K" "V1_ART_R14K:r14l_multi_focal_camera:ART_R14L" "V1_ART_R14L:r14m_source_action:ART_R14M" "V1_ART_R14M:r14n_s01_camera_only:ART_R14N" "V1_ART_R14N:r14o_source_two_hands_zoom:ART_R14O" "V1_ART_R14O:r14p_correct_hinge_gesture:ART_R14P" "V1_ART_R14P:r14q_outdoor_source_staging:ART_R14Q" "V1_ART_R14Q:r14q4_native_waist_and_family_profile:ART_R14Q4" "V1_ART_R14Q4:r14q5_isolated_color_waist:ART_R14Q5" "V1_ART_R14Q5:r14s0_clock_merge:ART_R14S0" "V1_ART_R14S0:r14s1_grip_merge:ART_R14S1" "V1_ART_R14S1:r14s2_handle_merge:ART_R14S2" "V1_ART_R14S2:r14s_finalize:ART_R14S" "V1_ART_R14S:r14s_e_accepted_local_lighting:ART_R14S_E" "V1_ART_R14S_E:r14u_source_black_wardrobe:ART_R14U_BLACK" "V1_ART_R14U_BLACK:r14v_s01_source_actions:ART_R14V_S01" "V1_ART_R14V_S01:r14v2_s01_source_art_pose:ART_R14V2_S01" "V1_ART_R14V2_S01:r14v3_s01_final_internal:ART_R14V3_S01" "V1_ART_R14V3_S01:r14v4_s01_source_sign:ART_R14V4_S01" "V1_ART_R14V4_S01:r14v5_s01_fall_clearance:ART_R14V5_S01" "V1_ART_R14V5_S01:r14v6_s01_grouped:ART_R14V6_S01" "V1_ART_R14V6_S01:r14v8_s01_joint_camera:ART_R14V8_S01"; do
+            IFS=: read -r src prog next <<< "$pair"
+            "$B" --disable-autoexec -b "$DAD_ART_ROOT/native/$src.blend" -t 3 --python-exit-code 1 -P "$AR/$prog.py" > "$RUNNER_TEMP/$prog.log" 2>&1 || { tail -16 "$RUNNER_TEMP/$prog.log"; exit 1; }
+            test -s "$DAD_ART_ROOT/native/V1_$next.blend"
+          done
+          echo "Exact S01 art recipe finished. Private/native files never uploaded."
+          test "$(find "$DAD_ART_ROOT/native" -name V1_ART_R14V8_S01.blend |wc -l)" = 1
+      - name: Render each actual picture in one complete original camera view
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          DAD_R14_DENOISE: '1'
+          DAD_R14_SAMPLES: '3'
+          DAD_R14_PERCENT: '20'
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/isolated-r14"
+          B="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          export DAD_R14_OUTPUT="$ROOT/out/scene"; export DAD_R14_FRAMES="$(seq -s , "$FIRST" "$LAST")"
+          "$B" --disable-autoexec -b "$ROOT/native/V1_ART_R14V8_S01.blend" -t 3 --python-exit-code 1 -P episode-art/episodes/dad-strength-20261231/r14/render_art_r14.py > "$RUNNER_TEMP/r14-actual.log" 2>&1 || { tail -15 "$RUNNER_TEMP/r14-actual.log"; exit 1; }
+          grep '^ART-FRAME' "$RUNNER_TEMP/r14-actual.log" | tail -2
+          count=$((LAST-FIRST+1))
+          test "$(find "$DAD_R14_OUTPUT" -name '*.png' |wc -l)" = "$count"
+      - name: Persist generated native RGBs before any encoding operation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-R14V8-V1-S01-${{ matrix.first }}-${{ matrix.last }}-physical-native-frames
+          path: |
+            ${{ runner.temp }}/isolated-r14/out/scene/*.png
+            ${{ runner.temp }}/isolated-r14/out/scene/render.jsonl
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Encode verified native frames and preserve exact render receipts
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/isolated-r14"
+          DAD_R14_OUTPUT="$ROOT/out/scene"; count=$((LAST-FIRST+1)); mkdir -p "$RUNNER_TEMP/r14-public-proof"
+          ffmpeg -hide_banner -loglevel error -y -framerate 60 -start_number "$FIRST" -i "$DAD_R14_OUTPUT/%05d.png" -frames:v "$count" -c:v libx264 -threads 3 -preset fast -crf 16 -pix_fmt yuv420p -an -movflags +faststart "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4")" = "$count"
+          cp "$DAD_R14_OUTPUT/render.jsonl" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14V_S01_source_physical_contact.json" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14V2_S01_source_contact.json" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14V3_S01_help_grip.json" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14V6_S01_source_contacts.json" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14V8_S01_weak_arm_attachment.json" "$RUNNER_TEMP/r14-public-proof/"
+          cp "$ROOT/qa/R14U_black_textile_material_receipt.json" "$RUNNER_TEMP/r14-public-proof/"
+          sha256sum "$RUNNER_TEMP/r14-public-proof/S01-${FIRST}-${LAST}.mp4" | cut -d' ' -f1 > "$RUNNER_TEMP/r14-public-proof/picture-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dad-R14V8-V1-S01-${{ matrix.first }}-${{ matrix.last }}-art-motion
+          path: ${{ runner.temp }}/r14-public-proof/
+          if-no-files-found: error
+          retention-days: 4
+          compression-level: 0

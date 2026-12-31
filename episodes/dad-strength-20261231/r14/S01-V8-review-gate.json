@@ -1,0 +1,31 @@
+{
+  "revision": "R14V8",
+  "scope": "V1 S01 only, generated picture review",
+  "ranges": [
+    [
+      0,
+      49
+    ],
+    [
+      50,
+      105
+    ],
+    [
+      106,
+      167
+    ],
+    [
+      168,
+      235
+    ]
+  ],
+  "frozen_outro": [
+    236,
+    296
+  ],
+  "clock_fps": 60,
+  "private_source_and_audio": false,
+  "review_only": true,
+  "renderer": "Cycles CPU 4.3.2, 216x384 native,3spp OIDN",
+  "previous": "26deaf2197025db0e46277cb0ce7b82e8a5419e1"
+}
