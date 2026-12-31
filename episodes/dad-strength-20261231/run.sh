@@ -22,6 +22,13 @@ echo "Native base built; applying scoped motion correction UTC $(date -u +%T)"
 if [ "$DAD_START" -le 1481 ] && [ "$DAD_END" -ge 1434 ]; then
   "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/pond_patch.py" > pond.log 2>&1 || { tail -12 pond.log;exit 1; }
 fi
+# Only touch scoped beats. All reference and cast inputs stay transient; only numerical recipes are versioned.
+if [ "$DAD_START" -le 1717 ] && [ "$DAD_END" -ge 1624 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/banana_bite_patch.py" > fruit.log 2>&1 || { tail -12 fruit.log;exit 1; }
+fi
+if [ "$DAD_START" -le 2809 ] && [ "$DAD_END" -ge 2654 ]; then
+  "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/end_shadow_patch.py" > sun.log 2>&1 || { tail -12 sun.log;exit 1; }
+fi
 "$B" --disable-autoexec -b "out/DAD_STRENGTH_${DAD_VER}.blend" -t 4 --python-exit-code 1 -P "$SRC/clean.py" > clean.log 2>&1 || { tail -12 clean.log;exit 1; }
 "$PY" -c "import json,os;assert not json.load(open('qa/'+os.environ['DAD_VER']+'-reopen.json'))['images_error']"
 export DAD_START DAD_END DAD_SAMPLES DAD_PERCENT DAD_TASK=picture
