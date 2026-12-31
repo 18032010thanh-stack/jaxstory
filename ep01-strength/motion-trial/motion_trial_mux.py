@@ -1,0 +1,83 @@
+"""Verify committed whole-shot GitHub frames, then optionally encode a muted QA candidate."""
+import hashlib,json,os,re,subprocess,sys
+from pathlib import Path
+from PIL import Image
+from motion_equivalence import GOOD_SCOPE,ACCEPTED,check_runtime
+VALID=set(range(GOOD_SCOPE[0],GOOD_SCOPE[1]+1))
+CHUNK=re.compile(r'(\d{8})-(\d{8})-[0-9a-f]{12}')
+PNG=re.compile(r'render_(\d{8})\.png')
+def need(x,w):
+ if not x:raise ValueError(w)
+def sha(p):
+ need(p.is_file() and not p.is_symlink(),'missing/unsafe '+p.name)
+ return hashlib.sha256(p.read_bytes()).hexdigest()
+def data(p):
+ sha(p);return json.loads(p.read_text())
+def verified(job,proof):
+ approved=data(proof/'root-approval.json');binding=data(job/'runner-binding.json');rec=data(job/'runner-receipt.json')
+ plan=data(proof/'plan.json');rproof=data(proof/'runner-proof.json');provider=data(proof/'job-provider-readback.json')
+ need(approved['decision']=='PASS_NATIVE_FOR_V11_WHOLE_MUTED_MOTION_TRIAL' and approved['authorized_output_range']==GOOD_SCOPE,'need approved fresh full scene, not current still proof')
+ need(plan['core']==[GOOD_SCOPE] and set(plan['shards'])=={'shard-01'} and plan['shards']['shard-01']=={'anchor':0,'core':[GOOD_SCOPE]},'invalid whole scene plan')
+ need(binding['core']==[GOOD_SCOPE] and binding['shard']=='shard-01' and binding['fixture_test_only'] is False and binding['anchor']==0 and rec['binding']==binding and rec['status']=='runner_output_pending_external_provider_verification','no whole scene actual aggregate receipt')
+ need(binding['job_sha256']==plan['job_sha256']==sha(job/'job.json'),'wrong locked job')
+ need(binding['plan_sha256']==rproof['plan_sha256']==sha(proof/'plan.json') and binding['proof_sha256']==sha(proof/'runner-proof.json'),'mismatched exact plan/shard')
+ need(binding['job_evidence_sha256']==rproof['job_evidence']['sha256']==sha(proof/'job-provider-readback.json'),'wrong live job proof')
+ for k in ('repository','workflow_commit','run_id','run_attempt','job_id'):
+  need(rproof[k]==binding['run'][k]==approved[k],'wrong actual fresh GitHub authorization field '+k)
+ need(provider['id']==approved['job_id'] and provider['run_id']==approved['run_id'] and provider['head_sha']==approved['workflow_commit'],'other GitHub provider job')
+ need(set(map(int,rec['frames']))==VALID,'missing or duplicated whole motion frames in sealed worker')
+ files={};results={}
+ for d in (job/'chunks').iterdir():
+  match=CHUNK.fullmatch(d.name)
+  need(match and d.is_dir() and not d.is_symlink(),'unexpected chunks directory')
+  a,b=map(int,match.groups());r=data(d/'receipt.json')
+  have=set(range(a,b+1))
+  need(r['first']==a and r['last']==b and set(map(int,r['frames']))==have and have<=VALID and not have&files.keys(),'bad current chunk coverage')
+  chunk=set()
+  for p in d.glob('render_*.png'):
+   q=PNG.fullmatch(p.name)
+   need(q and int(q.group(1)) in have,'foreign scope raster')
+   n=int(q.group(1));frame=r['frames'][str(n)];seal=rec['frames'][str(n)]
+   need(n not in chunk and frame['file']==p.name and p.stat().st_size==frame['bytes'],'new raster bytes or duplicate')
+   raw=sha(p)
+   need(raw==frame['file_sha256']==seal['file_sha256'],'raster changed from official receipt')
+   with Image.open(p) as im:
+    need(im.format=='PNG' and im.size==(1080,1920) and im.mode=='RGB','invalid 1080×1920 RGB witness')
+    im.load();rgb=hashlib.sha256(im.tobytes()).hexdigest()
+   need(rgb==frame['decoded_rgb_sha256']==seal['rgb_sha256'],'decoded RGB mismatch')
+   files[n]=p;results[n]={'file_sha256':raw,'decoded_rgb_sha256':rgb,'bytes':frame['bytes']}
+   chunk.add(n)
+  need(chunk==have,'chunk partial')
+ need(set(files)==VALID,'whole coherent scope contains a missing image')
+ return files,results,approved
+
+def mux(job,p,out):
+ check_runtime(job)
+ files,rows,approval=verified(job,p)
+ lock=data(job/'r13-whole-motion-witness-lock.json')
+ current={str(i):rows[i]['decoded_rgb_sha256'] for i in ACCEPTED}
+ expected=lock['approved_true_github_rgb_only']
+ comparisons={i:{'approved_rgb_sha256':expected[i],'actual_trial_rgb_sha256':h,'equals_approved':h==expected[i]} for i,h in current.items()}
+ need(not out.exists(),'do not overwrite trial artifact directory')
+ out.mkdir()
+ sequence=out/'.exact-raw-source-symlinks';sequence.mkdir()
+ try:
+  for n,y in files.items():(sequence/f'frame_{n:08d}.png').symlink_to(y.resolve())
+  path=out/'EP01_S01_R13_V1.1_MUTED_MOTION_QA_CANDIDATE.mp4'
+  subprocess.run(['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-n','-framerate','30','-start_number','0','-i',str(sequence/'frame_%08d.png'),
+                  '-frames:v','150','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],check=True)
+  c=subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-show_format','-of','json',str(path)],text=True)
+  probe=json.loads(c);tracks=probe['streams']
+  need(len(tracks)==1 and tracks[0]['codec_type']=='video' and tracks[0]['width']==1080 and tracks[0]['height']==1920 and tracks[0]['avg_frame_rate']=='30/1' and int(tracks[0]['nb_read_frames'])==150 and abs(float(probe['format']['duration'])-5.)<.0001,'wrong 5s/150f mute QA MP4')
+  subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(path),'-f','null','-'],check=True)
+  result={'schema':1,'status':'MUTED_MOTION_QA_TRIAL_NOT_LOCKED_NOT_FINAL','source_sha256':lock['source_sha256'],'scope':GOOD_SCOPE,'size':[1080,1920],'fps':'30/1','duration_seconds':5.,
+    'audio_tracks':0,'actual_basis_sha256':sha(job/'job.json'),'provider':{k:approval[k] for k in ('repository','workflow_commit','run_id','run_attempt','job_id')},
+    'sealed_frames':rows,'accepted_stills_rgb_crosscheck':comparisons,'mp4_name':path.name,'mp4_sha256':sha(path),'independent_whole_muted_dynamics_review_required':True}
+  (out/'whole-motion-candidate.json').write_text(json.dumps(result,indent=2)+'\n')
+ finally:
+  for x in sequence.iterdir():x.unlink()
+  sequence.rmdir()
+
+if __name__=='__main__':
+ need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('RUNNER_ENVIRONMENT')=='github-hosted' and os.getenv('GITHUB_REPOSITORY')=='18032010thanh-stack/jaxstory','GitHub-only QA trial')
+ job,proof,out=map(Path,sys.argv[1:]);mux(job,proof,out)

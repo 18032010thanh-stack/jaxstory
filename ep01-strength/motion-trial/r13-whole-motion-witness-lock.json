@@ -1,0 +1,65 @@
+{
+  "accepted_actual_render_runtime": {
+    "blender_binary": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "cinematic_guard": "7b141c6e442b221f9e22ef99976dbddfdf4b3415d045aef432a62e38f38d0a6a",
+    "family_policy": "9ef82bb9f91d67c2d6b9434489b07547509471c5077c0e4ba7aef3aa05c26fc6",
+    "pillow_version": "10.2.0",
+    "pinned_receipt_helper": "933e741f5feb10d61487e78a9c530dfed336b6b1527895ab5807c6102145d4b7",
+    "python_tool": "684db5545c178356e17bc5ff816e7f5204aca3a7f57744adf71defadd19c0abb",
+    "runner_policy": "dcac1723cbead2d6fd6850d98926cd8d18903ba76220546bb5f1c90497be877b",
+    "style_collector": "d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a",
+    "style_guard": "2964e2740d2b20083682199d5ad0d06ff1fbddfd355430a02e732d2a0d51fe9b",
+    "worker": "3a3699fede580e09723d8678e2655eff0a29d87a6eeaedf7f38f33c57d98da4b"
+  },
+  "accepted_witness_ordinals": [
+    13,
+    63,
+    90,
+    107
+  ],
+  "approved_normalized_json": {
+    "actual-candidate-visibility.json": "4e96c2eb545694e3a0e16ed052f2d9954eb2258b1cee4ef5ade18486b76526ff",
+    "actual-face-and-prop-bounds.json": "2bb1c402f94c5d2f1385c1bfb010aa4cf0f52d496c363ee9ea4439c896184760",
+    "ceiling-source-cues.json": "128de7b7f26f9cf28fb39a9983b0db74b7e7bfd196a1c5147627354050e97d38",
+    "cinematic.json": "10bae254a5389ca17f09c8011930ea683d57097d87ab27ddb793a8c0664f3051",
+    "contract.json": "dbcdfea3436c94230f9d84ecc13c43fc224a2601615388d8b6a9cecddcc5cc0e",
+    "donor.json": "560d9bf325ce8408adf6c5b50e9530e8c634a726fa8e38a8f2b6b208e922d499",
+    "fridge-focused-native-physical.json": "2c0780c2100b0a1301a4861e3fb48db0aeaf44998830eb0983b8fea3ad12d57a",
+    "live-misc-surface-proof.json": "bb56b38bdb5315e0eb94f678d061b10a3e97d10e26c83241e6f17ce44d59c7f7",
+    "native-story-prop-proof.json": "0a3aec1b5019e5d45b1f651ea779aacdc6bbcbfab3392d727de7c218b40a3ac0",
+    "native.json": "11c6832bf9e8b690c26a76f76d494d48dee131bf25dfe20861b013c57e4857f3",
+    "source-cues-native-review.json": "c97ffedfe934b8d475addeb5f97dfc2ed32cf16d8ba361a8d1cf8ee805bf9990",
+    "source-roles-evidence.json": "848847262a48444722f45119959319b1db0456aa21e57f8b0b96d1992a4a6ccb",
+    "weak_section_closure.json": "f2936ab916560ea30c30b7d7c1fa61e2ee90169e190e87c76e25058cfdb01ba3"
+  },
+  "approved_scope": "still fixes only; no movement/episode/final approval",
+  "approved_true_github_rgb_only": {
+    "107": "0fc83eb3277a28b4fd39703a5fce2e302c686a9a24c2c7c90ee4b9bd488e81f1",
+    "13": "c06113eacc33e0dec4b5c96188281dc341eac87b57affcdefcdcb9b83580adc5",
+    "63": "8d223dc74beff54c3beb3b864a25494c2ddaeb190c2b9108d73d51d6be39dc37",
+    "90": "2943618735981f8156a2ecaf083f959452128968d42c475e8c541dbcac67e337"
+  },
+  "episode": "ep01-strength",
+  "exact_accepted_rendered_job_sha256": "501f2a790c04f5cad4c6091da14fe30cf516b90f4e2f0fa5910e48ec75b77291",
+  "fps": "30/1",
+  "independent_provider_reproducibility_runs": [
+    53023882798,
+    53025764555
+  ],
+  "native_blender_image_format": "Blender 4.3.2 Cycles authored current scene, original official archive",
+  "scene": "s01-home",
+  "schema": 1,
+  "scope": [
+    0,
+    149
+  ],
+  "sealed_four_actual_artifact": 18354733265,
+  "sealed_scope_workflow_commit": "d3d7dab6ab956d7072122ca544103612fcafb94f",
+  "sealed_still_job": 164189759172,
+  "sealed_still_run": 53025764555,
+  "size": [
+    1080,
+    1920
+  ],
+  "source_sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2"
+}
