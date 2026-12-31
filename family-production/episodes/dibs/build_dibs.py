@@ -41,12 +41,15 @@ def from_state(s,w):
  sv=j(s/'native.json');base=j(s/'donor-native.json');num=j(w/'redhead/PUBLIC-NUMERIC-RECEIPT.json');mom=j(w/'slipper/Mom-clean-reopen.json');bro=j(w/'slipper/Brother-clean-reopen.json')
  ck(sv['frame_range']==[0,113] and not any(d['camera_inside_closed_solid'] or d['near_clip_geometry'] for d in sv['cinematic'].values()),'native physical disagreement')
  canonical={'project_commit':num['canonical_family_commit'],'rig':num['rig_geometry_sha256'],'Redhead':num,'Mother':{k:mom[k] for k in ['actor','verified_rig_sha256','verified_exact_six_body_geometry_signatures','actor_output_sha256','object_count']},'YoungerBrother':{k:bro[k] for k in ['actor','verified_rig_sha256','verified_exact_six_body_geometry_signatures','actor_output_sha256','object_count']}}
- write(s/'canonical-donor-evidence.json',canonical);spc=j(s/'spec.json');ct=j(s/'contract.json')
+ write(s/'canonical-donor-evidence.json',canonical);spc=j(s/'spec.json');spc['donor_snapshot']='donor-native.json';ct=j(s/'contract.json')
  rf=lambda name:dict(path=name,sha256=h(s/name))
  ct['project']['canonical_donor_evidence']=rf('canonical-donor-evidence.json');ct['donor_snapshot_sha256']=h(s/'donor-native.json')
  outfit=j(s/'redhead-outfit-witness.json');fresh=j(w/'redhead/proof/actor-clean-reopen.json');outfit.update(file_bytes=num['actor_native_bytes'],sha256=num['actor_native_sha256'],verified_actual_reopened_rig=fresh['rig_geometry_hash'])
  write(s/'redhead-outfit-witness.json',outfit);ct['targets']['Redhead']['outfit_witness']=rf('redhead-outfit-witness.json')
- write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.add('physical.json');spc['dependencies']=sorted(deps);write(s/'spec.json',spc)
+ write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.add('physical.json');spc['dependencies']=sorted(deps)
+ for k in ('source_clock','native_blend','style_contract','inventory','native_evidence','donor_snapshot','story_lock','asset_ledger','cinematic_plan'):
+  entry=spc[k];ck((s/entry).is_file() and (entry in deps or k=='native_blend'),'unbound current scene input: '+k)
+ write(s/'spec.json',spc)
  def sem(st):return {k:v for k,v in st.items() if k not in {'native_sha256'}}
  def dig(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
  # These digests compare state captured by the canonical collector. Raw binaries can differ across builds.
