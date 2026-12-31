@@ -28,8 +28,8 @@ The orchestrator only compiles, opens native, evaluates and writes diagnostics:
 - `later_scene_clearance_r17.py`: stable exact evaluated limb geometry against scene principal solids; choose native joint rotations in a deterministic local search and preserve semantic anchors. No changes to bone structure, mesh, UV, hair, skin, actor scale or R13 opening.
 - `later_scene_settle_r18.py`: actual evaluated prop-mesh support after release only. R17 bounded geometry support incorrectly overestimated a sock bottom, leaving 17.276mm gap; R18 actual evaluated base to all three item bottoms 0.800mm.
 - `later_scene_semantic_check.py`: actual held pivot, camera projections of actual geometry (including evaluated FONT), post-release support and source subject witnesses. A visible projection is not a rendered visibility/legibility claim.
-- `active_collision_later.py`: actual principal BVH sweep 1017 later ordinals; R17 measured zero candidates, R18 final fresh sweep pending at time of first checkpoint.
-- `preflight.py`: whole episode camera/head/foot sampled 123, R17 zero flags. V1.1 scope proof and A5 **must** be re-collected for current R18 native and actual GitHub workflow.
+- `active_collision_later.py`: actual principal BVH sweep 1017 later ordinals; R17 and separately reopened R18 each measured zero candidates across all 1017 later ordinals; their exact diagnostic SHA256 matches.
+- `preflight.py`: whole episode camera/head/foot sampled 123, separately reopened R17 and R18 each zero flags. V1.1 scope proof and A5 **must** be re-collected for current R18 native and actual GitHub workflow.
 
 Witness priorities, not an automatic approval: S02 178/222/256 (objects in real hands); S03 340/349/393/428/455 (handle, bare cabinet, same pink pair, actual mailbox); S04 511/555/625; S05 726/732/739/811/946; S06 1066/1073/1104/1149. Actual full source-to-render and silent-story checks are mandatory before V1.1 lock. V1.2 will be separate art-only and will not silently change the now-measured cast, acting, clock, camera or causal contact.
 

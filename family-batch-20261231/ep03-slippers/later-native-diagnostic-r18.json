@@ -28,12 +28,22 @@
   ],
   "r18_semantic_selected_actual_issues": [],
   "r18_semantic_selected_actual_observation_count": 123,
-  "r18_full_actual_principal_sweep": "running independently; no result claimed yet",
+  "r18_full_actual_principal_sweep": {
+    "ordinals": 1017,
+    "candidate_intersections": 0,
+    "status": "fresh actual local R18 reopen, no stage approval"
+  },
   "numeric_witness_sha256": {
     "active-r17-all.json": "67a93cd7d93f32cd87fef5baf3c8cf80e13e0f7199b9fdbede62b45f3985c0dd",
     "preflight-r17.json": "ff575df2def6e721352e61ed407a94b1f8f0b5f025d450325028e8f4defc05fc",
     "later-semantic-r18.json": "b614f6b89d7c80ae61b68faefe1f82068a0e19bafb77dd79bf4cfd9ffa88824a",
-    "native-r18-later.support.json": "fab31f657d2002c346d4c550f26327b50445d49d57697a61524d78e334b6697c"
+    "native-r18-later.support.json": "fab31f657d2002c346d4c550f26327b50445d49d57697a61524d78e334b6697c",
+    "active-r18-all.json": "67a93cd7d93f32cd87fef5baf3c8cf80e13e0f7199b9fdbede62b45f3985c0dd",
+    "preflight-r18.json": "ff575df2def6e721352e61ed407a94b1f8f0b5f025d450325028e8f4defc05fc"
   },
-  "actual_provider_stage": "opening S01 independent active GitHub provider; later R18 not sent to runner"
+  "actual_provider_stage": "opening S01 independent active GitHub provider; later R18 not sent to runner",
+  "r18_full_sample_optics": {
+    "samples": 123,
+    "issues": 0
+  }
 }
