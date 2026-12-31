@@ -1,0 +1,80 @@
+{
+  "status": "Actual local R24-authoring baseline S02 source scope preflight diagnostic; NOT current accepted opening rebase, not production approval. Some actual camera geometry yields one missing corner, repair meaningful physical context after current accepted opening source, never lower source depth criteria.",
+  "native_sha256": "9b8c0b927e67d938a3f4b95d6d667f10c653d106a8d3539591a37f98b1ad0de5",
+  "range": [
+    164,
+    333
+  ],
+  "objects_before": 1175,
+  "objects_after": 1046,
+  "permanently_hidden_dependency_free_leaf_geometry_count": 95,
+  "unused_cameras_removed": 34,
+  "all170_visible_state_hashes_exact": true,
+  "actual_shot_midpoint_coarse_ray_counts": [
+    {
+      "range": [
+        164,
+        190
+      ],
+      "camera": "Camera mom_scarf_wrap",
+      "actual_unique_art_count": 4,
+      "actual_missing_ray_count_all_scene_frames": 27
+    },
+    {
+      "range": [
+        191,
+        213
+      ],
+      "camera": "Camera grandma_sock_setup",
+      "actual_unique_art_count": 1,
+      "actual_missing_ray_count_all_scene_frames": 0
+    },
+    {
+      "range": [
+        214,
+        230
+      ],
+      "camera": "Camera grandma_sock_insert",
+      "actual_unique_art_count": 2,
+      "actual_missing_ray_count_all_scene_frames": 17
+    },
+    {
+      "range": [
+        231,
+        264
+      ],
+      "camera": "Camera brother_sandwich",
+      "actual_unique_art_count": 3,
+      "actual_missing_ray_count_all_scene_frames": 0
+    },
+    {
+      "range": [
+        265,
+        298
+      ],
+      "camera": "Camera dad_mystery_parcel",
+      "actual_unique_art_count": 2,
+      "actual_missing_ray_count_all_scene_frames": 34
+    },
+    {
+      "range": [
+        299,
+        313
+      ],
+      "camera": "Camera calendar_days_advance",
+      "actual_unique_art_count": 2,
+      "actual_missing_ray_count_all_scene_frames": 0
+    },
+    {
+      "range": [
+        314,
+        333
+      ],
+      "camera": "Camera every_day_wrap_montage",
+      "actual_unique_art_count": 4,
+      "actual_missing_ray_count_all_scene_frames": 0
+    }
+  ],
+  "exact_actual_scope_sha256": "f94878ebd147c4571a9d524691b6c0e94870c0acd7f0d2705de7ab02951e7b01",
+  "exact_actual_ray_diagnostic_sha256": "2e9326d76db1f624df6c7221793ede7245e8cc015b15b41e96c799ec31ee7771"
+}
