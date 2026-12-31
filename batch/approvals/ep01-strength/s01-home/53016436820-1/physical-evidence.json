@@ -1,0 +1,367 @@
+{
+  "authority": "producer facts and cause only; A5 and Root independent actual current render gate required",
+  "approval_binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "9d0390a1332dab7c84acaea65b047ad0ebda8429",
+    "run_id": 53016436820,
+    "run_attempt": 1,
+    "job_id": 164158667441,
+    "native_sha256": "162d96855e3d1e026975add7eb0f06895e605b20855554c6cc00a409a73091d2",
+    "snapshot_sha256": "179a7b71c85a7114e6a9feffb799d336d95ebb2235ca29293c2a532b556e6285",
+    "donor_snapshot_sha256": "8f4ebba9aadfa4a7a6da033c17583ee50887271f78448352e361567927c23fc0",
+    "contract_sha256": "6b4853cf4c93e06fbc0b016fb519e8b06b0c8b84586c69e7d635158f61e163cc",
+    "authorized_output_ordinals": [
+      13,
+      47,
+      63,
+      90,
+      107,
+      125
+    ]
+  },
+  "actual_frame_count": 150,
+  "active_Misc_success": 150,
+  "known_visible_pair_occurrences": 202,
+  "same_run_hidden_candidate_occurrences": 1700,
+  "visible_exact_pairs": [
+    {
+      "actor": "Left Arm | sculpt",
+      "art": "Pine sign handle",
+      "count": 18
+    },
+    {
+      "actor": "Left Hand | sculpt",
+      "art": "Pine sign handle",
+      "count": 39
+    },
+    {
+      "actor": "Pine sign handle",
+      "art": "Two-sided ivory sign plate",
+      "count": 39
+    },
+    {
+      "actor": "Right Arm | sculpt",
+      "art": "Fridge lower functional pull",
+      "count": 18
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge lower functional pull",
+      "count": 32
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge projecting grip attachment",
+      "count": 30
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "toothbrush_body",
+      "count": 26
+    }
+  ],
+  "actual_head_prop_margin": 0.039436804881585234,
+  "actual_held_right_palm_max_residual": 6.976544803809897e-07,
+  "focused_steel_freezer_penetrations": 0,
+  "same_reopened_motion_root_max_difference": 5.677874602360077e-06,
+  "source_face_cues": {
+    "13": {
+      "DadTank": {
+        "declared": 18,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 18",
+            "actual_misc": 18,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 32",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 31",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 24",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 18",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 18",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "ccdfd41fde0da5ed0065e85f45150bf75fb071ffe660e6f3476fb40eecbac116",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "47": {
+      "DadTank": {
+        "declared": 135,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 135.001",
+            "actual_misc": 135,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 135",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "9908880b40d223d11121ed3908ddbdf4f060c2973bce601530bf099a457b84c1",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "63": {
+      "DadTank": {
+        "declared": 135,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 135.001",
+            "actual_misc": 135,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 135",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "9908880b40d223d11121ed3908ddbdf4f060c2973bce601530bf099a457b84c1",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "90": {
+      "DadTank": {
+        "declared": 18,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 18",
+            "actual_misc": 18,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 32",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 31",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 24",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 18",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 18",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "ccdfd41fde0da5ed0065e85f45150bf75fb071ffe660e6f3476fb40eecbac116",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "107": {
+      "DadTank": {
+        "declared": 102,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 102.001",
+            "actual_misc": 102,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 102",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "d9f2c4f9e44d7b23b071afb531f5a6d921d8777b21c249ea5707442674823994",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "125": {
+      "Redhead": {
+        "declared": 135,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 135",
+            "actual_misc": 135,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Emission",
+                "EMISSION"
+              ],
+              [
+                "Mix (Legacy).002",
+                "MIX_RGB"
+              ],
+              [
+                "Mix (Legacy).001",
+                "MIX_RGB"
+              ],
+              [
+                "Mix (Legacy)",
+                "MIX_RGB"
+              ],
+              [
+                "Hue/Saturation/Value",
+                "HUE_SAT"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 135",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "c4905c16fcc11e3129f076c094818e529af84fc63ed8c85293727502b4737871",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    }
+  },
+  "independent_root_review": {
+    "current_native_sha256": "162d96855e3d1e026975add7eb0f06895e605b20855554c6cc00a409a73091d2",
+    "current_snapshot_sha256": "179a7b71c85a7114e6a9feffb799d336d95ebb2235ca29293c2a532b556e6285",
+    "current_genuine_donor_protected_fields_match": 48,
+    "actual_collision_visibility": "150 frames 1902 events; 202 in seven intentional contact/assembly groups, 1700 all hidden; exact matches raw BVH counts",
+    "actual_corrected_source_cues": "30/30 wrist reach to authored handle, actual active shader all150, true body framing and source near-fridge seated defeat and empty shelf; user-facing visual must be independently reviewed after renders",
+    "authorized_output_ordinals": [
+      13,
+      47,
+      63,
+      90,
+      107,
+      125
+    ],
+    "producer": "a1-family-strength",
+    "qa": "a5-family-qa",
+    "root": "dot-root",
+    "scope": "Bounded six still admission only, no current picture or motion PASS."
+  }
+}

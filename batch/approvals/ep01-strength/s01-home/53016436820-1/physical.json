@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "method": "actual_loaded_native_review",
+  "native_sha256": "162d96855e3d1e026975add7eb0f06895e605b20855554c6cc00a409a73091d2",
+  "snapshot_sha256": "179a7b71c85a7114e6a9feffb799d336d95ebb2235ca29293c2a532b556e6285",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "evidence": [
+    {
+      "path": "native.json",
+      "sha256": "179a7b71c85a7114e6a9feffb799d336d95ebb2235ca29293c2a532b556e6285"
+    },
+    {
+      "path": "actual-candidate-visibility.json",
+      "sha256": "6c3bf07037cddc593aabcd4a9ebf0cb838d8e26c8bed18f08f426714b78528e1"
+    },
+    {
+      "path": "actual-face-and-prop-bounds.json",
+      "sha256": "51ed98cc859c1941f4f5c0a3d32ebbe25854b08ef38d272294a7224700356bd8"
+    },
+    {
+      "path": "source-cues-native-review.json",
+      "sha256": "2d0afc130790f1e287d608a41eb3ab7858b457c8852cc64b8be4f4b4583cc90e"
+    },
+    {
+      "path": "fridge-focused-native-physical.json",
+      "sha256": "aff2c4ec44413435cc3292088186929c56b2dea4ab7f097ceb59e0180f753b8f"
+    },
+    {
+      "path": "live-misc-surface-proof.json",
+      "sha256": "95e503852ddf8ed7f696ae8b5ff241255c67dbeb918817cf53b44ab0bdd3f9f1"
+    },
+    {
+      "path": "physical-evidence.json",
+      "sha256": "4b91482fe2ff3b8cc977a4e291bc98bef80ae7fa799980a8a146967150be3e17"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        149
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Current actual provider 50/50 real evaluated native fridge/body min relative actual floor ≥.0059998; at seated source f47 true lowest leg .014096 and other leg .13587, torso .762 over bulk thighs, actual local shape/world principal axes horizontally forward with source-motivated both arms raised. Current provider full support-ray diagnostics include expected kitchen floor, bathroom checks, living room floor/rug, Redhead kitchen supports (probe origins above true soles not same as real body clearance). Source intended sign fall f107 airborne, no actual visible actor-floor collision in full150 candidate visibility; gait/whole motion not approved."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Current actual full150 27 pair groups1902 occurrences; 202 visible exactly seven intended native hand/arm grips/attached sign assembly, 1700 render-hidden. New pair hand→actual own lower projecting grip bracket during source pull only. Exact30 native wrist external handle grip residual ≤6.98e−7, actual 50 forbidden head/hair and arm/hand vs non-handle fridge physical solids zero. No sign plate or body, basin, architectural interpenetration visible. Every current pair disposed below."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Actual complete provider evaluated geometry and visibility: no visible non-intended actor/environment clash; only localized own held prop grip/assembly; first50 current actual fridge clearance no forbidden head/hair or arm/hand nonhandle collisions; zero near/camera closed set flags. Scene motion actual visual later."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Actual current all150 true projected head/hair+key props min margin .0394368, whole active body min .052255. Source output13 actual all4 face rays, visible working hand/pull, intentional weak torso/arm contours source-transformation state with exact canonical actor donor identities unchanged. f47 seated hands, f63 bath, f90/107 sign consequence, f125 larger Redhead and shelves with actual shelf surface hits24/23/27, top real room surfaces. Actual appearance/readability of all six source cues remains future real witness."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Provider actual all150 facial landmark rays only own head/hair/arm/torso on source-justified falling/rear-facing pose; no external obstruction. Output13 visible 57 sampled own hand vertices and 18 visible fixture vertices. Actual current live render Material Output and selected authorized Misc proof at all150, no mismatches; direct independent local current Redhead f125 Emission actual135. Current true source rear reveal f125 no demand artificial gaze toward camera. Real current face lighting and readability pending pixels."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Actual current source clock pinned 2916@60→1458@30, coherent opening0–149. Current actual 30 ordinal native hand grip continuous7–36, source-motivated supported seated defeat after release at output47, hard room cuts50/79/118 and source sign fall. Actual full48 protected actor digests current independent neutral and preceding approved provider equal; only deliberate source state contour/action/camera updates, original topology/rig preserved per corresponding native. Actual current six output13,47,63,90,107,125 source26/94/126/180/214/250; whole moving mute visual and interscene seams not accepted."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "Baby_Sister | Left Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Baby_Sister | Right Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Brother_Shield | Left Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Brother_Shield | Right Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Localized native forearm grip while held sign; actual only its own handle part, no external large solid. Current exact provider visible 18 of 37 rows, output79–96, max42."
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "Two-sided ivory sign plate",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 15 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source weak Dad supports oversize sign with its actual native grip; intentional hand/handle through active source pose, no sign plate or torso crossing. Current exact provider visible 39 of 51 rows, output79–117, max186."
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Soccer goal top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 1 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 15 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 4 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 150 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Pine sign handle",
+          "art": "Two-sided ivory sign plate",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Permanent authored same-sign attached handle/plate physical assembly, no external actor penetration. Current exact provider visible 39 of 150 rows, output79–117, max32."
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Localized native forearm/pull overlap while hand genuinely grasps; current actual no other fridge solid, source hand opens pull, not unintended arm-through-door. Current exact provider visible 18 of 18 rows, output8–25, max24."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual controlled fixed external handle palm grasp and short release. Provider true native residual <1e-6 across30 held ordinals; direct visible hand/fixture surfaces. Current fridge shell/head/arm unrelated solids all 50 tested zero. Intended local palm-grip not structural clipping. Current exact provider visible 32 of 32 rows, output7–39, max257."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge projecting grip attachment",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Piece is the fixed functional lower handle own projecting bracket, actual native source construction attached beside pull. Provider exact visible palm contact ord7–36 during intentional grasp, max107 candidate triangles; full true no separate appliance solid contact. Anchor closure preserved through intended hold. Current exact provider visible 30 of 30 rows, output7–36, max107."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 2 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal upright.001",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 1 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "toothbrush_body",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source weak Dad grips toothbrush physically while bathroom demonstrates tiny effortless object; current actual contact bounded native hand to its active held brush, no basin or architectural penetration. Current exact provider visible 26 of 26 rows, output53–78, max430."
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "Soccer goal upright",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 1 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "Two-sided ivory sign plate",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 8 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "toothbrush_body",
+          "art": "Basin end stone lip",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 7 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        },
+        {
+          "actor": "toothbrush_body",
+          "art": "Basin end stone lip.001",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current exact provider actual render visibility all 4 mathematical intersection rows have at least one actual hide_render flag; no visible body or art crossing. Retained offstage objects are not active role picture."
+        }
+      ]
+    }
+  ],
+  "qa_verified_neutral": {
+    "same_real_provider_run": 53010564574,
+    "donor_sha256": "3bc1dda557d2cf3caad32e412b58e1c7db5300dec41c2ce72e056253e6e3c2d3",
+    "independently_prepared_neutral_native_sha256": "adaa0248414fc989ba038fa012c418ba741f369a1e8a427b52852992bc4f3211",
+    "protected_actor_hash_count": 48
+  },
+  "scope": "Actual producer, A5 and Root affirm current exact R11 provider native only run53016436820/job164158667441. Six explicitly bounded outputs13,47,63,90,107,125; no image or full scene approval."
+}
