@@ -49,7 +49,7 @@ def run():
    str(HERE/'probe_parking.py'),'--',str(root/'numeric-reopen.json')],check=True)
  if a.scope=='s01':
   if a.variant!='v11':raise ValueError('No art-only V1.2 until current actual V1.1 lock')
-  subprocess.run([a.blender,'-b',str(output),'--disable-autoexec','-t',str(a.threads),'--python-exit-code','23','--python',
+  subprocess.run([a.blend,'-b',str(output),'--disable-autoexec','-t',str(a.threads),'--python-exit-code','23','--python',
     str(HERE/'slice_s01.py'),'--',str(root/'Parking_v11.blend')],check=True)
  print(f'Native staged only: {a.variant} {a.scope}; checked reopen; do not publish a packed native; no pixels rendered in this script.')
 if __name__=='__main__':run()
