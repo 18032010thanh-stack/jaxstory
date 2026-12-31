@@ -221,8 +221,19 @@ def apply(api):
  S.frame_set(176);settled=d.pose.bones['Head'].rotation_quaternion.copy()
  for f in range(172,176):
   S.frame_set(f);key(d.pose.bones['Head'],'rotation_quaternion',f,settled)
- lin(d,{'pose.bones["Head"].rotation_quaternion'},172,176)
- # Existing source-motivated 01D and 01F cameras remain unchanged; their contact/choreography is independently verified.
+ # Fill two short native gaps between already visible neck anchors. These precise corrections
+ # prevent a source-required grin from disappearing into Pal hair; no shape change or actor movement.
+ head=d.pose.bones['Head']
+ poses={}
+ for first,last in ((194,199),(209,214)):
+  S.frame_set(first);a=head.rotation_quaternion.normalized()
+  S.frame_set(last);z=head.rotation_quaternion.normalized()
+  for frame in range(first+1,last):
+   poses[frame]=a.slerp(z,(frame-first)/(last-first))
+ for frame,q in sorted(poses.items()):
+  S.frame_set(frame);key(head,'rotation_quaternion',frame,q)
+ lin(d,{'pose.bones["Head"].rotation_quaternion'},172,220)
+ # 01D retained its own camera, while the lower hall camera preserves the source optical rhyme.
  S['r23_opening']='Unapproved real geometry, camera, and source eyeline correction; no artistic acceptance or rendering.'
  S.frame_set(1);b.context.view_layer.update()
  return {'render_called':False,'root_scope':[[1,44,'threshold'],[45,171,'lounge'],[172,220,'hall']],'wrist_anchors':out}

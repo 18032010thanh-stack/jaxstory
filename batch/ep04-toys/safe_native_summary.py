@@ -17,7 +17,7 @@ motion=(p/'opening-motion-numeric.json').read_bytes();md=json.loads(motion)
 assert md['native_sha256']==d['native_sha256'] and md['official_output_ordinals']==[0,218]
 assert md['active_prop_pairs']['frames']==219 and md['architecture']['frames']==219
 look=(p/'opening-visual-logic.json').read_bytes();ld=json.loads(look)
-assert ld['native_sha256']==d['native_sha256'] and not ld['material_visual_logic_flags'] and len(ld['frame_rows'])==24
+assert ld['native_sha256']==d['native_sha256'] and not ld['material_visual_logic_flags'] and len(ld['frame_rows'])==69 and set(map(str,range(172,221)))<=set(ld['frame_rows'])
 liveface=(p/'live-face-witness.json').read_bytes();lf=json.loads(liveface)
 neutralface=(p/'neutral-face-witness.json').read_bytes();nf=json.loads(neutralface)
 assert lf['mode']=='opening' and lf['total_verified_native_frames']==219 and lf['native_sha256']==d['native_sha256']

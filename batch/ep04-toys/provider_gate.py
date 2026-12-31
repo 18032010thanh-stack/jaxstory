@@ -52,7 +52,7 @@ def gate_expected(e,job,provider_read,d):
          'same_run_opening_motion_sha256':sha(job/'opening-motion-numeric.json'),
          'same_run_opening_visual_logic_sha256':sha(job/'opening-visual-logic.json'),
          'current_actual_face_witness_sha256':sha(job/'live-face-witness.json'), 'neutral_actual_face_witness_sha256':sha(job/'neutral-face-witness.json'),
-         'authorized_output_ordinals':[16,143]}
+         'authorized_output_ordinals':[16,143,196]}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
@@ -107,7 +107,7 @@ def bind(job,out):
  e=env();pr=provider(e);exp=gate_expected(e,job,pr,read(job/'native-evidence.json'))
  g=read(out/'root-approval.json');validate_approval(g,exp)
  plan=read(out/'plan.json')
- need(plan['core']==[[16,16],[143,143]] and len(plan['shards'])==1,'Root admitted only two exact EP04 Entry witness frames')
+ need(plan['core']==[[16,16],[143,143],[196,196]] and len(plan['shards'])==1,'Root admitted only three exact EP04 Entry witness frames')
  write(out/'job-provider-readback.json',pr['job'])
  proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':sha(out/'plan.json'),
    'repository':REPO,'workflow_commit':exp['workflow_commit'],'run_id':exp['run_id'],'run_attempt':exp['run_attempt'],
