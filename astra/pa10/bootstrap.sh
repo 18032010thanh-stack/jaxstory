@@ -22,6 +22,6 @@ test "$(git hash-object panel.zip)" = 56b3a1e85ab8344bce2a63cc3ffa8ddb258703bc
 unzip -qo panel.zip -d panel
 src="$base/pinned/production-assets/source"
 python3 "$src/teacher/scripts/restore_transport.py" --group cast --output "$work" > restore.log
-for scene in scene02 scene03 scene08 scene10; do
+for scene in scene03; do
   python3 "$src/teacher-$scene/scripts/restore_transport.py" --group "$scene" --output "$work" >> restore.log
 done

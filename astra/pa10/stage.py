@@ -62,118 +62,75 @@ def focus(point,stop):
     C.data.dof.focus_distance=max(.1,(V(point)-C.location).dot(C.rotation_quaternion@V((0,0,-1))))
     C.data.dof.aperture_fstop=stop
     C.data.dof.aperture_blades=7
-def finish_materials():
-    for m in b.data.materials:
-        if not m.use_nodes: continue
-        tree=m.node_tree
-        p=next((q for q in tree.nodes if q.type=='BSDF_PRINCIPLED'),None)
-        if p is None: continue
-        a=tree.nodes.active
-        if a and a.type=='TEX_IMAGE' and a.image and 'misc' in a.image.name.lower():
-            tree.links.new(a.outputs['Color'],p.inputs['Base Color'])
-            tree.links.new(a.outputs['Color'],p.inputs['Emission Color'])
-            p.inputs['Emission Strength'].default_value=.21
-            p.inputs['Roughness'].default_value=.72
-            p.inputs['Specular IOR Level'].default_value=.16
-        else:
-            p.inputs['Roughness'].default_value=.55
-            p.inputs['Specular IOR Level'].default_value=.26
-            if a and a.type=='TEX_IMAGE' and a.image:
-                name=a.image.name.lower()
-                if any(w in name for w in ['carpet','foam','oak','wood','floor']):
-                    bump=tree.nodes.new('ShaderNodeBump')
-                    bump.inputs['Strength'].default_value=.16
-                    bump.inputs['Distance'].default_value=.028
-                    tree.links.new(a.outputs['Color'],bump.inputs['Height'])
-                    tree.links.new(bump.outputs['Normal'],p.inputs['Normal'])
-                    p.inputs['Roughness'].default_value=.84 if ('foam' in name or 'carpet' in name) else .42
-                    tree.nodes.active=a
-    for ob in list(S.objects):
-        key=ob.name.lower()
-        if ob.type=='LIGHT': ob.hide_render=True
-        if key.startswith(('original expanding golden ring','original 3d pa floating')):
-            hide_group(ob.name)
-        if not ob.active_material: continue
-        live=key.startswith(('wearable live light','wearable red inset'))
-        on=key.startswith(('on air red lens','on air lettering','console red dome button')) and tag in ('question','smile')
-        if live or on:
-            m=ob.active_material.copy()
-            ob.active_material=m
-            m.use_nodes=True
-            p=m.node_tree.nodes.get('Principled BSDF')
-            if p:
-                p.inputs['Emission Color'].default_value=(1,.006,.002,1) if 'lettering' not in key else (1,.89,.73,1)
-                p.inputs['Emission Strength'].default_value=3.4 if live else 1.1
-                p.inputs['Roughness'].default_value=.27
-        if key.startswith(('mixer angled','black speaker dust cap','desktop mic capsule','speaker visible screw')):
-            m=ob.active_material.copy()
-            ob.active_material=m
-            if m.use_nodes:
-                p=m.node_tree.nodes.get('Principled BSDF')
-                if p:
-                    p.inputs['Metallic'].default_value=.32
-                    p.inputs['Roughness'].default_value=.34
-
 def interior():
     S.use_nodes=False
-    S.world=b.data.worlds.new('Westview | ambient sky')
-    S.world.use_nodes=True
-    bg=S.world.node_tree.nodes.get('Background')
-    bg.inputs[0].default_value=(.55,.71,1,1)
-    bg.inputs[1].default_value=.35
-    S.view_settings.view_transform='AgX'
-    S.view_settings.look='AgX - Medium High Contrast'
-    S.view_settings.exposure=.22
-    S.view_settings.gamma=1.
-    finish_materials()
-    warm=(1,.85,.67)
-    sky=(.68,.83,1)
-    if tag in ('question','smile','press','live'):
-        h=ctr(b.data.objects['Davis | Head'])
-        area('Booth | high left key',(-3.5,-4,7.2),h,385,4.1,warm)
-        area('Booth | console bounce',(3.9,-3.7,4.5),(0,0,3.6),205,3.3,sky)
-        area('Booth | hair strip',(2.5,.83,7.2),h,240,2.8,(1,.80,.50),1.25)
-        area('Booth | acoustic panels',(-3,-1,7.9),(0,1.5,6),92,4,sky,1)
-        if tag=='question':
-            aim((1.85,-10.4,5.1),h,29,.49,.46)
-            focus(h+V((0,-.46,0)),2.8)
-        elif tag=='smile':
-            aim((-2.42,-7.4,4.88),h,40,.51,.415)
-            focus(h+V((0,-.49,0)),1.4)
-        elif tag=='press':
-            q=ctr(b.data.objects['Console red dome button'])
-            aim((-2.2,-5.92,6.66),q,32,.47,.59)
-            focus(q,2.6)
-        else:
-            q=ctr(b.data.objects['Wearable live light'])
-            aim(q+V((-.40,-1.59,.18)),q,24,.58,.45)
-            focus(q,3.5)
-    elif tag in ('call','caught'):
-        h=ctr(b.data.objects['Davis | Head'])
-        area('Hall | side window',h+V((-3,-3,2.2)),h,320,3.6,(1,.89,.77))
-        area('Hall | cool sky',h+V((3,-2,1.1)),h,165,3.3,sky)
-        area('Hall | sun edge',h+V((1.8,1.4,2.3)),h,275,2.9,(1,.78,.51),1.2)
-        area('Hall | ceiling',h+V((0,3,2.7)),h+V((0,3,-3)),390,4,sky)
-        C.data.lens*=.94 if tag=='caught' else .89
-        focus(h+(C.location-h).normalized()*.49,1.85)
-    else:
-        h=ctr(b.data.objects['Lead | Head'])
-        area('Class | sunlit windows',(10.6,-3,6.1),(0,1,3),1100,7.8,(1,.87,.67),3.9)
-        area('Class | bounced sky',(-5,-4.3,7.6),(0,0,2.7),590,5.7,sky)
-        area('Class | front softbox',(2,-6.2,7.7),(1,0,3.3),480,4.5,(1,.91,.82))
-        area('Class | back row',(-1,5.45,7.2),(0,1,3.7),640,5.2,warm,2.5)
-        area('Class | side fill',(-9,1,6.4),(-5,1,2),350,3.5,sky)
-        area('Class | front wall',(4,-8,9.35),(5,-12.5,6.6),290,4.2,(1,.91,.8))
-        if tag=='speaker':
-            q=ctr(b.data.objects['Black speaker dust cap'])
-            aim((6.52,-8,7.86),q,24.5,.49,.345)
-            focus(q,4)
-        elif tag=='listen':
-            aim((1.43,-7.48,6.28),h,38,.49,.43)
-            focus(h+V((0,-.48,0)),1.65)
-        else:
-            aim((6.15,-10.85,7.65),h,24.6,.43,.465)
-            focus(h,4.5)
+    S.view_settings.view_transform='Standard'
+    S.view_settings.look='None'
+    S.view_settings.exposure=0
+    S.view_settings.gamma=1
+    hide_group('Original 3D PA floating eye-catching notes')
+    for ob in S.objects:
+        if ob.type=='LIGHT': ob.hide_render=True
+    for m in list(b.data.materials):
+        m.use_nodes=True
+        tree=m.node_tree
+        nodes=tree.nodes
+        link=tree.links.new
+        def node(t): return nodes.new('ShaderNode'+t)
+        def mix(a,c,mode,fac):
+            x=node('MixRGB')
+            x.blend_type=mode
+            for sock,val in zip(x.inputs,[fac,a,c]):
+                if isinstance(val,(float,int,tuple)): sock.default_value=val
+                else: link(val,sock)
+            return x.outputs[0]
+        out=next((n for n in nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output),None)
+        if out is None: out=node('OutputMaterial')
+        tex=next((n for n in nodes if n.type=='TEX_IMAGE' and n.image),None)
+        face=tex and 'misc' in tex.image.name.lower()
+        base=tex.outputs[0] if tex else tuple(m.diffuse_color)
+        if tex and any(x in tex.image.name.lower() for x in ('floor','oak')):
+            base=mix(base,(.82,.44,.17,1),'MIX',.72)
+        sat=node('HueSaturation')
+        sat.inputs['Saturation'].default_value=1 if face else 1.15
+        if isinstance(base,tuple): sat.inputs['Color'].default_value=base
+        else: link(base,sat.inputs['Color'])
+        geo=node('NewGeometry')
+        dot=node('VectorMath')
+        dot.operation='DOT_PRODUCT'
+        link(geo.outputs['Normal'],dot.inputs[0])
+        dot.inputs[1].default_value=(-.48,-.57,.66)
+        rem=node('MapRange')
+        rem.inputs['From Min'].default_value=-1
+        link(dot.outputs['Value'],rem.inputs[0])
+        tone=node('ValToRGB')
+        link(rem.outputs[0],tone.inputs[0])
+        ramp=tone.color_ramp
+        ramp.interpolation='EASE'
+        ramp.elements[0].color=(.46,.50,.68,1)
+        ramp.elements[1].color=(1.18,1.11,1.02,1)
+        for t,rgb in [(.38,(.57,.62,.79)),(.49,(.86,.89,.97)),(.7,(.94,.96,1)),(.79,(1.13,1.08,1))]:
+            ramp.elements.new(t).color=(*rgb,1)
+        col=mix(sat.outputs[0],tone.outputs[0],'MULTIPLY',.66 if face else 1)
+        ao=node('AmbientOcclusion')
+        ao.samples=4
+        ao.inputs['Distance'].default_value=.52
+        col=mix(col,ao.outputs['AO'],'MULTIPLY',.26 if face else .46)
+        rim=node('LayerWeight')
+        rim.inputs['Blend'].default_value=.5
+        edge=node('Math')
+        edge.operation='POWER'
+        link(rim.outputs['Facing'],edge.inputs[0])
+        edge.inputs[1].default_value=5
+        col=mix(col,(.23,.19,.125,1),'ADD',edge.outputs[0])
+        shader=node('Emission')
+        link(col,shader.inputs[0])
+        link(shader.outputs[0],out.inputs['Surface'])
+    h=ctr(b.data.objects['Lead | Head'])
+    aim((1.2,-7.25,6.04),h,40,.49,.41)
+    C.data.dof.use_dof=False
+    cy.samples=8
+    cy.use_denoising=False
 
 for start,k,stem,tag in cuts:
     scene_num=stem[1:3]
