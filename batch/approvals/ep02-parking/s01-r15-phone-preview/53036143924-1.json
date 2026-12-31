@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "c6a4883e9e059d3c53f30c780acb62f5cce5b8dc",
+  "run_id": 53036143924,
+  "run_attempt": 1,
+  "job_id": 164224170120,
+  "native_sha256": "9ebb16cd47b584c4d7b10f954e07dba8325bafb525d1aded2f504e510167f9cb",
+  "snapshot_sha256": "0ba7955404c4cd5eee4e263aba74fd1dac06d06aa44eb51a467d72f65d7a8686",
+  "authorized_output_ordinal_range": [
+    0,
+    146
+  ],
+  "authorization_scope": "ep02_parking_r15_s01_phone_whole_motion_only",
+  "preview_only": true,
+  "resolution": [
+    432,
+    768
+  ],
+  "current_r15_motion_binding_sha256": "b8b5bad0fc8ef9e6bdab3b36388bdbd62004dbada343d2150f0990294fdef390",
+  "r15_authored_motion_sha256": "bc6266ace154ebabb2e2fb219b42f906c5b5ae02a00471ff03a30ea6fb42738d",
+  "producer": "a2-family-parking",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_EXACT_R15_PHONE_PREVIEW_ONLY_NO_STAGE_LOCK",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual same-provider exact full 147 native frames, independent cast, corrected true stance, six source camera beats and genuine child steering were reviewed independently; new same-toy horn/rim and distal palm contact are scoped intentional and require actual visual review. Authorizes only full 432x768 30 fps mute phone preview on this live standard runner, not production stage, final, carry, visual or motion approval.",
+  "evidence_commit": "0d64e37e71d838372ae5d39be5ef44fa41c18363",
+  "evidence_files": {
+    "donor.json": "0e5ae2b30390920e54c74cfcccd42409fda630ce1d001a8b3a84a010e8ff24df",
+    "contract.json": "cc2a8dfcb56c394a99d3506c4a00eb3d32864360c8a49bd5f11abe322d8f511d",
+    "camera-source-intents.json": "a5f2ee737e68f2c6ceca29876b52dcfa12d62b946097c4f01ad60be0199d4706",
+    "canonical-outfit-evidence.json": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a",
+    "cinematic.json": "d6f86d5f7244eb0b7b15c897bedc506064966d418677b9f3bba7f3664865ef4d",
+    "canonical-donor-evidence.json": "49475f948306c4de492b23875c33ab273777128aa46ad867fb6b14311da879b9",
+    "role-source-evidence.json": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3",
+    "physical.json": "db9ce3aaa938d130fc30664e18898e2520bb3b2d957234af840b17e268ae976d"
+  }
+}
