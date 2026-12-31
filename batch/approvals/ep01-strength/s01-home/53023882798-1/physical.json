@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "method": "actual_loaded_native_review",
+  "native_sha256": "38d056a15a4a527c87db7d2154a88d0f6dcb2d0e181c89ee4a013d700832a786",
+  "snapshot_sha256": "92cdf1e25fb21869623c6b216fba12093c80a121ee00ac12757bdf18db5d770f",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "evidence": [
+    {
+      "path": "native.json",
+      "sha256": "92cdf1e25fb21869623c6b216fba12093c80a121ee00ac12757bdf18db5d770f"
+    },
+    {
+      "path": "actual-candidate-visibility.json",
+      "sha256": "65d429ad841ea5106a44e2152646fd0dbb3fb488fe9b2a7e7bd3c67aa985ae6e"
+    },
+    {
+      "path": "actual-face-and-prop-bounds.json",
+      "sha256": "1c7292531d9e40c6438c1a5aadbd2539c775b52f702cb3e01be2d80ac4d1c57a"
+    },
+    {
+      "path": "source-cues-native-review.json",
+      "sha256": "b7e45319bc37234934495fe0c2d5b2c5d98bdeab219d06fe174c93585b49d938"
+    },
+    {
+      "path": "fridge-focused-native-physical.json",
+      "sha256": "2148f549d4ffbe1d22455fe2df2ea8c8ca2d18e2249185947774a8b7b515ce92"
+    },
+    {
+      "path": "live-misc-surface-proof.json",
+      "sha256": "139e4b429e27133498ba8692156f2801db01ecf96f22268e8ce4ad16e862c544"
+    },
+    {
+      "path": "native-story-prop-proof.json",
+      "sha256": "59d393fc805049d0316879d0196e494bdfd03b32c8e80c7c3efb84c998712aa6"
+    },
+    {
+      "path": "weak_section_closure.json",
+      "sha256": "74639f01e53abb5520b65d1104346222a0bf6a5b7eada4d4bb66cfc3f9b82fba"
+    },
+    {
+      "path": "ceiling-source-cues.json",
+      "sha256": "da0b148f87e94d116f0604ceed9b2c2f8eec2e915cd8cea37ea61425a98db789"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        149
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Actual current native50/50 fridge/body lowest mesh floor gap≥.00599989. At source seated defeat output47 provider actual legs .024/.149 and torso.762 over ground, palms1.984/2.019 above head, source same f94 hands raised. 22 true seam/feet samples all7 joints connected candidate min143, zero mesh gap, min body .00599986. Current source fall airborne intentional; no other visible floor overlap. True motion review pending."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Actual current full150 exact23 named pairs/1874 occurrences,212 visible only7 localized held pull/fixture/brush/sign grips and same sign assembly,1662 render-hidden. Actual 30 held fridge residual<1e-6; current brush f63 grip .000218/220 blue handle own visible rays, sign f90 palm residual0/252 real print rays and board above face. No independent bowl/furniture/body/structure crossing. All current candidates specifically reviewed."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Actual current 1360 explicit upper camera rays across68 affected source-room ordinals all hit real geometry, no gray void; true bathroom and living ceiling closure, all39 actual moving sign-roof clear ≥.235297 world and key/fill below roof. Actual current full150 no visible uncontrolled actor/set intersection; actual first50 forbidden head/hair and arm/hand vs nonhandle cabinet solids zero, all camera near/inside flags zero. Current physical shape-change introduced no detached seams in exact22 checks."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Actual current all150 whole active body, head+hair and key prop bounds positive. Min body margin .01161466, key head+prop .02983534; exact f13 face first hits four and working grip visible57 hand/18 fixture; f63 blue brush projected width13.69%, f90 sign letters29.33%, plate61.14% frame width and above face, f125 actual three shelves24/23/27 own hits and real upper room geometry. Phone-size legibility remains to inspect on current actual pixels."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Actual current source face landmark rays only own actor head/hair/body, current actual source key mouth expression unobscured all4 f13/f63/f90; actual current live canonical Misc150 exact and same true selection sequence as previous source-reviewed, source rear-facing f125 as appropriate. Current hair same exact approved source pixel SHA and real Output→Principled→HueSat .60 same-hue gain .11 spec changes only, intended correct overly pink appearance. No claim actual hair final shade before image."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Actual current original actor rigs, rest base mesh geometry/count preserved; narrative weak contour target original same base lengths with torso .683/.468, arms .600/.412 width/depth ratio, no actor replacement or rig distortion; 22 real seams intact. Fresh same-provider distinct donor all48 exact, only prior Dad face/hair/skin signature intentionally original-source shaded appearance; original live Misc IDs and image bytes all exact. Current source clock2916@60→1458@30 unchanged, 150 current root/camera/cut scopes exact source timeline, current bounded outputs13/63/90/107 only. Previous actual visual isolated 002/003/005/006 already PASS on R12 actual stills. Current actual new 007 roomclosure and bounded refinement appearance require true current retake; no whole motion/scene lock."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "Baby_Sister | Left Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Baby_Sister | Right Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Brother_Shield | Left Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Brother_Shield | Right Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Localized source native arm/grip while supporting actual sign only, no other large solid contact. Current actual visible 14 of 29 rows, output79–92, max43."
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source weak Dad supports oversized sign via real held handle. Actual f90 zero grip gap, sign above face, no sign-board torso contact. Current actual visible 39 of 51 rows, output79–117, max200."
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Soccer goal top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 1 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 15 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 4 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 150 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Pine sign handle",
+          "art": "Two-sided ivory sign plate",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Permanent authored own same-sign attached handle/plate assembly, not independent prop penetration. Current actual visible 39 of 150 rows, output79–117, max32."
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Localized native forearm/pull overlap while actual hand genuinely grasps; current actual no other fridge solid contact. Current actual visible 29 of 29 rows, output8–36, max27."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual controlled fixed external handle palm grasp and release, current exact30 held native ordinals residual<1e-6, no nonhandle appliance solids. Current actual visible 32 of 32 rows, output7–39, max257."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge projecting grip attachment",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fixed own functional projecting bracket beside pull, same grasp source intention. Current actual same provider visible palm contact7–36; not separate appliance solid. Current actual visible 30 of 30 rows, output7–36, max107."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 2 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal upright.001",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 1 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "toothbrush_body",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source weak Dad holds small blue toothbrush, genuine native hand-to-held-brush contact during bath. Current actual blue handle ray hit220/267, near exact grasp, no basin/body unrelated crossing. Picture visibility must be reviewed. Current actual visible 29 of 29 rows, output50–78, max635."
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "Soccer goal upright",
+          "status": "FALSE_POSITIVE",
+          "basis": "Current actual all 1 mathematical occurrences evaluated at least one contributor render-hidden; no visible collision."
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "ee3d10b62a5bf3a3a7effc13e7ecd41ce25ca3dd",
+    "run_id": 53023882798,
+    "run_attempt": 1,
+    "job_id": 164183496986,
+    "native_sha256": "38d056a15a4a527c87db7d2154a88d0f6dcb2d0e181c89ee4a013d700832a786",
+    "snapshot_sha256": "92cdf1e25fb21869623c6b216fba12093c80a121ee00ac12757bdf18db5d770f",
+    "donor_snapshot_sha256": "2cb4c4bbd7083e2b13e4eb5a4a47c159fecfb496c8c8f5c1ce2172c07e5ce996",
+    "contract_sha256": "12f3980d1445e4060c16a582cf8b9726eb0d91affe7314b8ce09f79447fe66c5",
+    "authorized_output_ordinals": [
+      13,
+      63,
+      90,
+      107
+    ]
+  },
+  "scope": "Exact actual current four witness ordinals13,63,90,107 ONLY. Fresh signature; no visual or stage/dynamic pass."
+}

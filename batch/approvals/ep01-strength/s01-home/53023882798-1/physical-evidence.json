@@ -1,0 +1,431 @@
+{
+  "authority": "producer facts and cause only; A5 and Root independent actual current render gate required",
+  "approval_binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "ee3d10b62a5bf3a3a7effc13e7ecd41ce25ca3dd",
+    "run_id": 53023882798,
+    "run_attempt": 1,
+    "job_id": 164183496986,
+    "native_sha256": "38d056a15a4a527c87db7d2154a88d0f6dcb2d0e181c89ee4a013d700832a786",
+    "snapshot_sha256": "92cdf1e25fb21869623c6b216fba12093c80a121ee00ac12757bdf18db5d770f",
+    "donor_snapshot_sha256": "2cb4c4bbd7083e2b13e4eb5a4a47c159fecfb496c8c8f5c1ce2172c07e5ce996",
+    "contract_sha256": "12f3980d1445e4060c16a582cf8b9726eb0d91affe7314b8ce09f79447fe66c5",
+    "authorized_output_ordinals": [
+      13,
+      63,
+      90,
+      107
+    ]
+  },
+  "actual_frame_count": 150,
+  "active_Misc_success": 150,
+  "known_visible_pair_occurrences": 212,
+  "same_run_hidden_candidate_occurrences": 1662,
+  "visible_exact_pairs": [
+    {
+      "actor": "Left Arm | sculpt",
+      "art": "Pine sign handle",
+      "count": 14
+    },
+    {
+      "actor": "Left Hand | sculpt",
+      "art": "Pine sign handle",
+      "count": 39
+    },
+    {
+      "actor": "Pine sign handle",
+      "art": "Two-sided ivory sign plate",
+      "count": 39
+    },
+    {
+      "actor": "Right Arm | sculpt",
+      "art": "Fridge lower functional pull",
+      "count": 29
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge lower functional pull",
+      "count": 32
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "Fridge projecting grip attachment",
+      "count": 30
+    },
+    {
+      "actor": "Right Hand | sculpt",
+      "art": "toothbrush_body",
+      "count": 29
+    }
+  ],
+  "actual_head_prop_margin": 0.02983534416202173,
+  "actual_held_right_palm_max_residual": 6.976544803809897e-07,
+  "focused_steel_freezer_penetrations": 0,
+  "same_reopened_motion_root_max_difference": 4.7456086424275764e-05,
+  "room_enclosure_exact_upper_rays": 1360,
+  "same_actual_sign_minimum_roof_clearance": 0.23529720306396484,
+  "source_story_prop_cues": {
+    "13": {
+      "camera": "01A Fridge pull, low profile",
+      "face_first_hits": [
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head"
+      ],
+      "head": [
+        0.5510642528533936,
+        0.6897301077842712,
+        14.33763313293457
+      ],
+      "ordinal": 13
+    },
+    "47": {
+      "camera": "01B Gravity payoff",
+      "face_first_hits": [
+        "Pal Hair | 63690008",
+        "Pal Hair | 63690008",
+        "R6 | Head",
+        "R6 | Head"
+      ],
+      "head": [
+        0.25765112042427063,
+        0.5982871055603027,
+        13.622947692871094
+      ],
+      "ordinal": 47
+    },
+    "63": {
+      "blue_handle_first_hits": [
+        267,
+        {
+          "None": 6,
+          "Right Hand | sculpt": 41,
+          "toothbrush_body": 220
+        }
+      ],
+      "brush_box": [
+        0.4714362621307373,
+        0.46816086769104004,
+        0.6083642244338989,
+        0.4795418977737427,
+        14.609768867492676
+      ],
+      "brush_intersections_with_hand": 224,
+      "camera": "01C Tiny effort, bath on axis",
+      "face_first_hits": [
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head"
+      ],
+      "grip_distance": 0.00021797405555331071,
+      "grip_surface_min": 0.0014076402876526117,
+      "head": [
+        0.27747344970703125,
+        0.6936587691307068,
+        13.853168487548828
+      ],
+      "ordinal": 63,
+      "palm_at": [
+        0.504440188407898,
+        0.47524893283843994,
+        15.264007568359375
+      ]
+    },
+    "90": {
+      "camera": "01D Last straw oversized placard",
+      "face_first_hits": [
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head"
+      ],
+      "face_net_up": 0.09530812501907349,
+      "head": [
+        0.6297076344490051,
+        0.6760268807411194,
+        12.997507095336914
+      ],
+      "letter_first_hits": [
+        265,
+        {
+          "None": 4,
+          "Pine sign handle": 1,
+          "Reverse help": 252,
+          "Two-sided ivory sign plate": 8
+        }
+      ],
+      "letters_xyxy": [
+        0.25202566385269165,
+        0.7713350057601929,
+        0.5453437566757202,
+        0.8430236577987671,
+        9.89249324798584
+      ],
+      "ordinal": 90,
+      "sign_grip_distance": 0.0,
+      "sign_plate_xyxy": [
+        0.10150220990180969,
+        0.7189618349075317,
+        0.7129432559013367,
+        0.8906856775283813,
+        9.701879501342773
+      ]
+    },
+    "107": {
+      "camera": "01D Last straw oversized placard",
+      "face_first_hits": [
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head",
+        "R6 | Head"
+      ],
+      "face_net_up": 0.14888930320739746,
+      "head": [
+        0.6473067402839661,
+        0.4310363531112671,
+        22.548402786254883
+      ],
+      "letter_first_hits": [
+        265,
+        {
+          "None": 4,
+          "Pine sign handle": 1,
+          "Reverse help": 252,
+          "Two-sided ivory sign plate": 8
+        }
+      ],
+      "letters_xyxy": [
+        0.34739482402801514,
+        0.5799256563186646,
+        0.46882572770118713,
+        0.6472234725952148,
+        21.7606258392334
+      ],
+      "ordinal": 107,
+      "sign_grip_distance": 0.0,
+      "sign_plate_xyxy": [
+        0.2814427316188812,
+        0.5400651693344116,
+        0.5466426014900208,
+        0.6885272860527039,
+        21.527881622314453
+      ]
+    },
+    "125": {
+      "camera": "01E Fridge open, Jax realizes",
+      "ordinal": 125
+    }
+  },
+  "actual_same_hue_pal_image_sha256": "1df0290592e72828b7d5a925510770ff2e7169eb462c3ff93ffd035ee7680c71",
+  "source_face_cues": {
+    "13": {
+      "DadTank": {
+        "declared": 18,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 18",
+            "actual_misc": 18,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "FAM01 original warm skin response",
+                "HUE_SAT"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 32",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 31",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 24",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 18",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 18",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "ccdfd41fde0da5ed0065e85f45150bf75fb071ffe660e6f3476fb40eecbac116",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "63": {
+      "DadTank": {
+        "declared": 135,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 135.001",
+            "actual_misc": 135,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "FAM01 original warm skin response",
+                "HUE_SAT"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 135",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "9908880b40d223d11121ed3908ddbdf4f060c2973bce601530bf099a457b84c1",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "90": {
+      "DadTank": {
+        "declared": 18,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 18",
+            "actual_misc": 18,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "FAM01 original warm skin response",
+                "HUE_SAT"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 32",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 31",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 24",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 18",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 18",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "ccdfd41fde0da5ed0065e85f45150bf75fb071ffe660e6f3476fb40eecbac116",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    },
+    "107": {
+      "DadTank": {
+        "declared": 102,
+        "applied": [
+          {
+            "image": "Actual canonical Misc 102.001",
+            "actual_misc": 102,
+            "active_weight": 1.0,
+            "actual_surface_path": [
+              [
+                "Material Output",
+                "OUTPUT_MATERIAL"
+              ],
+              [
+                "Principled BSDF",
+                "BSDF_PRINCIPLED"
+              ],
+              [
+                "FAM01 original warm skin response",
+                "HUE_SAT"
+              ],
+              [
+                "Exact integer face transition 135",
+                "MIX_RGB"
+              ],
+              [
+                "Exact integer face transition 102",
+                "MIX_RGB"
+              ],
+              [
+                "Authorized canonical MISC 102",
+                "TEX_IMAGE"
+              ]
+            ],
+            "decoded_rgba_float_sha256": "d9f2c4f9e44d7b23b071afb531f5a6d921d8777b21c249ea5707442674823994",
+            "size": [
+              384,
+              384
+            ]
+          }
+        ],
+        "exact_live_route": true
+      }
+    }
+  }
+}
