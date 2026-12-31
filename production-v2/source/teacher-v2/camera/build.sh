@@ -17,7 +17,17 @@ render() {
   echo "Render native Blender job $job"
   blender -t 3 --disable-autoexec -b --python-exit-code 97 -P "$script" -- "$job" full "$@" >>build.log 2>&1
 }
+cp camera/{reaction.py,replace_reaction.py} .
+export JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out"
 case "$1" in
+ 2) render render_v2.py 2 ;;
+ 3) render render_v2.py 3; render render_v2.py 4; render reaction.py 4 574 576; python3 replace_reaction.py ;;
+ 4) render render_v2.py 5; render exterior.py 6; render render_v2.py 7 ;;
+ 6) render render_v2.py 9 ;;
+ 7) render render_v2.py 10; render render_v2.py 11 ;;
+ 9) render render_v2.py 13; render render_v2.py 14 ;;
+ 10) render exterior.py 15; render render_v2.py 16; render render_v2.py 17 ;;
+ 11) render render_v2.py 18; render render_v2.py 19; render render_v2.py 20; render exterior.py 21 ;;
  1) render render_v2.py 0; render render_v2.py 1 110; render exterior.py 1 ;;
  5) render render_v2.py 8 ;;
  8) render render_v2.py 12 ;;

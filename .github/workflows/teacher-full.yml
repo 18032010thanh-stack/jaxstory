@@ -1,0 +1,43 @@
+name: TEACHER full episode • native scenes
+on:
+  push:
+    branches: [studio/teacher-v2-full-camera]
+    paths: ['production-v2/source/teacher-v2/camera/RENDER']
+permissions:
+  contents: read
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  LP_NUM_THREADS: '4'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CI_STAGE: production-v2/source/teacher-v2
+jobs:
+  scene:
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [4, 10, 11, 3, 7, 2, 9, 6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2
+      - name: Install Blender and FFmpeg
+        run: bash "$CI_STAGE/camera/install.sh" blender
+      - name: Camera-only native scene
+        run: cd "$CI_STAGE" && bash camera/build.sh ${{ matrix.scene }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.scene }}
+          path: production-v2/source/teacher-v2/scene-out/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: log-${{ matrix.scene }}
+          path: production-v2/source/teacher-v2/*.log

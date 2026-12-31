@@ -41,3 +41,48 @@ def compose(s,c,n,f,k,i):
   E=P+V((math.sin(angle)*radius,-math.cos(angle)*radius,-.66+.73*a+.33*u))
   shot(c,E,P,(radius-.36)*(4.5+1.5*a+.76*u+.46*v),.385+.026*a+.014*u-.092*v,4*(1-a))
  b.context.view_layer.update()
+ # Small, scene-specific 3D arcs, preserving the source camera's projected centre.
+ if n in (0,1,8,12,21):return
+ def ease(l,r):return smooth((i-l)/(r-l))
+ slide=height=roll=magnify=0.
+ if n==2:
+  # Keep the desk switch and the insert still. Drift towards the live mic in the reveal.
+  if i<163:slide=-.25*(1-ease(120,161));height=.09*(1-ease(120,161))
+  if i>=211:slide=.33*ease(211,244);magnify=.045*ease(211,236)
+ if n==3:
+  t=ease(250,279);roll=-2.8*(1-t);slide=.13*(1-t);magnify=.035*(1-t)
+ if n==4 and i>=353:
+  t=ease(353,384);slide=.25*t;magnify=.06*t
+ if n==5 and f<598:slide=-.12*(1-ease(394,403))
+ if n==6:slide=.55*(1-ease(441,474));magnify=.05*ease(445,474)
+ if n==7:magnify=.082*ease(477,485)
+ if n==9:
+  t=ease(695,730);slide=-.38*(1-t);height=.18*(1-t)
+  magnify=.034*t+.118*ease(739,745)-.022*ease(745,754)
+ if n==10:slide=.29*(1-ease(765,793))
+ if n==11:
+  if i<820:slide=-.21*(1-ease(796,818))
+  if i>=916:
+   t=ease(916,942);slide=-.22*t;magnify=.066*t
+ if n==13:
+  t=ease(1128,1166);slide=.21*t;magnify=.035*t
+ if n==14:
+  t=1-ease(1083,1104);height=-.24*t;slide=.28*t
+ if n==15:slide=-.66*(1-ease(1242,1269));magnify=.034*ease(1242,1267)
+ if n==16:magnify=.058*ease(1272,1284)
+ if n==17:height=.08*ease(1293,1308)
+ if n==18:magnify=.054*ease(1319,1341)
+ if n==19:
+  t=ease(1347,1379);slide=-.32*(1-t);height=.16*(1-t);magnify=.06*t
+ if n==20 and k>=13:
+  t=ease(1427,1463);slide=.23*t;magnify=.036*t
+ if not (slide or height or roll or magnify):return
+ q=c.matrix_world.to_quaternion();E=c.matrix_world.translation
+ d=q@V((0,0,-1));move=q@V((slide,0,height))
+ if move.length>.0001:
+  hit=s.ray_cast(b.context.evaluated_depsgraph_get(),E,move.normalized(),distance=move.length+.035)
+  if hit[0]:move*=max(0.,min(1.,((hit[1]-E).length-.05)/move.length))
+ focus={2:8.,3:5.,4:9.,5:7.,6:26.,9:6.,10:7.,11:7.,13:7.,14:8.,15:26.,17:5.,19:7.,20:8.}.get(n,8.)
+ ori=d.rotation_difference((focus*d-move).normalized())@q@Q((0,0,1),math.radians(roll))
+ c.matrix_world=ori.to_matrix().to_4x4();c.location=E+move;c.data.lens*=1+magnify
+ b.context.view_layer.update()
