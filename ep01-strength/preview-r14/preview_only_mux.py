@@ -61,9 +61,13 @@ def mux(job,p,out):
  blocks=data(p/'safe-confirmed-blocks'/'same-job-actual-three-protected-phone-blocks.json')
  need(blocks['this_is_not_video_or_stage_approval'] is True and
       blocks['require_actual_completed_GitHub_job_before_aggregate'] is True and
-      set(blocks['durable_blocks'])=={'1','2','3'} and
-      [blocks['durable_blocks'][str(i)]['verified'] for i in (1,2,3)]==[50,100,149],
-      'Durable exact verified blocks required before optional phone preview')
+      set(blocks['durable_blocks'])=={'0','1','2','3'} and
+      [blocks['durable_blocks'][str(i)]['verified'] for i in (0,1,2,3)]==[0,50,100,149],
+      'Durable exact verified prerehearsal and raw blocks required before optional phone preview')
+ receipt=data(p/'sealed-receipt-provider-readback'/'actual-sealed-receipts-readback.json')
+ need(receipt['artifact_id']>0 and receipt['bytes_verified'] is True and receipt['distinct_durable_before_optional_encode'] is True
+      and receipt['binding']==data(job/'runner-binding.json')['run'],
+      'Exact current safely published sealed raw receipt must independently verify before optional mux')
  need(not out.exists(),'do not overwrite trial artifact directory')
  out.mkdir()
  sequence=out/'.exact-raw-source-symlinks';sequence.mkdir()

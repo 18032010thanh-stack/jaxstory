@@ -15,12 +15,17 @@ def need(ok,e):
 def build(j):
  s=r(j/'spec.json'); native=r(j/'native.json'); stage=r(j/'preview-raster-contract.json')
  props=r(j/'causal-frame-native.json'); sub=r(j/'causal-subframe-native.json'); gait=r(j/'grounded-gait-probe.json'); misc=r(j/'live-misc-surface-proof.json')
- clock=r(j/'source-clock.json'); shape=r(j/'ceiling-source-cues.json')
+ clock=r(j/'source-clock.json'); shape=r(j/'ceiling-source-cues.json');weak_actor_clearance=r(j/'fridge-focused-native-physical.json')
  need(s['native_blend']==PREVIEW and s['episode']=='ep01-strength' and s['scene']=='s01-home' and
       s['production_trial_kind']==PURPOSE and s['preview_only'] is True and s['no_final_artifact'] is True and
       s['output_ordinals']==SCOPE and s['resolution']==[432,768] and s['blender_first_frame']==1,'Wrong isolated preview shape')
  common=h(j/PREVIEW)
  need(common==props['sha256']==sub['exact_native_sha']==gait['native_sha']==stage['preview_native_sha256']==native['native_sha256']==misc['actual_native_sha256']==shape['native_sha256'],'Wrong actual reopened report native hashes')
+ need(weak_actor_clearance['native_sha256']==common and [x['o'] for x in weak_actor_clearance['rows']]==list(range(53)),'Incomplete actual weak father support/solid geometry')
+ quarters=weak_actor_clearance['opening_hair_clearance_quarter_subframes']
+ need([x['ordinal'] for x in quarters]==[i/4 for i in range(24*4,33*4+1)] and not any(x['hair_or_face_against_solid_fridge'] for x in quarters) and
+      not any(x['head_hair_vs_fridge_solids_forbidden'] or x['right_arm_hand_vs_nonhandle_fridge_solids_forbidden'] for x in weak_actor_clearance['rows']),
+      'Actual existing freezer contact blocks scene; do not confuse intentional working grip with forbidden hair or face')
  need(native['method']=='actual-loaded-blender-style-v1' and native['resolution']==[432,768] and
       native['frame_range']==SCOPE and set(map(int,native['frames']))==set(range(149)) and len(native['diagnostics'])==149,'Incomplete formal preview preflight')
  need(not sub['door_collisions'] and not sub['board_collisions'] and sub['door_samples']==224 and sub['board_samples']==80,'Unreleased, masked, or interfering physical motion')
@@ -65,7 +70,7 @@ def build(j):
       'Hook must start with readable distinct reaching and make real shoulder/hand contact')
  need(min(row(i)['fixed_handle_surface_hits'].get('Fridge lower functional pull',0)for i in (25,31,36))>=15,
       'The active early second angle fails to expose grip and handle')
- pin=('spec.json','preview-raster-contract.json','native.json','donor.json','contract.json','causal-frame-native.json','causal-subframe-native.json','grounded-gait-probe.json','live-misc-surface-proof.json','ceiling-source-cues.json','source-clock.json')
+ pin=('spec.json','preview-raster-contract.json','native.json','donor.json','contract.json','causal-frame-native.json','causal-subframe-native.json','grounded-gait-probe.json','live-misc-surface-proof.json','ceiling-source-cues.json','fridge-focused-native-physical.json','source-clock.json')
  return {'schema':1,'scope':SCOPE,'source_sha256':SOURCE,'overall_purpose':PURPOSE,'preview_only':True,
          'actual_native_sha256':common,'scene_admission_result':'PRODUCER_REOPENED_NUMERIC_CHECKS_NO_VISUAL_APPROVAL',
          'episode_final_or_stage_lock_forbidden':True,'camera_lanes':lanes,'source_first_exterior_next_scope':149,'source_board_actual_release':98,

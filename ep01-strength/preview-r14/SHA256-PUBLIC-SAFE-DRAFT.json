@@ -1,11 +1,11 @@
 {
   "status": "inert_unactivated_qa_only_no_pixels",
-  "candidate_local_1080_sha256": "47293ccce4ca112cc36375ca1c86ee1ae38a4650fdbce2ca542b3081c45fa8e5",
-  "candidate_local_432_clone_sha256": "889cd252b90e698e954855ad34f13fca32e5f4e271ec115cfde40547e2843a84",
+  "candidate_local_1080_sha256": "7362861c084a13737fe18b053164a492e95a1dd8da89ffa303becaf7e0f1761d",
+  "candidate_local_432_clone_sha256": "ec2aebf1fba519d43e467b1773e7e8731d5822d0f98dab5f2ecbbe682d570640",
   "files": {
     "README.md": {
-      "sha256": "0dfcbb52bb014dfc97f1f5ed9c567b732f16a1bba61990d157c5f68d6edc1640",
-      "bytes": 2025
+      "sha256": "8634d021b9414a05d62e4df45640d5a05f31ed8b5534e9cd81d65dc49eb3ff84",
+      "bytes": 2182
     },
     "causal_native_preflight.py": {
       "sha256": "3be02046f35ef9fdf1eed5d8f77e816e87c78723876a716bb9718d502c3fd94f",
@@ -20,12 +20,12 @@
       "bytes": 2527
     },
     "durable_phone_blocks.py": {
-      "sha256": "a35d917f136ae44f4edeb93beb2ef7acc91222542e949069060e26efbb927f13",
-      "bytes": 10513
+      "sha256": "b4c028f069ac64c6ace19408d4aa4055d4faebdbf0e725168eeebec70ee8d7a6",
+      "bytes": 13648
     },
     "gha-ep01-r14-432-phone-motion-INERT.yml": {
-      "sha256": "c1d49cb9414ac282b155245291259422b7e02db3bc6c9b7d83357eb857742abb",
-      "bytes": 13374
+      "sha256": "80c6961cd251802f4c81339efa1ac2414c468a9d224ed8621d8b139755eaa0fc",
+      "bytes": 15933
     },
     "install_exact_preview_fork.py": {
       "sha256": "16d2efd1511f14968c8ae5e525641ae041da7f837db617f3564f42fd6283e8a6",
@@ -36,12 +36,12 @@
       "bytes": 1613
     },
     "preview_actual_admission.py": {
-      "sha256": "d89e20abbf4e9d5abe2111ab8ad61d2a29b9d0a2bf87222f18f5c5b515646975",
-      "bytes": 7467
+      "sha256": "4da60963dba9c0ad693695a161793f13cb5782f67bfdef9553bd82cb0ff50a35",
+      "bytes": 8247
     },
     "preview_only_mux.py": {
-      "sha256": "9c40174e616253c39dded1d3892a6eb95e1d76b824120b95cf1b8798a3849aca",
-      "bytes": 6828
+      "sha256": "495d7d646922bc2b3750fd1c8ab114c1b92d269c8e2a5659c1f2a81a13d1d011",
+      "bytes": 7255
     },
     "preview_provider_gate.py": {
       "sha256": "a786d3bf3bea4b7adb3aa2b60c915baa6abd4fd3d13d1b3795927e634e709504",
@@ -56,8 +56,8 @@
       "bytes": 1911
     },
     "source-overlay/build_strength.py": {
-      "sha256": "612b2e24fce74218c0bcca9187ba9e39e573298da805a1341939350999328060",
-      "bytes": 52555
+      "sha256": "0267d941e5bfc66b39888a39875fab2442ce06639b7407dd4a1dfe9320ce906b",
+      "bytes": 52828
     },
     "source-overlay/camera-author-intents.json": {
       "sha256": "eecc645b7a2ed987c25fb168b087a334e4dd1c2926b55e7468f1071c4407451f",
@@ -72,8 +72,8 @@
       "bytes": 3159
     },
     "source-overlay/fridge_clearance_and_support.py": {
-      "sha256": "aea052b7702b19a33780352a8bc979899d2b6920090f4068b0080980cff401b2",
-      "bytes": 3413
+      "sha256": "60295d49c746e0052a6e14ee306d4e0e426fe70ebfbc6ce2fc6c93ff6fed7804",
+      "bytes": 4278
     },
     "source-overlay/live_misc_surface_probe.py": {
       "sha256": "9e68fed9b60a60e0ed3d278632f100a9c398300968c08c9e715bef214c855897",

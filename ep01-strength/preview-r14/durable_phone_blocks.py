@@ -13,7 +13,10 @@ FULL=(0,148)
 BOUNDS=((0,49),(50,99),(100,148))
 BLOCK_LAST=len(BOUNDS)
 CERT_SHA='4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a'
-PART_NAME=re.compile(r'^ep01-r14-S01-phone-block-(?:01|02|03)-ciphertext-only$')
+PRERENDER_NAME='ep01-r14-S01-phone-prerender-ciphertext-only'
+SEALED_NAME='ep01-r14-S01-phone-original-sealed-motion-receipts-NOT-FINAL'
+RECEIPTS={'job.json','runner-binding.json','runner-receipt.json','plan.json','runner-proof.json','job-provider-readback.json','same-job-actual-three-protected-phone-blocks.json'}
+def artifact_name(n):return PRERENDER_NAME if n==0 else f'ep01-r14-S01-phone-block-{n:02d}-ciphertext-only'
 KEYS={'block.tar.zst.cms','block-public-attestation.json'}
 def must(x,e):
  if not x: raise ValueError(e)
@@ -56,23 +59,32 @@ def checkpoint_delta(root,store,current,prev,tar):
  return {**result,'unique_new_objects':add,'new_object_bytes':sum(add.values()),'expected_job_sha256':new['job_sha256'],
   'previous_snapshot_sha256':sha(store/'snapshots'/f'{prev}.json')if prev else None,'actual_snapshot_relative_path':f'snapshots/{current}.json'}
 def prepare(n,job,proof,out,cert):
- e=env(); must(1<=n<=BLOCK_LAST,'invalid block ordinal')
+ e=env(); must(0<=n<=BLOCK_LAST,'invalid checkpoint block ordinal')
  must(sha(cert)==CERT_SHA,'wrong public recovery cert')
  must(not out.is_relative_to(job) and not out.exists(),'surprising output directory')
- ctx=read(job/'runner-binding.json')['run'];b=read(job/'runner-binding.json')
+ p=read(proof/'plan.json');j=v1.load_job(job,verify_tools=True);spec=j['spec']
+ expected,allowed=v1.runners.binding(proof/'plan.json','shard-01',proof/'runner-proof.json',sha(job/'job.json'),spec['output_ordinals'],False)
+ must(allowed==exact_set(*FULL),'actual independent upstream binding is not the complete one-host policy')
+ if n:
+  b=read(job/'runner-binding.json');must(b==expected,'official worker did not retain its independently verified original binding')
+  pprev=read(proof/'durable'/f'readback-{n-1:02d}'/'actual-durable-block-readback.json')
+  must(pprev['binding']==b['run'] and pprev['verified']==(BOUNDS[n-2][1]+1 if n>1 else 0),
+       'prior bound actual artifact checkpoint was not successfully read back')
+ else:
+  b=expected;must(not (job/'runner-binding.json').exists(),'official renderer began before pre-render checkpoint')
+ ctx=b['run']
  for k,v in {'repository':REPO,'job_key':e['GITHUB_JOB'],'run_id':int(e['GITHUB_RUN_ID']),
      'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'workflow_commit':e['GITHUB_SHA'],'runner_name':e['RUNNER_NAME']}.items():must(ctx[k]==v,'runner binding changed')
- p=read(proof/'plan.json');j=v1.load_job(job,verify_tools=True);spec=j['spec']
  must(spec['production_trial_kind']=='ep01_s01_r14_phone_mute_motion_only' and spec['scene']=='s01-home' and spec['output_ordinals']==list(FULL) and spec['resolution']==[432,768] and spec.get('preview_only') is True and spec.get('no_final_artifact') is True and spec['execution_policy']=='github_actions_only','mis-scoped producer attempt')
  must(p['core']==b['core']==[list(FULL)] and set(p['shards'])=={'shard-01'} and not b['fixture_test_only'] and b['job_sha256']==sha(job/'job.json') and b['plan_sha256']==sha(proof/'plan.json'),'incomplete/incorrect canonical whole motion basis')
- a,z=BOUNDS[n-1]
+ a,z=BOUNDS[n-1] if n else (0,-1)
  actual,missing=v1.scan(job,j,deep=True)
  must(set(actual)==exact_set(0,z) and set(missing)==(exact_set(z+1,FULL[1]) if z<FULL[1] else set()),'actual exact block coverage not committed')
  result=job/'runner-receipt.json'
  if n==BLOCK_LAST:must(read(result)==v1.runners.seal(b,{i:v[1]for i,v in actual.items()}),'not exact full original runner receipt')
  else:must(not result.exists(),'unexpected full-worker seal for partial frames')
- name=f'ep01-r14-S01-phone-block-{n:02d}-ciphertext-only'; must(PART_NAME.fullmatch(name),'unexpected artifact name')
- sn=f'ep01-r14-S01-phone-raw-{n:02d}';last=f'ep01-r14-S01-phone-raw-{n-1:02d}'if n>1 else None
+ name=artifact_name(n)
+ sn=f'ep01-r14-S01-phone-raw-{n:02d}';last=f'ep01-r14-S01-phone-raw-{n-1:02d}'if n>0 else None
  store=proof/'durable-blocks-private-store'
  out.mkdir(mode=0o700); tar=out.parent/f'{sn}.tar';zstd=out.parent/f'{sn}.tar.zst'
  try:
@@ -85,17 +97,17 @@ def prepare(n,job,proof,out,cert):
   cipher.chmod(0o600)
   val={k:d[k]for k in ('snapshot','manifest_sha256','new_objects','verified','missing','previous_snapshot_sha256','expected_job_sha256','actual_snapshot_relative_path','new_object_bytes')}
   write(out/'block-public-attestation.json',{'artifact_name':name,'sha256_ciphertext':sha(cipher),'ciphertext_bytes':cipher.stat().st_size,
-     'same_actual_single_runner_binding':ctx,'full_scene_range':list(FULL),'raw_block':[a,z],'verified_through':z,
+     'same_actual_single_runner_binding':ctx,'full_scene_range':list(FULL),'raw_block':[a,z] if n else None,'verified_through':z,'before_any_pixels':n==0,
      'actual_full_runner_receipt_sealed':n==BLOCK_LAST,'checkpoint_private_opaque':val,'no_stage_or_final_approval':True})
   must({x.name for x in out.iterdir()}==KEYS,'unsafe block artifact content')
  finally:
   for f in (tar,zstd):
    if f.exists():f.unlink()
- print(f'Exact official encrypted checkpoint prepared after own source frame range {a}:{z}; actual total {z+1}; GitHub readback still pending')
+ print(f'Exact official encrypted checkpoint prepared, block={n}, actual pixels={z+1}; GitHub readback pending')
 def readback(n,jobdir,package,aid):
- e=env();must(1<=n<=BLOCK_LAST and aid>0 and (jobdir/'job.json').is_file(),'invalid real checkpoint readback')
+ e=env();must(0<=n<=BLOCK_LAST and aid>0 and (jobdir/'job.json').is_file(),'invalid real checkpoint readback')
  host=f'repos/{REPO}/actions/artifacts/{aid}'; local=read(package/'block-public-attestation.json')
- must(local['artifact_name']==f'ep01-r14-S01-phone-block-{n:02d}-ciphertext-only','wrong approved block archive name')
+ must(local['artifact_name']==artifact_name(n),'wrong approved block archive name')
  dest=package.parent/f'readback-{n:02d}';must(not dest.exists(),'existing independent readback evidence')
  dest.mkdir(mode=0o700);part=dest/'part.zip'
  for i in range(12):
@@ -122,12 +134,12 @@ def final_receipts(job,proof,out):
  env()
  j=v1.load_job(job,verify_tools=True);b=read(job/'runner-binding.json');raw,miss=v1.scan(job,j,deep=True)
  must(set(raw)==exact_set(*FULL) and not miss and read(job/'runner-receipt.json')==v1.runners.seal(b,{n:q[1]for n,q in raw.items()}),'Final runner job not actually completed at total 149 actual phone frames')
- actual=[proof/'durable'/f'readback-{n:02d}'/'actual-durable-block-readback.json' for n in range(1,BLOCK_LAST+1)]
+ actual=[proof/'durable'/f'readback-{n:02d}'/'actual-durable-block-readback.json' for n in range(0,BLOCK_LAST+1)]
  digest={}
  for i,f in enumerate(actual):
   p=read(f)
-  must(p['binding']==b['run'] and p['verified']==BOUNDS[i][1]+1 and bool(p['sealed_full_motion'])==(i==BLOCK_LAST-1),'Missing actual independently verified three block artifacts')
-  digest[str(i+1)]=p
+  must(p['binding']==b['run'] and p['verified']==(BOUNDS[i-1][1]+1 if i else 0) and bool(p['sealed_full_motion'])==(i==BLOCK_LAST),'Missing actual independently verified native/three block artifacts')
+  digest[str(i)]=p
  must(not out.exists(),'final metadata output path existed')
  out.mkdir(mode=0o700)
  for path in ('job.json','runner-binding.json','runner-receipt.json'):
@@ -135,10 +147,32 @@ def final_receipts(job,proof,out):
  for name in ('plan.json','runner-proof.json','job-provider-readback.json'):
   v1.copy_verified(proof/name,out/name,sha(proof/name))
  write(out/'same-job-actual-three-protected-phone-blocks.json',{'this_is_not_video_or_stage_approval':True,'require_actual_completed_GitHub_job_before_aggregate':True,'durable_blocks':digest})
+def readback_receipts(job,proof,aid):
+ e=env();must(aid>0,'invalid sealed receipt artifact ID')
+ d=proof/'safe-confirmed-blocks';must({x.name for x in d.iterdir()}==RECEIPTS,'unexpected sealed public-safe receipt export set')
+ b=read(job/'runner-binding.json');must(sha(d/'runner-receipt.json')==sha(job/'runner-receipt.json'),'sealed receipt is not the actual root verified raw file')
+ dest=proof/'sealed-receipt-provider-readback';dest.mkdir(mode=0o700)
+ part=dest/'actual.zip';host=f'repos/{REPO}/actions/artifacts/{aid}'
+ for i in range(12):
+  try:
+   m=json.loads(cli('gh','api',host))
+   must(m['id']==aid and not m['expired'] and m['name']==SEALED_NAME and m['workflow_run']['id']==int(e['GITHUB_RUN_ID']) and m['workflow_run']['head_sha']==e['GITHUB_SHA'],'not this exact sealed proof artifact')
+   with part.open('wb')as fh:subprocess.run(['gh','api',host+'/zip'],stdout=fh,stderr=subprocess.DEVNULL,check=True,timeout=60)
+   zipsha=sha(part);must(m['digest']=='sha256:'+zipsha and part.stat().st_size==m['size_in_bytes'],'wrong sealed GitHub ZIP size/digest')
+   with zipfile.ZipFile(part)as z:
+    must(len(z.namelist())==len(RECEIPTS) and set(z.namelist())==RECEIPTS,'wrong independent receipt member set')
+    for k in RECEIPTS:
+     must(z.getinfo(k).file_size==(d/k).stat().st_size,'receipt length differs')
+     with z.open(k)as fh:must(hashlib.file_digest(fh,'sha256').hexdigest()==sha(d/k),'own original actual receipt differs from externally returned bytes')
+   write(dest/'actual-sealed-receipts-readback.json',{'artifact_id':aid,'zip_sha256':zipsha,'artifact_name':SEALED_NAME,'bytes_verified':True,'distinct_durable_before_optional_encode':True,'binding':b['run']})
+   part.unlink();print(f'Sealed official raw receipt set externally verified ({aid}), independent of optional mux.');return
+  except (subprocess.SubprocessError,ValueError,KeyError,zipfile.BadZipFile,OSError):time.sleep(10)
+ raise RuntimeError('Raw-motion receipt archive not externally verified; keep durable raw blocks, do not produce optional preview.')
 def main():
  a,*p=sys.argv[1:]
  if a=='prepare':n,job,proof,out,cert=p;prepare(int(n),*(Path(z).resolve()for z in (job,proof,out,cert)))
  elif a=='readback': n,job,out,aid=p;readback(int(n),Path(job).resolve(),Path(out).resolve(),int(aid))
+ elif a=='readback-receipts':job,proof,aid=p;readback_receipts(Path(job).resolve(),Path(proof).resolve(),int(aid))
  elif a=='final-receipts':final_receipts(*(Path(z).resolve()for z in p))
  else:raise ValueError('Unknown offline-disabled workflow stage')
 if __name__=='__main__':main()

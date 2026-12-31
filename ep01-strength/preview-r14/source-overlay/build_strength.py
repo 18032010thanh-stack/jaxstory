@@ -230,7 +230,11 @@ fade_at(D,1,False)
 for s0,x,y,lean,arm,emotion in [(0,-3.54,-.80,11,-23,135),(.19,-3.50,-.8,14,-34,135),(.42,-3.43,-.8,17,-38,18),
                              (.76,-3.32,-.8,15,-34,18),(25/30,-3.32,-.8,16,-34,18),(28/30,-3.31,-.8,19,-36,18),
                              (32/30,-3.30,-.8,16,-33,18),(1.20,-3.29,-.8,14,-32,18)]:
-    d(frame(s0),K,(x-1.22,y-.35),90,lean,left=-10,right=arm,legs=(0,-7),head=(14,0,-4),ex=emotion)
+    # At the strongest squeeze keep the original auburn hair clear of the
+    # closed upper freezer without shifting the same native torso/palm/practical.
+    # Local head joint only; keep full original downward gaze at both anchors.
+    head_q=2 if s0==28/30 else 14
+    d(frame(s0),K,(x-1.22,y-.35),90,lean,left=-10,right=arm,legs=(0,-7),head=(head_q,0,-4),ex=emotion)
 S['fridge_contact_target_is_fixed_to_external_pull_face']=True
 # The actual gag here is a small knee buckle beside the closed fridge. The
 # camera reorients to confirm the raised hands and seated frame, not a slide
