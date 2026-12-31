@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "015a608412c4836ed877bf332ff014dcebcc5058",
+  "run_id": 53012636961,
+  "run_attempt": 1,
+  "job_id": 164146011674,
+  "native_sha256": "3a8f4b4e68003a78fbdc2946377bf32f36178da343ab47bca3370e95e1d6c447",
+  "snapshot_sha256": "4f0ec92630ba7b0b9e66744071217afdf47f479afe3a526fa77ef2f400fb3f2c",
+  "authorized_output_ordinals": [
+    16,
+    105
+  ],
+  "producer": "a2-family-parking",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_V11_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh current actual independent provider 147 frames all state/diagnostics/cinematic and full actual targeted/optical rows exactly equal prior R13, current genuine neutral separately rebuilt all24 identities match. Producer, A5 and Root independently affirmed exact new native 354 pairs/51667 records, source intent and full geometry; prior approval not reused. Only two actual retake outputs 16,105; prior visual issues await actual new images, no motion/scene/final approval.",
+  "evidence_commit": "500f054680b06fb52c1ddc681b91ee3eb49c74a1",
+  "evidence_files": {
+    "physical.json": "d243d7b2b36d9f4f724652f599278982a0ded93d875ba893b57b2bdeddc800e6",
+    "contract.json": "987c7a8d2d358f93a32f86180ecbc7478942fc7c48a85b1f5f65421a723b55d8",
+    "donor.json": "dd5d927dd95223f7e7b9526cb8034fae40b5f6ffe9d1a4e3cdbe637f59cdd19c",
+    "cinematic.json": "09d6d11180050636a188a9b9866913a36accdf7a66729f4ad3cd166a775f6122",
+    "role-source-evidence.json": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3",
+    "canonical-donor-evidence.json": "1c1a890f3bfb04e1d64d77d3c330acd20d252be69038fe9d6a7c8dfd40ab3338",
+    "canonical-outfit-evidence.json": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a",
+    "camera-source-intents.json": "e07eb03a629c18e4d26e97a61e408ac4066d15e17801cd398a80daa8b56c15a6"
+  }
+}
