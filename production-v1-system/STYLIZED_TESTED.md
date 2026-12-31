@@ -1,4 +1,6 @@
-# Direct stylized stage: measured synthetic integration test
+# Direct stylized stage: historical measured synthetic integration test
+
+Historical test at system commit 5f257f28e6833b210ae042c80d502872d387d43d, before owner changed default delivery to English and production to GitHub runners only. Numeric test signals were never production audio. Current [family policy tests](FAMILY_POLICY_TESTED.md) supersede language/render policy; do not use the historical VI fixture as a new production default. Use pinned earlier code to reproduce old VI test.
 
 Reproduce from repository root (Linux, Python/Pillow, Blender 4.3.2 and FFmpeg with libass):
 

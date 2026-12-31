@@ -5,7 +5,7 @@
   "episode": "episode-001",
   "scene": "scene-01",
   "attempt": "try-01",
-  "backend": "cloud-blender-4.3.2-cpu",
+  "backend": "github-actions-ACTUAL_RUNNER_ENGINE_OS_DEVICE",
   "source_clock": "source-clock.json",
   "native_blend": "native.blend",
   "style_contract": "contract.json",
@@ -39,5 +39,6 @@
     1080,
     1920
   ],
-  "engine": "BLENDER_WORKBENCH"
+  "engine": "BLENDER_WORKBENCH",
+  "execution_policy": "github_actions_only"
 }

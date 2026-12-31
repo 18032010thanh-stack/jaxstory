@@ -80,7 +80,7 @@ def family_roles(root,c,s,deps):
     need(len(leads)==1,"identify exact story lead from whole source")
     lead=leads[0];lead_src=src[lead]["family_role"];lead_tgt=tgt[mp[lead]["actor"]]["family_role"]
     # Main Redhead is older brother. A technical actor named Lead is never evidence of the younger brother.
-    need(lead_tgt=="redhead_older_main","default family main actor is Redhead older brother")
+    need(lead_tgt=="redhead_older_main" and mp[lead]["actor"]=="Redhead" and tgt[mp[lead]["actor"]]["canonical_actor_id"]=="Redhead","default family main actor is exact Redhead older brother ID")
     if lead_src not in {"older_black_hair_son","redhead_older_main"}:
         ov=c.get("explicit_other_source_lead_recast")
         need(isinstance(ov,dict) and ov["source_role"]==lead and ov["rationale"].strip(),"not the older black-haired son; do not auto-cast younger/other Lead")

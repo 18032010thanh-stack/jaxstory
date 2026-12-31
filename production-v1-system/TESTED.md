@@ -1,5 +1,7 @@
 # Recorded local smoke test (synthetic, not an episode)
 
+Historical synthetic recovery evidence, not current production rendering authorization. Production new policy requires free authorized GitHub Actions only; see [family policy tests](FAMILY_POLICY_TESTED.md).
+
 Environment: Blender 4.3.2, actual cloud CPU Workbench in a Linux workspace; two threads in each Blender invocation; Python/Pillow and FFmpeg. Test entry point: `python3 production-v1-system/smoke_test.py NEW_OUTPUT_DIRECTORY`.
 
 | Proven on this fixture | Observation |

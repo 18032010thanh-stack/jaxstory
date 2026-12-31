@@ -45,26 +45,6 @@
     }
   },
   "targets": {
-    "red": {
-      "donor_id": "ACTUAL_PINNED_DONOR_ID",
-      "donor_source_actor_id": "original-redhead",
-      "wardrobe": "preserve",
-      "outfit_intent": "preserve canonical red-black streetwear jacket, black inner shirt, star necklace, jeans; red hair/skin/face/native rig locked",
-      "identity_overrides": {},
-      "canonical_actor_id": "PINNED_REDHEAD_OLDER_BROTHER_ACTOR",
-      "family_role": "redhead_older_main",
-      "story_assignment": "lead",
-      "outfit_elements": {
-        "outer": "red_black_streetwear_jacket",
-        "inner": "black_shirt",
-        "necklace": "star",
-        "pants": "jeans"
-      },
-      "outfit_witness": {
-        "path": "redhead-outfit-witness.json",
-        "sha256": "ACTUAL_REDHEAD_OUTFIT_WITNESS_SHA"
-      }
-    },
     "black": {
       "donor_id": "ACTUAL_PINNED_DONOR_ID",
       "donor_source_actor_id": "original-older-black-haired-son",
@@ -84,11 +64,31 @@
       "wardrobe": "preserve",
       "outfit_intent": "preserve distinct younger brother canonical identity and wardrobe",
       "identity_overrides": {}
+    },
+    "Redhead": {
+      "donor_id": "ACTUAL_PINNED_DONOR_ID",
+      "donor_source_actor_id": "original-redhead",
+      "wardrobe": "preserve",
+      "outfit_intent": "preserve canonical red-black streetwear jacket, black inner shirt, star necklace, jeans; red hair/skin/face/native rig locked",
+      "identity_overrides": {},
+      "canonical_actor_id": "Redhead",
+      "family_role": "redhead_older_main",
+      "story_assignment": "lead",
+      "outfit_elements": {
+        "outer": "red_black_streetwear_jacket",
+        "inner": "black_shirt",
+        "necklace": "star",
+        "pants": "jeans"
+      },
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "ACTUAL_REDHEAD_OUTFIT_WITNESS_SHA"
+      }
     }
   },
   "mapping": {
     "lead": {
-      "actor": "red",
+      "actor": "Redhead",
       "change_intent": "deliberate_role_swap",
       "why": "owner-directed protagonist/seat swap, retains source lead's story/actions"
     },

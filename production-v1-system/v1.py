@@ -5,6 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import style_guard as style
 import family_policy as family
+import runner_policy as runners
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "production-assets/tools/frame-receipt/frame_receipt.py"
@@ -118,11 +119,11 @@ def profile(spec, clock):
     must(clock["schema"]==SCHEMA and clock["output_fps"]=="30/1" and SHA.fullmatch(clock["source_sha256"]), "bad source clock")
     return a,b
 
-def tools():
+def tools(render=True):
     import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
-            "pinned_receipt_helper":digest(HELPER),"blender_binary":digest(exe("blender")),
-            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py")}
+            "pinned_receipt_helper":digest(HELPER),**({"blender_binary":digest(exe("blender"))} if render else {}),
+            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py"),"runner_policy":digest(HERE/"runner_policy.py")}
 
 def init(root):
     with locked(root):
@@ -130,6 +131,10 @@ def init(root):
         spec = read(spec_file)
         clock = read(safe(root,spec["source_clock"]))
         a,b = profile(spec,clock)
+        if not family.fixture(spec):
+            must(spec.get("execution_policy")=="github_actions_only" and spec["backend"].startswith("github-actions-"),"production backend must be GitHub Actions only")
+            must(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_RUN_ID") and os.environ.get("GITHUB_REPOSITORY"),
+                 "lock production job on authorized GitHub runner runtime, no cloud render fallback")
         names = ["spec.json",spec["source_clock"],spec["native_blend"],*spec["dependencies"]]
         must(len(set(names))==len(names) and all(n not in {"job.json",".run.lock"} and
              not n.startswith(("chunks/","staging/","review/")) for n in names), "invalid or duplicate immutable input path")
@@ -141,7 +146,7 @@ def init(root):
         fresh(safe(root,"job.json"),job)
         return {"job_sha256":digest(root/"job.json"),"first":a,"last":b}
 
-def load_job(root, verify_tools=True):
+def load_job(root, verify_tools=False):
     j = read(safe(root,"job.json")); s = j["spec"]
     must(j["schema"]==SCHEMA, "unsupported job")
     for n,h in j["files"].items():
@@ -153,6 +158,9 @@ def load_job(root, verify_tools=True):
     if state is not None:must(j["style_state"]=={k:v for k,v in state.items() if k!="fixed"},"stylized lock mismatch")
     if verify_tools:
         must(j["tools"]==tools(), "renderer/worker/tool identity changed; no automatic resume")
+    else:
+        must({k:v for k,v in j["tools"].items() if k!="blender_binary"}==tools(render=False),
+             "receipt/worker/tool identity changed; use pinned tooling")
     return j
 
 def receipt_call(action, root, directory, low, high):
@@ -179,7 +187,7 @@ def scan(root,job,deep=False):
             a,b=r["first"],r["last"]
             must(lo<=a<=b<=hi and re.fullmatch(rf"{a:08d}-{b:08d}-[0-9a-f]{{12}}",d.name), "invalid committed chunk range/name")
             files={f"render_{n:08d}.png" for n in range(a,b+1)}
-            optional={"receipt.json","blender.log","carry-evidence.json"}
+            optional={"receipt.json","blender.log","carry-evidence.json","runner-evidence.json"}
             must({x.name for x in d.iterdir()}-optional==files, "unexpected/absent chunk file")
             must(all(not x.is_symlink() and x.is_file() for x in d.iterdir()), "nonregular chunk content")
             must(r["schema"]==1 and r["kind"]=="raw" and r["lock_sha256"]==lock_sha and
@@ -205,11 +213,22 @@ def plan(root,deep=False):
                 "verification":"file_sha256+decoded_rgb" if deep else "file_sha256_against_verified_receipt",
                 "abandoned_staging_ignored":len(list(safe(root,"staging").glob("*")))}
 
-def run_render(root,threads,limit,only):
+def run_render(root,threads,limit,only,runner_plan=None,shard=None,runner_proof=None):
     must(1<=threads<=64 and limit>=0, "invalid threads/limit")
     with locked(root):
-        j=load_job(root); existing,miss=scan(root,j)
-        requested=set(miss)
+        j=load_job(root,verify_tools=True); existing,miss=scan(root,j)
+        synthetic=family.fixture(j["spec"])
+        binding=None;allowed=set(miss)
+        if not synthetic or any((runner_plan,shard,runner_proof)):
+            must(runner_plan and shard and runner_proof,"production render requires authorized GitHub runner plan, shard and proof; no cloud fallback")
+            binding,allowed=runners.binding(runner_plan,shard,runner_proof,digest(root/"job.json"),j["spec"]["output_ordinals"],synthetic)
+            bind=safe(root,"runner-binding.json")
+            if bind.exists():must(read(bind)==binding,"cannot resume shard on different unverified runner context")
+            else:
+                must(not existing,"runner shard must start from clean immutable job")
+                fresh(bind,binding)
+            must(set(existing)<=allowed,"worker has out-of-scope/overlapping frames")
+        requested=set(miss)&allowed
         if only:
             lo,hi=j["spec"]["output_ordinals"]
             requested=set()
@@ -219,10 +238,12 @@ def run_render(root,threads,limit,only):
                 a,b=map(int,m.groups())
                 must(lo<=a<=b<=hi,"--only outside job")
                 requested.update(range(a,b+1))
+            must(binding is None or requested<=allowed,"requested render outside authorized runner shard")
             requested.intersection_update(miss)
         batch=sorted(requested)
         if limit: batch=batch[:limit]
         if not batch:
+            if binding and set(existing)==allowed:seal_runner(root,binding,existing)
             return {"rendered":0,"verified":len(existing),"missing":ranges(miss)}
         first,last=j["spec"]["output_ordinals"]; s=j["spec"]
         groups=ranges(batch)
@@ -235,7 +256,7 @@ def run_render(root,threads,limit,only):
                        "-t",str(threads),"--python-exit-code","1","--python",str(HERE/"blender_worker.py"),
                        "--",str(root/"job.json"),str(stage),json.dumps(groups)],stdout=log,stderr=subprocess.STDOUT)
         must(proc.returncode==0, f"Blender exit {proc.returncode}; staged files are untrusted ({stage.name})")
-        load_job(root)  # any mid-render input change invalidates staged output
+        load_job(root,verify_tools=True)  # any mid-render input change invalidates staged output
         c=safe(root,"chunks"); c.mkdir(exist_ok=True)
         delivered=[]
         for a,b in groups:
@@ -249,8 +270,82 @@ def run_render(root,threads,limit,only):
             d.rename(destination)
             delivered.append(destination.name)
         shutil.rmtree(stage)
+        if binding:
+            all_frames,_=scan(root,j)
+            if set(all_frames)==allowed:seal_runner(root,binding,all_frames)
         return {"rendered":len(batch),"verified":len(existing)+len(batch),"missing":ranges(set(miss)-set(batch)),
                 "seconds":round(time.monotonic()-started,3),"threads":threads,"committed":delivered}
+
+def seal_runner(root,binding,frames):
+    receipt=runners.seal(binding,{k:v[1] for k,v in frames.items()})
+    dst=safe(root,"runner-receipt.json")
+    if dst.exists():must(read(dst)==receipt,"worker receipt changed")
+    else:fresh(dst,receipt)
+    return receipt
+
+def runner_provenance(root,j,frames):
+    if family.fixture(j["spec"]):return {}
+    job_sha=digest(root/"job.json");origins={}
+    for n,(f,row) in frames.items():
+        p=safe(f.parent,"runner-evidence.json")
+        must(p.is_file(),"actual provider-verified GitHub aggregate evidence missing; do not release local/raw worker output")
+        data=read(p);o=data["origins"][str(n)]
+        must(data["job_sha256"]==job_sha and o["provider"]=="github_actions" and not o["fixture_test_only"] and
+             o["raw_sha256"]==row["file_sha256"] and all(SHA.fullmatch(o[k]) for k in
+                ("plan_sha256","provider_results_sha256","runner_receipt_sha256","provider_readback_sha256","artifact_readback_sha256","common_rgb_witness")),
+             "frame GitHub provenance missing/changed")
+        prev=o["original_job_sha256"]
+        for link in o.get("carry_chain",[]):
+            must(link["old_job_sha256"]==prev and SHA.fullmatch(link["approval_sha256"]),"broken GitHub carry lineage")
+            prev=link["new_job_sha256"]
+        must(prev==job_sha,"GitHub evidence belongs to another job")
+        origins[n]=o
+    return origins
+
+def runner_partition(root,capacity,out,workers,scope):
+    with locked(root):
+        j=load_job(root);ok,miss=scan(root,j)
+        if ok:runner_provenance(root,j,ok)
+        only=None
+        if scope:
+            only=[]
+            for part in scope:
+                m=re.fullmatch(r"(\d+):(\d+)",part);must(m,"runner --only inclusive START:END")
+                only.append(list(map(int,m.groups())))
+        p=runners.make_plan(digest(root/"job.json"),j["spec"]["output_ordinals"],miss,capacity,workers,family.fixture(j["spec"]),only)
+        fresh(out,p);return {"plan_sha256":digest(out),"shards":p["shards"],"status":p["status"]}
+
+def runner_aggregate(root,plan_file,results_file,shard_dirs):
+    p=read(plan_file);names=sorted(p["shards"])
+    must(len(names)==len(shard_dirs) and len(set(shard_dirs))==len(names) and root not in shard_dirs,"one distinct authorized worker directory per shard")
+    with contextlib.ExitStack() as e:
+        for d in sorted([root,*shard_dirs]):e.enter_context(locked(d))
+        j=load_job(root);ok,miss=scan(root,j);h=digest(root/"job.json");fixture=family.fixture(j["spec"])
+        if ok:runner_provenance(root,j,ok)
+        need=runners.check_plan(p,h,j["spec"]["output_ordinals"],fixture)
+        must(need<=set(miss),"duplicate/overlapping aggregate outputs already committed")
+        receipts={};all_rows={}
+        for name,d in zip(names,shard_dirs):
+            wj=load_job(d);must(digest(d/"job.json")==h,"worker native/tool/render job differs")
+            raw,_=scan(d,wj,deep=True)
+            rp=safe(d,"runner-receipt.json");r=read(rp);b=read(safe(d,"runner-binding.json"))
+            must(r==runners.seal(b,{k:v[1] for k,v in raw.items()}),"worker receipt missing/different actual raw")
+            receipts[name]={**r,"receipt_sha256":digest(rp)};all_rows[name]=raw
+        owner,origins=runners.verify_provider_results(plan_file,results_file,receipts,h,j["spec"]["output_ordinals"],fixture)
+        chunks=safe(root,"chunks");chunks.mkdir(exist_ok=True)
+        staging=safe(root,"staging");staging.mkdir(exist_ok=True)
+        stage=Path(tempfile.mkdtemp(prefix="github-aggregate-",dir=staging))
+        try:
+            for a,b in ranges(need):
+                d=stage/f"{a:08d}-{b:08d}";d.mkdir()
+                for i in range(a,b+1):
+                    f,row=all_rows[owner[i]][i];copy_verified(f,d/f"render_{i:08d}.png",row["file_sha256"])
+                receipt_call("record",root,d,a,b);receipt_call("verify",root,d,a,b)
+                fresh(d/"runner-evidence.json",{"schema":1,"job_sha256":h,"origins":{str(i):origins[i] for i in range(a,b+1)}})
+            for a,b in ranges(need):(stage/f"{a:08d}-{b:08d}").rename(chunks/f"{a:08d}-{b:08d}-{uuid.uuid4().hex[:12]}")
+            return {"aggregated":len(need),"missing":ranges(set(miss)-need),"independent_shards":len(names),"fixture_test_only":fixture,
+                    "status":"provider proof consistency and actual RGB witness verified; not proof of external identity if supplied evidence false"}
+        finally:shutil.rmtree(stage)
 
 def copy_verified(src,dst,h):
     dst.parent.mkdir(parents=True,exist_ok=True)
@@ -272,6 +367,8 @@ def checkpoint(root,store,snapshot):
     with locked(root),locked(store):
         j=load_job(root); ok,miss=scan(root,j)
         files={"job.json",*j["files"]}
+        for n in ("runner-binding.json","runner-receipt.json"):
+            if safe(root,n).exists():files.add(n)
         for d in {p.parent for p,_ in ok.values()}:
             files.update(p.relative_to(root).as_posix() for p in d.iterdir())
         hashes={}
@@ -322,6 +419,7 @@ def carry_plan(previous,current,evidence=None):
         for path in sorted([previous,current]): es.enter_context(locked(path))
         old,new=load_job(previous),load_job(current)
         ok,_=scan(previous,old); current_ok,miss=scan(current,new)
+        old_origins=runner_provenance(previous,old,ok);runner_provenance(current,new,current_ok)
         a,b=old["spec"],new["spec"]
         must(a.get("workflow","exact_v1")==b.get("workflow","exact_v1") and a.get("stage")==b.get("stage"),"carry across stage/mode forbidden")
         must(all(a[k]==b[k] for k in ("episode","scene","backend","engine","resolution","output_ordinals","blender_first_frame")),
@@ -376,6 +474,12 @@ def carry_plan(previous,current,evidence=None):
                          "approval_sha256":digest(evidence),"reviewer":e["independent_qa"],"range":[l,r],
                          "old_raw_sha256":{str(i):ok[i][1]["file_sha256"] for i in range(l,r+1)},
                          "witnesses":e["witness_ordinals"],"approval":e,"old_signoffs_not_inherited":True})
+                    if old_origins:
+                        oo={}
+                        for i in range(l,r+1):
+                            o=json.loads(json.dumps(old_origins[i]));o.setdefault("carry_chain",[]).append({"old_job_sha256":h1,"new_job_sha256":h2,"approval_sha256":digest(evidence)})
+                            oo[str(i)]=o
+                        fresh(d/"runner-evidence.json",{"schema":1,"job_sha256":h2,"origins":oo})
                 for l,r in ranges(selected):
                     (stage/f"{l:08d}-{r:08d}").rename(c/f"{l:08d}-{r:08d}-{uuid.uuid4().hex[:12]}")
                 return {"carried":len(selected),"missing":ranges(set(miss)-selected),"status":"raw exact carry, scene review pending"}
@@ -432,6 +536,7 @@ def picture(root,out):
     must(not out.exists() and not out.is_relative_to(root),"picture needs a new directory outside job")
     with locked(root):
         j=load_job(root); ok,miss=scan(root,j,deep=True)
+        runner_provenance(root,j,ok)
         must(not miss,"scene is incomplete")
         frames=[ok[k][0] for k in sorted(ok)]
         out.parent.mkdir(parents=True,exist_ok=True)
@@ -491,6 +596,7 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
             a,b=s["output_ordinals"]
             must(a==end+1 and s["resolution"]==resolution and j["files"][s["source_clock"]]==key,"scene seam gap/overlap or clock mismatch")
             ok,miss=scan(root,j)
+            runner_provenance(root,j,ok)
             must(not miss,"missing actual scene frames")
             frames.extend(ok[k][0] for k in range(a,b+1));end=b
         clock=read(safe(roots[0],specs[0]["source_clock"]))
@@ -557,7 +663,7 @@ def style_witness(root,video,out,n):
         j=load_job(root);s=j["spec"];must(s.get("workflow")==style.MODE,"wrong workflow")
         clock=read(safe(root,s["source_clock"]))
         must(digest(video)==clock["source_sha256"],"wrong original source")
-        ok,_=scan(root,j);must(n in ok,"requested witness lacks committed actual render")
+        ok,_=scan(root,j);runner_provenance(root,j,ok);must(n in ok,"requested witness lacks committed actual render")
         i=clock["output_to_source_ordinal"][n]
         out.mkdir(parents=True)
         raw,row=ok[n];dst=out/"modified.png";copy_verified(raw,dst,row["file_sha256"])
@@ -582,7 +688,7 @@ def review_stage(root,review_file,out,lock11,existing_job=None):
              all(x["status"]=="PASS" and x["evidence"] for x in q["checks"].values()),"manual stage review incomplete")
         ledger=style.ref(proof_root,q["issue_ledger"])
         style.issues(style.read_issues(ledger),True)
-        ok,miss=scan(root,j,deep=True);clock=read(safe(root,s["source_clock"]))
+        ok,miss=scan(root,j,deep=True);runner_provenance(root,j,ok);clock=read(safe(root,s["source_clock"]))
         seen=set();witnesses=[];witness_metadata=[]
         for wr in q["witnesses"]:
             wp=style.ref(proof_root,wr);w=read(wp)
@@ -643,7 +749,9 @@ def main():
     args("style-issue-add","ledger","event")
     q=args("style-audio-check","audio_evidence","wav");q.add_argument("frames",type=int);q.add_argument("source_sha256");q.add_argument("--job",type=Path);q.add_argument("--fixture-test",action="store_true")
     args("init","job");args("plan","job").add_argument("--deep",action="store_true")
-    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append")
+    q=args("render","job");q.add_argument("--threads",type=int,default=2);q.add_argument("--limit",type=int,default=0);q.add_argument("--only",action="append");q.add_argument("--runner-plan",type=Path);q.add_argument("--shard");q.add_argument("--runner-proof",type=Path)
+    q=args("runner-partition","job","capacity","out");q.add_argument("--workers",type=int,required=True);q.add_argument("--only",action="append")
+    q=args("runner-aggregate","job","runner_plan","provider_results");q.add_argument("shard_dirs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
     args("carry-plan","previous","current")
     args("carry","previous","current","evidence")
     q=args("checkpoint","job","store");q.add_argument("snapshot")
@@ -660,7 +768,9 @@ def main():
              "style-issue-add":lambda:style.append_issue(a.ledger,read(a.event)),
              "style-audio-check":lambda:style_audio_check(a.audio_evidence.resolve(),a.wav,a.frames,a.source_sha256,a.job.resolve() if a.job else None,a.fixture_test),
              "init":lambda:init(a.job),"plan":lambda:plan(a.job,a.deep),
-             "render":lambda:run_render(a.job,a.threads,a.limit,a.only),
+             "render":lambda:run_render(a.job,a.threads,a.limit,a.only,a.runner_plan.resolve() if a.runner_plan else None,a.shard,a.runner_proof.resolve() if a.runner_proof else None),
+             "runner-partition":lambda:runner_partition(a.job,a.capacity,a.out,a.workers,a.only),
+             "runner-aggregate":lambda:runner_aggregate(a.job,a.runner_plan,a.provider_results,a.shard_dirs),
              "carry-plan":lambda:carry_plan(a.previous,a.current),
              "carry":lambda:carry_plan(a.previous,a.current,a.evidence),
              "checkpoint":lambda:checkpoint(a.job,a.store,a.snapshot),

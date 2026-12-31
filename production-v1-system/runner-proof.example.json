@@ -1,0 +1,15 @@
+{
+  "fixture_test_only": false,
+  "provider": "github_actions",
+  "shard": "shard-01",
+  "plan_sha256": "ACTUAL_PLAN_SHA",
+  "repository": "OWNER/AUTHORIZED_REPO",
+  "workflow_commit": "ACTUAL_GITHUB_SHA40",
+  "run_id": 0,
+  "run_attempt": 0,
+  "job_id": 0,
+  "job_key": "ACTUAL_GITHUB_JOB_ENV",
+  "runner_name": "ACTUAL_RUNNER_NAME_ENV",
+  "status": "in_progress",
+  "job_evidence": {"path": "job-provider-readback.json", "sha256": "ACTUAL_PROVIDER_JOB_EVIDENCE_SHA"}
+}

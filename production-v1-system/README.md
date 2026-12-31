@@ -1,8 +1,8 @@
 # JAX Storytime — System V1
 
-**Default for new Jax Family productions: English script, English voice, English subtitles and direct V1.1 → V1.2. Vietnamese only for conversation with the owner.** [Open the executable staged workflow and invariant/QA/audio instructions](STYLIZED_STAGES.md). The exact-source V1 workflow below is reserved for explicitly historic jobs (pinned earlier exact tools for their existing job identities); it is not a compulsory first film before V1.1.
+**Default for new Jax Family productions: English script, English voice, English subtitles and direct V1.1 → V1.2. Vietnamese only for conversation with the owner. Production Blender render only on actual authorized free GitHub Actions runners; [runner workflow](GITHUB_RUNNERS.md).** [Open the executable staged workflow and invariant/QA/audio instructions](STYLIZED_STAGES.md). The exact-source V1 workflow below is reserved for explicitly historic jobs (pinned earlier exact tools for their existing job identities); it is not a compulsory first film before V1.1.
 
-Bộ công cụ thực thi cho Dot điều phối dựng V1. Nhánh hệ thống không dựng tập mới và không đụng tới V2 cũ. Quy trình V1.1/V1.2 mới không có bản V1 y hệt trước hoặc phase pre-render riêng. Nhánh này không sửa các nhánh production cũ.
+Bộ công cụ thực thi cho Dot điều phối dựng V1. [Current English/recorded-audio/GitHub-only tests](FAMILY_POLICY_TESTED.md). Nhánh hệ thống không dựng tập mới và không đụng tới V2 cũ. Quy trình V1.1/V1.2 mới không có bản V1 y hệt trước hoặc phase pre-render riêng. Nhánh này không sửa các nhánh production cũ.
 
 Đọc [quy trình](OPERATIONS.md) để phân công năm private agent + Root và duyệt cảnh; [pins](pins.json) trỏ đúng nhân vật/rig/Misc gốc; [scene ledger](scene-ledger.example.json) gộp câu chuyện, lỗi, QA và checkpoint. [Release index](release-index.json) chỉ ghi phiên bản V1 đã được duyệt thật, không lấy bản thử làm mặc định.
 
@@ -18,7 +18,7 @@ git sparse-checkout set production-v1-system production-assets/tools/frame-recei
 python3 production-v1-system/smoke_test.py /tmp/jax-v1-smoke-new
 ```
 
-Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đúng commit và thư mục helper; không cần hydrate 1+ GB tài sản cũ. Nếu thiếu Python Pillow/Blender/FFmpeg hoặc runner, báo đúng phần không thể chạy. Test tạo clip/khối 3D tổng hợp, không cần tài sản riêng của bạn. Thư mục output phải chưa tồn tại. Đây không phải benchmark của tập thật.
+Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đúng commit và thư mục helper; không cần hydrate 1+ GB tài sản cũ. Nếu thiếu Python Pillow/Blender/FFmpeg hoặc runner, báo đúng phần không thể chạy. Production không dùng cloud render fallback; test-only fixture được phép chạy tại môi trường kiểm thử. Test tạo clip/khối 3D tổng hợp, không cần tài sản riêng của bạn. Thư mục output phải chưa tồn tại. Đây không phải benchmark của tập thật.
 
 ## Mỗi tập: dữ liệu riêng, không đẩy lên public
 
@@ -29,12 +29,16 @@ Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đún
 3. (Legacy exact: job production mới phải là scope historic rõ ràng, có language policy/script đã khóa và audio provenance; job synthetic test-only không dùng sản xuất. Để restore job cũ dùng đúng commit tool cũ.) Nếu chạy từ repo root, đặt `V=production-v1-system/v1.py`, `J=private-work/scene-01/try-01`, `B=private-backup-staging`. Dùng:
 
    ```sh
+   # On authorized actual GitHub prepare runner:
    python3 "$V" init "$J"
    python3 "$V" checkpoint "$J" "$B" input-lock
-   python3 "$V" plan "$J"
-   python3 "$V" render "$J" --threads 2 --limit 16
-   python3 "$V" checkpoint "$J" "$B" chunk-001
-   python3 "$V" render "$J" --threads 2
+   # Root admission, partition, worker render, aggregate per GITHUB_RUNNERS.md.
+   python3 "$V" runner-partition "$J" private/capacity.json private/runner-plan.json --workers 2
+   # On the authorized GitHub worker:
+   python3 "$V" render "$SHARD_JOB" --threads 2 --limit 16 --runner-plan "$PLAN" --shard shard-01 --runner-proof "$JOB_PROOF"
+   python3 "$V" checkpoint "$SHARD_JOB" "$B" chunk-001
+   # Root merges actual verified provider results:
+   python3 "$V" runner-aggregate "$J" private/runner-plan.json private/provider-results.json private/shard-01 private/shard-02
    python3 "$V" plan "$J" --deep
    python3 "$V" picture "$J" private-work/review-scene-01
    ```
@@ -43,7 +47,9 @@ Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đún
 
    ```sh
    python3 "$V" restore private-downloaded-store private-work/scene-01/try-01-restored chunk-001 MANIFEST_SHA256
-   python3 "$V" render private-work/scene-01/try-01-restored --threads 2
+   # Resume only assigned missing range on same authorized GitHub runner context;
+   # otherwise partition new actual runner job after proof, not cloud.
+   python3 "$V" render private-work/scene-01/try-01-restored --threads 2 --runner-plan "$PLAN" --shard shard-01 --runner-proof "$JOB_PROOF"
    ```
 
    `MANIFEST_SHA256` lấy từ receipt đã sao lưu, không tự đọc hash từ bản tải không tin cậy rồi gọi đó là kiểm chứng. Job lock bao gồm bytes native, deps, clock, engine, backend, executable và tools. Nếu đổi input phải tạo attempt mới; không sửa lock cũ. Tool tách staging (kể cả frame viết dở) khỏi chunk committed đã decode/hash; resume chỉ giữ chunk exact, re-render các ordinal chưa commit. `plan` dùng SHA bytes đối với receipt đã decode; `--deep` kiểm lại decoded RGB. Verifier không thay QA hình.

@@ -39,7 +39,7 @@ for actor,orig,hc in [("red",-1.1,(.65,.03,.04)),("black",1.1,(.03,.03,.04))]:
       ("jeans",.20,(.42,.35,.38),(.15,.2,.38) if variant!="ward" or actor!="red" else (.5,.7,.1),"wardrobe",.12 if is_new else 0)]:
         o=cube(actor+"-"+label,(0,0,z),scale,color,r,design)
         parts.append({"object":o.name,"part_id":label,"material_roles":{"0":role}})
-    inv["actors"][actor]={"parts":parts}
+    inv["actors"]["Redhead" if actor=="red" else actor]={"parts":parts}
     inv["support_probes"].append({"id":actor+"-sole","object":actor+"-jeans","local_point":[0,0,-.19],"distance":2})
 floor=cube("Floor",(0,0,-.08),(5,5,.10),(.4,.48,.54))
 inv["art"]["Floor"]={"category":"set","collision_check":True,"asset_id":"floor"}

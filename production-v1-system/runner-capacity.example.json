@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "fixture_test_only": false,
+  "backend": "github_actions",
+  "free_authorized": true,
+  "capacity_verified": true,
+  "checked_at_utc": "ACTUAL_CHECK_TIME",
+  "root_id": "ACTUAL_ROOT_ID",
+  "repository": "OWNER/AUTHORIZED_REPO",
+  "workflow_commit": "ACTUAL_RUN_COMMIT_SHA40",
+  "run_id": 0,
+  "run_attempt": 0,
+  "max_free_parallel_jobs": 0,
+  "provider_capacity_evidence": {"path": "capacity-readback.json", "sha256": "ACTUAL_GITHUB_CAPACITY_EVIDENCE_SHA"},
+  "authorization_evidence": {"path": "free-authorization.json", "sha256": "ACTUAL_OWNER_FREE_AUTHORIZATION_SHA"}
+}

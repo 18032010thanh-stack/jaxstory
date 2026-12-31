@@ -30,10 +30,10 @@ def master_template(clock,story,donor):
                   "canonical_donor_evidence":ref(clock.parent,clock.parent/"family-evidence.txt")},
       "language_policy":{"mode":family.EN_MODE,"script":"en","voice":"en","subtitle":"en"},
       "dialogue_script":ref(clock.parent,clock.parent/"dialogue-script.txt"),"script_language_review":"fixture English text, no actual acting or speech",
-      "targets":{"red":{"donor_id":"fixture-red","donor_source_actor_id":"red-source","canonical_actor_id":"fixture-red","family_role":"redhead_older_main","story_assignment":"lead",
+      "targets":{"Redhead":{"donor_id":"fixture-red","donor_source_actor_id":"red-source","canonical_actor_id":"Redhead","family_role":"redhead_older_main","story_assignment":"lead",
                         "wardrobe":"new_design","outfit_intent":"synthetic red/black new garment","outfit_elements":family.REDHEAD_OUTFIT,"outfit_witness":ref(clock.parent,clock.parent/"family-evidence.txt")},
                  "black":{"donor_id":"fixture-black","donor_source_actor_id":"black-source","canonical_actor_id":"fixture-black","family_role":"older_black_hair_son","story_assignment":"supporting_student","wardrobe":"new_design","outfit_intent":"new simple blue tailoring"}},
-      "mapping":{"lead":{"actor":"red","change_intent":"deliberate_role_swap","why":"red-haired actor intentionally takes lead location/actions"},
+      "mapping":{"lead":{"actor":"Redhead","change_intent":"deliberate_role_swap","why":"red-haired actor intentionally takes lead location/actions"},
                  "peer":{"actor":"black","change_intent":"deliberate_role_swap","why":"former lead occupies red actor position"}},
       "role_anchors":[{"scene":"scene-01","role":"lead","output_ordinal":0,"part_id":"root","expected_world_xyz":[1.1,0,0],"tolerance":0.001,"why":"deliberate target lead location"},
                       {"scene":"scene-01","role":"peer","output_ordinal":0,"part_id":"root","expected_world_xyz":[-1.1,0,0],"tolerance":0.001,"why":"deliberate target peer location"}],
@@ -178,8 +178,8 @@ def main(base):
     write(v11/"contract.json",c)
     bad=copy.deepcopy(c);bad["targets"]["black"]["family_role"]="younger_black_hair_brother";write(v11/"contract.json",bad)
     cli("init",v11,fail="older/younger are distinct")
-    bad=copy.deepcopy(c);bad["mapping"]["lead"]["actor"]="black";bad["mapping"]["peer"]["actor"]="red";write(v11/"contract.json",bad)
-    cli("init",v11,fail="main actor is Redhead")
+    bad=copy.deepcopy(c);bad["mapping"]["lead"]["actor"]="black";bad["mapping"]["peer"]["actor"]="Redhead";write(v11/"contract.json",bad)
+    cli("init",v11,fail="main actor is exact Redhead")
     bad=copy.deepcopy(c);bad["language_policy"].update(script="vi",voice="vi",subtitle="vi");write(v11/"contract.json",bad)
     cli("init",v11,fail="language must match")
     bad=copy.deepcopy(c);bad["project"]["teacher_existing_recast"]={"policy":"preserve_existing_recast","old_technical_lead_role":"supporting_student","preserve_swapped_seats":True,"preserve_new_books":True,"recast_again":False,

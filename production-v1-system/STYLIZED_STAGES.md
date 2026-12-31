@@ -5,7 +5,7 @@
 - V1.1: thiết kế cast, trang phục, diễn xuất và camera/lens điện ảnh; cùng một timeline với nguồn, khóa script, camera/track, nhân vật, tóc/da/rig/Misc, hành động và semantic prop anchor. Không cần cả video giống nguồn trước.
 - V1.2: art/set/prop/lighting/material mới là phần được sửa. Không thay cast/camera/lens/motion/timing/script đã khóa; muốn thay phải đóng/reopen V1.1 có lý do. Kiểm lại geometry/physical contact/support/frustum/occlusion/continuity trên native đã mở và hết timeline vì art đã thay.
 - Asset nhỏ đặc thù: tìm free được cấp phép có thật trước; không có mẫu hợp thì tự build, ghi tìm kiếm. Furniture thường như sofa chọn tự build hoặc nguồn free đúng size/cấp phép. Architecture/room/house phụ thuộc kích thước thì tự build theo camera và support; không map T1. Chỉ dùng trường Teacher cũ khi có ngoại lệ người dùng rõ.
-- **Mặc định Jax Family mới: script tiếng Anh, giọng tiếng Anh, phụ đề tiếng Anh; tiếng Việt chỉ nói chuyện với owner.** Giữ BGM/SFX từ nguồn người dùng cung cấp nếu có quyền và xác nhận stem độc lập sạch. Cấm nhạc/SFX tạo bằng code hoặc thuật toán. Không gọi bản mixed/separated chưa chứng minh là nguyên gốc không đổi; báo leakage/provenance/timing thật. Không fetch/khôi phục nhạc bảo hộ từ ngoài.
+- **Production render chỉ GitHub Actions runner miễn phí thực sự được phép, không cloud/paid fallback; [runner admission/shards](GITHUB_RUNNERS.md).** **Mặc định Jax Family mới: script tiếng Anh, giọng tiếng Anh, phụ đề tiếng Anh; tiếng Việt chỉ nói chuyện với owner.** Giữ BGM/SFX từ nguồn người dùng cung cấp nếu có quyền và xác nhận stem độc lập sạch. Cấm nhạc/SFX tạo bằng code hoặc thuật toán. Không gọi bản mixed/separated chưa chứng minh là nguyên gốc không đổi; báo leakage/provenance/timing thật. Không fetch/khôi phục nhạc bảo hộ từ ngoài.
 - Quy trình QA producer → independent QA → Root: producer nêu mapping, rationale, chứng cứ, phạm vi; QA nêu rule/timestamp/ảnh/clip cụ thể và lý do. Producer ACK nguyên nhân, sửa, retest trên basis mới, không gửi lại y hệt; ghi phòng ngừa/regression. Tranh chấp do Root xử lý. Không tự chấm PASS.
 - Giữ nguyên công cụ receipt/resume/carry/checkpoint/restore/QA V1 đã kiểm thử. Mode exact-source cũ giữ tương thích bằng pin tool đúng phiên bản; tool mới chỉ nhận exact historic production có hồ sơ explicit và không bỏ audio provenance. File này là delta stage, không phải master prompt hoặc biên nhận đã chạy tập thật.
 
@@ -55,10 +55,15 @@ python3 "$V" style-collect "$D" "$D/native.json"
 # Copy exact donor snapshot into J/donor.json, create approved contract and other locked evidence.
 python3 "$V" style-collect "$J" "$J/native.json"
 # Fill actual physical review and asset provenance after inspecting collected checks.
+# Initialize on actual authorized GitHub prepare runner (pinned runtime).
 python3 "$V" init "$J"
 python3 "$V" checkpoint "$J" private-store-staging v11-native
-# Store external and verify independent readback before expensive work.
-python3 "$V" render "$J" --threads 2 --only 0:0 --only 119:119
+# Verified external backup first. Root plans only the requested witnesses.
+python3 "$V" runner-partition "$J" private/capacity.json private/v11-plan.json --workers 1 --only 0:0 --only 119:119
+# Each actual GitHub worker: render assigned shard only.
+python3 "$V" render "$SHARD_JOB" --threads 2 --runner-plan "$PLAN" --shard shard-01 --runner-proof "$JOB_PROOF"
+# Root combines actual completed GitHub job and artifact evidence.
+python3 "$V" runner-aggregate "$J" private/v11-plan.json private/v11-provider-results.json private/shard-01
 python3 "$V" style-witness "$J" /path/to/authorized-source.mp4 private-work/v11-review/witness-0 0
 python3 "$V" style-witness "$J" /path/to/authorized-source.mp4 private-work/v11-review/witness-119 119
 # Fill review.json with producer/qa/root real review and hashes, then:
@@ -86,11 +91,15 @@ Copy V1.1 lock into V1.2 job dependencies as `"v11_lock":"v11-lock.json"`, same 
 K=private-work/scene-01/V1.2
 python3 "$V" style-collect "$K" "$K/native.json"
 # Review actual new art geometry/contact/occlusion across full timeline.
+# Actual authorized GitHub prepare runner:
 python3 "$V" init "$K"
 python3 "$V" checkpoint "$K" private-store-staging v12-native
-python3 "$V" render "$K" --threads 2 --limit 16
-# Checkpoint/verified actual external backup, then missing-only.
-python3 "$V" render "$K" --threads 2
+# Root checks real free capacity; use 2 here only if authorized, else available lower count or stop.
+python3 "$V" runner-partition "$K" private/capacity.json private/v12-plan.json --workers 2
+python3 "$V" render "$SHARD_JOB" --threads 2 --limit 16 --runner-plan "$PLAN" --shard shard-01 --runner-proof "$JOB_PROOF"
+# Independent runner jobs for every allocated core; real external checkpoint and missing-only same context.
+python3 "$V" render "$SHARD_JOB" --threads 2 --runner-plan "$PLAN" --shard shard-01 --runner-proof "$JOB_PROOF"
+python3 "$V" runner-aggregate "$K" private/v12-plan.json private/v12-provider-results.json private/shard-01 private/shard-02
 python3 "$V" picture "$K" private-work/v12-review/scene
 python3 "$V" style-witness "$K" /path/to/authorized-source.mp4 private-work/v12-review/witness-0 0
 # Repeat at key source times and scene exit; QA sees actual full muted MP4 phone-size plus source.
