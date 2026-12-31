@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "revision": "R14",
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "preflight": "LOCAL_ACTUAL_NATIVE_NO_RENDER_OR_QA_LOCK",
+  "native_sha256": "dc401a3c15780cd5dd580da66a034975b2b7875a4f074e06bb02d39a8e669a15",
+  "native_numeric_files_sha256": {
+    "s01-face-preflight.json": "b07b073214ef7b8819655d7f9e581c84f4811a8352414a0ef97adc6814f86713",
+    "s01-targeted-physical.json": "46319ef531b8a47664904a8771eee8c7a4e268995293164c5cf0251ba227ded1",
+    "r14-occupancy-full-sweep.json": "458473a5557f5e3392e56ff0c2002b1c94252dea27c7b909860e40cccde18d63"
+  },
+  "checked_native_frames": 147,
+  "expected_witness_output_ordinals_only": [
+    16,
+    105
+  ],
+  "actual_renderer_link_fix": "Redhead active material slot0 surface was original Emission; old Misc18 fed the original HSV/AO/facing chain while the correct animated node drove disconnected Principled. R14 replaces original texture input within real emitting shader, preserving matte/UV/shape.",
+  "actual_renderer_role_states": [
+    {
+      "Redhead": 130,
+      "DadTank": 5,
+      "BabySister": 47
+    },
+    {
+      "Redhead": 130,
+      "DadTank": 5,
+      "BabySister": 47
+    }
+  ],
+  "actual_source_redhead_130_packed_sha256": "5930c8499436724533e95ffb98ca6106b71a62a43274100cd6c75b968023711d",
+  "open_actual_baby_fill_f17": [
+    {
+      "ambient_bounce_light": "Restrained pavement face bounce",
+      "lambert": 0.9990184,
+      "direct_first_occluder": null
+    },
+    {
+      "ambient_bounce_light": "Restrained pavement face bounce",
+      "lambert": 0.9495752,
+      "direct_first_occluder": null
+    },
+    {
+      "ambient_bounce_light": "Restrained pavement face bounce",
+      "lambert": 0.9893126,
+      "direct_first_occluder": null
+    }
+  ],
+  "whole_hook_toy_frustum_f17": [
+    0.553494,
+    0.31561,
+    0.921081,
+    0.516214
+  ],
+  "misc_selector_transition_loaded_actual": {
+    "118": {
+      "Redhead": 130,
+      "DadTank": 5,
+      "BabySister": 47
+    },
+    "121": {
+      "Redhead": 5,
+      "DadTank": 5,
+      "BabySister": 117
+    }
+  },
+  "future_actual_parking_asset_checked_frames": 1386,
+  "right_parked_collision_candidates": [],
+  "reserved_left_hatch_visible_counts": {
+    "-12.0": 7,
+    "-8.0": 7
+  },
+  "crosswalk_vehicle_overlaps": [],
+  "stock_cache_actual_raw_exact_parity": [
+    {
+      "output_ordinal": 16,
+      "ordinal_raw_provider_compatible_json_sha256": "be4c267c9ac0547b8309fafc04d77f813cda1708d4a2fb9b0ff5b484a134409c",
+      "stock_elapsed_s": 13.319,
+      "cache_elapsed_s": 10.311
+    },
+    {
+      "output_ordinal": 119,
+      "ordinal_raw_provider_compatible_json_sha256": "d1454c0bad78c1fc4d043e8ca002fcdddef5f0e1cfed96d6c56bfbf308ca1da4",
+      "stock_elapsed_s": 13.098,
+      "cache_elapsed_s": 9.587
+    },
+    {
+      "output_ordinal": 120,
+      "ordinal_raw_provider_compatible_json_sha256": "67d13b896986e6b4c4af19dc958331aa762923a1e7bce4b84ca5ac8ffa677eb4",
+      "stock_elapsed_s": 13.294,
+      "cache_elapsed_s": 10.589
+    }
+  ],
+  "limits": "Pending real two approved runner witnesses, independent review and continuous muted scene playback. Not a stage lock or complete video."
+}

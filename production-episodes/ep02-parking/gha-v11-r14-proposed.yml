@@ -1,0 +1,213 @@
+# INERT REVIEW COPY. Only Root may install an active workflow.
+name: Jax Family EP02 R14 active face and parking retake
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep02-native-evidence
+  cancel-in-progress: true
+jobs:
+  ep02-native:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-episodes/ep02-parking
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Install known successful Blender runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 -o blender.sha256
+          curl --fail --location --retry 3 "https://download.blender.org/release/Blender4.3/$file" -o "$file"
+          grep "$file$" blender.sha256 | sha256sum -c -
+          tar xf "$file"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Hydrate approved cast, original props and fresh native, no render
+        run: |
+          set -euo pipefail
+          repo=https://github.com/18032010thanh-stack/jaxstory.git
+          pin=3cae1d3ccaf444e69d6f0fa5a22933d5932502b9
+          git -c init.defaultBranch=stage init "$RUNNER_TEMP/cast-checkout"
+          git -C "$RUNNER_TEMP/cast-checkout" sparse-checkout set batch/common_cast
+          git -C "$RUNNER_TEMP/cast-checkout" fetch --depth=1 --filter=blob:none "$repo" "$pin"
+          git -C "$RUNNER_TEMP/cast-checkout" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/cast-checkout" rev-parse HEAD)" = "$pin"
+          ep=production-episodes/ep02-parking
+          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11 --scope s01
+      - name: Whole selected narrative scope, genuine official style collector (no pixels)
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          out="$RUNNER_TEMP/ep02-safe-numeric"
+          mkdir "$out"
+          cp "$ep"/{source-clock.json,build_parking.py,parking.vi.srt,story.json,ASSET_PROVENANCE.md} "$job/"
+          cp batch/language-policy-approval.json "$job/"
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/stage_inventory.py" -- "$job"
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
+          /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/sweep_s01_physical.py" -- "$job/s01-targeted-physical.json"
+          blender -b "$job/Parking_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/s01_face_preflight.py" -- "$job/s01-face-preflight.json"
+          blender -b "$job/Parking_full_v11.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$ep/r14_occupancy_preflight.py" -- "$job/r14-occupancy-full-sweep.json"
+          official=production-v1-system/style_collect.py
+          base=93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1
+          cached=d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a
+          printf '%s  %s\n' "$base" "$official" | sha256sum -c -
+          printf '%s  %s\n' "$cached" "$ep/style_collect_a1_verified.py" | sha256sum -c -
+          cp "$official" "$RUNNER_TEMP/ep02-stock-collector.py"
+          cp "$ep/style_collect_a1_verified.py" "$official"
+          chosen=cached
+          start=$(date +%s)
+          if ! /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3; then
+            cp "$RUNNER_TEMP/ep02-stock-collector.py" "$official"
+            chosen=stock
+            printf '%s  %s\n' "$base" "$official" | sha256sum -c -
+            /usr/bin/python3 production-v1-system/v1.py style-collect "$job" "$job/native.json" --threads 3
+          fi
+          printf '{"mode":"%s","actual_runtime_sha256":"%s","elapsed_seconds":%s,"ordinal_count":147}\n' \
+            "$chosen" "$(sha256sum "$official" | cut -d' ' -f1)" "$(( $(date +%s)-start ))" > "$job/collector-runtime.json"
+          # Rebuild a separate truly unposed official donor from pinned sources,
+          # not from the posed target or target hashes. One-ordinal stock proof
+          # uses the provider's same Blender/Pillow, not the cloud or a past run.
+          neutral="$RUNNER_TEMP/ep02-donor-only"
+          /usr/bin/python3 "$ep/prepare_exact_neutral.py" "$neutral" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --threads 3
+          cp -a production-v1-system "$RUNNER_TEMP/ep02-neutral-stock-system"
+          cp "$RUNNER_TEMP/ep02-stock-collector.py" "$RUNNER_TEMP/ep02-neutral-stock-system/style_collect.py"
+          # v1.py requires the repo-adjacent receipt helper even when collecting.
+          mkdir -p "$RUNNER_TEMP/production-assets/tools"
+          cp -a production-assets/tools/frame-receipt "$RUNNER_TEMP/production-assets/tools/"
+          /usr/bin/python3 "$RUNNER_TEMP/ep02-neutral-stock-system/v1.py" style-collect "$neutral" "$neutral/donor.json" --threads 3
+          # Allowlist numeric JSON; no native files, raw source media, or textures.
+          /usr/bin/python3 "$ep/safe_native_summary.py" "$job" "$out"
+          /usr/bin/python3 "$ep/safe_neutral_summary.py" "$job" "$neutral" "$out"
+          cp "$job/collector-runtime.json" "$out/collector-runtime.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-provider-v11-s01-native-numeric-only
+          path: ${{ runner.temp }}/ep02-safe-numeric/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Bounded exact A5 and Root approval; official native job lock
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 - "$RUNNER_TEMP/ep02-safe-numeric/donor-provenance.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          evidence=json.loads(Path(sys.argv[1]).read_text())
+          assert evidence['status']=='EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING',evidence['mismatched_fields']
+          PY
+          /usr/bin/python3 "$ep/provider_gate.py" await-review "$job" "$proof" --timeout 840
+          /usr/bin/python3 production-v1-system/v1.py init "$job"
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep02-s01-v11
+          mkdir -p "$proof/outbound-only"
+          cert="$proof/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/9a50ada79f1e160026cb8c22a9b9cabe0152b90c/batch/checkpoint-recipient.pem" -o "$cert"
+          echo "4247bf146763a0f731502bfc5085320522a3ddd5311fd1185fb9df6d79d2c52a  $cert" | sha256sum -c -
+          # Existing Root recovery public cert only. No private decrypt key enters the provider.
+          tar -C "$proof" -cf "$RUNNER_TEMP/ep02-s01-private-native.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep02-s01-private-native.tar" -outform DER -out "$proof/outbound-only/checkpoint.tar.cms" "$cert"
+          rm -f "$RUNNER_TEMP/ep02-s01-private-native.tar"
+          sha256sum "$proof/outbound-only/checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        id: backup
+        with:
+          name: ep02-v11-s01-exact-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.tar.cms
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - name: Read back the exact uploaded checkpoint from GitHub with bounded propagation retries
+        env:
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          a="$CHECKPOINT_ARTIFACT_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
+          d="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          mkdir -p "$d"
+          # The upload action can return an ID before the read path has indexed it.
+          # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 - "$d" "$a" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
+          assert p['id']==int(sys.argv[2]) and not p['expired']
+          assert p['name']=='ep02-v11-s01-exact-checkpoint-ciphertext-only'
+          assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert p['digest']=='sha256:'+digest
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as out, a.open(n) as inner:
+                      import shutil
+                      shutil.copyfileobj(inner,out)
+          print('Exact GitHub artifact archive readback matched live provider digest:', digest)
+          PY
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
+      - name: Verified readonly checkpoint and official GitHub V1.1 two-frame render
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          restored="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          test -n "${{ steps.backup.outputs.artifact-id }}"
+          test "$(sha256sum "$restored/checkpoint.tar.cms" | cut -d' ' -f1)" = "$(cat "$proof/outbound-only/checkpoint.sha256")"
+          cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
+          /usr/bin/python3 production-v1-system/v1.py runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only 16:16 --only 105:105
+          /usr/bin/python3 "$ep/provider_gate.py" bind "$job" "$proof"
+          /usr/bin/python3 production-v1-system/v1.py render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json"
+          /usr/bin/python3 "$ep/safe_witness_export.py" "$job" "$proof" "$RUNNER_TEMP/ep02-safe-witness"
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep02-s01-v11-witness
+          tar -C "$proof" -cf "$RUNNER_TEMP/ep02-s01-private-witness.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep02-s01-private-witness.tar" -outform DER -out "$proof/outbound-only/witness-checkpoint.tar.cms" "$proof/checkpoint-recipient.pem"
+          rm -f "$RUNNER_TEMP/ep02-s01-private-witness.tar"
+          sha256sum "$proof/outbound-only/witness-checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/witness-checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-v11-s01-exact-render-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/outbound-only/witness-checkpoint.tar.cms
+            ${{ runner.temp }}/ep02-provider/outbound-only/witness-checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-v11-s01-actual-github-two-witnesses-and-receipts
+          path: ${{ runner.temp }}/ep02-safe-witness/
+          if-no-files-found: error
+          retention-days: 3

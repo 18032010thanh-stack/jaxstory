@@ -13,6 +13,10 @@ for f in ('s01-targeted-physical.json','s01-face-preflight.json'):
  supplement[f]=hashlib.sha256(path.read_bytes()).hexdigest()
 assert len(json.loads((out/'s01-targeted-physical.json').read_text())['frames'])==147
 assert not json.loads((out/'s01-face-preflight.json').read_text())['issues']
+lotpath=p/'r14-occupancy-full-sweep.json';lot=json.loads(lotpath.read_text())
+assert lot['native_sha256']==hashlib.sha256((p/'Parking_full_v11.blend').read_bytes()).hexdigest()
+assert not lot['crosswalk_static_geometry_pairs'] and not lot['vehicle_right_bay_future_clearance_candidates']
+shutil.copyfile(lotpath,out/lotpath.name);supplement[lotpath.name]=hashlib.sha256(lotpath.read_bytes()).hexdigest()
 
 prov=provider_gate.provider(provider_gate.env());evidence=provider_gate.gate_expected(provider_gate.env(),p,prov,d)
 hits=collections.defaultdict(list)

@@ -156,6 +156,16 @@ for i in range(12):
  box('Two-way lane dash',(x,-4.02,.007),(1.27,.07,.015),'dfbf66')
 for i in range(14):
  box('Pedestrian crosswalk',(-15.5,14.4-i*.62,.011),(3.12,.31,.017),white)
+# Hatch the actual striped access bays immediately west of the occupied story
+# stall. A hatch reserves access (not an allegedly available normal white bay).
+# Marking is thin painted geometry only, preserving all native actor/toy paths.
+for x in (-12.,-8.):
+ for j in range(7):
+  y=7.3+j*.91
+  bar=box('Reserved access aisle diagonal hatch',(x,y,.010),(3.55,.133,.019),'dec445')
+  bar.rotation_euler.z=.36
+ box('Reserved access aisle end line',(x,7.0,.011),(3.90,.10,.02),'dec445')
+
 for x in (-34,-22,15,32):
  box('Concrete island',(x,1,.02),(2.05,4.75,.115),'aaa394',bev=.12)
  box('Planted island',(x,1,.105),(1.82,4.48,.085),'5a6247',bev=.10)
@@ -233,7 +243,8 @@ def parked_sedans():
  original_root=blue.matrix_world.inverted()
  originals=[(o,original_root@o.matrix_world) for o in blm]
  paints=('9e4353','41676e','d3d6c8','564877','da9251','6a776d','a2aaa9')
- spots=[(x,9.12 if x==-17 else 9.86,-pi) for x in (-37,-33,-29,-25,-21,-17,4,8,12,16,20,24,28,32,36,40)]
+ spots=[(x,9.86,-pi) for x in (-37,-33,-29,-25,-21,4,8,12,16,20,24,28,32,36,40)]
+ spots.append((.675,12.18,-pi))
  spots+=[(x,-18.94,0) for x in (-34,-30,-26,-22,-18,-14,-10,-6,-2,2,6,10,14,18,22,26,30,34,38,42)]
  # Additional physically safe west-facing row for the purposeful establishing view.
  # These are original licensed vehicles in marked real bays; no ready environment.
@@ -244,6 +255,7 @@ def parked_sedans():
   box('Opening near row end stall divider',(x,.15,.007),(.095,6.2,.014),'f0e5cf')
  for j,(x,y,angle) in enumerate(spots):
   root=empty('Occupied bay supporting car',(x,y,0));root.rotation_euler.z=angle
+  if x==.675 and y==12.18:root.scale.y=.758
   pa=paints[j%len(paints)]
   o_body=next(o for o,_ in originals if 'body' in o.name.lower())
   for old,when in originals:
@@ -387,7 +399,28 @@ def expression(obj,skin,states):
  obj.data.materials[0]=new;new.use_nodes=True
  nt=new.node_tree;bs=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
  rgb=tuple(bs.inputs['Base Color'].default_value) if skin is None else (*linear(skin),1)
- for link in list(bs.inputs['Base Color'].links):nt.links.remove(link)
+ out=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output)
+ surface=out.inputs['Surface'].links
+ assert len(surface)==1
+ root_shader=surface[0].from_node
+ prev_tex=None
+ if root_shader.type=='EMISSION':
+  # This authorized Redhead face's render surface is a canonical emission/AO/
+  # facing network, NOT its disconnected Principled node. Replace only its
+  # old Misc image feed, preserving the entire visible original shade chain.
+  assert obj.name=='Redhead | Head'
+  prev_tex=next(n for n in nt.nodes if n.type=='TEX_IMAGE' and n.image and n.image.name=='Redhead Misc 18')
+  previous=[x for x in prev_tex.outputs['Color'].links if x.to_node.type=='HUE_SAT' and x.to_socket.name=='Color']
+  assert len(previous)==1,[(x.to_node.type,x.to_socket.name) for x in prev_tex.outputs['Color'].links]
+  sink=previous[0].to_socket
+  old_img=prev_tex.image;w,h=tuple(old_img.size)
+  corners=[tuple(old_img.pixels[(x+y*w)*4:(x+y*w)*4+4]) for x,y in ((0,0),(w-1,0),(0,h-1),(w-1,h-1))]
+  assert all(c==corners[0] for c in corners) and corners[0]==tuple(original.diffuse_color)
+  rgb=corners[0]  # exact genuine same stock face-skin matte, no tone swap
+ else:
+  assert root_shader==bs
+  sink=bs.inputs['Base Color']
+ for link in list(sink.links):nt.links.remove(link)
  solid=nt.nodes.new('ShaderNodeRGB');solid.outputs[0].default_value=rgb;pix=solid.outputs[0]
  for i in sorted(set(v for _,v in states)):
   f=FACE/('texture.%04d.png'%i)
@@ -395,6 +428,9 @@ def expression(obj,skin,states):
   img=b.data.images.load(str(f),check_existing=True)
   if not img.packed_file:img.pack()
   tex=nt.nodes.new('ShaderNodeTexImage');tex.image=img;tex.label=f'Official Misc {i:04}';tex.extension='EXTEND'
+  if prev_tex:
+   tex.interpolation=prev_tex.interpolation;tex.projection=prev_tex.projection;tex.extension=prev_tex.extension
+   for old_vec in prev_tex.inputs['Vector'].links:nt.links.new(old_vec.from_socket,tex.inputs['Vector'])
   layer=nt.nodes.new('ShaderNodeMixRGB');nt.links.new(tex.outputs['Alpha'],layer.inputs[0]);nt.links.new(tex.outputs['Color'],layer.inputs[2]);layer.inputs[1].default_value=rgb
   switch=nt.nodes.new('ShaderNodeMixRGB');nt.links.new(pix,switch.inputs[1]);nt.links.new(layer.outputs[0],switch.inputs[2]);pix=switch.outputs[0]
   switch.name=f'Misc ID {i:04} selector';nt.nodes.active=tex
@@ -402,12 +438,22 @@ def expression(obj,skin,states):
    switch.inputs[0].default_value=float(v==i); switch.inputs[0].keyframe_insert(data_path='default_value',frame=fr(t))
  for fc in nt.animation_data.action.fcurves:
   for key in fc.keyframe_points:key.interpolation='CONSTANT'
- nt.links.new(pix,bs.inputs['Base Color']);new['authorized_misc_ids']=sorted(set(v for _,v in states))
- obj['face_component']='Misc canonical alpha over native UV';new.diffuse_color=rgb
+ nt.links.new(pix,sink);new['authorized_misc_ids']=sorted(set(v for _,v in states))
+ obj['face_component']='Misc canonical alpha over native UV, connected to actual render output';new.diffuse_color=rgb
 expression(b.data.objects['Redhead | Head'],'ffe0b2',[(0,130),(3.99,5),(6.0,98),(9.0,20),(11.9,99),(13.93,18),(15.55,113),(17.67,20),(20.07,24),(21.4,18),(24.33,39),(26.6,20),(31.32,102),(33.4,52),(35.3,102),(37.9,18),(40.5,47),(41.9,1),(43.45,18),(44.97,47)])
 expression(b.data.objects['R6 | Head'],None,[(0,5),(7.0,8),(9.0,23),(11.9,98),(16.3,31),(21.5,18),(26.5,5),(31.4,102),(36.3,32),(39.1,18)])
 expression(baby_face,'9cbfda',[(0,47),(3.96,117),(5.8,98),(9.0,20),(11.72,17),(13.26,23),(14.0,20),(17.67,17),(21.25,102),(22.45,47),(26.2,17),(30.1,5),(31.3,52),(34.5,8),(38.5,18),(40.13,47),(41.03,23),(42.0,47),(43.25,1)])
 expression(karen_face,'f1b18d',[(0,8),(8.85,5),(11.85,8),(13.3,17),(17.65,5),(20.83,8),(22.72,133),(24.28,121),(25.02,8),(32.4,20),(34.1,102),(36.1,39),(41.9,99)])
+# Restrained low angle daylight reflected under the canopy, only on the real
+# Baby face. Default lights/real occluders remain; no shell cut, material swap
+# or fake self-lit face overlay. R14 native BVH ray check verifies open direction.
+rc=b.data.collections.new('Opening daylight reflected onto real baby face');rc.objects.link(baby_face)
+ld=b.data.lights.new('Restrained pavement face bounce','SUN');ld.color=(1,.97,.92);ld.angle=rad(10)
+fl=b.data.objects.new('Restrained pavement face bounce',ld);ROOT.objects.link(fl)
+fl.rotation_euler=V((-1,.17,-.045)).to_track_quat('-Z','Y').to_euler()
+fl.light_linking.receiver_collection=rc
+for ff,e in ((1,.64),(69,.64),(70,0),(1386,0)):ready(ld,'energy',ff,e,'CONSTANT')
+
 # Vehicle paths use stage width and independently measured contact/clearance anchors.
 toy_path=[
  (0,(-15.0,16.3,.086),pi/2),(4.80,(-8.4,16.3,.086),pi/2),(5.34,(-6.95,15.7,.086),.82),
@@ -651,7 +697,7 @@ for t,p in [(0,(.24,-.34,1.44)),(22.2,(.24,-.34,1.44)),(31.4,(.20,-.32,1.56)),
 for o in [hand,limb('BabySister','Left Arm'),lic]:nice(o)
 # Booth clock/actors are always part of the same stage; no per-shot flattening.
 shots=[
- ('01A Tiny driver / tracking hook',0,2.3,(-7.12,14.55,2.27),(-15.58,14.88,2.36),(-4.16,14.66,2.37),(-12.55,14.96,2.43),18.8),
+ ('01A Tiny driver / tracking hook',0,2.3,(-8.431,14.346,2.083),(-15.779,14.75,2.243),(-5.471,14.456,2.183),(-12.749,14.83,2.313),16.52),
  ('01B Elevated market and occupied rows',2.3,4.90,(-24.55,-3.3,22.0),(-12.19,12.93,.35),(-21.2,-2.7,22.2),(-10.29,13.3,.24),19),
  ('02A The bay, the rack and the queue',4.90,6.18,(-17.70,-.2,16.0),(-6.0,8.0,.4),(-12.74,.8,15.4),(-4.9,8.2,.65),31),
  ('02B Little driver signals first',6.18,7.56,(-3.86,3.41,.66),(-5.34,8.01,.89),(-4.37,3.96,.74),(-5.31,8.05,.86),42),
