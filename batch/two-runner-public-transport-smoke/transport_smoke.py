@@ -160,7 +160,7 @@ def receive(e,root):
  (root/'receiver-key.pem').unlink()
  exact=root/'exact';unpack(plain,exact)
  b=js(exact/'transport-basis.json');assert b==basis
- job=root/'job';rr=cli('restore',exact/'store',snapshot,job,b['manifest_sha256'])
+ job=root/'job';rr=cli('restore',exact/'store',job,snapshot,b['manifest_sha256'])
  assert rr['job_sha256']==b['job_sha256']==sha(job/'job.json') and rr['missing']==[[0,15]] and sha(job/'fixture.blend')==b['native_sha256']
  write(root/'actual-transport-readback.json',{**rd,'exact_restore_seconds':round(time.monotonic()-started,5),'verified_archive_envelope':proof})
 def worker(e,root):
