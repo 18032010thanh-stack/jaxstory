@@ -1,7 +1,7 @@
 """Parking: new native geometry, direction and animation. Author/verify only; no render here.
 blender -b -t 4 --python-exit-code 1 --python build_parking.py -- UPSTREAM REDHEAD_DONOR DAD_DONOR MISC_DIR v11|v12 OUT.blend
 """
-import bpy as b
+import bpy as b, bmesh
 from mathutils import Vector as V, Quaternion as Q, Matrix as M
 import math, json, sys, random, importlib.util
 from pathlib import Path
@@ -244,7 +244,21 @@ parked_sedans()
 
 truck,trm,trmodel=gltf('pickup.glb','Karen pickup', (3.34,7.47,2.68),.55)
 for o in trm:
- if 'body' in o.name.lower():o.data.materials.clear();o.data.materials.append(mat('dedbce',.27,.22))
+ if 'body' in o.name.lower():
+  o.data.materials.clear();o.data.materials.append(mat('dedbce',.27,.22))
+  # The licensed opaque window faces must not cover a real driver. Keep chassis,
+  # rear bed, wheel wells and the white lower body; use the separate authored cab frame.
+  b.context.view_layer.update()
+  cb=truck.matrix_world.inverted()@o.matrix_world
+  mesh=bmesh.new();mesh.from_mesh(o.data)
+  cut=[]
+  for face in mesh.faces:
+   pp=[cb@v.co for v in face.verts]
+   mid=sum(pp,V())/len(pp)
+   if -1.37<mid.y<1.28 and mid.z>2.12:cut.append(face)
+  assert cut,'CC0 truck cabin opening requires a real eligible surface'
+  bmesh.ops.delete(mesh,geom=cut,context='FACES_ONLY');mesh.to_mesh(o.data);mesh.free()
+
 # Lifted suspension, actual wheels, open cab for Karen eyeline. Tire copies are controls, no actor rig changes.
 truck_body=empty('Truck body stage detail',(0,0,.5),truck)
 for x in [-1.29,1.29]:
@@ -267,7 +281,7 @@ box('Cab top pearl frame',(0,.065,3.62),(2.95,1.72,.20),'eee8d6',truck,bev=.08)
 box('Upper cab windshield trim',(0,-.66,3.42),(2.87,.123,.10),'718488',truck,bev=.025)
 box('Cab lower sill',(0,-.66,2.12),(2.87,.12,.20),'c0c1b5',truck,bev=.037)
 box('Dark dashboard',(0,-.40,2.29),(2.45,.27,.17),'3b4648',truck,bev=.04)
-steering=empty('Truck actual horn-contact control',(-.61,-.50,2.52),truck);sem['truck horn']=steering.name
+steering=empty('Truck actual horn-contact control',(-.61,-.50,2.73),truck);sem['truck horn']=steering.name
 for j in range(18):
  a=j*2*pi/18;a2=(j+1)*2*pi/18
  tube('Truck wheel ring',(.35*cos(a),.045,.35*sin(a)),(.35*cos(a2),.045,.35*sin(a2)),.042,'293237',steering)
@@ -311,7 +325,7 @@ oval('Small red squishy horn button',(0,0,0),(.125,.094,.103),'e44950',horn)
 tube('Toy steering column',(0,-.52,1.11),(0,-.42,1.38),.079,'a5435d',toy)
 for j in range(16):
  a=j*pi/8;a2=(j+1)*pi/8
- tube('Toy front steering wheel circle',(.23*cos(a),-.42,1.39+.23*sin(a)),(.23*cos(a2),-.42,1.39+.23*sin(a2)),.032,'563744',toy)
+ tube('Toy front steering wheel circle',(.23*cos(a),-.42,1.31+.23*sin(a)),(.23*cos(a2),-.42,1.31+.23*sin(a2)),.032,'563744',toy)
 toybumper=empty('TOY | front contact point',(0,-1.49,.61),toy);sem['toy front contact']=toybumper.name
 # Roles link exact native donor hierarchy. Original Mesh/Joints unchanged, only pose animation and authorized original expressions.
 def append_objects(file,names=None):
@@ -405,60 +419,6 @@ def spin(root,pattern,seq,r):
  for o in root.children_recursive:
   if pattern in o.name:nice(o)
 spin(toy,'rolling wheel anchor',toy_path,.32);spin(truck,'lifted wheel physical',truck_path,.79)
-# The next row is a verifiable positive contact with an actual cart mesh, after the tiny car advances.
-cart,cm,cart_model=gltf('cart.glb','CART | donor original mesh',(.61,1.10,.89))
-cart.name='CART | source original only'
-cart_hide=cart.children_recursive
-CART=b.data.collections.new('Original licensed cart plus fitted wire rim')
-# Native imported CC0 material finished without import look-up at pose time.
-source=cm[0];source.name='Cart CC0 fixed mesh'
-b.context.view_layer.update()
-cart_p=source.matrix_world.copy()
-for oldcol in tuple(source.users_collection):oldcol.objects.unlink(source)
-CART.objects.link(source);source.parent=None
-# Rotate actual cart's forward along local X, align bottoms; meshes remain licensed geometry.
-source.matrix_world=M.Rotation(pi/2,4,'Z')@cart_p
-for parentless in [cart,*[v for v in cart_hide if v!=source]]:
- if parentless.name in b.data.objects:b.data.objects.remove(parentless,do_unlink=True)
-# Launch rack only exists as authored geometry; precise visual frame of movement is cart zero.
-rack=empty('CARTS | release rail anchor',(5.88,-5.45,.61));sem['cart rack release']=rack.name
-for y in [-6.15,-4.75]:
- for x in [5.91,12.2,21.3,33.0,41.5]:
-  tube('Cart guide post',(x,y,0),(x,y,.56),.052,'7e8786')
- tube('Cart nested lane lower',(5.83,y,.14),(42.0,y,.14),.042,'778683')
-for j in range(4):
- box('Cart corral wheel mark',(5.63+j*.46,-5.45,.010),(.22,1.41,.015),'ceae6a')
-base=6.39
-cart_roots=[]
-for i in range(200):
- row=i//100;idx=i%100
- x=base+.349*idx;y=-5.45+1.02*row
- n=empty(f'Cart {i+1:03}  · linked prop',(x,y,.003));n.instance_type='COLLECTION';n.instance_collection=CART
- cart_roots.append(n)
- # Ballistic comic escalation, finite spread and locked nesting. No collision with the baby/car.
- launch=31.30+.0116*idx+.12*row
- arrive=33.52+.0048*idx+.21*row
- # tightly staggered tower of interlocked nested carts on a huge pickup, never skin contact
- level=i//28;lane=(i%7)-3;row2=(i//7)%4
- base_x=-4.01+.32*lane+(.05 if level%2 else -.03)
- base_y=6.95+.49*row2
- bottom=1.75+level*.49+(i%3)*.085
- target=(base_x,base_y,bottom)
- p0=V((x,y,.003));p1=V(target)
- for t,u in [(0,0),(launch,0),(launch+.17,.05),(launch+.43,.19),(launch+.89,.47),
-   (arrive-.32,.83),(arrive-.10,.97),(arrive,1),(arrive+.10,1)]:
-  p=p0.lerp(p1,u);p.z+=sin(pi*u)*(3.60+.25*(i%15));p.y+=sin(pi*u)*(.21*((i%11)-5))
-  rz=sin(pi*u)*(.26*((i%7)-3)) + u*.060*(i%7-3)
-  ready(n,'location',fr(t),p);ready(n,'rotation_euler',fr(t),(.24*sin(pi*u)*((i%4)-1.5),.52*sin(pi*u)*((-1)**i),rz))
- lx,ly=base_x+4.01,base_y-10.03
- # rigid carried furniture without taking geometry rights outside the source. Animate whitelisted drawer transforms.
- for t,p,yaw in truck_path:
-  if t<35.06:continue
-  a=yaw+pi;xp=cos(a)*lx-sin(a)*ly;yp=sin(a)*lx+cos(a)*ly
-  r=(p[0]+xp,p[1]+yp,p[2]+bottom)
-  ready(n,'location',fr(t),r);ready(n,'rotation_euler',fr(t),(0,0,a+.060*(i%7-3)))
- nice(n)
-sem['first cart']=cart_roots[0].name
 # Exhaust visual puffs only (no procedural audio). Scale visibility and make foamy cartoon shapes distinct.
 for j in range(9):
  o=oval('Truck visible rev puff',(-1.05+(.12*j),3.60,.84),(.39,.50,.31),mat('a2a8a0',.96),truck,seg=12,rings=8)
@@ -551,6 +511,60 @@ def plant_soles():
    o.location.z=z+c;o.keyframe_insert(data_path='location',index=2,frame=f)
  for o in shoes:nice(o)
 plant_soles()
+# The next row is a verifiable positive contact with an actual cart mesh, after the tiny car advances.
+cart,cm,cart_model=gltf('cart.glb','CART | donor original mesh',(.61,1.10,.89))
+cart.name='CART | source original only'
+cart_hide=cart.children_recursive
+CART=b.data.collections.new('Original licensed cart plus fitted wire rim')
+# Native imported CC0 material finished without import look-up at pose time.
+source=cm[0];source.name='Cart CC0 fixed mesh'
+b.context.view_layer.update()
+cart_p=source.matrix_world.copy()
+for oldcol in tuple(source.users_collection):oldcol.objects.unlink(source)
+CART.objects.link(source);source.parent=None
+# Rotate actual cart's forward along local X, align bottoms; meshes remain licensed geometry.
+source.matrix_world=M.Rotation(pi/2,4,'Z')@cart_p
+for parentless in [cart,*[v for v in cart_hide if v!=source]]:
+ if parentless.name in b.data.objects:b.data.objects.remove(parentless,do_unlink=True)
+# Launch rack only exists as authored geometry; precise visual frame of movement is cart zero.
+rack=empty('CARTS | release rail anchor',(5.88,-5.45,.61));sem['cart rack release']=rack.name
+for y in [-6.15,-4.75]:
+ for x in [5.91,12.2,21.3,33.0,41.5]:
+  tube('Cart guide post',(x,y,0),(x,y,.56),.052,'7e8786')
+ tube('Cart nested lane lower',(5.83,y,.14),(42.0,y,.14),.042,'778683')
+for j in range(4):
+ box('Cart corral wheel mark',(5.63+j*.46,-5.45,.010),(.22,1.41,.015),'ceae6a')
+base=6.39
+cart_roots=[]
+for i in range(200):
+ row=i//100;idx=i%100
+ x=base+.349*idx;y=-5.45+1.02*row
+ n=empty(f'Cart {i+1:03}  · linked prop',(x,y,.003));n.instance_type='COLLECTION';n.instance_collection=CART
+ cart_roots.append(n)
+ # Ballistic comic escalation, finite spread and locked nesting. No collision with the baby/car.
+ launch=31.30+.0116*idx+.12*row
+ arrive=33.52+.0048*idx+.21*row
+ # tightly staggered tower of interlocked nested carts on a huge pickup, never skin contact
+ level=i//28;lane=(i%7)-3;row2=(i//7)%4
+ base_x=-4.01+.32*lane+(.05 if level%2 else -.03)
+ base_y=6.95+.49*row2
+ bottom=1.75+level*.49+(i%3)*.085
+ target=(base_x,base_y,bottom)
+ p0=V((x,y,.003));p1=V(target)
+ for t,u in [(0,0),(launch,0),(launch+.17,.05),(launch+.43,.19),(launch+.89,.47),
+   (arrive-.32,.83),(arrive-.10,.97),(arrive,1),(arrive+.10,1)]:
+  p=p0.lerp(p1,u);p.z+=sin(pi*u)*(3.60+.25*(i%15));p.y+=sin(pi*u)*(.21*((i%11)-5))
+  rz=sin(pi*u)*(.26*((i%7)-3)) + u*.060*(i%7-3)
+  ready(n,'location',fr(t),p);ready(n,'rotation_euler',fr(t),(.24*sin(pi*u)*((i%4)-1.5),.52*sin(pi*u)*((-1)**i),rz))
+ lx,ly=base_x+4.01,base_y-10.03
+ # rigid carried furniture without taking geometry rights outside the source. Animate whitelisted drawer transforms.
+ for t,p,yaw in truck_path:
+  if t<35.06:continue
+  a=yaw+pi;xp=cos(a)*lx-sin(a)*ly;yp=sin(a)*lx+cos(a)*ly
+  r=(p[0]+xp,p[1]+yp,p[2]+bottom)
+  ready(n,'location',fr(t),r);ready(n,'rotation_euler',fr(t),(0,0,a+.060*(i%7-3)))
+ nice(n)
+sem['first cart']=cart_roots[0].name
 for name in ['Redhead Left Arm','Redhead Right Arm','Redhead Left Leg','Redhead Right Leg']:nice(b.data.objects[name])
 nice(dad)
 arm_e(limb('Redhead','Left Arm'),[(10.2,4,0,4),(11.2,9,-5,0),(13.7,7,-7,2),(14.28,-18,25,-8),(15.28,-37,18,-23),(16.9,4,6,-7),
@@ -582,6 +596,8 @@ for t,pos in [(0,(-.58,.46,2.19)),(20,(-.58,.46,2.19)),(22.75,(-.58,.46,2.19)),(
   (24.20,(-.61,.27,2.15)),(24.93,(-.61,.17,2.15)),(25.35,(-.58,.55,2.22)),(26.23,(-.58,.46,2.19)),
   (34.0,(-.58,.46,2.19)),(35.0,(-.61,.54,2.04)),(36.13,(-.58,.41,2.01)),(38.7,(-.58,.46,2.19))]:
  ready(karen,'location',fr(t),pos)
+fk(karen,0,[(0,0),(22.70,0),(23.15,-4),(23.82,-3),(24.20,5),(24.58,11),(24.93,14),(25.08,14),
+ (25.31,3),(25.63,0),(34.9,0),(35.37,6),(36.31,-3),(37.81,0)])
 nice(karen)
 # Driver-license is carried by the genuine right hand, never the vehicle or overlay.
 hand=limb('BabySister','Right Arm')
@@ -605,21 +621,21 @@ for t,p in [(0,(.24,-.34,1.44)),(22.2,(.24,-.34,1.44)),(31.4,(.20,-.32,1.56)),
 for o in [hand,limb('BabySister','Left Arm'),lic]:nice(o)
 # Booth clock/actors are always part of the same stage; no per-shot flattening.
 shots=[
- ('01A Tiny driver / tracking hook',0,2.3,(-10.15,10.96,2.64),(-15.62,16.57,2.82),(-7.72,10.6,2.63),(-12.61,16.58,2.86),27),
- ('01B Family entourage',2.3,4.90,(-13.40,7.81,3.14),(-13.25,16.36,3.43),(-9.76,8.0,3.03),(-8.96,16.52,3.64),27),
+ ('01A Tiny driver / tracking hook',0,2.3,(-8.83,15.26,2.63),(-15.70,16.53,2.72),(-6.65,15.31,2.57),(-12.62,16.59,2.76),28),
+ ('01B Family entourage',2.3,4.90,(-6.32,13.05,3.49),(-13.33,16.55,3.39),(-1.94,13.17,3.62),(-9.04,16.44,3.50),26),
  ('02A The bay, the rack and the queue',4.90,6.18,(-17.70,-.2,16.0),(-6.0,8.0,.4),(-12.74,.8,15.4),(-4.9,8.2,.65),31),
  ('02B Little driver signals first',6.18,7.56,(-3.86,3.41,.66),(-5.34,8.01,.89),(-4.37,3.96,.74),(-5.31,8.05,.86),42),
  ('02C Five minutes later',7.56,8.64,(-13.86,15.81,5.58),(-11.17,20.35,5.79),(-13.23,16.60,5.69),(-11.19,20.38,5.80),58),
  ('02D Open space / pickup rushes in',8.64,9.83,(-12.4,.0,5.9),(-4.51,7.63,.85),(-12.1,.5,5.50),(-2.8,8.72,1.2),30),
  ('03A Truck towers / scale reveal',9.83,11.10,(-7.27,-2.52,.57),(-5.10,8.16,1.76),(-7.02,-2.16,.72),(-5.13,9.18,1.93),24),
  ('03B Same marked space stolen',11.10,11.86,(-12.13,4.05,11.1),(-5.09,9.67,.36),(-12.02,4.10,11.24),(-4.99,9.64,.37),29),
- ('04A Karen driver speaks',11.86,13.25,(-8.80,13.92,3.52),(-3.33,9.73,3.02),(-8.71,13.67,3.44),(-3.46,9.69,3.05),50),
+ ('04A Karen driver speaks',11.86,13.25,(-7.32,13.53,3.45),(-3.36,9.65,3.02),(-7.10,13.45,3.49),(-3.39,9.64,3.04),43),
  ('04B Baby not impressed',13.25,13.966,(-8.55,3.70,1.62),(-7.08,6.65,1.42),(-8.51,4.08,1.59),(-7.08,6.63,1.47),47),
  ('04C Redhead translates',13.966,17.67,(-6.78,5.01,2.54),(-8.52,10.16,2.88),(-7.22,5.24,2.72),(-8.46,10.13,2.83),29),
- ('05A Threat at the window',17.67,20.06,(-8.33,13.86,3.27),(-3.56,9.73,3.00),(-7.3,13.28,3.53),(-3.42,9.72,3.01),49),
+ ('05A Threat at the window',17.67,20.06,(-7.37,13.72,3.40),(-3.43,9.67,3.02),(-6.86,13.47,3.45),(-3.41,9.72,3.01),43),
  ('05B Truck rev and exhaust',20.06,21.22,(-9.87,3.75,.79),(-4.18,6.48,1.12),(-8.97,3.48,.80),(-4.08,6.56,1.20),41),
  ('05C The tiny button press',21.22,22.77,(-8.62,4.21,1.75),(-7.11,6.48,1.46),(-8.44,4.56,1.64),(-7.12,6.55,1.43),50),
- ('05D Laugh to truck horn contact',22.77,26.23,(-8.02,13.84,3.38),(-3.43,9.66,2.89),(-7.25,13.57,3.38),(-3.43,9.81,2.82),47),
+ ('05D Laugh to truck horn contact',22.77,26.23,(-7.10,13.24,3.78),(-3.43,9.70,2.93),(-7.0,13.15,3.75),(-3.43,9.89,2.85),42),
  ('06A Baby seizes the leeway',26.23,27.86,(-9.95,-.82,2.45),(-6.12,4.90,1.14),(-7.26,-3.16,2.32),(-3.78,2.01,1.18),31),
  ('06B The cart line payoff setup',27.86,29.93,(3.72,-7.05,1.10),(8.5,-5.44,.67),(1.69,-8.85,4.55),(8.2,-5.10,.67),29),
  ('06C Tire stops on rack contact',29.93,31.33,(2.15,-8.8,1.69),(4.94,-5.48,.83),(2.62,-8.3,1.53),(5.63,-5.44,.68),36),
@@ -630,7 +646,7 @@ shots=[
  ('08A Toy comes back into SAME bay',37.97,40.03,(-12.8,4.3,13.2),(-2.2,5.65,.24),(-10.06,4.87,9.65),(-4.05,9.13,.59),31),
  ('08B Triumphant honk',40.03,41.85,(-3.88,14.62,1.48),(-4.09,9.97,1.37),(-3.61,14.27,1.47),(-4.09,9.99,1.37),52),
  ('08C Now who is laughing?',41.85,42.79,(-3.60,17.1,3.12),(-5.73,10.43,2.43),(-3.63,16.48,3.06),(-5.68,10.41,2.49),27),
- ('08C2 Karen hears the reversal',42.79,43.26,(8.90,-.17,3.95),(13.01,2.10,3.45),(9.02,-.07,3.93),(12.93,2.06,3.45),42),
+ ('08C2 Karen hears the reversal',42.79,43.26,(8.68,3.73,3.34),(13.03,2.12,3.17),(8.81,3.76,3.35),(12.97,2.08,3.17),44),
  ('08D License clearly held by baby',43.26,44.90,(-4.48,13.99,1.79),(-4.19,10.04,1.64),(-4.44,13.75,1.76),(-4.16,10.01,1.66),56),
  ('08E Redhead and she both know',44.90,46.20,(-5.30,17.68,2.84),(-5.72,10.37,2.43),(-5.18,17.30,2.91),(-5.68,10.39,2.46),28)]
 camlist=[camera_motion(*r) for r in shots];S.camera=camlist[0][0]

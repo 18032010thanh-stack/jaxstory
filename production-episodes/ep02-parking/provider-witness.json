@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scope": "V1.1_INITIAL_WITNESSES_ONLY_NOT_LOCK_OR_FINAL",
+  "runtime": {"host": "GitHub Actions", "image": "ubuntu-latest standard", "engine": "CYCLES", "fps": 30, "size": [1080, 1920]},
+  "native_prepare": "./prepare_parking.py PRIVATE_DIR --common-cast ROOT_APPROVED_PIN --dad-recipe ROOT_APPROVED_PIN --variant v11",
+  "must_not_upload": ["raw sources", "source audio", "packed native or donors", "private source-side comparisons", "credentials"],
+  "first_witness_blender_frames_in_priority_order": [17, 106, 316, 378, 665, 749, 940, 1030, 1202, 1293, 1324],
+  "source_exact_frame": "2 * (blender_frame - 1), extracted only privately",
+  "required_checks_after_real_artifact": ["source visual pair at exact time", "correct older-son recast, original Dad, distinct baby vs Driver", "visible faces and toy/car horn timing", "physical rack nudge then airborne cart sequence", "plate readable, exact same paint bay shown", "A5 and Root independent approval before V1.2"],
+  "not_evidence_until": "actual GitHub artifacts exist with valid runner receipts and independent QA reviews the exact revision"
+}
