@@ -47,8 +47,8 @@ def setup(base,variant,stage,clock,story):
     s={"schema":1,"episode":"synthetic-style","scene":"scene-01","attempt":variant,"backend":"fixture-cpu",
        "workflow":"stylized_stages","stage":stage,"source_clock":"source-clock.json","native_blend":"native.blend",
        "style_contract":"contract.json","inventory":"inventory.json","native_evidence":"native.json","donor_snapshot":"donor.json",
-       "story_lock":"story.json","asset_ledger":"assets.json","physical_review":"physical.json",
-       "dependencies":["contract.json","inventory.json","native.json","donor.json","story.json","assets.json","physical.json","actual-probe-note.txt","family-evidence.txt","dialogue-script.txt"],
+       "story_lock":"story.json","asset_ledger":"assets.json","physical_review":"physical.json","cinematic_plan":"cinematic.json",
+       "dependencies":["contract.json","inventory.json","native.json","donor.json","story.json","assets.json","physical.json","cinematic.json","actual-probe-note.txt","family-evidence.txt","dialogue-script.txt"],
        "output_ordinals":[0,3],"blender_first_frame":1,"resolution":[96,160],"engine":"BLENDER_WORKBENCH","synthetic_fixture":True}
     if stage=="V1.2":s["v11_lock"]="v11-lock.json";s["dependencies"].append("v11-lock.json")
     write(j/"spec.json",s)
@@ -62,6 +62,7 @@ def fill(j,contract,donor,lock=None):
     assets={k:{"category":"architecture" if k in {"floor","backdrop"} else "other","method":"self_build","provenance":"synthetic fixture; actual Blender cube",
       "fit_note":"fixture authored size; not production asset"} for k in {v["asset_id"] for v in inv["art"].values()}}
     write(j/"assets.json",{"schema":1,"assets":assets})
+    write(j/"cinematic.json",{"schema":1,"source_sha256":contract["source_sha256"],"scene":"scene-01","segments":[{"range":[0,3],"source_ordinals":[0,6],"source_evidence":ref(j,j/"family-evidence.txt"),"camera_intent":"synthetic test view","location_id":"fixture-place","reason":"scene_start","reason_detail":"fixture action","transition":"start","motion_expected":False,"continuous_path_limits":{"max_step_world":0,"max_turn_degrees":0,"basis":"fixed synthetic camera"},"depth_context":"closeup","minimum_distinct_art_hits":0,"depth_reason":"synthetic fixture only","depth_layers":"fixture","view_reuse_reason":"","set_reuse_reason":""}]})
     (j/"actual-probe-note.txt").write_text("Synthetic mechanical fixture assertions only; see actual native loaded diagnostics. Not a production QA pass.\n")
     snap=obj(j/"native.json")
     checks={k:{"status":"PASS","basis":"synthetic fixture-only protocol assertion; actual native diagnostics"} for k in ["ground_support","prop_contact_collision","environment_collision","frustum","occlusion","continuity"]}

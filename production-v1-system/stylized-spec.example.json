@@ -28,7 +28,9 @@
     "dialogue-script-en.txt",
     "canonical-donor-evidence.json",
     "source-roles-evidence.json",
-    "redhead-outfit-witness.json"
+    "redhead-outfit-witness.json",
+    "cinematic.json",
+    "source-camera-evidence.json"
   ],
   "output_ordinals": [
     0,
@@ -40,5 +42,6 @@
     1920
   ],
   "engine": "BLENDER_WORKBENCH",
-  "execution_policy": "github_actions_only"
+  "execution_policy": "github_actions_only",
+  "cinematic_plan": "cinematic.json"
 }

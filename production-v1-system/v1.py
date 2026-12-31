@@ -6,6 +6,7 @@ from pathlib import Path
 import style_guard as style
 import family_policy as family
 import runner_policy as runners
+import cinematic_guard as cinema
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "production-assets/tools/frame-receipt/frame_receipt.py"
@@ -123,7 +124,7 @@ def tools(render=True):
     import PIL
     return {"python_tool":digest(Path(__file__).resolve()),"worker":digest(HERE/"blender_worker.py"),
             "pinned_receipt_helper":digest(HELPER),**({"blender_binary":digest(exe("blender"))} if render else {}),
-            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py"),"runner_policy":digest(HERE/"runner_policy.py")}
+            "pillow_version":PIL.__version__,"style_guard":digest(HERE/"style_guard.py"),"style_collector":digest(HERE/"style_collect.py"),"family_policy":digest(HERE/"family_policy.py"),"runner_policy":digest(HERE/"runner_policy.py"),"cinematic_guard":digest(HERE/"cinematic_guard.py")}
 
 def init(root):
     with locked(root):
@@ -574,7 +575,9 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
         needs_audio_evidence=styled or not synthetic
         if needs_audio_evidence:
             must(policy and audio_evidence,"production/staged audio provenance and locked script language required")
+        cinematic_report=None
         if styled:
+            cinematic_report=cinema.review_episode([j["style_state"]["cinematic_report"] for j in jobs])
             must(all(s.get("stage")=="V1.2" for s in specs),"only final V1.2 may compose")
             must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
             must(scene_reviews and len(scene_reviews)==len(jobs) and audio_evidence,"V1.2 needs QA scene reviews and audio evidence")
@@ -630,7 +633,7 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
                 receipt["subtitle_sha256"]=digest(stage/"captions.srt")
                 if styled:
                     receipt["scene_review_sha256"]=[digest(p) for p in scene_reviews]
-                    receipt["stage"]="V1.2"
+                    receipt["stage"]="V1.2";receipt["cinematic_report"]=cinematic_report
             receipt["fixture_test_only"]=synthetic
             fresh(stage/"media-receipt.json",receipt)
             must(not out.exists(),"episode output appeared during encode")
@@ -638,6 +641,21 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
             return receipt
         finally:
             if stage.exists(): shutil.rmtree(stage)
+
+def cinematic_audit(roots):
+    jobs=[load_job(r) for r in roots]
+    must(jobs and all(j["spec"].get("workflow")==style.MODE for j in jobs),"cinematic audit requires initialized stylized jobs")
+    jobs.sort(key=lambda j:j["spec"]["output_ordinals"][0])
+    end=-1;first=jobs[0]
+    for j in jobs:
+        s=j["spec"];a,b=s["output_ordinals"]
+        must(a==end+1 and s["episode"]==first["spec"]["episode"] and s["stage"]==first["spec"]["stage"] and
+             j["files"][s["source_clock"]]==first["files"][first["spec"]["source_clock"]],
+             "cinematic audit requires contiguous same episode/source/stage jobs")
+        end=b
+    clock=read(safe(roots[0],read(safe(roots[0],"spec.json"))["source_clock"]))
+    must(end+1==len(clock["output_to_source_ordinal"]),"cinematic audit does not cover whole source")
+    return cinema.review_episode([j["style_state"]["cinematic_report"] for j in jobs])
 
 def collect_style(root,out,threads):
     must(not out.exists() and 1<=threads<=64,"new native evidence path and valid threads required")
@@ -741,6 +759,7 @@ def main():
         for arg in paths: q.add_argument(arg,type=lambda s:Path(os.path.abspath(s)))
         return q
     args("source","video","out")
+    q=args("cinematic-audit");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)))
     q=args("style-collect","job","out");q.add_argument("--threads",type=int,default=2)
     q=args("style-witness","job","video","out");q.add_argument("ordinal",type=int)
     args("style-lock-v11","job","review","out")
@@ -760,6 +779,7 @@ def main():
     q=args("compose","wav","out");q.add_argument("jobs",nargs="+",type=lambda s:Path(os.path.abspath(s)));q.add_argument("--audio-evidence",type=Path);q.add_argument("--scene-review",action="append",type=Path)
     a=p.parse_args()
     actions={"source":lambda:source(a.video,a.out),
+             "cinematic-audit":lambda:cinematic_audit(a.jobs),
              "style-collect":lambda:collect_style(a.job,a.out,a.threads),
              "style-witness":lambda:style_witness(a.job,a.video,a.out,a.ordinal),
              "style-lock-v11":lambda:review_stage(a.job,a.review,a.out,True),

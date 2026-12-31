@@ -4,6 +4,7 @@ import bpy
 import hashlib
 import json
 import math
+from collections import Counter
 import sys
 from pathlib import Path
 from mathutils import Vector
@@ -119,6 +120,69 @@ def tree_for(o,deps):
         return BVHTree.FromPolygons(verts,[list(p.vertices) for p in mesh.polygons],all_triangles=False) if mesh.polygons else None
     finally:e.to_mesh_clear()
 
+def solid_inside(o,d,origin):
+    e=o.evaluated_get(d)
+    # Cheap world AABB rejection avoids copying distant meshes every frame.
+    bound=[e.matrix_world@Vector(v) for v in e.bound_box]
+    if bound and any(not(min(v[k] for v in bound)<origin[k]<max(v[k] for v in bound)) for k in range(3)):return False
+    mesh=e.to_mesh()
+    try:
+        vs=[e.matrix_world@v.co for v in mesh.vertices]
+        ps=[list(p.vertices) for p in mesh.polygons]
+        if not vs or not ps:return False
+        lo=[min(v[k] for v in vs) for k in range(3)];hi=[max(v[k] for v in vs) for k in range(3)]
+        if any(not(lo[k]<origin[k]<hi[k]) for k in range(3)):return False
+        counts=Counter(tuple(sorted((poly[i],poly[(i+1)%len(poly)]))) for poly in ps for i in range(len(poly)))
+        if not counts or any(n!=2 for n in counts.values()):return False
+        tree=BVHTree.FromPolygons(vs,ps,all_triangles=False)
+        span=max(hi[k]-lo[k] for k in range(3));eps=max(1e-7,span*1e-7)
+        votes=0
+        for v in ((1,.173,.347),(.291,1,.431),(.217,.359,1)):
+            ray=Vector(v).normalized();p=origin.copy();hits=0
+            for _ in range(len(ps)+1):
+                loc,_,_,_=tree.ray_cast(p,ray)
+                if loc is None:break
+                hits+=1;p=loc+ray*eps
+            votes+=hits%2
+        return votes>=2
+    finally:e.to_mesh_clear()
+
+def cinematic_geometry(scene,deps,art_states,art):
+    camera=scene.camera.evaluated_get(deps);world=camera.matrix_world;origin=world.translation
+    forward=world.to_quaternion()@Vector((0,0,-1));up=world.to_quaternion()@Vector((0,1,0));cd=camera.data
+    inside=[]
+    for name,row in art.items():
+        o=scene.objects[name]
+        if o.type=="MESH" and row.get("camera_solid",row["collision_check"]):
+            if solid_inside(o,deps,origin):inside.append(name)
+        elif o.type=="MESH" and row.get("collision_check") and not row.get("camera_nonsolid_reason","").strip():
+            raise ValueError("solid-camera containment excluded without actual reason")
+    # Actual camera sample rays near optical axis and towards corners.
+    local=cd.view_frame(scene=scene);mx=sum((v.x for v in local))/4;my=sum((v.y for v in local))/4
+    mz=sum((v.z for v in local))/4
+    dx=(max(v.x for v in local)-min(v.x for v in local))*.30
+    dy=(max(v.y for v in local)-min(v.y for v in local))*.30
+    hits=[];near=[]
+    for u,v in ((0,0),(1,1),(-1,1),(1,-1),(-1,-1)):
+        co=Vector((mx+dx*u,my+dy*v,mz))
+        if cd.type=="ORTHO":start=world@Vector((co.x,co.y,0));direction=forward
+        else:start=origin;direction=(world.to_quaternion()@co).normalized()
+        found,point,_,_,hit,_=scene.ray_cast(deps,start,direction,distance=cd.clip_end)
+        name=hit.name if found else None
+        depth=(point-start).length if found else None
+        hits.append({"object":name,"category":"art" if name in art else "actor_or_none","depth":round(depth,6) if depth is not None else None})
+        if found and depth<cd.clip_start*.999:near.append(name)
+    # Anonymous structural signature: ignore object/asset names and paint. Normalize translation.
+    sets=[row for n,row in art_states.items() if art[n]["category"] in {"set","environment"} and row["type"]=="MESH"]
+    center=[sum(row["world"][k][3] for row in sets)/len(sets) for k in range(3)] if sets else [0,0,0]
+    shapes=[]
+    for row in sets:
+        m=[list(r) for r in row["world"]]
+        for k in range(3):m[k][3]=round(m[k][3]-center[k],6)
+        shapes.append(sha([m,row.get("evaluated_geometry")]))
+    return {"camera":{"active":scene.camera.name,"position":val(origin),"forward":val(forward),"up":val(up),"type":cd.type,
+                      "lens":val(cd.lens),"ortho_scale":val(cd.ortho_scale)},"camera_inside_closed_solid":inside,
+            "near_clip_geometry":near,"rays":hits,"set_structure":sha(sorted(shapes))}
 args=sys.argv[sys.argv.index("--")+1:]
 root=Path(args[0]).resolve(); spec=json.loads((root/"spec.json").read_text())
 inv=json.loads((root/spec["inventory"]).read_text())
@@ -163,7 +227,7 @@ for actor,a in sorted(actors.items()):
     for r in ("skin","hair","face","rig"):
         if not protected[r] and r not in a.get("absent_regions",{}):raise ValueError(f"actor has no classified {r}; explicit N/A required")
     identities[actor]={k:sha(v) for k,v in protected.items()}
-frames={};all_diagnostics={}
+frames={};all_diagnostics={};cinematic={}
 for n in range(first,last+1):
     frame=spec["blender_first_frame"]+n-first
     if not s.frame_start<=frame<=s.frame_end:raise ValueError("missing native timeline")
@@ -173,7 +237,9 @@ for n in range(first,last+1):
            "cameras":sha({c:camera_state(s.objects[c],d) for c in cams}),"active_camera":s.camera.name,
            "prop_motion":{k:matrix(s.objects[v].evaluated_get(d).matrix_world) for k,v in props.items()}}
     if fixed["active_camera"] not in cams:raise ValueError("unclassified active camera")
-    frames[str(n)]={"fixed":fixed,"art":{k:sha(art_state(s.objects[k],d)) for k in art}}
+    art_states={k:art_state(s.objects[k],d) for k in art}
+    frames[str(n)]={"fixed":fixed,"art":{k:sha(v) for k,v in art_states.items()}}
+    cinematic[str(n)]=cinematic_geometry(s,d,art_states,art)
     # Real evaluated BVH triangle intersections are candidates, not automatic collision PASS.
     mesh_names=[k for k,v in art.items() if v["collision_check"] and s.objects[k].type=="MESH"]
     btrees={k:tree_for(s.objects[k],d) for k in mesh_names+actor_names if s.objects[k].type=="MESH"}
@@ -218,6 +284,6 @@ result={"schema":1,"method":"actual-loaded-blender-style-v1","native_sha256":fsh
         "roles":{a:x["parts"] for a,x in actors.items()},"prop_anchors":props,"cameras":cams,
         "frame_range":[first,last],"blender_first_frame":spec["blender_first_frame"],"fps":"30/1",
         "resolution":spec["resolution"],"engine":spec["engine"],
-        "camera_render_mapping":[val(s.render.pixel_aspect_x),val(s.render.pixel_aspect_y),int(s.render.frame_map_old),int(s.render.frame_map_new)],"frames":frames,"diagnostics":all_diagnostics,
+        "camera_render_mapping":[val(s.render.pixel_aspect_x),val(s.render.pixel_aspect_y),int(s.render.frame_map_old),int(s.render.frame_map_new)],"frames":frames,"diagnostics":all_diagnostics,"cinematic":cinematic,
         "limits":"Evidence only. Candidate BVH intersections and point probes do not establish artistic/physical/semantic PASS."}
 out.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")

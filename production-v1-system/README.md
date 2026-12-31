@@ -84,3 +84,6 @@ Nếu Git clone bị chặn, dùng GitHub connector tải các file nhánh đún
 ```
 
 Không chép code/biên nhận làm chứng nhận: thiếu shot, thay rig/camera, nghe chưa kiểm, kho chưa tải lại, runner chưa chạy đều ghi thật. Cấm nhạc/SFX sinh bằng code/procedural/algorithmic. Chỉ dùng vật liệu người dùng cung cấp khi quyền và chất lượng được xác minh, hoặc bản thu/recording hợp pháp trong nguồn được phép; giọng nói từ bản thu có quyền hoặc công cụ speech nếu owner chấp thuận. Code chỉ trim/mix/retime/separate/convert, không compose/synthesize nhạc/SFX. Không truy xuất nhạc bảo hộ từ ngoài.
+
+### Camera and world regression
+For all new stylized scene jobs, add the source-specific immutable `cinematic_plan`, covering all output ordinals. See [CINEMATIC_REGRESSION.md](CINEMATIC_REGRESSION.md) and `cinematic-plan.example.json` for the whole-episode preflight and actual loaded-camera/closed-solid/depth checks. The diagnostics support independent review; do not mistake them for visual or story approval.

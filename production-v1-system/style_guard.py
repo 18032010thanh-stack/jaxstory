@@ -2,6 +2,7 @@
 import hashlib,json,re,fcntl,os,wave,array,math
 from pathlib import Path
 import family_policy as family
+import cinematic_guard as cinematic
 
 MODE="stylized_stages"
 SHA=re.compile(r"[0-9a-f]{64}")
@@ -36,16 +37,13 @@ def covered(a,b,ranges):
         require(type(x) is int and type(y) is int and a<=x<=y<=b,"invalid evidence range")
         count.update(range(x,y+1))
     require(count==set(range(a,b+1)),"incomplete evidence timeline")
-def no_t1(s):
-    return not re.search(r"\bmap[-_ ]?t1\b|\bT1\b",s,re.I)
-
 def asset_checks(root,inventory,ledger):
     # Ledger is producer/QA testimony with verified evidence, not a web research bot.
     require(ledger["schema"]==1,"asset ledger schema")
     for key,asset in ledger["assets"].items():
-        require(no_t1(asset["provenance"]) and asset["provenance"].strip(),"T1 or missing provenance")
+        require(asset["provenance"].strip(),"missing provenance")
         cat,method=asset["category"],asset["method"]
-        require(cat in {"specialized_small","furniture","architecture","large_prop","other"} and
+        require(cat in {"specialized_small","furniture","architecture","environment","large_prop","other"} and
                 method in {"self_build","free_licensed","approved_teacher_school"},"unknown asset class/method")
         require(asset["fit_note"].strip(),"asset dimensions/fit explanation missing")
         if method=="free_licensed":
@@ -55,12 +53,17 @@ def asset_checks(root,inventory,ledger):
             require(isinstance(asset["search_attempts"],list) and asset["search_attempts"] and
                     all(x["query"].strip() and x["outcome"].strip() for x in asset["search_attempts"]),"specialized small asset needs documented real search first")
             if method=="self_build":require(asset["fallback_reason"].strip(),"specialized self-build needs no suitable licensed source reason")
-        if cat=="architecture":require(method in {"self_build","approved_teacher_school"},"dimension-dependent architecture must be self-built")
+        if cat in {"architecture","environment"}:require(method in {"self_build","approved_teacher_school"},"architecture and environment must be self-built; prebuilt maps/ready sets forbidden")
         if method=="approved_teacher_school":
             require(cat=="architecture" and asset["scope"]=="teacher_school_only","wrong architecture reuse exception")
             ref(root,asset["owner_approval"])
     for n,r in inventory["art"].items():
-        if r["category"] not in {"light","effect"}:require(r["asset_id"] in ledger["assets"],f"art asset missing provenance: {n}")
+        if r["category"] not in {"light","effect"}:
+            require(r["asset_id"] in ledger["assets"],f"art asset missing provenance: {n}")
+            if r["category"] in {"set","environment"}:
+                a=ledger["assets"][r["asset_id"]]
+                require(a["category"] in {"architecture","environment"} and a["method"] in {"self_build","approved_teacher_school"},
+                        f"environment object {n}: ready environment cannot be relabeled as furniture or prop")
 
 def physical_checks(root,p,snapshot,snap_sha):
     distinct(p)
@@ -88,7 +91,7 @@ def validate(root,s,clock):
         return {"audio_policy":family.language(root,s,s,set(s["dependencies"]))}
     require(s["workflow"]==MODE and s["stage"] in {"V1.1","V1.2"},"unknown workflow/stage")
     deps=set(s["dependencies"])
-    for n in ("style_contract","inventory","native_evidence","donor_snapshot","story_lock","asset_ledger","physical_review"):
+    for n in ("style_contract","inventory","native_evidence","donor_snapshot","story_lock","asset_ledger","physical_review","cinematic_plan"):
         require(s[n] in deps,f"unlocked stylized dependency: {n}")
     cpath=path(root,s["style_contract"]);c=jread(cpath)
     inv=jread(path(root,s["inventory"]));snap_path=path(root,s["native_evidence"]);sn=jread(snap_path)
@@ -178,9 +181,10 @@ def validate(root,s,clock):
     for item in must_refs:require(item["path"] in deps,"manual proof file must be locked dependency for checkpoint restore")
     asset_checks(root,inv,assets)
     physical_checks(root,physical,sn,digest(snap_path))
+    cinema_report=cinematic.assess(root,s,clock,jread(path(root,s["cinematic_plan"])),sn,deps)
     fixed={"contract_sha256":digest(cpath),"story_sha256":c["story_sha256"],"clock_sha256":c["source_clock_sha256"],
            "range":[a,b],"blender_first_frame":s["blender_first_frame"],"fps":sn["fps"],"resolution":sn["resolution"],"camera_render_mapping":sn["camera_render_mapping"],
-           "role_inventory":sn["roles"],"cameras":sn["cameras"],"prop_anchors":sn["prop_anchors"],"actor_identities":sn["actor_identities"],
+           "cinematic_plan_sha256":digest(path(root,s["cinematic_plan"])),"role_inventory":sn["roles"],"cameras":sn["cameras"],"prop_anchors":sn["prop_anchors"],"actor_identities":sn["actor_identities"],
            "frame_fixed":{k:row["fixed"] for k,row in sn["frames"].items()}}
     if s["stage"]=="V1.2":
         require(s["v11_lock"] in deps,"V1.2 lacks locked V1.1 artifact")
@@ -190,7 +194,7 @@ def validate(root,s,clock):
         require(lock["fixed"]==fixed,"V1.2 changed locked cast/camera/lens/acting/prop motion/timing/story; reopen V1.1")
         distinct(lock["reviewers"])
     return {"fixed":fixed,"fixed_sha256":hashval(fixed),"snapshot_sha256":digest(snap_path),"stage":s["stage"],
-            "contract_sha256":digest(cpath),"audio_policy":audio_policy,"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
+            "contract_sha256":digest(cpath),"audio_policy":audio_policy,"cinematic_report":cinema_report,"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
 
 def issues(events, require_closed=False):
     states={};fingerprints={};ids={}
