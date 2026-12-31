@@ -25,3 +25,29 @@ python3 "$src/teacher/scripts/restore_transport.py" --group cast --output "$work
 for scene in scene03; do
   python3 "$src/teacher-$scene/scripts/restore_transport.py" --group "$scene" --output "$work" >> restore.log
 done
+/usr/bin/python3 - <<'PY'
+from PIL import Image,ImageDraw,ImageFont
+navy='#103048'; teal='#087879'; cream='#fff1ce'; gold='#ffb634'
+for part in ['body','arm']:
+ im=Image.new('RGB',(1024,1024),teal if part=='body' else cream)
+ d=ImageDraw.Draw(im)
+ if part=='body':
+  for x in (0,1000):d.rectangle((x,0,x+24,1024),'#06525b')
+  d.rectangle((481,0,543,1024),'#095462')
+  d.rectangle((485,0,490,1024),'#59b7a8')
+  for r,c in [(219,navy),(202,cream),(192,gold),(180,navy),(166,cream)]:
+   d.ellipse((512-r,-76-r,512+r,-76+r),c)
+  for y in range(215,920,143):
+   d.ellipse((499,y,525,y+26),navy)
+   d.ellipse((501,y,523,y+22),cream)
+  d.text((746,305),'W',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',161),anchor='mm',fill=gold,stroke_width=15,stroke_fill=navy)
+  d.text((746,305),'W',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',161),anchor='mm',fill=gold,stroke_width=7,stroke_fill=cream)
+  for x,sgn in [(112,1),(912,-1)]:
+   d.line((x,800,x+135*sgn,655),navy,30)
+   d.line((x,800,x+135*sgn,655),cream,12)
+ else:
+  for y,h,c in [(190,65,teal),(270,24,gold),(310,24,teal)]:
+   d.rectangle((0,y,1024,y+h),c)
+ for y,c in [(903,navy),(937,cream),(951,gold),(974,navy)]:d.rectangle((0,y,1024,1024),c)
+ im.save(part+'.png')
+PY

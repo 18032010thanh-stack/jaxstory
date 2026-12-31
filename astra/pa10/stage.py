@@ -62,7 +62,55 @@ def focus(point,stop):
     C.data.dof.focus_distance=max(.1,(V(point)-C.location).dot(C.rotation_quaternion@V((0,0,-1))))
     C.data.dof.aperture_fstop=stop
     C.data.dof.aperture_blades=7
+def recast():
+    roots=[next(o for o in S.objects if o.get('cast_id')==audit[r]['id']) for r in ('Lead','Redhead')]
+    def swap(a,z,attr):
+        x=getattr(a,attr).copy()
+        y=getattr(z,attr).copy()
+        setattr(a,attr,y)
+        setattr(z,attr,x)
+    swap(*roots,'matrix_world')
+    def part(role,k):return b.data.objects[role+' | '+k]
+    for k in ['Head','Torso','Left Arm','Right Arm','Left Leg','Right Leg']:
+        swap(part('Lead',k).parent,part('Redhead',k).parent,'matrix_basis')
+    swap_face=[part(r,'Head').active_material.node_tree.nodes.active for r in ('Lead','Redhead')]
+    a,z=swap_face
+    a.image,z.image=z.image,a.image
+    for ob in roots[1].children_recursive:
+        if ob.type!='MESH' or ob==part('Redhead','Head'):continue
+        if 'hair' in ob.name.lower() or ob not in [part('Redhead',k) for k in ('Torso','Left Arm','Right Arm','Left Leg','Right Leg')]:
+            for slot in ob.material_slots:
+                if not slot.material:continue
+                r,g,blue,_=slot.material.diffuse_color
+                if r>g*1.25 or 'hair' in ob.name.lower():
+                    m=b.data.materials.new('Auburn')
+                    m.diffuse_color=(.19+.58*r,.021+.092*r,.011+.021*r,1)
+                    slot.link='OBJECT'
+                    slot.material=m
+    for k in ['Torso','Left Arm','Right Arm']:
+        ob=part('Redhead',k)
+        garment='body' if k=='Torso' else 'arm'
+        m=b.data.materials.new('Westview '+k)
+        m.use_nodes=True
+        nt=m.node_tree
+        tex=nt.nodes.new('ShaderNodeTexImage')
+        tex.image=b.data.images.load(str(work/(garment+'.png')))
+        tex.image.pack()
+        tex.extension='EXTEND'
+        coord=nt.nodes.new('ShaderNodeTexCoord')
+        split=nt.nodes.new('ShaderNodeSeparateXYZ')
+        uv=nt.nodes.new('ShaderNodeCombineXYZ')
+        nt.links.new(coord.outputs['Generated'],split.inputs[0])
+        nt.links.new(split.outputs['X'],uv.inputs['X'])
+        nt.links.new(split.outputs['Z'],uv.inputs['Y'])
+        nt.links.new(uv.outputs[0],tex.inputs[0])
+        for slot in ob.material_slots:
+            slot.link='OBJECT'
+            slot.material=m
+    b.context.view_layer.update()
+
 def interior():
+    recast()
     S.use_nodes=False
     S.view_settings.view_transform='Standard'
     S.view_settings.look='None'
@@ -126,7 +174,7 @@ def interior():
         shader=node('Emission')
         link(col,shader.inputs[0])
         link(shader.outputs[0],out.inputs['Surface'])
-    h=ctr(b.data.objects['Lead | Head'])
+    h=ctr(b.data.objects['Redhead | Head'])
     aim((1.2,-7.25,6.04),h,40,.49,.41)
     C.data.dof.use_dof=False
     cy.samples=8
