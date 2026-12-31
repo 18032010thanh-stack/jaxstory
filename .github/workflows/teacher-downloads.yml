@@ -1,0 +1,52 @@
+name: TEACHER individual review downloads
+on:
+  push:
+    branches: [studio/teacher-v2-camera-test]
+    paths: ['.github/workflows/teacher-downloads.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TEACHER-camera-review
+          github-token: ${{ github.token }}
+          run-id: 52931148365
+      - name: Verify exact videos and make the comparison available on smaller screens
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          for p in Path('.').glob('*.mp4'):
+              info=json.load(open('technical.json'))[p.name]
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==info[-1]
+              print(p,p.stat().st_size,info)
+          PY
+          if [[ $(stat -c%s TEACHER-compare.mp4) -ge 33200000 ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+            ffmpeg -v error -i TEACHER-compare.mp4 -vf scale=1536:960:flags=lanczos -c:v libx264 -crf 19 -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart TEACHER-compare-mobile.mp4
+            test "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 TEACHER-compare-mobile.mp4)" = 453
+            echo 'COMPARE=TEACHER-compare-mobile.mp4' >> "$GITHUB_ENV"
+          else
+            echo 'COMPARE=TEACHER-compare.mp4' >> "$GITHUB_ENV"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Camera-1080
+          path: TEACHER-camera.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Comparison
+          path: ${{ env.COMPARE }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QA
+          path: |
+            TEACHER-mute.mp4
+            frames.jpg
+            technical.json
