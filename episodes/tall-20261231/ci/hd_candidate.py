@@ -1,7 +1,7 @@
 """True RGB lossless shot transport plus independently decodable 1080p60 review. Never reads the private reference or mixed soundtrack."""
 from pathlib import Path as P
 import json,subprocess as sp,sys,os,hashlib
-root=P(os.environ['EP_ROOT']);tmp=P(os.environ['RUNNER_TEMP']);s=os.environ['EP_SEG'];v=int(os.environ['EP_VER']);start=int(os.environ['HD_START']);stop=int(os.environ['HD_STOP']);mode=os.environ['HD_MODE'];clock={'A':(0,383),'B':(383,261),'C':(644,315),'D':(959,297),'E':(1256,207),'F':(1463,792),'G':(2255,221),'H':(2476,448)};off,length=clock[s];assert s in clock and v in (1,2) and mode in ('canary','candidate') and 1<=start<=stop<=length
+root=P(os.environ['EP_ROOT']).resolve();tmp=P(os.environ['RUNNER_TEMP']);s=os.environ['EP_SEG'];v=int(os.environ['EP_VER']);start=int(os.environ['HD_START']);stop=int(os.environ['HD_STOP']);mode=os.environ['HD_MODE'];clock={'A':(0,383),'B':(383,261),'C':(644,315),'D':(959,297),'E':(1256,207),'F':(1463,792),'G':(2255,221),'H':(2476,448)};off,length=clock[s];assert s in clock and v in (1,2) and mode in ('canary','candidate') and 1<=start<=stop<=length
 if mode=='canary':assert stop-start<61
 if s=='C':assert stop<=254 or start>=255,"C cannot straddle the revised native edit"
 p=tmp/'pixels';out=tmp/'deliver';p.mkdir();out.mkdir()
@@ -9,10 +9,10 @@ env={**os.environ,'EP_OUTPUT':str(p),'EP_START':str(start),'EP_END':str(stop),'E
 def run(a,**kw):sp.run(a,check=True,**kw)
 def output(a):return sp.check_output(a)
 name=f'TALL_{s}_V{v}_native{start:04d}-{stop:04d}'
-bld='code/episode.py' if s=='A' else 'code/beats.py';run(['blender','-b','-t','4','--disable-autoexec','--python-exit-code','1','-P',bld],cwd=root,env=env)
+bld='code/episode.py' if s=='A' else 'code/beats.py';run(['blender','-b','-t','4','--disable-autoexec','--python-exit-code','1','-P',str(root/bld)],cwd=root,env=env)
 native=root/f'native/TALL_{s}_V{v}.blend';assert native.is_file() and native.stat().st_size>1000000
 # One native and one process per normal source scene; no cross-machine frame mixtures.
-run(['xvfb-run','-a','blender','-b','-t','4','--disable-autoexec',str(native),'--python-exit-code','1','-P','code/motion_review.py'],cwd=root,env=env)
+run(['xvfb-run','-a','blender','-b','-t','4','--disable-autoexec',str(native),'--python-exit-code','1','-P',str(root/'code/motion_review.py')],cwd=root,env=env)
 receipt=json.loads((p/'hashes.json').read_text());n=stop-start+1;assert [x['ordinal'] for x in receipt]==list(range(start-1,stop)),(s,start,stop,len(receipt))
 for i,x in enumerate(receipt):
  f=p/x['output'];assert f.name==f'{i:05d}.png' and hashlib.sha256(f.read_bytes()).hexdigest()==x['sha256']

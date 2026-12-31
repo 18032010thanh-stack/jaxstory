@@ -70,7 +70,7 @@ jobs:
       - name: Install SHA-checked official Blender with Mesa and FFmpeg
         run: bash "$EP_ROOT/ci/install_blender.sh"
       - name: Rehydrate studio cast and exact T1 privately
-        run: /usr/bin/python3 "$EP_ROOT/ci/materialize.py"
+        run: bash "$EP_ROOT/ci/exact_atlas_runtime.sh"
       - name: Render every native motion sample, round-trip RGB losslessly, create quiet MP4
         run: /usr/bin/python3 "$EP_ROOT/ci/hd_candidate.py"
       - name: Original rendered images only; no native, original film, or mixed audio

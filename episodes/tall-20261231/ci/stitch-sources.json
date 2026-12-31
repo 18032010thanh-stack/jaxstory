@@ -1,0 +1,66 @@
+{
+  "revision": "R10",
+  "variants": [
+    1
+  ],
+  "sources": {
+    "A": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-AD-V{v}-scene-motion-review"
+    },
+    "B": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-BCG-V{v}-scene-motion-review"
+    },
+    "C": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-BCG-V{v}-scene-motion-review"
+    },
+    "D": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-AD-V{v}-scene-motion-review"
+    },
+    "E": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-EF-V{v}-scene-motion-review"
+    },
+    "F": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-EF-V{v}-scene-motion-review"
+    },
+    "H": {
+      "run_id": 52866316521,
+      "sha": "3e4450f0448fae4de9511a2ba808745c6a4f80c4",
+      "artifact": "Tall-fix-H-V{v}-scene-motion-review"
+    },
+    "G": {
+      "run_id": 52867790513,
+      "sha": "b887d6f54b89e83be4c42f4cccecbc2b8cdf3824",
+      "artifact": "Tall-car-G-V{v}-scene-motion-review"
+    }
+  },
+  "c_tail": {
+    "run_id": 52868415748,
+    "sha": "ef44a4105987704550a1a1b0dae96b5a624a2565",
+    "artifact": "Tall-curb-C-V{v}-scene-motion-review"
+  },
+  "bounded": {
+    "1": [
+      {
+        "run_id": 52870005026,
+        "sha": "a9d1ac9a6db84f739fc4331454fd3e5917c8793e",
+        "scene": "F",
+        "artifact": "Tall-R10-F-V{v}-bounded-motion-patch",
+        "filename": "TALL_F_MEMORY_V{v}_15fps.mp4",
+        "first_sample": 36,
+        "samples": 33
+      }
+    ]
+  }
+}
