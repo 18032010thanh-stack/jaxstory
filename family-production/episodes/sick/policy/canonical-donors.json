@@ -1,0 +1,31 @@
+{
+  "canonical_branch": "jax-family",
+  "canonical_sha": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "base_pin": "80a4d152e7f34c38513b5b0d8279552b41dc468f",
+  "method": "Three distinct, actual loaded authorized actor-native libraries, no raw footage or source scene import; actual non-posed donor snapshot collected independently using pinned tool. Added authentic expression switch node graph to both donor/native from packed existing genuine Misc states, not a new illustrated face or rig. Donor actors are not named based only on their hair.",
+  "artifacts": {
+    "Family-Spelling-Support.blend": "c54d6deaee906611ef86e6115df1509620584c50fc00696ffd6e377eb80f1d3e",
+    "Family-Mom-Actor-Only.blend": "607ff58db35976bc7c9e2fff4c5ea754f22a973f1a4790ad79c00b478036cf9c",
+    "Family-Redhead-Actor-Only.blend": "72522a9b09330ff14425b0924aa55e8bde5ce0028d210bfca8c642e85d394c21"
+  },
+  "redhead": {
+    "actor": "TCH-REDHEAD/Redhead",
+    "source_source_transport": "bddd6cf7a2a739fd7d14a2920cca8d73e284af033abcaa3d68deda1f8a25531d",
+    "mesh_proof": "c8b27a1e0fff8d1f73601c81eaa155b797e46d8a42d16fc3b758280ec2454c78",
+    "look": "astra/pa10/fabric.py index 11 + canonical appearance function"
+  },
+  "mom": {
+    "actor": "SL.CH.MOM_REAL",
+    "verified_original_rig": "d5a0f46ab8b4fb8670d727997f8ea4bcf4e33c561741f5c277716627b5afeec4",
+    "look": "white hair, mint sweater, pale legs; correct morning state"
+  },
+  "grandpa": {
+    "actor": "SICK-GRANDPA/Grandpa",
+    "verified_rig": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+    "look": "source-shared original six-pivot donor with gold tall hat/suit and moustache"
+  },
+  "donor_loaded": {
+    "path": "donor.json",
+    "sha256": "1cc2b8687cae4e5c97a8f372e6903d4830549c3eecd808c44350af2b796f80bf"
+  }
+}

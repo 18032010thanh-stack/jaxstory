@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "assets": {
+    "room": {
+      "provenance": "All architecture, furniture, remodeled stove/hood, shelf, red wall clock and fridge are original editable 3D mesh primitives/curves defined in spaces.py, stage.py, fix_dining.py and close_architecture.py. No imported map or original picture.",
+      "category": "architecture",
+      "method": "self_build",
+      "fit_note": "Ten solid individual treads, own gallery and chairs sized for six-rigid-pivot actors; 1.32-unit treads for alternating support, cushions at 2.13."
+    },
+    "slipper": {
+      "provenance": "Original sewn-looking felt slipper geometry authored directly; no mesh or source screenshot reused.",
+      "category": "specialized_small",
+      "method": "self_build",
+      "fit_note": "Oval sole and pink upper bind to the authenticated Mom Left Arm joint: the hand on the left of the frame in the source frontal shot. Actual grip contact is checked on every visible swat frame.",
+      "search_attempts": [
+        {
+          "query": "git ls-tree pinned source for slipper/shoes",
+          "outcome": "Existing production-assets/source/slipper/assets/special/flip-flops.glb represents a different open flip-flop, not a pink house slipper; file not imported."
+        }
+      ],
+      "fallback_reason": "Source-specific shape; no redistributable matching asset verified in authorized catalogue."
+    },
+    "germ": {
+      "provenance": "Original green fictional cartoon spiky ball/eyes, not a biological model or stock image.",
+      "category": "specialized_small",
+      "method": "self_build",
+      "fit_note": "Hand-scale green recall prop, safe comedy only",
+      "search_attempts": [
+        {
+          "query": "git ls-tree original Family repository search germ model, mesh/glb/obj",
+          "outcome": "No matching canonical germ prop identified."
+        }
+      ],
+      "fallback_reason": "New simple stylized toy-like shape required."
+    },
+    "bowl": {
+      "provenance": "Original revolved solid-profile breakfast bowl and contents geometry.",
+      "category": "other",
+      "method": "self_build",
+      "fit_note": "Hollow bowl with top rim, seated on actual tabletop and kept visible."
+    }
+  }
+}

@@ -1,0 +1,1923 @@
+{
+  "actor_identities": {
+    "Grandpa": {
+      "face": "10c129632dde11e0adeadaf0434a7f6d60f685cc02028eaa88f83779466497db",
+      "hair": "b8047f3faa4db2542671e55698ba5456fffd69b53faba4d8db8b26636528d4c6",
+      "rig": "ef90d2236f8c8a095bb3d457a63974ba8fddec2307552ca81f51a847631d46d0",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "a3b615c19552afd14bb0edb65187690af3e25dd36ee73b82c4e47d9181c689a1",
+      "wardrobe_design": "da35b27d1a79cd4f3243c14ddded0267988e30cd900acd0a9f9928e2f49a51e5"
+    },
+    "Mom": {
+      "face": "730677e96f9be52a58c5bb0650de2313af43af96571da9213b030c4c5f185033",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "9d77d4bde5eee2484db0d96c53726b5f44eed733a4d4040cda80ceb46cb4a9df",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "f4957ac842cd05d94d4f522c9b619d2c5959e89110a72a50d2df2ab18c7ee6ba",
+      "wardrobe_design": "9e5506ac668a10a48f0187ba8b009f10ecfae1b9ebc44371422243c431b2aefa"
+    },
+    "Redhead": {
+      "face": "f3dd619211d6c46ef61f7bf9f81e2d07ed1b6c1339633f366f0d90557d5f4196",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "bfa8cb1ca2c1b3160aed7e9b25a719d493217757a6ba12fd5daac6ef11695eec",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "db95c72e735bf9c2d322942172c2c44442fd1dad747ba3fbdfa7fe1695a518a1",
+      "wardrobe_design": "2fe99d04a382d0437c247b63a4e4e8a5f3b5463eae2089919f27de91200058bf"
+    }
+  },
+  "blender_first_frame": 1,
+  "camera_render_mapping": [
+    1.0,
+    1.0,
+    100,
+    100
+  ],
+  "cameras": [
+    "donor technical camera"
+  ],
+  "cinematic": {
+    "0": {
+      "camera": {
+        "active": "donor technical camera",
+        "forward": [
+          0.0,
+          0.998710096,
+          -0.050774604
+        ],
+        "lens": 50.0,
+        "ortho_scale": 6.0,
+        "position": [
+          0.0,
+          -15.0,
+          4.0
+        ],
+        "type": "PERSP",
+        "up": [
+          0.0,
+          0.050774604,
+          0.998710096
+        ]
+      },
+      "camera_inside_closed_solid": [],
+      "near_clip_geometry": [],
+      "rays": [
+        {
+          "category": "actor_or_none",
+          "depth": 14.543759,
+          "object": "Mom | Torso"
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        },
+        {
+          "category": "actor_or_none",
+          "depth": null,
+          "object": null
+        }
+      ],
+      "set_structure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "diagnostics": {
+    "0": {
+      "camera_points": {
+        "Grandpa / silk topper": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / silver moustache -1": {
+          "center_ndc": [
+            0.476211965,
+            0.58235091,
+            14.440292358
+          ],
+          "first_hit": "Grandpa / whisker -1:2",
+          "origin_world": [
+            -0.139119998,
+            -0.534860015,
+            4.121900082
+          ]
+        },
+        "Grandpa / silver moustache 1": {
+          "center_ndc": [
+            0.523788035,
+            0.58235091,
+            14.440292358
+          ],
+          "first_hit": "Grandpa / whisker 1:2",
+          "origin_world": [
+            0.139119998,
+            -0.534860015,
+            4.121900082
+          ]
+        },
+        "Grandpa / tall ochre hat brim": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:0": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:1": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:2": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:3": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:4": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker -1:5": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:0": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:1": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:2": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:3": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:4": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / whisker 1:5": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa / woven band": {
+          "center_ndc": [
+            0.5,
+            0.548349679,
+            14.992837906
+          ],
+          "first_hit": "Grandpa | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            3.75999999
+          ]
+        },
+        "Grandpa | Head": {
+          "center_ndc": [
+            0.5,
+            0.591979206,
+            14.968974113
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.230000019
+          ]
+        },
+        "Grandpa | Left Arm": {
+          "center_ndc": [
+            0.26852724,
+            0.46150592,
+            15.040566444
+          ],
+          "first_hit": "Mom | Left Arm",
+          "origin_world": [
+            -1.409999967,
+            0.0,
+            2.819999933
+          ]
+        },
+        "Grandpa | Left Leg": {
+          "center_ndc": [
+            0.423329026,
+            0.289461493,
+            15.136022568
+          ],
+          "first_hit": "Mom | Left Leg",
+          "origin_world": [
+            -0.469999999,
+            0.0,
+            0.939999878
+          ]
+        },
+        "Grandpa | Right Arm": {
+          "center_ndc": [
+            0.731472731,
+            0.46150592,
+            15.040566444
+          ],
+          "first_hit": "Mom | Right Arm",
+          "origin_world": [
+            1.409999967,
+            0.0,
+            2.819999933
+          ]
+        },
+        "Grandpa | Right Leg": {
+          "center_ndc": [
+            0.576671004,
+            0.289461493,
+            15.136022568
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.469999999,
+            0.0,
+            0.939999878
+          ]
+        },
+        "Grandpa | Torso": {
+          "center_ndc": [
+            0.5,
+            0.46150592,
+            15.040566444
+          ],
+          "first_hit": "Mom | Torso",
+          "origin_world": [
+            0.0,
+            0.0,
+            2.819999933
+          ]
+        },
+        "Link.006": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Link.007": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Link.008": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom blue sunglasses solid lens": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom blue sunglasses solid lens.001": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom hair / crown": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock -1:0": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock -1:1": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock -1:2": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock 1:0": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock 1:1": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / face lock 1:2": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 0": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 1": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 2": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 3": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 4": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 5": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 6": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 7": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / fringe 8": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom hair / straight curtain": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom optical rims": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom optical rims.001": {
+          "center_ndc": [
+            0.5,
+            0.204250455,
+            15.183750153
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Mom | Head": {
+          "center_ndc": [
+            0.5,
+            0.596163809,
+            14.96668911
+          ],
+          "first_hit": "Mom | Head",
+          "origin_world": [
+            0.0,
+            0.0,
+            4.275000095
+          ]
+        },
+        "Mom | Left Arm": {
+          "center_ndc": [
+            0.26604107,
+            0.464269012,
+            15.039042473
+          ],
+          "first_hit": "Mom | Left Arm",
+          "origin_world": [
+            -1.424999952,
+            0.0,
+            2.849999905
+          ]
+        },
+        "Mom | Left Leg": {
+          "center_ndc": [
+            0.422510773,
+            0.290370852,
+            15.135514259
+          ],
+          "first_hit": "Mom | Left Leg",
+          "origin_world": [
+            -0.474999994,
+            0.0,
+            0.949999869
+          ]
+        },
+        "Mom | Right Arm": {
+          "center_ndc": [
+            0.73395896,
+            0.464269012,
+            15.039042473
+          ],
+          "first_hit": "Mom | Right Arm",
+          "origin_world": [
+            1.424999952,
+            0.0,
+            2.849999905
+          ]
+        },
+        "Mom | Right Leg": {
+          "center_ndc": [
+            0.577489257,
+            0.290370852,
+            15.135514259
+          ],
+          "first_hit": "Mom | Right Leg",
+          "origin_world": [
+            0.474999994,
+            0.0,
+            0.949999869
+          ]
+        },
+        "Mom | Torso": {
+          "center_ndc": [
+            0.5,
+            0.464269012,
+            15.039042473
+          ],
+          "first_hit": "Mom | Torso",
+          "origin_world": [
+            0.0,
+            0.0,
+            2.849999905
+          ]
+        },
+        "Redhead hair": {
+          "center_ndc": [
+            1.352138042,
+            0.568527937,
+            13.183977127
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            4.550000191,
+            -1.799999952,
+            3.980249882
+          ]
+        },
+        "Redhead | Head": {
+          "center_ndc": [
+            1.351923943,
+            0.561647415,
+            13.187290192
+          ],
+          "first_hit": "Redhead | Head",
+          "origin_world": [
+            4.550000191,
+            -1.799999952,
+            3.914999962
+          ]
+        },
+        "Redhead | Left Arm": {
+          "center_ndc": [
+            1.104543328,
+            0.424759835,
+            13.253550529
+          ],
+          "first_hit": "Redhead | Left Arm",
+          "origin_world": [
+            3.245000362,
+            -1.799999952,
+            2.609999895
+          ]
+        },
+        "Redhead | Left Leg": {
+          "center_ndc": [
+            1.261547804,
+            0.244358048,
+            13.341897964
+          ],
+          "first_hit": "Redhead | Left Leg",
+          "origin_world": [
+            4.115000248,
+            -1.799999952,
+            0.869999886
+          ]
+        },
+        "Redhead | Right Arm": {
+          "center_ndc": [
+            1.590786219,
+            0.424759835,
+            13.253550529
+          ],
+          "first_hit": "Redhead | Right Arm",
+          "origin_world": [
+            5.855000019,
+            -1.799999952,
+            2.609999895
+          ]
+        },
+        "Redhead | Right Leg": {
+          "center_ndc": [
+            1.422555447,
+            0.244358048,
+            13.341897964
+          ],
+          "first_hit": "Redhead | Right Leg",
+          "origin_world": [
+            4.985000134,
+            -1.799999952,
+            0.869999886
+          ]
+        },
+        "Redhead | Torso": {
+          "center_ndc": [
+            1.347664833,
+            0.424759835,
+            13.253550529
+          ],
+          "first_hit": "Redhead | Torso",
+          "origin_world": [
+            4.550000191,
+            -1.799999952,
+            2.609999895
+          ]
+        }
+      },
+      "intersection_candidates": [],
+      "support_rays": []
+    }
+  },
+  "engine": "CYCLES",
+  "fps": "30/1",
+  "frame_range": [
+    0,
+    0
+  ],
+  "frames": {
+    "0": {
+      "art": {},
+      "fixed": {
+        "active_camera": "donor technical camera",
+        "actor_anchors": {
+          "Grandpa": {
+            "Grandpa / silk topper": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / silver moustache -1": [
+              -0.139119998,
+              -0.534860015,
+              4.121900082
+            ],
+            "Grandpa / silver moustache 1": [
+              0.139119998,
+              -0.534860015,
+              4.121900082
+            ],
+            "Grandpa / tall ochre hat brim": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:0": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:1": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:2": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:3": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:4": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker -1:5": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:0": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:1": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:2": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:3": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:4": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / whisker 1:5": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa / woven band": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa Head": [
+              0.0,
+              0.0,
+              3.75999999
+            ],
+            "Grandpa Left Arm": [
+              -0.939999998,
+              0.0,
+              3.289999962
+            ],
+            "Grandpa Left Leg": [
+              -0.469999999,
+              0.0,
+              1.879999876
+            ],
+            "Grandpa Right Arm": [
+              0.939999998,
+              0.0,
+              3.289999962
+            ],
+            "Grandpa Right Leg": [
+              0.469999999,
+              0.0,
+              1.879999876
+            ],
+            "Grandpa Torso": [
+              0.0,
+              0.0,
+              2.819999933
+            ],
+            "Grandpa | Head": [
+              0.0,
+              0.0,
+              4.230000019
+            ],
+            "Grandpa | Left Arm": [
+              -1.409999967,
+              0.0,
+              2.819999933
+            ],
+            "Grandpa | Left Leg": [
+              -0.469999999,
+              0.0,
+              0.939999878
+            ],
+            "Grandpa | Right Arm": [
+              1.409999967,
+              0.0,
+              2.819999933
+            ],
+            "Grandpa | Right Leg": [
+              0.469999999,
+              0.0,
+              0.939999878
+            ],
+            "Grandpa | Torso": [
+              0.0,
+              0.0,
+              2.819999933
+            ],
+            "root": [
+              0.0,
+              0.0,
+              2.819999933
+            ]
+          },
+          "Mom": {
+            "Face.001": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Link.006": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Link.007": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Link.008": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom Head": [
+              0.0,
+              0.0,
+              3.799999952
+            ],
+            "Mom Left Arm": [
+              -0.949999988,
+              0.0,
+              3.324999809
+            ],
+            "Mom Left Leg": [
+              -0.474999994,
+              0.0,
+              1.899999857
+            ],
+            "Mom Right Arm": [
+              0.949999988,
+              0.0,
+              3.324999809
+            ],
+            "Mom Right Leg": [
+              0.474999994,
+              0.0,
+              1.899999857
+            ],
+            "Mom Torso": [
+              0.0,
+              0.0,
+              2.849999905
+            ],
+            "Mom blue sunglasses solid lens": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom blue sunglasses solid lens.001": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom hair / crown": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock -1:0": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock -1:1": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock -1:2": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock 1:0": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock 1:1": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / face lock 1:2": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 0": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 1": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 2": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 3": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 4": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 5": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 6": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 7": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / fringe 8": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom hair / straight curtain": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom optical rims": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom optical rims.001": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Mom | Hair accessory anchor": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom | Head": [
+              0.0,
+              0.0,
+              4.275000095
+            ],
+            "Mom | Left Arm": [
+              -1.424999952,
+              0.0,
+              2.849999905
+            ],
+            "Mom | Left Leg": [
+              -0.474999994,
+              0.0,
+              0.949999869
+            ],
+            "Mom | Right Arm": [
+              1.424999952,
+              0.0,
+              2.849999905
+            ],
+            "Mom | Right Leg": [
+              0.474999994,
+              0.0,
+              0.949999869
+            ],
+            "Mom | Torso": [
+              0.0,
+              0.0,
+              2.849999905
+            ],
+            "Mom | blue sunglasses plot variation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "root": [
+              0.0,
+              0.0,
+              2.849999905
+            ]
+          },
+          "Redhead": {
+            "Face.004": [
+              4.550000191,
+              -1.799999952,
+              3.914999962
+            ],
+            "Redhead Head": [
+              4.550000191,
+              -1.799999952,
+              3.480000019
+            ],
+            "Redhead Left Arm": [
+              3.680000305,
+              -1.799999952,
+              3.044999838
+            ],
+            "Redhead Left Leg": [
+              4.115000248,
+              -1.799999952,
+              1.73999989
+            ],
+            "Redhead Right Arm": [
+              5.420000076,
+              -1.799999952,
+              3.044999838
+            ],
+            "Redhead Right Leg": [
+              4.985000134,
+              -1.799999952,
+              1.73999989
+            ],
+            "Redhead Torso": [
+              4.550000191,
+              -1.799999952,
+              2.609999895
+            ],
+            "Redhead hair": [
+              4.550000191,
+              -1.799999952,
+              3.980249882
+            ],
+            "Redhead | Head": [
+              4.550000191,
+              -1.799999952,
+              3.914999962
+            ],
+            "Redhead | Left Arm": [
+              3.245000362,
+              -1.799999952,
+              2.609999895
+            ],
+            "Redhead | Left Leg": [
+              4.115000248,
+              -1.799999952,
+              0.869999886
+            ],
+            "Redhead | Right Arm": [
+              5.855000019,
+              -1.799999952,
+              2.609999895
+            ],
+            "Redhead | Right Leg": [
+              4.985000134,
+              -1.799999952,
+              0.869999886
+            ],
+            "Redhead | Torso": [
+              4.550000191,
+              -1.799999952,
+              2.609999895
+            ],
+            "root": [
+              4.550000191,
+              -1.799999952,
+              2.609999895
+            ]
+          }
+        },
+        "cameras": "d506d6899264a7fd4cd748c854db1708c4e70c39c3945796f3dee3bd7ca37485",
+        "cast": {
+          "Grandpa": "a4a0ef9d1fd1f104a2a25cef609884195ae25de412a604239ee432fd9efab042",
+          "Mom": "27015a0d952b568d96776c88213b965127b7d2ec840610aaaba14f021c3c33da",
+          "Redhead": "d4bf90acdbc50326a6c29bbe9397492728061eee0902fa8ef3700d993b0c6ee3"
+        },
+        "prop_motion": {}
+      }
+    }
+  },
+  "inventory_sha256": "16abbbaf8fe1690cec968c8272c31c355ca9f8ece59dd837a9188366c935acbd",
+  "limits": "Evidence only. Candidate BVH intersections and point probes do not establish artistic/physical/semantic PASS.",
+  "method": "actual-loaded-blender-style-v1",
+  "native_sha256": "aecb89ebbfd9c47aa32a03d3bc1db620dc1857d35cc97939ffcf7c7555238998",
+  "prop_anchors": {},
+  "resolution": [
+    1080,
+    1920
+  ],
+  "roles": {
+    "Grandpa": [
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / silk topper",
+        "part_id": "Grandpa / silk topper"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandpa / silver moustache -1",
+        "part_id": "Grandpa / silver moustache -1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Grandpa / silver moustache 1",
+        "part_id": "Grandpa / silver moustache 1"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / tall ochre hat brim",
+        "part_id": "Grandpa / tall ochre hat brim"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:0",
+        "part_id": "Grandpa / whisker -1:0"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:1",
+        "part_id": "Grandpa / whisker -1:1"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:2",
+        "part_id": "Grandpa / whisker -1:2"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:3",
+        "part_id": "Grandpa / whisker -1:3"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:4",
+        "part_id": "Grandpa / whisker -1:4"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker -1:5",
+        "part_id": "Grandpa / whisker -1:5"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:0",
+        "part_id": "Grandpa / whisker 1:0"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:1",
+        "part_id": "Grandpa / whisker 1:1"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:2",
+        "part_id": "Grandpa / whisker 1:2"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:3",
+        "part_id": "Grandpa / whisker 1:3"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:4",
+        "part_id": "Grandpa / whisker 1:4"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / whisker 1:5",
+        "part_id": "Grandpa / whisker 1:5"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Grandpa / woven band",
+        "part_id": "Grandpa / woven band"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Head",
+        "part_id": "Grandpa Head",
+        "rest_id": "R6-authentic-donor-Grandpa Head"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Left Arm",
+        "part_id": "Grandpa Left Arm",
+        "rest_id": "R6-authentic-donor-Grandpa Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Left Leg",
+        "part_id": "Grandpa Left Leg",
+        "rest_id": "R6-authentic-donor-Grandpa Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Right Arm",
+        "part_id": "Grandpa Right Arm",
+        "rest_id": "R6-authentic-donor-Grandpa Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Right Leg",
+        "part_id": "Grandpa Right Leg",
+        "rest_id": "R6-authentic-donor-Grandpa Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Grandpa Torso",
+        "part_id": "Grandpa Torso",
+        "rest_id": "R6-authentic-donor-Grandpa Torso"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Grandpa | Head",
+        "part_id": "Grandpa | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandpa | Left Arm",
+        "part_id": "Grandpa | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandpa | Left Leg",
+        "part_id": "Grandpa | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandpa | Right Arm",
+        "part_id": "Grandpa | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandpa | Right Leg",
+        "part_id": "Grandpa | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Grandpa | Torso",
+        "part_id": "Grandpa | Torso"
+      },
+      {
+        "object": "Grandpa",
+        "part_id": "root"
+      }
+    ],
+    "Mom": [
+      {
+        "object": "Face.001",
+        "part_id": "Face.001"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Link.006",
+        "part_id": "Link.006"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Link.007",
+        "part_id": "Link.007"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Link.008",
+        "part_id": "Link.008"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Head",
+        "part_id": "Mom Head",
+        "rest_id": "R6-authentic-donor-Mom Head"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Left Arm",
+        "part_id": "Mom Left Arm",
+        "rest_id": "R6-authentic-donor-Mom Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Left Leg",
+        "part_id": "Mom Left Leg",
+        "rest_id": "R6-authentic-donor-Mom Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Right Arm",
+        "part_id": "Mom Right Arm",
+        "rest_id": "R6-authentic-donor-Mom Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Right Leg",
+        "part_id": "Mom Right Leg",
+        "rest_id": "R6-authentic-donor-Mom Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Mom Torso",
+        "part_id": "Mom Torso",
+        "rest_id": "R6-authentic-donor-Mom Torso"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom blue sunglasses solid lens",
+        "part_id": "Mom blue sunglasses solid lens"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom blue sunglasses solid lens.001",
+        "part_id": "Mom blue sunglasses solid lens.001"
+      },
+      {
+        "material_roles": {
+          "0": "hair",
+          "1": "hair",
+          "2": "hair",
+          "3": "hair",
+          "4": "hair",
+          "5": "hair",
+          "6": "hair",
+          "7": "hair"
+        },
+        "object": "Mom hair / crown",
+        "part_id": "Mom hair / crown"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:0",
+        "part_id": "Mom hair / face lock -1:0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:1",
+        "part_id": "Mom hair / face lock -1:1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock -1:2",
+        "part_id": "Mom hair / face lock -1:2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:0",
+        "part_id": "Mom hair / face lock 1:0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:1",
+        "part_id": "Mom hair / face lock 1:1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / face lock 1:2",
+        "part_id": "Mom hair / face lock 1:2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 0",
+        "part_id": "Mom hair / fringe 0"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 1",
+        "part_id": "Mom hair / fringe 1"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 2",
+        "part_id": "Mom hair / fringe 2"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 3",
+        "part_id": "Mom hair / fringe 3"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 4",
+        "part_id": "Mom hair / fringe 4"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 5",
+        "part_id": "Mom hair / fringe 5"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 6",
+        "part_id": "Mom hair / fringe 6"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 7",
+        "part_id": "Mom hair / fringe 7"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Mom hair / fringe 8",
+        "part_id": "Mom hair / fringe 8"
+      },
+      {
+        "material_roles": {
+          "0": "hair",
+          "1": "hair",
+          "2": "hair",
+          "3": "hair",
+          "4": "hair",
+          "5": "hair",
+          "6": "hair",
+          "7": "hair"
+        },
+        "object": "Mom hair / straight curtain",
+        "part_id": "Mom hair / straight curtain"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom optical rims",
+        "part_id": "Mom optical rims"
+      },
+      {
+        "material_roles": {
+          "0": "accessory"
+        },
+        "object": "Mom optical rims.001",
+        "part_id": "Mom optical rims.001"
+      },
+      {
+        "object": "Mom | Hair accessory anchor",
+        "part_id": "Mom | Hair accessory anchor"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Mom | Head",
+        "part_id": "Mom | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Left Arm",
+        "part_id": "Mom | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Left Leg",
+        "part_id": "Mom | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Right Arm",
+        "part_id": "Mom | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Right Leg",
+        "part_id": "Mom | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Mom | Torso",
+        "part_id": "Mom | Torso"
+      },
+      {
+        "object": "Mom | blue sunglasses plot variation",
+        "part_id": "Mom | blue sunglasses plot variation"
+      },
+      {
+        "object": "Mom",
+        "part_id": "root"
+      }
+    ],
+    "Redhead": [
+      {
+        "object": "Face.004",
+        "part_id": "Face.004"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Head",
+        "part_id": "Redhead Head",
+        "rest_id": "R6-authentic-donor-Redhead Head"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Arm",
+        "part_id": "Redhead Left Arm",
+        "rest_id": "R6-authentic-donor-Redhead Left Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Left Leg",
+        "part_id": "Redhead Left Leg",
+        "rest_id": "R6-authentic-donor-Redhead Left Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Arm",
+        "part_id": "Redhead Right Arm",
+        "rest_id": "R6-authentic-donor-Redhead Right Arm"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Right Leg",
+        "part_id": "Redhead Right Leg",
+        "rest_id": "R6-authentic-donor-Redhead Right Leg"
+      },
+      {
+        "native_joint": true,
+        "object": "Redhead Torso",
+        "part_id": "Redhead Torso",
+        "rest_id": "R6-authentic-donor-Redhead Torso"
+      },
+      {
+        "material_roles": {
+          "0": "hair"
+        },
+        "object": "Redhead hair",
+        "part_id": "Redhead hair"
+      },
+      {
+        "material_roles": {
+          "0": "face"
+        },
+        "object": "Redhead | Head",
+        "part_id": "Redhead | Head"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Arm",
+        "part_id": "Redhead | Left Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Left Leg",
+        "part_id": "Redhead | Left Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Arm",
+        "part_id": "Redhead | Right Arm"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Right Leg",
+        "part_id": "Redhead | Right Leg"
+      },
+      {
+        "material_roles": {
+          "0": "wardrobe"
+        },
+        "object": "Redhead | Torso",
+        "part_id": "Redhead | Torso"
+      },
+      {
+        "object": "Redhead",
+        "part_id": "root"
+      }
+    ]
+  },
+  "schema": 1
+}
