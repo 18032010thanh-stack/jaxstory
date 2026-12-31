@@ -1,10 +1,14 @@
 import os,sys,json,pathlib,subprocess as sp,shutil,math
 p=pathlib.Path('episodes/parking')
 if sys.argv[1]=='plan':
- key=(p/'RENDER_REQUEST.txt').read_text().strip().split()[0];mode={'FULL':'full','REVIEW':'review','SCENE':'scene','PATCH':'patch','SIGNAL':'signal'}.get(key,'canary')
+ key=(p/'RENDER_REQUEST.txt').read_text().strip().split()[0];mode={'FULL':'full','REVIEW':'review','SCENE':'scene','PATCH':'patch','SIGNAL':'signal','SEDAN':'sedan'}.get(key,'canary')
  records=[]
  for v in ('V1','V2'):
   if mode=='canary':records.append(dict(v=v,id=0,mode=mode,lo=1,hi=2771,w=540));continue
+  if mode=='sedan':
+   bounds=([(343,384),(422,453)] if v=='V1' else [(343,453)])
+   for i,(a,z) in enumerate(bounds):records.append(dict(v=v,id=i,mode=mode,lo=a,hi=z,w=432,spp=2))
+   continue
   if mode=='signal':
    if v=='V1':records.append(dict(v=v,id=0,mode=mode,lo=385,hi=421,w=432,spp=2))
    continue

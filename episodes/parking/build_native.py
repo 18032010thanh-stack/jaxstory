@@ -565,6 +565,7 @@ s.render.filepath='//frames/f_';s.frame_set(1);s.camera=s.timeline_markers[0].ca
 if TWO:
  sys.path.insert(0,str(P));from v2_end_patch import apply as apply_r06;apply_r06(s)
 sys.path.insert(0,str(P));from signal_r07 import apply as add_indicator_insert;add_indicator_insert(s,version)
+sys.path.insert(0,str(P));from sedan_r08 import apply as separate_exit_lanes;separate_exit_lanes(s,version)
 s['camera_director']=version;s['map_sha256']='67e4d38004c58212c52f0a462712dbf6d6ef028e54e1d714bc166599c0d20f19'
 s['cast_ids']='SL.CH.SON; SL.CH.DAD_TANK; JAX stage.actor(Baby Sister), stage.actor(Driver) source-story guest fittings'
 s['action']='Parking dispute, queue contact, landed load, released bay';s['original_frame_count']=N

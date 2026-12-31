@@ -77,7 +77,7 @@ jobs:
           retention-days: 4
   finish:
     needs: [plan,picture]
-    if: needs.plan.outputs.mode != 'canary' && needs.plan.outputs.mode != 'signal'
+    if: needs.plan.outputs.mode != 'canary' && needs.plan.outputs.mode != 'signal' && needs.plan.outputs.mode != 'sedan'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
