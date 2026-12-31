@@ -30,8 +30,13 @@
       "diagnostics": 150,
       "cinematic": 150
     },
-    "stock_comparison": "in progress separately from 17:09:07.482Z",
+    "stock_comparison": "COMPLETE_BYTE_IDENTICAL",
     "physical_review": "HOLD; actual body clearance defects observed then repaired only on later revisions",
-    "usage": "Private experiment, not a production approval or official receipt; no render"
+    "usage": "Private experiment, not a production approval or official receipt; no render",
+    "official_stock_elapsed_seconds": 986.257,
+    "whole_stock_speedup_measured": 7.778,
+    "official_stock_native_sha256": "a4a75631e6c5ed2a51c646a315443893dd7260153232eead1ad65eeedbe59e65",
+    "stock_snapshot_sha256": "b61c0b600c881652ddd1531b3c11dc8bf637f9aa9b8ecb6fdb1f2329c1280d46",
+    "known_candidate_output_byte_count": 17143234
   }
 }
