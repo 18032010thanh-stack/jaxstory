@@ -90,10 +90,25 @@ def interior():
         tex=next((n for n in nodes if n.type=='TEX_IMAGE' and n.image),None)
         face=tex and 'misc' in tex.image.name.lower()
         base=tex.outputs[0] if tex else tuple(m.diffuse_color)
-        if m.get('tint'):
-            c=m['tint']
-            color=tuple((int(c[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
-            base=mix(base,color,'MIX',.55)
+        if m.get('fabric'):
+            tx=node('TexImage')
+            tx.image=b.data.images.load(str(work/m['fabric']),check_existing=True)
+            tx.extension='EXTEND'
+            xyz=node('TexCoord')
+            split=node('SeparateXYZ')
+            uv=node('CombineXYZ')
+            link(xyz.outputs['Generated'],split.inputs[0])
+            link(split.outputs['X'],uv.inputs['X'])
+            link(split.outputs['Z'],uv.inputs['Y'])
+            link(uv.outputs[0],tx.inputs[0])
+            if m['fabric'].endswith('arm.png'):
+                mask=node('Math')
+                mask.operation='GREATER_THAN'
+                link(split.outputs['Z'],mask.inputs[0])
+                mask.inputs[1].default_value=.15
+                base=mix(base,tx.outputs[0],'MIX',mask.outputs[0])
+            else:
+                base=tx.outputs[0]
         if tex and any(x in tex.image.name.lower() for x in ('floor','oak')):
             base=mix(base,(.82,.44,.17,1),'MIX',.72)
         sat=node('HueSaturation')
@@ -132,9 +147,7 @@ def interior():
         link(col,shader.inputs[0])
         link(shader.outputs[0],out.inputs['Surface'])
 
-palette='345775 B4CBD6 917483 8B5249 406682 486C5D B37949 49546B 978493 4C777A A06557'.split()
-order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue'.split()
-tints=dict(zip(order,palette))
+order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead'.split()
 S=cast
 for obj in list(S.objects):obj.hide_render=True
 C=b.data.objects.new('Portrait',b.data.cameras.new('Portrait'))
@@ -167,13 +180,14 @@ for role,entry in audit.items():
     root.rotation_mode='XYZ'
     root.rotation_euler=(0,0,0)
     changes=[]
-    if role in tints:
-        for k in ['Torso','Left Arm','Right Arm']:
+    if role in order:
+        for k in ['Torso','Left Arm','Right Arm']+(['Left Leg','Right Leg'] if role=='Redhead' else []):
             ob=b.data.objects[role+' | '+k]
             for slot in ob.material_slots:
                 if slot.material:
                     m=slot.material.copy()
-                    m['tint']=tints[role]
+                    part='body' if k=='Torso' else ('arm' if 'Arm' in k else k[0])
+                    m['fabric']=f'{order.index(role)}-{part}.png'
                     changes.append((slot,m))
     items[role]=(objs,changes)
 interior()

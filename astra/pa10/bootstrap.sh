@@ -6,7 +6,7 @@ work="$RUNNER_TEMP/astra"
 mkdir -p "$work"/{panel,job}
 cd "$work"
 sudo apt-get -o Acquire::Retries=3 update -qq > apt.log
-sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-pil zstd unzip fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3 >> apt.log
+sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil zstd unzip fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3 >> apt.log
 file=blender-4.3.2-linux-x64.tar.xz
 for url in https://download.blender.org/release/Blender4.3 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3 https://mirrors.dotsrc.org/blender/release/Blender4.3; do
   if curl -fsSL --connect-timeout 20 --max-time 180 "$url/blender-4.3.2.sha256" -o sums &&
@@ -22,3 +22,4 @@ test "$(git hash-object panel.zip)" = 56b3a1e85ab8344bce2a63cc3ffa8ddb258703bc
 unzip -qo panel.zip -d panel
 src="$base/pinned/production-assets/source"
 python3 "$src/teacher/scripts/restore_transport.py" --group cast --output "$work" > restore.log
+/usr/bin/python3 "$base/astra/pa10/fabric.py"

@@ -1,7 +1,7 @@
-name: 'Astra · Teacher · C6 wardrobe comparison'
+name: 'Astra · Teacher · C6 new garments'
 on:
   push:
-    branches: [test/astra-cast-sheet]
+    branches: [test/astra-wardrobe-v3]
     paths: ['astra/pa10/stage.py']
 permissions:
   contents: read
@@ -47,7 +47,7 @@ jobs:
         run: /usr/bin/python3 astra/pa10/sheet.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Teacher-C6-Cast
+          name: Teacher-C6-Styles
           path: delivery/*.png
           if-no-files-found: error
           compression-level: 0
