@@ -1,0 +1,41 @@
+{
+  "state": "INERT_NOT_APPROVAL_OR_EXECUTION",
+  "base_sha": "07668d6277c37f3bb678939aa717c25e0b9a41d0",
+  "source_clock": {
+    "sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2",
+    "scope": [
+      0,
+      148
+    ],
+    "source_fps": "60/1",
+    "render_fps": "30/1",
+    "reference_function": "2*out"
+  },
+  "witness_only": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "source_ordinals": [
+    50,
+    126,
+    180,
+    272
+  ],
+  "policy": {
+    "render": "authorized standard public GitHub Actions only",
+    "full_scene_render_authorized": false,
+    "nominal_frame_scope": [
+      0,
+      148
+    ],
+    "rights": "old owner audio unmixed; no raw ref/rig/audio public",
+    "color_mode": "producer and distinct QA compare source timestamp, then Root scopes new render",
+    "new_public_checkpoint_recipient": {
+      "commit": "1d145136ca3d4438a92657284a142c0ae66e7bfc",
+      "path": "batch/checkpoint-recipient-20270101.pem",
+      "sha256": "f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab"
+    }
+  }
+}
