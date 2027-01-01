@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "6cac9f37198af0ad6a1aa10b8ffed70958f78078",
+  "run_id": 53123670896,
+  "run_attempt": 1,
+  "job_id": 164504412962,
+  "native_sha256": "3bc6264d7c079c847c9aee909d6b45bd581885c55cf5256dc3a96c14f3ace482",
+  "snapshot_sha256": "cfd14f80a00de6b4c24e2b2372ed1906487502cdc7642383068b690d807f15f7",
+  "donor_snapshot_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c",
+  "contract_sha256": "55fb1cee85807f169641df3d5403f051169a3b135cc06002c292ee25639eab45",
+  "authorized_output_ordinals": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "authorized_purpose": "ep01_s01_r16_bright_cartoon_witness_only",
+  "preview_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_diagnostic_sha256": "781f3898908a184a7b92693d06960faefb37b62b6b18d53f606a71df04873dcf",
+  "owner_style_palette_sha256": "d75bcdf0ea36d5d3439faced3098333939f0b60ccd07dd2ffdb3d9275bf0ec5b",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_R16_CARTOON_COLOR_WITNESSES_ONLY",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual current full149 source and physical/camera/actor/prop histories exactly match accepted native; current Standard display and targeted authored paints/ink and room lights are bounded style changes, protected rig and materials preserved. Authorize only four actual 1080 current color witnesses for visual review on live standard runner; no stage, motion, final or carry approval.",
+  "evidence_commit": "d09c054d9b57ba4edd61d3de589e1c8c8be65b8d",
+  "evidence_files": {
+    "physical.json": "77710df822f37d716f42baf6258fb1c54b3fb1c5122938843f8879ef97cdbada",
+    "physical-evidence.json": "48536dd58fad12be8f86af3a4ea3d70352fec4b016cc92474bbd84a742907995"
+  }
+}
