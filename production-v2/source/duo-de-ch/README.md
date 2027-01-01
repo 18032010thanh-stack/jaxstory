@@ -24,3 +24,5 @@ Người đi trên đất phải bước thật bằng IK hoặc chuyển độn
 PICK DAD chạy locomotion.py trên vị trí gốc và đỉnh đế chân của rig R6. Các kiểm thử gồm đi, đứng, trượt, đổi vị trí đột ngột và giới hạn ngoại lệ theo vai. Đây là kiểm tra kỹ thuật, vẫn cần xem dáng đi. Kiểm tra tóc cả khi đổi mẫu đầu ở khung 315 và 496. Giữ nguyên đầu hói của hiệu trưởng vì đó là điểm chốt. Bảng Review.jpg bổ sung đúng các khung từng lỗi.
 
 Kết quả ghép âm từ GitHub Actions 53098963460 lưu tối đa 90 ngày. Khi hết hạn phải nhập lại từ file được phép hoặc dùng bản đã ghép được xác thực. Không công khai nguồn rời. Không tự động đọc lại bằng TTS.
+
+S05 từng báo mất trụ ở khung 1218–1226. Cảnh chờ đến lượt dùng khoảng cách di chuyển để luân phiên khóa chân, xoay khớp hông và nhấc chân bước. Ở S06_FIELD_G, khung 1688 cắt sang đội hình bóng đá. Chỉ ngắt so sánh giữa hai góc tại đúng điểm cắt. Vẫn kiểm tra chuyển động ở cả hai phía và ở trường quay S06_COURT_F.

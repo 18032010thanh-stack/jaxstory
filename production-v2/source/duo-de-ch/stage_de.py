@@ -4,7 +4,7 @@ import bpy as b
 import sys,os,math,json,runpy,hashlib
 from mathutils import Vector,Quaternion,Matrix
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from locomotion import GroundQA
+from locomotion import GroundQA, plan_steps, pose_steps
 from functools import lru_cache
 
 R=Path.cwd()
@@ -230,13 +230,15 @@ def react(i):
                 pivot.matrix_basis=pivot.matrix_basis@Matrix.Rotation(math.radians(nod*k),4,'X')@Matrix.Rotation(math.radians(turn*k),4,'Z')
     return undo
 
-ground=GroundQA(S) if not sl else None
+ground=GroundQA(S,task['tag']) if not sl else None
+steps=plan_steps(S,seq,task['tag']) if ground else {}
 clock=S.objects.get('PD_CLOCK_1020') if not sl else None
 def evaluate(i,f):
     update()
     cam=S.camera
     prior_pose=face_id()
     adjusted=[] if sl else react(i)
+    adjusted.extend(pose_steps(steps.get(f,())))
     if clock:
         adjusted.append((clock,clock.matrix_basis.copy()))
         clock.scale.x=-abs(clock.scale.x)
