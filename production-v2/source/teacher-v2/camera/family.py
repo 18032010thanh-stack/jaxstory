@@ -111,6 +111,7 @@ def setup(scene):
    o.scale.x*=-1
    if o.data.align_x in ('LEFT','RIGHT'):
     o.data=o.data.copy();o.data.align_x='LEFT' if o.data.align_x=='RIGHT' else 'RIGHT'
+  if 'teacher_pallor_source_arm_map' in S and o.name.startswith(('Wearable live light','Wearable red inset')):continue
   if o.name.startswith(('Mic pack rectangular','Mic pack antenna','Silver cable pull tab','Wearable live light','Wearable red inset')) and o.active_material:
    m=o.active_material.copy()
    m.diffuse_color= ((.016,.081,.106,1) if 'rectangular' in o.name else (.014,.028,.05,1) if 'antenna' in o.name else (.95,.54,.16,1) if 'Silver' in o.name else (1,.009,.003,1))
@@ -123,6 +124,17 @@ def setup(scene):
 def perform(s,n,f):
  global S
  S=s
+ if n==12 and "teacher_pallor_source_arm_map" in s:
+  step=int(s["teacher_current_pallor_step"])
+  if s.get("dye_step")!=step:
+   s["dye_step"]=step
+   src=b.data.images[json.loads(s["teacher_pallor_source_arm_map"])[str(step)]]
+   idx=4*(int(src.size[1]*.535)*src.size[0]+int(src.size[0]*.165))
+   for side in ("Left","Right"):
+    im=s.objects["Davis | "+side+" Arm"].active_material.node_tree.nodes.active.image
+    a=np.empty(len(im.pixels),np.float32);im.pixels.foreach_get(a);buf=a.reshape(640,960,4)
+    skin=tuple(src.pixels[idx:idx+3]);buf[320:366,:,:3]=skin;buf[:46,:320,:3]=skin;buf[:320,640:,:3]=skin
+    im.pixels.foreach_set(a);im.update()
  if not (s.objects.get('Lead | Head') and s.objects.get('Redhead | Head')):return
  recast()
  restore=[]

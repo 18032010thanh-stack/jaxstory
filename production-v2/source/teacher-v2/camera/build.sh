@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 test "${GITHUB_ACTIONS:-}" = true
 export XDG_CACHE_HOME="$PWD/.cache"
 mkdir -p scene-out
