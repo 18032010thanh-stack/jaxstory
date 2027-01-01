@@ -1,0 +1,22 @@
+name: JAX Family scene lane - provider preflight
+on:
+  push:
+    branches: [work/jax-family-scene-20270101]
+    paths: ['.github/workflows/jax-family-scene-provider.yml']
+permissions:
+  contents: read
+jobs:
+  provider:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify actual standard hosted worker
+        shell: bash
+        run: |
+          set -eu
+          test "$GITHUB_ACTIONS" = true
+          printf 'repository=%s\nrun=%s\nattempt=%s\njob=%s\nrunner=%s\nos=%s\narch=%s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" "$RUNNER_NAME" "$RUNNER_OS" "$RUNNER_ARCH"
+          nproc
+          free -h
+          df -h .
