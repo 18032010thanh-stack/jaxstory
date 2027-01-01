@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "9204191f751df9f09a3175108a510ae75c87e5ef",
+  "run_id": 53130209684,
+  "run_attempt": 1,
+  "job_id": 164524767039,
+  "native_sha256": "2f733648111ea45b6617f9699220253d285353bf4d73c9fd1b4390c4e6c13aa0",
+  "snapshot_sha256": "547f4bff2a3afe7b94e3dfc7c0b1e16db7c5b6fe90f706c2034f19a4c1da2f7b",
+  "same_run_neutral_snapshot_sha256": "02cdf694279396d9dd6199aa72bda2ddbeaee6bd0d390bf75ffc29f5d0ff0c86",
+  "same_run_visibility_sha256": "18462d3113e1953d99bf275910bfe3c079561d529f4f28371148afc90ff84f41",
+  "same_run_opening_motion_sha256": "c52fedacb83f91936fcf9da80e1566bff133e7433863e023504c9ffc8a4adede",
+  "same_run_whole_source_action_map_sha256": "0c37f83c1822385a5ab37572f3ba00973777907971ff78bf996fdfeff97159fd",
+  "same_run_actual_prone_route_active_proof_sha256": "4d2788109788929073be18d7e14e200f6e30bd82598d19bb85d0748beff02a11",
+  "same_run_actual_threshold_gait_sha256": "0d3af9bb01c164dbba693841c752c9ea5e6376beeae5aea668f587af3a25c7ab",
+  "source_motion_map_text_sha256": "1116f32551380b8644b8ac101432d7fec6c604ef7d90f6c43ed35a1a705cb763",
+  "preview_only": true,
+  "preview_resolution": [
+    1080,
+    1920
+  ],
+  "same_run_source_style_motion_sha256": "78e8af1864d0dfa116ae6033b82cc925f903da3b9963c25eaec49dee1393d186",
+  "same_run_source_style_C_pinned_camera_plan_sha256": "f73fc12f9e128be6ceaf048dc48f26a7c01185c2ffb349cdb1d488ed3538c032",
+  "same_run_source_style_art_sha256": "3673ff8421f1395bf23557ad3b0f03d293561a008f9f6d85eb455b4022833cf5",
+  "same_run_source_style_direct_proof_sha256": "0ab23aba7c3e6bf2b9c28f159ee2cf180f8f7091934aa7196fb7946b7adf3c21",
+  "same_run_source_style_CE_reopened_sha256": "c369656dbf8c52b0af0f849ef34069eaf9ab010ee9e39db769db16c3775902dd",
+  "source_style_witness_scope": [
+    16,
+    143,
+    196
+  ],
+  "open_motion_issues": [
+    "FAM04-S01-CHILD-CAUSE-READABILITY-015",
+    "FAM04-S01-INTERCEPT-GROUND-SUPPORT-016",
+    "FAM04-S01-PRONE-GRIN-CONTINUITY-017"
+  ],
+  "same_run_opening_visual_logic_sha256": "16f03cb57260c350f0c1aa5d27d5d89fe9a5d4aa050f2db49fbabe5451ba8ac7",
+  "same_run_r24_focal_probe_sha256": "dd9230be69c73699be7594924afe1d27715e4948adf3062aefe56349a62ab1d5",
+  "same_run_r24_physical_focal_sha256": "3d08e2666bd4d6bb6d9ea324b359feb7537515bbba710f718e5de0797db602af",
+  "current_actual_face_witness_sha256": "6ea6e23ebaedc8c3d337e39a15fbe6b87cbff4129edb288213b4b2c4b58f493d",
+  "neutral_actual_face_witness_sha256": "9ac8451c1f1bd62f4cd8b0e6ff42fe6d26af7b415a33892e41fb04d353d3e3e1",
+  "authorized_output_ordinals": [
+    16,
+    143,
+    196
+  ],
+  "producer": "a4-family-toys",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_EP04_SOURCE_MATERIAL_THREE_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh official source material current native all54 protected actors identical actual independent neutral, current actual C47/E46 both feet grounded, actual three singleton grips, seating, prone support and 59 collision candidate dispositions reviewed; source scoped real materials, 3 genuine practical shades and source lights bound. Authorize only actual three 1080 source style witness stills for independent comparison. All three whole opening motion issues 015–017 remain open, no actual art, whole motion, stage or carry approval.",
+  "evidence_commit": "f4f0a2592b92246c1d8c599edbcd01e869ccd421",
+  "evidence_files": {
+    "physical-native-review.json": "3134909a147ce5326c1fecce9925135892ec85386319bcc828972b375faccb3e",
+    "canonical-donor-evidence.json": "e901a1ad4015e9bc47711868fbefc04ffc6bfc91a5002b7edb202abd8a268c8e",
+    "redhead-outfit-witness.json": "c528f6e96dac984e9a6bbe796cf2094f032f534af23ddba4df80b7076f3f9a5f",
+    "physical.json": "6b7d23830018a374e73c4d69a3c71ae4cf7bb2c17d5ef1a189fc920e680e0755"
+  }
+}
