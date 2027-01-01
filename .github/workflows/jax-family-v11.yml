@@ -1,0 +1,99 @@
+name: JAX Family actual S01 native witnesses
+on:
+  push:
+    branches: [work/jax-family-scene-20270101]
+    paths: ['jax-family-scene-runner/dispatch.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      episodes: ${{ steps.scope.outputs.episodes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: jax-family-scene-runner
+      - id: scope
+        run: |
+          python - <<'PY'
+          import json,os
+          p=json.load(open('jax-family-scene-runner/dispatch.json'))
+          e=p['episodes']
+          assert e and len(set(e))==len(e) and set(e)<={'WIFE','TALL','DAD','PARKING'}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('episodes='+json.dumps(e,separators=(',',':'))+'\n')
+          PY
+  scene:
+    needs: plan
+    name: witness-${{ matrix.episode }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        episode: ${{ fromJSON(needs.plan.outputs.episodes) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      EP: ${{ matrix.episode }}
+      GH_TOKEN: ${{ github.token }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '4'
+      LP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jax-family-scene-runner
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Install exact Blender runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 xvfb xauth zstd unzip fonts-dejavu-core
+          curl --fail --location --silent --show-error --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install --quiet Pillow==13.0.0 numpy
+      - name: Rebuild exact source-specific native and locked evidence
+        run: |
+          set -euo pipefail
+          export SH="$RUNNER_TEMP/canonical"
+          export JOB="$RUNNER_TEMP/job"
+          export SRC="$GITHUB_WORKSPACE/jax-family-scene-runner/$EP"
+          mkdir -p "$JOB"
+          bash jax-family-scene-runner/hydrate.sh "$SH" "$EP"
+          cp jax-family-scene-runner/redhead_wardrobe.py "$SH/"
+          bash "$SRC/prepare.sh" "$SH" "$JOB"
+          test -f "$JOB/spec.json"
+      - name: Render actual V1.1 witness motion/poses through pinned worker
+        run: |
+          set -euo pipefail
+          WITNESSES=$(python -c "import json; print(json.dumps(json.load(open('jax-family-scene-runner/$EP/witnesses.json'))['ranges']))")
+          xvfb-run -a python jax-family-scene-runner/run_job.py "$RUNNER_TEMP/job" "$RUNNER_TEMP/runner-proof" "$EP" "$WITNESSES"
+      - name: Protect native and rendered frame receipts
+        if: always()
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/transport"
+          cd "$RUNNER_TEMP"
+          if test -d job; then
+            tar -czf scene.tar.gz job $(test -d runner-proof && echo runner-proof || true)
+            openssl cms -encrypt -binary -aes-256-cbc -in scene.tar.gz -outform DER -out "transport/$EP-S01-V11.cms" "$GITHUB_WORKSPACE/jax-family-scene-runner/recipient.pem"
+            sha256sum "transport/$EP-S01-V11.cms" > "transport/$EP-S01-V11.sha256"
+            rm -f scene.tar.gz
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ matrix.episode }}-S01-V11-protected
+          path: ${{ runner.temp }}/transport/
+          retention-days: 5
+          if-no-files-found: error
+          compression-level: 0
