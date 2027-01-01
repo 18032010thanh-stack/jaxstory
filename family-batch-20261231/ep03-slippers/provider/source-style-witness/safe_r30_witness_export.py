@@ -9,7 +9,7 @@ assert len(pngs)==4
 assert {int(f.stem.split('_')[1]) for f in pngs}=={0,49,90,148}
 for p in pngs:
  with Image.open(p) as im:
-  assert im.size==(432,768) and im.mode in {'RGB','RGBA'};im.verify()
+  assert im.size==(1080,1920) and im.mode in {'RGB','RGBA'};im.verify()
  d=out/p.parent.name;d.mkdir(exist_ok=True)
  shutil.copyfile(p,d/p.name)
  for q in p.parent.glob('*.json'):

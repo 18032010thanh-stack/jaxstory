@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 REPO='18032010thanh-stack/jaxstory'
 FULL=(0,163)
 WITNESSES=[0,49,90,148]
-PREVIEW_KIND='ep03_s01_phone_mute_motion_only'
+PREVIEW_KIND='ep03_s01_r30_source_style_1080_witness_only'
 CENTRAL='jax-family-batch-20261231'
 REQUIRED={'physical.json','contract.json','donor.json','cinematic.json','role-source-evidence.json',
           'canonical-donor-evidence.json','canonical-outfit-evidence.json','camera-source-intents.json'}
@@ -47,17 +47,17 @@ def provider(e):
  return {'run':run_proof,'job':j}
 def gate_expected(e,job,provider_read,d):
  r=read(job/'spec.json')
- need(r['episode']=='ep03-slippers' and r['scene']=='s01' and r['output_ordinals']==list(FULL) and r['resolution']==[432,768] and r.get('preview_only') is True and r.get('production_trial_kind')==PREVIEW_KIND and r.get('source_style_witness_only') is True and r.get('source_style_witness_ordinals')==WITNESSES,'Only exact whole 432 phone preview S01 admitted')
+ need(r['episode']=='ep03-slippers' and r['scene']=='s01' and r['output_ordinals']==list(FULL) and r['resolution']==[1080,1920] and r.get('preview_only') is False and r.get('full_candidate_only') is True and r.get('production_trial_kind')==PREVIEW_KIND and r.get('source_style_witness_only') is True and r.get('source_style_witness_ordinals')==WITNESSES,'Only four native 1080 S01 source-style stills admitted')
  need(d['native_sha256']==sha(job/r['native_blend']) and d['frame_range']==r['output_ordinals'],'Native evidence does not bind exact runner bytes')
  return {'schema':1,'episode':'ep03-slippers','scene':'s01','repository':REPO,'workflow_commit':e['GITHUB_SHA'],
          'run_id':int(e['GITHUB_RUN_ID']),'run_attempt':int(e['GITHUB_RUN_ATTEMPT']),'job_id':provider_read['job']['id'],
-         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'preview_only':True,'preview_resolution':[432,768],'preview_production_trial_kind':PREVIEW_KIND,'accepted_r27_source_basis_sha256':sha(job/'accepted-r27-basis.json'),'actual_same_run_source_equivalence_sha256':sha(job/'preview-native-equivalence.json'),'actual_complete_source_164_optics_supplement_sha256':sha(job/'complete-source-causal-supplement.json'),'actual_calendar_motion_loaded_sha256':sha(job/'calendar-motion-loaded.json'),'actual_calendar_original_frozen_delta_sha256':sha(job/'calendar-frozen-delta.json'),'actual_r30_source_style_author_sha256':sha(job/'r30-style-author.json'),'actual_r30_source_style_loaded_sha256':sha(job/'r30-style-loaded.json'),'actual_old_r29_control_resolution_sha256':sha(job/'r29-control-phone-resolution-proof.json'),'actual_old_control_sha256':sha(job/'shade-light-loaded.json'),'source_style_still_witness_only':True,'authorized_output_ordinals':WITNESSES}
+         'native_sha256':d['native_sha256'],'snapshot_sha256':sha(job/'native.json'),'production_candidate_only':True,'candidate_resolution':[1080,1920],'production_candidate_kind':PREVIEW_KIND,'accepted_r27_source_basis_sha256':sha(job/'accepted-r27-basis.json'),'actual_same_run_source_equivalence_sha256':sha(job/'preview-native-equivalence.json'),'actual_complete_source_164_optics_supplement_sha256':sha(job/'complete-source-causal-supplement.json'),'actual_calendar_motion_loaded_sha256':sha(job/'calendar-motion-loaded.json'),'actual_calendar_original_frozen_delta_sha256':sha(job/'calendar-frozen-delta.json'),'actual_r30_source_style_author_sha256':sha(job/'r30-style-author.json'),'actual_r30_source_style_loaded_sha256':sha(job/'r30-style-loaded.json'),'actual_r30_same_run_phone_style_loaded_sha256':sha(job/'r30-style-loaded-phone.json'),'actual_old_r29_control_resolution_sha256':sha(job/'r29-control-phone-resolution-proof.json'),'actual_old_control_sha256':sha(job/'shade-light-loaded.json'),'source_style_still_witness_only':True,'authorized_output_ordinals':WITNESSES}
 
 def validate_approval(g,required):
  need(all(g.get(k)==x for k,x in required.items()),'Approval does not bind exact active run/job/native/snapshot')
  ids=[g.get(k) for k in ('producer','qa','root')]
  need(all(isinstance(i,str) and bool(re.fullmatch(r'[a-z][a-z0-9-]{1,50}',i)) for i in ids) and len(set(ids))==3,'Separate actual producer, QA and Root required')
- need(g.get('decision')=='PASS_NATIVE_FOR_R30_SOURCE_STYLE_STILL_WITNESSES' and g.get('free_authorized') is True and g.get('max_free_parallel_jobs')==1,'No exact affirmative free one-lane nonfinal source_style witness authorization')
+ need(g.get('decision')=='PASS_NATIVE_FOR_R30_SOURCE_STYLE_1080_STILL_WITNESSES' and g.get('free_authorized') is True and g.get('max_free_parallel_jobs')==1,'No exact affirmative free one-lane nonfinal source_style witness authorization')
  need(isinstance(g.get('why'),str) and len(g['why'].strip())>=15,'Missing actual approving rationale')
  need(COMMIT.fullmatch(g.get('evidence_commit','')) and isinstance(g.get('evidence_files'),dict) and set(g['evidence_files'])==REQUIRED,'Exact immutable evidence files required')
  need(all(SHA.fullmatch(v) for v in g['evidence_files'].values()),'Approval files must be pinned to byte checksums')

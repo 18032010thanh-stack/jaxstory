@@ -1,5 +1,5 @@
-# INERT R30 source-exact 432x768 source-style still witness ONLY [0,49,90,148]. Root activation, fresh independent gate mandatory.
-name: Jax Family EP03 Slippers actual R30 source material/light style still witnesses ONLY
+# INERT R30 source-exact 1080x1920 source-style still witness ONLY [0,49,90,148]. Root activation, fresh independent gate mandatory.
+name: Jax Family EP03 Slippers actual R30 1080 source material/light style still witnesses ONLY
 on:
   workflow_dispatch:
 permissions:
@@ -61,7 +61,7 @@ jobs:
           umask 077
           EP=family-batch-20261231/ep03-slippers
           /usr/bin/python3 "$EP/provider/phone-preview/accepted_preview_basis.py" source-code "$EP"
-          /usr/bin/python3 "$EP/provider/phone-preview/install_exact_phone_preview_fork.py" production-v1-system/v1.py
+          # Native 1080 target uses the exact stock V1 runtime. No preview fork.
           function pin_sparse() {
             local dst="$1" pin="$2" folder="$3"
             git -c init.defaultBranch=stage init "$dst"
@@ -106,9 +106,11 @@ jobs:
           cp "$input/slippers-r27-opening-shade.shade-light-source.json" "$job/shade-light-source.json"
           blender -b "$job/r29-control-phone.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/hook_shade_loaded_preflight.py" -- "$job/shade-light-source.json" "$job/shade-light-loaded.json"
           # Apply explicit source-mood surface/light correction before generating fresh current phone native.
-          blender -b "$job/r29-control-full.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$ss/source_style_r30.py" -- "$job/r30-source-style-full.blend" "$job/r30-style-author.json"
-          blender -b "$job/r30-source-style-full.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/phone_preview_native.py" -- "$job/native.blend" "$job/phone-native-resolution-proof.json"
-          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$ss/verify_r30_style_loaded.py" -- "$job/r30-style-author.json" "$job/r30-style-loaded.json" "$job/phone-native-resolution-proof.json"
+          blender -b "$job/r29-control-full.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$ss/source_style_r30.py" -- "$job/native.blend" "$job/r30-style-author.json"
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$ss/verify_r30_style_loaded.py" -- "$job/r30-style-author.json" "$job/r30-style-loaded.json"
+          # Same-run non-render phone derivative proves same scene/camera aspect only; never rendered.
+          blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/phone_preview_native.py" -- "$job/r30-same-run-phone.blend" "$job/phone-native-resolution-proof.json"
+          blender -b "$job/r30-same-run-phone.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$ss/verify_r30_style_loaded.py" -- "$job/r30-style-author.json" "$job/r30-style-loaded-phone.json" "$job/phone-native-resolution-proof.json"
           blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/calendar_motion_loaded_preflight.py" -- "$job/calendar-motion-loaded.json"
           blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$pp/probe_full_source_beats_r28.py" -- "$job/complete-source-causal-supplement.json"
           /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1]));assert not d["issues"] and len(d["actual_omitted_beat_visibility_observations"])==52' "$job/complete-source-causal-supplement.json"
@@ -140,7 +142,7 @@ jobs:
           /usr/bin/python3 "$ss/safe_native_r30_source_style_summary.py" "$job" "$RUNNER_TEMP/ep03-safe-numeric" "$neutral/portable/donor.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: ep03-r30-source-style-s01-provider-native-numeric-only
+          name: ep03-r30-source-style-1080-s01-provider-native-numeric-only
           path: ${{ runner.temp }}/ep03-safe-numeric/
           if-no-files-found: error
           retention-days: 3
@@ -154,7 +156,7 @@ jobs:
           /usr/bin/python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert not d["neutral_identity_mismatches"], "HOLD: independent native donor identities differ"' "$RUNNER_TEMP/ep03-safe-numeric/neutral-donor-summary.json"
           /usr/bin/python3 "$EP/provider/source-style-witness/provider_r30_source_style_gate.py" await-review "$job" "$proof" --timeout 840
           /usr/bin/python3 production-v1-system/v1.py init "$job"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-r30-source-style-s01-initial
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-r30-source-style-1080-s01-initial
           mkdir -p "$proof/outbound-only"
           cert="$proof/checkpoint-recipient.pem"
           curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1d145136ca3d4438a92657284a142c0ae66e7bfc/batch/checkpoint-recipient-20270101.pem" -o "$cert"
@@ -166,7 +168,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         id: backup
         with:
-          name: ep03-r30-source-style-s01-initial-native-checkpoint-ciphertext-only
+          name: ep03-r30-source-style-1080-s01-initial-native-checkpoint-ciphertext-only
           path: |
             ${{ runner.temp }}/ep03-provider/outbound-only/checkpoint.tar.cms
             ${{ runner.temp }}/ep03-provider/outbound-only/checkpoint.sha256
@@ -195,7 +197,7 @@ jobs:
           from pathlib import Path
           q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
           assert p['id']==int(sys.argv[2]) and not p['expired']
-          assert p['name']=='ep03-r30-source-style-s01-initial-native-checkpoint-ciphertext-only'
+          assert p['name']=='ep03-r30-source-style-1080-s01-initial-native-checkpoint-ciphertext-only'
           assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
           assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
           z=q/'durable.zip.part'
@@ -239,7 +241,7 @@ jobs:
           /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["core"]==[[0,0],[49,49],[90,90],[148,148]] and len(p["shards"])==1' "$proof/plan.json"
       - name: Render only fresh approved four actual source-style stills; no whole motion or stage
         id: render_witnesses
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           set -euo pipefail
           umask 077
@@ -253,7 +255,7 @@ jobs:
           umask 077
           job="$RUNNER_TEMP/ep03-s01"
           proof="$RUNNER_TEMP/ep03-provider"
-          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-r30-source-style-s01-completed
+          /usr/bin/python3 production-v1-system/v1.py checkpoint "$job" "$proof/private-store" ep03-r30-source-style-1080-s01-completed
           test -d "$proof/durable" && test -w "$proof/durable"
           tar -C "$proof" -cf "$RUNNER_TEMP/ep03-r30-private-completed.tar" private-store
           openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep03-r30-private-completed.tar" -outform DER -out "$proof/durable/checkpoint.tar.cms" "$proof/checkpoint-recipient.pem"
@@ -262,25 +264,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         id: completed_backup
         with:
-          name: ep03-r30-source-style-s01-completed-native-raw-ciphertext-only
+          name: ep03-r30-source-style-1080-s01-completed-native-raw-ciphertext-only
           path: |
             ${{ runner.temp }}/ep03-provider/durable/checkpoint.tar.cms
             ${{ runner.temp }}/ep03-provider/durable/checkpoint.sha256
-          if-no-files-found: error
-          retention-days: 3
-      - name: Allowlisted four actual PNGs plus exact raw receipts, even if private checkpoint upload failed
-        if: ${{ always() && steps.render_witnesses.outcome == 'success' }}
-        id: export_witnesses
-        run: |
-          set -euo pipefail
-          EP=family-batch-20261231/ep03-slippers
-          /usr/bin/python3 "$EP/provider/source-style-witness/safe_r30_witness_export.py" "$RUNNER_TEMP/ep03-s01" "$RUNNER_TEMP/ep03-provider" "$RUNNER_TEMP/ep03-r30-public-witnesses"
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.export_witnesses.outcome == 'success' }}
-        id: public_witnesses
-        with:
-          name: ep03-r30-source-style-style-four-actual-source-matched-PNG-NOT-FINAL
-          path: ${{ runner.temp }}/ep03-r30-public-witnesses/
           if-no-files-found: error
           retention-days: 3
       - name: Read back exact completed ciphertext from GitHub with bounded propagation retries
@@ -293,7 +280,7 @@ jobs:
           a="$CHECKPOINT_ARTIFACT_ID"
           [[ "$a" =~ ^[0-9]+$ ]]
           test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
-          d="$RUNNER_TEMP/ep03-r29-retrieved-completed"
+          d="$RUNNER_TEMP/ep03-r30-retrieved-completed"
           mkdir -p "$d"
           # The upload action can return an ID before the read path has indexed it.
           # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
@@ -307,7 +294,7 @@ jobs:
           from pathlib import Path
           q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
           assert p['id']==int(sys.argv[2]) and not p['expired']
-          assert p['name']=='ep03-r30-source-style-s01-completed-native-raw-ciphertext-only'
+          assert p['name']=='ep03-r30-source-style-1080-s01-completed-native-raw-ciphertext-only'
           assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
           assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
           z=q/'durable.zip.part'
@@ -333,3 +320,18 @@ jobs:
           test "$ready" = yes
           cmp "$d/checkpoint.tar.cms" "$RUNNER_TEMP/ep03-provider/durable/checkpoint.tar.cms"
           cmp "$d/checkpoint.sha256" "$RUNNER_TEMP/ep03-provider/durable/checkpoint.sha256"
+      - name: Allowlisted four actual PNGs plus exact raw receipts, even if private checkpoint upload failed
+        if: ${{ always() && steps.render_witnesses.outcome == 'success' }}
+        id: export_witnesses
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          /usr/bin/python3 "$EP/provider/source-style-witness/safe_r30_witness_export.py" "$RUNNER_TEMP/ep03-s01" "$RUNNER_TEMP/ep03-provider" "$RUNNER_TEMP/ep03-r30-public-witnesses"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.export_witnesses.outcome == 'success' }}
+        id: public_witnesses
+        with:
+          name: ep03-r30-source-style-1080-four-actual-source-matched-PNG-NOT-FINAL
+          path: ${{ runner.temp }}/ep03-r30-public-witnesses/
+          if-no-files-found: error
+          retention-days: 3
