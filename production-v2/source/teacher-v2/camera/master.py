@@ -3,7 +3,7 @@ import os,sys,subprocess as sp,json,hashlib,math,shutil
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from light import *
-from captions_v1 import cue,paint,write_srt
+from captions_vi import caption_track,paint,write_srt
 from functools import lru_cache
 assert os.environ['GITHUB_ACTIONS']=='true' and __debug__
 cv.setNumThreads(1)
@@ -52,6 +52,8 @@ def verify_receipts():
   for i,a in zip(expected,proof):
    h=r[i];f,k=clock[i]
    assert h['wh']==[1080,1920] and (h['source_f'],h['new_beated_frame'])==(f,k)
+   if h['engine']=='CYCLES':assert h['spp']>=6 and h['denoise']
+   if 806<=i<=820:assert math.dist(r[i-1]['camera'],h['camera'])<1.2,('DOLLY_STEP',i)
    assert a[:4]==[i,f,k,h['sha256']]
    assert not any(t.get('new_mesh_intersections') for t in h['expanded_acting_physical_clearance'])
    assert abs(h['pts']-i/30)<1e-6
@@ -69,9 +71,9 @@ def audio_sha(p,a):
  return sp.check_output(['ffmpeg','-v','error','-i',str(p),'-map',a,'-c:a','copy','-f','hash','-']).decode().strip()
 stats=verify_receipts()
 mirrored=True
-track=[cue(n,clock[i][0]) for n in range(1,12) for i in range(bounds[n-1],bounds[n])]
+track=caption_track()
 assert len(track)==1180
-if kind=='master':write_srt(out/'TEACHER-39.srt',track)
+if kind=='master':write_srt(out/'TEACHER-39-VI.srt',track)
 # First assemble the complete clean film without a generational loss. Mirror only in finishing.
 tag='mute' if kind=='mute' else 'AV'
 filenames=[base/f'{part:02}-{tag}.mp4' for n in range(1,12) for part in parts(n)]
@@ -79,7 +81,7 @@ Path('parts.txt').write_text(''.join(f"file '{p}'\n" for p in filenames))
 sp.run(['ffmpeg','-v','error','-nostdin','-y','-f','concat','-safe','1','-i','parts.txt','-map','0:v','-c','copy','clean.mp4'],check=True)
 assert int(probe('clean.mp4')[0]['nb_frames'])==1180
 V=cap('clean.mp4')
-size,name,crf={'master':((1080,1920),'TEACHER-JaxFamily-39',16),'mute':((360,640),'TEACHER-39-Mute',17)}[kind]
+size,name,crf={'master':((1080,1920),'TEACHER-39-VI',16),'mute':((360,640),'TEACHER-39-VI-Mute',17)}[kind]
 w,h=size
 final=out/(name+'.mp4')
 if kind!='mute':
@@ -113,12 +115,9 @@ enc.stdin.close();assert enc.wait()==0
 if kind=='mute':shutil.move('graded.mp4',final)
 else:
  S.release()
- # Remove exactly the same six inserts from the uploaded source audio stream.
- raw=sp.check_output(['ffmpeg','-v','error','-i',str(ref),'-map','0:a:1','-ar','48000','-ac','2','-f','f32le','-'])
- stride=1600*2*4
- clean=b''.join(raw[j*stride:(j+1)*stride] for j in old)
- assert len(clean)==1180*stride
- sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-f','f32le','-ar','48000','-ac','2','-i','-','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','224k','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],input=clean,check=True)
+ audio=Path('voiced/teacher-vi.wav')
+ assert int(probe(audio)[0]['duration_ts'])==1180*1600
+ sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-i',str(audio),'-map','0:v','-map','1:a','-metadata:s:a:0','language=vie','-c:v','copy','-c:a','aac','-b:a','224k','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],check=True)
 st=probe(final)
 v=st[0];assert v['avg_frame_rate']=='30/1' and int(v['nb_frames'])==1180 and [v['width'],v['height']]==list(size)
 assert len(st)==(1 if kind=='mute' else 2)
@@ -136,7 +135,7 @@ for i in range(1180):
   if i in sheet:
    checks[i]['decoded']=score(frame)
    sheet[i].append(cv.resize(frame,(207,368),interpolation=cv.INTER_AREA))
-  if i in (0,19,32,170,236,390,595,804,810):cv.imwrite(str(out/(f'Frame-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
+  if i in (0,19,60,125,171,195,305,544,804,810,811,815,1127):cv.imwrite(str(out/(f'Khung-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
   if i in cuts:contact.append(cv.resize(frame,(144,256),interpolation=cv.INTER_AREA))
 assert not reader.grab() and min(contrast)>2
 reader.release()
@@ -157,6 +156,6 @@ if kind=='master':
  chart(list(trial.values()),'Light-00-03-13.jpg')
  chart([19,58,108,390,813,866],'Light-continuity.jpg')
  cv.imwrite(str(out/'Scenes.jpg'),np.vstack([np.hstack(contact[i:i+7]) for i in range(0,len(contact),7)]),[cv.IMWRITE_JPEG_QUALITY,93])
-report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'V1 original word cues after orientation',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'Goc stream, six breaks removed at 48 kHz',scenes=stats,measures=checks,trial_to_full=trial)
+report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'VI • lời Việt sau bước lật',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'Piper vi_VN-vais1000 CPU + original project backing (TIGER)',scenes=stats,measures=checks,trial_to_full=trial)
 (out/(kind+'.json')).write_text(json.dumps(report,indent=2))
 print(final,final.stat().st_size,report['sha256'])

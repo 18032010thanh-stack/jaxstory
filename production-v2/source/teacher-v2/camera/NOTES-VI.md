@@ -1,7 +1,11 @@
-# TEACHER · Jax Family
+# Thầy quên tắt mic · Bản thử tiếng Việt
 
-[1080p](TEACHER-JaxFamily-39.mp4) · [Silent review](TEACHER-39-Mute.mp4) · [V1 captions](TEACHER-39.srt) · [Scene frames](Scenes.jpg)
+[Phim 1080p](TEACHER-39-VI.mp4) · [Phụ đề](TEACHER-39-VI.srt) · [Bản câm](TEACHER-39-VI-Mute.mp4) · [So sánh giây 2](02s-100pct.png) · [Bảng hình](Kiem-tra-VI.jpg) · [Số đo](qa-vi.json)
 
-1,180 frames at 30 fps. Redhead inherits the protagonist’s desk, face cues and gestures. The former lead remains a supporting actor. Family wardrobe and four volumes from jax-family b4cb036, astra/pa10. The opening uses straight legs and a grounded root. Keep the transmitter attached at its original position. Mirror the lettering in 3D before flipping the finished picture. Apply captions only after flipping.
+Tập dài 39,33 giây ở 30 khung mỗi giây. Giữ biểu cảm V1, vai Redhead, tư thế đứng đầu tập, góc máy và sách PA10. Cảnh sân trường dùng sáu mẫu Cycles, Open Image Denoise kèm thông tin vật liệu và pháp tuyến, hạt giống cố định. Đặt phụ đề sau khi lật ảnh. Mic bàn có đế xanh, cổ kim loại, lưới và vòng màu đồng. Giữ tọa độ máy phát trên áo và đèn đỏ.
 
-Camera moves use the extended clock as a lookup only. Omit all six extensions from both picture and the original track in the owner’s comparison. No new audio generation. The 13-second lighting trial maps to frame 810. Automated checks do not certify audience comprehension.
+## Các lỗi cần chặn
+
+- Từ khung 55, cài đặt cũ chỉ dùng hai mẫu và tắt khử nhiễu. Phải kiểm tra cài đặt thực tế của mỗi tác vụ và so cả ảnh đã mã hóa. File 02s-100pct.png lấy cùng vùng tại khung 60, bên trái là bản cũ. Chỉ số trong qa-vi.json là độ lệch RMS so với ảnh lọc trên vùng ít chi tiết cùng tọa độ, không phải tỉ lệ nhiễu tuyệt đối.
+- Từ khung 805 đến 820, dùng thời gian hiện tại cho đường máy. Tra đường máy của bản dài trực tiếp tại đây sẽ tạo bước nhảy khi bỏ 52 khung thêm. Không nội suy qua cú cắt vào đèn mic.
+- Bản thử giọng dùng [Piper VAIS1000](https://huggingface.co/rhasspy/piper-voices/tree/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium) trên CPU GitHub, một giọng đọc nhiều vai. Dùng [TIGER](https://huggingface.co/audiojs/tiger-dnr) tách lời Anh khỏi tiếng nền của bản dự án. Có thể sót tiếng hoặc hiệu ứng bị suy giảm. Không dùng dịch vụ tạo giọng trả phí. Cần người nghe duyệt trước khi phát hành.

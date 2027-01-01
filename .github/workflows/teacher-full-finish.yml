@@ -1,4 +1,4 @@
-name: TEACHER • full V2 color, verify and sync
+name: TEACHER VI • ghép và đo nhiễu
 on:
   push:
     branches: [studio/teacher39-family]
@@ -12,7 +12,39 @@ env:
   OMP_NUM_THREADS: '1'
   PYTHONUNBUFFERED: '1'
 jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 44
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - name: Test subtitle layout and check voice and scene availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python -m pip install -q pillow numpy
+          cd "$CI_STAGE/camera"
+          python - <<'PY'
+          from captions_vi import sprite
+          for line in open('vi/lines.tsv'):
+              sprite(line.strip().split('\t')[-1],300)
+          PY
+          for run in $(grep -E '^(approved|native|pickup|voice)=[0-9]+$' ASSEMBLE |cut -d= -f2|sort -u); do
+            for n in {1..120}; do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '.conclusion // .status')
+              case "$status" in
+                success) echo "Verified $run"; break ;;
+                queued|waiting|in_progress|pending) sleep 20 ;;
+                *) echo "::error::Input $run $status"; exit 1 ;;
+              esac
+            done
+            test "$status" = success
+          done
   finish:
+    needs: inputs
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +58,7 @@ jobs:
           sparse-checkout: |
             production-v2/source/teacher-v2/camera
             teacher-comparison
+            production-v2/delivery/teacher39-family
       - name: Prepare video tools and read pinned render IDs
         id: source
         run: |
@@ -33,22 +66,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y -qq ffmpeg fonts-dejavu-core >/tmp/install.log
           pip install -q numpy opencv-python-headless pillow
-          grep -E '^(approved|native|pickup)=[0-9]+$' "$CI_STAGE/camera/ASSEMBLE" >> "$GITHUB_OUTPUT"
-      - name: Confirm all clean plates have been uploaded before downloading
-        if: steps.source.outputs.approved == steps.source.outputs.native
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RENDER_RUN: ${{ steps.source.outputs.approved }}
-        run: |
-          for attempt in {1..50}; do
-            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN" --jq '.conclusion // .status')
-            case "$status" in
-              success) exit 0 ;;
-              failure|cancelled|timed_out) exit 1 ;;
-            esac
-            sleep 8
-          done
-          exit 1
+          grep -E '^(approved|native|pickup|voice)=[0-9]+$' "$CI_STAGE/camera/ASSEMBLE" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -64,21 +82,6 @@ jobs:
           pattern: scene-*
           merge-multiple: true
           path: scenes
-      - name: Wait for supplemental scene artifacts
-        if: steps.source.outputs.pickup != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EXTRA_RUN: ${{ steps.source.outputs.pickup }}
-        run: |
-          for attempt in {1..34}; do
-            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$EXTRA_RUN" --jq '.conclusion // .status')
-            case "$status" in
-              success) exit 0 ;;
-              failure|cancelled|timed_out) echo "Supplemental render did not succeed"; exit 1 ;;
-            esac
-            sleep 10
-          done
-          exit 1
       - uses: actions/download-artifact@v4
         if: steps.source.outputs.pickup != ''
         with:
@@ -87,8 +90,19 @@ jobs:
           pattern: scene-*
           merge-multiple: true
           path: scenes
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.voice }}
+          name: teacher-vi-track
+          path: voiced
       - name: Grade, assemble and decode all 1180 pictures
         run: python "$CI_STAGE/camera/master.py" "${{ matrix.kind }}"
+      - name: Đo nhiễu thực tế, chuyển động và các câu thoại
+        if: matrix.kind == 'master'
+        run: |
+          cp voiced/timing.json delivery/thoai-vi.json
+          python "$CI_STAGE/camera/decode_vi.py"
       - uses: actions/upload-artifact@v4
         with:
           name: verified-${{ matrix.kind }}
@@ -96,12 +110,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: matrix.kind == 'master'
+        if: always() && matrix.kind == 'master'
         with:
           name: light-report
           path: |
             delivery/*.jpg
-            delivery/master.json
+            delivery/*.json
+            delivery/*.png
   sync:
     needs: finish
     runs-on: ubuntu-24.04
@@ -113,18 +128,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            production-v2/delivery/teacher39-family
+            production-v2/delivery/teacher39-vi
             production-v2/source/teacher-v2/camera
       - uses: actions/download-artifact@v4
         with:
           pattern: verified-*
           merge-multiple: true
-          path: production-v2/delivery/teacher39-family
+          path: production-v2/delivery/teacher39-vi
       - name: Check file digests and store complete V2 on the review branch only
         run: |
           set -euo pipefail
           test "$GITHUB_REF_NAME" = 'studio/teacher39-family'
-          cd production-v2/delivery/teacher39-family
+          cd production-v2/delivery/teacher39-vi
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
@@ -135,12 +150,12 @@ jobs:
               assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
               assert m['frames']==1180 and len(m['scenes'])==11
               assert m['mirrored']==True
-              assert m['captions'].startswith('none' if key=='mute' else 'V1')
+              assert m['captions'].startswith('none' if key=='mute' else 'VI')
           PY
           cp ../../source/teacher-v2/camera/NOTES-VI.md README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f --sparse -- *.mp4 *.jpg *.json *.srt README.md
+          git add -f --sparse -- *.mp4 *.png *.jpg *.json *.srt README.md
           git diff --cached --quiet && exit 0
-          git commit -m 'TEACHER • Jax Family 39s, PA10 wardrobe and books, English V1 captions [skip ci]'
+          git commit -m 'TEACHER • Jax Family 39s, PA10 wardrobe and books, VI Piper captions and 3D studio microphone [skip ci]'
           git push origin HEAD:"refs/heads/$GITHUB_REF_NAME"
