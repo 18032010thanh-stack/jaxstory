@@ -85,7 +85,16 @@ for f in range(45,126):
   width=max(v.x for v in bounds(Q,cam))-min(v.x for v in bounds(Q,cam))
   fits_roles={o.name:all(p.z>0 and min(p.x,1-p.x,p.y,1-p.y)>=0 for p in bounds(o,cam))for o in (BH,RO)}
   assert all(x['visible_in_frame'] for x in seen.values()) and width>.42 and all(fits_roles.values()),('pledge true readable cause',f,seen,width,fits_roles)
-  crows.append({'f':f,'source_ordinal':2*(f-1),'real_dad_facial_uv':seen,'pledge_width':width,'child_older_in_frame':fits_roles});continue
+  placard=[ob for ob in O['First claim sign'].children_recursive if ob.type in ('MESH','FONT')and live(evaluated(ob))]
+  redbody=[ob for ob in O['Redhead'].children_recursive if ob.type=='MESH' and live(evaluated(ob))]
+  hits=[]
+  for ob in redbody:
+   objtree=tree(ob)
+   for signpart in placard:
+    count=len(objtree.overlap(tree(signpart)))
+    if count:hits.append([ob.name,signpart.name,count])
+  assert not hits,('actual unwanted older-claim-sign contact after source clearance',f,hits)
+  crows.append({'f':f,'source_ordinal':2*(f-1),'real_dad_facial_uv':seen,'pledge_width':width,'child_older_in_frame':fits_roles,'older_claim_sign_collision_groups':hits});continue
  bshade=visibility(forest,cam,BH,purple)
  assert all(x['visible_in_frame'] for x in bshade.values()),('child face must resolve before pickup',f,bshade)
  tv=tree(T);hits=len(tv.overlap(tree(P)))

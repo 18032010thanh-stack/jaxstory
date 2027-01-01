@@ -53,6 +53,85 @@ def framing_calibration_path(legacy):
  exec(compile(legacy.read_text().split('interval=sorted')[0],str(legacy),'exec'),ns)
  return ns
 
+def clear_older_pledge_placement():
+ # The actual held native 6178402f… showed Redhead hair/arm/torso intersecting
+ # the claim placard at native77–91. Fix a single authored placement across C;
+ # no per-frame sliding, no rig edits, no changed sign/child or later scene.
+ def active(o):
+  e=o.evaluated_get(b.context.evaluated_depsgraph_get())
+  while e:
+   if e.hide_render:return False
+   e=e.parent
+  return True
+ def bb(v):
+  return tuple((min(p[i]for p in v),max(p[i]for p in v))for i in range(3))
+ def overlap(a,b):
+  return all(x<d and c<y for (x,y),(c,d)in zip(a,b))
+ def shifted(a,d):
+  return tuple((x+d[i],y+d[i])for i,(x,y)in enumerate(a))
+ elder=[o for o in R.children_recursive if o.type=='MESH']
+ sign=O['First claim sign']
+ sources=[*sign.children_recursive,*T.children_recursive,*D.children_recursive,*B.children_recursive]
+ stock={};saved={}
+ for f in range(45,92):
+  frame(f);saved[f]=R.location.copy()
+  mx=C.matrix_world.normalized().inverted();v0,v1,v2=C.data.view_frame(scene=S)[:3]
+  ww=abs(v1.x/-v1.z-v2.x/-v2.z);hh=abs(v0.y/-v0.z-v1.y/-v1.z)
+  pairs=[]
+  for o in elder:
+   if not active(o):continue
+   v,pol=geo(o);pairs.append((o.name,v,pol,bb(v)))
+  frame_candidates=[]
+  for o in sources:
+   if o.type not in ('MESH','FONT')or not active(o):continue
+   obox=bb(box(o))
+   if not any(overlap(tuple((x+lo,y+hi)for (x,y),(lo,hi)in zip(p[3],((-.50,.12),(-.23,.94),(0,0)))),obox)for p in pairs):continue
+   v,pp=geo(o);frame_candidates.append((o.name,BVHTree.FromPolygons(v,pp),bb(v)))
+  stock[f]=(mx,ww,hh,[box(O[n])for n in ('Redhead | Head','BabySister | Head','R6 | Head','First claim sign lacquered placard')],pairs,frame_candidates)
+ def check(f,delta,gain):
+  mx,ww,hh,parts,actors,colliders=stock[f]
+  def bounds(points,d):
+   rows=[]
+   for x in points:
+    p=mx@(x+d);z=-p.z
+    if z<=0:return None
+    rows.append((.5+p.x/z/ww*gain,.5+p.y/z/hh*gain))
+   return [min(v[0]for v in rows),max(v[0]for v in rows),min(v[1]for v in rows),max(v[1]for v in rows)]
+  projected=[bounds(x,delta if i==0 else V((0,0,0)))for i,x in enumerate(parts)]
+  if any(x is None for x in projected):return False
+  if any(min(*[x[0],1-x[1],x[2],1-x[3]])<.005 for x in projected[:3]):return False
+  if projected[3][1]-projected[3][0]<=.423:return False
+  for name,v,pol,bb0 in actors:
+   near=[(m,a)for m,a,bx in colliders if overlap(shifted(bb0,delta),bx)]
+   if not near:continue
+   BV=BVHTree.FromPolygons([p+delta for p in v],pol)
+   if any(BV.overlap(a)for m,a in near):return False
+  return True
+ options=[]
+ for x,y,gain in itertools.product((0.,-.06,-.12,-.18,-.24,-.30,-.36,-.42,-.48,.06,.12),
+                                    (0.,.06,.12,.18,.24,.30,.38,.46,.54,.62,.70,.78,.86,.92,-.11,-.22),
+                                    (1.,.98,.96,.94)):
+  d=V((x,y,0));cost=1.25*abs(x)+abs(y)+8*(1-gain)
+  options.append((cost,d,gain))
+ # Prioritize previously measured offending frames for early pruning, then
+ # require the same fixed offset to clear EVERY remaining C frame.
+ order=[*range(77,92),*range(45,77)]
+ actual=next(((d,gain)for _,d,gain in sorted(options,key=lambda q:q[0]) if all(check(f,d,gain)for f in order)),None)
+ assert actual is not None,'No source-readable fixed older actor clearance. Hold before pixels.'
+ delta,gain=actual
+ for f,base in saved.items():
+  frame(f);key(R,'location',f,base+delta)
+ lin(R,{'location'},45,91)
+ if gain!=1.0:
+  frame(45);C.data.lens*=gain
+  if C.data.animation_data:
+   for c in C.data.animation_data.action.fcurves:
+    if c.data_path=='lens':
+     for k in c.keyframe_points:
+      if 45<=k.co.x<=91:k.co.y*=gain
+     c.update()
+ print('Actual checked C fixed elder clearance from prior sign contacts',list(delta),gain,flush=True)
+ return list(delta.xy),gain
 def pledge(NS):
  older=O['Redhead | Head']; small=O['BabySister | Head']
  panel=O['First claim sign lacquered placard']; a=O['First claim sign word row 0']; z=O['First claim sign word row 1']
@@ -100,6 +179,7 @@ def pledge(NS):
    if fc.data_path=='lens':
     for k in fc.keyframe_points:
      if 45<=k.co.x<=91:k.co.y=min(50,l+.5)
+ planned_clearance,planned_lens_gain=clear_older_pledge_placement()
  cut=[];pool={}
  for f in range(45,92):
   frame(f);dg=b.context.evaluated_depsgraph_get();q=C.matrix_world.translation.copy()
@@ -113,7 +193,7 @@ def pledge(NS):
    out[name]=bool(nm==H.name and at is not None and (p-at).length<.025 and min(v.x,1-v.x,v.y,1-v.y)>0)
   P0=[projection(S,C,g)for g in box(panel)];span=max(p.x for p in P0)-min(p.x for p in P0)
   role={x.name:min(min(k.x,k.y,1-k.x,1-k.y)for k in [projection(S,C,v)for v in box(x)])for x in (small,older)}
-  cut.append({'f':f,'real_features':out,'placard_width':span,'child_and_observer_fit':role})
+  cut.append({'f':f,'real_features':out,'placard_width':span,'child_and_observer_fit':role,'planned_observer_clearance_xy':planned_clearance,'planned_claim_lens_factor':planned_lens_gain})
  if not all(all(x['real_features'].values()) and x['placard_width']>.42 and min(x['child_and_observer_fit'].values())>=0 for x in cut):
   print('C needs independent actual focal review', [(x['f'],x['real_features'],x['child_and_observer_fit'])for x in cut if not all(x['real_features'].values()) or min(x['child_and_observer_fit'].values())<0],flush=True)
  return cut
@@ -198,29 +278,54 @@ def child_camera():
  for f in range(92,126):
   frame(f);u=(f-92)/33;cam_key(E,f,e0+V((.034,.091,-.039))*u,aim+V((.013,.014,.025))*u)
  lin(E,{'location','rotation_quaternion'},92,125)
- profile={};history={0.:(0.,[])}
- # Short motivated look up after the parent clamp; child AND same departing actual toy still in view.
- for f in range(121,126):
+ profile={};frame(113);q_previous=E.rotation_quaternion.copy()
+ history={0.:(0.,[],q_previous,0.)}
+ # Actual failed provider53122941344 showed 6.332/8.051/3.181 degree
+ # adjacent turns at native122/123/124/125 in this same source shot.
+ # Budget the outgoing reveal over 114–125 while preserving infant focal
+ # visibility and its grounded toy before the actual source clamp. No cut.
+ # A full quaternion geodesic <=2.60 degrees/frame also preserves the unchanged
+ # official 2.75 degree bound on actual forward and up direction changes.
+ def turn_degrees(qa,qb):
+  return math.degrees(2*math.acos(min(1.,abs(qa.dot(qb))/(qa.magnitude*qb.magnitude))))
+ for f in range(114,126):
   frame(f);old=E.rotation_quaternion.copy();vv=geo(M)[0][::19];b0=geo(O['BabySister | Head'])[0][::5]
+  dad_v=geo(H)[0];dad0=dad_v[::max(1,len(dad_v)//100)]
+  vis=lambda v:(lambda p:.009<p.x<.991 and .009<p.y<.991 and p.z>0)(projection(S,E,v))
+  base_toy_count=sum(vis(v)for v in vv);base_dad_count=sum(vis(v)for v in dad0)
   opts={}
   for i in range(92):
    a=i*.005
-   if f==121 and a>.021:continue
-   E.rotation_quaternion=old@Q((1,0,0),a);b.context.view_layer.update()
-   vis=lambda v: (lambda p:.009<p.x<.991 and .009<p.y<.991 and p.z>0)(projection(S,E,v))
-   k=sum(vis(p)for p in vv);j=sum(vis(p)for p in b0)
-   if k<4 or j<.92*len(b0):continue
-   prev=[(w+.7*abs(a-t)+6*(a-t)**2,p) for t,(w,p) in history.items() if -.035<a-t<=.145]
+   candidate=old@Q((1,0,0),a);E.rotation_quaternion=candidate;b.context.view_layer.update()
+   k=sum(vis(p)for p in vv);j=sum(vis(p)for p in b0);dad_seen=sum(vis(p)for p in dad0)
+   if j<.92*len(b0) or k<(max(10,int(.60*base_toy_count)) if f<=120 else 4):continue
+   prev=[]
+   for t,(w,path,last_q,last_speed)in history.items():
+    advance=a-t
+    if advance<-.005 or turn_degrees(last_q,candidate)>2.60:continue
+    prev.append((w+.7*abs(advance)+8*advance**2+14*(advance-last_speed)**2,path,advance))
    if not prev:continue
-   u,path=min(prev,key=lambda k:k[0]);opts[a]=(u+1.2*a, path+[(f,old@Q((1,0,0),a),a,k,j)])
+   u,path,v0=min(prev,key=lambda k:k[0])
+   # Penalize early anticipation and extra adult emphasis. The camera can
+   # lead a little only to preserve a smooth source-motivated final rise.
+   word=(1.8*a if f<=118 else .9*a)+(.0015*max(0,dad_seen-base_dad_count)if f<=120 else 0.)
+   opts[a]=(u+word,path+[(f,candidate.copy(),a,k,j,dad_seen)],candidate.copy(),v0)
   if not opts:
-   print('D end source sliver not yet resolved at native frame',f,flush=True);return {'hold_final_source_object_visibility':f}
+   print('D smooth source sliver path held at native frame',f,flush=True);return {'hold_final_source_object_visibility':f}
   history=opts
- _,sequence=min(history.values(),key=lambda k:k[0])
- for f,q,a,k,j in sequence:
+ _,sequence,_,_=min(history.values(),key=lambda k:k[0])
+ preceding=q_previous.copy();pre_lift=[]
+ for f,q,a,k,j,ds in sequence:
   frame(f);key(E,'rotation_quaternion',f,q)
-  profile[f]={'tail_tilt_radians':a,'actual_toy_phone_vertices':k,'baby_head_phone_vertices':j}
- lin(E,{'rotation_quaternion'},121,125)
+  angle=turn_degrees(preceding,q);assert angle<=2.60001
+  preceding=q.copy();row={'f':f,'tail_tilt_radians':a,'actual_toy_phone_vertices':k,'baby_head_phone_vertices':j,'dad_head_phone_vertices':ds,'quaternion_turn_degrees':angle}
+  if f<121:pre_lift.append(row)
+  else:profile[f]=row
+ # These seven earlier true camera measurements stay within the existing
+ # five final rows of the exact provider evidence schema.
+ assert len(pre_lift)==7 and len(profile)==5
+ profile[121]['pre_lift_continuous_camera_easing_native114_120']=pre_lift
+ lin(E,{'rotation_quaternion'},114,125)
  return profile
 def prone(NS):
  hd=P['Head'];frame(197);anchor=hd.rotation_quaternion.copy()

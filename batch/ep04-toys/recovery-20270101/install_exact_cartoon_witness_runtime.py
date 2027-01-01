@@ -65,7 +65,13 @@ assert len(physical_reconstruction['prone'])==49 and len(physical_reconstruction
  (out/n).write_bytes((p/n).read_bytes())
 '''+a);v[n]=s
  n=ep+'entry_contract.py';s=v[n]
- s=replace(s,"'expected_world_xyz':[-3.51,2.08,2.655]","'expected_world_xyz':[-2.41,3.63,2.655]")
+ s=replace(s,"anchor={'scene':'toys-01-entry'", """# Fixed C placement from the authored collision-avoidance plan (not measured target transforms).
+authored_pledge=read('reconstructed-motion-producer.json')['pledge']
+observer_delta=authored_pledge[0]['planned_observer_clearance_xy']
+assert len(observer_delta)==2 and -.50<=observer_delta[0]<=.12 and -.23<=observer_delta[1]<=.94
+assert len(authored_pledge)==47 and all(x['planned_observer_clearance_xy']==observer_delta for x in authored_pledge)
+anchor={'scene':'toys-01-entry'""")
+ s=replace(s,"'expected_world_xyz':[-3.51,2.08,2.655]","'expected_world_xyz':[-2.41+observer_delta[0],3.63+observer_delta[1],2.655]")
  s=replace(s,"Older son remains to camera-left reacting to the father’s initial pledge; the tiny distinct sister remains right/lower.","Older son remains at the father’s side to camera-left but moves the explicit authored +1.10/+1.55 world offset for the tighter whole-story pledge; the distinct sister remains lower.")
  v[n]=s
  n='production-v1-system/v1.py';s=v[n]
