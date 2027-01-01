@@ -1,0 +1,197 @@
+# Root authorized exact style-only witness workflow, fresh independent native approval mandatory.
+name: EP01 R15 S01 bright cartoon four witnesses ONLY
+on:
+  push:
+    branches: [jax-family-ep01-strength-r15-bright-inert-20270101]
+    paths: [.github/workflows/ep01-r15-cartoon-style-witness.yml]
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [numeric-only, witness-only]
+        default: numeric-only
+        required: true
+        description: Verified current numeric first. Exactly four color witnesses require new A5 and Root authorization.
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep01-strength-r15-style-only
+  cancel-in-progress: false
+jobs:
+  ep01-strength-r15-style:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.ref == 'refs/heads/jax-family-ep01-strength-r15-bright-inert-20270101'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EP01: ep01-strength
+      TOOLS: ep01-strength/style-bright-r15
+      R14: ep01-strength/preview-r14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ep01-strength
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Export actual host-relative private paths
+        run: |
+          set -euo pipefail
+          printf 'JV=%s\nPROOF=%s\n' "$RUNNER_TEMP/ep01-r15-look/native" "$RUNNER_TEMP/ep01-r15-provider-proof" >> "$GITHUB_ENV"
+      - name: Install approved Blender runtime with official checksum
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          # Exact Linux x64 archive from the Blender 4.3.2 official SHA-256 list.
+          # Do not make a separate hot-path request for the already verified digest.
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          bytes=368852356
+          verified=no
+          for base in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender https://download.blender.org; do
+            printf 'Blender Foundation-listed archive source: %s\n' "$base"
+            rm -f -- "$file.part"
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 150 --retry 1 --retry-delay 1 "$base/release/Blender4.3/$file" -o "$file.part" \
+              && test "$(stat -c %s "$file.part")" = "$bytes" \
+              && printf '%s  %s\n' "$expected" "$file.part" | sha256sum --check --status; then
+              mv -- "$file.part" "$file"
+              verified=yes
+              break
+            fi
+          done
+          test "$verified" = yes
+          printf '%s  %s\n' "$expected" "$file" | sha256sum --check
+          tar xf "$file" --no-same-owner
+          version="$("$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | sed -n '1p')"
+          test "$version" = 'Blender 4.3.2'
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Verify exact execution mode and construct source scene without rendering
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$EP01/workflow-draft/choose_native_reader.py" verified-cache production-v1-system/style_collect.py "$EP01/proposed/style_collect_stock_reference.py" "$EP01/proposed/verified-a1-runtime.json" "$RUNNER_TEMP/ep01-native-reader-choice.json"
+          for f in build_strength.py strength_cast.py strength_core.py strength_sets.py source_motion.py source_footwork.py source_integer_transfers.py source_stance_subframes.py face_and_prop_bounds.py source-story.json camera-author-intents.json make_stage_inputs.py stage_metadata.py live_misc_surface_probe.py ceiling_source_cues.py r11_precise_subject_cues.py precise_weak_prop_review.py fridge_clearance_and_support.py; do
+            test -f "$R14/source-overlay/$f"
+            cp "$R14/source-overlay/$f" "$EP01/$f"
+          done
+          cp "$TOOLS/source-overlay/build_strength.py" "$TOOLS/source-overlay/cartoon_light.py" "$EP01/"
+          /usr/bin/python3 "$EP01/prepare_strength.py" "$RUNNER_TEMP/ep01-r15-look" --blender blender --scene s01-home
+          cp batch/language-policy-approval.json "$JV/owner-language-approval.json"
+          cp "$EP01/dialogue-vi.srt" "$JV/dialogue-vi.srt"
+          blender -b "$JV/Strength_V11_WORKING.blend" --disable-autoexec -t 3 --python-exit-code 1 --python "$EP01/make_stage_inputs.py" -- "$JV" s01-home
+          blender -b "$JV/cast-neutral.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/collect_donor.py" -- "$JV"
+          blender -b "$JV/Strength_V11_WORKING.blend" --disable-autoexec -t 2 --python-exit-code 1 --python "$TOOLS/raster_scope.py" -- "$JV"
+      - id: numeric_gate
+        name: Exact current new palette and full source-physical & independent neutral preflight, no pixels
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          N="$JV/Strength_V11_WORKING.blend"
+          (
+            mv "$JV/spec.json" "$JV/prior-preview-spec.json"
+            trap 'mv -f -- "$JV/prior-preview-spec.json" "$JV/spec.json"' EXIT
+            cp "$JV/neutral-collection-spec.json" "$JV/spec.json"
+            /usr/bin/python3 "$V" style-collect "$JV" "$JV/donor.json" --threads 2
+          )
+          /usr/bin/python3 "$V" style-collect "$JV" "$JV/native.json" --threads 3
+          /usr/bin/python3 "$EP01/stage_metadata.py" "$JV"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/trace_native_visibility.py" -- "$JV/native.json" "$JV/actual-candidate-visibility.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/face_and_prop_bounds.py" -- "$JV/actual-face-and-prop-bounds.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/r11_precise_subject_cues.py" --python "$EP01/fridge_clearance_and_support.py" -- "$JV/source-cues-native-review.json" "$JV/fridge-focused-native-physical.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/live_misc_surface_probe.py" -- "$JV/live-misc-surface-proof.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/precise_weak_prop_review.py" -- "$JV/native-story-prop-proof.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/weak_section_closure_probe.py" -- "$JV/weak_section_closure.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$EP01/ceiling_source_cues.py" -- "$JV/ceiling-source-cues.json"
+          blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$R14/causal_native_preflight.py" -- "$JV/causal-frame-native.json"
+          blender -b "$N" --disable-autoexec -t 3 --python-exit-code 1 --python "$R14/causal_subframes_s01.py" -- "$JV/causal-subframe-native.json"
+          blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$R14/check_gait.py" -- "$JV/grounded-gait-probe.json"
+          gate=0
+          /usr/bin/python3 "$TOOLS/preview_actual_admission.py" "$JV" || gate=$?
+          [[ "$gate" = 0 || "$gate" = 18 ]]
+          /usr/bin/python3 "$TOOLS/publish_numeric_only.py" "$JV" "$RUNNER_TEMP/ep01-r15-safe-numeric"
+          if [ "$gate" = 0 ]; then
+            # Persist completed native numerics even if the runner API briefly limits the request helper.
+            /usr/bin/python3 "$TOOLS/provider_gate.py" request "$JV" "$RUNNER_TEMP/ep01-r15-safe-numeric/approval-request.json" || echo "Provider request lookup temporarily unavailable; no approval or pixels implied."
+          fi
+          printf 'actual_admission_result=%s\n' "$gate" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-r15-S01-cartoon-actual-numeric-not-a-render
+          path: ${{ runner.temp }}/ep01-r15-safe-numeric/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop at actual numerical HOLD after durable findings, before any approval or pixel
+        env:
+          ACTUAL_ADMISSION_RESULT: ${{ steps.numeric_gate.outputs.actual_admission_result }}
+        run: test "$ACTUAL_ADMISSION_RESULT" = 0
+      - name: Await distinct actual approval limited to four color witnesses, then seal a clean zero-pixel native
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          mkdir -m 700 "$PROOF"
+          test -z "$(find "$PROOF" -mindepth 1 -print -quit)"
+          /usr/bin/python3 "$TOOLS/provider_gate.py" await-review "$JV" "$PROOF" --timeout 840
+          /usr/bin/python3 "$V" init "$JV"
+          test ! -e "$PROOF/private-native-store"
+          /usr/bin/python3 "$V" checkpoint "$JV" "$PROOF/private-native-store" ep01-r15-bright-native-zero-pixels
+          curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1d145136ca3d4438a92657284a142c0ae66e7bfc/batch/checkpoint-recipient-20270101.pem" -o "$PROOF/checkpoint-recipient.pem"
+          printf '%s  %s\n' f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab "$PROOF/checkpoint-recipient.pem" | sha256sum --check --status
+          /usr/bin/python3 "$TOOLS/persist_exact.py" seal "$JV" "$PROOF"
+      - id: zero_native
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        with:
+          name: ep01-r15-cartoon-s01-prerender-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r15-provider-proof/before-render-ciphertext/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Independently verify zero-pixel protected native before embedding renderer scope
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        env:
+          ARTIFACT_ID: ${{ steps.zero_native.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/persist_exact.py" readback "$PROOF" initial "$ARTIFACT_ID"
+      - name: Bind and render exactly four new actual 1080 color PNGs
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          test -s "$PROOF/initial-independent-artifact-readback/verified-provider-artifact.json"
+          mapfile -t scope < <(/usr/bin/python3 "$TOOLS/witness_scope.py" --runner-partition-args)
+          test "${scope[*]}" = '--only 25:25 --only 63:63 --only 90:90 --only 136:136'
+          /usr/bin/python3 "$V" runner-partition "$JV" "$PROOF/capacity.json" "$PROOF/plan.json" --workers 1 "${scope[@]}"
+          /usr/bin/python3 "$TOOLS/provider_gate.py" bind "$JV" "$PROOF"
+          /usr/bin/python3 "$V" render "$JV" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json" "${scope[@]}"
+          /usr/bin/python3 "$TOOLS/safe_witness_export.py" "$JV" "$PROOF" "$PROOF/official-raw-witnesses"
+      - id: original_pngs
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        with:
+          name: ep01-r15-cartoon-s01-four-official-png-receipts-NOT-FINAL
+          path: ${{ runner.temp }}/ep01-r15-provider-proof/official-raw-witnesses/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Actual original PNGs and official receipts independently survive external readback
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        env:
+          ARTIFACT_ID: ${{ steps.original_pngs.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/persist_exact.py" readback "$PROOF" raw "$ARTIFACT_ID"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        with:
+          name: ep01-r15-cartoon-s01-actual-durable-readback-attestation
+          path: ${{ runner.temp }}/ep01-r15-provider-proof/raw-independent-artifact-readback/verified-provider-artifact.json
+          if-no-files-found: error
+          retention-days: 7
