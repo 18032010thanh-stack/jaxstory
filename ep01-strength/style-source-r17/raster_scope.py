@@ -2,7 +2,12 @@
 import sys,json,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from source_look_r17 import PROFILE,PREVIOUS,SOURCE,WITNESSES,H,node_graph,protected_materials,structure
+# Keep this summary module importable in ordinary Python for final numeric admission.
+# Blender-only module import belongs inside stage(), never at module import.
+PROFILE='owner_source_matched_20270101_A1-S01-r17'
+PREVIOUS='owner_bright_cartoon_20270101_A1-S01-r16'
+SOURCE='a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2'
+WITNESSES=[25,63,90,136]
 PURPOSE='ep01_s01_r17_source_look_witness_only'; N='Strength_V11_WORKING.blend'; SCOPE=[0,148]
 def r(p):return json.loads(p.read_bytes())
 def h(p):
@@ -10,6 +15,9 @@ def h(p):
 def w(p,d):assert not p.exists();p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n')
 def stage(job):
  import bpy
+ import source_look_r17 as style
+ assert (style.PROFILE,style.PREVIOUS,style.SOURCE,style.WITNESSES)==(PROFILE,PREVIOUS,SOURCE,WITNESSES)
+ from source_look_r17 import H,node_graph,protected_materials,structure
  s=bpy.context.scene;j=job.resolve();nf=j/N;R=s.render
  assert Path(bpy.data.filepath).resolve()==nf and (s.frame_start,s.frame_end)==(1,149) and list(s['exact_existing_source_output_ordinal_range'])==SCOPE and len(s.timeline_markers)==6
  assert R.engine=='CYCLES' and (R.resolution_x,R.resolution_y,R.resolution_percentage,R.fps,R.fps_base)==(1080,1920,100,30,1.0)
