@@ -1,0 +1,610 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "method": "actual_loaded_native_review",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "native_sha256": "057b55b79e4b5716fd1c9bec1f6cad0cee765ba14a28d3a2fd82dfd6589c5e82",
+  "snapshot_sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1",
+  "evidence": [
+    {
+      "path": "native.json",
+      "sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "389f36f4a2d81fcd0cd6ab1874b2afd4562055b0b49c983e41711bca3c4ef89e"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "8ec7d8a6c8c0fb5f64b192cc6b0531747bc92e17d856e7790d59ff6d1a95d077"
+    },
+    {
+      "path": "actual-face-and-prop-bounds.json",
+      "sha256": "04ae880dce232103a077a4ad8344b4a5a1d0277f32615424c9a37ced2a2a7e77"
+    },
+    {
+      "path": "actual-candidate-visibility.json",
+      "sha256": "6629cedfe6d9fb16c2efcf9bf7e0b93855e57693258fe5499c6d9c1cbdfd0067"
+    },
+    {
+      "path": "causal-frame-native.json",
+      "sha256": "ad6995f3271a7f7b174b7569bd466f6b761721ae8014b2c003d1be8e3f9e68bf"
+    },
+    {
+      "path": "causal-subframe-native.json",
+      "sha256": "b65ee06a0647591331ff9f93099b1a077534116852021f030f661f4bf5a691c0"
+    },
+    {
+      "path": "ceiling-source-cues.json",
+      "sha256": "d4c8f625cf3483cca657ed74e133237568186dc757de272fb118444554b813ee"
+    },
+    {
+      "path": "fridge-focused-native-physical.json",
+      "sha256": "ba467dd4a7630a9ea8af0d208c6a370c8ab37a29ec47d9fd352e9f2c69d92643"
+    },
+    {
+      "path": "grounded-gait-probe.json",
+      "sha256": "38a99a086c791bcff5d542118bcf7ba608fdca88f53a950278fe114638f3b97d"
+    },
+    {
+      "path": "live-misc-surface-proof.json",
+      "sha256": "77680b8fdc0544ab5ff6dd4cb2b6fa170e471f89502d8c9e7404797e5574afe8"
+    },
+    {
+      "path": "native-story-prop-proof.json",
+      "sha256": "f3c624fa7a94abbab4a99c165604b1ccac7083e118083c54af50cc5582429121"
+    },
+    {
+      "path": "owner-palette-proof.json",
+      "sha256": "d5b2d233dc5c24e20d8acfee85acc86e9ce693c1aa0f15dc4e3df48ac0816f42"
+    },
+    {
+      "path": "preview-actual-admission.json",
+      "sha256": "4dc865369eefadc04c318f236e3d17be7719276058851141baa490a517178761"
+    },
+    {
+      "path": "preview-raster-contract.json",
+      "sha256": "e560ed6c698c3c011ff602d1e252ef6ebce977d94221615ae953de9bc64c0274"
+    },
+    {
+      "path": "source-cues-native-review.json",
+      "sha256": "ae0df95d627f24b50bfff5eda429cd235881bf5e4b3ed6486fe235a0bb28a323"
+    },
+    {
+      "path": "source-roles-evidence.json",
+      "sha256": "a515d71313ef8e8040ea9465404accaf6f5ab6062c6fb843725994febcc89d31"
+    },
+    {
+      "path": "weak_section_closure.json",
+      "sha256": "090870c108441009dde2172a1aadfc5edcf3d62c3ea0ee4eb73a894e426ec4ce"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        148
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Actual current same physical ground/stance rows (including exact prior grounded-gait quarter diagnostics), current 18 shoe/finish visible contacts bounded decorative thin layer. Current old pose/prop matrices exactly preserved; brisk source transfers f125/126 require real motion later, not still approval."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Actual current all149 candidate and visibility rows exact prior: 27 pair histories 2102 occurrences, 208 active in 10 legitimate functional grip/assembly/sole-support classes, 1894 actual hide-only. Genuine source handle approach/grip, sign release98, actual brush hand, later Redhead pull f121/122, no unidentified visible collision."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Actual current full53 fridge solid head/hair and right arm/hand non-handle collision zero, 37 quarter head samples clear; 224 door and 80 board subframes zero rigid collision. Current actual diagnostics and all fixed/cinematic same original current R14; unchanged geometry/pose."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Current all149 genuine camera/actor/prop bounds rows exactly same prior and six source cuts unchanged, min actual head/hair margin .07565, zero camera contained/near-clip. These numerical projections do not prove actual cartoon render readability."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Fresh actual source-cue optics same current native before palette-only changes, real hand and functional grip rays, cobalt brush and basin, eye surface f135–148. Actual lighting/color visual still needs actual GH witnesses, earlier color passes reopened."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Exactly all149 native fixed cast, role, camera, actor anchors, prop motion and collision/camera diagnostics equal recovered actual R14. Genuine same-run donor all48 protected fields exact, source original SHA verified. Owner palette-only 125 art hashes, true 6 existing lamp changes; exact current still trial [25,63,90,136] only, no actual motion or stage/final lock."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "Baby_Sister | Left Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Baby_Sister | Right Leg",
+          "art": "Paved walk poured slab.005",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Banana_Seller | Left Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Banana_Seller | Right Leg",
+          "art": "Paved walk poured slab.004",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Brother_Shield | Left Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Brother_Shield | Right Leg",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual Dad grip on true sign functional grip, before actual source release f98; source arm distal support/handling. Identical current BVH and motion, no solid room collision.",
+          "active_count": 10,
+          "hidden_count": 9,
+          "actual_active_ordinals": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "actor": "Left Arm | sculpt",
+          "art": "Two-sided ivory sign plate",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 10,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Pine sign handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual Dad grip on true sign functional grip, before actual source release f98; source arm distal support/handling. Identical current BVH and motion, no solid room collision.",
+          "active_count": 14,
+          "hidden_count": 8,
+          "actual_active_ordinals": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97
+          ]
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Two-sided ivory sign plate",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 3,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 15,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "Paved walk poured slab.006",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 4,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Left Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Park_Player_Blue_Plaid | Right Leg",
+          "art": "Continuous physical clover ground",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 149,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Pine sign handle",
+          "art": "Two-sided ivory sign plate",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Fixed same placard assembly: handle and plate materials, exact current prior BVH and prop history. Source holds and releases actual one sign.",
+          "active_count": 34,
+          "hidden_count": 115,
+          "actual_active_ordinals": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ]
+        },
+        {
+          "actor": "Redhead | Left Leg",
+          "art": "Morning kitchen floor soft grain seam -2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current visible shoe/low leg-to-thin decorative floor finish support. Prior genuine native geometry reported finish z -0.0025 to +0.0045 above same floor, current exact fixed and same official candidate and sole/support history; never waive a large structural or body crossing. Current whole motion still pending.",
+          "active_count": 13,
+          "hidden_count": 118,
+          "actual_active_ordinals": [
+            118,
+            119,
+            120,
+            121,
+            122,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137
+          ]
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source actual character attempts/opens fridge by actual functional pull or same grip assembly, genuine right distal arm/hand contact. Current exact native solid/head/hand non-handle clearance and source action, not arbitrary penetration.",
+          "active_count": 2,
+          "hidden_count": 0,
+          "actual_active_ordinals": [
+            121,
+            122
+          ]
+        },
+        {
+          "actor": "Redhead | Right Leg",
+          "art": "Morning kitchen floor soft grain seam -2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual current visible shoe/low leg-to-thin decorative floor finish support. Prior genuine native geometry reported finish z -0.0025 to +0.0045 above same floor, current exact fixed and same official candidate and sole/support history; never waive a large structural or body crossing. Current whole motion still pending.",
+          "active_count": 5,
+          "hidden_count": 118,
+          "actual_active_ordinals": [
+            118,
+            119,
+            120,
+            121,
+            122
+          ]
+        },
+        {
+          "actor": "Right Arm | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source actual character attempts/opens fridge by actual functional pull or same grip assembly, genuine right distal arm/hand contact. Current exact native solid/head/hand non-handle clearance and source action, not arbitrary penetration.",
+          "active_count": 29,
+          "hidden_count": 0,
+          "actual_active_ordinals": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge lower functional pull",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source actual character attempts/opens fridge by actual functional pull or same grip assembly, genuine right distal arm/hand contact. Current exact native solid/head/hand non-handle clearance and source action, not arbitrary penetration.",
+          "active_count": 37,
+          "hidden_count": 0,
+          "actual_active_ordinals": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39
+          ]
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Fridge projecting grip attachment",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Source actual character attempts/opens fridge by actual functional pull or same grip assembly, genuine right distal arm/hand contact. Current exact native solid/head/hand non-handle clearance and source action, not arbitrary penetration.",
+          "active_count": 33,
+          "hidden_count": 0,
+          "actual_active_ordinals": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal top",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 2,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Soccer goal upright",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 1,
+          "actual_active_ordinals": []
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "toothbrush_body",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual canonical Dad native distal right hand holds small authentic toothbrush at source brush effort. Current evaluated source action contact and identical prior actual native history.",
+          "active_count": 31,
+          "hidden_count": 0,
+          "actual_active_ordinals": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ]
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "Soccer goal upright",
+          "status": "FALSE_POSITIVE",
+          "basis": "All actual candidate occurrences involve at least one render-hidden object; current exact actual per-ordinal hide evidence, no visible contact disposition implied.",
+          "active_count": 0,
+          "hidden_count": 1,
+          "actual_active_ordinals": []
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "8a683e89554771c02c442b2e0b5341e1c9e1b0ee",
+    "run_id": 53121755413,
+    "run_attempt": 1,
+    "job_id": 164498383210,
+    "native_sha256": "057b55b79e4b5716fd1c9bec1f6cad0cee765ba14a28d3a2fd82dfd6589c5e82",
+    "snapshot_sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1",
+    "donor_snapshot_sha256": "389f36f4a2d81fcd0cd6ab1874b2afd4562055b0b49c983e41711bca3c4ef89e",
+    "contract_sha256": "8ec7d8a6c8c0fb5f64b192cc6b0531747bc92e17d856e7790d59ff6d1a95d077",
+    "authorized_output_ordinals": [
+      25,
+      63,
+      90,
+      136
+    ],
+    "authorized_purpose": "ep01_s01_r15_bright_cartoon_witness_only",
+    "preview_only": true,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "source_diagnostic_sha256": "4dc865369eefadc04c318f236e3d17be7719276058851141baa490a517178761",
+    "owner_style_palette_sha256": "d5b2d233dc5c24e20d8acfee85acc86e9ce693c1aa0f15dc4e3df48ac0816f42"
+  },
+  "scope": "Independent A5 fresh current actual R15 full149 native physical admission ONLY [25,63,90,136] actual GH 1080x1920 still style witnesses. No visual style or motion acceptance, no final or stage lock."
+}
