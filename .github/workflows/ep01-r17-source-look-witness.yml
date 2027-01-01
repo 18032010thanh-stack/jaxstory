@@ -115,7 +115,14 @@ jobs:
           blender -b "$N" --disable-autoexec -t 2 --python-exit-code 1 --python "$R14/check_gait.py" -- "$JV/grounded-gait-probe.json"
           gate=0
           /usr/bin/python3 "$TOOLS/preview_actual_admission.py" "$JV" || gate=$?
-          [[ "$gate" = 0 || "$gate" = 18 ]]
+          if [ "$gate" != 0 ]; then
+            # All preceding actual loaded source proof steps succeeded. Fail closed
+            # but retain complete current bytes even for unforeseen summary errors.
+            if [ ! -s "$JV/preview-actual-admission.json" ]; then
+              /usr/bin/python3 "$TOOLS/hold_numeric.py" "$JV" "$gate"
+            fi
+            gate=18
+          fi
           /usr/bin/python3 "$TOOLS/publish_numeric_only.py" "$JV" "$RUNNER_TEMP/ep01-r17-safe-numeric"
           if [ "$gate" = 0 ]; then
             # Persist completed native numerics even if the runner API briefly limits the request helper.
