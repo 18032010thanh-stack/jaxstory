@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "8a683e89554771c02c442b2e0b5341e1c9e1b0ee",
+  "run_id": 53121755413,
+  "run_attempt": 1,
+  "job_id": 164498383210,
+  "native_sha256": "057b55b79e4b5716fd1c9bec1f6cad0cee765ba14a28d3a2fd82dfd6589c5e82",
+  "snapshot_sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1",
+  "donor_snapshot_sha256": "389f36f4a2d81fcd0cd6ab1874b2afd4562055b0b49c983e41711bca3c4ef89e",
+  "contract_sha256": "8ec7d8a6c8c0fb5f64b192cc6b0531747bc92e17d856e7790d59ff6d1a95d077",
+  "authorized_output_ordinals": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "authorized_purpose": "ep01_s01_r15_bright_cartoon_witness_only",
+  "preview_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_diagnostic_sha256": "4dc865369eefadc04c318f236e3d17be7719276058851141baa490a517178761",
+  "owner_style_palette_sha256": "d5b2d233dc5c24e20d8acfee85acc86e9ce693c1aa0f15dc4e3df48ac0816f42",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_R15_CARTOON_COLOR_WITNESSES_ONLY",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual full149 source/pose/camera/prop and physical evidence exactly matches prior corrected native, current independent protected cast and palette-only changes verified. Authorizes only four actual 1080 cartoon style witnesses on this live standard GitHub runner; no visual style, full motion, stage, final or carry approval.",
+  "evidence_commit": "3423137c8beb5d6f161e120dc25f2bf9d72c9692",
+  "evidence_files": {
+    "physical.json": "4094e2fa453cfbd6b64d49c4a969d33aa4733cab5e9be1d3bf8c77fbd65f51be",
+    "physical-evidence.json": "17117a1cc01aa5c1ebc1dc1ad647da192a51f738287cae7b8806b264abf23cde"
+  }
+}
