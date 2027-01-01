@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "owner_style_revision_commit": "cf5ac1c485ed5d98295b61f7bd7e11994fe6680d",
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "actual_R18_prior_native_sha256": "27c9d2470e4f2f6d2719f839e7bec501c05378b047332523834bad55c2dd0949",
+  "actual_R18_accepted_camera_driver_geometry_invariant": "8da2aaa5bb066e9dacd998bf1661c344ce181833875269af9a38dd07db7e1020",
+  "source_purpose": "Exterior daytime continuous walk-and-park opening; real source child face under canopy naturally cool/shaded. No flashback in S01. User asks source-specific matte actual material and directional contact, not global generic brighten.",
+  "allowed_new_witness_ordinals": [
+    16,
+    37,
+    105,
+    115
+  ],
+  "source_native_equiv": [
+    32,
+    74,
+    210,
+    230
+  ],
+  "actual_semantic_source_vs_R18_history": {
+    "road_n37": {
+      "source_rgb": [
+        103,
+        117,
+        138
+      ],
+      "source_medianY": 115.47,
+      "source_stdY": 17.97,
+      "old_actual_rgb": [
+        117,
+        135,
+        158
+      ],
+      "old_actual_medianY": 132.83,
+      "old_actual_stdY": 0.46
+    },
+    "sky_n16": {
+      "source_rgb": [
+        47,
+        164,
+        210
+      ],
+      "source_medianY": 142.45,
+      "source_stdY": 2.97,
+      "old_actual_rgb": [
+        47,
+        169,
+        231
+      ],
+      "old_actual_medianY": 147.54,
+      "old_actual_stdY": 0.47
+    },
+    "shade_roof_n115": {
+      "source_rgb": [
+        146,
+        168,
+        197
+      ],
+      "source_medianY": 165.42,
+      "old_actual_rgb": [
+        175,
+        167,
+        160
+      ],
+      "old_actual_medianY": 168.09
+    },
+    "lit_roof_n115": {
+      "source_rgb": [
+        233,
+        229,
+        230
+      ],
+      "source_medianY": 230.07,
+      "old_actual_rgb": [
+        232,
+        222,
+        210
+      ],
+      "old_actual_medianY": 223.26
+    },
+    "source_black_tire_n115": {
+      "source_black_medianY": 0,
+      "old_actual_tire_patchY": 55.6,
+      "old_actual_hubY": 166.1
+    },
+    "source_pink_side_n115": {
+      "source_medianY": 129.65,
+      "source_sat": 0.55,
+      "old_actual_medianY": 127.71,
+      "old_actual_sat": 0.56,
+      "old_actual_front_litY": 168.22
+    },
+    "face_source_n115": {
+      "source_medianY": 155.94,
+      "source_P10": 145.73,
+      "actual_R18_visible_cheekY": 147.45,
+      "actual_R18_cheekP10": 128.13
+    },
+    "style_note": "Semantic patches are comparative appearance cues, not exact pixels or mandated brightness. Preserve actual source shading and material-specific tone; roof cool shade and black tyres intentionally dark."
+  },
+  "world": {
+    "unchanged_view": "Standard",
+    "unchanged_exposure": -0.17,
+    "camera_sky_intensity": 1.18,
+    "sky_horizon_srgb": "79B8D1",
+    "sky_zenith_srgb": "2FA4D2",
+    "soft_cloud_srgb": "C8DEE8",
+    "directional_gradient_range": [
+      -0.2,
+      0.78
+    ],
+    "cloud_noise_scale": 3,
+    "cloud_threshold": [
+      0.49,
+      0.63,
+      0.79
+    ],
+    "cloud_mix": [
+      0,
+      0.13,
+      0.42
+    ],
+    "ambient_source_field_mix": 0.12,
+    "ambient_neutral_linear": [
+      0.79,
+      0.88,
+      1
+    ],
+    "ambient_strength": 0.88,
+    "key": {
+      "energy": 1.7,
+      "rgb": [
+        1,
+        0.99,
+        0.99
+      ],
+      "angle_degrees": 14
+    },
+    "bounce": {
+      "energy": 0.34,
+      "rgb": [
+        0.93,
+        0.97,
+        1
+      ],
+      "angle_degrees": 26
+    },
+    "note": "Same source-like directional sky field shared by camera sky and gently tinted actual scene ambient. Existing two real sun directions, current local actual driver link and exposure retained."
+  },
+  "materials": {
+    "asphalt": {
+      "object": "Parking asphalt",
+      "expected": "Parking bright matte Parking asphalt",
+      "tone_low": "4B586B",
+      "tone_mid": "687488",
+      "tone_high": "8998AA",
+      "coarse_noise_scale": 9,
+      "fine_noise_scale": 48,
+      "bump_scale": 65,
+      "bump_strength": 0.075,
+      "bump_distance": 0.006,
+      "roughness": 0.94,
+      "specular": 0.11
+    },
+    "walk": {
+      "object": "Store walk",
+      "expected": "Parking bright matte Store walk",
+      "tone_low": "C3C7C5",
+      "tone_mid": "D4D7D2",
+      "tone_high": "DFE1DB",
+      "coarse_noise_scale": 6,
+      "fine_noise_scale": 36,
+      "bump_scale": 52,
+      "bump_strength": 0.05,
+      "bump_distance": 0.003,
+      "roughness": 0.94,
+      "specular": 0.12
+    },
+    "curb": {
+      "object": "Curb edge reflection",
+      "expected": "ecd7ab",
+      "tone": "DADBD6",
+      "roughness": 0.91,
+      "specular": 0.1
+    },
+    "windows": {
+      "prefix": "Glazed display",
+      "expected_prefix": "Parking bright matte Glazed display",
+      "dark": "7898AD",
+      "upper": "A0B9C8",
+      "grazing": "C0D1DA",
+      "roughness": 0.57,
+      "specular": 0.25
+    },
+    "authored_set": [
+      {
+        "object": "BASKET MARKET original built shell",
+        "expected": "Parking bright matte BASKET MARKET original built shell",
+        "tone": "DCE1DD",
+        "roughness": 0.85,
+        "specular": 0.13
+      },
+      {
+        "object": "Front fascia BASKET MARKET",
+        "expected": "Parking bright matte Front fascia BASKET MARKET",
+        "tone": "5B9896",
+        "roughness": 0.81,
+        "specular": 0.16
+      },
+      {
+        "object": "Store soffit BASKET MARKET",
+        "expected": "Parking bright matte Store soffit BASKET MARKET",
+        "tone": "729D9A",
+        "roughness": 0.84,
+        "specular": 0.13
+      }
+    ],
+    "toy": [
+      {
+        "object": "Toy low pink belly chassis",
+        "expected_prefix": "Parking bright matte Toy low pink belly chassis",
+        "tone": null,
+        "roughness": 0.78,
+        "specular": 0.13
+      },
+      {
+        "object": "Toy rounded pink outer threshold",
+        "duplicates": true,
+        "expected_prefix": "Parking bright matte Toy rounded pink outer threshold",
+        "tone": null,
+        "roughness": 0.79,
+        "specular": 0.13
+      },
+      {
+        "object": "Toy side molded shoulder",
+        "duplicates": true,
+        "expected_prefix": "Parking bright matte Toy side molded shoulder",
+        "tone": null,
+        "roughness": 0.78,
+        "specular": 0.13
+      },
+      {
+        "object": "Toy blush front beam",
+        "expected_prefix": "Parking bright matte Toy blush front beam",
+        "tone": "ED70AF",
+        "roughness": 0.78,
+        "specular": 0.12
+      },
+      {
+        "object": "Toy rear bright panel",
+        "expected_prefix": "Parking bright matte Toy rear bright panel",
+        "tone": null,
+        "roughness": 0.8,
+        "specular": 0.13
+      },
+      {
+        "object": "Warm ivory molded toy canopy",
+        "expected_prefix": "Parking bright matte Warm ivory molded toy canopy",
+        "tone": "F2F1F4",
+        "roughness": 0.75,
+        "specular": 0.14
+      },
+      {
+        "object": "Front warm ivory pillar",
+        "duplicates": true,
+        "expected_prefix": "eee1c5",
+        "tone": "EDEDF0",
+        "roughness": 0.76,
+        "specular": 0.13
+      },
+      {
+        "object": "Rear warm ivory pillar",
+        "duplicates": true,
+        "expected_prefix": "eee1c5",
+        "tone": "EDEDF0",
+        "roughness": 0.76,
+        "specular": 0.13
+      },
+      {
+        "object": "Toy actual rubber wheel",
+        "duplicates": true,
+        "expected_prefix": "282a39",
+        "tone": "0B0D12",
+        "roughness": 0.89,
+        "specular": 0.08
+      },
+      {
+        "object": "Toy baby pink hub",
+        "duplicates": true,
+        "expected_prefix": "f6c4c0",
+        "tone": "0F1218",
+        "roughness": 0.85,
+        "specular": 0.09
+      },
+      {
+        "object": "Toy big white face eye",
+        "duplicates": true,
+        "expected_prefix": "fff0d9",
+        "tone": "F2F1F2",
+        "roughness": 0.74,
+        "specular": 0.15
+      },
+      {
+        "object": "Toy round dark pupil",
+        "duplicates": true,
+        "expected_prefix": "252c40",
+        "tone": "15171D",
+        "roughness": 0.77,
+        "specular": 0.11
+      }
+    ],
+    "caps": {
+      "object": "Toy cream axle cap",
+      "duplicates": true,
+      "expected_prefix": "f4e3ca",
+      "dark": "0F1218",
+      "tiny_center_red": "C51622",
+      "radius_fade": [
+        0.115,
+        0.155
+      ],
+      "roughness": 0.83,
+      "specular": 0.11
+    }
+  },
+  "scope": "Only authored set and same original specific toy object material slots + actual shared outdoor environment and existing sun color/softness/values. No geometry, actor, native rig, material nodes of actors, MISC, camera, role, source clock, action, localized E direct source driver light link or semantic prop transformation may change.",
+  "not_visual_approval": true
+}
