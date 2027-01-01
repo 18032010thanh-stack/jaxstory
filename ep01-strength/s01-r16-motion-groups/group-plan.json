@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "parent_scene": "s01-home",
+  "source_output_scope": [
+    0,
+    148
+  ],
+  "full_episode_output_count": 1458,
+  "source_sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2",
+  "source_clock_sha256": "33778eb0eca48dfbd897d9c7a8e7ce6c84688e4c63ba9dac073d184731be35a3",
+  "story_sha256": "ca8c845bbc989810f358234d7f82eff1cf6749553785ccddbab1b5fa4fbead64",
+  "canonical_actual_r16_provider": {
+    "run": 53123670896,
+    "job": 164504412962,
+    "numeric_artifact": 18394979027,
+    "archive_sha256": "f10949f57cdb454b5f8630f0821bdf83ec57504fdf8bc0e55d8fa73e5f171f30",
+    "archive_bytes": 4688605,
+    "raw_native_sha256": "cfd14f80a00de6b4c24e2b2372ed1906487502cdc7642383068b690d807f15f7",
+    "old_contract_sha256": "55fb1cee85807f169641df3d5403f051169a3b135cc06002c292ee25639eab45",
+    "canonical_donor_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c"
+  },
+  "common_contract_sha256": "e1761ace7ad821f2cc79f304524aa2914dcfe781276d4f0865898cb148226206",
+  "groups": {
+    "s01-g01-kitchen-struggle": {
+      "range": [
+        0,
+        52
+      ],
+      "blocks": [
+        [
+          0,
+          17
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          36,
+          52
+        ]
+      ],
+      "hard_cut_markers": [
+        0,
+        25,
+        37
+      ],
+      "source_beat": "reaching fridge, weak strain, cause-correct fall"
+    },
+    "s01-g02-bath-toothbrush": {
+      "range": [
+        53,
+        83
+      ],
+      "blocks": [
+        [
+          53,
+          68
+        ],
+        [
+          69,
+          83
+        ]
+      ],
+      "hard_cut_markers": [
+        53
+      ],
+      "source_beat": "weak Dad cannot lift small toothbrush"
+    },
+    "s01-g03-living-placard": {
+      "range": [
+        84,
+        117
+      ],
+      "blocks": [
+        [
+          84,
+          100
+        ],
+        [
+          101,
+          117
+        ]
+      ],
+      "hard_cut_markers": [
+        84
+      ],
+      "source_beat": "heavy HELP board, true independent release/fall"
+    },
+    "s01-g04-fridge-reveal": {
+      "range": [
+        118,
+        148
+      ],
+      "blocks": [
+        [
+          118,
+          133
+        ],
+        [
+          134,
+          148
+        ]
+      ],
+      "hard_cut_markers": [
+        118
+      ],
+      "source_beat": "Redhead opens empty fridge then source worried reaction",
+      "contains_only_verified_role_anchor": {
+        "ordinal": 125,
+        "role": "older_son"
+      }
+    }
+  },
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": "30/1",
+  "mode": "independent_source_coherent_group_stock_motion_QA_only",
+  "no_carry": true,
+  "uses_standard_github_only": true,
+  "common_style_profile": "owner_bright_cartoon_20270101_A1-S01-r16",
+  "owner_public_recipient": {
+    "commit": "1d145136ca3d4438a92657284a142c0ae66e7bfc",
+    "path": "batch/checkpoint-recipient-20270101.pem",
+    "sha256": "f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab"
+  }
+}
