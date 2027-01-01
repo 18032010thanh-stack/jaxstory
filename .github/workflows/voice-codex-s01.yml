@@ -1,0 +1,89 @@
+name: VOICE S01 · Codex · 540p QA and review
+on:
+  push:
+    branches: [work/codex-voice-s01-de-ch]
+    paths:
+      - 'production-preview/voice-s01/**'
+      - '.github/workflows/voice-codex-s01.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      D: production-preview/voice-s01
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-preview/voice-s01
+      - name: Check locked source clock and compile scene code
+        run: |
+          set -eu
+          python3 -m py_compile "$D/build.py" "$D/preflight.py"
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          d = Path(os.environ['D'])
+          s = json.loads((d/'scene.json').read_text())
+          assert s['locale']=='de-CH' and s['source_fps']==60 and s['fps']==30
+          assert s['source_cuts']==sorted(set(s['source_cuts']))
+          assert s['source_cuts'][0]==0 and s['source_cuts'][-1]<s['source_end_exclusive']==591
+          assert hashlib.file_digest((d/'aircraft.glb').open('rb'),'sha256').hexdigest()==s['aircraft']['sha256']
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: 80a4d152e7f34c38513b5b0d8279552b41dc468f
+          path: canon
+          persist-credentials: false
+          sparse-checkout: |
+            assets/cast
+            handoff/face
+            scripts
+            lab/v2
+            lab/Dad-Tank-V2.blend
+      - uses: actions/checkout@v4
+        with:
+          ref: d0b8f43cdc25a1a6ab09b83cb881a7da26832be1
+          path: tooling
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - name: Install verified Blender runtime
+        run: bash tooling/production-v2/source/teacher-v2/camera/install.sh blender
+      - name: Build and reopen scene for no-render QA
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/voice-s01"
+          mkdir -p "$work"/{panel,fabric,frames}
+          unzip -q canon/handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip -d "$work/panel"
+          unzip -q canon/handoff/face/exporter-773bc81.zip -d "$work/panel"
+          (cd "$work/fabric" && /usr/bin/python3 "$GITHUB_WORKSPACE/tooling/production-v2/source/teacher-v2/camera/fabric.py")
+          xvfb-run -a blender -b --factory-startup --disable-autoexec -t 3 --python-exit-code 72 -P "$D/build.py"
+          xvfb-run -a blender -b --disable-autoexec -t 3 "$work/scene.blend" --python-exit-code 73 -P "$D/preflight.py"
+          test -s "$work/qa-native.json"
+      - name: Render and decode the complete 540p scene
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/voice-s01"
+          sha=$(jq -er '.scene_sha256' "$work/qa-native.json")
+          echo "$sha  $work/scene.blend" | sha256sum -c -
+          xvfb-run -a blender -b --disable-autoexec -t 3 "$work/scene.blend" -o "$work/frames/" -a > "$work/render.log" 2>&1 || { tail -40 "$work/render.log"; exit 1; }
+          test "$(find "$work/frames" -name '*.png' | wc -l)" -eq 296
+          mkdir -p delivery
+          movie=delivery/VOICE-S01-540p-MUTE.mp4
+          ffmpeg -nostdin -v error -framerate 30 -i "$work/frames/%04d.png" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$movie"
+          ffprobe -v error -show_streams -of json "$movie" | jq -e '.streams[0]|.width==540 and .height==960 and .avg_frame_rate=="30/1" and .nb_frames=="296"'
+          ffmpeg -nostdin -v error -xerror -i "$movie" -f null -
+          cp "$work/qa-native.json" "$D"/{README.md,scene.json,AIRCRAFT-LICENSE.txt,VOICE-S01.de-CH.srt} delivery/
+          (cd delivery && sha256sum VOICE-S01-540p-MUTE.mp4 > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VOICE-S01-540p
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,12 @@
+{
+  "scene": "VOICE S01",
+  "source_sha256": "95be86a8d4156f6792b20d4acc769aec8985244b3146c960e3c585e9ef984e4d",
+  "source_fps": 60,
+  "first_source_frame": 0,
+  "source_end_exclusive": 591,
+  "fps": 30,
+  "resolution": [540, 960],
+  "source_cuts": [0, 39, 80, 129, 209, 278, 330, 386, 423, 502],
+  "locale": "de-CH",
+  "aircraft": {"author": "amvlab", "title": "A320_nologo", "source": "https://github.com/amvlab/aircraft-models/tree/91d835e8e851b2317fe79af291c9fed6153fd525", "license": "https://creativecommons.org/licenses/by/4.0/", "sha256": "08cc60caafe3d0937f3e12e72c28bcb96dfdb39763ac124bcd4da8adaea11ab9"}
+}

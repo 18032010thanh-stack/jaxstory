@@ -1,0 +1,7 @@
+# VOICE · Scene 01 · Codex review
+
+The owner-supplied 60 fps reference was inspected privately. Scene 01 starts with Dad's three contrasting cabin reactions, then establishes the aircraft, the pilot's public address, a baby-voice visual reveal and the seated cabin reaction. The flight attendant's entry starts scene 02 at source ordinal 591 and is outside this job. The preview maps each output ordinal to the even source ordinal at 30 fps. It contains 296 frames; the half-frame boundary is rounded up to the next output boundary. Timing is based on actual source cuts. Camera, environments and pose transitions are authored for this scene. Dad's native rig and the R6 character mesh/pivots come from the approved project sources.
+
+The 540 × 960 production review is deliberately silent for the first comprehension test. The separate de-CH SRT is provisional localized copy based on the opening premise and visible subtitle fragments. No voice or original soundtrack is embedded in this preview. The source upload and native scene checkpoints are excluded from the public repository and review artifact. A GitHub render only establishes an output file; independent visual review remains pending.
+
+Aircraft credit: [A320_nologo by amvlab](https://github.com/amvlab/aircraft-models/tree/91d835e8e851b2317fe79af291c9fed6153fd525), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The asset is repositioned and styled for the exterior shot.
