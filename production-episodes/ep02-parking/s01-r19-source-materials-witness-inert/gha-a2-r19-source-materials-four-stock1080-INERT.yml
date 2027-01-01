@@ -232,6 +232,45 @@ jobs:
           job="$RUNNER_TEMP/ep02-native"
           proof="$RUNNER_TEMP/ep02-provider"
           /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only 16:16 --only 37:37 --only 105:105 --only 115:115
+      - name: Seal a separate allowlisted durable generated-raw rescue before optional export
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking/s01-r19-source-materials-witness-inert
+          /usr/bin/python3 "$ep/r19_durable_generated_raw.py" stage "$RUNNER_TEMP/ep02-native" "$RUNNER_TEMP/ep02-provider" "$RUNNER_TEMP/ep02-public-durable-raw"
+      - uses: actions/upload-artifact@v4
+        id: durable_generated_raw
+        with:
+          name: ep02-r19-source-style-four-durable-generated-raw
+          path: ${{ runner.temp }}/ep02-public-durable-raw/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Read back exact independent generated rescue archive before optional export
+        env:
+          DURABLE_RAW_ID: ${{ steps.durable_generated_raw.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking/s01-r19-source-materials-witness-inert
+          a="$DURABLE_RAW_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          d="$RUNNER_TEMP/ep02-generated-raw-readback"
+          mkdir -p "$d"
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 "$ep/r19_durable_generated_raw.py" readback "$a" "$d/durable.zip.part" "$d/api.json.part" "$RUNNER_TEMP/ep02-public-durable-raw"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 18
+      - name: Optional standard witness export after durable raw provider readback
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking/s01-r19-source-materials-witness-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
           /usr/bin/python3 "$ep/r19_export_four_actual_stills.py" "$job" "$proof" "$RUNNER_TEMP/ep02-safe-stills"
       - uses: actions/upload-artifact@v4
         id: stills
