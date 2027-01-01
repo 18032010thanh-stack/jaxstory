@@ -50,6 +50,12 @@ if mode=='check':
     board=b.data.objects['Subscribe sign assembly']
     text=b.data.objects['SUBSCRIBE']
     assert text.type=='FONT' and text.data.body=='SUBSCRIBE' and text.parent==board
+    legs=[b.data.objects['Redhead | '+side+' Leg'] for side in ('Left','Right')]
+    sole=min((ob.matrix_world @ Vector(co)).z for ob in legs for co in ob.bound_box)
+    text_top=max((text.matrix_world @ Vector(co)).z for co in text.bound_box)
+    assert abs(sole-hero['seat_surface_z'])<.04,(sole,hero['seat_surface_z'])
+    assert sole>text_top+.12,(sole,text_top)
+
     points=[world_to_camera_view(S,S.camera,ob.matrix_world @ Vector(co))
             for ob in [*hero.children_recursive,*board.children_recursive]
             if ob.type in {'MESH','FONT'} and not ob.hide_render for co in ob.bound_box]

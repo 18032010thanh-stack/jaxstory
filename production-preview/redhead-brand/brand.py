@@ -118,20 +118,25 @@ def redhead(role,x,y,z,scale,show_legs=True):
     assert b.data.objects[role+' hair'].parent
     return obj
 
-# White single-character header with a centred subscription sign.
-solo=redhead('Redhead',0,0,2.68,1.0)
-fit_head(solo,4.68)
-solo.rotation_euler.z=0
-joint('Redhead','Torso').rotation_euler=(math.radians(-2),math.radians(-5),0)
-joint('Redhead','Head').rotation_euler=(math.radians(-4),math.radians(13),math.radians(-15))
-joint('Redhead','Left Arm').rotation_euler=(math.radians(-42),math.radians(30),0)
-joint('Redhead','Right Arm').rotation_euler=(math.radians(-42),math.radians(-30),0)
-joint('Redhead','Left Leg').rotation_euler=(math.radians(-3),math.radians(-4),0)
-joint('Redhead','Right Leg').rotation_euler=(math.radians(4),math.radians(7),0)
+# Redhead perches on the upper edge of the subscribe sign.
+solo=redhead('Redhead',0,.29,3.3,1.0)
+solo.rotation_euler.z=math.radians(-14)
+joint('Redhead','Torso').rotation_euler=(math.radians(3),math.radians(-6),0)
+joint('Redhead','Head').rotation_euler=(math.radians(-6),math.radians(9),math.radians(16))
+joint('Redhead','Left Arm').rotation_euler=(math.radians(-21),math.radians(20),0)
+joint('Redhead','Right Arm').rotation_euler=(math.radians(-36),math.radians(125),math.radians(8))
+joint('Redhead','Left Leg').rotation_euler=(math.radians(-92),0,math.radians(-8))
+joint('Redhead','Right Leg').rotation_euler=(math.radians(-80),0,math.radians(11))
 
-board=st.empty('Subscribe sign assembly',(0,-1.11,2.98))
-cube('Subscribe sign base',(0,.04,-.026),(5.27,.21,1.17),'9f1e31',board,bevel=.13)
-cube('Subscribe red face',(0,-.022,.006),(5.23,.185,1.11),'e52a3e',board,bevel=.13)
+board=st.empty('Subscribe sign assembly',(0,0,2.71))
+cube('Subscribe seat block',(0,.03,-.025),(5.27,1.04,1.17),'9f1e31',board,bevel=.13)
+cube('Subscribe red face',(0,-.471,.006),(5.23,.185,1.11),'e52a3e',board,bevel=.13)
+b.context.view_layer.update()
+leg_parts=[b.data.objects['Redhead | '+side+' Leg'] for side in ('Left','Right')]
+low=min((ob.matrix_world @ V(co)).z for ob in leg_parts for co in ob.bound_box)
+support=board.location.z+.560
+solo.location.z+=support-low+.005
+solo['seat_surface_z']=support
 label=b.data.curves.new('Subscribe lettering','FONT')
 label.body='SUBSCRIBE'
 label.align_x='CENTER'
@@ -144,7 +149,7 @@ label.materials.append(st.color('ffffff'))
 lettering=b.data.objects.new('SUBSCRIBE',label)
 S.collection.objects.link(lettering)
 lettering.parent=board
-lettering.location=(0,-.126,.023)
+lettering.location=(0,-.575,.023)
 lettering.rotation_euler.x=math.pi/2
 b.context.view_layer.update()
 if lettering.dimensions.x>4.65:
