@@ -130,13 +130,13 @@ joint('Redhead','Left Leg').rotation_euler=(math.radians(-3),math.radians(-4),0)
 joint('Redhead','Right Leg').rotation_euler=(math.radians(4),math.radians(7),0)
 
 board=st.empty('Subscribe sign assembly',(0,-1.11,2.98))
-cube('Subscribe sign base',(0,.04,-.026),(4.12,.21,1.03),'9f1e31',board,bevel=.13)
-cube('Subscribe red face',(0,-.022,.006),(4.08,.185,.97),'e52a3e',board,bevel=.13)
+cube('Subscribe sign base',(0,.04,-.026),(5.27,.21,1.17),'9f1e31',board,bevel=.13)
+cube('Subscribe red face',(0,-.022,.006),(5.23,.185,1.11),'e52a3e',board,bevel=.13)
 label=b.data.curves.new('Subscribe lettering','FONT')
 label.body='SUBSCRIBE'
 label.align_x='CENTER'
 label.align_y='CENTER'
-label.size=.67
+label.size=.84
 label.space_character=1.05
 label.resolution_u=12
 label.font=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',check_existing=True)
@@ -147,8 +147,8 @@ lettering.parent=board
 lettering.location=(0,-.126,.023)
 lettering.rotation_euler.x=math.pi/2
 b.context.view_layer.update()
-if lettering.dimensions.x>3.62:
-    label.size*=3.62/lettering.dimensions.x
+if lettering.dimensions.x>4.65:
+    label.size*=4.65/lettering.dimensions.x
 
 # Separate square set. The body mesh ends at the waist, and both arms are in pose.
 CX=45.0
