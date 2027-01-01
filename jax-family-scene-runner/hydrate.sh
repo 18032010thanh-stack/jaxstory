@@ -26,6 +26,7 @@ if [ "${2:-}" = TALL ]; then
 fi
 if [ "${2:-}" = TALL ]; then
   # Camera by Poly by Google, CC-BY 3.0; pin exact asset bytes.
-  fetch 'https://static.poly.pizza/5816c144-82dc-4e1b-a0d9-7f3609d6887c.glb' "$work/photo_camera.glb"
+  # Exact publicly redistributable licensed local copy; external asset host denied runner (HTTP 403).
+  cat jax-family-scene-runner/TALL/camera-parts/part[0-9][0-9] > "$work/photo_camera.glb"
   (cd "$work"; echo 'eee68c9c9e936459c76fe5ae3b2259e407f549e076793ae34ccd3d45e50b25c5  photo_camera.glb' | sha256sum -c)
 fi
