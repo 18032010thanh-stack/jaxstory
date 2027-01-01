@@ -1,0 +1,94 @@
+name: RED HEAD · logo, family banner and animated intro
+on:
+  push:
+    branches: [work/redhead-channel-brand-jax-family]
+    paths:
+      - 'production-preview/redhead-brand/**'
+      - '.github/workflows/redhead-brand.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [images, video]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      D: production-preview/redhead-brand
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-preview/redhead-brand
+      - name: Compile scene and QA scripts
+        run: python3 -m py_compile "$D/brand.py" "$D/review.py"
+      - uses: actions/checkout@v4
+        with:
+          ref: b4cb036572b96b840bb7bb04b553ddd0688717d7
+          path: canon
+          persist-credentials: false
+          sparse-checkout: |
+            assets/cast
+            assets/kenney/mini-characters
+            handoff/face
+            scripts
+            lab/v2
+      - uses: actions/checkout@v4
+        with:
+          ref: d0b8f43cdc25a1a6ab09b83cb881a7da26832be1
+          path: tooling
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - name: Install verified Blender version
+        run: bash tooling/production-v2/source/teacher-v2/camera/install.sh blender
+      - name: Build native project and check branding composition
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead-brand"
+          mkdir -p "$out"/{panel,fabric,frames}
+          for archive in RbxFacePanelRig_v0.1_MrXen0 exporter-773bc81; do
+            unzip -q "canon/handoff/face/$archive.zip" -d "$out/panel"
+          done
+          (cd "$out/fabric" && /usr/bin/python3 "$GITHUB_WORKSPACE/tooling/production-v2/source/teacher-v2/camera/fabric.py")
+          xvfb-run -a blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 72 -P "$D/brand.py"
+          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 73 -P "$D/review.py" -- check "$PART"
+          test "$(jq -r .state "$out/preflight.json")" = PREFLIGHT_PASS
+      - name: Render and verify artifact
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead-brand"
+          mkdir -p delivery
+          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 74 -P "$D/review.py" -- render "$PART" > "$out/render.log" 2>&1 || { tail -50 "$out/render.log"; exit 1; }
+          if test "$PART" = images; then
+            /usr/bin/python3 - "$out" <<'PY'
+          import sys
+          from pathlib import Path
+          from PIL import Image
+          for n,d in (('logo',(1000,1000)),('banner',(2560,1440))):
+              with Image.open(Path(sys.argv[1])/('RED-HEAD-'+n+'.png')) as im:
+                  assert im.size==d
+                  im.verify()
+          PY
+            cp "$out"/RED-HEAD-{logo,banner}.png delivery/
+          else
+            test "$(find "$out/frames" -name '*.png' | wc -l)" -eq 126
+            video=delivery/RED-HEAD-intro.mp4
+            ffmpeg -v error -nostdin -framerate 30 -i "$out/frames/%04d.png" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -an -movflags +faststart "$video"
+            ffprobe -v error -show_streams -of json "$video" | jq -e '.streams[0]|.width==1280 and .height==720 and .avg_frame_rate=="30/1" and .nb_frames=="126"'
+            ffmpeg -v error -nostdin -xerror -i "$video" -f null -
+          fi
+          cp "$out/preflight.json" "$D/README.md" delivery/
+          (cd delivery && sha256sum RED-HEAD-* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RED-HEAD-${{ matrix.part }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
