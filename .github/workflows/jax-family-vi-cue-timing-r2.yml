@@ -1,0 +1,85 @@
+name: JAX Family 22 remaining Vietnamese cue timing candidates
+on:
+  push:
+    branches: [jax-family-vi-voice-pilot-20270101]
+    paths: ['.github/workflows/jax-family-vi-cue-timing-r2.yml']
+permissions:
+  contents: read
+jobs:
+  cue-timing:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact sanitized draft cue data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: family-production/audio
+      - name: Pinned CPU speech model (no source soundtrack)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/voice-env"
+          source "$RUNNER_TEMP/voice-env/bin/activate"
+          mkdir -p "$RUNNER_TEMP/voice-wheels" "$RUNNER_TEMP/voice-model" "$RUNNER_TEMP/cue-proof"
+          pip -q download --no-deps --only-binary=:all: piper-tts==1.9.3 -d "$RUNNER_TEMP/voice-wheels"
+          wheel=$(find "$RUNNER_TEMP/voice-wheels" -name '*.whl' -type f)
+          echo "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002  $wheel" | sha256sum -c -
+          pip -q install "$wheel"
+          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium'
+          model="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/vi_VN-vais1000-medium.onnx?download=true" -o "$model"
+          echo "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471  $model" | sha256sum -c -
+          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/vi_VN-vais1000-medium.onnx.json" -o "$model.json"
+          curl -fLsS --retry 2 --max-time 60 "$base/MODEL_CARD" -o "$RUNNER_TEMP/cue-proof/MODEL_CARD"
+          export MODEL_PATH="$model"
+          python - <<'PY'
+          import os,pathlib,hashlib
+          p=pathlib.Path(os.environ['MODEL_PATH']+'.json'); b=p.read_bytes()
+          assert len(b)==6197 and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='69c398d741f9797dd41ed1f8c6a222d1dca912ef'
+          PY
+          echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
+      - name: Generate each exact draft cue once and measure actual fit
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MODEL_PATH="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          export OUT="$RUNNER_TEMP/cue-proof"
+          python - <<'PY'
+          from piper import PiperVoice
+          from fractions import Fraction
+          from collections import Counter
+          import pathlib,os,hashlib,json,re,time,resource,wave,math
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          model=pathlib.Path(os.environ['MODEL_PATH']);out=pathlib.Path(os.environ['OUT'])
+          draft=pathlib.Path('family-production/audio/vi-cue-timing-r2-draft.json')
+          assert sha(draft)=='024ef1640f309a2a1ab9d8c10d85f85f028460a1da63eb9bd5789b94e60dc3a5'
+          data=json.loads(draft.read_bytes()); cues=data['cues']; assert len(cues)==22
+          voice=PiperVoice.load(model,config_path=pathlib.Path(str(model)+'.json'),use_cuda=False)
+          rows=[];t_all=time.monotonic()
+          for c in cues:
+              assert re.fullmatch(r'[A-Za-z0-9_-]+',c['episode']) and re.fullmatch(r'[A-Za-z0-9_-]+',c['cue']) and re.fullmatch(r'[A-Za-z0-9_-]+',c['variant'])
+              name=c['episode']+'_'+c['cue']+'_'+c['variant']+'.wav';p=out/name
+              assert not p.exists()
+              t=time.monotonic()
+              with wave.open(str(p),'wb') as w:voice.synthesize_wav(c['spoken_vi'],w)
+              elapsed=time.monotonic()-t
+              with wave.open(str(p),'rb') as w:
+                  n=w.getnframes();hz=w.getframerate();assert n>0 and hz==22050 and w.getsampwidth()==2 and w.getnchannels()==1
+              needed=math.ceil(Fraction(n*48000,hz))
+              available=c['end_sample48']-c['start_sample48']
+              rows.append({**c,'file':name,'file_sha256':sha(p),'raw_duration_samples22050':n,'required_samples48_ceil':needed,'available_samples48':available,'margin_samples48':available-needed,'raw_fits':needed<=available,'synthesis_seconds':elapsed})
+          groups=Counter((r['episode'],r['variant'],'fit' if r['raw_fits'] else 'overshoot') for r in rows)
+          summary=[{'episode':e,'variant':v,'fit_status':st,'count':n} for (e,v,st),n in groups.items()]
+          result=dict(scope='candidate exact draft dry TTS timing only; not human voice approval, source audio edit, mixed soundtrack or final video',model_sha256=sha(model),draft_sha256=sha(draft),cpu_only=True,source_audio_used=False,all_synthesis_seconds=time.monotonic()-t_all,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,summary=summary,rows=rows)
+          (out/'receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps({'summary':summary,'seconds':result['all_synthesis_seconds'],'maxrss':result['peak_rss_kib']},ensure_ascii=False))
+          PY
+      - name: Upload draft dry cues with measured timing receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-family-vi-dry-cue-r2-remaining
+          path: ${{ runner.temp }}/cue-proof
+          if-no-files-found: error
+          retention-days: 3
