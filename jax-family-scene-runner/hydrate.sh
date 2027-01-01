@@ -20,3 +20,12 @@ fetch "$raw/$family/lab/Dad-Tank-V2.blend" "$work/Dad-Tank-V2.blend"
 (cd "$work"; echo '185881115e4cac44fa2794e9909e5bda55c524f5e305a97e29e34d4876a322b4  Dad-Tank-V2.blend'|sha256sum -c)
 fetch "$raw/$family/production-assets/source/teacher/scripts/relink_project_misc.py" "$work/relink_project_misc.py"
 (cd "$work"; echo '8608a51e7b2a04505cf138ea9d3c640853940130de1e4d5aaae8fc221e366b28  relink_project_misc.py'|sha256sum -c)
+if [ "${2:-}" = TALL ]; then
+  for p in 00 01 02 03; do fetch "$raw/$family/production-assets/source/slipper/render/cast-pack-E/Slipper_Cast_Authoring.blend.part$p" "$work/slipper.$p"; done
+  (cd "$work"; cat slipper.00 slipper.01 slipper.02 slipper.03 > Slipper_Cast_Authoring.blend; echo 'a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666  Slipper_Cast_Authoring.blend'|sha256sum -c; rm -f slipper.0?)
+fi
+if [ "${2:-}" = TALL ]; then
+  # Camera by Poly by Google, CC-BY 3.0; pin exact asset bytes.
+  fetch 'https://static.poly.pizza/5816c144-82dc-4e1b-a0d9-7f3609d6887c.glb' "$work/photo_camera.glb"
+  (cd "$work"; echo 'eee68c9c9e936459c76fe5ae3b2259e407f549e076793ae34ccd3d45e50b25c5  photo_camera.glb' | sha256sum -c)
+fi
