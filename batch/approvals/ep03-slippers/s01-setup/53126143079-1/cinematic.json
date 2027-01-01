@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "scene": "s01-setup",
+  "segments": [
+    {
+      "range": [
+        0,
+        16
+      ],
+      "source_ordinals": [
+        0,
+        32
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Tighter actual high three-quarter establishing family wraps recognizable real parcels. Three source roles clear, phone-readable, original visible rear-window grounding.",
+      "location_id": "family lounge",
+      "reason": "scene_start",
+      "reason_detail": "Tighter actual high three-quarter establishing family wraps recognizable real parcels. Three source roles clear, phone-readable, original visible rear-window grounding.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.011219,
+        "max_turn_degrees": 0.050012,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0097443 and turn 0.0000105 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "table front / actors / lounge decorated background",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    },
+    {
+      "range": [
+        17,
+        36
+      ],
+      "source_ordinals": [
+        34,
+        72
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Date selection reveals the daily repetition rule and 25th date.",
+      "location_id": "family lounge",
+      "reason": "reveal",
+      "reason_detail": "Date selection reveals the daily repetition rule and 25th date.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.006859,
+        "max_turn_degrees": 0.057488,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0057807 and turn 0.0068070 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "calendar printed date surface and supporting authored room",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    },
+    {
+      "range": [
+        37,
+        61
+      ],
+      "source_ordinals": [
+        74,
+        122
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Actual red parcel, substantial source gold ribbon and new original festive roll all in frame with genuine smiling narrator and true hand action.",
+      "location_id": "family lounge",
+      "reason": "action_follow",
+      "reason_detail": "Actual red parcel, substantial source gold ribbon and new original festive roll all in frame with genuine smiling narrator and true hand action.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.004686,
+        "max_turn_degrees": 0.050014,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0038056 and turn 0.0000124 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "foreground genuine hollow patterned roll and red-gold wrap, narrator",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    }
+  ]
+}

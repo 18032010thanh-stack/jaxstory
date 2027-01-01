@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "scene": "s01-porch",
+  "segments": [
+    {
+      "range": [
+        62,
+        101
+      ],
+      "source_ordinals": [
+        124,
+        202
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Source exchange from outsider to same older narrator; diagonal actual porch view keeps blue gift surface and receiver gaze/mouth readable, slight motivated tracking as giver exits.",
+      "location_id": "front porch",
+      "reason": "location_change",
+      "reason_detail": "Source exchange from outsider to same older narrator; diagonal actual porch view keeps blue gift surface and receiver gaze/mouth readable, slight motivated tracking as giver exits. | This independent renderer scene begins exactly at genuine original source hard cut. Whole 164/cut continuity QA remains required.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.224889,
+        "max_turn_degrees": 3.039979,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.2039899 and turn 2.7181630 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "exterior",
+      "minimum_distinct_art_hits": 2,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "near porch/door, middle two people and parcel, exterior authored context",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    }
+  ]
+}

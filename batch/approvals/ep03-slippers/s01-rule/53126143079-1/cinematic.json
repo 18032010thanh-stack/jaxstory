@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "scene": "s01-rule",
+  "segments": [
+    {
+      "range": [
+        102,
+        133
+      ],
+      "source_ordinals": [
+        204,
+        266
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Show same received blue gift inside family space, narrator raises it, Mom reaches and receives at126; source reaction follows custody and explains delayed opening.",
+      "location_id": "family lounge",
+      "reason": "spatial_reorientation",
+      "reason_detail": "Show same received blue gift inside family space, narrator raises it, Mom reaches and receives at126; source reaction follows custody and explains delayed opening. | This independent renderer scene begins exactly at genuine original source hard cut. Whole 164/cut continuity QA remains required.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.00368,
+        "max_turn_degrees": 0.065941,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0028913 and turn 0.0144914 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "held blue parcel, narrator, actual floor/room context",
+      "view_reuse_reason": "",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    },
+    {
+      "range": [
+        134,
+        163
+      ],
+      "source_ordinals": [
+        268,
+        326
+      ],
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff"
+      },
+      "camera_intent": "Clear December 25 Unwrapping Day establishes delayed payoff; return to calendar is purposeful rule emphasis.",
+      "location_id": "family lounge",
+      "reason": "reveal",
+      "reason_detail": "Clear December 25 Unwrapping Day establishes delayed payoff; return to calendar is purposeful rule emphasis.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.007319,
+        "max_turn_degrees": 0.050011,
+        "basis": "Current authored controlled push/angle; actual provider evaluated maximum native step 0.0061992 and turn 0.0000097 degrees. Independent source-relative motion review required."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Source-derived visible setup/depth subject; no reducing minimum if actual evidence fails.",
+      "depth_layers": "calendar text geometry and close authored paper/date context",
+      "view_reuse_reason": "Source explicitly returns to calendar after parcel receipt to emphasize December 25; not an arbitrary repeated preset.",
+      "set_reuse_reason": "Same self-built contiguous family interior and attached porch naturally repeat structural objects across spatially connected locations. Not a separately relabeled premade town/set."
+    }
+  ]
+}
