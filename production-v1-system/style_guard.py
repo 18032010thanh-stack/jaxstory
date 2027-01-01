@@ -106,7 +106,28 @@ def validate(root,s,clock):
     src,tgt,mp=c["source_roles"],c["targets"],c["mapping"]
     require(src and set(mp)==set(src) and len({x["source_actor_id"] for x in src.values()})==len(src),"source registry/mapping incomplete or duplicate")
     require(set(x["actor"] for x in mp.values())==set(tgt) and len(mp)==len(tgt),"role-to-target actor mapping not bijective")
-    require(set(tgt)==set(inv["actors"])==set(sn["actor_identities"])==set(donor["actor_identities"]),"actor registry not current/native donor inventory")
+    # Whole episode role/beat registry remains locked, while each scene loads only
+    # actors actually present in that source interval. No fabricated hidden actors.
+    a,b=s["output_ordinals"]
+    scene_scope=c.get("scene_scope")
+    if scene_scope is not None:
+        require(c["project"]["id"]=="jax_family" and c["project"]["lifecycle"]=="new" and
+                scene_scope["schema"]==1 and scene_scope["scene"]==s["scene"],"invalid explicit scene actor scope")
+        active=set(scene_scope["active_roles"])
+        require(len(active)==len(scene_scope["active_roles"]) and active<=set(src) and active,"bad active scene roles")
+        source_first=clock["output_to_source_ordinal"][a]
+        source_last=(clock["output_to_source_ordinal"][b+1]-1 if b+1<len(clock["output_to_source_ordinal"]) else len(clock["source_pts"])-1)
+        expected_active={r for beat in c["beats"] if beat["source_ordinals"][1]>=source_first and beat["source_ordinals"][0]<=source_last for r in beat["roles"]}
+        require(active==expected_active,"scene actors must exactly match intersecting full-source story beats")
+        active_tgt={mp[r]["actor"] for r in active}
+        episode_registry={"source_sha256":c["source_sha256"],"source_clock_sha256":c["source_clock_sha256"],"story_sha256":c["story_sha256"],
+            "project":{k:c["project"][k] for k in ("id","branch","commit","lifecycle")},"source_roles":src,
+            "targets":{k:{x:y for x,y in v.items() if x!="outfit_witness"} for k,v in tgt.items()},"mapping":mp,"beats":c["beats"],
+            "language_policy":c["language_policy"],"dialogue_script":c["dialogue_script"]}
+        episode_contract_sha256=hashval(episode_registry)
+    else:
+        active=set(src);active_tgt=set(tgt);episode_contract_sha256=None
+    require(active_tgt==set(inv["actors"])==set(sn["actor_identities"])==set(donor["actor_identities"]),"active actor registry not current/native donor inventory")
     source_ids={v["source_actor_id"] for v in src.values()}
     known=[a["donor_source_actor_id"] for a in tgt.values() if a["donor_source_actor_id"] is not None]
     require(len(set(known))==len(known) and set(known)<=source_ids,"target donor source identities duplicated/unknown")
@@ -126,7 +147,9 @@ def validate(root,s,clock):
             require(m["change_intent"] in {"retain_role","preserve_existing_recast"},"Teacher recast already applied; do not repeat swap")
     anchored={x["role"] for x in c["role_anchors"]}
     swapped={r for r,m in mp.items() if m["change_intent"]!="retain_role"}
-    require(swapped<=anchored<=set(src),"deliberate role swap needs actual target placement anchors")
+    if scene_scope is not None:
+        require((swapped&active)<=anchored<=active and all(x["scene"]==s["scene"] for x in c["role_anchors"]),"active scene role swap needs current actual placement anchors")
+    else:require(swapped<=anchored<=set(src),"deliberate role swap needs actual target placement anchors")
     for x in c["role_anchors"]:
         require(x["scene"].strip() and type(x["output_ordinal"]) is int and
                 0<=x["output_ordinal"]<len(clock["output_to_source_ordinal"]) and x["part_id"].strip() and x["why"].strip() and
@@ -134,6 +157,7 @@ def validate(root,s,clock):
                 math.isfinite(x["tolerance"]) and x["tolerance"]>0,"invalid role placement anchor")
     for actor,t in tgt.items():
         require(t["donor_id"].strip() and t["outfit_intent"].strip(),"donor and outfit intent required")
+        if actor not in active_tgt:continue
         expected=donor["actor_identities"][actor];actual=sn["actor_identities"][actor]
         io=t.get("identity_overrides",{})
         require(set(io)<={"rig","skin","hair","face"},"invalid identity override")
@@ -169,7 +193,7 @@ def validate(root,s,clock):
                 err=math.dist(pos,x["expected_world_xyz"])
                 require(err<=x["tolerance"],f"actual target role placement disagrees: {x['role']} -> {actor}")
     for fr in sn["frames"].values():
-        require(set(fr["fixed"]["cast"])==set(tgt) and set(fr["fixed"]["prop_motion"])==set(inv["prop_anchors"]) and
+        require(set(fr["fixed"]["cast"])==active_tgt and set(fr["fixed"]["prop_motion"])==set(inv["prop_anchors"]) and
                 fr["fixed"]["active_camera"] in inv["cameras"] and set(fr["art"])==set(inv["art"]),"native frame actor/prop/camera/art inventory mismatch")
     assets=jread(path(root,s["asset_ledger"]));physical=jread(path(root,s["physical_review"]))
     must_refs=list(physical["evidence"])
@@ -194,7 +218,7 @@ def validate(root,s,clock):
         require(lock["fixed"]==fixed,"V1.2 changed locked cast/camera/lens/acting/prop motion/timing/story; reopen V1.1")
         distinct(lock["reviewers"])
     return {"fixed":fixed,"fixed_sha256":hashval(fixed),"snapshot_sha256":digest(snap_path),"stage":s["stage"],
-            "contract_sha256":digest(cpath),"audio_policy":audio_policy,"cinematic_report":cinema_report,"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
+            "contract_sha256":digest(cpath),**({"episode_contract_sha256":episode_contract_sha256,"scene_actor_identities":sn["actor_identities"]} if scene_scope is not None else {}),"audio_policy":audio_policy,"cinematic_report":cinema_report,"art_sha256":hashval({k:v["art"] for k,v in sn["frames"].items()})}
 
 def issues(events, require_closed=False):
     states={};fingerprints={};ids={}
