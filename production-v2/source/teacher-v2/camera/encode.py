@@ -45,7 +45,7 @@ def bounds(n):
  chunks={1:(0,55),12:(55,77),13:(77,99),14:(99,120)}
  if n in chunks:return chunks[n]
  a,z=SCENES[n-1];k=z-z%2
- return MAP[a+a%2], MAP[k]+EXTRA.get(k,(0,))[0]+1
+ return (a+1)//2,k//2+1
 def receipts():
  rows={}
  for p in Path('receipts').glob('*_full.jsonl'):
@@ -59,7 +59,7 @@ def encode(n,R):
  ps=[subprocess.Popen(video_cmd(folder/(f'{n:02d}-{kind}.mp4'),w,h,q),stdin=subprocess.PIPE) for kind,w,h,q in [('AV',1080,1920,16),('mute',360,640,18)]]
  for i in range(start,end):
   r=R[i];f=r['source_f'];k=r['new_beated_frame']
-  assert i==MAP[f]+k and 0<=k<=EXTRA.get(f,(0,))[0]
+  assert i==f//2 and k==0
   assert (r['engine']=='CYCLES')==(109<=f<=239 or 672<=f<=742 or 2000<=f<=2058 or f>=2346),(n,i)
   assert not any(t.get('new_mesh_intersections',[]) for t in r['expanded_acting_physical_clearance'])
   raw=Path('frames',r['file']).read_bytes();assert sha(raw)==r['sha256'] and r['wh']==[1080,1920]

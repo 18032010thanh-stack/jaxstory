@@ -17,14 +17,17 @@ render() {
   echo "Render native Blender job $job"
   blender -t 3 --disable-autoexec -b --python-exit-code 97 -P "$script" -- "$job" full "$@" >>build.log 2>&1
 }
-cp camera/{reaction.py,replace_reaction.py,costume.py} .
+cp camera/family.py .
+mkdir -p cloth; (cd cloth && python3 ../camera/fabric.py)
 export JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out"
-sed -i '/^from lens import compose/a from costume import setup as dress_scene' render_v2.py
+sed -i '/^from lens import compose/a from family import setup as dress_scene,perform,undo' render_v2.py
 sed -i '/^  poses=acting/i\  dress_scene(s)' render_v2.py
 sed -i 's/render.threads=2/render.threads=4/' render_v2.py
+sed -i 's/ex=EXTRA.get(f,(0,.*$/ex=0/;s/idx=MAP\[f\]+k/idx=f\/\/2/;s/compose(s,camera,n,f,k,idx)/compose(s,camera,n,f,k,MAP[f])/; /  hs,heads=state_sha/i\  restore=perform(s,n,f)
+ /  camera.matrix_world=ca0/i\  undo(restore)' render_v2.py
 case "$1" in
  2) render render_v2.py 2 ;;
- 3) render render_v2.py 3; render render_v2.py 4; render reaction.py 4 574 576; python3 replace_reaction.py ;;
+ 3) render render_v2.py 3; render render_v2.py 4 ;;
  4) render render_v2.py 5; render exterior.py 6; render render_v2.py 7 ;;
  6) render render_v2.py 9 ;;
  7) render render_v2.py 10; render render_v2.py 11 ;;

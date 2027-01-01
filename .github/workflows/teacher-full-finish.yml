@@ -1,7 +1,7 @@
 name: TEACHER • full V2 color, verify and sync
 on:
   push:
-    branches: [studio/teacher-v2-full-camera]
+    branches: [studio/teacher39-family]
     paths: ['production-v2/source/teacher-v2/camera/ASSEMBLE']
 permissions:
   contents: read
@@ -123,7 +123,7 @@ jobs:
       - name: Check file digests and store complete V2 on the review branch only
         run: |
           set -euo pipefail
-          test "$GITHUB_REF_NAME" = 'studio/teacher-v2-full-camera'
+          test "$GITHUB_REF_NAME" = 'studio/teacher39-family'
           cd production-v2/delivery/teacher-camera
           python3 - <<'PY'
           import json,hashlib

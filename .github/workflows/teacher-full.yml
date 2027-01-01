@@ -1,7 +1,7 @@
 name: TEACHER full episode • native scenes
 on:
   push:
-    branches: [studio/teacher-v2-full-camera]
+    branches: [studio/teacher39-family]
     paths: ['production-v2/source/teacher-v2/camera/RENDER']
 permissions:
   contents: read
