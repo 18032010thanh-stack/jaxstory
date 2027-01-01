@@ -66,6 +66,9 @@ def summarize():
         test('TEXT',0,backwards=['Math motto'])
         test('BOOKS',0,books=[])
         test('EXPOSURE',90,exposure=-4)
+        test('NOISE',60,spp=2,denoise=False)
+        test('SEED_FLICKER',60,animated=True)
+        test('MIC_DETAIL',125,hardware=0)
         test('CLOCK',199,k=1)
         test('RESOLUTION',0,res=[360,640,100])
         if holds([dict(rows[0],i=i) for i in range(16)])==[0]:caught.append('FREEZE_WARNING')
@@ -73,7 +76,7 @@ def summarize():
     report=dict(commit=os.getenv('GITHUB_SHA'),frames=len(rows),jobs=sorted({r['n'] for r in rows}),errors=dict(errors),
                 regressions=caught,review_static_poses_from_frame=holds(rows),status='FAIL' if errors else 'PASS')
     Path('preflight.json').write_text(json.dumps(report,indent=2))
-    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/18 negative controls | static-pose warnings {holds(rows)}"
+    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/21 negative controls | static-pose warnings {holds(rows)}"
     print(summary)
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
         print('### TEACHER 39 preflight\n',summary,'\n\n',', '.join(caught),file=out)

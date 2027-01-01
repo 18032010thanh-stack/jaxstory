@@ -27,7 +27,7 @@ jobs:
           cd "$CI_STAGE"
           python3 camera/preflight/check.py static
           python3 -m pip install -q ruff==0.11.12
-          ruff check --select F821,F823 render_v2.py camera/{family,fabric,lens,master,encode,captions_v1,exterior}.py camera/preflight/
+          ruff check --select F821,F823 render_v2.py camera/{vi_scene,family,fabric,lens,master,encode,captions_v1,exterior}.py camera/preflight/
   dry:
     needs: code
     runs-on: ubuntu-24.04

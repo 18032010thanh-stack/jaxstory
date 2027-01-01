@@ -2,6 +2,7 @@
 import bpy as b, math, json, numpy as np
 from mathutils import Vector as V, Matrix
 from pathlib import Path
+from vi_scene import translate,hardware
 P=Path(__file__).parent
 audit=json.loads((P/'replay/teacher/cast_c1/Teacher_Cast_C6_look_audit.json').read_text())['asset_set']
 order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead Davis Principal'.split()
@@ -108,6 +109,7 @@ def setup(scene):
    changed.append((ob.name,im.name))
  for o in list(S.objects):
   if o.type=='FONT':
+   translate(o)
    o.scale.x*=-1
    if o.data.align_x in ('LEFT','RIGHT'):
     o.data=o.data.copy();o.data.align_x='LEFT' if o.data.align_x=='RIGHT' else 'RIGHT'
@@ -119,6 +121,7 @@ def setup(scene):
    changed.append((o.name,m.name))
    if 'rectangular' in o.name:
     mod=o.modifiers.new('Soft shell edge','BEVEL');mod.width=.014;mod.segments=4
+ hardware(S)
  with open(P/'costume.jsonl','a') as out:out.write(json.dumps(dict(changed=changed))+'\n')
  b.context.view_layer.update()
 def perform(s,n,f):

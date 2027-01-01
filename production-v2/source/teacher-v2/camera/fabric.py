@@ -77,7 +77,7 @@ for i,c in enumerate(colors):
       d.ellipse((u-5,v-5,u+5,v+5),'#dadbe1')
      line([(256+s*218,369),(256+s*135,430)],'#160e15',17)
     star(256,201,47,'#fff7eb');star(256,201,26,'#a40d1d')
-    text('NIGHT',256,318,34,iv);rect(200,345,112,6,red)
+    text('ĐÊM',256,318,34,iv);rect(200,345,112,6,red)
     rect(0,474,512,38,'#15131a')
    else:
     rect(0,361,512,76,'#121017');rect(0,387,512,13,red)

@@ -34,8 +34,8 @@ brightness=np.round(255*np.minimum(1,x+.135*np.sin(np.pi*x)**1.65)).astype('uint
 def grade(im,f):
  if f<109:return smoke(im,f)
  if f<240 or 672<=f<=742 or 2000<=f<=2058:
-  soft=cv.bilateralFilter(im,7,74,2.6)
-  return cv.LUT(cv.addWeighted(soft,.94,im,.06,0),brightness)
+  soft=cv.bilateralFilter(im,5,24,1.3)
+  return cv.LUT(cv.addWeighted(soft,.24,im,.76,0),brightness)
  if 1355<=f<1442:return cv.LUT(im,tint)
  if f>=2346:return cv.GaussianBlur(im,(13,13),2.)
  return im
@@ -61,6 +61,7 @@ def encode(n,R):
   r=R[i];f=r['source_f'];k=r['new_beated_frame']
   assert i==f//2 and k==0
   assert (r['engine']=='CYCLES')==(109<=f<=239 or 672<=f<=742 or 2000<=f<=2058 or f>=2346),(n,i)
+  if r["engine"]=="CYCLES":assert r["spp"]>=6 and r["denoise"]
   assert not any(t.get('new_mesh_intersections',[]) for t in r['expanded_acting_physical_clearance'])
   raw=Path('frames',r['file']).read_bytes();assert sha(raw)==r['sha256'] and r['wh']==[1080,1920]
   im=cv.imdecode(np.frombuffer(raw,np.uint8),cv.IMREAD_COLOR);assert im.shape==(1920,1080,3)

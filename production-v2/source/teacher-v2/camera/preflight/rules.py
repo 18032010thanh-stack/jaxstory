@@ -5,6 +5,10 @@ def faults(r):
     def require(ok,code):
         if not ok:bad.append(code)
     require(r['k']==0 and r['f']==2*r['i'] and 0<=r['i']<1180,'CLOCK')
+    if r['engine']=='CYCLES':
+        require(r['spp']>=6 and r['denoise'],'NOISE')
+        require(not r['animated'],'SEED_FLICKER')
+    if r['n']==2:require(r['hardware']>=15,'MIC_DETAIL')
     require(r['res']==[1080,1920,100],'RESOLUTION')
     require(all(math.isfinite(x) for x in r['pos']) and math.dist(r['pos'],[0]*3)>.001
             and 1<=r['lens']<=250 and (r['n'] in (0,8,12) or r['delta']<3),'CAMERA')

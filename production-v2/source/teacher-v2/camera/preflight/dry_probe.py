@@ -25,6 +25,8 @@ def observe(s,n,f,i,k,base,ca,heads,hs,engine):
              pos=list(pos),delta=(pos-ca.translation).length,lens=cam.data.lens,
              exposure=s.view_settings.exposure,state=hs,engine=engine,
              res=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage])
+    if engine=='CYCLES':row.update(spp=s.cycles.samples,denoise=s.cycles.use_denoising,animated=s.cycles.use_animated_seed)
+    if n==2:row['hardware']=sum(o.name.startswith('Radio |') for o in s.objects)
     row['wardrobe']={}
     for role in ('Redhead','Davis','Principal'):
         ob=s.objects.get(role+' | Torso')

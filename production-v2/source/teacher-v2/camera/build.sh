@@ -17,7 +17,7 @@ render() {
   echo "Render native Blender job $job"
   blender -t 3 --disable-autoexec -b --python-exit-code 97 -P "$script" -- "$job" full "$@" >>build.log 2>&1
 }
-cp camera/family.py .
+cp camera/{family,vi_scene}.py .
 mkdir -p cloth; (cd cloth && python3 ../camera/fabric.py)
 export JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out"
 sed -i '/^from lens import compose/a from family import setup as dress_scene,perform,undo' render_v2.py
@@ -48,7 +48,7 @@ case "$1" in
  10) render exterior.py 15; render render_v2.py 16; render render_v2.py 17 ;;
  11) render render_v2.py 18; render render_v2.py 19; render render_v2.py 20; render exterior.py 21 ;;
  1) render render_v2.py 0 ;;
- 12) render render_v2.py 1 110; render exterior.py 1 $(seq 110 2 152) ;;
+ 12) render exterior.py 1 $(seq 110 2 152) ;;
  13) render exterior.py 1 $(seq 154 2 196) ;;
  14) render exterior.py 1 $(seq 198 2 238) ;;
  5) render render_v2.py 8 ;;
