@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-g04-fridge-reveal",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "e862197686ff2d1b1d4a66b94272e3699f9d2371",
+  "run_id": 53126640040,
+  "run_attempt": 1,
+  "job_id": 164513618978,
+  "native_sha256": "fb15250b96062fadb0826443bb2839e74f5b600aa70ea9e233b1e32965183132",
+  "snapshot_sha256": "b4789f1e43f877335aa84d9a4c3967e1905eb5f41644b75273cd442840241562",
+  "donor_snapshot_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c",
+  "independent_current_neutral_sha256": "9842c3756313de539c1550d6b704e90faf8ebcd3f13ce64cfc8b888602ac1454",
+  "contract_sha256": "e1761ace7ad821f2cc79f304524aa2914dcfe781276d4f0865898cb148226206",
+  "group_equivalence_sha256": "e5e7a4ea02e77ba802dd33d1b10762f6acaebbb770ae694a8b0ce4092b3115fc",
+  "owner_style_palette_sha256": "272b08a4692e1f7765a29c13ea1f0c565fdc383567c415d034a9b9fc27edf846",
+  "authorized_output_range": [
+    118,
+    148
+  ],
+  "authorized_purpose": "ep01_s01_r16_stock_group_motion_trial_only",
+  "preview_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_EP01_R16_STOCK_GROUP_MOTION_ONLY",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual current scoped physical and immutable prior real R16 native fixed, art, camera, diagnostics, visibility and all12 full source semantic reports independently checked exact except fresh IDs. Canonical all48 and independently fresh neutral match. Approves only this distinct current native source motion candidate, not visual/motion pass, stage, final or carry. Whole149 separate official per-group aggregate and actual seam/source review required.",
+  "evidence_commit": "af8448425fe471ee6fbe4764cae529352f5b6a56",
+  "evidence_files": {
+    "physical.json": "f162097c4fc56eadcb935703313b51a6983d8ae0c25307bb2d9dbfc0bb9797aa",
+    "physical-evidence.json": "205bea75d56e205c1841b57ef859fcf92a2f9d7bd20a6019d4eafe4b73bb831a"
+  }
+}

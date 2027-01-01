@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-g02-bath-toothbrush",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "e862197686ff2d1b1d4a66b94272e3699f9d2371",
+  "run_id": 53126640040,
+  "run_attempt": 1,
+  "job_id": 164513618744,
+  "native_sha256": "d7fafd58c3fdab76ab6a6786af0ce8de852b621cae62b84d03d603bd0323218c",
+  "snapshot_sha256": "5576433de50454591515c036f74555c17aa9c907898f5d2d2fa405c4440cbed0",
+  "donor_snapshot_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c",
+  "independent_current_neutral_sha256": "340f9a53956a65d55ef57b184bdee97e2926541c409c97cd2c706121874a6b6d",
+  "contract_sha256": "e1761ace7ad821f2cc79f304524aa2914dcfe781276d4f0865898cb148226206",
+  "group_equivalence_sha256": "969b8a76f443faac9718e4b35929ccc1e002452218d270e815f33db6f36b2e4c",
+  "owner_style_palette_sha256": "ceb02c6be23a154b466ff676775bb8b68ca7feefb857a86c408701721abd58b1",
+  "authorized_output_range": [
+    53,
+    83
+  ],
+  "authorized_purpose": "ep01_s01_r16_stock_group_motion_trial_only",
+  "preview_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_EP01_R16_STOCK_GROUP_MOTION_ONLY",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual current scoped physical and immutable prior real R16 native fixed, art, camera, diagnostics, visibility and all12 full source semantic reports independently checked exact except fresh IDs. Canonical all48 and independently fresh neutral match. Approves only this distinct current native source motion candidate, not visual/motion pass, stage, final or carry. Whole149 separate official per-group aggregate and actual seam/source review required.",
+  "evidence_commit": "af8448425fe471ee6fbe4764cae529352f5b6a56",
+  "evidence_files": {
+    "physical.json": "247c7c0c602bb08e4e1e6f649c0edd2f9462d9b609bfe0b73b7b37a991e4d9ec",
+    "physical-evidence.json": "797fe02a2f7397318d89673804a191c2dd650a002fb1eb3ec024d895b8409350"
+  }
+}
