@@ -1,0 +1,61 @@
+name: PARKING scene 01 actual V1.1 visual evidence
+on:
+  push:
+    branches: [work/jax-family-scene-20270101]
+    paths: ['.github/workflows/parking-s01-visual-witness.yml']
+permissions:
+  contents: read
+jobs:
+  witness:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '4'
+      LP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: jax-family-scene-runner
+      - name: Hydrate actual native dependencies and Blender 4.3.2
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 xvfb xauth zstd unzip fonts-dejavu-core
+          curl --fail --location --silent --show-error --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install --quiet Pillow numpy
+          bash jax-family-scene-runner/hydrate.sh "$RUNNER_TEMP/canonical" PARKING
+          cp jax-family-scene-runner/redhead_wardrobe.py "$RUNNER_TEMP/canonical/"
+      - name: Build current actual source-specific S01 (not experimental fixture)
+        run: |
+          set -euo pipefail
+          echo '76949721769d80980afbef90d989b8ce8a4d72bf1e9e77d5b07bd823c45ef34f  jax-family-scene-runner/PARKING/authoring-witness.py' | sha256sum -c
+          blender -b -t 4 --disable-autoexec --python-exit-code 1 --python jax-family-scene-runner/PARKING/authoring-witness.py -- --shared "$RUNNER_TEMP/canonical" --dad "$RUNNER_TEMP/canonical/Dad-Tank-V2.blend" --out "$RUNNER_TEMP/job/scene.blend"
+      - name: Render actual source-timed V1.1 visual witnesses at native 1080x1920
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b -t 4 --disable-autoexec "$RUNNER_TEMP/job/scene.blend" --python-exit-code 1 --python jax-family-scene-runner/render_witness.py -- "$RUNNER_TEMP/witness" 12 37 60 88 116 136
+      - name: Protect actual rendered witness evidence
+        if: always()
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          mkdir -p transport
+          if test -d witness; then
+            tar -czf scene.tar.gz witness job
+            openssl cms -encrypt -binary -aes-256-cbc -in scene.tar.gz -outform DER -out transport/PARKING-S01-V11-witness.cms "$GITHUB_WORKSPACE/jax-family-scene-runner/recipient.pem"
+            sha256sum transport/PARKING-S01-V11-witness.cms > transport/PARKING-S01-V11-witness.sha256
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: PARKING-S01-V11-actual-visual-witness-protected
+          path: ${{ runner.temp }}/transport/
+          retention-days: 5
+          if-no-files-found: error
+          compression-level: 0
