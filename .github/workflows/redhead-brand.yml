@@ -1,4 +1,4 @@
-name: RED HEAD · logo, family banner and animated intro
+name: RED HEAD · selfie logo and white solo banner
 on:
   push:
     branches: [work/redhead-channel-brand-jax-family]
@@ -9,10 +9,6 @@ permissions:
   contents: read
 jobs:
   render:
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [images, video]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -21,7 +17,6 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       D: production-preview/redhead-brand
-      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,38 +53,34 @@ jobs:
           done
           (cd "$out/fabric" && /usr/bin/python3 "$GITHUB_WORKSPACE/tooling/production-v2/source/teacher-v2/camera/fabric.py")
           xvfb-run -a blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 72 -P "$D/brand.py"
-          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 73 -P "$D/review.py" -- check "$PART"
+          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 73 -P "$D/review.py" -- check
           test "$(jq -r .state "$out/preflight.json")" = PREFLIGHT_PASS
       - name: Render and verify artifact
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/redhead-brand"
           mkdir -p delivery
-          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 74 -P "$D/review.py" -- render "$PART" > "$out/render.log" 2>&1 || { tail -50 "$out/render.log"; exit 1; }
-          if test "$PART" = images; then
-            /usr/bin/python3 - "$out" <<'PY'
+          xvfb-run -a blender -b "$out/branding.blend" --disable-autoexec -t 4 --python-exit-code 74 -P "$D/review.py" -- render > "$out/render.log" 2>&1 || { tail -50 "$out/render.log"; exit 1; }
+          /usr/bin/python3 - "$out" <<'PY'
           import sys
           from pathlib import Path
           from PIL import Image
-          for n,d in (('logo',(1000,1000)),('banner',(2560,1440))):
-              with Image.open(Path(sys.argv[1])/('RED-HEAD-'+n+'.png')) as im:
-                  assert im.size==d
-                  im.verify()
+          root=Path(sys.argv[1])
+          with Image.open(root/'RED-HEAD-logo.png') as im:
+              assert im.size==(1000,1000)
+              im.verify()
+          with Image.open(root/'RED-HEAD-banner.png') as im:
+              assert im.size==(2560,1440)
+              rgb=im.convert('RGB')
+              for point in [(0,0),(2559,0),(0,1439),(2559,1439)]:
+                  assert min(rgb.getpixel(point))>=249,(point,rgb.getpixel(point))
           PY
-            cp "$out"/RED-HEAD-{logo,banner}.png delivery/
-          else
-            count=$(find "$out/frames" -name '*.png' | wc -l)
-            test "$count" -eq 126 || { echo "Expected 126 frames, got $count"; tail -35 "$out/render.log"; exit 1; }
-            video=delivery/RED-HEAD-intro.mp4
-            ffmpeg -v error -nostdin -framerate 30 -i "$out/frames/%04d.png" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -an -movflags +faststart "$video"
-            ffprobe -v error -show_streams -of json "$video" | jq -e '.streams[0]|.width==1280 and .height==720 and .avg_frame_rate=="30/1" and .nb_frames=="126"'
-            ffmpeg -v error -nostdin -xerror -i "$video" -f null -
-          fi
+          cp "$out"/RED-HEAD-{logo,banner}.png delivery/
           cp "$out/preflight.json" "$D/README.md" delivery/
           (cd delivery && sha256sum RED-HEAD-* > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: RED-HEAD-${{ matrix.part }}
+          name: RED-HEAD-images
           path: delivery/
           if-no-files-found: error
           retention-days: 30
