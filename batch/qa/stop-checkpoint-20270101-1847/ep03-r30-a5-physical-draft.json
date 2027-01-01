@@ -1,0 +1,1843 @@
+{
+  "schema": 1,
+  "status": "A5_PHYSICAL_APPROVAL_PENDING_DISTINCT_FINAL_GATE",
+  "method": "actual_loaded_native_review",
+  "producer": null,
+  "qa": "a5-family-qa",
+  "root": null,
+  "native_sha256": "ec6d0fa0e52f3ba67f7ea8874762e89e15b8ddf63a12b42e52917423af75936c",
+  "snapshot_sha256": "ebf215feac8aa9890895dba2fbfcfac21ff4ba741e96a51e2739cc68170c576d",
+  "evidence": [
+    {
+      "path": "native.json",
+      "sha256": "ebf215feac8aa9890895dba2fbfcfac21ff4ba741e96a51e2739cc68170c576d"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "9b51b80d68d034023b97ba7528d4241161bf31efd1f39186e604d46898677778"
+    },
+    {
+      "path": "active-all-story-physics.json",
+      "sha256": "8e6ae6ce59ce474c22ed52b005d52dd04c7cb136b12ec658a254e5f544fc8a51"
+    },
+    {
+      "path": "physical-material-gate.json",
+      "sha256": "749b7e13c34c108e6538a000b036020bb01f1152b3b9cc0ca99b246b249b3542"
+    },
+    {
+      "path": "roll-support.json",
+      "sha256": "ad5a10c11720f147c4cad79e2cbacc03a47bf743bbcb5a888a664a76092c5849"
+    },
+    {
+      "path": "custody-semantic.json",
+      "sha256": "ee87187acd7bb126f5dcfa3ca39c3cb66bbc7427343906c124af639899047ca1"
+    },
+    {
+      "path": "wrap-semantic.json",
+      "sha256": "8383838d051339e6732b65950b037e3b1fa4efd1f310f11a192a00c22fb1fc9f"
+    },
+    {
+      "path": "live-face.json",
+      "sha256": "7545fc2298547f3b8c44b51b7a9723d3274bf4bbc490031cb14d0a6900b57e73"
+    },
+    {
+      "path": "official-pair-visibility.json",
+      "sha256": "2e9dc299790199059cb1e04a0c4efb42cb721000987e13a9a4b40d7340cdc807"
+    },
+    {
+      "path": "true-ground-support.json",
+      "sha256": "a84c5eb4ce3f85928b63d129a88b3607842900e62d6890fa18b5c8154c96fb65"
+    },
+    {
+      "path": "neutral-live-face.json",
+      "sha256": "27e159c7d1d0b478b8cb079964ea1907ad487309a751a18dfd9f4a4a12045f2c"
+    },
+    {
+      "path": "scope-visibility.json",
+      "sha256": "0a1cb96c99b07164dd5d4567d5bca9a4c839c1785e0b5417125b5c7d58131c5b"
+    },
+    {
+      "path": "actual-visual-rays.json",
+      "sha256": "6ba44a226ea22b0e7e3ab363500357df7d2df24cffef53e0b5a1031a76a16b9b"
+    },
+    {
+      "path": "cinematic-pre-advertise.json",
+      "sha256": "58eeec4ce8a27b65f98db8fc7c89785ae8bfe54da735153500aaa1a3e18d4003"
+    },
+    {
+      "path": "s01-source-cinematic-strict.json",
+      "sha256": "e02f417d4b2ceac250005844eb6b762a8e585b8e21b0fcd7aac9e90f1f6a4da3"
+    },
+    {
+      "path": "shade-light-loaded.json",
+      "sha256": "e1abb32cbe0a9189abff22151852d16a1aa8cdf957f20ca372d4856b927b5e8d"
+    },
+    {
+      "path": "shade-light-source.json",
+      "sha256": "8983c0084ef3245a92b6891faf12a53ba9ca192f914dc21ae7acfe3167f01761"
+    },
+    {
+      "path": "calendar-motion-loaded.json",
+      "sha256": "dfe0ff4f5eb0bb0f78fa5f60ff50c44c8a81b88d5f479dd173ae74a11195dc8d"
+    },
+    {
+      "path": "calendar-frozen-delta.json",
+      "sha256": "51489e11e3e358d304ee0697f1d1b4470d0d2f88ee852b64d0bfffc9868099ed"
+    },
+    {
+      "path": "complete-source-causal-supplement.json",
+      "sha256": "1ba0d2c5c737541a62cef27fd9dc6d59d2c1f920cbb8687de84fff53a01b0c1a"
+    },
+    {
+      "path": "accepted-r27-basis.json",
+      "sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78"
+    },
+    {
+      "path": "phone-native-resolution-proof.json",
+      "sha256": "d24e674dac85c22f4e6f03786a70d91dcffc851182409ac2d9ba4324646d9217"
+    },
+    {
+      "path": "preview-native-equivalence.json",
+      "sha256": "5a36488c42a6a71a081956bb19723647ea48f71d1376ec2ea0f6bec40ffb5b82"
+    },
+    {
+      "path": "r29-palette-author.json",
+      "sha256": "9239e26305062f08581f52a63caac79d338ea80b5a536411d07e6873df1f5344"
+    },
+    {
+      "path": "r29-palette-loaded.json",
+      "sha256": "79a3766b44777451d5e45219cac1555851db9427e03d3405620ded9b43657c53"
+    },
+    {
+      "path": "r29-control-phone-resolution-proof.json",
+      "sha256": "0ff5251f27de3232455c53a3c45f0e03a2de92339e6708e8f3bdd2941aa9c1f0"
+    },
+    {
+      "path": "r29-control-actual-visual-rays.json",
+      "sha256": "d5f0fc6b01a29ae912a087a4c35c569ef21f520c61fac29b5ade07b71259d2a2"
+    },
+    {
+      "path": "r30-optics-source-supersession.json",
+      "sha256": "bf168b4f946aa7ae0ceef21b41b7afedae632bb9aaf9d65a7f571df3044f7105"
+    },
+    {
+      "path": "r30-style-author.json",
+      "sha256": "17771b2ee69a90dadbe25d983f4b42810d0c8e421c5adcf962b05396f827ee9c"
+    },
+    {
+      "path": "r30-style-loaded.json",
+      "sha256": "8eac997f9cd721c86dd8283e75cffb35ff427378e4ebfb1d573989006cc7e6d1"
+    },
+    {
+      "path": "r30-style-loaded-phone.json",
+      "sha256": "5f9f9c415d64ccb874c7fdde333cba7081a3c53fa5108dd726922f2bf92405f3"
+    },
+    {
+      "path": "active-s01-entire.json",
+      "sha256": "7d4731cb9aa5a0e9ea56191d1cb87eab6316733dceb1d13b0695df1e24e311a2"
+    }
+  ],
+  "ranges": [
+    {
+      "range": [
+        0,
+        163
+      ],
+      "checks": {
+        "ground_support": {
+          "status": "PASS",
+          "basis": "Actual current all240 source action role support rows exactly prior real R29 other than byte native identity; true nearer sole .00880-.05547m and no source action support alerts. Offscreen calendar-only 30 known notices explicitly documented and excluded from visible ground gate, not silently waived or repaired. Same current exact geometry/prop support."
+        },
+        "prop_contact_collision": {
+          "status": "PASS",
+          "basis": "Current all181 exact official histories / 21392 frame-pair occurrences and 655730 triangle hits identical old real R29, all per-pair current active/hidden counts independently reconciled. 13 genuine actor→gift/leaf contacts,10 real prop support,86 same assembly,72 render-hidden only; current source custody/wrap/roll/leaf exact, no unintended actual body/architecture crossing."
+        },
+        "environment_collision": {
+          "status": "PASS",
+          "basis": "Actual current full164 physical gate zero unexpected, true calendar arm/solid wall candidates zero and real gift/roll/table support exact. Current same-run author/reopen geometry and all57 protected canonical/shared material graphs unchanged, only 36 declared art material graphs and localized source light data."
+        },
+        "frustum": {
+          "status": "PASS",
+          "basis": "Actual current strict unchanged source cinematic guard [3,2,1,4,2,2] versus minima [2,1,1,2,1,1], no near/contained camera flags. Exact current actual all164 fixed, active camera transforms/anchors/rays and optical nonlight 112 rows +52 source supplemental exact prior. Raw set_structure hash differs as art graph/order signature, not pixel or geometric equivalence claim."
+        },
+        "occlusion": {
+          "status": "PASS",
+          "basis": "Current exact real historical old optic all112 matches prior actual R29 provider and current differs ONLY calendar 134–163 exact six separately authorized source light energy fields (each old/new equals current author), all other actual role/face/prop support/visibility/readability rows exact, issues[] both; 52 full causal supplemental rows exact. Current actual face/Misc/roles/custody source semantics protected. Actual appearance still pending witness PNG."
+        },
+        "continuity": {
+          "status": "PASS",
+          "basis": "Current all164 fixed/actors/source camera and prop geometry/custody/physical diagnostics exact real prior, all54 current genuine independent neutral actor fields and prior exact. Current source calendar pulse/release actual 20 rows exact, genuine source nonlight 13 strict semantic proof, current 36 declared art graphs and same-run light cues plus 57 protected. Raw 505 art hashes vary due style changes and prior known mesh ordering; no cross-host raw art equality claim. Fresh stock1080 4 stills only, no motion stage or final."
+        }
+      },
+      "reviewed_intersections": [
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 27
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift gold ribbon top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 7
+        },
+        {
+          "actor": "Brother | Left Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 17
+        },
+        {
+          "actor": "Brother | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 2
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 41
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 11
+        },
+        {
+          "actor": "Brother | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 42
+        },
+        {
+          "actor": "Brother | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 10
+        },
+        {
+          "actor": "Brother | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 8
+        },
+        {
+          "actor": "Calendar strong paper base",
+          "art": "Calendar December header",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cobalt porch door leaf",
+          "art": "Front door handle",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cobalt porch door leaf",
+          "art": "Porch door lower inset",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cream patterned outer gift wrapping roll",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Cream patterned outer gift wrapping roll",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Family hook table gift colored carton 0",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 0",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family hook table gift gold top ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family hook table gift gold vertical ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 1",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift colored carton 2",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 0",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 0",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 1",
+          "art": "Family hook table gift gold top ribbon 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 1",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 2",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Family hook table gift gold vertical ribbon 2",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 42,
+          "hidden_count": 122
+        },
+        {
+          "actor": "Grandma | Left Arm",
+          "art": "Family hook table gift colored carton 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 13,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Grandma | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 117
+        },
+        {
+          "actor": "Grandma | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 62
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Cream patterned outer gift wrapping roll",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 21
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 3
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift colored carton 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 17,
+          "hidden_count": 108
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 59
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 39
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 100
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 19
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 5
+        },
+        {
+          "actor": "Grandma | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 8
+        },
+        {
+          "actor": "Grandma | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 82
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Cream patterned outer gift wrapping roll",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 30
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift colored carton 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 38
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift gold top ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 28
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family hook table gift gold vertical ribbon 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 4
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 82
+        },
+        {
+          "actor": "Grandma | Torso",
+          "art": "Gift wrapping roll hollow brown core",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 18
+        },
+        {
+          "actor": "Link.006",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Link.007",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Link.008",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen bark",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 0",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 1",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 2",
+          "art": "Mailbox frame evergreen star spoke 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 2",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen star spoke 3",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 0",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen glass bauble 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 1",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen glass bauble 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 3",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 2",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 3",
+          "art": "Mailbox frame evergreen tapered branch layer 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 3",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 4",
+          "art": "Mailbox frame evergreen tapered branch layer 5",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 5",
+          "art": "Mailbox frame evergreen star spoke 2",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mailbox frame evergreen tapered branch layer 5",
+          "art": "Mailbox frame evergreen star spoke 4",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mesh",
+          "art": "CC0 original mailbox cap split from production mesh",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Mom blue sunglasses solid lens",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom blue sunglasses solid lens.001",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom optical rims",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom optical rims.001",
+          "art": "Christmas family room joined structural support",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 16,
+          "hidden_count": 17
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Family hook table gift colored carton 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 17,
+          "hidden_count": 61
+        },
+        {
+          "actor": "Mom | Left Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 14
+        },
+        {
+          "actor": "Mom | Left Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift second gold ribbon",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Right Leg",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Family wrapping table top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift carton actual red box",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift gold ribbon top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Mom | Torso",
+          "art": "Narrator gift softened red lid",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 1
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Narrator gift gold ribbon front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift carton actual red box",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon bow wing -1",
+          "art": "Narrator gift knot",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon bow wing 1",
+          "art": "Narrator gift knot",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon front",
+          "art": "Family wrapping table top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current wrapping table / actual gift or roll support/attached ribbon, or same production mailbox mesh/cap adjoining component. Prior and current actual broad support history and roll tangent same, not arbitrary prop penetration.",
+          "classification": "distinct_prop_art",
+          "active_count": 120,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift gold ribbon top",
+          "art": "Narrator gift second gold ribbon",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Narrator gift softened red lid",
+          "art": "Narrator gift gold ribbon front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 129,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Left Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 25,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 19,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 46,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Calendar actual hinged day-count paper leaf",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source hand pulses own hinged thin calendar leaf 17–36, eleven true intended paper contacts, 7 peak near-palm <=.015 and 9 release frames gap≥.30, no source solid wall contact, other views leaf parked. Same current prior actual source motion.",
+          "classification": "actor_art",
+          "active_count": 11,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Narrator gift carton actual red box",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 42,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Redhead | Right Arm",
+          "art": "Narrator gift softened red lid",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 42,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift colored carton 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 104
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift gold top ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 76
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "Family hook table gift gold vertical ribbon 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 29
+        },
+        {
+          "actor": "Tree low gifts 0/bow crossing A",
+          "art": "Tree low gifts 0/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow knot",
+          "art": "Tree low gifts 0/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow knot",
+          "art": "Tree low gifts 0/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/bow loop 0",
+          "art": "Tree low gifts 0/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/vertical wrap B0",
+          "art": "Tree low gifts 0/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 0/vertical wrap B1",
+          "art": "Tree low gifts 0/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow crossing A",
+          "art": "Tree low gifts 1/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow knot",
+          "art": "Tree low gifts 1/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow knot",
+          "art": "Tree low gifts 1/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/bow loop 0",
+          "art": "Tree low gifts 1/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/vertical wrap B0",
+          "art": "Tree low gifts 1/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 1/vertical wrap B1",
+          "art": "Tree low gifts 1/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow crossing A",
+          "art": "Tree low gifts 2/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow knot",
+          "art": "Tree low gifts 2/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow knot",
+          "art": "Tree low gifts 2/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/bow loop 0",
+          "art": "Tree low gifts 2/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/vertical wrap B0",
+          "art": "Tree low gifts 2/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 2/vertical wrap B1",
+          "art": "Tree low gifts 2/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow crossing A",
+          "art": "Tree low gifts 3/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow knot",
+          "art": "Tree low gifts 3/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow knot",
+          "art": "Tree low gifts 3/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/bow loop 0",
+          "art": "Tree low gifts 3/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/vertical wrap B0",
+          "art": "Tree low gifts 3/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 3/vertical wrap B1",
+          "art": "Tree low gifts 3/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow crossing A",
+          "art": "Tree low gifts 4/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow knot",
+          "art": "Tree low gifts 4/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow knot",
+          "art": "Tree low gifts 4/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/bow loop 0",
+          "art": "Tree low gifts 4/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/vertical wrap B0",
+          "art": "Tree low gifts 4/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 4/vertical wrap B1",
+          "art": "Tree low gifts 4/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow crossing A",
+          "art": "Tree low gifts 5/bow crossing B",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow knot",
+          "art": "Tree low gifts 5/bow loop 0",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow knot",
+          "art": "Tree low gifts 5/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/bow loop 0",
+          "art": "Tree low gifts 5/bow loop 1",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/vertical wrap B0",
+          "art": "Tree low gifts 5/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "Tree low gifts 5/vertical wrap B1",
+          "art": "Tree low gifts 5/bow crossing A",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Actual named same physical authored prop constituent layers (gift box/ribbon/bow, decorative tree/spokes/branches, calendar base/header, door leaf/handle/inset, or roll/core). Every actual candidate series exactly equals prior reviewed source; not unrelated object overlap.",
+          "classification": "same_prop_assembly",
+          "active_count": 164,
+          "hidden_count": 0
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Left Leg",
+          "art": "World delivery neighbor A support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborA | Right Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Left Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Right Leg",
+          "art": "World delivery neighbor A support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborB | Right Leg",
+          "art": "World delivery neighbor A support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B broad raised portico",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 0",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Left Leg",
+          "art": "World delivery neighbor B support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Right Leg",
+          "art": "World delivery neighbor B support stair tread 1",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "neighborC | Right Leg",
+          "art": "World delivery neighbor B support stair tread 2",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 164
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 33,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 33,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Left Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "INTENTIONAL_CONTACT",
+          "basis": "Exact current source actor distal arm to own gift carton/lid/tie in family wrapping, stranger delivery, or Mom gift custody/reaction. Same current full native prior actual per-ordinal source custody, optics and contact history, no unrelated actor/body/architecture overlap.",
+          "classification": "actor_art",
+          "active_count": 33,
+          "hidden_count": 13
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 9
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 7
+        },
+        {
+          "actor": "stranger | Right Arm",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 26
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift satin tie front",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 6
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift satin tie on top",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 5
+        },
+        {
+          "actor": "stranger | Torso",
+          "art": "Blue exchange recipient gift wrapped carton",
+          "status": "FALSE_POSITIVE",
+          "basis": "Every actual intersection occurrence has at least one genuinely render-hidden object, confirmed per ordinal current actual visibility and identical prior. No visible penetration waived.",
+          "classification": "render_hidden_only",
+          "active_count": 0,
+          "hidden_count": 11
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "schema": 1,
+    "episode": "ep03-slippers",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "55a368f2aa3906e244ae0b77ba0c09b3bc61c48e",
+    "run_id": 53131460223,
+    "run_attempt": 1,
+    "job_id": 164528704797,
+    "native_sha256": "ec6d0fa0e52f3ba67f7ea8874762e89e15b8ddf63a12b42e52917423af75936c",
+    "snapshot_sha256": "ebf215feac8aa9890895dba2fbfcfac21ff4ba741e96a51e2739cc68170c576d",
+    "production_candidate_only": true,
+    "candidate_resolution": [
+      1080,
+      1920
+    ],
+    "production_candidate_kind": "ep03_s01_r30_source_style_1080_witness_only",
+    "accepted_r27_source_basis_sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78",
+    "actual_same_run_source_equivalence_sha256": "5a36488c42a6a71a081956bb19723647ea48f71d1376ec2ea0f6bec40ffb5b82",
+    "actual_complete_source_164_optics_supplement_sha256": "1ba0d2c5c737541a62cef27fd9dc6d59d2c1f920cbb8687de84fff53a01b0c1a",
+    "actual_calendar_motion_loaded_sha256": "dfe0ff4f5eb0bb0f78fa5f60ff50c44c8a81b88d5f479dd173ae74a11195dc8d",
+    "actual_calendar_original_frozen_delta_sha256": "51489e11e3e358d304ee0697f1d1b4470d0d2f88ee852b64d0bfffc9868099ed",
+    "actual_r30_source_style_author_sha256": "17771b2ee69a90dadbe25d983f4b42810d0c8e421c5adcf962b05396f827ee9c",
+    "actual_r30_source_style_loaded_sha256": "8eac997f9cd721c86dd8283e75cffb35ff427378e4ebfb1d573989006cc7e6d1",
+    "actual_r30_same_run_phone_style_loaded_sha256": "5f9f9c415d64ccb874c7fdde333cba7081a3c53fa5108dd726922f2bf92405f3",
+    "actual_old_r29_control_resolution_sha256": "0ff5251f27de3232455c53a3c45f0e03a2de92339e6708e8f3bdd2941aa9c1f0",
+    "actual_old_control_sha256": "e1abb32cbe0a9189abff22151852d16a1aa8cdf957f20ca372d4856b927b5e8d",
+    "actual_current_source_optic_supersession_sha256": "bf168b4f946aa7ae0ceef21b41b7afedae632bb9aaf9d65a7f571df3044f7105",
+    "actual_old_control_optic_sha256": "d5f0fc6b01a29ae912a087a4c35c569ef21f520c61fac29b5ade07b71259d2a2",
+    "source_style_still_witness_only": true,
+    "authorized_output_ordinals": [
+      0,
+      49,
+      90,
+      148
+    ]
+  },
+  "scope": "Fresh independent A5 R30 official current native numerical admission for four stock1080 sparse source-style witness ordinals [0,49,90,148]. Owner source-style override reopens prior color/style pass. No actual visual, whole-motion, stage, or final acceptance."
+}
