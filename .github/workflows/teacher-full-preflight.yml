@@ -1,0 +1,84 @@
+name: TEACHER 39 • preflight without rendering
+on:
+  workflow_call:
+  push:
+    branches: [studio/teacher39-family]
+    paths: ['production-v2/source/teacher-v2/camera/PREFLIGHT']
+permissions:
+  contents: read
+env:
+  CI_STAGE: production-v2/source/teacher-v2
+  TEACHER_CHECK_ONLY: '1'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  LP_NUM_THREADS: '3'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2
+      - name: Validate active sources, timeline, labels, dependencies and recovery
+        run: |
+          cd "$CI_STAGE"
+          python3 camera/preflight/check.py static
+          python3 -m pip install -q ruff==0.11.12
+          ruff check --select F821,F823 render_v2.py camera/{family,fabric,lens,master,encode,captions_v1,exterior}.py camera/preflight/
+  dry:
+    needs: code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: opening, sources: '0 1 2 3 4'}
+          - {group: hallway, sources: '5 6 7 8'}
+          - {group: office, sources: '9 10 11 12'}
+          - {group: grade, sources: '13 14 15 16 17'}
+          - {group: ending, sources: '18 19 20 21'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2
+      - run: bash "$CI_STAGE/camera/install.sh" blender
+      - name: Exercise the actual Blender scenes with the image sink removed
+        run: |
+          cd "$CI_STAGE"
+          bash camera/build.sh ${{ matrix.sources }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dry-${{ matrix.group }}
+          path: production-v2/source/teacher-v2/proof/*.jsonl
+          if-no-files-found: error
+          retention-days: 7
+  gate:
+    if: always()
+    needs: [code, dry]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dry-*
+          path: proof
+          merge-multiple: true
+      - name: Verify coverage, scene contracts and negative controls
+        run: |
+          python3 "$CI_STAGE/camera/preflight/check.py" summary
+          test "${{ needs.code.result }}-${{ needs.dry.result }}" = success-success
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflight-report
+          path: preflight.json
+          retention-days: 30

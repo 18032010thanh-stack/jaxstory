@@ -14,7 +14,10 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
   CI_STAGE: production-v2/source/teacher-v2
 jobs:
+  preflight:
+    uses: ./.github/workflows/teacher-full-preflight.yml
   plan:
+    needs: preflight
     runs-on: ubuntu-24.04
     outputs:
       ids: ${{ steps.plan.outputs.ids }}

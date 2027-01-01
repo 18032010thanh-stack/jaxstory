@@ -25,6 +25,19 @@ sed -i '/^  poses=acting/i\  dress_scene(s)' render_v2.py
 sed -i 's/render.threads=2/render.threads=4/' render_v2.py
 sed -i 's/ex=EXTRA.get(f,(0,.*$/ex=0/;s/idx=MAP\[f\]+k/idx=f\/\/2/;s/compose(s,camera,n,f,k,idx)/compose(s,camera,n,f,k,MAP[f])/; /  hs,heads=state_sha/i\  restore=perform(s,n,f)
  /  camera.matrix_world=ca0/i\  undo(restore)' render_v2.py
+if [[ "${TEACHER_CHECK_ONLY:-0}" == 1 ]]; then
+  python3 camera/caption_map.py . --check
+  python3 camera/preflight/instrument.py
+  # Run exactly once per native source script. Job 1 covers the complete yard.
+  for job in "$@"; do
+    case "$job" in
+      1|6|15|21) render exterior.py "$job" ;;
+      *) render render_v2.py "$job" ;;
+    esac
+  done
+  test -z "$(find frames -type f -print -quit)"
+  exit 0
+fi
 case "$1" in
  2) render render_v2.py 2 ;;
  3) render render_v2.py 3; render render_v2.py 4 ;;
