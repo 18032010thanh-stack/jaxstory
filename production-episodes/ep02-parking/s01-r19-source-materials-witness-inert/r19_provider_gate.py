@@ -97,6 +97,19 @@ def await_root(job,out,seconds):
  need(all(phy.get(k)==v for k,v in zip(('producer','qa','root'),ids)) and phy.get('status')=='PASS'
       and phy.get('native_sha256')==exp['native_sha256'] and phy.get('snapshot_sha256')==exp['snapshot_sha256'],
       'Exact independent physical review files did not match approval envelope')
+ # Explicit diagnostic before stock validation: exact physical/identity/asset
+ # manual proof refs must be immutable dependencies with actual matching bytes.
+ # No bypass or change to official style_guard; this identifies missing paths.
+ contract=read(job/'contract.json');assets=read(job/'assets.json')
+ refs=list(phy['evidence'])
+ for t in contract['targets'].values():
+  refs.extend(x['owner_approval'] for x in t.get('identity_overrides',{}).values())
+ for a in assets['assets'].values():
+  refs.extend(a[k] for k in ('license_evidence','owner_approval') if k in a)
+ missing=sorted({x['path'] for x in refs}-dependencies)
+ need(not missing,'Manual proof paths absent from immutable dependency set: '+repr(missing))
+ for x in refs:
+  p=job/x['path'];need(p.is_file() and not p.is_symlink() and sha(p)==x['sha256'],'Manual proof file bytes differ: '+x['path'])
  write(out/'actual-provider-readback.json',pr)
  (out/'root-approval.json').write_bytes(data)
  capacity={'schema':1,'fixture_test_only':False,'backend':'github_actions','free_authorized':True,'capacity_verified':True,

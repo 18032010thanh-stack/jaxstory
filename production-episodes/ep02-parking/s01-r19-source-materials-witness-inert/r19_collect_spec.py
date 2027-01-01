@@ -40,7 +40,7 @@ def main():
  numeric_name=m.with_suffix('.native.json').name
  stale=load(p/'locked-paths.json')
  subjects=sorted(set(stale))
- deps=['inventory.json','native.json','donor.json','contract.json','story.json','assets.json','physical.json','cinematic.json',
+ deps=['inventory.json','native.json','donor.json','donor-provenance.json','contract.json','story.json','assets.json','physical.json','cinematic.json',
    'build_parking.py','collector-runtime.json','parking.vi.srt','language-policy-approval.json','role-source-evidence.json','canonical-donor-evidence.json',
    'canonical-outfit-evidence.json','ASSET_PROVENANCE.md','camera-source-intents.json',numeric_name,'locked-paths.json','s01-targeted-physical.json','s01-face-preflight.json','r14-occupancy-full-sweep.json',*subjects]
  assert ns.part==1 and [a,z]==[0,146] and m.name=='Parking_R19_Stock1080_Witness.blend'
