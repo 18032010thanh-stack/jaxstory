@@ -76,6 +76,8 @@ def clothing_uv(mesh):
             pt=positions[mesh.loops[l].vertex_index]
             x,y,z=[(pt[i]-mn[i])/max(1e-7,mx[i]-mn[i]) for i in range(3)]
             u,v=(x if not positive else 1-x,z) if axis==1 else (y if not positive else 1-y,z) if axis==0 else (x,y)
+            if axis == 1 and not positive:
+                u = 1 - u  # Undo the official atlas front-panel premirror.
             uv.data[l].uv=((tile%3+.003+.994*u)/3,(1-tile//3+.003+.994*v)/2)
     mesh.uv_layers.active=uv
     uv.active_render=True
@@ -99,7 +101,7 @@ fit_head(solo,4.68)
 solo.rotation_euler.z=math.radians(16)
 joint('Redhead','Torso').rotation_euler=(math.radians(-2),math.radians(-5),0)
 joint('Redhead','Head').rotation_euler=(math.radians(-4),math.radians(13),math.radians(-15))
-joint('Redhead','Left Arm').rotation_euler=(math.radians(-50),math.radians(-76),math.radians(-14))
+joint('Redhead','Left Arm').rotation_euler=(math.radians(-29),math.radians(112),math.radians(6))
 joint('Redhead','Right Arm').rotation_euler=(math.radians(-21),math.radians(18),math.radians(-12))
 joint('Redhead','Left Leg').rotation_euler=(math.radians(-3),math.radians(-4),0)
 joint('Redhead','Right Leg').rotation_euler=(math.radians(4),math.radians(7),0)
@@ -154,7 +156,7 @@ def cam(name,eye,target,scale,far=90):
     o.rotation_euler=(V(target)-o.location).to_track_quat('-Z','Y').to_euler()
     return o
 
-banner=cam('YouTube banner',(0,-25,4.05),(0,0,4.05),17.4)
+banner=cam('YouTube banner',(0,-25,4.05),(0,0,4.05),16.1)
 logo=cam('Square avatar',(CX,-20,2.94),(CX,0,2.94),6.22)
 S.timeline_markers.clear()
 S.camera=banner
