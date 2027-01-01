@@ -38,7 +38,7 @@ def validate(actor,track,events=(),cuts=()):
         if travel>1.2 and sum(row[4] for row in t)<.05:
             raise ValueError(('FROZEN_LEGS',actor,t[0][3],t[-1][3]))
         if len(t)>=4 and travel>.58 and all(row[1]>.67 for row in t):
-            raise ValueError(('NO_STANCE',actor,t[0][3],t[-1][3]))
+            raise ValueError(('NO_STANCE',actor,t[0][3],t[-1][3],t[-5:]))
     for row in track:
         f,root,*feet=row
         assert len(feet)==2 and all(feet) and all(isfinite(x) for x in root)
@@ -136,11 +136,13 @@ def plan_steps(scene,seq,tag):
                 for side,joint in enumerate(joints):
                     if side==stance:
                         target=group[plant][2][side]
+                        facing=group[plant][3]
                         lift=0.
                     else:
                         target=group[a][2][side].lerp(group[z][2][side],t*t*(3-2*t))
                         lift=.145*16*t*t*(1-t)*(1-t)
-                    plans[group[i][0]].append((joint,target,lift))
+                        facing=group[a][3].slerp(group[z][3],t*t*(3-2*t))
+                    plans[group[i][0]].append((joint,target,lift,facing))
         for row in seq:
             f=row['source_native_f']
             if exempt(name,f,EXCEPTIONS):continue
@@ -149,8 +151,11 @@ def plan_steps(scene,seq,tag):
             if group and (f-group[-1][0]!=2 or dist(xy,group[-1][1])<=.012):
                 bake()
                 group=[]
-            group.append((f,xy,[j.matrix_world.translation.copy() for j in joints]))
+            group.append((f,xy,[j.matrix_world.translation.copy() for j in joints],root.matrix_world.to_quaternion()))
         bake()
+    if tag=='S05_H4b':
+        print('PLANT_PLAN',tag,len(plans),flush=True)
+        assert all(plans.get(f) for f in range(1216,1228,2)), 'Missing S05 support keys'
     return plans
 
 def pose_steps(entries):
@@ -159,7 +164,7 @@ def pose_steps(entries):
     from math import asin
     undo=[]
     down=Vector((0,0,-1))
-    for joint,target,lift in entries:
+    for joint,target,lift,facing in entries:
         mesh=next(o for o in joint.children_recursive if o.type=='MESH' and o.name.endswith((' | Left Leg',' | Right Leg')))
         undo.append((joint,joint.matrix_basis.copy()))
         hip=joint.matrix_world.translation.copy()
@@ -171,10 +176,26 @@ def pose_steps(entries):
         offset.z=0
         axis=down.cross(offset)
         swing=Matrix.Rotation(asin(min(.60,offset.length/reach)),4,axis) if axis.length>1e-6 else Matrix.Identity(4)
-        yaw=joint.parent.matrix_world.to_euler('XYZ').z
+        yaw=facing.to_euler('XYZ').z
         pose=swing @ Matrix.Rotation(yaw,4,'Z')
         # Same standing sole plane as the neutral court rig at z=3.044.
         hip.z=3.044-1.-reach+lift-min((pose @ v).z for v in points)
         pose.translation=hip
+        # Solve from the actual sole, including the mesh's local offset. Keep
+        # the planted foot facing fixed while the torso changes direction.
+        center=sum((v for v in points if v.z < -reach+.025),Vector((0,0,0)))
+        center/=sum(v.z < -reach+.025 for v in points)
+        residual=target-(pose @ center)
+        pose.translation+=Vector((residual.x,residual.y,0))
         joint.matrix_world=pose
+        # Read back after depsgraph evaluation. Animated parents may reapply
+        # authored keys. Resolve any remaining error on the rigid child.
+        import bpy
+        bpy.context.view_layer.update()
+        goal=pose @ local
+        if any(abs(x-y)>1e-5 for a,b in zip(goal,mesh.matrix_world) for x,y in zip(a,b)):
+            undo.append((mesh,mesh.matrix_basis.copy()))
+            mesh.matrix_world=goal
+            bpy.context.view_layer.update()
+        assert all(abs(x-y)<.001 for a,b in zip(goal,mesh.matrix_world) for x,y in zip(a,b)), ('PLANT_DRIFT',joint.name)
     return undo

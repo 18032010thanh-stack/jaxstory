@@ -18,14 +18,10 @@ jobs:
     uses: ./.github/workflows/duo-scenes.yml
     with:
       phase: render
-  finish:
-    needs: render
+  slipper:
+    needs: speech
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        ep: [slipper, pick-dad]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,32 +30,54 @@ jobs:
             production-v2/source/duo-de-ch
             production-v2/delivery/duo-de-ch/slipper
       - uses: actions/download-artifact@v4
-        if: matrix.ep == 'pick-dad'
         with:
-          pattern: picture-${{ matrix.ep }}-*
+          name: dub-slipper
+          path: voice
+      - name: Remux approved picture and verify original video bitstream
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y ffmpeg >/dev/null
+          python3 production-v2/source/duo-de-ch/remix.py slipper
+          cp voice/mix.json delivery/slipper/Mix.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-slipper-DE-CH
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-v2/source/duo-de-ch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: picture-pick-dad-*
           merge-multiple: true
           path: picture
       - uses: actions/download-artifact@v4
         with:
-          name: dub-${{ matrix.ep }}
+          name: dub-pick-dad
           path: voice
       - name: Join, mirror, subtitle and decode
         run: |
           sudo apt-get update -qq
           sudo apt-get install -qq -y ffmpeg fonts-dejavu-core python3-pil python3-numpy >/dev/null
-          ep="${{ matrix.ep }}"
-          script=finish
-          if test "$ep" = slipper; then script=remix; fi
-          /usr/bin/python3 production-v2/source/duo-de-ch/"$script.py" "$ep"
-          cp voice/mix.json "delivery/$ep/Mix.json"
+          /usr/bin/python3 production-v2/source/duo-de-ch/finish.py pick-dad
+          cp voice/mix.json delivery/pick-dad/Mix.json
       - uses: actions/upload-artifact@v4
         with:
-          name: final-${{ matrix.ep }}-DE-CH
+          name: final-pick-dad-DE-CH
           path: delivery/
           if-no-files-found: error
           retention-days: 30
   publish:
-    needs: finish
+    needs: [finish, slipper]
     permissions:
       contents: write
       actions: read
