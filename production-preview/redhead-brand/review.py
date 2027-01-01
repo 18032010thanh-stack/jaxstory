@@ -41,15 +41,25 @@ if mode=='check':
     assert len([o for o in S.objects if o.get('brand_role')])==2
     assert tuple(S.world.color)==(1.,1.,1.)
     set_camera('YouTube banner',2560,1440)
+    hero=b.data.objects['Redhead']
+    points=[world_to_camera_view(S,S.camera,ob.matrix_world @ Vector(co))
+            for ob in hero.children_recursive if ob.type=='MESH' and not ob.hide_render
+            for co in ob.bound_box]
+    margin_x=(1-1543/2560)/2
+    margin_y=(1-422/1440)/2
+    assert all(margin_x<pt.x<1-margin_x and margin_y<pt.y<1-margin_y
+               and pt.z>0 for pt in points),[(p.x,p.y) for p in points]
+    for role in ('Redhead','LogoRedhead'):
+        for side in ('Left','Right'):
+            assert b.data.objects[role+' | '+side+' Arm']['skin_cap_polygon_count']>0
     head=project(b.data.objects['Redhead | Head'])
-    assert .21<head.x<.79 and .353<head.y<.647 and head.z>0,list(head)
     assert project(b.data.objects['LogoRedhead | Head']).x>1.2
     set_camera('Square avatar',1000,1000)
     avatar=project(b.data.objects['LogoRedhead | Head'])
     assert .26<avatar.x<.74 and .35<avatar.y<.83 and avatar.z>0,list(avatar)
     receipt.write_text(json.dumps({'state':'PREFLIGHT_PASS','native_sha256':sha,
        'logo_face':'Misc 0084','banner_face':'Misc 0095','banner_head':list(head),
-       'banner_safe_area':[1546,423],'banner_background':'white'},indent=2)+'\n')
+       'banner_safe_area':[1543,422],'banner_background':'white'},indent=2)+'\n')
     print('BRANDING_PREFLIGHT_PASS')
 else:
     assert mode=='render'

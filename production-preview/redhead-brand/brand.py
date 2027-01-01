@@ -90,6 +90,21 @@ def redhead(role,x,y,z,scale,show_legs=True):
         clothing_uv(piece.data)
         m=st.tex(str(OUT/'fabric'/f'11-{key}.png'))
         piece.active_material=m
+        if part.endswith('Arm'):
+            # The rigid R6 sleeve and hand are one mesh. Keep the sleeve;
+            # shade the exposed end cap from the same skin material as the head.
+            skin=b.data.objects[role+' | Head'].active_material
+            piece.data.materials.append(skin)
+            skin_slot=len(piece.data.materials)-1
+            bottom=min(v.co.z for v in piece.data.vertices)
+            top=max(v.co.z for v in piece.data.vertices)
+            count=0
+            for polygon in piece.data.polygons:
+                if polygon.normal.z<-.45 and polygon.center.z<bottom+.14*(top-bottom):
+                    polygon.material_index=skin_slot
+                    count+=1
+            assert count>0,(role,part)
+            piece['skin_cap_polygon_count']=count
         if not show_legs and key in ('L','R'):
             piece.hide_render=True
     assert b.data.objects[role+' hair'].parent
@@ -108,13 +123,6 @@ joint('Redhead','Right Leg').rotation_euler=(math.radians(4),math.radians(7),0)
 
 # Separate square set. The body mesh ends at the waist, and both arms are in pose.
 CX=45.0
-cube('Logo background',(CX,5,3.0),(15,.3,15),'171c32',bevel=.001)
-circle('Logo outer badge rim',(CX,4.72,2.98),2.97,'e7aa88')
-circle('Logo badge',(CX,4.52,2.98),2.86,'6d283f')
-circle('Logo inner field',(CX,4.30,3.07),2.65,'a1374c')
-circle('Warm offset logo halo',(CX+.34,4.17,3.45),2.18,'b94754')
-for x,z,q in [(-2.01,4.28,.20),(1.99,4.5,.24),(2.26,3.75,.15),(-2.27,2.77,.13),(1.82,1.66,.12)]:
-    mark('Logo sparkle',CX+x,3.96,z,q,'f4c9ad')
 selfie=redhead('LogoRedhead',CX,0,1.83,1.0,show_legs=False)
 fit_head(selfie,3.56)
 selfie.rotation_euler.z=math.radians(-9)
@@ -156,7 +164,17 @@ def cam(name,eye,target,scale,far=90):
     o.rotation_euler=(V(target)-o.location).to_track_quat('-Z','Y').to_euler()
     return o
 
-banner=cam('YouTube banner',(0,-25,4.05),(0,0,4.05),16.1)
+# YouTube quotes 1235 x 338 at 2048 x 1152. At our recommended
+# 2560 x 1440 canvas, round down to 1543 x 422 and leave extra padding.
+b.context.view_layer.update()
+points=[ob.matrix_world @ V(co) for ob in solo.children_recursive
+        if ob.type=='MESH' and not ob.hide_render for co in ob.bound_box]
+assert points
+xlo,xhi=min(p.x for p in points),max(p.x for p in points)
+zlo,zhi=min(p.z for p in points),max(p.z for p in points)
+cx,cz=(xlo+xhi)/2,(zlo+zhi)/2
+maximum=max((xhi-xlo)*2560/1543,(zhi-zlo)*2560/422)
+banner=cam('YouTube banner',(cx,-35,cz),(cx,0,cz),maximum/.86)
 logo=cam('Square avatar',(CX,-20,2.94),(CX,0,2.94),6.22)
 S.timeline_markers.clear()
 S.camera=banner

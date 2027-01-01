@@ -64,16 +64,22 @@ jobs:
           /usr/bin/python3 - "$out" <<'PY'
           import sys
           from pathlib import Path
-          from PIL import Image
+          from PIL import Image, ImageChops
           root=Path(sys.argv[1])
           with Image.open(root/'RED-HEAD-logo.png') as im:
               assert im.size==(1000,1000)
-              im.verify()
+              logo=im.convert('RGB')
+              assert all(min(logo.getpixel(pt))>=249 for pt in [(0,0),(999,0),(0,999),(999,999)])
           with Image.open(root/'RED-HEAD-banner.png') as im:
               assert im.size==(2560,1440)
               rgb=im.convert('RGB')
               for point in [(0,0),(2559,0),(0,1439),(2559,1439)]:
                   assert min(rgb.getpixel(point))>=249,(point,rgb.getpixel(point))
+              mask=ImageChops.difference(rgb,Image.new('RGB',rgb.size,(255,255,255))).convert('L')
+              left,top,right,bottom=mask.point(lambda n: 255 if n>28 else 0).getbbox()
+              assert 509<left<right<2051 and 509<top<bottom<931,(left,top,right,bottom)
+              assert (root/'RED-HEAD-banner.png').stat().st_size<=6_000_000
+              print('Verified banner content is inside the all-device safe area:',(left,top,right,bottom))
           PY
           cp "$out"/RED-HEAD-{logo,banner}.png delivery/
           cp "$out/preflight.json" "$D/README.md" delivery/
