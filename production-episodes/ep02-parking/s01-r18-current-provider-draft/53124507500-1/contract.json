@@ -1,0 +1,330 @@
+{
+  "beats": [
+    {
+      "event": "Baby owns toy; Redhead and Dad escort on actual ground.",
+      "intent": "Baby believes she drives the whole family to market; feet and tiny car establish disproportion.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby"
+      ],
+      "source_ordinals": [
+        0,
+        293
+      ]
+    },
+    {
+      "event": "Blue sedan vacates original bay; baby has not yet entered.",
+      "intent": "Establish exact bay, neat blinker, patient wait and physical cart rack before conflict.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        294,
+        517
+      ]
+    },
+    {
+      "event": "Giant white pickup deliberately takes original bay.",
+      "intent": "Pickup looks the size of a house compared to the toy, not merely close to camera.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        518,
+        711
+      ]
+    },
+    {
+      "event": "Adult and toddler are separate fixed identities. Narrator points at action only.",
+      "intent": "Karen claims babies can't park; defiant baby coos, Redhead relays the absurd rule and contrast.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        712,
+        1059
+      ]
+    },
+    {
+      "event": "Evidence must show horn contacts and follow cause. No injury.",
+      "intent": "Huge truck rev threatens; quiet honk is real; adult laughter converts into giant horn because she leans.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        1060,
+        1573
+      ]
+    },
+    {
+      "event": "Baby clear of truck and flying carts; wait for positive contact to launch.",
+      "intent": "Baby notices a nest of carts and moves elsewhere before the reveal; nose engages rack at 31.30 s.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        1574,
+        1879
+      ]
+    },
+    {
+      "event": "First physical cart in legal 3D starts from original rack. Same lot bays and positions persist.",
+      "intent": "Impossible but coherent linked cart wave lands on giant pickup, which then rolls out as a consequence.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        1880,
+        2277
+      ]
+    },
+    {
+      "event": "Baby real center re-parks; no clear path cross through narrator.",
+      "intent": "Final bay is obviously the same original bay, small honk victory, translate who's laughing now; reaction from defeated driver.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        2278,
+        2595
+      ]
+    },
+    {
+      "event": "Front readable 3D license is attached to wrist, not vehicle. Retain clock with reaction hold rather than copy source's final meme/stock cut.",
+      "intent": "Child holds a tiny legitimate-looking license then cheeky ending.",
+      "prop_ids": [
+        "toy car"
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "baby",
+        "driver"
+      ],
+      "source_ordinals": [
+        2596,
+        2770
+      ]
+    }
+  ],
+  "dialogue_script": {
+    "path": "parking.vi.srt",
+    "sha256": "b07f780c6ae85ff8d13e7189f327e7a4fb21dfd819bd9415f4f6f24bf613274f"
+  },
+  "donor_snapshot_sha256": "162c386029e898122746f0aa79d00b959c22725acf23fa28972818d9b5408f8e",
+  "duration_policy": "source_clock_unchanged",
+  "language_policy": {
+    "batch_id": "jax-family-batch-20261231",
+    "episode_id": "ep02-parking",
+    "mode": "owner_vi_batch_20261231",
+    "owner_approval": {
+      "path": "language-policy-approval.json",
+      "sha256": "b7789c5b5dc2168f78cd1a99dec63ea7d011d256c88b91dba7ea8e373f1163d3"
+    },
+    "script": "vi",
+    "subtitle": "vi",
+    "voice": "vi",
+    "why": "Explicit latest owner request for Vietnamese dialogue and Vietnamese captions, default temporarily overridden for these four exact files."
+  },
+  "mapping": {
+    "baby": {
+      "actor": "BabySister",
+      "change_intent": "retain_role",
+      "why": "Preserve original distinct character and its story/prop custody."
+    },
+    "dad": {
+      "actor": "DadTank",
+      "change_intent": "retain_role",
+      "why": "Preserve original distinct character and its story/prop custody."
+    },
+    "driver": {
+      "actor": "KarenDriver",
+      "change_intent": "retain_role",
+      "why": "Preserve original distinct character and its story/prop custody."
+    },
+    "older": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "Explicit owner-approved recast of the identified older narrator role only. Does not change the actual baby protagonist of the gag."
+    }
+  },
+  "project": {
+    "branch": "jax-family",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "87be48c82e097725046a02915f05426fd23eb25f3ee832155d0da7610f96ad67"
+    },
+    "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "id": "jax_family",
+    "lifecycle": "new"
+  },
+  "role_anchors": [
+    {
+      "expected_world_xyz": [
+        -15.71,
+        12.96,
+        2.65
+      ],
+      "output_ordinal": 0,
+      "part_id": "root",
+      "role": "older",
+      "scene": "s01",
+      "tolerance": 0.1,
+      "why": "Original canonical Redhead physically escorts on separate asphalt lane rather than pushing Baby car; planned startup at (-15.71,12.96,2.65), independently compare exact mouth/step/role on phone."
+    }
+  ],
+  "schema": 1,
+  "script_language_review": "Producer reviewed actual Vietnamese dialogue meaning versus time-coded visible supplied English lines. Bilingual voice/audio listening and stem purity unverified.",
+  "source_clock_sha256": "6fa70c6b977491fa5920d690f41c8997ffd3eb7c2b640ca9d46df9d5f4459398",
+  "source_roles": {
+    "baby": {
+      "family_role": "other",
+      "location": "remains in distinct physical bubble coupe through the action",
+      "role": "baby sister / tiny driver",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3"
+      },
+      "source_actor_id": "SRC_PARKING_BABY_SISTER",
+      "story_lead": false,
+      "whole_source_role_rationale": "Tiny cool-pale sitter with almost white hair uses the same pink bubble toy, makes the blinker/honk and rack actions, ends holding license herself. She is not a black-haired brother or the adult truck driver."
+    },
+    "dad": {
+      "family_role": "muscular_dad",
+      "location": "walks as escort/witness with older son",
+      "role": "muscular family father",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3"
+      },
+      "source_actor_id": "SRC_PARKING_MUSCULAR_DAD",
+      "story_lead": false,
+      "whole_source_role_rationale": "Original adult stereotypically muscular father in the family group, visual witness; no identity conflation with the independent driver."
+    },
+    "driver": {
+      "family_role": "other",
+      "location": "in lifted white truck driver seat",
+      "role": "adult blonde Karen driver, not an escort",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3"
+      },
+      "source_actor_id": "SRC_PARKING_KAREN_DRIVER",
+      "story_lead": false,
+      "whole_source_role_rationale": "Blue-clad blonde adult with white pickup changes the toddler parking action. Independent role from family, not the toddler or a Mother character."
+    },
+    "older": {
+      "family_role": "older_black_hair_son",
+      "location": "walks alongside tiny pink toy car",
+      "role": "older black-haired family narrator",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3"
+      },
+      "source_actor_id": "SRC_PARKING_OLDER_BLACK_HAIR_SON",
+      "story_lead": true,
+      "whole_source_role_rationale": "Older black hairstyle accompanies blue-skinned much shorter baby and muscular chestnut adult. He frames the family action and translates the child twice; the baby remains separate, with distinct physical initiative. No younger black-haired brother in these frames or throughout the source."
+    }
+  },
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "story_sha256": "1936d5074ca8ea747fb46ef14033bee9d6f6053fbb9daec09a7bb4a134ea1413",
+  "style": "stylized_3d_roblox_cartoon",
+  "targets": {
+    "BabySister": {
+      "canonical_actor_id": "BabySister",
+      "donor_id": "BabySister",
+      "donor_source_actor_id": "SRC_PARKING_BABY_SISTER",
+      "family_role": "other",
+      "identity_overrides": {},
+      "outfit_intent": "Keep exact canonical project R6 with source-specific icy Rosa hair shape, tiny size, pale cool skin and dark toddler outfit.",
+      "story_assignment": "independent tiny driver and actual cause/payoff owner",
+      "wardrobe": "preserve"
+    },
+    "DadTank": {
+      "canonical_actor_id": "DadTank",
+      "donor_id": "DadTank",
+      "donor_source_actor_id": "SRC_PARKING_MUSCULAR_DAD",
+      "family_role": "muscular_dad",
+      "identity_overrides": {},
+      "outfit_intent": "Keep original approved Slipper-E auburn textured Pal and russet native torso, blue-black pants, actual separate sculpt and 9-bone R6 hierarchy.",
+      "story_assignment": "escorting muscular father",
+      "wardrobe": "preserve"
+    },
+    "KarenDriver": {
+      "canonical_actor_id": "KarenDriver",
+      "donor_id": "KarenDriver",
+      "donor_source_actor_id": "SRC_PARKING_KAREN_DRIVER",
+      "family_role": "other",
+      "identity_overrides": {},
+      "outfit_intent": "Keep exact canonical project R6 with original Mom silhouette donor around unmistakably adult blonde bob/blue outfit; cast as Driver role only.",
+      "story_assignment": "independent adult driver interrupting the gag",
+      "wardrobe": "preserve"
+    },
+    "Redhead": {
+      "canonical_actor_id": "Redhead",
+      "donor_id": "Redhead",
+      "donor_source_actor_id": null,
+      "family_role": "redhead_older_main",
+      "identity_overrides": {},
+      "outfit_elements": {
+        "inner": "black_shirt",
+        "necklace": "star",
+        "outer": "red_black_streetwear_jacket",
+        "pants": "jeans"
+      },
+      "outfit_intent": "Keep exact previously approved canonical red-black jacket, black inner shirt, star, jeans and native red hairstyle/rig/skin.",
+      "outfit_witness": {
+        "path": "canonical-outfit-evidence.json",
+        "sha256": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a"
+      },
+      "story_assignment": "lead",
+      "wardrobe": "preserve"
+    }
+  }
+}

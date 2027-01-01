@@ -1,0 +1,193 @@
+{
+  "scene": "s01",
+  "schema": 1,
+  "segments": [
+    {
+      "camera_intent": "Keep exact approved geometry/camera of source hook frame and ground route; child in recognizable private pink toy, older brother and Dad escort rather than pushing. Recheck face, sky and pink under new grade.",
+      "continuous_path_limits": {
+        "basis": "Fresh exact current actual provider evaluated contiguous source keys (no transition interpolation) 0.0361458m max and 0.1011503° max; bounded current source motivated geometry, independent QA required.",
+        "max_step_world": 0.054652,
+        "max_turn_degrees": 0.256438
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Near road and whole vehicle, child center, asymmetrically supporting adults, background store edge.",
+      "depth_reason": "Near road and whole vehicle, child center, asymmetrically supporting adults, background store edge.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        0,
+        24
+      ],
+      "reason": "scene_start",
+      "reason_detail": "Keep exact approved geometry/camera of source hook frame and ground route; child in recognizable private pink toy, older brother and Dad escort rather than pushing. Recheck face, sky and pink under new grade.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        0,
+        48
+      ],
+      "transition": "start",
+      "view_reuse_reason": ""
+    },
+    {
+      "camera_intent": "18mm motivated side tracking; camera moved off taller narrator foreground. Whole actual pink exterior with child first-hit face and own rim, staged escorts remain natural and beside rather than pushing.",
+      "continuous_path_limits": {
+        "basis": "Fresh exact current actual provider evaluated contiguous source keys (no transition interpolation) 0.0578267m max and 0.0687106° max; bounded current source motivated geometry, independent QA required.",
+        "max_step_world": 0.067344,
+        "max_turn_degrees": 0.114017
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Side vehicle wheels and steering silhouette, actual walkers and pavement, authored storefront depth.",
+      "depth_reason": "Side vehicle wheels and steering silhouette, actual walkers and pavement, authored storefront depth.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        25,
+        50
+      ],
+      "reason": "action_follow",
+      "reason_detail": "18mm motivated side tracking; camera moved off taller narrator foreground. Whole actual pink exterior with child first-hit face and own rim, staged escorts remain natural and beside rather than pushing.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        50,
+        100
+      ],
+      "transition": "cut",
+      "view_reuse_reason": ""
+    },
+    {
+      "camera_intent": "19mm wider side transition reorients toward actual lot, retains recognizable pink rolling car and readable baby with different visible depths; actual family follows same established trajectory.",
+      "continuous_path_limits": {
+        "basis": "Fresh exact current actual provider evaluated contiguous source keys (no transition interpolation) 0.0588179m max and 0.1275456° max; bounded current source motivated geometry, independent QA required.",
+        "max_step_world": 0.068464,
+        "max_turn_degrees": 0.181677
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Actual occupied marked lanes against side-follow family and coherent set, maintaining same route.",
+      "depth_reason": "Actual occupied marked lanes against side-follow family and coherent set, maintaining same route.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        51,
+        69
+      ],
+      "reason": "spatial_reorientation",
+      "reason_detail": "19mm wider side transition reorients toward actual lot, retains recognizable pink rolling car and readable baby with different visible depths; actual family follows same established trajectory.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        102,
+        138
+      ],
+      "transition": "cut",
+      "view_reuse_reason": ""
+    },
+    {
+      "camera_intent": "Keep exact prior actual A/D camera; high spatial reveal occupies or marks unavailable slots alongside causal blue bay; crosswalk unobstructed, bright colorful cartoony storefront. Small driver face may be intentionally canopy occluded in this specific reveal only.",
+      "continuous_path_limits": {
+        "basis": "Fresh exact current actual provider evaluated contiguous source keys (no transition interpolation) 0.0507620m max and 0.0121135° max; bounded current source motivated geometry, independent QA required.",
+        "max_step_world": 0.071899,
+        "max_turn_degrees": 0.145142
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Real market entrance and queue, moving family and one intended causal/blue parking bay, crosswalk clear.",
+      "depth_reason": "Real market entrance and queue, moving family and one intended causal/blue parking bay, crosswalk clear.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        70,
+        107
+      ],
+      "reason": "reveal",
+      "reason_detail": "Keep exact prior actual A/D camera; high spatial reveal occupies or marks unavailable slots alongside causal blue bay; crosswalk unobstructed, bright colorful cartoony storefront. Small driver face may be intentionally canopy occluded in this specific reveal only.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        140,
+        214
+      ],
+      "transition": "cut",
+      "view_reuse_reason": ""
+    },
+    {
+      "camera_intent": "Higher actual toy-relative 24mm E source close camera shifted ahead of escort and laterally recentered; true original child face eye and mouth, actual hand-to-steering rim under real canopy, complete recognizable pink exterior, two wheels and natural surrounding store. Authentic linked head-only localized fill. Other five actual R17 source color witnesses unchanged; fresh actual phone n115 brightness/readability review indispensable.",
+      "continuous_path_limits": {
+        "basis": "Current actual fresh R18 E native full16 true contiguous camera keys: 0.0511833m max / 0.0732512° max; source-specific continuity, not a forced cut or static frame.",
+        "max_step_world": 0.059837,
+        "max_turn_degrees": 0.119239
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Real true canopy opening, full pink car body and two wheels, actual face and steering hand in midground, existing lot/store and grounded escorts as context.",
+      "depth_reason": "Real true canopy opening, full pink car body and two wheels, actual face and steering hand in midground, existing lot/store and grounded escorts as context.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        108,
+        123
+      ],
+      "reason": "action_follow",
+      "reason_detail": "Higher actual toy-relative 24mm E source close camera shifted ahead of escort and laterally recentered; true original child face eye and mouth, actual hand-to-steering rim under real canopy, complete recognizable pink exterior, two wheels and natural surrounding store. Authentic linked head-only localized fill. Other five actual R17 source color witnesses unchanged; fresh actual phone n115 brightness/readability review indispensable.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        216,
+        246
+      ],
+      "transition": "cut",
+      "view_reuse_reason": ""
+    },
+    {
+      "camera_intent": "16mm source-motivated return to side escort payoff; current camera reveals actual moving toy exterior, tiny driver and grounded family feet separately in same world. No new movement or previous foreground block.",
+      "continuous_path_limits": {
+        "basis": "Fresh exact current actual provider evaluated contiguous source keys (no transition interpolation) 0.0721041m max and 0.1000353° max; bounded current source motivated geometry, independent QA required.",
+        "max_step_world": 0.083478,
+        "max_turn_degrees": 0.150041
+      },
+      "depth_context": "exterior",
+      "depth_layers": "Actual pavement, child rolling independently and taller gait at distinct depths in the same store world.",
+      "depth_reason": "Actual pavement, child rolling independently and taller gait at distinct depths in the same store world.",
+      "location_id": "parking-storefront-contiguous",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
+      "range": [
+        124,
+        146
+      ],
+      "reason": "source_motivated_cut",
+      "reason_detail": "16mm source-motivated return to side escort payoff; current camera reveals actual moving toy exterior, tiny driver and grounded family feet separately in same world. No new movement or previous foreground block.",
+      "set_reuse_reason": "One coherent original parking storefront containing the same walking drive, no T1 or ready town map.",
+      "source_evidence": {
+        "path": "camera-source-intents.json",
+        "sha256": "856674176e1e1605e1dc1b41fef6aae80685a6070d1430a0fd4849cff1a7fc1a"
+      },
+      "source_ordinals": [
+        248,
+        292
+      ],
+      "transition": "cut",
+      "view_reuse_reason": "Side composition returns after the child’s close-up to show continuing actual family walk, deliberate continuity rather than duplicated portrait."
+    }
+  ],
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555"
+}
