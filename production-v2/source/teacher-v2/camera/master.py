@@ -11,13 +11,15 @@ kind=sys.argv[1]
 out=Path('delivery');out.mkdir(exist_ok=True)
 base=Path('scenes')
 ref=Path('teacher-comparison/TEACHER-Goc-V1-V2.mp4')
-# Trial frame 390 is the 71st frame of S08, not the 390th frame of the episode.
-trial={0:0,90:90,390:1020}
-bounds=[0,120,250,394,496,695,765,949,1083,1242,1319,1480]
+# Trial frame 390 is the 52nd frame of S08, not the 390th frame of the episode.
+trial={0:0,90:90,390:810}
+bounds=[0,120,200,289,391,552,622,759,841,1000,1077,1180]
 extra={398:50,574:55,1102:38,1516:47,1620:52,2344:58}
-clock=[(f,k) for f in range(0,2359,2) for k in range(extra.get(f,0)+1)]
+clock=[(f,0) for f in range(0,2359,2)]
+old=[i+sum(d for k,d in extra.items() if k<f) for i,(f,_) in enumerate(clock)]
 # Levels index actual camera cuts. No per-frame auto gain.
 def exposure(i):
+ i=old[i]
  for stop,amount in [(31,15),(55,14),(120,28),(250,11),(306,10),(353,16),(394,24),(441,18),(477,27),(496,17),(589,15),(695,0),(765,15),(821,13),(949,10),(970,16),(995,17),(1063,30),(1083,22),(1242,15),(1272,26),(1293,17),(1319,10),(1347,14),(1385,11),(1473,13),(1480,0)]:
   if i<stop:return amount
  raise ValueError(i)
@@ -39,10 +41,10 @@ def verify_receipts():
    proof.extend(json.loads((base/f'{task:02}.json').read_text()))
    art.extend(map(json.loads,(base/f'look-{task}.jsonl').read_text().splitlines()))
   changed={obj for report in art for obj,mat in report['changed']}
-  assert not any(o.startswith('Lead ') or ' | Head' in o or o.startswith('Wearable ') for o in changed)
+  assert not any(' | Head' in o for o in changed)
   if n in (1,2,3,4,5,7,8,9,10,11):assert 'Davis | Torso' in changed,(n,changed)
   if n in (1,2,5,8):assert any(o.startswith('Mic pack rectangular') for o in changed),(n,changed)
-  if n==1:assert any(o.startswith('Book hard cover') for o in changed),changed
+  if n==1:assert 'Redhead | Torso' in changed,changed
   r={x['output']:x for x in rows}
   expected=list(range(bounds[n-1],bounds[n]))
   assert sorted(r)==expected and len(r)==len(rows),n
@@ -54,7 +56,7 @@ def verify_receipts():
    assert not any(t.get('new_mesh_intersections') for t in h['expanded_acting_physical_clearance'])
    assert abs(h['pts']-i/30)<1e-6
    if f in (36,38,1190,1192):
-    assert int(h['misc_images']['Lead | Head'].split('Misc ')[-1].split('.')[0])=={36:32,38:133,1190:16,1192:19}[f]
+    assert int(h['misc_images']['Redhead | Head'].split('Misc ')[-1].split('.')[0])=={36:32,38:133,1190:16,1192:19}[f]
   m[n]=dict(frames=len(r),camera='approved' if n in [1,5,8] else 'new',changed=sorted(changed),camera_count=len({tuple(row['camera']) for row in rows}))
  return m
 def probe(p):
@@ -65,28 +67,19 @@ def cap(p):
  return v
 def audio_sha(p,a):
  return sp.check_output(['ffmpeg','-v','error','-i',str(p),'-map',a,'-c:a','copy','-f','hash','-']).decode().strip()
-@lru_cache(None)
-def banner(n,hold):
- im=Image.new('RGB',(1920,90),'#10151e');draw=ImageDraw.Draw(im)
- font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
- for x,title,label,color in [(20,'GỐC','TẠM DỪNG' if hold else '','#F5C469'),(654,'V1','TẠM DỪNG' if hold else '','#B5C4EF'),(1288,'V2 • LẬT NGANG',f'CẢNH {n:02}','#71E4C7')]:
-  draw.rounded_rectangle((x,24,x+7,65),3,fill=color)
-  draw.text((x+25,44),title,fill='white',anchor='lm',font=ImageFont.truetype(font,35))
-  draw.text((x+602,46),label,fill=color,anchor='rm',font=ImageFont.truetype(font,22))
- return np.asarray(im)[:,:,::-1]
 stats=verify_receipts()
-mirrored=kind in ('mirror','compare','mute')
+mirrored=True
 track=[cue(n,clock[i][0]) for n in range(1,12) for i in range(bounds[n-1],bounds[n])]
-assert len(track)==1480
-if kind=='master':write_srt(out/'TEACHER-V1-on-V2.srt',track)
+assert len(track)==1180
+if kind=='master':write_srt(out/'TEACHER-39.srt',track)
 # First assemble the complete clean film without a generational loss. Mirror only in finishing.
 tag='mute' if kind=='mute' else 'AV'
 filenames=[base/f'{part:02}-{tag}.mp4' for n in range(1,12) for part in parts(n)]
 Path('parts.txt').write_text(''.join(f"file '{p}'\n" for p in filenames))
 sp.run(['ffmpeg','-v','error','-nostdin','-y','-f','concat','-safe','1','-i','parts.txt','-map','0:v','-c','copy','clean.mp4'],check=True)
-assert int(probe('clean.mp4')[0]['nb_frames'])==1480
+assert int(probe('clean.mp4')[0]['nb_frames'])==1180
 V=cap('clean.mp4')
-size,name,crf={'mirror':((1080,1920),'TEACHER-V2-Blazer-Mirror',16),'master':((1080,1920),'TEACHER-V2-Blazer-Full',16),'compare':((1920,1200),'TEACHER-V2-Blazer-Compare',17),'mute':((360,640),'TEACHER-V2-Blazer-Mute',17)}[kind]
+size,name,crf={'master':((1080,1920),'TEACHER-JaxFamily-39',16),'mute':((360,640),'TEACHER-39-Mute',17)}[kind]
 w,h=size
 final=out/(name+'.mp4')
 if kind!='mute':
@@ -94,7 +87,7 @@ if kind!='mute':
  S=cap(ref)
 cmd=['ffmpeg','-v','error','-y','-nostdin','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','30','-i','-','-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf',str(crf),'-pix_fmt','yuv420p','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart','graded.mp4']
 enc=sp.Popen(cmd,stdin=sp.PIPE)
-targets=[0,19,58,90,108,390,612,1003,1020,1056]
+targets=[0,19,58,90,108,390,507,813,810,866]
 checks={};sheet={};contact=[]
 for n in range(1,12):
  for i in range(bounds[n-1],bounds[n]):
@@ -104,18 +97,10 @@ for n in range(1,12):
   if kind!='mute':
    if img is before:img=img.copy()
    paint(img,track[i])
-  if kind=='compare':
-   ok,frame=S.read();assert ok
-   frame[:90]=banner(n,clock[i][1]>0)
-   frame[90:1178,1288:1900]=cv.resize(img,(612,1088),interpolation=cv.INTER_AREA)
-   frame[1178:]=(30,21,16)
-   for x,col in zip([20,654,1288],[(105,196,245),(239,196,181),(199,228,113)]):
-    frame[1186:1190,x:x+612]=(58,47,37)
-    frame[1186:1190,x:x+round(612*(i+1)/1480)]=col
-   img=frame
-  elif kind=='master' and i in targets:
-   S.set(cv.CAP_PROP_POS_FRAMES,i);ok,X=S.read();assert ok
+  if kind=='master' and i in targets:
+   S.set(cv.CAP_PROP_POS_FRAMES,old[i]);ok,X=S.read();assert ok
    orig=X[90:1178,20:632]
+   before=cv.flip(before,1)
    paint(before,track[i])
    checks[i]={'reference':score(orig),'before':score(before),'lift':exposure(i)}
    sheet[i]=[cv.resize(x,(207,368),interpolation=cv.INTER_AREA) for x in (orig,before)]
@@ -128,30 +113,30 @@ enc.stdin.close();assert enc.wait()==0
 if kind=='mute':shutil.move('graded.mp4',final)
 else:
  S.release()
- sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-i',str(ref),'-map','0:v:0','-map','1:a:1','-c','copy','-disposition:a:0','default','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],check=True)
- assert audio_sha(ref,'0:a:1')==audio_sha(final,'0:a:0')
+ # Remove exactly the same six inserts from the uploaded source audio stream.
+ raw=sp.check_output(['ffmpeg','-v','error','-i',str(ref),'-map','0:a:1','-ar','48000','-ac','2','-f','f32le','-'])
+ stride=1600*2*4
+ clean=b''.join(raw[j*stride:(j+1)*stride] for j in old)
+ assert len(clean)==1180*stride
+ sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-f','f32le','-ar','48000','-ac','2','-i','-','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','224k','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],input=clean,check=True)
 st=probe(final)
-v=st[0];assert v['avg_frame_rate']=='30/1' and int(v['nb_frames'])==1480 and [v['width'],v['height']]==list(size)
+v=st[0];assert v['avg_frame_rate']=='30/1' and int(v['nb_frames'])==1180 and [v['width'],v['height']]==list(size)
 assert len(st)==(1 if kind=='mute' else 2)
-if kind!='mute':assert abs(float(st[1]['duration'])-1480/30)<.002 and abs(float(st[1]['start_time']))<.001
+if kind!='mute':assert abs(float(st[1]['duration'])-1180/30)<.002 and abs(float(st[1]['start_time']))<.001
 pts=sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','packet=pts','-of','csv=p=0',str(final)])
-assert sorted(map(int,pts.splitlines()))==list(range(0,1480*2000,2000))
+assert sorted(map(int,pts.splitlines()))==list(range(0,1180*2000,2000))
 reader=cap(final)
-cuts=[0,19,62,90,114,165,211,244,279,322,374,390,417,462,489,542,610,646,715,744,805,884,926,974,1020,1071,1121,1181,1257,1280,1311,1376,1410,1450,1472]
+cuts=[0,19,32,62,90,114,165,198,211,244,276,298,316,347,368,395,424,466,506,541,567,601,646,704,766,809,810,844,898,972,1005,1050,1090,1137,1169]
 contrast=[]
-for i in range(1480):
+for i in range(1180):
  ok,frame=reader.read();assert ok
  small=cv.resize(frame,(90,160),interpolation=cv.INTER_AREA)
  contrast.append(float(cv.cvtColor(small,cv.COLOR_BGR2GRAY).std()))
- if kind=='mirror' and i in (0,90,390,1020):
-  cv.imwrite(str(out/f'Mirror-{i:04}.jpg'),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
- if kind=='compare' and i in (19,390,1020):
-  cv.imwrite(str(out/f'Compare-{i:04}.jpg'),cv.resize(frame,(960,600),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
  if kind=='master':
   if i in sheet:
    checks[i]['decoded']=score(frame)
    sheet[i].append(cv.resize(frame,(207,368),interpolation=cv.INTER_AREA))
-  if i in (0,19,32,170,390,994,1020):cv.imwrite(str(out/(f'Frame-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
+  if i in (0,19,32,170,236,390,595,804,810):cv.imwrite(str(out/(f'Frame-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
   if i in cuts:contact.append(cv.resize(frame,(144,256),interpolation=cv.INTER_AREA))
 assert not reader.grab() and min(contrast)>2
 reader.release()
@@ -170,8 +155,8 @@ if kind=='master':
    stack += [head,np.hstack(sheet[i])]
   cv.imwrite(str(out/title),np.vstack(stack),[cv.IMWRITE_JPEG_QUALITY,94])
  chart(list(trial.values()),'Light-00-03-13.jpg')
- chart([19,58,108,390,1003,1056],'Light-continuity.jpg')
+ chart([19,58,108,390,813,866],'Light-continuity.jpg')
  cv.imwrite(str(out/'Scenes.jpg'),np.vstack([np.hstack(contact[i:i+7]) for i in range(0,len(contact),7)]),[cv.IMWRITE_JPEG_QUALITY,93])
-report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'V1 original word cues after orientation',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'original compare stream 0:a:1, hash verified',scenes=stats,measures=checks,trial_to_full=trial)
+report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'V1 original word cues after orientation',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'Goc stream, six breaks removed at 48 kHz',scenes=stats,measures=checks,trial_to_full=trial)
 (out/(kind+'.json')).write_text(json.dumps(report,indent=2))
 print(final,final.stat().st_size,report['sha256'])
