@@ -63,14 +63,16 @@ if mode=='check':
 else:
     assert json.loads(receipt.read_text())['native_sha256']==sha
     if part=='images':
+        S.timeline_markers.clear()
         for name,w,h,filename in [('Square avatar',1000,1000,'RED-HEAD-logo.png'),('YouTube banner',2560,1440,'RED-HEAD-banner.png')]:
             S.frame_set(1)
             camera(name,w,h)
             S.display.render_aa='8'
             S.render.filepath=str(OUT/filename)
+            assert not S.timeline_markers and S.camera.name==name
             b.ops.render.render(write_still=True)
     else:
         S.render.resolution_x,S.render.resolution_y=1280,720
-        S.render.filepath=str(OUT/'frames'/'')
+        S.render.filepath=str(OUT/'frames')+'/'
         S.frame_set(1)
         b.ops.render.render(animation=True)

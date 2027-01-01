@@ -78,7 +78,8 @@ jobs:
           PY
             cp "$out"/RED-HEAD-{logo,banner}.png delivery/
           else
-            test "$(find "$out/frames" -name '*.png' | wc -l)" -eq 126
+            count=$(find "$out/frames" -name '*.png' | wc -l)
+            test "$count" -eq 126 || { echo "Expected 126 frames, got $count"; tail -35 "$out/render.log"; exit 1; }
             video=delivery/RED-HEAD-intro.mp4
             ffmpeg -v error -nostdin -framerate 30 -i "$out/frames/%04d.png" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -an -movflags +faststart "$video"
             ffprobe -v error -show_streams -of json "$video" | jq -e '.streams[0]|.width==1280 and .height==720 and .avg_frame_rate=="30/1" and .nb_frames=="126"'

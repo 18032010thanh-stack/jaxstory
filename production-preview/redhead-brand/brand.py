@@ -183,8 +183,9 @@ joint('LogoRedhead','Left Arm').rotation_euler=(math.radians(-48),math.radians(-
 arm=joint('LogoRedhead','Right Arm')
 arm.rotation_euler=(math.radians(-67),math.radians(26),math.radians(-10))
 # Parent the handset to the reaching wrist. The rear-facing camera lenses read in silhouette.
-phone=st.empty('Selfie phone',(.59,-.14,-1.37),arm)
-phone.rotation_euler=(math.radians(80),math.radians(-10),math.radians(14))
+phone=st.empty('Selfie phone',(.77,-.29,-1.73),arm)
+phone.rotation_euler=(math.radians(75),math.radians(-9),math.radians(16))
+phone.scale=(1.14,)*3
 cube('Phone coral edge',(0,0,0),(.49,.12,.81),'ef755b',phone,bevel=.095)
 cube('Phone dark back',(0,-.066,0),(.425,.044,.744),'33364f',phone,bevel=.063)
 cube('Phone camera island',(-.074,-.095,.215),(.23,.05,.23),'50617b',phone,bevel=.043)
@@ -192,7 +193,6 @@ for x,z in [(-.121,.263),(-.03,.176)]:
     circle('Phone lens rim',(x,-.126,z),.048,'7887a4',.027,phone)
     circle('Phone lens',(x,-.148,z),.035,'101a31',.022,phone)
 orb('Phone flash',(.027,-.125,.269),(.048,.029,.048),'f6d7a4',phone)
-cube('Badge lower edge',(CX,-3.34,.055),(4.9,.10,.16),'6f293e',bevel=.065)
 
 # The FacePanel's original Misc channel is measured and assigned before saving.
 paint=face.attach(panel)
