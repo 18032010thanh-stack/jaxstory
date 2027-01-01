@@ -1,0 +1,39 @@
+{
+  "actual_completed_visual_witness": {
+    "actual_raw_artifact": 18399790029,
+    "actual_raw_sha256": "afe8c268f8724f91e964e83cff7bab3dfa4054e80835d18f8fb937403ff217de",
+    "actual_scope": [
+      25,
+      63,
+      90,
+      136
+    ],
+    "assessment": "HOLD overall source look; actual source materials improved; light/background too dark. No stage lock.",
+    "job": 164531007079,
+    "numeric_artifact": 18398568436,
+    "revision": "R17",
+    "run": 53132178427,
+    "source_code_commit": "1b23bbafc23f6a2ec38f45a70fea2b60380e1392"
+  },
+  "current_local_r18": {
+    "actual_magnet_closed_error": 0,
+    "actual_magnet_door_relative_max_error": 2.4000000004020805e-7,
+    "actual_new_source_local_receivers": 13,
+    "all_149_nonmagnet_frame_hash": "1913efa175ec47952ca64c0b4b0048b697f28429de45d1c3e5a6f0956ed1071b",
+    "author_source_sha256": "9ef3bb5ad5608dcad7fbc1b3b8582538832adcc23d9e4b9a2f73017d8b1335d7",
+    "native_sha256": "5c1c9ef988993067d72c10739755ede0c2b9e0077e014f4d59cfa730d331b4d4",
+    "no_provider_workflow_yet": true,
+    "nonmagnet_static_same": 706,
+    "protected_material_same": 146
+  },
+  "episode": "ep01-strength",
+  "episode_output_frame_count": 1458,
+  "restore_caution": "Exact current native retains original runner donor library path. Owner-private dependency bytes in deps/; restore local path or reproduce from pinned authorized repo recipe. No private key or raw source in this archive. Resume only after owner approval, independent numeric+style gate; no stage/final claim.",
+  "s02": {
+    "candidate_native_sha256": "aa8f9c91ef7672b5d312b74394014aae586fd42d272a094720f62cdda923f992",
+    "status": "isolated native correction, unapproved, not rendered; source coverage n149–609; shelved"
+  },
+  "schema": 1,
+  "source_sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2",
+  "state": "OWNER STOP; NO RENDER OR DISPATCH; R18 NATIVE NOT INDEPENDENTLY QA OR VISUALLY APPROVED"
+}
