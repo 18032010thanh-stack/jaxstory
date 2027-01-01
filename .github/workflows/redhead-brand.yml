@@ -78,10 +78,15 @@ jobs:
               mask=ImageChops.difference(rgb,Image.new('RGB',rgb.size,(255,255,255))).convert('L')
               left,top,right,bottom=mask.point(lambda n: 255 if n>28 else 0).getbbox()
               assert 509<left<right<2051 and 509<top<bottom<931,(left,top,right,bottom)
-              assert (root/'RED-HEAD-banner.png').stat().st_size<=6_000_000
+              upload=root/'RED-HEAD-banner.jpg'
+              rgb.save(upload,'JPEG',quality=95,subsampling=0,optimize=True)
+              assert upload.stat().st_size<=6_000_000,upload.stat().st_size
+              with Image.open(upload) as final:
+                  assert final.size==(2560,1440)
+                  final.verify()
               print('Verified banner content is inside the all-device safe area:',(left,top,right,bottom))
           PY
-          cp "$out"/RED-HEAD-{logo,banner}.png delivery/
+          cp "$out"/RED-HEAD-logo.png "$out"/RED-HEAD-banner.jpg delivery/
           cp "$out/preflight.json" "$D/README.md" delivery/
           (cd delivery && sha256sum RED-HEAD-* > SHA256SUMS)
       - uses: actions/upload-artifact@v4
