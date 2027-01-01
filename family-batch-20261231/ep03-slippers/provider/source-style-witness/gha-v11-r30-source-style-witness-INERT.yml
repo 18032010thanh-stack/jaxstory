@@ -77,6 +77,7 @@ jobs:
           /usr/bin/python3 "$EP/provider/prepare_cast_e.py" "$RUNNER_TEMP/Slipper_Cast_Authoring.blend"
           /usr/bin/python3 "$EP/prepare_episode.py" --work "$RUNNER_TEMP/ep03-native" --blender "$(which blender)"             --redhead "$RUNNER_TEMP/approved-redhead/Redhead_JaxFamily_Donor.blend"             --dad "$RUNNER_TEMP/approved-dad/DadTank_JaxFamily_ApprovedSlipperE.blend"             --slipper-cast-e "$RUNNER_TEMP/Slipper_Cast_Authoring.blend"             --misc "$RUNNER_TEMP/approved-redhead/Misc" --threads 3
       - name: Whole S01 native scope (164 ordinals), official loaded Blender collector
+        id: actual_native
         run: |
           set -euo pipefail
           umask 077
@@ -105,6 +106,7 @@ jobs:
           /usr/bin/python3 "$pp/compare_calendar_frozen.py" "$job/old-calendar-state.json" "$job/current-calendar-state.json" "$job/calendar-frozen-delta.json"
           cp "$input/slippers-r27-opening-shade.shade-light-source.json" "$job/shade-light-source.json"
           blender -b "$job/r29-control-phone.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/hook_shade_loaded_preflight.py" -- "$job/shade-light-source.json" "$job/shade-light-loaded.json"
+          blender -b "$job/r29-control-phone.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$EP/provider/actual_render_visibility_r25.py" -- "$job/r29-control-actual-visual-rays.json"
           # Apply explicit source-mood surface/light correction before generating fresh current phone native.
           blender -b "$job/r29-control-full.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$ss/source_style_r30.py" -- "$job/native.blend" "$job/r30-style-author.json"
           blender -b "$job/native.blend" --disable-autoexec -t 2 --python-exit-code 1 -P "$ss/verify_r30_style_loaded.py" -- "$job/r30-style-author.json" "$job/r30-style-loaded.json"
@@ -140,6 +142,20 @@ jobs:
           blender -b "$job/native.blend" --disable-autoexec -t 3 --python-exit-code 1 -P "$EP/provider/official_visibility_evidence.py" -- "$job/native.json" "$job/inventory.json" "$job/official-pair-visibility.json"
           /usr/bin/python3 "$ss/accepted_r30_source_basis.py" actual "$job" "$job/preview-native-equivalence.json"
           /usr/bin/python3 "$ss/safe_native_r30_source_style_summary.py" "$job" "$RUNNER_TEMP/ep03-safe-numeric" "$neutral/portable/donor.json"
+      - name: Preserve actual allowlisted numeric HOLD evidence if whole native gate failed
+        id: native_hold_diagnostics
+        if: ${{ always() && steps.actual_native.outcome == 'failure' }}
+        run: |
+          set -euo pipefail
+          EP=family-batch-20261231/ep03-slippers
+          /usr/bin/python3 "$EP/provider/source-style-witness/export_r30_native_hold.py" "$RUNNER_TEMP/ep03-s01" "$RUNNER_TEMP/ep03-native-hold-numeric"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.native_hold_diagnostics.outcome == 'success' }}
+        with:
+          name: ep03-r30-source-style-1080-HOLD-actual-native-numeric-diagnostics-only
+          path: ${{ runner.temp }}/ep03-native-hold-numeric/
+          if-no-files-found: error
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: ep03-r30-source-style-1080-s01-provider-native-numeric-only

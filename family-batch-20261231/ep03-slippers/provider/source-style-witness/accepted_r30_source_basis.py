@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'phone-preview'))
 from source_equivalence_projection import semantic_projection
+from compare_r30_optics import compare as compare_actual_optics
 import argparse,hashlib,json,subprocess,sys,os
 def digest(f):return hashlib.sha256(Path(f).read_bytes()).hexdigest()
 def H(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
@@ -57,16 +58,24 @@ def inspect(job,out):
  assert author['actual_protected_actor_materials_unchanged'] and loaded['actual_all_canonical_actor_materials_unchanged'] and loaded['actual_canonical_material_count']==57
  assert author['actual_common_shared_red_material_unchanged'] and loaded['actual_source_light_cue_data_exact'] and loaded['actual_before_after_light_data_distinct']
  assert author['actual_before164_light_data']!=author['actual_after164_light_data']
- actual=semantic_projection(N,S,O,A,V,C,L,G,W,H,content)
+ optical,oldO=compare_actual_optics(J)
+ assert optical['actual_current_native_sha256']==N['native_sha256'] and optical['actual_historical_control_native_sha256']==control['actual_phone_native_sha256']
+ assert optical['actual_all112_current_source_visibility_nonlight_exact'] and optical['actual_current_30_calendar_source_light_dicts_exact_author_before_after']
+ actual=semantic_projection(N,S,oldO,A,V,C,L,G,W,H,content)
+ assert actual['actual112_source_optics']==optical['actual_old_control_full_optic_semantic_sha256']
+ # Current nonlight optics are checked field-by-field against this completely genuine historical control.
+ optical_path=J/'r30-optics-source-supersession.json';assert not optical_path.exists()
+ optical_path.write_text(json.dumps(optical,indent=2)+'\n')
  exp=r['semantic_hashes'];assert set(exp)==set(actual)
  diffs=[k for k in exp if exp[k]!=actual[k]]
  # The light field in this projection is intentionally the freshly checked old control, not the R30 style light state.
  old_light_key='all164_shade_light_exact_state_hashes'
- current_nonlight={k:val for k,val in actual.items() if k!=old_light_key}
- assert len(current_nonlight)==13 and actual[old_light_key]==exp[old_light_key]
- result={'status':'PASS actual R30 prior source nonlight invariants and separate same-run R29 control light, explicit current source-style cue; independent A5/Root still required, no stage/pixels' if not diffs else 'HOLD R30 source basis differs; no render','accepted_native_sha256':ACCEPTED_NATIVE,'accepted_snapshot_sha256':ACCEPTED_SNAPSHOT,'accepted_render_job_sha256':ACCEPTED_JOB,'current_actual_full1080_native_sha256':N['native_sha256'],'current_actual_snapshot_sha256':digest(J/'native.json'),'actual_source_clock_sha256':digest(J/'source-clock.json'),'source_basis_file_sha256':digest(J/'accepted-r27-basis.json'),'actual_semantic_hashes':actual,'actual_current_nonlight_semantic_hashes':current_nonlight,'old_control_shade_field_not_current_light_claim':True,'actual_old_r29_control_native_sha256':S['actual_native_sha256'],'actual_current_r30_style_author_sha256':digest(J/'r30-style-author.json'),'actual_current_r30_style_loaded_sha256':digest(J/'r30-style-loaded.json'),'actual_same_run_phone_loaded_sha256':digest(J/'r30-style-loaded-phone.json'),'actual_full1080_and_phone_same_geometry_pose_light_graph_exact':True,'actual_current_r30_source_light_cue_data_distinct_verified':True,'actual_explicit_calendar_loaded_sha256':digest(J/'calendar-motion-loaded.json'),'actual_same_runner_preserved_original_objects_sha256':digest(J/'calendar-frozen-delta.json'),'same_source_required_r28_calendar_delta':True,'all_exact_semantic_invariants':not diffs,'different_semantic_fields':diffs,'actual_164_source_visible_causal_observations':164,'actual_source_visibility_112_plus52':True,'same_source_camera_aspect_resolution_only':True,'no_cross_run_pixels_or_stage_lock':True}
+ current_nonlight={k:val for k,val in actual.items() if k not in (old_light_key,'actual112_source_optics')}
+ current_nonlight['actual112_current_nonlight_optics']=optical['actual_current_and_control_nonlight_optic_sha256']
+ assert len(current_nonlight)==13 and actual[old_light_key]==exp[old_light_key] and actual['actual112_source_optics']==exp['actual112_source_optics']
+ result={'status':'PASS actual R30 prior source nonlight invariants and separate same-run R29 control light, explicit current source-style cue; independent A5/Root still required, no stage/pixels' if not diffs else 'HOLD R30 source basis differs; no render','accepted_native_sha256':ACCEPTED_NATIVE,'accepted_snapshot_sha256':ACCEPTED_SNAPSHOT,'accepted_render_job_sha256':ACCEPTED_JOB,'current_actual_full1080_native_sha256':N['native_sha256'],'current_actual_snapshot_sha256':digest(J/'native.json'),'actual_source_clock_sha256':digest(J/'source-clock.json'),'source_basis_file_sha256':digest(J/'accepted-r27-basis.json'),'actual_semantic_hashes':actual,'actual_current_nonlight_semantic_hashes':current_nonlight,'old_control_shade_field_not_current_light_claim':True,'old_control_full_optic_checksum_not_current_light_claim':True,'actual_current_source_optic_supersession_sha256':digest(optical_path),'actual_current_112_all_nonlight_source_optics_exact':True,'actual_current_30_calendar_light_values_verified_exact':True,'actual_old_r29_control_native_sha256':S['actual_native_sha256'],'actual_current_r30_style_author_sha256':digest(J/'r30-style-author.json'),'actual_current_r30_style_loaded_sha256':digest(J/'r30-style-loaded.json'),'actual_same_run_phone_loaded_sha256':digest(J/'r30-style-loaded-phone.json'),'actual_full1080_and_phone_same_geometry_pose_light_graph_exact':True,'actual_current_r30_source_light_cue_data_distinct_verified':True,'actual_explicit_calendar_loaded_sha256':digest(J/'calendar-motion-loaded.json'),'actual_same_runner_preserved_original_objects_sha256':digest(J/'calendar-frozen-delta.json'),'same_source_required_r28_calendar_delta':True,'all_exact_semantic_invariants':not diffs,'different_semantic_fields':diffs,'actual_164_source_visible_causal_observations':164,'actual_source_visibility_112_plus52':True,'same_source_camera_aspect_resolution_only':True,'no_cross_run_pixels_or_stage_lock':True}
  Path(out).write_text(json.dumps(result,indent=2)+'\n');assert not diffs,diffs
- print('Exact accepted R27 source 13 current nonlight fields plus old control light verified; R30 distinct authored light source cue, no independent approval',flush=True)
+ print('Exact current 12 nonlight prior fields + 112 current nonlight optic semantics, two complete historical control hashes, actual 30 new calendar light dictionaries; no independent approval',flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('mode',choices=('source-code','actual'));p.add_argument('root',type=Path);p.add_argument('out',type=Path,nargs='?');a=p.parse_args()
  if a.mode=='source-code':assert a.out is None;check_source_code(a.root)
