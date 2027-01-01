@@ -16,7 +16,11 @@ s=bpy.context.scene; red=bpy.data.objects['Redhead']; keep=set([red,*red.childre
 for o in list(bpy.data.objects):
  if o not in keep:bpy.data.objects.remove(o,do_unlink=True)
 # Append approved support actors from original Slipper E donor, not prior scenes.
-with bpy.data.libraries.load(str(SL),link=False) as (df,dt):
+# Appended IDs retain Blender weak provenance library paths; bind original donor as private job dependency.
+slocal=OUT/'inputs'/'Slipper_Cast_Authoring.blend';slocal.parent.mkdir(exist_ok=True);
+if not slocal.exists():shutil.copyfile(SL,slocal)
+assert sha(slocal)==sha(SL)
+with bpy.data.libraries.load(str(slocal),link=False) as (df,dt):
  dt.objects=df.objects
 loaded=[o for o in dt.objects if o]; mom=next(o for o in loaded if o.name=='Mom');bro=next(o for o in loaded if o.name=='Brother'); supported=set([mom,bro,*mom.children_recursive,*bro.children_recursive]);
 for o in loaded:
@@ -116,7 +120,7 @@ for x in [-13]:
   for side,y in enumerate((-41.22,-38.78)):
    bpy.ops.mesh.primitive_cylinder_add(vertices=16,radius=.63,depth=.34,location=(xx,y,.66),rotation=(math.pi/2,0,0));o=bpy.context.object;o.name=f'Car wheel {j}-{side}';o.data.materials.append(M['camera']);art[o.name]={'category':'prop','collision_check':False,'asset_id':'street_car'}
 # Camera ownership remains mother's hand from photo setup through speaking; can lower later.
-pa=bpy.data.objects['Mom Right Arm'];photo=empty('Mom camera / same prop anchor',(.5,-.27,-1.55),pa);props['photo_camera']=photo.name
+pa=bpy.data.objects['Mom Right Arm'];photo=empty('Mom camera / same prop anchor',(.57,-.76,-1.55),pa);props['photo_camera']=photo.name
 # Actual CC-BY asset; fit the existing mesh uniformly and keep source material.
 oldobj=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(CM)); imported=[o for o in bpy.data.objects if o not in oldobj]; meshes=[o for o in imported if o.type=='MESH'];assert len(meshes)==1
 co=meshes[0];world=co.matrix_world.copy();verts=[world@v.co for v in co.data.vertices];lo=Vector([min(v[i] for v in verts) for i in range(3)]);hi=Vector([max(v[i] for v in verts) for i in range(3)]);center=(lo+hi)*.5;scale=.82/(hi.x-lo.x)
@@ -151,12 +155,13 @@ for f,theta in [(1,-90),(22,-90),(23,0),(192,0)]:
  key(red,f,'location',(0,4,z),'CONSTANT')
  for p in ['Left Leg','Right Leg']:rot('Redhead',p,f,(theta,0,0),'CONSTANT')
 # Source explicitly cuts from seated reveal to standing road angle. No artificial in-between walk or sliding support.
-for f,l,r in [(1,(0,-155,-4),(0,154,3)),(8,(0,-158,0),(0,158,0)),(18,(0,-153,0),(0,149,0)),(23,(-6,-28,8),(-6,31,-5)),(43,(-6,-23,7),(-6,24,-5)),(45,(0,-18,0),(0,137,1)),(62,(0,-19,0),(0,155,0)),(81,(0,-15,0),(0,151,0)),(83,(0,-7,0),(0,8,0)),(120,(0,-6,0),(0,7,0)),(147,(0,-5,0),(0,6,0)),(167,(0,-11,0),(0,12,0)),(192,(0,-12,0),(0,13,0))]:
- rot('Redhead','Left Arm',f,l);rot('Redhead','Right Arm',f,r)
+# Shoulder arcs are authored in original rigid R6 pivots, not frame copies. Choose forward-up arcs with side clearance from actual face/hair.
+for f,l,r in [(1,(-145,15,0),(-145,-15,0)),(8,(-147,13,0),(-147,-13,0)),(18,(-142,16,0),(-143,-16,0)),(22,(-143,15,0),(-143,-15,0)),(23,(-6,28,-8),(-6,-31,5)),(43,(-6,23,-7),(-6,-24,5)),(44,(-6,23,-7),(-6,-24,5)),(45,(0,18,0),(-145,-15,0)),(62,(0,19,0),(-155,-5,0)),(81,(0,15,0),(-145,-15,0)),(82,(0,15,0),(-145,-15,0)),(83,(0,7,0),(0,-8,0)),(120,(0,6,0),(0,-7,0)),(147,(0,5,0),(0,-6,0)),(167,(0,11,0),(0,-12,0)),(192,(0,12,0),(0,-13,0))]:
+ mode='CONSTANT' if f in (22,44,82) else 'LINEAR';rot('Redhead','Left Arm',f,l,mode);rot('Redhead','Right Arm',f,r,mode)
 for f,z in [(1,0),(18,-4),(23,-7),(43,3),(45,0),(63,-8),(81,-4),(83,0),(147,0),(167,-4),(192,-9)]:rot('Redhead','Head',f,(-5 if f>167 else 0,0,z))
 # Photo actors stand clear of enormous sole; mother points up after click, brother poses beside giant leg.
 mom.location=(25,-21,3*mom.scale.x+.001);mom.rotation_euler=(0,0,math.pi);bro.location=(18.8,-13,3*bro.scale.x+.001);bro.rotation_euler=(0,0,0)
-for f,a1,a2 in [(1,(0,-7,0),(-60,10,0)),(82,(0,-7,0),(-65,9,0)),(93,(0,-6,0),(-88,8,0)),(112,(0,-5,0),(-88,8,0)),(122,(0,-7,0),(-18,8,0)),(146,(0,-7,0),(-15,8,0)),(148,(-38,-40,0),(-12,8,0)),(156,(-50,-55,0),(-12,8,0)),(166,(-36,-35,0),(-12,8,0)),(192,(0,-7,0),(-12,8,0))]:
+for f,a1,a2 in [(1,(0,-7,0),(-60,-10,0)),(82,(0,-7,0),(-65,-9,0)),(93,(0,-6,0),(-88,-8,0)),(112,(0,-5,0),(-88,-8,0)),(122,(0,-7,0),(-18,-10,0)),(146,(0,-7,0),(-15,-10,0)),(148,(-38,-40,0),(-12,-10,0)),(156,(-50,-55,0),(-12,-10,0)),(166,(-36,-35,0),(-12,-10,0)),(192,(0,-7,0),(-12,-10,0))]:
  rot('Mom','Left Arm',f,a1);rot('Mom','Right Arm',f,a2)
 for f,x in [(1,0),(82,-10),(112,-18),(148,-24),(166,-20),(192,-10)]:rot('Mom','Head',f,(x,0,0))
 for f,v in [(1,12),(83,18),(120,130),(122,145),(137,139),(147,130),(192,7)]:rot('Brother','Right Arm',f,(0,v,0))
@@ -173,7 +178,7 @@ def camera(n,first,last,start,at,lens,end=None,at_end=None):
 # S01 0–21: aerial three-quarter full giant + small brother + actual house.
 camera('TALL S01 01 height reveal',1,22,(72,-113,56),(0,1,29),29,(69,-108,54),(0,1,29))
 # 22–43: road-level tilt/push emphasizes giant's scale, no fake scaling.
-camera('TALL S01 02 road tilt',23,44,(13,-96,4),(0,3,54),26,(14,-91,4.5),(0,3,56))
+camera('TALL S01 02 road tilt',23,44,(13,-96,4),(0,3,42),26,(14,-91,4.5),(0,3,44))
 # 44–81: close hat identity and touch on shoulder/hat, no shot drift.
 camera('TALL S01 03 hat reaction',45,82,(-19,-85,82),(0,3,86),30,(-15,-80,83),(0,3,86))
 # 82–120: mother POV reverse, giant leg scale and brother pose.
