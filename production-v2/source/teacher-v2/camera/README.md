@@ -1,23 +1,20 @@
-# TEACHER V2 · Máy quay và ánh sáng
+# TEACHER · Jax Family · 39,33 giây
 
-[Phim và báo cáo](../../../delivery/teacher-camera/) · [Ghi chú lỗi cần tránh](NOTES-VI.md)
+[Phim 1080p và báo cáo](../../../delivery/teacher39-family/) · [Hình 11 cảnh](../../../delivery/teacher39-family/Scenes.jpg) · [Mã kiểm tra](preflight/) · [Hướng dẫn cũ 49 giây](README-49-history.md)
 
-Bản thử 453 khung đã khóa cú máy xoắn 16° dừng ở nét cau mặt, máy chạy theo tờ bài số 08 đến chân cầu thang và dolly zoom khi Davis phát hiện mic. Bản đủ giữ cả ba, áp dụng các chuyển động máy nhỏ trên các cảnh còn lại và hiệu chỉnh sáng theo góc quay. Cả hai dùng cùng diễn viên, rig, chuyển động vật thể, lời thoại và nhịp truyện. Bản mới có nhận diện BLAZER. Cậu học sinh chính giữ nguyên toàn bộ diện mạo. Các vai còn lại và đạo cụ có vật liệu riêng theo costume.py.
+Nhánh `studio/teacher39-family` dùng Redhead, bộ sách và trang phục PA10. Cậu bé đứng ở cảnh đầu. Chuyển biểu cảm của vai chính V1 sang Redhead, giữ mã và vị trí vai phụ sau khi đổi chỗ. Dùng thời gian V2 để tra quỹ đạo máy. Tập đủ có 1.180 khung ở 30 fps và bỏ sáu đoạn thêm cả hình lẫn tiếng.
 
-## Cách dựng lại trên GitHub
+## Chạy trên GitHub
 
-Dùng nhánh `studio/teacher-v2-full-camera`. Mỗi lần chỉ cập nhật một tệp điều khiển trong thư mục này và đẩy commit. Kiểm tra riêng các báo cáo, không đưa clip thử vào bản chính khi chưa duyệt.
+- **Chỉ kiểm tra** — Đổi nội dung `PREFLIGHT` rồi đẩy lên nhánh. Giữ nguyên `RENDER` và `ASSEMBLE`. Xem tóm tắt job **gate** và tải `preflight-report`. Mỗi nhóm có tệp JSONL để truy lỗi theo chỉ số khung bắt đầu từ 0. Lấy giây bằng cách chia chỉ số cho 30.
+- **Dựng hình mới** — Khi đã được duyệt, đổi dòng đầu `RENDER` thành mảng JSON các phần cần dựng và đẩy một lần. Quy trình này tự chạy lại kiểm tra trên đúng commit. Bất kỳ nhóm nào lỗi đều chặn dựng. Cảnh 1 gồm các phần 1, 12, 13, 14. Các số 2–11 tương ứng với cảnh 2–11. Đừng đổi hai tệp kích hoạt cùng lúc.
+- **Chỉ ghép** — Khi đã có đủ kết quả đúng phiên bản, đổi `ASSEMBLE`. Lấy các phần từ lần chạy `approved`, thay phần sửa từ `native`, sau đó từ `pickup` nếu có. Khi chỉ dùng một lần chạy, đặt hai mã đầu giống nhau và bỏ dòng thứ ba. Thao tác này không mở Blender. Các kết quả từng phần hết hạn sau 7 ngày.
 
-1. Cập nhật `RENDER` để chạy ma trận cảnh. Dòng đầu là mảng JSON các số cảnh, ví dụ `[1,12,13,14,5,8]`. Nếu các tệp tạm trên Actions đã hết hạn, dùng toàn bộ `[1,12,13,14,2,3,4,5,6,7,8,9,10,11]`. Cảnh 1 chia bốn phần nội bộ 1, 12, 13 và 14 để chạy song song, sau đó xem trọn cảnh. Các runner dựng từ nguồn V1 ghim theo commit, áp dụng chuyển động V2, kiểm tra bản đồ khung và xuất hai video từng cảnh. Không gọi mã tạo âm. `path.json` lưu tâm tờ giấy lấy từ cảnh 3D, được kiểm tra lại khi dựng.
-2. Chờ ma trận hoàn tất. Ghi mã lần chạy vào `ASSEMBLE` ở hai dòng `approved` và `native`. Nếu vừa dựng lại toàn tập, ghi cùng một mã cho cả hai dòng. Nếu chỉ sửa vài cảnh, chọn lần dựng đủ làm nền và lần sửa làm lớp thay thế. Nếu cần lấy một phần bổ sung, thêm dòng `pickup` chứa mã lần chạy đó. Tất cả các nhóm tệp phải phủ đủ 11 cảnh, kể cả bốn phần ghép lại thành cảnh 1. Chỉ cập nhật ASSEMBLE khi đã có quyền đồng bộ.
-3. Ba runner hoàn thiện phim dọc, đối chiếu và bản câm song song. `master.py` kiểm tra khung hình, dấu thời gian, mẫu âm nén và báo cáo màu sau mã hóa. Bước sync chỉ ghi vào `production-v2/delivery/teacher-camera` trên nhánh này sau khi tất cả kiểm tra kỹ thuật đạt.
-4. Mở [ghi chú](NOTES-VI.md) trước khi đổi ánh sáng. Bản gốc để đối chiếu nằm trong tệp ba cột có sẵn trên nhánh. Lúc đối chiếu màu từ đầu, dùng `chart.py` và trỏ workflow chart đến lần dựng có cảnh 1, 5 và 8. So sánh bố cục khác nhau bằng cả vùng mặt lẫn toàn khung.
+## Cách đọc kết quả
 
-## Các lần dựng mốc
+1. **code** kiểm tra cú pháp Python và Bash, tên chưa định nghĩa, bảng thời gian, thứ tự đặt phụ đề, các mức nâng sáng, đường dẫn sao lưu và cấu hình tải bộ cài. Khi khởi tạo thật, runner kiểm tra mã SHA-256, tải nguồn ghim theo commit, đối chiếu phụ đề V1 và nạp tài nguyên.
+2. **dry** chia 22 kịch bản dựng thành 5 nhóm. Dùng chung bước chuẩn bị với bản dựng chính, bỏ lệnh xuất ảnh trong checkout tạm trước khi chạy. Blender vẫn nạp cảnh, chạy pose, camera, vật liệu, thao tác đạo cụ và các kiểm tra hình học sẵn có trong kịch bản. Chặn nếu phát hiện ảnh mới trong thư mục frames.
+3. **gate** kiểm tra đủ và đúng thứ tự 1.180 khung, đối chiếu biểu cảm Lead V1 với Redhead ngay trước khi xuất hình, góc chân và độ cao chân cảnh đầu, sách, áo, đèn mic, camera và chiều chữ FONT. Mỗi lỗi ghi mã, số lần và các khung đầu tiên. Các phép thử âm tính chỉ sửa bản sao mã hoặc dữ liệu khung hình trong bộ nhớ. Không sửa tệp V1.
+4. **Cần xem lại** — Cảnh có camera và trạng thái đầu nhân vật giống nhau từ 15 khung liên tiếp sẽ được đánh dấu để xem. Cử động tay và nét mặt có thể vẫn thay đổi. Kiểm tra mức sáng cấu hình không đo được độ sáng thực tế trên màn hình. Không suy ra độ hài, mức dễ hiểu, độ rõ mọi chữ trong ảnh hoặc chất lượng tiếng từ PASS kỹ thuật.
 
-- [Ba cảnh đã duyệt](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52931148365)
-- [Toàn bộ cảnh thay trang phục](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52935009106)
-- [Đo và so sánh các mức nâng sáng](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52933671128)
-
-- [Bổ sung cảnh 2 và đoạn sân trường](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52954411285)
-- [Bổ sung cảnh phản ứng](https://github.com/18032010thanh-stack/jaxstory/actions/runs/52954689338)
+Mỗi lần dựng lưu báo cáo theo SHA. Nếu kết quả ghép dùng lại nhiều lần dựng, kiểm tra mã mới không chứng minh từng khung cũ được tạo từ SHA mới. Xem các mã lần chạy ở ASSEMBLE.
