@@ -40,6 +40,8 @@ def adapt(root):
  t=replace(t,needle,needle+'\n'+added)
  a='    "$py" "$here/spec_entries.py" "$JOB" bind'
  t=replace(t,a,a+'\n    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/recovery-20270101/r28_current_native_action_guard.py" -- "$JOB" "$here/r24_focal_proof.py"')
+ a='    blender -b "$JOB/native.blend" --disable-autoexec -t 2 --python-exit-code 92 --python "$here/r24_physical_focal.py" -- "$JOB/opening-r24-physical-focal.json"'
+ t=replace(t,a,a.replace('$here/r24_physical_focal.py','$here/recovery-20270101/r28_source_latched_physical_guard.py'))
  v[n]=t
  n=ep+'provider_gate.py';s=v[n]
  s=replace(s,'WITNESS_SCOPE=tuple(range(AUTHORIZED_MOTION_RANGE[0],AUTHORIZED_MOTION_RANGE[1]+1))','WITNESS_SCOPE=(143,196)')
