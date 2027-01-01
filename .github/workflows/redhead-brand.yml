@@ -1,4 +1,4 @@
-name: RED HEAD · selfie logo and white solo banner
+name: RED HEAD · Subscribe banner
 on:
   push:
     branches: [work/redhead-channel-brand-jax-family]
@@ -66,10 +66,6 @@ jobs:
           from pathlib import Path
           from PIL import Image, ImageChops
           root=Path(sys.argv[1])
-          with Image.open(root/'RED-HEAD-logo.png') as im:
-              assert im.size==(1000,1000)
-              logo=im.convert('RGB')
-              assert all(min(logo.getpixel(pt))>=249 for pt in [(0,0),(999,0),(0,999),(999,999)])
           with Image.open(root/'RED-HEAD-banner.png') as im:
               assert im.size==(2560,1440)
               rgb=im.convert('RGB')
@@ -86,12 +82,12 @@ jobs:
                   final.verify()
               print('Verified banner content is inside the all-device safe area:',(left,top,right,bottom))
           PY
-          cp "$out"/RED-HEAD-logo.png "$out"/RED-HEAD-banner.jpg delivery/
+          cp "$out"/RED-HEAD-banner.jpg delivery/
           cp "$out/preflight.json" "$D/README.md" delivery/
           (cd delivery && sha256sum RED-HEAD-* > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: RED-HEAD-images
+          name: RED-HEAD-subscribe-banner
           path: delivery/
           if-no-files-found: error
           retention-days: 30

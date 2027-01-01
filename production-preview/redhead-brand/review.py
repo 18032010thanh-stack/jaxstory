@@ -47,9 +47,12 @@ if mode=='check':
     assert tuple(S.world.color)==(1.,1.,1.)
     set_camera('YouTube banner',2560,1440)
     hero=b.data.objects['Redhead']
+    board=b.data.objects['Subscribe sign assembly']
+    text=b.data.objects['SUBSCRIBE']
+    assert text.type=='FONT' and text.data.body=='SUBSCRIBE' and text.parent==board
     points=[world_to_camera_view(S,S.camera,ob.matrix_world @ Vector(co))
-            for ob in hero.children_recursive if ob.type=='MESH' and not ob.hide_render
-            for co in ob.bound_box]
+            for ob in [*hero.children_recursive,*board.children_recursive]
+            if ob.type in {'MESH','FONT'} and not ob.hide_render for co in ob.bound_box]
     margin_x=(1-1543/2560)/2
     margin_y=(1-422/1440)/2
     assert all(margin_x<pt.x<1-margin_x and margin_y<pt.y<1-margin_y
@@ -69,9 +72,8 @@ if mode=='check':
 else:
     assert mode=='render'
     assert json.loads(receipt.read_text())['native_sha256']==sha
-    for name,w,h,filename in [('Square avatar',1000,1000,'RED-HEAD-logo.png'),('YouTube banner',2560,1440,'RED-HEAD-banner.png')]:
-        set_camera(name,w,h)
-        S.display.render_aa='8'
-        S.render.filepath=str(OUT/filename)
-        assert S.camera.name==name
-        b.ops.render.render(write_still=True)
+    set_camera('YouTube banner',2560,1440)
+    S.display.render_aa='8'
+    S.render.filepath=str(OUT/'RED-HEAD-banner.png')
+    assert S.camera.name=='YouTube banner'
+    b.ops.render.render(write_still=True)

@@ -118,16 +118,37 @@ def redhead(role,x,y,z,scale,show_legs=True):
     assert b.data.objects[role+' hair'].parent
     return obj
 
-# Single-character channel header. White canvas and no overlay text.
+# White single-character header with a centred subscription sign.
 solo=redhead('Redhead',0,0,2.68,1.0)
 fit_head(solo,4.68)
-solo.rotation_euler.z=math.radians(16)
+solo.rotation_euler.z=0
 joint('Redhead','Torso').rotation_euler=(math.radians(-2),math.radians(-5),0)
 joint('Redhead','Head').rotation_euler=(math.radians(-4),math.radians(13),math.radians(-15))
-joint('Redhead','Left Arm').rotation_euler=(math.radians(-29),math.radians(112),math.radians(6))
-joint('Redhead','Right Arm').rotation_euler=(math.radians(-21),math.radians(18),math.radians(-12))
+joint('Redhead','Left Arm').rotation_euler=(math.radians(-42),math.radians(30),0)
+joint('Redhead','Right Arm').rotation_euler=(math.radians(-42),math.radians(-30),0)
 joint('Redhead','Left Leg').rotation_euler=(math.radians(-3),math.radians(-4),0)
 joint('Redhead','Right Leg').rotation_euler=(math.radians(4),math.radians(7),0)
+
+board=st.empty('Subscribe sign assembly',(0,-1.11,2.98))
+cube('Subscribe sign base',(0,.04,-.026),(4.12,.21,1.03),'9f1e31',board,bevel=.13)
+cube('Subscribe red face',(0,-.022,.006),(4.08,.185,.97),'e52a3e',board,bevel=.13)
+label=b.data.curves.new('Subscribe lettering','FONT')
+label.body='SUBSCRIBE'
+label.align_x='CENTER'
+label.align_y='CENTER'
+label.size=.67
+label.space_character=1.05
+label.resolution_u=12
+label.font=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',check_existing=True)
+label.materials.append(st.color('ffffff'))
+lettering=b.data.objects.new('SUBSCRIBE',label)
+S.collection.objects.link(lettering)
+lettering.parent=board
+lettering.location=(0,-.126,.023)
+lettering.rotation_euler.x=math.pi/2
+b.context.view_layer.update()
+if lettering.dimensions.x>3.62:
+    label.size*=3.62/lettering.dimensions.x
 
 # Separate square set. The body mesh ends at the waist, and both arms are in pose.
 CX=45.0
@@ -175,8 +196,8 @@ def cam(name,eye,target,scale,far=90):
 # YouTube quotes 1235 x 338 at 2048 x 1152. At our recommended
 # 2560 x 1440 canvas, round down to 1543 x 422 and leave extra padding.
 b.context.view_layer.update()
-points=[ob.matrix_world @ V(co) for ob in solo.children_recursive
-        if ob.type=='MESH' and not ob.hide_render for co in ob.bound_box]
+points=[ob.matrix_world @ V(co) for ob in [*solo.children_recursive,*board.children_recursive]
+        if ob.type in {'MESH','FONT'} and not ob.hide_render for co in ob.bound_box]
 assert points
 xlo,xhi=min(p.x for p in points),max(p.x for p in points)
 zlo,zhi=min(p.z for p in points),max(p.z for p in points)
