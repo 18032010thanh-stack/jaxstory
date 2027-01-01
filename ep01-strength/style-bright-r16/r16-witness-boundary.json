@@ -1,0 +1,22 @@
+{
+  "state": "INERT_R16_NO_RUN",
+  "r15_run": 53121755413,
+  "r15_raw_zip_sha256": "76cedaf8800be0035aa554fbe87bdbe3775cb0973b908b1e33fb0ba70742b3c1",
+  "original_source_clock_sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2",
+  "source_frame_scope": [
+    0,
+    148
+  ],
+  "witness_only": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "view": {
+    "view": "Standard",
+    "look": "None",
+    "exposure": -0.23
+  },
+  "recipient_public_cert_pin": "f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab"
+}
