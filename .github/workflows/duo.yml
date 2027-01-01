@@ -1,0 +1,12 @@
+name: SLIPPER + PICK DAD · DE-CH
+on:
+  push:
+    branches: [studio/slipper-pick-dad-de-ch]
+    paths: ['production-v2/source/duo-de-ch/**','.github/workflows/duo*.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    uses: ./.github/workflows/duo-scenes.yml
+    with:
+      phase: qa

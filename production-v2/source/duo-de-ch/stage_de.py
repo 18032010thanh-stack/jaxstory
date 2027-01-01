@@ -1,0 +1,243 @@
+"""One Blender evaluation path. Frame checks run before the only raster sinks."""
+from pathlib import Path
+import bpy as b
+import sys,os,math,json,runpy,hashlib
+from mathutils import Vector,Quaternion
+from functools import lru_cache
+
+R=Path.cwd()
+W=R/'work'
+ep,part,phase=sys.argv[sys.argv.index('--')+1:]
+assert os.environ.get('GITHUB_ACTIONS')=='true' and phase in ('qa','render') and __debug__
+sl=ep=='slipper'
+task=json.loads((W/'tasks.json').read_text())[int(part)]
+out=W/task['tag']
+out.mkdir()
+if phase=='qa':
+    def forbid(*_):raise RuntimeError('Rasterisation disabled in preflight')
+    b.app.handlers.render_init.append(forbid)
+if sl:
+    src=W/'merged'/task['source']
+    os.environ.update(JAX_STORYTIME_REPO=str(R/'canon'),SL_WIDTH='432',S07_PROVISIONAL_ORIGINAL='1',
+                      SLIPPER_CAST_RUNTIME=str(W/'cast.blend'),S08_FAST_PACKED='0',SLIPPER_CURRENT_OUTPUT=str(out))
+    os.environ[task['environment_tag']+'_OUT']=str(out)
+    sys.argv=['blender','--','motion']
+    g={'__file__':str(src),'__name__':'native_even'}
+    exec(compile(src.read_text().split("\nif __name__=='__main__':",1)[0],str(src),'exec'),g)
+    if task['tag']=='01':g['d']['holdpars'](json.loads((src.parent/'audit/palmfit_J_selected.json').read_text())['params'])
+    seq=range(task['first_native'],task['last_native']+1)
+    assert list(seq)[task['first_native']%2::2]==task['selected_native']
+else:
+    if not task['tag'].startswith('S07_FLASH'):
+        fix=R/'v1/production-assets/source'/Path(task['blend']).parent.parent.name/'scripts/relink_project_misc.py'
+        runpy.run_path(str(fix))['restore'](next((W/'faces').rglob('textures/Misc')))
+    seq=task['frame_map']
+S=b.context.scene
+assert S.render.engine=='BLENDER_WORKBENCH',S.render.engine
+S.render.resolution_x,S.render.resolution_y=(1000,1460) if task.get('photo') else (1080,1920)
+S.render.resolution_percentage=100
+S.render.image_settings.file_format='PNG'
+S.render.image_settings.color_mode='RGB'
+S.render.image_settings.compression=12
+S.render.threads_mode='FIXED'
+S.render.threads=3
+S.display.render_aa='FXAA'
+S.display.shading.show_specular_highlight=False
+S.use_nodes=False
+role='Son' if sl else 'Lead'
+head=S.objects.get(role+' | Head')
+base=S.objects.get('Son hair') if sl else None
+@lru_cache(None)
+def solid(c):
+    m=b.data.materials.new('Block '+c)
+    m.diffuse_color=tuple((n/255.)**2.2 for n in bytes.fromhex(c))+(1.,)
+    m.roughness=.82
+    return m
+
+def dress():
+    recipe=json.loads((R/'v1/production-assets/source/teacher/replay/teacher/cast_c1/cast_recipe.json').read_text())
+    red=next(x for x in recipe['roles'] if x['alias']=='Redhead')
+    assert red['hair']=='jax' and red['id']=='TCH-REDHEAD'
+    geo=json.loads((R/'canon/assets/cast/jax/avatar.json').read_text())['accessories'][0]
+    mesh=b.data.meshes.new('Redhead crown')
+    mesh.from_pydata([(x,z,y) for x,y,z in geo['verts']],[],[face[::-1] for face in geo['faces']])
+    mesh.update()
+    hair=b.data.objects.new(red['id'],mesh)
+    S.collection.objects.link(hair)
+    hair.parent=head.parent
+    hair.location=(0,0,.575)
+    hair.scale=(1.02,)*3
+    mesh.materials.append(solid(red['hair_color']))
+    for part,key in [('Torso','body'),('Left Arm','arm'),('Right Arm','arm'),('Left Leg','L'),('Right Leg','R')]:
+        ob=S.objects.get(role+' | '+part)
+        if not ob:continue
+        # Reuse original six-island clothing UVs and the same approved Redhead outfit.
+        m=b.data.materials.new('Redhead '+part)
+        m.use_nodes=True
+        nt=m.node_tree
+        t=nt.nodes.new('ShaderNodeTexImage')
+        im=b.data.images.load(str(W/'cloth'/f'11-{key}.png'),check_existing=True)
+        if key=='arm' and part=='Left Arm':
+            import numpy as np
+            buf=np.empty(len(im.pixels),np.float32)
+            im.pixels.foreach_get(buf)
+            a=buf.reshape(640,960,4)
+            skin=tuple(head.active_material.diffuse_color[:3])
+            a[320:366,:,:3]=skin
+            a[:46,:320,:3]=skin
+            a[:320,640:,:3]=skin
+            im.pixels.foreach_set(buf)
+            im.update()
+        t.image=im
+        nt.nodes.active=t
+        nt.links.new(t.outputs['Color'],nt.nodes['Principled BSDF'].inputs['Base Color'])
+        m.diffuse_color=(.28,.02,.04,1.) if key in ('arm','body') else (.05,.065,.11,1.)
+        slot=ob.material_slots[0]
+        slot.link='OBJECT'
+        slot.material=m
+    return hair
+
+hair=dress() if head else None
+prior=[o for o in S.objects if o.type in ('MESH','CURVE') and o.name.startswith(
+    ('Son hair','Son / curved asymmetric black lock') if sl else ('Lead hair','Lead / curved asymmetric black lock'))]
+# A transformed child still wears Mum's platinum hair, glasses and pearls.
+labels={'RELAX SPA':'WELLNESS','BANK':'BANK','SCHOOL':'SCHULE','PRINCIPAL':'REKTOR',
+        'MOM':'MAMA','MUM':'MAMA','DAD':'PAPA','JUDGE':'JURY','NEXT':'WEITER',
+        'CLASSWORK':'MATHEPRÜFUNG','A+':'6','MENU':'MENÜ','NAMES':'KONTAKTE',
+        'POLICE':'POLIZEI','DAD AUDITIONS':'PAPA-CASTING','NO.':'NR.','MATH':'MATHE',
+        'MY MOM':'MAMA','MOTHER':'MAMA','CALL':'ANRUF','APPLICANT':'BEWERBER'}
+seen=set()
+for ob in list(S.objects):
+    if ob.type=='FONT':
+        ob.data=ob.data.copy()
+        old=ob.data.body.strip()
+        new=labels.get(old.upper(),old)
+        ob.data.body=new
+        ob.data.size*=min(1,len(old)/max(1,len(new)))
+        ob.scale.x=-abs(ob.scale.x)
+        if ob.data.align_x in ('LEFT','RIGHT'):
+            ob.data.align_x='LEFT' if ob.data.align_x=='RIGHT' else 'RIGHT'
+        seen.add(new)
+    if ob.type!='MESH':continue
+    name=ob.name.lower()
+    if name.startswith('pd_phone_3310 actual thick'):
+        for i,col in [(1,'244973'),(2,'7BACBC')]:
+            if i<len(ob.material_slots):
+                ob.material_slots[i].link='OBJECT'
+                ob.material_slots[i].material=solid(col)
+    elif name.startswith('pd_phone_3310 actual raised'):
+        ob.material_slots[0].link='OBJECT'
+        ob.material_slots[0].material=solid('E6EAD4')
+    elif name.startswith(('pd teddy bear | mint','pd real stitched brown')):
+        ob.material_slots[0].link='OBJECT'
+        ob.material_slots[0].material=solid('DA9455' if 'teddy' in name else 'F8C373')
+    elif 'provisional original source-fitted' in name:
+        # Colour the actual faces. No edits to grips, physics or collision envelopes.
+        colors=('E95C89','FFA3BD') if 'pink' in name else ('D5E9E6','32919B') if 'basket' in name else ('684335','291F28')
+        ob.data=ob.data.copy()
+        ob.data.materials.clear()
+        for col in colors:ob.data.materials.append(solid(col))
+        z=[v.co.z for v in ob.data.vertices]
+        cut=min(z)+(max(z)-min(z))*(.77 if 'basket' in name else .32)
+        for face in ob.data.polygons:
+            face.material_index=int(face.center.z>cut if 'shoe' not in name else face.center.z<cut)
+    elif 'slipper strap' in name or 'slipper sole' in name:
+        mod=ob.modifiers.new('Soft moulded rim','BEVEL')
+        mod.width=.009
+        mod.segments=2
+        mod.limit_method='ANGLE'
+        mod.angle_limit=.76
+for mat in list(b.data.materials):
+    if not mat.use_nodes:continue
+    for node in mat.node_tree.nodes:
+        if node.type!='TEX_IMAGE' or not node.image:continue
+        key=(node.image.name+' '+node.image.filepath+' '+mat.name).lower()
+        for name,hint in [('telephone_front_authored.png','3310 authored'),('authored_worksheet.png','a-plus worksheet')]:
+            if name in key or hint in key:
+                node.image=b.data.images.load(str(W/name),check_existing=True)
+                seen.add(name)
+        if any(t in key for t in ('classroom_wood','oak_floor','classroom_window','grass.jpg','wood.jpg')):
+            mat.diffuse_color=(.25,.52,.76,1.) if 'window' in key else (.22,.49,.15,1.) if 'grass' in key else (.64,.40,.20,1.)
+            node.image=None
+        if node.image:assert node.image.source not in ('MOVIE','SEQUENCE')
+print('LETTERING',sorted(seen),flush=True)
+
+def face_id():
+    if not head or not head.active_material:return ''
+    m=head.active_material
+    return (m.name,tuple(n.image.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image)) if m.use_nodes else m.name
+
+def update():b.context.view_layer.update()
+def evaluate(i,f):
+    update()
+    cam=S.camera
+    prior_pose=face_id()
+    old=cam.matrix_world.copy()
+    assert all(math.isfinite(x) for row in old for x in row) and 1<=cam.data.lens<=300
+    saved=[(o,o.hide_render) for o in prior]
+    for o,_ in saved:o.hide_render=True
+    if hair:
+        hair.hide_render=head.hide_render or (next((v for o,v in saved if o==base),False) if sl else False)
+        assert hair.parent==head.parent and len(hair.data.vertices)>0
+        if sl and task['tag'] in ('04','16'):
+            transformed=221<=f<2661
+            assert hair.hide_render==transformed,('TRANSFORM',f)
+            for key in ('Son | transformation platinum hair and square frames','Son | transformation pearl necklace'):
+                assert any(not x.hide_render for x in S.objects[key].children_recursive if x.type=='MESH')==transformed,(f,key)
+    swapped=[]
+    if sl:
+        for ob in shoe_parts:
+            slot=ob.material_slots[0]
+            prev=slot.material
+            if not prev:continue
+            swapped.append((slot,slot.link,prev))
+            slot.link='OBJECT'
+            r,green,blue=prev.diffuse_color[:3]
+            mint=green>=blue*.80 and green>r
+            slot.material=solid(('67C7BB' if mint else '357EC1') if 'sole' in ob.name.lower() else ('B1ECE0' if mint else '7EC9EE'))
+    cam.data.dof.use_dof=False
+    # Small arc about a point on the original optical axis; neutral at each cut.
+    a,z=next((a,z) for a,z in spans if a<=f<=z)
+    theta=math.radians(1.15)*math.sin(math.pi*(f-a)/max(1,z-a))**2
+    if task.get('photo') or task['tag'] in ('S07_FLASH_R2','08','S02_06'):theta=0
+    pivot=old@Vector((0,0,-4))
+    delta=Quaternion((0,0,1),theta)
+    M=(delta.to_matrix().to_4x4()@old)
+    M.translation=pivot+delta@(old.translation-pivot)
+    cam.matrix_world=M
+    update()
+    assert (cam.matrix_world.translation-old.translation).length<.13
+    assert prior_pose==face_id(),'V1 expression drift'
+    assert not any(o.type=='FONT' and not o.hide_render and o.scale.x>0 for o in fonts)
+    row=[i,f,task['tag'],[round(x,3) for x in cam.matrix_world.translation],round(cam.data.lens,3),
+         bool(hair and not hair.hide_render),str(prior_pose)]
+    with (W/'poses.jsonl').open('a') as h:print(json.dumps(row),file=h)
+    if phase=='render':
+        if task['tag']=='08':
+            g['fluid'].fluid_passes(b,S,g['water'],out,i)
+        else:
+            S.render.filepath=str(W/f'{i:04}.png')
+            b.ops.render.render(write_still=True)
+    cam.matrix_world=old
+    for o,hidden in saved:o.hide_render=hidden
+    for slot,link,prev in swapped:
+        slot.material=prev
+        slot.link=link
+    update()
+fonts=[o for o in S.objects if o.type=='FONT']
+shoe_parts=[o for o in S.objects if o.name.lower().startswith(('slipper sole','slipper strap')) and o.type=='MESH' and o.material_slots]
+spans=[(task['first_native'],task['last_native'])] if sl else task['source_native_ranges']
+for row in seq:
+    if sl:
+        f=row
+        g[task['pose']](f)
+        g[task['camera']](f)
+        if f%2:continue
+        i=f//2
+    else:
+        f=row['source_native_f']
+        i=row['output_f']
+        S.frame_set(row['blender_local_f'])
+    assert f==i*2
+    evaluate(i,f)
+if phase=='qa':assert not list(out.rglob('*.png'))

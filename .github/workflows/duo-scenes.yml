@@ -1,0 +1,100 @@
+name: DE-CH · V1 whole scenes
+on:
+  workflow_call:
+    inputs:
+      phase:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  scene:
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: [slipper, pick-dad]
+        scene: [S01, S02, S03, S04, S05, S06, S07, S08]
+        exclude:
+          - ep: pick-dad
+            scene: S08
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      D: production-v2/source/duo-de-ch
+      EP: ${{ matrix.ep }}
+      SC: ${{ matrix.scene }}
+      PHASE: ${{ inputs.phase }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '3'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            production-v2/source/duo-de-ch
+            production-v2/source/teacher-v2/camera
+            production-v2/source/pick-dad-v2
+            production-v2/source/slipper-v2
+      - uses: actions/cache@v4
+        id: qa
+        if: inputs.phase == 'qa'
+        with:
+          path: proof
+          key: duo-qa-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
+      - uses: actions/download-artifact@v4
+        if: inputs.phase == 'render'
+        with:
+          name: qa-${{ matrix.ep }}-${{ matrix.scene }}
+          path: proof
+      - if: steps.qa.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
+          path: v1
+          persist-credentials: false
+          sparse-checkout: |
+            production-assets/source/teacher/replay/teacher/cast_c1
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper' || 'production-assets/source/pick-dad' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s04-o' || 'production-assets/source/pick-dad-scene04' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s04-q' || 'production-assets/source/pick-dad-scene05' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s05-i' || 'production-assets/source/pick-dad-scene06' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s06-g' || 'production-assets/source/pick-dad-scene07' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s07-h' || 'production-assets/final-candidates/pick-dad-native1080-av-draft/recipes' }}
+            ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-scene08-d' || 'production-assets/source/pick-dad/scripts' }}
+            production-assets/final-candidates/slipper-v1-native1080-av/scripts
+      - if: steps.qa.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: 80a4d152e7f34c38513b5b0d8279552b41dc468f
+          path: canon
+          persist-credentials: false
+          sparse-checkout: |
+            assets/cast
+            lab/v2
+            scripts
+            handoff/face
+      - if: steps.qa.outputs.cache-hit != 'true'
+        run: bash production-v2/source/teacher-v2/camera/install.sh blender
+      - if: steps.qa.outputs.cache-hit != 'true'
+        run: |
+          set -eo pipefail
+          xvfb-run -a python3 "$D/scene.py" "$EP" "$SC" "$PHASE" > scene.log 2>&1 || { tail -70 scene.log; exit 1; }
+          grep -E '^LETTERING| PASS ' scene.log | tail -12
+      - if: inputs.phase == 'qa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ matrix.ep }}-${{ matrix.scene }}
+          path: proof/
+          if-no-files-found: error
+      - if: inputs.phase == 'render'
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture-${{ matrix.ep }}-${{ matrix.scene }}
+          path: picture/
+          if-no-files-found: error
+          retention-days: 14
