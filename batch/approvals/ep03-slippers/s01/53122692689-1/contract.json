@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "style": "stylized_3d_roblox_cartoon",
+  "duration_policy": "source_clock_unchanged",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "source_clock_sha256": "95a8f8d0dd855f4ff5923f0ddaec6ba754e046786f6e358bb50e278ab311a52e",
+  "story_sha256": "07cae98a513aa8b27d81b92640f52a4c673f5c8a3efe6814e99c77868083c3e3",
+  "donor_snapshot_sha256": "dbd0f2726666d53fc5f1d13363adcec4cdd05180feeb3b6b79709a80bf88a999",
+  "source_roles": {
+    "older": {
+      "source_actor_id": "source-black-hair-older-narrator",
+      "role": "Opening narrator performs rule/calendar and wrapping, receives blue gift, points out global slipper gag and closes to audience. Distinct from younger on actual 7.7–8.83s.",
+      "location": "living room family wrapping table, actual front door/return and final narration",
+      "family_role": "older_black_hair_son",
+      "story_lead": true,
+      "whole_source_role_rationale": "Opening narrator performs rule/calendar and wrapping, receives blue gift, points out global slipper gag and closes to audience. Distinct from younger on actual 7.7–8.83s.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "younger": {
+      "source_actor_id": "source-black-hair-younger-sandwich-brother",
+      "role": "Distinct black T-shirt younger child explicitly the brother who wraps half a sandwich; no narrator role transfer.",
+      "location": "same family wrapping table, half-sandwich beat",
+      "family_role": "younger_black_hair_brother",
+      "story_lead": false,
+      "whole_source_role_rationale": "Distinct black T-shirt younger child explicitly the brother who wraps half a sandwich; no narrator role transfer.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "mom": {
+      "source_actor_id": "source-mint-mother-platinum",
+      "role": "Same platinum-haired mint/cream adult on scarf, missing closet slippers, unwrap surprise and worldwide returns, then wraps Dad.",
+      "location": "same family living and dressing room; original closet and returned gifts",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Same platinum-haired mint/cream adult on scarf, missing closet slippers, unwrap surprise and worldwide returns, then wraps Dad.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "dad": {
+      "source_actor_id": "source-auburn-muscular-father",
+      "role": "Same actual muscular russet/tank adult at secret blue parcel, flashback, mail distribution, joyful holiday sign and wrapped finale.",
+      "location": "same family lounge and closet; outgoing mailbox and wrapped-present ending",
+      "family_role": "muscular_dad",
+      "story_lead": false,
+      "whole_source_role_rationale": "Same actual muscular russet/tank adult at secret blue parcel, flashback, mail distribution, joyful holiday sign and wrapped finale.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "grandma": {
+      "source_actor_id": "source-silver-curl-grandmother",
+      "role": "Older household relative with round glasses and floral clothing; specifically wraps socks, appears again near returned parcels.",
+      "location": "same family living/wrapping room",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Older household relative with round glasses and floral clothing; specifically wraps socks, appears again near returned parcels.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "stranger": {
+      "source_actor_id": "source-green-top-gift-exchange-stranger",
+      "role": "Separate tan boy/man green shirt at door bringing recipient gift; later green-shirt giver returns in worldwide story; not a sibling or Dad.",
+      "location": "front porch doorstep; later return montage",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Separate tan boy/man green shirt at door bringing recipient gift; later green-shirt giver returns in worldwide story; not a sibling or Dad.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "neighborA": {
+      "source_actor_id": "source-light-hair-first-outside-giver",
+      "role": "Separate blond/light-outfit first outside recipient-side giver; retain non-family identity.",
+      "location": "outside first neighbor gate",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Separate blond/light-outfit first outside recipient-side giver; retain non-family identity.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "neighborB": {
+      "source_actor_id": "source-brunette-turquoise-mother",
+      "role": "Adult brunette receiving gift outside and celebrating the returned-family-gift concept, not household Mom.",
+      "location": "first outside recipient; later shared celebration",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Adult brunette receiving gift outside and celebrating the returned-family-gift concept, not household Mom.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    },
+    "neighborC": {
+      "source_actor_id": "source-gray-hair-outside-mother",
+      "role": "Older gray/blue-haired outside recipient, distinct from household floral Grandma.",
+      "location": "another outside recipient",
+      "family_role": "other",
+      "story_lead": false,
+      "whole_source_role_rationale": "Older gray/blue-haired outside recipient, distinct from household floral Grandma.",
+      "role_evidence": {
+        "path": "role-source-evidence.json",
+        "sha256": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+      }
+    }
+  },
+  "targets": {
+    "Redhead": {
+      "donor_id": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9 common_cast approved rear R3",
+      "donor_source_actor_id": null,
+      "canonical_actor_id": "Redhead",
+      "family_role": "redhead_older_main",
+      "story_assignment": "lead",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve exact approved canonical Redhead hair/skin/face/native rig, red-black streetwear jacket, black inner, star necklace, jeans",
+      "identity_overrides": {},
+      "outfit_elements": {
+        "outer": "red_black_streetwear_jacket",
+        "inner": "black_shirt",
+        "necklace": "star",
+        "pants": "jeans"
+      },
+      "outfit_witness": {
+        "path": "canonical-outfit-evidence.json",
+        "sha256": "0eec81dcd7296a6225bb791863a0c1e3523546265553fea8d39897bc9b071725"
+      }
+    },
+    "Brother": {
+      "donor_id": "Slipper_Cast_Authoring exact a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666 SL.CH.BROTHER",
+      "donor_source_actor_id": "source-black-hair-younger-sandwich-brother",
+      "canonical_actor_id": "Brother",
+      "family_role": "younger_black_hair_brother",
+      "story_assignment": "younger source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "Mom": {
+      "donor_id": "Slipper_Cast_Authoring exact a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666 SL.CH.MOM_REAL",
+      "donor_source_actor_id": "source-mint-mother-platinum",
+      "canonical_actor_id": "Mom",
+      "family_role": "other",
+      "story_assignment": "mom source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "DadTank": {
+      "donor_id": "fab215a8b29ad0964e01d9b3727cef7dae5b00ac approved original Slipper E muscular tank rig",
+      "donor_source_actor_id": "source-auburn-muscular-father",
+      "canonical_actor_id": "DadTank",
+      "family_role": "muscular_dad",
+      "story_assignment": "dad source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "Grandma": {
+      "donor_id": "Independent new actual fixed source-role R6 donor, provider neutral topology identity verified",
+      "donor_source_actor_id": "source-silver-curl-grandmother",
+      "canonical_actor_id": "Grandma",
+      "family_role": "other",
+      "story_assignment": "grandma source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "stranger": {
+      "donor_id": "Independent new actual fixed source-role R6 donor, provider neutral topology identity verified",
+      "donor_source_actor_id": "source-green-top-gift-exchange-stranger",
+      "canonical_actor_id": "stranger",
+      "family_role": "other",
+      "story_assignment": "stranger source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "neighborA": {
+      "donor_id": "Independent new actual fixed source-role R6 donor, provider neutral topology identity verified",
+      "donor_source_actor_id": "source-light-hair-first-outside-giver",
+      "canonical_actor_id": "neighborA",
+      "family_role": "other",
+      "story_assignment": "neighborA source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "neighborB": {
+      "donor_id": "Independent new actual fixed source-role R6 donor, provider neutral topology identity verified",
+      "donor_source_actor_id": "source-brunette-turquoise-mother",
+      "canonical_actor_id": "neighborB",
+      "family_role": "other",
+      "story_assignment": "neighborB source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    },
+    "neighborC": {
+      "donor_id": "Independent new actual fixed source-role R6 donor, provider neutral topology identity verified",
+      "donor_source_actor_id": "source-gray-hair-outside-mother",
+      "canonical_actor_id": "neighborC",
+      "family_role": "other",
+      "story_assignment": "neighborC source role retained unchanged",
+      "wardrobe": "preserve",
+      "outfit_intent": "Preserve genuine fixed native role-specific identity and defined costume through all source events",
+      "identity_overrides": {}
+    }
+  },
+  "mapping": {
+    "older": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "Owner-directed canonical Redhead older brother performs the actual older narrator story without replacing separately identified younger black-shirt sandwich brother"
+    },
+    "younger": {
+      "actor": "Brother",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified younger role retained through same locations and causal action."
+    },
+    "mom": {
+      "actor": "Mom",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified mom role retained through same locations and causal action."
+    },
+    "dad": {
+      "actor": "DadTank",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified dad role retained through same locations and causal action."
+    },
+    "grandma": {
+      "actor": "Grandma",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified grandma role retained through same locations and causal action."
+    },
+    "stranger": {
+      "actor": "stranger",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified stranger role retained through same locations and causal action."
+    },
+    "neighborA": {
+      "actor": "neighborA",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified neighborA role retained through same locations and causal action."
+    },
+    "neighborB": {
+      "actor": "neighborB",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified neighborB role retained through same locations and causal action."
+    },
+    "neighborC": {
+      "actor": "neighborC",
+      "change_intent": "retain_role",
+      "why": "Independently source-identified neighborC role retained through same locations and causal action."
+    }
+  },
+  "beats": [
+    {
+      "source_ordinals": [
+        0,
+        327
+      ],
+      "roles": [
+        "older",
+        "mom",
+        "grandma",
+        "stranger"
+      ],
+      "event": "Daily gift exchange system, real four-pulse calendar page reaching/release action, actual wrapping, two actual gift custody transfers (stranger→older narrator→Mom), narrator reacts when Mom takes gift before date25.",
+      "intent": "Make rule visible in action before surprise.",
+      "prop_ids": [
+        "Narrator red wrapped gift",
+        "Gift wrapping-paper roll",
+        "Blue exchange recipient gift",
+        "Calendar day-count physical top hinge"
+      ]
+    },
+    {
+      "source_ordinals": [
+        328,
+        667
+      ],
+      "roles": [
+        "older",
+        "mom",
+        "grandma",
+        "younger",
+        "dad"
+      ],
+      "event": "Scarf, socks, half sandwich, Dad changes unknown daily gift",
+      "intent": "Contrasting distinct familiar gifts prepare the mystery and visual joke.",
+      "prop_ids": [
+        "Mint knit scarf Mom folds",
+        "Grandma knit socks in actual hand",
+        "Brother unexpected real sandwich",
+        "Causal outgoing blue package"
+      ]
+    },
+    {
+      "source_ordinals": [
+        668,
+        927
+      ],
+      "roles": [
+        "mom",
+        "dad"
+      ],
+      "event": "Same cabinet found bare; flashback reveals Dad took/mails actual pink footwear",
+      "intent": "Mom missing something motivates flashback and establishes culprit and identifiable pink pair before reactions.",
+      "prop_ids": [
+        "Closet heavy hinge -1",
+        "Original distinct pink pair on closet shelf",
+        "Causal outgoing blue package"
+      ]
+    },
+    {
+      "source_ordinals": [
+        928,
+        1383
+      ],
+      "roles": [
+        "older",
+        "dad",
+        "mom"
+      ],
+      "event": "Global shipping, Dad holiday sign and narrator pointing out dad’s broad-scale gag",
+      "intent": "Show causal scale and cheerful Dad while Mom initially does not know what happened.",
+      "prop_ids": [
+        "Worldwide rotating rounded globe",
+        "Solid holiday sign board"
+      ]
+    },
+    {
+      "source_ordinals": [
+        1384,
+        2023
+      ],
+      "roles": [
+        "older",
+        "mom",
+        "grandma",
+        "dad",
+        "stranger",
+        "neighborA",
+        "neighborB",
+        "neighborC"
+      ],
+      "event": "Returned pink pair, then many returns from neighbor families with flags and pile, Mom joy",
+      "intent": "Recognizable pink slippers visually echo the earlier theft before escalation changes the consequence.",
+      "prop_ids": [
+        "Mom first returned pink pair",
+        "Returned floor slippers 06"
+      ]
+    },
+    {
+      "source_ordinals": [
+        2024,
+        2360
+      ],
+      "roles": [
+        "older",
+        "mom",
+        "dad"
+      ],
+      "event": "Dad hides; Mom wraps him with readable Dec31 tag; narrator closeout",
+      "intent": "Cause-and-effect reversal; Dad himself now goes into Mom’s gift box, preserve near-frontal readable sign and closing character.",
+      "prop_ids": [
+        "Wrap Dad tall box",
+        "Near-front date typography"
+      ]
+    }
+  ],
+  "role_anchors": [
+    {
+      "scene": "s01",
+      "role": "older",
+      "output_ordinal": 49,
+      "part_id": "root",
+      "expected_world_xyz": [
+        -0.649999976,
+        5.342999935,
+        2.624000072
+      ],
+      "tolerance": 0.006,
+      "why": "Actual CURRENT R29 fresh GitHub provider evaluated source ordinal98 and genuine Redhead role root; exact prior R28 source pose and canonical identity unchanged. Current art-only owner cartoon palette."
+    }
+  ],
+  "project": {
+    "id": "jax_family",
+    "branch": "jax-family",
+    "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "lifecycle": "new",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "24dfd600a8257aee73ce10ca4362f3fcdf87210080b557fffb765620944f2f50"
+    }
+  },
+  "language_policy": {
+    "mode": "owner_vi_batch_20261231",
+    "batch_id": "jax-family-batch-20261231",
+    "episode_id": "ep03-slippers",
+    "why": "Owner explicitly authorized only current set of four original source hashes to use Vietnamese dialogue and subtitles; preserve supplied native non-speech source only via authorized separation.",
+    "owner_approval": {
+      "path": "language-policy-approval.json",
+      "sha256": "b7789c5b5dc2168f78cd1a99dec63ea7d011d256c88b91dba7ea8e373f1163d3"
+    },
+    "script": "vi",
+    "voice": "vi",
+    "subtitle": "vi"
+  },
+  "dialogue_script": {
+    "path": "dialogue-script-vi.txt",
+    "sha256": "3b21b2b1711a10ee8357f5bb1924fced0de529c48ebb437aaf1e38e116f2fc1f"
+  },
+  "script_language_review": "Producer translated whole actual English caption source into natural Vietnamese on identical source clock; preserves each gift and worldwide reversal. Root separately approved shorter sandwich/open-day/escalation cues at same time. Independent voice listening and original-stem preservation pending."
+}
