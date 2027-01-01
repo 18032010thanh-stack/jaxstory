@@ -1,0 +1,68 @@
+name: TEACHER • offline Vietnamese dialogue on CPU
+on:
+  push:
+    branches: [studio/teacher39-family]
+    paths: ['.github/workflows/teacher-full-voice.yml', 'production-v2/source/teacher-v2/camera/vi/**']
+permissions:
+  contents: read
+jobs:
+  cue-timing:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout authorized project master and Vietnamese lines
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-v2/source/teacher-v2/camera/vi
+            production-v2/delivery/teacher39-family
+      - name: Pinned CPU speech model (no source soundtrack)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/voice-env"
+          source "$RUNNER_TEMP/voice-env/bin/activate"
+          mkdir -p "$RUNNER_TEMP/voice-wheels" "$RUNNER_TEMP/voice-model" "$RUNNER_TEMP/cue-proof"
+          pip -q download --no-deps --only-binary=:all: piper-tts==1.9.3 -d "$RUNNER_TEMP/voice-wheels"
+          wheel=$(find "$RUNNER_TEMP/voice-wheels" -name '*.whl' -type f)
+          echo "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002  $wheel" | sha256sum -c -
+          pip -q install "$wheel"
+          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium'
+          model="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/vi_VN-vais1000-medium.onnx?download=true" -o "$model"
+          echo "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471  $model" | sha256sum -c -
+          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/vi_VN-vais1000-medium.onnx.json" -o "$model.json"
+          curl -fLsS --retry 2 --max-time 60 "$base/MODEL_CARD" -o "$RUNNER_TEMP/cue-proof/MODEL_CARD"
+          export MODEL_PATH="$model"
+          python - <<'PY'
+          import os,pathlib,hashlib
+          p=pathlib.Path(os.environ['MODEL_PATH']+'.json'); b=p.read_bytes()
+          assert len(b)==6197 and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='69c398d741f9797dd41ed1f8c6a222d1dca912ef'
+          PY
+          echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
+
+      - name: Fit Vietnamese lines to scene timing
+        run: |
+          set -euo pipefail
+          export MODEL_PATH="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /tmp/audio-install.log
+          pip install -q scipy soundfile numpy
+          mkdir -p voiced
+          python production-v2/source/teacher-v2/camera/vi/voice.py
+          cp timing.json "$RUNNER_TEMP/cue-proof/MODEL_CARD" voiced/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speech-timing
+          path: timing.json
+      - name: Keep existing effects and backing after removing English speech
+        env:
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python production-v2/source/teacher-v2/camera/vi/bed.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teacher-vi-track
+          path: voiced/
+          retention-days: 7
