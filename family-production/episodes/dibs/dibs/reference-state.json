@@ -1,32 +1,63 @@
 {
-  "actual_scope": "Actual complete 114 pose local typed evidence; no local prior stock target/donor snapshot of R14. GitHub will supply fresh authoritative collector before 3-role review, then two diagnostics only.",
+  "actual_scope": "Actual 114-pose R16 typed native measurement. Previously the R14 arguing shot failed the visual gate: the shared receiver was hidden behind the palms. Only its distinct mother reveal passed an individual image check. This new input must still pass stock collection and three reviewers on the actual remote native, then fresh GitHub picture review. No current visual approval.",
   "local_independent_scope": {
     "aperture_probes": 13284,
+    "camera45_source_silhouette_ndc": [
+      0.28125,
+      0.52567,
+      0.48548,
+      0.50764
+    ],
     "changed_fixture_broadphase": 124,
     "changed_fixture_tests": 174420,
+    "connected_shaft_measurement_frames": 40,
+    "contested_k45_endpoints": {
+      "Brother | Right Arm": {
+        "inside_receiver_long_axis": [
+          4e-05,
+          0.11495
+        ],
+        "max_palm_obb_depth": 0.058661,
+        "polygon_overlaps": 140,
+        "prop_vertices_in_palm": 449
+      },
+      "Redhead | Left Arm": {
+        "inside_receiver_long_axis": [
+          0.94699,
+          1.0
+        ],
+        "max_palm_obb_depth": 0.070398,
+        "polygon_overlaps": 171,
+        "prop_vertices_in_palm": 634
+      }
+    },
+    "first_younger_release_ordinal": 88,
+    "minimum_connected_visible_middle_ratio": 0.95062,
     "pose_count": 114,
     "residual_actor_fixture_count": 0,
+    "saved_c04_late28_poses_max_matrix_error": 2.9802322387695312e-08,
+    "shaft_along_length_probes_per_frame": 81,
     "unbounded_rays": 0
   },
-  "mode": "first-ever-stock-GitHub-R14",
+  "mode": "first-ever-stock-GitHub-R16",
   "original_sha256_from_source_clock": "2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
   "target": {
     "fields": {
       "active_cameras_and_lenses_114": "976b4d54063bc851fa5db55e60cbc2d7cb3eb46bb67fddeba50df0489868ad42",
       "lighting_114": "47b5f9b1862facdc61566d0763ff81087f64c46314cda3861c53ed8d9f161ce0",
-      "material_image_bindings": "43ad8f16a0d11e7d70c3d4cbe83afeee876b5cebdc53e58167cfadcb060e52ad",
-      "packed_images": "cc2a41c60aed6abaaa52f409223f8eb2755b9b964d93b254c34a1505764ff774",
+      "material_image_bindings": "7e91b52f64584a2093adc30ef6736de44c71e0abd4ca8fe5b577c3762ac4973c",
+      "packed_images": "8ea8b1bf84ff843fb78671939b63d30639b5a3138ba10a8f3d71f4c72721624a",
       "real_local_geometry": "e05773f1a84693bda1dc306b53adedfec14f35769d61fb3faaad019ee7ce8d95",
       "roles_and_set_inventory": "8c50af003b024bf54e0776b838a3edf149964dbd5113981d6a6be3551edcedd4",
       "scene_objects_and_parenting": "98f41b25158ad594308d180ff289b4953583b321ca99fc805df8a70da82208b1",
       "visibility_114": "27078444bee9d94dff95a464d9ba252f249b280be5af6bf785fb3dad2678389e",
-      "world_basis_quantized_114": "d4528b53e5c94e6ad3833105e5561c902fdae0863bb3837c631008786f090067"
+      "world_basis_quantized_114": "2ae01e4bb744e2fedfbf68669b9ebe2f862f652fb7a5798f12b33f661ebfb7ff"
     },
     "frames": 114,
     "meshes": 110,
-    "native_sha256": "806fb3980b48907e56053ae0ca5500e0ca62223fe16aae5f255da4a14371804b",
+    "native_sha256": "3b17e04c1f4fc8f59a621bab9cf33a37a2fdcab1860d8adeccb3f4bc9e4492b4",
     "objects": 147,
-    "packed_image_slots": 30,
+    "packed_image_slots": 32,
     "scope": "Data-only typed observation; official stock per-frame snapshot, physical signoffs and visual witnesses are separate and required. Transform equivalence may need cross-OS numeric review."
   }
 }

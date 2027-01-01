@@ -68,9 +68,9 @@ def apply_init(stage,pub,output,url,tool):
 def render(stage,pub,output,url,tool):
     w=Path(stage);job=w/'scene';c=w/'controller';out=Path(output);expect={'job_sha256':digest(job/'job.json'),'manifest_sha256':digest(w/'store/snapshots/input-lock.json')}
     b=wait_control(url,'render-go',expect)
-    require(b['decision']=='render_v11_witness_only' and b['witness_ordinals']==[45,95] and b['restore_verified'] is True,'invalid/missing actual root go')
+    require(b['decision']=='render_v11_witness_only' and b['witness_ordinals']==[45] and b['restore_verified'] is True,'invalid/missing actual root go')
     plan=c/'runner-plan.json'
-    run(c/'private-stage.log',[sys.executable,tool,'runner-partition',job,c/'capacity.json',plan,'--workers','1','--only','45:45','--only','95:95'])
+    run(c/'private-stage.log',[sys.executable,tool,'runner-partition',job,c/'capacity.json',plan,'--workers','1','--only','45:45'])
     e=ctx();pr=read(c/'job-provider-readback.json')
     proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':digest(plan),'repository':e['repository'],'workflow_commit':e['workflow_commit'],'run_id':int(e['run_id']),'run_attempt':int(e['run_attempt']),'job_id':int(pr['id']),'job_key':e['job'],'runner_name':e['runner_name'],'status':'in_progress','job_evidence':{'path':'job-provider-readback.json','sha256':digest(c/'job-provider-readback.json')}}
     record(c/'runner-proof.json',proof)
@@ -86,7 +86,7 @@ def render(stage,pub,output,url,tool):
     run(c/'private-stage.log',[sys.executable,tool,'render',job,'--threads',str(threads),'--runner-plan',plan,'--shard','shard-01','--runner-proof',c/'runner-proof.json'])
     run(c/'private-stage.log',[sys.executable,tool,'plan',job,'--deep'])
     receipt=read(job/'runner-receipt.json')
-    record(out/'witness-public-receipt.json',{'context':ctx(),'job_sha256':digest(job/'job.json'),'runner_receipt_sha256':digest(job/'runner-receipt.json'),'frame_ordinals':[45,95],'status':'actual rendered native witness data, QA pending'})
+    record(out/'witness-public-receipt.json',{'context':ctx(),'job_sha256':digest(job/'job.json'),'runner_receipt_sha256':digest(job/'runner-receipt.json'),'frame_ordinals':[45],'status':'actual rendered native witness data, QA pending'})
     encrypt_checkpoint(w,out/'witness-private.enc',pub,'witness-private',lambda p:p.parts[0] in {'scene','controller'})
 def failure(stage,pub,output):
     w=Path(stage);out=Path(output);out.mkdir(mode=0o700,parents=True,exist_ok=True)
