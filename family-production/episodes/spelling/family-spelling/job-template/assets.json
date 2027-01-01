@@ -1,0 +1,97 @@
+{
+  "assets": {
+    "birthday-rake": {
+      "category": "specialized_small",
+      "fallback_reason": "Correct support must be the same wooden tool in Dad’s palm with five candle sockets on the tines even when the camera cuts.",
+      "fit_note": "Correct support must be the same wooden tool in Dad’s palm with five candle sockets on the tines even when the camera cuts.",
+      "method": "self_build",
+      "provenance": "Original source-specific geometry built via attached authoring script, no third-party mesh copied.",
+      "search_attempts": [
+        {
+          "outcome": "No matching repositories in checked connector queries; certified native kitchen catalog has none.",
+          "query": "GitHub repos: \"garden rake\" \"3D\" license:cc0-1.0; \"garden rake\" blender model"
+        },
+        {
+          "outcome": "No matching combined story-specific asset. Authored five spaced teeth with compatible wax/wick mounts.",
+          "query": "GitHub repos: \"five\" \"candles\" \"rake\" glTF, \"birthday candles\" \"3D\" \"rake\""
+        }
+      ]
+    },
+    "cake-card": {
+      "category": "specialized_small",
+      "fallback_reason": "Child asks for cake using simple tiered party illustration. Not imported source pixels.",
+      "fit_note": "Child asks for cake using simple tiered party illustration. Not imported source pixels.",
+      "method": "self_build",
+      "provenance": "Original source-specific geometry built via attached authoring script, no third-party mesh copied.",
+      "search_attempts": [
+        {
+          "outcome": "No matching licensed source result in checked GitHub query; unlike food models this is a flat drawing.",
+          "query": "cake birthday flashcard 3d gltf license:cc0-1.0"
+        }
+      ]
+    },
+    "candles": {
+      "category": "specialized_small",
+      "fallback_reason": "Five short actual wax bodies, wicks and separate stylized flames sized to these rake sockets.",
+      "fit_note": "Five short actual wax bodies, wicks and separate stylized flames sized to these rake sockets.",
+      "method": "self_build",
+      "provenance": "Original source-specific geometry built via attached authoring script, no third-party mesh copied.",
+      "search_attempts": [
+        {
+          "outcome": "No matching verified model in checked repository index. Local official Kenney library has no birthday candle model.",
+          "query": "GitHub repositories: birthday candle glb license:cc0-1.0"
+        }
+      ]
+    },
+    "entry-doors": {
+      "category": "architecture",
+      "fit_note": "Opposed violet leaves 4.10 units each, cast exits through actual jamb and contiguous porch.",
+      "method": "self_build",
+      "provenance": "Reauthored from visible source dimensions and shot needs; operated door leaves, legs and supported tabletop."
+    },
+    "front-entry": {
+      "category": "architecture",
+      "fit_note": "H3 native native-sized actor reach and actual room volume; disjoint entry and kitchen sets linked by motivated source cut.",
+      "method": "self_build",
+      "provenance": "scene-H3-v11-r02/authoring.py, created for this family kitchen and adjacent front entry, no imported maps."
+    },
+    "kitchen-cabinets": {
+      "category": "architecture",
+      "fit_note": "H3 native native-sized actor reach and actual room volume; disjoint entry and kitchen sets linked by motivated source cut.",
+      "method": "self_build",
+      "provenance": "scene-H3-v11-r02/authoring.py, created for this family kitchen and adjacent front entry, no imported maps."
+    },
+    "kitchen-shell": {
+      "category": "architecture",
+      "fit_note": "H3 native native-sized actor reach and actual room volume; disjoint entry and kitchen sets linked by motivated source cut.",
+      "method": "self_build",
+      "provenance": "scene-H3-v11-r02/authoring.py, created for this family kitchen and adjacent front entry, no imported maps."
+    },
+    "maple-table": {
+      "category": "furniture",
+      "fit_note": "True tabletop 6.84 x 8.66, top z4.28, supported on four 4.02-unit legs; narrower left side allows genuinely held birthday rake to clear. Oval toddler sole probes checked.",
+      "method": "self_build",
+      "provenance": "Reauthored from visible source dimensions and shot needs; operated door leaves, legs and supported tabletop."
+    },
+    "spelling-blocks": {
+      "category": "specialized_small",
+      "fallback_reason": "Author model with four independent anchors and visible face letters at native staging scale.",
+      "fit_note": "Author model with four independent anchors and visible face letters at native staging scale.",
+      "method": "self_build",
+      "provenance": "Original source-specific geometry built via attached authoring script, no third-party mesh copied.",
+      "search_attempts": [
+        {
+          "outcome": "Primary README/license reviewed: public print stencils for painting, art CC BY 4.0; not finished color-matched lettered prop meshes. No files taken.",
+          "query": "GitHub repositories: \"alphabet blocks\" \"3D\"; nodrej/homemade-kids-blocks @ f164ff7b6df41dc2725ec1144028621d12e1e097"
+        }
+      ]
+    },
+    "reused-episode-heart": {
+      "category": "other",
+      "method": "self_build",
+      "provenance": "Same existing original H2/S7 knitted 32-sample extruded heart silhouette authored for this episode; no external asset/image/video attached. Six independent source-timed S14 particles.",
+      "fit_note": "Soft non-solid hearts approximately .12–.51 units, in free air above child face."
+    }
+  },
+  "schema": 1
+}

@@ -1,0 +1,150 @@
+{
+  "stage": "private support cast prepared/reopened; NOT a V1.1 visual gate",
+  "native_sha256": "c54d6deaee906611ef86e6115df1509620584c50fc00696ffd6e377eb80f1d3e",
+  "donor": "ad3208ce41c21d042b13e917b6f7557e339c2986d89a0075d32d0b59f5cf6edf",
+  "objects": 97,
+  "checks": {
+    "BabySister": {
+      "rest_and_pivots": {
+        "Torso": [
+          42,
+          44,
+          0.0
+        ],
+        "Head": [
+          517,
+          846,
+          0.0
+        ],
+        "Left Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Left Leg": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Leg": [
+          42,
+          44,
+          0.0
+        ]
+      },
+      "states_source_sha256": {
+        "47": "a8e8a83147906362dd762e2ae36f5a8a260c73ca9761fef04f53fa14dd1aa298",
+        "115": "192ed9790e1664f49988763814e57b3bb697fbcf725c37a740f53d557066f8d4",
+        "48": "f4e6a18e50a1b2016a770e67c7b47974de4124fb07f60cf169704045b29140d4",
+        "59": "d3bdf51c4d4a41221ac2861f2b17d05d14411f2e1b698f7a93b314902489ae3e"
+      },
+      "wardrobe": [
+        "d56eab4e2389795e03ad68dce192d278be931a790da96c9095bdf417db9344af",
+        "245b1af3b3ff8574930195cbb0dc8390bfdb105a04d783f3249fa27744960839",
+        "6056b7fddccb2350d5d703016701a4906ab00afc9ea02b486cb4f851007388b2"
+      ],
+      "skin": "f3ece5",
+      "role_scale": 0.424,
+      "active_face": "Family Misc 47"
+    },
+    "Grandpa": {
+      "rest_and_pivots": {
+        "Torso": [
+          42,
+          44,
+          0.0
+        ],
+        "Head": [
+          517,
+          846,
+          0.0
+        ],
+        "Left Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Left Leg": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Leg": [
+          42,
+          44,
+          0.0
+        ]
+      },
+      "states_source_sha256": {
+        "47": "a8e8a83147906362dd762e2ae36f5a8a260c73ca9761fef04f53fa14dd1aa298",
+        "96": "8e516a4b41f3b7646fd1395c75ce036f02ff71bd462de88028f58aa9d082aecf",
+        "102": "589580ef67fc9f6850b37e442e2b1ec2f3f2cc17d9362d5986d93f726f611d6b",
+        "59": "d3bdf51c4d4a41221ac2861f2b17d05d14411f2e1b698f7a93b314902489ae3e"
+      },
+      "wardrobe": [
+        "ea44618aa759dc6e494536454511698b941af3e356438ff38e19bfe9dbc317fb",
+        "c0310326d009bba2fafc01efa0cbd0715df526f55835938d3c2d9dfee24508cd",
+        "23218598b312c8b3899d4ed86505527dc8f0c3b98d4760f3c6528746f7e372fe"
+      ],
+      "skin": "eec798",
+      "role_scale": 0.94,
+      "active_face": "Family Misc 47"
+    },
+    "Grandma": {
+      "rest_and_pivots": {
+        "Torso": [
+          42,
+          44,
+          0.0
+        ],
+        "Head": [
+          517,
+          846,
+          0.0
+        ],
+        "Left Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Arm": [
+          42,
+          44,
+          0.0
+        ],
+        "Left Leg": [
+          42,
+          44,
+          0.0
+        ],
+        "Right Leg": [
+          42,
+          44,
+          0.0
+        ]
+      },
+      "states_source_sha256": {
+        "59": "d3bdf51c4d4a41221ac2861f2b17d05d14411f2e1b698f7a93b314902489ae3e",
+        "47": "a8e8a83147906362dd762e2ae36f5a8a260c73ca9761fef04f53fa14dd1aa298"
+      },
+      "wardrobe": [
+        "3b66b91776d5447fb7c8df9db3117be718fca51d048d61560f802cc3e6c0ccdd",
+        "3b66b91776d5447fb7c8df9db3117be718fca51d048d61560f802cc3e6c0ccdd",
+        "d0382e16246563f2484c3b0788b444d95cf045d1e0eec6939ae66869193fa694"
+      ],
+      "skin": "e0deda",
+      "role_scale": 0.86,
+      "active_face": "Family Misc 59"
+    }
+  }
+}

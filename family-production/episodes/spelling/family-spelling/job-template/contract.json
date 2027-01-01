@@ -1,0 +1,706 @@
+{
+  "schema": 1,
+  "style": "stylized_3d_roblox_cartoon",
+  "duration_policy": "source_clock_unchanged",
+  "source_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb",
+  "source_clock_sha256": "05eb5d17c59cbf111262fa3165a84f786df0b568f06722f512819bf6327e108d",
+  "story_sha256": "bc3bbadf8249242fa2ac216941832a1f6995a932679f27b486a6f6fc0fa55ece",
+  "donor_snapshot_sha256": "a7a5f7f50c52f85bcec31190ed47c1916f02f08a314871600af8a3137b52b016",
+  "project": {
+    "id": "jax_family",
+    "branch": "jax-family",
+    "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "lifecycle": "new",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "794e587d3481b7438894b22ae2b6903148523322ba06c53a22c656d711fa4c18"
+    }
+  },
+  "language_policy": {
+    "mode": "vietnamese_family_owner_explicit",
+    "episode_id": "family-spelling",
+    "why": "Owner later explicitly requested Vietnamese speech and subtitles instead of English. Retain story-specific letters on physical props; preserve source sound bed.",
+    "script": "vi",
+    "voice": "vi",
+    "subtitle": "vi",
+    "owner_approval": {
+      "path": "owner-language-approval.json",
+      "sha256": "5c7b72076146bec986d792e61fd5f35d68fcc68305eed8b314603898796b3bf7"
+    }
+  },
+  "dialogue_script": {
+    "path": "dialogue-script-vi.txt",
+    "sha256": "65968b98cd05d8b3ff6b039edc25534ca3609d81ee88c2238eb17135a2b12e84"
+  },
+  "script_language_review": "36 Vietnamese actual dry wave candidates checked at exact original sample clocks, no negative timing margin. Distinct visible diegetic English BOG/RAKE/POTATO/POOP and B-I-E end-tag preserved. Selected audio remains audition only, current source-mix fidelity unapproved.",
+  "beats": [
+    {
+      "source_ordinals": [
+        0,
+        83
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Introduction",
+      "intent": "Family builds up little sister; alphabet blocks left and right of child. Reveal her confidently at centre between older son and mother.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        84,
+        163
+      ],
+      "roles": [
+        "sister",
+        "father"
+      ],
+      "event": "Examples of wrong words",
+      "intent": "Toddler/blocks outrank adults; COW in front of real dog, MOM at muscular dad.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        164,
+        228
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "She is adored",
+      "intent": "Little sister bashfully covers her face; Mom leans in and hearts rise.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        229,
+        279
+      ],
+      "roles": [
+        "lead",
+        "father"
+      ],
+      "event": "Nobody will correct her",
+      "intent": "Mom, dad and older son hesitate then melt into approval.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        280,
+        342
+      ],
+      "roles": [],
+      "event": "The prompt",
+      "intent": "Mom points at orange cat to ask its name. Cat stays separate from dog.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        343,
+        425
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "BOG",
+      "intent": "Baby answers by landing B, O, G on the floor left to right.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        426,
+        510
+      ],
+      "roles": [],
+      "event": "Mom melts",
+      "intent": "Mom flops onto and comically sinks into purple couch, hearts up.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        511,
+        595
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "House rules follow",
+      "intent": "Jax gestures between cat and real golden dog; dish says DOG.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        596,
+        654
+      ],
+      "roles": [],
+      "event": "Who sleeps in kennel",
+      "intent": "Orange cat occupies blue/reddish kennel; real golden dog looks from outside.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        655,
+        728
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Who sleeps on Jax",
+      "intent": "Actual dog lies on older brother sprawled across purple couch, sleep posture.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        729,
+        791
+      ],
+      "roles": [
+        "sister",
+        "father"
+      ],
+      "event": "Cake request",
+      "intent": "Baby requests birthday cake; birthday-cake card next to her head, muscular Dad behind.",
+      "prop_ids": [
+        "birthday-wish"
+      ]
+    },
+    {
+      "source_ordinals": [
+        792,
+        888
+      ],
+      "roles": [
+        "sister",
+        "father"
+      ],
+      "event": "RAKE",
+      "intent": "Child spells RAKE on table before attentive Dad, progressively not whole word at once.",
+      "prop_ids": [
+        "letter-R",
+        "letter-A",
+        "letter-K",
+        "letter-E"
+      ]
+    },
+    {
+      "source_ordinals": [
+        889,
+        948
+      ],
+      "roles": [
+        "father"
+      ],
+      "event": "Dad responds",
+      "intent": "Dad comes through open front doors, long garden rake upright in hand.",
+      "prop_ids": [
+        "birthday-rake"
+      ]
+    },
+    {
+      "source_ordinals": [
+        949,
+        996
+      ],
+      "roles": [
+        "sister",
+        "father"
+      ],
+      "event": "Birthday rake",
+      "intent": "Dad holds real rake teeth up with five burning cake candles; baby delighted.",
+      "prop_ids": [
+        "birthday-rake"
+      ]
+    },
+    {
+      "source_ordinals": [
+        997,
+        1079
+      ],
+      "roles": [
+        "lead",
+        "sister",
+        "father"
+      ],
+      "event": "We need a teacher",
+      "intent": "Jax steps into foreground frustrated, dad plus birthday rake and sister still behind.",
+      "prop_ids": [
+        "birthday-rake"
+      ]
+    },
+    {
+      "source_ordinals": [
+        1080,
+        1127
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Enter strict Grandpa",
+      "intent": "Older brother indicates door, Grandpa arrives in yellow topper/coat with cane.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1128,
+        1201
+      ],
+      "roles": [],
+      "event": "Bad sign",
+      "intent": "Grandpa marks two strokes across HOME SWEAT HOME using red marker.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1202,
+        1267
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Card flashback",
+      "intent": "Jax once made misspelled birthday card, holds up his own drawing; Grandpa examines.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1268,
+        1309
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Grading",
+      "intent": "Grandpa takes card, marks D in red; older brother recoils.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1310,
+        1358
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "Points to himself",
+      "intent": "Grandpa faces down toward baby, indicates himself. Cane remains his.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1359,
+        1415
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Assignment",
+      "intent": "Grandpa asks toddler to spell GRANDPA, bends toward her. Jax watches.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1416,
+        1460
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "Big breath",
+      "intent": "Baby draws preparatory breath, hands spread, short suspended beat.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1461,
+        1531
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "Starts spelling",
+      "intent": "Sister sets P,O,T in order. Adults watch; Grandpa cannot interrupt.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1532,
+        1587
+      ],
+      "roles": [],
+      "event": "Completes POTATO",
+      "intent": "A,T,O arrive, completing POTATO not GRANDPA; family stiffens.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1588,
+        1625
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Hold",
+      "intent": "Everybody frozen in reaction including distinct younger black-haired brother, no constant idle.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1626,
+        1701
+      ],
+      "roles": [],
+      "event": "Cane giveaway",
+      "intent": "Stillness breaks: Grandpa’s grounded cane shakes; tilt/track up to his angry face.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1702,
+        1775
+      ],
+      "roles": [
+        "sister"
+      ],
+      "event": "Softens and hugs",
+      "intent": "Instead of reprimanding baby Grandpa says perfect, gathers her up; elder son remains aside.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1776,
+        1835
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Grading callback",
+      "intent": "Jax holds his own card with D in foreground and protests disparity.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1836,
+        1896
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Potato metaphor",
+      "intent": "Jax presents potato in tiny yellow hat to Grandpa; little visual double.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1897,
+        1940
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Hug reprise",
+      "intent": "Grandpa embraces baby, Jax protests beside them.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1941,
+        1995
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Turn to me",
+      "intent": "Jax now points to self before asking baby about his own name.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        1996,
+        2051
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Question",
+      "intent": "Close on older son full of hope, Grandpa recedes.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2052,
+        2095
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Hug leg",
+      "intent": "Sister hugs Jax’s leg below waist while his hands rise.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2096,
+        2167
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "POOP",
+      "intent": "Baby answers P,O,O,P; Jax changes from smile to horror and raises both extended arms.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2168,
+        2252
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Protest",
+      "intent": "Older brother protests NO repeatedly; rest of household finds it adorable.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2253,
+        2315
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "Too late",
+      "intent": "Mom sews the same name onto Jax’s blue backpack; sewing machine visible on table.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2316,
+        2372
+      ],
+      "roles": [],
+      "event": "Patch close",
+      "intent": "Hold on yellow-red POOP embroidered patch sewn to blue backpack.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2373,
+        2450
+      ],
+      "roles": [
+        "lead"
+      ],
+      "event": "School bus",
+      "intent": "Next morning bus pulls up. Rear view of Jax wearing same blue backpack.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2451,
+        2557
+      ],
+      "roles": [
+        "lead",
+        "sister",
+        "father"
+      ],
+      "event": "Family outside",
+      "intent": "Dad, Mom, younger black-haired brother, white-haired baby, gray-curler grandma, yellow-hat Grandpa wave.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2558,
+        2610
+      ],
+      "roles": [],
+      "event": "Banner comes up",
+      "intent": "Family unfurls giant sign HAVE A GREAT DAY, POOP! from behind them.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2611,
+        2669
+      ],
+      "roles": [],
+      "event": "Public embarrassment",
+      "intent": "Redhead in front of sign slumps; name is now public.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2670,
+        2783
+      ],
+      "roles": [
+        "lead",
+        "sister"
+      ],
+      "event": "Story tag",
+      "intent": "Narrator invites viewer to spell a name wrong; sister demonstrates B-I-E.",
+      "prop_ids": []
+    },
+    {
+      "source_ordinals": [
+        2784,
+        2795
+      ],
+      "roles": [],
+      "event": "Visual stinger",
+      "intent": "The reference briefly cuts to a dust plume; make a separately authored nonviolent cartoon dust burst, use none of the original pixels or meme sound.",
+      "prop_ids": []
+    }
+  ],
+  "role_anchors": [
+    {
+      "scene": "scene-H3",
+      "role": "lead",
+      "output_ordinal": 516,
+      "part_id": "root",
+      "expected_world_xyz": [
+        -1.06,
+        -7.9,
+        2.61
+      ],
+      "tolerance": 0.014,
+      "why": "Predeclared final foreground reaction: the older son must dominate source frame at x0–.70 while his feet remain on kitchen floor. He starts and holds here after the original cut; he never spells for the toddler."
+    },
+    {
+      "scene": "scene-H3",
+      "role": "sister",
+      "output_ordinal": 396,
+      "part_id": "root",
+      "expected_world_xyz": [
+        0.38,
+        1.33,
+        5.552
+      ],
+      "tolerance": 0.014,
+      "why": "Predeclared: at output396 the baby stands on tabletop z4.28, centered behind falling R/A/K/E; authentic donor root sole offset 1.272. No posed block grip."
+    },
+    {
+      "scene": "scene-H3",
+      "role": "father",
+      "output_ordinal": 474,
+      "part_id": "root",
+      "expected_world_xyz": [
+        26.5,
+        6.48,
+        0.74310577
+      ],
+      "tolerance": 0.018,
+      "why": "Predeclared: at final planted entrance pose original k474 (native f110), muscular Dad stands 1.18 units outside jamb y5.30; he alone carries rake. Native resting donor root height .74310577."
+    }
+  ],
+  "mapping": {
+    "father": {
+      "actor": "Dad",
+      "change_intent": "retain_role",
+      "why": "muscular dark red/brown-haired father presented as MOM block example, receives baby’s RAKE response then walks through door with rake. Father not confused with Grandpa or either son."
+    },
+    "lead": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "black-haired older son narrates, sleeps under dog, protests double standard, receives public nickname/wears the same backpack. Distinct child in final family and 36-second group is not him."
+    },
+    "sister": {
+      "actor": "BabySister",
+      "change_intent": "retain_role",
+      "why": "tiny white-haired child assembles BOG, requests cake then spells RAKE; spells POTATO for grandfather and POOP for narrator. She owns the block choices, hugs his leg."
+    }
+  },
+  "source_roles": {
+    "father": {
+      "family_role": "muscular_dad",
+      "location": "kitchen/foyer H3",
+      "role": "muscular dark red/brown-haired father presented as MOM block example",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "source-muscular-father",
+      "story_lead": false,
+      "whole_source_role_rationale": "muscular dark red/brown-haired father presented as MOM block example, receives baby’s RAKE response then walks through door with rake. Father not confused with Grandpa or either son."
+    },
+    "lead": {
+      "family_role": "older_black_hair_son",
+      "location": "kitchen/foyer H3",
+      "role": "black-haired older son narrates",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "older-black-haired-narrator",
+      "story_lead": true,
+      "whole_source_role_rationale": "black-haired older son narrates, sleeps under dog, protests double standard, receives public nickname/wears the same backpack. Distinct child in final family and 36-second group is not him."
+    },
+    "sister": {
+      "family_role": "other",
+      "location": "kitchen/foyer H3",
+      "role": "tiny white-haired child assembles BOG",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "baby-sister-speller",
+      "story_lead": false,
+      "whole_source_role_rationale": "tiny white-haired child assembles BOG, requests cake then spells RAKE; spells POTATO for grandfather and POOP for narrator. She owns the block choices, hugs his leg."
+    }
+  },
+  "targets": {
+    "BabySister": {
+      "canonical_actor_id": "BabySister",
+      "donor_id": "Family-Spelling/canonical-R6-sister",
+      "donor_source_actor_id": "baby-sister-speller",
+      "family_role": "other",
+      "identity_overrides": {},
+      "outfit_intent": "Keep source-derived tee with lettering and panda slippers from the secured one-time supporting cast.",
+      "story_assignment": "spelling_target_child",
+      "wardrobe": "preserve"
+    },
+    "Dad": {
+      "canonical_actor_id": "SL.CH.DAD_TANK",
+      "donor_id": "SL.CH.DAD_TANK",
+      "donor_source_actor_id": "source-muscular-father",
+      "family_role": "muscular_dad",
+      "identity_overrides": {},
+      "outfit_intent": "Use original approved muscular father and hair, not a generic block father.",
+      "story_assignment": "father/rake provider",
+      "wardrobe": "preserve"
+    },
+    "Redhead": {
+      "canonical_actor_id": "Redhead",
+      "donor_id": "Family/TCH-REDHEAD / C6 + locked Family outfit 11",
+      "donor_source_actor_id": null,
+      "family_role": "redhead_older_main",
+      "identity_overrides": {},
+      "outfit_elements": {
+        "inner": "black_shirt",
+        "necklace": "star",
+        "outer": "red_black_streetwear_jacket",
+        "pants": "jeans"
+      },
+      "outfit_intent": "Keep approved detailed red-black jacket, inner black shirt, star, jeans and original hair.",
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "5336f240482462703b8817d187220a2007fc2c02ab299c882eb48d267ba2ed49"
+      },
+      "story_assignment": "lead",
+      "wardrobe": "preserve"
+    }
+  },
+  "subtitle_cue_ref": {
+    "path": "SPELLING-selected-timed-36.srt",
+    "sha256": "1ccfdbe181ae0ef1790327e456980cb5b26e803141ef0ee071684fc0a45dc597"
+  },
+  "source_clock_vi_semantics": "Each subtitle uses its corresponding speech candidate frame/sample slot; film clock and diegetic letters remain separate."
+}

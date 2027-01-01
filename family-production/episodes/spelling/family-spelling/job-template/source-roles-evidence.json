@@ -1,0 +1,36 @@
+{
+  "additional_offscene_roles": {
+    "cat": "orange-and-white, enters kennel",
+    "dog": "cream retriever with red collar, sleeps on older son",
+    "grandma": "gray-curler, floral-clad, glasses, outdoor group near 42 seconds",
+    "grandpa": "mustached in vivid yellow suit with cane, grades card then hugs baby",
+    "mother": "mint knit platinum mother, points to orange cat, melts into couch, later sews bag",
+    "younger_brother": "second black-haired character, stable supporting child separate from Jax; appears group beyond H3"
+  },
+  "h3": {
+    "father": {
+      "action": "muscular dark red/brown-haired father presented as MOM block example, receives baby\u2019s RAKE response then walks through door with rake. Father not confused with Grandpa or either son.",
+      "source_id": "source-muscular-father",
+      "target": "Dad"
+    },
+    "lead": {
+      "action": "black-haired older son narrates, sleeps under dog, protests double standard, receives public nickname/wears the same backpack. Distinct child in final family and 36-second group is not him.",
+      "source_id": "older-black-haired-narrator",
+      "target": "Redhead"
+    },
+    "sister": {
+      "action": "tiny white-haired child assembles BOG, requests cake then spells RAKE; spells POTATO for grandfather and POOP for narrator. She owns the block choices, hugs his leg.",
+      "source_id": "baby-sister-speller",
+      "target": "BabySister"
+    }
+  },
+  "inspection": "opened full-duration chronological samples, 42 cut neighbors -1/0/+5, 10Hz word-captions, private detail images; no image hashes masquerading as target witnesses. Native visual still unresolved.",
+  "length": [
+    2796,
+    60,
+    1398,
+    30
+  ],
+  "scope": "H3 on-screen registry; all broader roles described in source story evidence. No raw media here.",
+  "source_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb"
+}

@@ -1,0 +1,132 @@
+{
+  "episode": "family-spelling",
+  "stage": "V1.1",
+  "phase": "R15 data-only source-framing/floor/asset and communication QA; original source remains private; no public run or image approval.",
+  "source_reference_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb",
+  "native_candidate_sha256": "0ee0e3299d393a68322e88f557a134c7d642358162a9563974a784032d1597e5",
+  "sequence": "birthday-rake",
+  "output_ordinal_range": [
+    365,
+    539
+  ],
+  "source_counts": {
+    "input_frames": 2796,
+    "fps_in": "60/1",
+    "output_frames": 1398,
+    "fps_out": "30/1"
+  },
+  "language": "vi",
+  "segment_ranges": [
+    {
+      "frames": [
+        365,
+        395
+      ],
+      "source": [
+        730,
+        790
+      ],
+      "purpose": "scene_start",
+      "set": "family-kitchen"
+    },
+    {
+      "frames": [
+        396,
+        444
+      ],
+      "source": [
+        792,
+        888
+      ],
+      "purpose": "reveal",
+      "set": "family-kitchen"
+    },
+    {
+      "frames": [
+        445,
+        474
+      ],
+      "source": [
+        890,
+        948
+      ],
+      "purpose": "location_change",
+      "set": "front-entry"
+    },
+    {
+      "frames": [
+        475,
+        498
+      ],
+      "source": [
+        950,
+        996
+      ],
+      "purpose": "punchline",
+      "set": "family-kitchen"
+    },
+    {
+      "frames": [
+        499,
+        539
+      ],
+      "source": [
+        998,
+        1078
+      ],
+      "purpose": "reaction",
+      "set": "family-kitchen"
+    }
+  ],
+  "excluded": [
+    "source media, raw reference stills, original sound and lyrics",
+    "third-party or private rigs, face textures, native scene payload",
+    "private administrative approvals, credentials or links"
+  ],
+  "scene_owners": [
+    "BabySister spell/blocks",
+    "Dad rake/candles",
+    "Redhead older-narrator reaction"
+  ],
+  "public_text_code_sha256": {
+    "README.md": "667d4d58f9bf49bd711d25e338f986813cdbb7a39f79e86a05f3a6204392ec2d",
+    "birthday_rake_authoring.py": "aff8949f7c8a5255541bd31de4750b18c915dc628c5782da2442059d2c75f875",
+    "expected-neutral-actor-identities.json": "24bdc0551c59c5e96b3ceeebc96bc12d7030c1bb9eb886b8670770e33a205dff",
+    "family_support_authoring.py": "94b7b53ecc29f5927971831fcc6b00cde940fb42440dab4f05df664f863fa795",
+    "family_support_garments.py": "91908f46a4ed5db3796f62bd5530f8ec443f13f6ce25e607635eb336b0c61a79",
+    "job-template/SPELLING-selected-timed-36.srt": "1ccfdbe181ae0ef1790327e456980cb5b26e803141ef0ee071684fc0a45dc597",
+    "job-template/actor-role-map.json": "5fca441b16bf3af5cd404c6f2cf16cdf732798610df30521df01fe860f750bbf",
+    "job-template/assets.json": "fef98716e574e88b2c5d1bed9403e63dd89a574f4440a6437e6e894e8a7359ab",
+    "job-template/canonical-donor-evidence.json": "794e587d3481b7438894b22ae2b6903148523322ba06c53a22c656d711fa4c18",
+    "job-template/cinematic.json": "8efc76b54783edf1663bf9e116d886feb7f468f17a21251f3fef055f0de8cca8",
+    "job-template/contract.json": "894fe32c1ca7d9266e61952807a6f507ae3ae8d0c07cd26595af901d4d886de7",
+    "job-template/dialogue-script-vi.txt": "65968b98cd05d8b3ff6b039edc25534ca3609d81ee88c2238eb17135a2b12e84",
+    "job-template/episode-cast-roster.json": "367f0772e202ac0c1969dff739a1979b05b641b9b5a143871e4149e2a98d7574",
+    "job-template/father-reopen.json": "013f237bc95e42d63d5e580658c768d143c5ab6da7638fc20325981bf71d84f1",
+    "job-template/owner-language-approval.json": "5c7b72076146bec986d792e61fd5f35d68fcc68305eed8b314603898796b3bf7",
+    "job-template/redhead-outfit-witness.json": "5336f240482462703b8817d187220a2007fc2c02ab299c882eb48d267ba2ed49",
+    "job-template/redhead-reopen.json": "f2d07b95691f8cc95b99bf5cca399d797ada6d89bb2c8d423cdd10f7fe6dec85",
+    "job-template/source-camera-evidence.json": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f",
+    "job-template/source-roles-evidence.json": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9",
+    "job-template/spec.json": "26d67f2caebed0fedcf6762738c39bd75e681faba3a0d083387ab6a5ab81f0ef",
+    "job-template/story.json": "bc3bbadf8249242fa2ac216941832a1f6995a932679f27b486a6f6fc0fa55ece",
+    "job-template/support-reopen.json": "2134bcec0b4d2b5217c3450dc4f504c5a919bf3967e302e5f1573ed994dc36a6",
+    "job-template/voice-mapping-vi.json": "a68c5af4a09a62f02eb4b2e3c858038598b1f6b56aa7eb4be003de02882fd038",
+    "neutral-spec.json": "7ade85fe8260521bd62fda6230c3d41432bb29599c07f6b28254681e6769bf1f",
+    "neutral_actor_authoring.py": "f4a68a3941ffde2ef2274f3a8e9caa50311a48cefcab709900cee1948b63f496",
+    "prepare_support.py": "70d4347ed4181f0c4e62f94da2bc47184362ea43689c41cce55b1c9e2568f6b0",
+    "propose_stock.py": "33337c991baa93c5f952ff34ca39ddca5f2967e2f13fd089f59792b679cd1dc5",
+    "source-clock.json": "05eb5d17c59cbf111262fa3165a84f786df0b568f06722f512819bf6327e108d",
+    "stage_h3.py": "d933b7ca10994bc88fc47668772da1078db960b278bda9d99ce94b0e4cd2d82e",
+    "verify_neutral_cast.py": "fb8a4e17acff68245bb60671122b4207345af85ac73d112596556c4915d9879e"
+  },
+  "diagnostic_witnesses": [
+    380,
+    422,
+    451,
+    460,
+    486,
+    518
+  ],
+  "goal": "Single official GH native data collection first; no image render until independent and root review of the actual remote input lock."
+}

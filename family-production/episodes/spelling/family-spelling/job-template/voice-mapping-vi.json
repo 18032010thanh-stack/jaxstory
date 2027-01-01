@@ -1,0 +1,614 @@
+[
+  {
+    "cue_id": 1,
+    "speaker": "Jax",
+    "target_frames": [
+      0,
+      43
+    ],
+    "subtitle": "Em gái tôi mới học đánh vần.",
+    "speech_text": "Em gái tôi mới học đánh vần.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "ba33940a60b5c5538c3e96655c75b5a6bd55a73ca2bb2cd3558eed8d871a32cb",
+    "dry_samples48_ceil": 70218,
+    "original_sample_window48": [
+      0,
+      70400
+    ]
+  },
+  {
+    "cue_id": 2,
+    "speaker": "Jax",
+    "target_frames": [
+      44,
+      81
+    ],
+    "subtitle": "Từ nào cũng sai.",
+    "speech_text": "Từ nào cũng sai.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "3dc7b9abd5cd94c11cafee3c73f054b1d01a9be332330e5915f0d86e161c5b1b",
+    "dry_samples48_ceil": 41796,
+    "original_sample_window48": [
+      70400,
+      131200
+    ]
+  },
+  {
+    "cue_id": 3,
+    "speaker": "Jax",
+    "target_frames": [
+      82,
+      139
+    ],
+    "subtitle": "Mặt thế kia, ai nỡ sửa?",
+    "speech_text": "Mặt thế kia, ai nỡ sửa?",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "80bb9ea46e77ef09aa4d21e12be39c1d227428a5dbc610ce3192c940958d9d3e",
+    "dry_samples48_ceil": 70775,
+    "original_sample_window48": [
+      131200,
+      224000
+    ]
+  },
+  {
+    "cue_id": 4,
+    "speaker": "Jax",
+    "target_frames": [
+      140,
+      171
+    ],
+    "subtitle": "Mẹ chỉ vào con mèo.",
+    "speech_text": "Mẹ chỉ vào con mèo.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "14b46ae5572bbaa1eaa2b7a149da0b1efb834fc9330481e1c71c292078c52ed1",
+    "dry_samples48_ceil": 50713,
+    "original_sample_window48": [
+      224000,
+      275200
+    ]
+  },
+  {
+    "cue_id": 5,
+    "speaker": "BabySister",
+    "target_frames": [
+      172,
+      212
+    ],
+    "subtitle": "B – O – G",
+    "speech_text": "bê, ô, gờ",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "9123350cccfcd9face01a735d9cf730ab6df450451a8753ab32d3215e30e611c",
+    "dry_samples48_ceil": 36781,
+    "original_sample_window48": [
+      275200,
+      340800
+    ]
+  },
+  {
+    "cue_id": 6,
+    "speaker": "Jax",
+    "target_frames": [
+      213,
+      255
+    ],
+    "subtitle": "Mẹ mềm nhũn trên ghế.",
+    "speech_text": "Mẹ mềm nhũn trên ghế.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "b586c9083d80efe31d6b0b7e5ec050b55e6dd220b202c8bd4cb996aaa2316051",
+    "dry_samples48_ceil": 59629,
+    "original_sample_window48": [
+      340800,
+      409600
+    ]
+  },
+  {
+    "cue_id": 7,
+    "speaker": "Jax",
+    "target_frames": [
+      256,
+      297
+    ],
+    "subtitle": "Mèo tên Chó.",
+    "speech_text": "Mèo tên Chó.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "15e7a9f2ec9ad9d3391b29abcadbe302eb937c35eead13d9c2c1fef801c06073",
+    "dry_samples48_ceil": 37338,
+    "original_sample_window48": [
+      409600,
+      476800
+    ]
+  },
+  {
+    "cue_id": 8,
+    "speaker": "Jax",
+    "target_frames": [
+      298,
+      327
+    ],
+    "subtitle": "Nó ngủ trong cũi.",
+    "speech_text": "Nó ngủ trong cũi.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "953425bfbc8fce7049a6e300c4587252c85306062ea4e7aeba7b18f708077d99",
+    "dry_samples48_ceil": 47369,
+    "original_sample_window48": [
+      476800,
+      524800
+    ]
+  },
+  {
+    "cue_id": 9,
+    "speaker": "Jax",
+    "target_frames": [
+      328,
+      363
+    ],
+    "subtitle": "Chó thật đè tôi.",
+    "speech_text": "Chó thật đè tôi.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "b363ba7ffea5561c80d0611e575abfcc1569ac7c500124b60758e17b89622d17",
+    "dry_samples48_ceil": 38453,
+    "original_sample_window48": [
+      524800,
+      582400
+    ]
+  },
+  {
+    "cue_id": 10,
+    "speaker": "Jax",
+    "target_frames": [
+      364,
+      395
+    ],
+    "subtitle": "Em đòi bánh: “cake”.",
+    "speech_text": "Em đòi bánh: “cake”.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "1321ba47876d05e70b5645dc8a3f98ec3a50e45fa138571ba355673622d92806",
+    "dry_samples48_ceil": 36224,
+    "original_sample_window48": [
+      582400,
+      633600
+    ]
+  },
+  {
+    "cue_id": 11,
+    "speaker": "BabySister",
+    "target_frames": [
+      396,
+      444
+    ],
+    "subtitle": "R – A – K – E",
+    "speech_text": "rờ, a, ca, e",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "754ec92b830f9f8d776bf8d60e064f2c049ec7d8bfb899349d97c1b3ac8cd8d8",
+    "dry_samples48_ceil": 51270,
+    "original_sample_window48": [
+      633600,
+      712000
+    ]
+  },
+  {
+    "cue_id": 12,
+    "speaker": "Jax",
+    "target_frames": [
+      445,
+      498
+    ],
+    "subtitle": "Bố đem về cái cào cắm nến!",
+    "speech_text": "Bố đem về cái cào cắm nến!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "b6ae6f33680a66e54d704216bf22798aff918a0832dd7a4f3d1efad34dfb8fb1",
+    "dry_samples48_ceil": 67431,
+    "original_sample_window48": [
+      712000,
+      798400
+    ]
+  },
+  {
+    "cue_id": 13,
+    "speaker": "Jax",
+    "target_frames": [
+      499,
+      539
+    ],
+    "subtitle": "Phải có người dạy em thôi.",
+    "speech_text": "Phải có người dạy em thôi.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "257ea7ac759c42778f2729fe68182cb51cc608bd3507db6e72940fbd266939e0",
+    "dry_samples48_ceil": 60187,
+    "original_sample_window48": [
+      798400,
+      864000
+    ]
+  },
+  {
+    "cue_id": 14,
+    "speaker": "Jax",
+    "target_frames": [
+      540,
+      563
+    ],
+    "subtitle": "Nhà tôi gọi ông.",
+    "speech_text": "Nhà tôi gọi ông.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "eb470cdeeba1dfc0f2795898db4094cf8fde3af7f4bbf253aa795de87090c9a3",
+    "dry_samples48_ceil": 37895,
+    "original_sample_window48": [
+      864000,
+      902400
+    ]
+  },
+  {
+    "cue_id": 15,
+    "speaker": "Jax",
+    "target_frames": [
+      564,
+      600
+    ],
+    "subtitle": "Ông ghét lỗi chính tả.",
+    "speech_text": "Ông ghét lỗi chính tả.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "41b06adbac5989a8b08c94988e2fe0b91e88aef72b53b35f7eeb499f897bb634",
+    "dry_samples48_ceil": 50713,
+    "original_sample_window48": [
+      902400,
+      961600
+    ]
+  },
+  {
+    "cue_id": 16,
+    "speaker": "Jax",
+    "target_frames": [
+      601,
+      633
+    ],
+    "subtitle": "Tôi từng làm thiệp mừng ông.",
+    "speech_text": "Tôi từng làm thiệp mừng ông.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "08a3f399c13f0ef8b033327647cb7cd48f3d846fa8fb421008bf1afb0aed7690",
+    "dry_samples48_ceil": 51270,
+    "original_sample_window48": [
+      961600,
+      1014400
+    ]
+  },
+  {
+    "cue_id": 17,
+    "speaker": "Jax",
+    "target_frames": [
+      634,
+      654
+    ],
+    "subtitle": "Ông chấm D.",
+    "speech_text": "Ông chấm D.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "61890e519e7a2259358223133f6937f55fb7d4c5894c736914d16cf6439c0b9d",
+    "dry_samples48_ceil": 32880,
+    "original_sample_window48": [
+      1014400,
+      1048000
+    ]
+  },
+  {
+    "cue_id": 18,
+    "speaker": "Jax",
+    "target_frames": [
+      655,
+      679
+    ],
+    "subtitle": "Ông chỉ vào mình:",
+    "speech_text": "Ông chỉ vào mình:",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "33de48d8057eb925c6e9eb65c945d88436db1aec939dda0a5c9d304420873f6e",
+    "dry_samples48_ceil": 37895,
+    "original_sample_window48": [
+      1048000,
+      1088000
+    ]
+  },
+  {
+    "cue_id": 19,
+    "speaker": "Grandpa",
+    "target_frames": [
+      680,
+      707
+    ],
+    "subtitle": "Đánh vần “Grandpa”!",
+    "speech_text": "Đánh vần “Grandpa”!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "b3591832b866ce48d39a9bc4ed4f5213a3a4306a6a7ea47c0308963157a116fd",
+    "dry_samples48_ceil": 35109,
+    "original_sample_window48": [
+      1088000,
+      1132800
+    ]
+  },
+  {
+    "cue_id": 20,
+    "speaker": "Jax",
+    "target_frames": [
+      708,
+      729
+    ],
+    "subtitle": "Em hít sâu.",
+    "speech_text": "Em hít sâu.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "6663e97561e2d05d06272ffeb07eb9b0afac4bfb6163334d4e6bd25c8db5a376",
+    "dry_samples48_ceil": 28979,
+    "original_sample_window48": [
+      1132800,
+      1168000
+    ]
+  },
+  {
+    "cue_id": 21,
+    "speaker": "BabySister",
+    "target_frames": [
+      730,
+      793
+    ],
+    "subtitle": "P – O – T – A – T – O",
+    "speech_text": "pê, ô, tê, a, tê, ô",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "08911d656b5c4cc73a01736e9f59140d2212737a696f79b120ef4d49ee12e869",
+    "dry_samples48_ceil": 37895,
+    "original_sample_window48": [
+      1168000,
+      1270400
+    ]
+  },
+  {
+    "cue_id": 22,
+    "speaker": "Jax",
+    "target_frames": [
+      794,
+      812
+    ],
+    "subtitle": "Cả nhà đơ.",
+    "speech_text": "Cả nhà đơ.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "7016c677b487636caf4bacc130babee1a7d38f25c1e13f912baaecb07c2e1df1",
+    "dry_samples48_ceil": 22292,
+    "original_sample_window48": [
+      1270400,
+      1300800
+    ]
+  },
+  {
+    "cue_id": 23,
+    "speaker": "Jax",
+    "target_frames": [
+      813,
+      850
+    ],
+    "subtitle": "Gậy ông run bần bật.",
+    "speech_text": "Gậy ông run bần bật.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "f43d1edb4b8cf259644284b4b0123e2f9b335d429c50a8554833891cb8137e88",
+    "dry_samples48_ceil": 52942,
+    "original_sample_window48": [
+      1300800,
+      1361600
+    ]
+  },
+  {
+    "cue_id": 24,
+    "speaker": "Grandpa",
+    "target_frames": [
+      851,
+      887
+    ],
+    "subtitle": "Giỏi lắm!",
+    "speech_text": "Giỏi lắm!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "6823afe648b9ce98130eefdc1adf79d9ddf966018598f6146f01efc4460c0b3f",
+    "dry_samples48_ceil": 25078,
+    "original_sample_window48": [
+      1361600,
+      1420800
+    ]
+  },
+  {
+    "cue_id": 25,
+    "speaker": "Jax",
+    "target_frames": [
+      888,
+      917
+    ],
+    "subtitle": "Con thì bị điểm D.",
+    "speech_text": "Con thì bị điểm D.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "708ede98e13e62b1b55b12c30cecb4b0c20778d5d303bd578d347b3d600a6ad0",
+    "dry_samples48_ceil": 44026,
+    "original_sample_window48": [
+      1420800,
+      1468800
+    ]
+  },
+  {
+    "cue_id": 26,
+    "speaker": "Jax",
+    "target_frames": [
+      918,
+      948
+    ],
+    "subtitle": "Ông là khoai…",
+    "speech_text": "Ông là khoai…",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "f208178d2dbcc22ebccf5404615d6c878da93b7df47b5dc7f62baef674bac072",
+    "dry_samples48_ceil": 31208,
+    "original_sample_window48": [
+      1468800,
+      1518400
+    ]
+  },
+  {
+    "cue_id": 27,
+    "speaker": "Jax",
+    "target_frames": [
+      949,
+      969
+    ],
+    "subtitle": "…vẫn được ôm?",
+    "speech_text": "…vẫn được ôm?",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "91ef9ffed2ffbc408f5d5483f549879648c86ba95c3a540f3f08eda1933a3c23",
+    "dry_samples48_ceil": 29536,
+    "original_sample_window48": [
+      1518400,
+      1552000
+    ]
+  },
+  {
+    "cue_id": 28,
+    "speaker": "Jax",
+    "target_frames": [
+      970,
+      1025
+    ],
+    "subtitle": "Thế đánh vần tên anh xem nào.",
+    "speech_text": "Thế đánh vần tên anh xem nào.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "134bf7d61a19cbf71185518d2c5924486732bb479d213cca59056357e4e4c19e",
+    "dry_samples48_ceil": 69103,
+    "original_sample_window48": [
+      1552000,
+      1641600
+    ]
+  },
+  {
+    "cue_id": 29,
+    "speaker": "Jax",
+    "target_frames": [
+      1026,
+      1047
+    ],
+    "subtitle": "Em ôm chân.",
+    "speech_text": "Em ôm chân.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "931b60602f8787216fff971206689be6aefa78108d03294624ad14c9afbd2b72",
+    "dry_samples48_ceil": 31765,
+    "original_sample_window48": [
+      1641600,
+      1676800
+    ]
+  },
+  {
+    "cue_id": 30,
+    "speaker": "BabySister",
+    "target_frames": [
+      1048,
+      1083
+    ],
+    "subtitle": "P – O – O – P",
+    "speech_text": "pê, ô, ô, pê",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "45302cc6509a49816cd0a9cbdbed54b52d9723d6c3b4ec6f88c73fcc20836739",
+    "dry_samples48_ceil": 20620,
+    "original_sample_window48": [
+      1676800,
+      1734400
+    ]
+  },
+  {
+    "cue_id": 31,
+    "speaker": "Jax",
+    "target_frames": [
+      1084,
+      1125
+    ],
+    "subtitle": "Không! Không, không, không!",
+    "speech_text": "Không! Không, không, không!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "30499fb2b2818e67a793ac4650064142cf715cac0ad0a806e7c95c2593182a86",
+    "dry_samples48_ceil": 42354,
+    "original_sample_window48": [
+      1734400,
+      1801600
+    ]
+  },
+  {
+    "cue_id": 32,
+    "speaker": "Jax",
+    "target_frames": [
+      1126,
+      1185
+    ],
+    "subtitle": "Muộn rồi. Mẹ thêu lên ba lô tôi rồi.",
+    "speech_text": "Muộn rồi. Mẹ thêu lên ba lô tôi rồi.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "ce07d2fcdf90bdd51f5a590729eb45bb2183ed0ce09baf57a979951ac2b98823",
+    "dry_samples48_ceil": 95852,
+    "original_sample_window48": [
+      1801600,
+      1897600
+    ]
+  },
+  {
+    "cue_id": 33,
+    "speaker": "Jax",
+    "target_frames": [
+      1186,
+      1225
+    ],
+    "subtitle": "Sáng sau, xe đến.",
+    "speech_text": "Sáng sau, xe đến.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "791024ed19dcfcdbb4eba0afd43f501fc49cabed559afc9d1675acc5de045c29",
+    "dry_samples48_ceil": 50713,
+    "original_sample_window48": [
+      1897600,
+      1961600
+    ]
+  },
+  {
+    "cue_id": 34,
+    "speaker": "Jax",
+    "target_frames": [
+      1226,
+      1278
+    ],
+    "subtitle": "Cả nhà đứng ngoài vẫy tay.",
+    "speech_text": "Cả nhà đứng ngoài vẫy tay.",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "e94087173384e4c543fb0b30817cdd549b833a68760226661679069ce14af960",
+    "dry_samples48_ceil": 62973,
+    "original_sample_window48": [
+      1961600,
+      2046400
+    ]
+  },
+  {
+    "cue_id": 35,
+    "speaker": "Family",
+    "target_frames": [
+      1279,
+      1334
+    ],
+    "subtitle": "Đi học vui nhé, Cục Phân!",
+    "speech_text": "Đi học vui nhé, Cục Phân!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "10bc4ff0cb81ffe81a994105935a93fc64039b39943c150e953bedf7d8437df3",
+    "dry_samples48_ceil": 71332,
+    "original_sample_window48": [
+      2046400,
+      2136000
+    ]
+  },
+  {
+    "cue_id": 36,
+    "speaker": "Jax",
+    "target_frames": [
+      1335,
+      1391
+    ],
+    "subtitle": "Bình luận tên bạn, nhưng viết sai nhé!",
+    "speech_text": "Bình luận tên bạn, nhưng viết sai nhé!",
+    "source_audio_status": "Vietnamese dry timing checked on GitHub. Human voice/retained effects/final mix are separate and unapproved.",
+    "dry_sample_sha256": "c81f25a2365bbdefe0c5cbfacd0263e3a6342479b4c6aef37d318b355d3f9e81",
+    "dry_samples48_ceil": 84150,
+    "original_sample_window48": [
+      2136000,
+      2227200
+    ]
+  }
+]

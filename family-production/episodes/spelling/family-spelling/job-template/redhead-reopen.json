@@ -1,0 +1,72 @@
+{
+  "status": "actual clean reopen verified; NOT rendered or visually approved",
+  "file_bytes": 1962220,
+  "sha256": "72522a9b09330ff14425b0924aa55e8bde5ce0028d210bfca8c642e85d394c21",
+  "rig_geometry_hash": "c8b27a1e0fff8d1f73601c81eaa155b797e46d8a42d16fc3b758280ec2454c78",
+  "clean_objects": 15,
+  "actual_active_face": "Redhead Misc 18",
+  "restored_face": "Redhead Misc 18",
+  "checked_switched_faces": [
+    18,
+    1,
+    25,
+    44,
+    98,
+    102,
+    133
+  ],
+  "material_bindings": [
+    [
+      "Redhead | Head",
+      "Redhead Misc 18"
+    ],
+    [
+      "Redhead | Left Arm",
+      "redhead_arm.png"
+    ],
+    [
+      "Redhead | Left Arm",
+      "11-arm.png"
+    ],
+    [
+      "Redhead | Left Leg",
+      "redhead_leg.png"
+    ],
+    [
+      "Redhead | Left Leg",
+      "11-L.png"
+    ],
+    [
+      "Redhead | Right Arm",
+      "redhead_arm.png"
+    ],
+    [
+      "Redhead | Right Arm",
+      "11-arm.png"
+    ],
+    [
+      "Redhead | Right Leg",
+      "redhead_leg.png"
+    ],
+    [
+      "Redhead | Right Leg",
+      "11-R.png"
+    ],
+    [
+      "Redhead | Torso",
+      "redhead_torso.png"
+    ],
+    [
+      "Redhead | Torso",
+      "11-body.png"
+    ]
+  ],
+  "wardrobe": {
+    "11-body.png": "a31b0275f370f6fed4d1c365809fc992a3dfe66636d890c7e99133f93be5ba6a",
+    "11-R.png": "e1e57ee37d80cea6419d193c8c0fe8be0166841f43aaf851d63f5ee00a05d2dd",
+    "11-arm.png": "80f6b47fccf733e19939b10628f3e41ed70bcf53b8f447c5be9828e4484c8625",
+    "11-L.png": "e79d508720398fc2cc337103f2d60f28b98f1f9f85d0f3d0e248ea5e86f7fafb"
+  },
+  "renderer_called": false,
+  "workflow_dispatched": false
+}

@@ -1,0 +1,119 @@
+{
+  "phase": "wish/request → spelling RAKE → front-door return → candle rake held → Jax intervenes",
+  "scope": "five observed source segments, actual source ordinal comparisons",
+  "segments": [
+    {
+      "action_cause_reaction": "Baby requests birthday cake; birthday-cake card next to her head, muscular Dad behind.",
+      "beat": "Cake request",
+      "camera_purpose": "show cake drawing as her wish, not an actual cake",
+      "id": "s11",
+      "location": "kitchen-table",
+      "output_ordinals": [
+        365,
+        395
+      ],
+      "qa": "source analysed; target NOT rendered",
+      "scene": "H3",
+      "source_evidence": {
+        "after": 734,
+        "previous": 728,
+        "start": 729
+      },
+      "source_ordinals": [
+        729,
+        791
+      ]
+    },
+    {
+      "action_cause_reaction": "Child spells RAKE on table before attentive Dad, progressively not whole word at once.",
+      "beat": "RAKE",
+      "camera_purpose": "table-facing wide so both faces and four blocks read",
+      "id": "s12",
+      "location": "kitchen-table",
+      "output_ordinals": [
+        396,
+        444
+      ],
+      "qa": "source analysed; target NOT rendered",
+      "scene": "H3",
+      "source_evidence": {
+        "after": 797,
+        "previous": 791,
+        "start": 792
+      },
+      "source_ordinals": [
+        792,
+        888
+      ]
+    },
+    {
+      "action_cause_reaction": "Dad comes through open front doors, long garden rake upright in hand.",
+      "beat": "Dad responds",
+      "camera_purpose": "on-axis door opening and approach ending in prop reveal",
+      "id": "s13",
+      "location": "family-room-front",
+      "output_ordinals": [
+        445,
+        474
+      ],
+      "qa": "source analysed; target NOT rendered",
+      "scene": "H3",
+      "source_evidence": {
+        "after": 894,
+        "previous": 888,
+        "start": 889
+      },
+      "source_ordinals": [
+        889,
+        948
+      ]
+    },
+    {
+      "action_cause_reaction": "Father holds lit five-candle rake in front, baby right responds, red/pink hearts drift upward; gentle rightward camera move advances the reveal.",
+      "beat": "Birthday rake",
+      "camera_purpose": "same-size prop from entry, candles fixed to rake not air; retain scale",
+      "id": "s14",
+      "location": "kitchen-table",
+      "output_ordinals": [
+        475,
+        498
+      ],
+      "qa": "source analysed; target NOT rendered",
+      "scene": "H3",
+      "source_evidence": {
+        "after": 954,
+        "previous": 948,
+        "start": 949
+      },
+      "source_ordinals": [
+        949,
+        996
+      ],
+      "measurement": "Original 7 sequential witnesses 15.80–16.63s; ochre clock drifts left, child and rake remain immediately distinct; test actual f111,122,134 before render."
+    },
+    {
+      "action_cause_reaction": "Jax steps into foreground frustrated, dad plus birthday rake and sister still behind.",
+      "beat": "We need a teacher",
+      "camera_purpose": "adult action-to-older-son reaction; no accidental occlusion of candles",
+      "id": "s15",
+      "location": "kitchen-table",
+      "output_ordinals": [
+        499,
+        539
+      ],
+      "qa": "source analysed; target NOT rendered",
+      "scene": "H3",
+      "source_evidence": {
+        "after": 1002,
+        "previous": 996,
+        "start": 997
+      },
+      "source_ordinals": [
+        997,
+        1079
+      ]
+    }
+  ],
+  "source_boundary_comparison": "Reviewed 728/729/734, 791/792/797, 888/889/894, 948/949/954, 996/997/1002, 1079/1080/1085. Camera matched purely by temporal/semantic action, not pixels.",
+  "source_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb"
+}

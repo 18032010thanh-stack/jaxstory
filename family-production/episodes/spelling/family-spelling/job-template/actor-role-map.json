@@ -1,0 +1,99 @@
+{
+  "mapping": {
+    "father": {
+      "actor": "Dad",
+      "change_intent": "retain_role",
+      "why": "muscular dark red/brown-haired father presented as MOM block example, receives baby\u2019s RAKE response then walks through door with rake. Father not confused with Grandpa or either son."
+    },
+    "lead": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "black-haired older son narrates, sleeps under dog, protests double standard, receives public nickname/wears the same backpack. Distinct child in final family and 36-second group is not him."
+    },
+    "sister": {
+      "actor": "BabySister",
+      "change_intent": "retain_role",
+      "why": "tiny white-haired child assembles BOG, requests cake then spells RAKE; spells POTATO for grandfather and POOP for narrator. She owns the block choices, hugs his leg."
+    }
+  },
+  "source_roles": {
+    "father": {
+      "family_role": "muscular_dad",
+      "location": "kitchen/foyer H3",
+      "role": "muscular dark red/brown-haired father presented as MOM block example",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "source-muscular-father",
+      "story_lead": false,
+      "whole_source_role_rationale": "muscular dark red/brown-haired father presented as MOM block example, receives baby\u2019s RAKE response then walks through door with rake. Father not confused with Grandpa or either son."
+    },
+    "lead": {
+      "family_role": "older_black_hair_son",
+      "location": "kitchen/foyer H3",
+      "role": "black-haired older son narrates",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "older-black-haired-narrator",
+      "story_lead": true,
+      "whole_source_role_rationale": "black-haired older son narrates, sleeps under dog, protests double standard, receives public nickname/wears the same backpack. Distinct child in final family and 36-second group is not him."
+    },
+    "sister": {
+      "family_role": "other",
+      "location": "kitchen/foyer H3",
+      "role": "tiny white-haired child assembles BOG",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "71ff544efaae3e0002ef975a7d582ecc203735802549133f7a635e406585ccb9"
+      },
+      "source_actor_id": "baby-sister-speller",
+      "story_lead": false,
+      "whole_source_role_rationale": "tiny white-haired child assembles BOG, requests cake then spells RAKE; spells POTATO for grandfather and POOP for narrator. She owns the block choices, hugs his leg."
+    }
+  },
+  "targets": {
+    "BabySister": {
+      "canonical_actor_id": "BabySister",
+      "donor_id": "Family-Spelling/canonical-R6-sister",
+      "donor_source_actor_id": "baby-sister-speller",
+      "family_role": "other",
+      "identity_overrides": {},
+      "outfit_intent": "Keep source-derived tee with lettering and panda slippers from the secured one-time supporting cast.",
+      "story_assignment": "spelling_target_child",
+      "wardrobe": "preserve"
+    },
+    "Dad": {
+      "canonical_actor_id": "SL.CH.DAD_TANK",
+      "donor_id": "SL.CH.DAD_TANK",
+      "donor_source_actor_id": "source-muscular-father",
+      "family_role": "muscular_dad",
+      "identity_overrides": {},
+      "outfit_intent": "Use original approved muscular father and hair, not a generic block father.",
+      "story_assignment": "father/rake provider",
+      "wardrobe": "preserve"
+    },
+    "Redhead": {
+      "canonical_actor_id": "Redhead",
+      "donor_id": "Family/TCH-REDHEAD / C6 + locked Family outfit 11",
+      "donor_source_actor_id": null,
+      "family_role": "redhead_older_main",
+      "identity_overrides": {},
+      "outfit_elements": {
+        "inner": "black_shirt",
+        "necklace": "star",
+        "outer": "red_black_streetwear_jacket",
+        "pants": "jeans"
+      },
+      "outfit_intent": "Keep approved detailed red-black jacket, inner black shirt, star, jeans and original hair.",
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "5336f240482462703b8817d187220a2007fc2c02ab299c882eb48d267ba2ed49"
+      },
+      "story_assignment": "lead",
+      "wardrobe": "preserve"
+    }
+  }
+}

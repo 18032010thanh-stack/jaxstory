@@ -1,0 +1,162 @@
+{
+  "scene": "scene-H3",
+  "schema": 1,
+  "segments": [
+    {
+      "camera_intent": "Establish depicted wish and its owner: baby wants birthday cake.",
+      "continuous_path_limits": {
+        "basis": "Small fixed-target optical-axis push only (3.5–6.6% dolly of 12–16 units over at least 24 frames). Separate cameras mark actual source transition; no turns required inside shot.",
+        "max_step_world": 0.17,
+        "max_turn_degrees": 0.12
+      },
+      "depth_context": "interior",
+      "depth_layers": "near tabletop or foyer floor; child/father and held artifacts; further mint wall cabinetry or hedges past doorway",
+      "depth_reason": "At least one wall, floor, cabinetry or actual prop should establish this home around the actors; inspect all phone-sized witnesses too.",
+      "location_id": "family-kitchen",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
+      "range": [
+        365,
+        395
+      ],
+      "reason": "scene_start",
+      "reason_detail": "Establish depicted wish and its owner: baby wants birthday cake.",
+      "set_reuse_reason": "Kitchen and entrance coexist as distinct self-built zones of a single continuous home; camera travels to front-door scene explicitly.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f"
+      },
+      "source_ordinals": [
+        730,
+        790
+      ],
+      "transition": "start",
+      "view_reuse_reason": "Source returns to same prepared home/reciprocal eyeline at new prop and reaction reveals; source-specific screen geometry should differ."
+    },
+    {
+      "camera_intent": "Lower camera to register each physical R A K E block and Dad listening.",
+      "continuous_path_limits": {
+        "basis": "Small fixed-target optical-axis push only (3.5–6.6% dolly of 12–16 units over at least 24 frames). Separate cameras mark actual source transition; no turns required inside shot.",
+        "max_step_world": 0.17,
+        "max_turn_degrees": 0.12
+      },
+      "depth_context": "interior",
+      "depth_layers": "near tabletop or foyer floor; child/father and held artifacts; further mint wall cabinetry or hedges past doorway",
+      "depth_reason": "At least one wall, floor, cabinetry or actual prop should establish this home around the actors; inspect all phone-sized witnesses too.",
+      "location_id": "family-kitchen",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
+      "range": [
+        396,
+        444
+      ],
+      "reason": "reveal",
+      "reason_detail": "Lower camera to register each physical R A K E block and Dad listening.",
+      "set_reuse_reason": "Kitchen and entrance coexist as distinct self-built zones of a single continuous home; camera travels to front-door scene explicitly.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f"
+      },
+      "source_ordinals": [
+        792,
+        888
+      ],
+      "transition": "cut",
+      "view_reuse_reason": "Source returns to same prepared home/reciprocal eyeline at new prop and reaction reveals; source-specific screen geometry should differ."
+    },
+    {
+      "camera_intent": "Motivated place change: Dad comes through front doors with actual rake in hand.",
+      "continuous_path_limits": {
+        "basis": "Small fixed-target optical-axis push only (3.5–6.6% dolly of 12–16 units over at least 24 frames). Separate cameras mark actual source transition; no turns required inside shot.",
+        "max_step_world": 0.17,
+        "max_turn_degrees": 0.12
+      },
+      "depth_context": "interior",
+      "depth_layers": "near tabletop or foyer floor; child/father and held artifacts; further mint wall cabinetry or hedges past doorway",
+      "depth_reason": "At least one wall, floor, cabinetry or actual prop should establish this home around the actors; inspect all phone-sized witnesses too.",
+      "location_id": "front-entry",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
+      "range": [
+        445,
+        474
+      ],
+      "reason": "location_change",
+      "reason_detail": "Motivated place change: Dad comes through front doors with actual rake in hand.",
+      "set_reuse_reason": "Kitchen and entrance coexist as distinct self-built zones of a single continuous home; camera travels to front-door scene explicitly.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f"
+      },
+      "source_ordinals": [
+        890,
+        948
+      ],
+      "transition": "cut",
+      "view_reuse_reason": "Source returns to same prepared home/reciprocal eyeline at new prop and reaction reveals; source-specific screen geometry should differ."
+    },
+    {
+      "camera_intent": "Track gently right from the birthday rake to the happy child; both need to read in the same shot.",
+      "continuous_path_limits": {
+        "basis": "Measured original wall/clock moves left. New gentle lateral truck 1.04 units and small rightward pan over 24 frames from source cut; limit .17 units/.12 degrees per frame.",
+        "max_step_world": 0.17,
+        "max_turn_degrees": 0.12
+      },
+      "depth_context": "interior",
+      "depth_layers": "near tabletop or foyer floor; child/father and held artifacts; further mint wall cabinetry or hedges past doorway",
+      "depth_reason": "At least one wall, floor, cabinetry or actual prop should establish this home around the actors; inspect all phone-sized witnesses too.",
+      "location_id": "family-kitchen",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
+      "range": [
+        475,
+        498
+      ],
+      "reason": "punchline",
+      "reason_detail": "Return to kitchen to reveal five candles where cake candles should have been.",
+      "set_reuse_reason": "Kitchen and entrance coexist as distinct self-built zones of a single continuous home; camera travels to front-door scene explicitly.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f"
+      },
+      "source_ordinals": [
+        950,
+        996
+      ],
+      "transition": "cut",
+      "view_reuse_reason": "Source returns to same prepared home/reciprocal eyeline at new prop and reaction reveals; source-specific screen geometry should differ."
+    },
+    {
+      "camera_intent": "Countershot to frustrated elder brother; sister/Dad/rake remain as cause behind him.",
+      "continuous_path_limits": {
+        "basis": "Small fixed-target optical-axis push only (3.5–6.6% dolly of 12–16 units over at least 24 frames). Separate cameras mark actual source transition; no turns required inside shot.",
+        "max_step_world": 0.17,
+        "max_turn_degrees": 0.12
+      },
+      "depth_context": "interior",
+      "depth_layers": "near tabletop or foyer floor; child/father and held artifacts; further mint wall cabinetry or hedges past doorway",
+      "depth_reason": "At least one wall, floor, cabinetry or actual prop should establish this home around the actors; inspect all phone-sized witnesses too.",
+      "location_id": "family-kitchen",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
+      "range": [
+        499,
+        539
+      ],
+      "reason": "reaction",
+      "reason_detail": "Countershot to frustrated elder brother; sister/Dad/rake remain as cause behind him.",
+      "set_reuse_reason": "Kitchen and entrance coexist as distinct self-built zones of a single continuous home; camera travels to front-door scene explicitly.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "390cca9366c1cfb16fa9b783a3acd74dc825cd6fc68269d2fb0f1a7d3706d04f"
+      },
+      "source_ordinals": [
+        998,
+        1078
+      ],
+      "transition": "cut",
+      "view_reuse_reason": "Source returns to same prepared home/reciprocal eyeline at new prop and reaction reveals; source-specific screen geometry should differ."
+    }
+  ],
+  "source_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb"
+}

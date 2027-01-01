@@ -1,0 +1,36 @@
+{
+  "asset_ledger": "assets.json",
+  "attempt": "v11-donor-source-only",
+  "backend": "github-actions-ubuntu24-cycles-cpu",
+  "blender_first_frame": 1,
+  "cinematic_plan": "cinematic.json",
+  "dependencies": [
+    "donors/dad.blend",
+    "donors/redhead.blend",
+    "donors/support.blend",
+    "runner-donor-inputs.json"
+  ],
+  "donor_snapshot": "donor.json",
+  "engine": "CYCLES",
+  "episode": "family-spelling",
+  "execution_policy": "github_actions_only",
+  "inventory": "inventory.json",
+  "native_blend": "native.blend",
+  "native_evidence": "native.json",
+  "output_ordinals": [
+    365,
+    365
+  ],
+  "physical_review": "physical.json",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "scene": "scene-H3",
+  "schema": 1,
+  "source_clock": "source-clock.json",
+  "stage": "V1.1",
+  "story_lock": "story.json",
+  "style_contract": "contract.json",
+  "workflow": "stylized_stages"
+}
