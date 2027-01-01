@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "status": "A5_CURRENT_ACTUAL_NATIVE_ONLY_NO_PIXEL_STYLE_OR_STAGE_PASS",
+  "binding": {
+    "schema": 1,
+    "episode": "ep03-slippers",
+    "scene": "s01",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "1b554d3aeb66f6b45a73b75f4160c51a87ecc954",
+    "run_id": 53122692689,
+    "run_attempt": 1,
+    "job_id": 164501339072,
+    "native_sha256": "3f4f51b4adb7001771d4117a66271f2d9f4bd5648a9d85dc29234bc1f98a28e1",
+    "snapshot_sha256": "92d0f2e4c57810f09bd78a9a339d311abde28ed73ca4e020ee91949a49d739bd",
+    "preview_only": true,
+    "preview_resolution": [
+      432,
+      768
+    ],
+    "preview_production_trial_kind": "ep03_s01_phone_mute_motion_only",
+    "accepted_r27_source_basis_sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78",
+    "actual_same_run_source_equivalence_sha256": "d653a6c6d4c1e7de3e0c3170fe0dbea342bf02578250d720dcff94b6d6c11ec4",
+    "actual_complete_source_164_optics_supplement_sha256": "4107f5e2e96f3fe8eca5554243a63bd8e47aba759d22018aa3a413a4f9e67e25",
+    "actual_calendar_motion_loaded_sha256": "de3e07e15dc7864b549183f675ac3fe25cf8dc807c48c6f950cc9da3c59d12ab",
+    "actual_calendar_original_frozen_delta_sha256": "e181ccb91520cc497865ec547979af4ccebb9f5216609853eef08577e03147b3",
+    "actual_r29_art_palette_author_sha256": "901d420af0ad051214a12f9834b02b1b7badee973790d60f06497b1a314943cc",
+    "actual_r29_art_palette_loaded_sha256": "de6e21a22bab852d60c2ca10ee4911a0a67b90262f2518a74b10157ed369a373",
+    "cartoon_still_witness_only": true,
+    "authorized_output_ordinals": [
+      0,
+      49,
+      90,
+      148
+    ]
+  },
+  "archive_sha256": "36ee878fa1817cc913639251f18f88c65b009779644ecce569915d02e9d356f4",
+  "prior_r28_archive_sha256": "b2ca18e66cf2e1bd6c4e287f0b353cb1383ef87dc863ec21abc01906e41e0226",
+  "owner_source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "genuine_neutral_sha256": "dbd0f2726666d53fc5f1d13363adcec4cdd05180feeb3b6b79709a80bf88a999",
+  "whole164_fixed_diag_and_direct_rays_equal_prior": true,
+  "current_all54_canonical_same": true,
+  "current_pair_count": 181,
+  "current_candidate_events": 21392,
+  "current_pair_class_counts": {
+    "actor_art": 13,
+    "distinct_prop_art": 10,
+    "same_prop_assembly": 86,
+    "render_hidden_only": 72
+  },
+  "current_native_all57_protected_material_signature_exact": true,
+  "current_art_mats_35_and_shared_required_preserved_1": true,
+  "raw_order_sensitive_art_change_names_count": 501,
+  "actual_guard_hits": [
+    3,
+    2,
+    1,
+    4,
+    2,
+    2
+  ],
+  "current_physical_checks": {
+    "ground_support": "Actual current all240 presented source role ground rows unchanged prior, no unexpected; current30 offscreen calendar-only support notices explicitly not a visible scene failure and no all270 PASS claim. Exact current same native fixed and source geometry/prop support.",
+    "prop_contact_collision": "Exact full current all181 histories 21392 occurrences vs prior actual R28; 13 source actor arm/leaf or gift contact,10 actual prop support,86 same assembly,72 hidden-only; all official occurrence and actual visible broad reconciled, current direct source wrap/custody/paper roll same. No other actor/body/architecture overlaps accepted.",
+    "environment_collision": "Actual same current full164 physical material gate zero unexpected; true calendar arm solid wall candidates zero, real roll/table and source prop support exact. Palette author actual retained geometry fingerprint and all57 canonical material signatures unchanged.",
+    "frustum": "Exact current all164 fixed and actual source camera/rays/projections same prior except art set hash; actual strict six segments [3,2,1,4,2,2] >= same minima; no near/inside flags. 112 direct source observations no issues and 52 causal supplement actual, still visual gate required.",
+    "occlusion": "Same actual current source optics, face selectors genuine and prop custody/leaf true. Actual direct source wrap, receiver and role geometry same; new bright palette actual rendered visibility and saturation pending, prior color passes reopened.",
+    "continuity": "Current all164 fixed/cast/source timing/camera/prop geometry/physical diagnostics exact recovered prior actual R28, current separate genuine donor all54 same. Source 20 leaf pulse and release exact. Current raw 501 art signatures differ from previous across 164 due intended 35 art material changes and known primitive mesh order variation; no full raw art equivalence claim. Actual palette author/load prove all57 protected including 1 shared required art preserved, same structure. Four still 432px preview receipts only; no motion/stage/final."
+  },
+  "current_data_evidence": [
+    {
+      "path": "native.json",
+      "sha256": "92d0f2e4c57810f09bd78a9a339d311abde28ed73ca4e020ee91949a49d739bd"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "dbd0f2726666d53fc5f1d13363adcec4cdd05180feeb3b6b79709a80bf88a999"
+    },
+    {
+      "path": "active-all-story-physics.json",
+      "sha256": "2ffdb097bd33af3214497301166e459bb2f990186b6e39584d9d55362406d732"
+    },
+    {
+      "path": "physical-material-gate.json",
+      "sha256": "7d1874e19ff73617bbdb1fd34afbe2365dd62401963184646d61fe444370f670"
+    },
+    {
+      "path": "roll-support.json",
+      "sha256": "f0e0f05b1a78d040feddbb12e6a39cb5b06d582ee0d4838c3e2296ed08d53ea9"
+    },
+    {
+      "path": "custody-semantic.json",
+      "sha256": "3ef07686b53f435d2da4dbecd4360cde0ac70e37bd5e57b605a070baea3e0563"
+    },
+    {
+      "path": "wrap-semantic.json",
+      "sha256": "8383838d051339e6732b65950b037e3b1fa4efd1f310f11a192a00c22fb1fc9f"
+    },
+    {
+      "path": "live-face.json",
+      "sha256": "916c271741cb1d11684dba68f0b132ac4ba446d8f5e6fbd1ed3f6150ce625bb3"
+    },
+    {
+      "path": "official-pair-visibility.json",
+      "sha256": "8651bb2c2a331f0a8382719577e755c286c16389491371a1f50d704def0378ad"
+    },
+    {
+      "path": "true-ground-support.json",
+      "sha256": "74dc3837c6a70f6f7a824cadd8a858dc5276065ed3b3614c6dc7ae29dbe7ad96"
+    },
+    {
+      "path": "neutral-live-face.json",
+      "sha256": "ce3f43fe21a1325fbdd2ca042d9dcf29cdecce338de43373fb87aae8002a8d20"
+    },
+    {
+      "path": "scope-visibility.json",
+      "sha256": "0a1cb96c99b07164dd5d4567d5bca9a4c839c1785e0b5417125b5c7d58131c5b"
+    },
+    {
+      "path": "actual-visual-rays.json",
+      "sha256": "1b3077dc56ea3129e13fe1bd08cc8defd72d41fe7d4c9c0fb7fb83743cb50669"
+    },
+    {
+      "path": "cinematic-pre-advertise.json",
+      "sha256": "f9ae4ece4310b44797d8bfde77c23e4f78cfa043a68812d2e523aca5ab3b5fdf"
+    },
+    {
+      "path": "s01-source-cinematic-strict.json",
+      "sha256": "e02f417d4b2ceac250005844eb6b762a8e585b8e21b0fcd7aac9e90f1f6a4da3"
+    },
+    {
+      "path": "shade-light-loaded.json",
+      "sha256": "77d387a60c346713bba6810bf26d0c49f76a06ffc0907fc2d4917d1c352c5ebc"
+    },
+    {
+      "path": "shade-light-source.json",
+      "sha256": "cba7e3c842969ee72815200263adaa0d7ad897443b5ac6487c2e2f4d3baec5eb"
+    },
+    {
+      "path": "calendar-motion-loaded.json",
+      "sha256": "de3e07e15dc7864b549183f675ac3fe25cf8dc807c48c6f950cc9da3c59d12ab"
+    },
+    {
+      "path": "calendar-frozen-delta.json",
+      "sha256": "e181ccb91520cc497865ec547979af4ccebb9f5216609853eef08577e03147b3"
+    },
+    {
+      "path": "complete-source-causal-supplement.json",
+      "sha256": "4107f5e2e96f3fe8eca5554243a63bd8e47aba759d22018aa3a413a4f9e67e25"
+    },
+    {
+      "path": "accepted-r27-basis.json",
+      "sha256": "19e16a30c34973455f991e87dd6a2b1e7f597bd4c8187d4b03058720d5142a78"
+    },
+    {
+      "path": "phone-native-resolution-proof.json",
+      "sha256": "2c7d2675d7b77c1b87e5649878506f5c50e50dd3e5c49aa0f087aa3e782dd02c"
+    },
+    {
+      "path": "preview-native-equivalence.json",
+      "sha256": "d653a6c6d4c1e7de3e0c3170fe0dbea342bf02578250d720dcff94b6d6c11ec4"
+    },
+    {
+      "path": "r29-palette-author.json",
+      "sha256": "901d420af0ad051214a12f9834b02b1b7badee973790d60f06497b1a314943cc"
+    },
+    {
+      "path": "r29-palette-loaded.json",
+      "sha256": "de6e21a22bab852d60c2ca10ee4911a0a67b90262f2518a74b10157ed369a373"
+    }
+  ]
+}
