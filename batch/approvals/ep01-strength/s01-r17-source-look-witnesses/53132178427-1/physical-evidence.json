@@ -1,0 +1,168 @@
+{
+  "authorized_output_ordinals": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "authorized_purpose": "ep01_s01_r17_source_look_witness_only",
+  "contract_sha256": "55fb1cee85807f169641df3d5403f051169a3b135cc06002c292ee25639eab45",
+  "donor_snapshot_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c",
+  "episode": "ep01-strength",
+  "fresh_current_neutral_sha256": "287db7002d91f6511a789c725b2799b079e2e9f6156057ff7adec685f7947ed0",
+  "job_id": 164531007079,
+  "native_sha256": "9d8f39fa6b74060d19ffb211cf83a5997ef482e25ed3ebba863deb50a1d796d4",
+  "no_pixels_or_art_stage_approval": true,
+  "owner_style_palette_sha256": "734b86ddc4a95e42e7374e15ffdb515f649cf06d19fc9f5e5814425f0d488582",
+  "physical_source_scope": [
+    0,
+    148
+  ],
+  "preview_only": true,
+  "producer": "a1-family-strength",
+  "repository": "18032010thanh-stack/jaxstory",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "run_attempt": 1,
+  "run_id": 53132178427,
+  "scene": "s01-home",
+  "schema": 1,
+  "separate_A5_and_Root_required": true,
+  "snapshot_sha256": "7bff70f97b8179e953fec059d6afe74596f287b3e900a4ee458d63063327890d",
+  "source_diagnostic_sha256": "b0abb8438e0447decfe782657efd33f0b69cf29119f942800377d4c01476f75d",
+  "source_look_art_delta_sha256": "da39170cb4f3aef67cc133944aa606566cee822922d33b3b44e10c5fa308d896",
+  "source_look_author_proof_sha256": "95acc703440a6d5767d9e0e2bf4521b71750c9bbaf49aaa69fc10748a94f76bd",
+  "status": "producer_actual_source_matched_native_affirmative_FOUR_WITNESSES_ONLY",
+  "verified_actual_artifact": {
+    "bytes": 4724186,
+    "id": 18398568436,
+    "members": 24,
+    "zip_sha256": "8d6e76d46244992772948feba9e5c28eb7cbec79a2e81eb040ce0952df65c7f7"
+  },
+  "verified_actual_basis": {
+    "actual149_source_fixed_cinematic_diagnostics_visibility_exact_prev_R16": 149,
+    "actual_hidden_candidate_occurrences": 1894,
+    "actual_new_art_objects": [
+      "Source refrigerator interior practical R17"
+    ],
+    "actual_new_source_material_graphs_after_reopen": 139,
+    "actual_new_style_allowed_surface_states_changed": 144,
+    "actual_protected_original_actor_brush_bindings_after_reopen": 146,
+    "actual_source_physical_specialized_reports_identical_except_file_identity_and_exact_declared_lamp_fields": 10,
+    "actual_view_transform": {
+      "exposure": 0.0,
+      "look": "None",
+      "numeric_numeric_LUT_only_prior_justification": "Actual installed Blender 57\u00b3 LUT numerical comparison chose neutral for highlight rolloff and material hue/near-black retention; not actual raster approval.",
+      "transform": "Khronos PBR Neutral",
+      "world_fill": 0.32
+    },
+    "actual_visible_candidate_occurrences": 208,
+    "actual_visible_exact_pair_occurrences": [
+      {
+        "count": 10,
+        "pair": [
+          "Left Arm | sculpt",
+          "Pine sign handle"
+        ]
+      },
+      {
+        "count": 14,
+        "pair": [
+          "Left Hand | sculpt",
+          "Pine sign handle"
+        ]
+      },
+      {
+        "count": 34,
+        "pair": [
+          "Pine sign handle",
+          "Two-sided ivory sign plate"
+        ]
+      },
+      {
+        "count": 13,
+        "pair": [
+          "Redhead | Left Leg",
+          "Morning kitchen floor soft grain seam -2"
+        ]
+      },
+      {
+        "count": 2,
+        "pair": [
+          "Redhead | Right Arm",
+          "Fridge lower functional pull"
+        ]
+      },
+      {
+        "count": 5,
+        "pair": [
+          "Redhead | Right Leg",
+          "Morning kitchen floor soft grain seam -2"
+        ]
+      },
+      {
+        "count": 29,
+        "pair": [
+          "Right Arm | sculpt",
+          "Fridge lower functional pull"
+        ]
+      },
+      {
+        "count": 37,
+        "pair": [
+          "Right Hand | sculpt",
+          "Fridge lower functional pull"
+        ]
+      },
+      {
+        "count": 33,
+        "pair": [
+          "Right Hand | sculpt",
+          "Fridge projecting grip attachment"
+        ]
+      },
+      {
+        "count": 31,
+        "pair": [
+          "Right Hand | sculpt",
+          "toothbrush_body"
+        ]
+      }
+    ],
+    "fresh_current_and_prior_protected_identity_fields_exact": 48,
+    "same_actual_prior_full_contract_and_canonical_donor": true,
+    "source_practical_exact_current_key_energy": [
+      [
+        0,
+        0.0
+      ],
+      [
+        120,
+        0.0
+      ],
+      [
+        121,
+        0.0
+      ],
+      [
+        123,
+        65.0
+      ],
+      [
+        126,
+        185.0
+      ],
+      [
+        128,
+        240.0
+      ],
+      [
+        148,
+        240.0
+      ]
+    ]
+  },
+  "workflow_commit": "1b23bbafc23f6a2ec38f45a70fea2b60380e1392"
+}
