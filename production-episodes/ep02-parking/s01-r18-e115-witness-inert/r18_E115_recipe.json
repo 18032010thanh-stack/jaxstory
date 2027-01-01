@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "original_source_clock": "n output 30 fps -> 2*n native 60 fps",
+  "only_output_ordinals": [
+    115
+  ],
+  "only_edit_blender_frames": [
+    109,
+    124
+  ],
+  "retained_actual_R17_witnesses": {
+    "provider_run": 53121728472,
+    "actual_artifact": 18395455860,
+    "immutable_job_sha256": "d75385401374653ce17c08ad15ed342f82caf4c5ca2cec498c6bdb0d25390812",
+    "pngs": {
+      "16": "3c7135fbb539ac1db80622d47719f7f7edc69879e88745260e922530fd1e85e5",
+      "37": "6fbdd0983a03bab57376dfce2fb929a8f9408a1015870e2e91ee961e6db652da",
+      "64": "70395fcb8482a35dd5d6420bb32c3458fa6929fb061ebc71c537ca70908fa2c8",
+      "105": "c1482306732662f30e37f184c07cd358e4a98cdd557db53140d1133280bd5231",
+      "138": "7693a1b824b70c7e4efd694a15def871a735d74d50c58e16526a2481c1cc29bd"
+    },
+    "approval_scope": "Actual five open-air still palette/composition narrowly accepted, no whole motion/stage. Do not rerender them."
+  },
+  "source_actual_R17_native_reference": "e09506d32fdd072840918776a39ebc5dd126db57ac94462269162579fc5f0c6d",
+  "source_R17_semantic_matrix_hash": "1440178385da4897aa737e7798f5fe422ead2a3ecc5f7197564b891a30c7f8cb",
+  "r17_recipe_sha256": "a9f16a85f6d4d7c7339d7afe2146749f4d533fecaa28aaa901253a9f42665624",
+  "selected_camera": [
+    3.7,
+    -1.25,
+    2.7,
+    1.45,
+    24,
+    0.28
+  ],
+  "aim_x_local_world_offset": -0.15,
+  "dolly_delta": [
+    0.067,
+    0.052,
+    -0.02
+  ],
+  "local_face_light": {
+    "original_energy": 0.94,
+    "new_energy": 1.6,
+    "original_angle_degrees": 23,
+    "new_angle_degrees": 14,
+    "direction": "actual camera position minus genuine head center of actual face surface; no through-canopy lighting",
+    "existing_receiver": "BabySister | Head",
+    "unchanged_elsewhere": true
+  },
+  "recovered_native_chosen_real16_geometry": {
+    "front_visible_min_width": 25.0814554721031,
+    "front_visible_min_height": 34.08397341501674,
+    "front_true_grid_min": 15,
+    "front_true_core_landmarks_every16": true,
+    "min_direct_unblocked_fill_points": 15,
+    "min_direct_lambert_core": 0.6918365880846977,
+    "all16_actual_metrics": [
+      {
+        "frame": 109,
+        "visible_face_px": [
+          25.311633207866173,
+          34.08397341501674
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 15,
+        "car_uv": [
+          0.06884000640866811,
+          0.9745364760308507,
+          0.04698025394337546,
+          0.6740744052567003
+        ],
+        "palm": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 110,
+        "visible_face_px": [
+          25.293853246247664,
+          46.19905703598957
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.06955728324808819,
+          0.9738979923999977,
+          0.04867441919044091,
+          0.6739034476647786
+        ],
+        "palm": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 111,
+        "visible_face_px": [
+          25.276290875729128,
+          46.16163468257159
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07061916785228445,
+          0.9732575128364828,
+          0.053092820703043664,
+          0.6737325715333895
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 10,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 112,
+        "visible_face_px": [
+          25.25913351701106,
+          46.124388023985475
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07199964316672203,
+          0.9726158311714579,
+          0.06025108098856208,
+          0.6735616217965373
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 10,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 113,
+        "visible_face_px": [
+          25.242370058977997,
+          46.08745425155611
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07366768848940497,
+          0.9719727850411868,
+          0.07006738652323374,
+          0.6733909064435707
+        ],
+        "palm": {
+          "Plate.001": 11,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 114,
+        "visible_face_px": [
+          25.2258513021314,
+          46.05084379548279
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07559110564507482,
+          0.9713286093447453,
+          0.08235488351252268,
+          0.6732202155475946
+        ],
+        "palm": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 115,
+        "visible_face_px": [
+          25.209648483212643,
+          46.0144861010494
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.0754631712705221,
+          0.9706827044789748,
+          0.07638338493967484,
+          0.6730494174014344
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 6
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 116,
+        "visible_face_px": [
+          25.193911376921267,
+          45.97851268262269
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.0745260311177946,
+          0.9700360432767905,
+          0.06755284683494756,
+          0.6728788306039748
+        ],
+        "palm": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 6
+        },
+        "rim_surface_count": 8,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 117,
+        "visible_face_px": [
+          25.178414767533965,
+          45.942778988006495
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07395892907992363,
+          0.9693879066754607,
+          0.060502621685490476,
+          0.6727082014843371
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 118,
+        "visible_face_px": [
+          25.163488046380504,
+          45.90738854015562
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07376475622782747,
+          0.9687384852053453,
+          0.05549604977732692,
+          0.6725376713274257
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 119,
+        "visible_face_px": [
+          25.148899410136888,
+          45.87239839188793
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07393695417087326,
+          0.9680879921093442,
+          0.052774100437895044,
+          0.6723672539258795
+        ],
+        "palm": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 6
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 120,
+        "visible_face_px": [
+          25.13453969100044,
+          45.837738202702624
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07446219438396728,
+          0.9674361701368941,
+          0.05254040993404807,
+          0.6721967862042013
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 10,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 121,
+        "visible_face_px": [
+          25.120843075485546,
+          45.80343708098424
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07532103891148667,
+          0.966783104164314,
+          0.05494344992006789,
+          0.6720264683240569
+        ],
+        "palm": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 122,
+        "visible_face_px": [
+          25.107172531274607,
+          45.76946674035848
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.0764892882021766,
+          0.9661285395312573,
+          0.06006119262537568,
+          0.6718561597992647
+        ],
+        "palm": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 123,
+        "visible_face_px": [
+          25.09420828953705,
+          45.7358935187019
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07794046210341049,
+          0.9654730554990256,
+          0.06788346471009588,
+          0.6716859483498662
+        ],
+        "palm": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 10,
+        "visible_wheels": 2
+      },
+      {
+        "frame": 124,
+        "visible_face_px": [
+          25.0814554721031,
+          45.70272594618869
+        ],
+        "core": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "front_grid": 16,
+        "car_uv": [
+          0.07964401929129078,
+          0.9648164683632632,
+          0.07830129519102036,
+          0.6715156337266643
+        ],
+        "palm": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_surface_count": 9,
+        "visible_wheels": 2
+      }
+    ]
+  },
+  "actual_visual_status": "Candidate only; source actual face readability/brightness must be reviewed on fresh f115 real GitHub still. Previous source semantic face target median≥123/P10≥94.5; no visual approval inherited."
+}
