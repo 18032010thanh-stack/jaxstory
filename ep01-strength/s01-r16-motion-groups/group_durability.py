@@ -1,7 +1,7 @@
 """Zero-pixel native recovery, then immediate per-block raw pixels and official group seal."""
 import sys,hashlib,json,os,re,time,zipfile,subprocess,shutil
 from pathlib import Path
-from group_prepare import env,h,read,must,wr
+from group_prepare import env,h,read,must,wr,repo
 sys.path.insert(0,str(Path.cwd()/'production-v1-system'))
 import v1
 
@@ -70,11 +70,30 @@ def export_seal(j,p):
   must(d['verified_bytes'] is True and d['group']==g and d['run_id']==int(e['GITHUB_RUN_ID']) and d['scope']==scope,'prior actual external group readback not present')
   docs[n]=d
  wr(exported/'group-external-raw-artifacts.json',{'group':g,'scope':scope,'raw_generated_files_require_independent_after_job_QA':True,'complete_actual_external_group_scene_raw':docs,'no_art_or_stage_approval':True})
+def emergency(j,p):
+ """Actual already committed renderer failure fallback only. No pixels created here."""
+ e,plan,g,v=env();scope=v['range']
+ bind=ensure_binding(j,e,g,scope);got,miss=scan(j)
+ if not got:
+  print('No official current raw frames were committed; no emergency artifact.');return
+ must(set(got)<=set(range(scope[0],scope[1]+1)) and set(got)==set(range(scope[0],max(got)+1)),'unexpected committed emergency scope')
+ out=p/'emergency-raw';out.mkdir()
+ rows={};chunk_names=set()
+ for n,(img,r) in sorted(got.items()):
+  must(img.name==f'render_{n:08d}.png' and r['width']==1080 and r['height']==1920 and h(img)==r['file_sha256'],'unsafe emergency raw member')
+  d=out/img.parent.name;d.mkdir(exist_ok=True)
+  v1.copy_verified(img,d/img.name,r['file_sha256'])
+  if img.parent.name not in chunk_names:
+   source=img.parent/'receipt.json';v1.copy_verified(source,d/'receipt.json',h(source));chunk_names.add(img.parent.name)
+  rows[str(n)]={'file_sha256':r['file_sha256'],'rgb_sha256':r['decoded_rgb_sha256'],'bytes':r['bytes']}
+ wr(out/'emergency-group-raw-meta.json',{'group':g,'scope':scope,'binding':bind,'actual_committed_count':len(got),'frame_ordinals':sorted(got),'frames':rows,'receipt_chunks':sorted(chunk_names),'status':'current actual verified committed raw failure fallback only, still FAILURE; no stage/carry/art approval'})
+ print('Preserved',len(got),'actually committed raw frames; external readback still required; original failure remains.')
 def readback(p,part,id):
  e,plan,g,v=env();scope=v['range']
  readbacks=p/'readbacks';readbacks.mkdir(exist_ok=True)
  if part=='initial':out=p/'before-render';name=slug(g)+'-zero-pixel-native-ciphertext'
  elif part=='seal':out=p/'group-seal';name=slug(g)+'-official-whole-group-seal-NOT-FINAL'
+ elif part=='emergency':out=p/'emergency-raw';name=slug(g)+'-emergency-committed-raw-NOT-FINAL'
  else:
   must(re.fullmatch(r'block-0[1-3]',part),'unexpected group raw block name')
   out=p/part;name=slug(g)+'-'+part+'-raw-PNG-NOT-FINAL'
@@ -82,6 +101,9 @@ def readback(p,part,id):
  if part=='initial':
   must(set(local)=={'owner-native-zero.tar.zst.cms','owner-native-zero-attestation.json'},'wrong restricted protected checkpoint members')
   a=read(out/'owner-native-zero-attestation.json');must(a['ciphertext_sha256']==local['owner-native-zero.tar.zst.cms'][0] and a['scope']==scope and a['before_any_pixels'] is True,'wrong exact protected content')
+ elif part=='emergency':
+  m=read(out/'emergency-group-raw-meta.json');must(m['group']==g and m['scope']==scope and m['actual_committed_count']==len(m['frame_ordinals']) and m['actual_committed_count']>0 and m['frame_ordinals']==list(range(scope[0],max(m['frame_ordinals'])+1)) and max(m['frame_ordinals'])<=scope[1],'unsafe emergency metadata')
+  must(len(local)==m['actual_committed_count']+len(m['receipt_chunks'])+1 and len([x for x in local if x.endswith('.png')])==m['actual_committed_count'] and all(x.endswith(('.png','.json'))for x in local),'unsafe emergency output whitelist')
  elif part=='seal':
   must(len(local)==9 and all(k.endswith('.json')for k in local),'unsafe final group seal payload')
  else:
@@ -107,6 +129,7 @@ def main():
  mode,*a=sys.argv[1:]
  if mode=='initial':initial(Path(a[0]).resolve(),Path(a[1]).resolve())
  elif mode=='raw':raw(Path(a[0]).resolve(),Path(a[1]).resolve(),int(a[2]))
+ elif mode=='emergency':emergency(Path(a[0]).resolve(),Path(a[1]).resolve())
  elif mode=='seal':export_seal(Path(a[0]).resolve(),Path(a[1]).resolve())
  elif mode=='readback':readback(Path(a[0]).resolve(),a[1],int(a[2]))
  elif mode=='scope':

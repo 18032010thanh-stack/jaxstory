@@ -278,3 +278,41 @@ jobs:
           path: ${{ runner.temp }}/ep01-r16-group-proof/readbacks/
           if-no-files-found: error
           retention-days: 14
+      - name: Preserve already committed original stock raw on failure only; do not rerender or expedite
+        id: emergency
+        if: failure() && (github.event_name == 'push' || inputs.phase == 'group-motion-only')
+        run: |
+          set -euo pipefail
+          if [ ! -s "$JV/runner-binding.json" ]; then
+            echo "available=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          /usr/bin/python3 "$TOOLS/group_durability.py" emergency "$JV" "$PROOF"
+          if [ -s "$PROOF/emergency-raw/emergency-group-raw-meta.json" ]; then
+            echo "available=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=no" >> "$GITHUB_OUTPUT"
+          fi
+      - id: emergency_archive
+        uses: actions/upload-artifact@v4
+        if: failure() && steps.emergency.outputs.available == 'yes'
+        with:
+          name: ep01-r16-${{ matrix.group }}-emergency-committed-raw-NOT-FINAL
+          path: ${{ runner.temp }}/ep01-r16-group-proof/emergency-raw/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify current emergency raw exact bytes while original job remains failed
+        if: failure() && steps.emergency_archive.outcome == 'success'
+        env:
+          ARTIFACT_ID: ${{ steps.emergency_archive.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/group_durability.py" readback "$PROOF" emergency "$ARTIFACT_ID"
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.emergency_archive.outcome == 'success'
+        with:
+          name: ep01-r16-${{ matrix.group }}-emergency-raw-readback-attestation
+          path: ${{ runner.temp }}/ep01-r16-group-proof/readbacks/emergency.json
+          if-no-files-found: error
+          retention-days: 14

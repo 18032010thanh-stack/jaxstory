@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "actual_failed_run": 53126640040,
+  "actual_failure": "NameError: name 'repo' is not defined in group_durability.readback before any PNG",
+  "repair": "import exact repository constant from group_prepare; failure-only raw fallback after actual official committed output, no renderer or source code changes",
+  "actual_four_existing_checkpoint_readback_fixtures": [
+    {
+      "id": 18397022310,
+      "sha256": "11f6e10b173067a8aafc2325e09a1b730a081410e818a4cbc61eb8d86caed834",
+      "bytes": 29267294,
+      "group": "ep01-r16-s01-g04-fridge-reveal-zero-pixel-native-ciphertext"
+    },
+    {
+      "id": 18396449962,
+      "sha256": "dea3da0f299a6023e0fa5969f2e20b0392288babebaa936dbb179b9c7a1ac72f",
+      "bytes": 29257932,
+      "group": "ep01-r16-s01-g03-living-placard-zero-pixel-native-ciphertext"
+    },
+    {
+      "id": 18396113465,
+      "sha256": "6b27d09f4a9253a2d8d276a28889ad4d6770613bfc54a7bdc340fd7cf0e81e31",
+      "bytes": 29265707,
+      "group": "ep01-r16-s01-g02-bath-toothbrush-zero-pixel-native-ciphertext"
+    },
+    {
+      "id": 18396044253,
+      "sha256": "9d15ba00f80245d861ea5dd08cd2a7770ef0fa485989ddd628a08308ecad2256",
+      "bytes": 29286041,
+      "group": "ep01-r16-s01-g01-kitchen-struggle-zero-pixel-native-ciphertext"
+    }
+  ],
+  "actual_prior_png_stock_deep_receipt_fixture": {
+    "prior_provider_run": 53123670896,
+    "ordinal": 25,
+    "stock_receipt": true,
+    "isolated_scope_fixture_only": true
+  },
+  "test_results": [
+    "four actual current existing ZIP wrapper/member checks through real readback function with captured genuine connector metadata and transport fixture only",
+    "real prior stock deep PNG+receipt check, isolated local full one-frame source scope fixture for generated raw and whole group seal",
+    "emergency failure-only export/readback fixture",
+    "wrong outer digest rejected with no attestation",
+    "Python compile / Bash syntax validation"
+  ],
+  "no_new_render_no_provider_admission": true,
+  "owner_style_reopened_hold": true
+}
