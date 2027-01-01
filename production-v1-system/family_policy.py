@@ -4,6 +4,8 @@ from pathlib import Path
 
 EN_MODE="english_family_default"
 HISTORIC_MODE="historic_vi_explicit"
+BATCH_VI_MODE="vietnamese_family_batch_20261231"
+BATCH_VI_EPISODES=frozenset({"WIFE","TALL","DAD","PARKING"})
 POLICY="recorded_or_authorized_audio_only_v1"
 GIT_SHA=re.compile(r"[0-9a-f]{40}")
 LEGACY_VI_SYSTEM="5f257f28e6833b210ae042c80d502872d387d43d"
@@ -34,13 +36,19 @@ def fixture(s):
     return s.get("synthetic_fixture") is True and s["resolution"]==[96,160]
 
 def language(root,c,s,deps):
-    """Pin actual English dialogue script and explicit historic exception, never infer language from UI chat."""
+    """Pin dialogue script and explicit owner-authorized episode language; English remains default."""
     pol=c.get("language_policy")
     need(isinstance(pol,dict),"missing production language policy; English is default")
     lc=c["project"]["lifecycle"]
     mode=pol["mode"]
     if mode==EN_MODE:
         lang="en"
+    elif mode==BATCH_VI_MODE:
+        need(c["project"]["id"]=="jax_family" and lc=="new" and
+             pol["episode_id"]==s["episode"] and s["episode"] in BATCH_VI_EPISODES and
+             pol["why"].strip(),"Vietnamese batch exception requires exact approved new Jax Family episode")
+        locked_ref(root,pol["owner_approval"],deps)
+        lang="vi"
     elif mode==HISTORIC_MODE:
         need(lc=="historic" and pol["episode_id"]==s["episode"] and pol["historic_system_commit"]==LEGACY_VI_SYSTEM and
              pol["why"].strip(),"Vietnamese not allowed by default; explicit historic episode exception required")
@@ -48,7 +56,7 @@ def language(root,c,s,deps):
         lang="vi"
     else:raise ValueError("unknown production language policy")
     if c["project"]["id"]=="jax_family" and lc=="new":
-        need(mode==EN_MODE,"new Jax Family productions must be English")
+        need(mode in {EN_MODE,BATCH_VI_MODE},"new Jax Family defaults to English except explicitly approved VI batch")
     need(pol["script"]==pol["voice"]==pol["subtitle"]==lang,"script/voice/subtitle language must match locked policy")
     script_ref=c["dialogue_script"]
     locked_ref(root,script_ref,deps)
