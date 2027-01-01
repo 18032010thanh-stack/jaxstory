@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "source_to_output": "owner source 60 fps native ordinal 2*n; output 30 fps exact",
+  "witness_ordinals": [
+    16,
+    37,
+    64,
+    105,
+    115,
+    138
+  ],
+  "baseline_motion": "R15 durable exact authored native recipe; reconstructed only documented R16 camera key formulas",
+  "r16_camera_replay": {
+    "B": {
+      "view": [
+        5.6,
+        -4,
+        1.28,
+        1.85,
+        18
+      ],
+      "dolly_delta": [
+        0.28,
+        0.04,
+        0.04
+      ]
+    },
+    "C": {
+      "view": [
+        5.5,
+        -9,
+        6.5,
+        2.75,
+        19
+      ],
+      "dolly_delta": [
+        0.12,
+        0.36,
+        0.27
+      ]
+    },
+    "E": {
+      "view": [
+        2.6,
+        -4,
+        1.55,
+        1.48,
+        17
+      ],
+      "dolly_delta": [
+        0.067,
+        0.052,
+        -0.02
+      ]
+    },
+    "F": {
+      "view": [
+        5.4,
+        -8,
+        3.2,
+        2.8,
+        16
+      ],
+      "dolly_delta": [
+        0.55,
+        -0.18,
+        0.06
+      ]
+    }
+  },
+  "grade": {
+    "exposure": -0.17,
+    "ambient_linear_rgb": [
+      0.76,
+      0.85,
+      1
+    ],
+    "ambient_strength": 0.96,
+    "camera_sky_target_srgb": "2FA9E7",
+    "camera_sky_strength": 1.18,
+    "driver_fill": 0.94,
+    "key": {
+      "energy": 1.64,
+      "rgb": [
+        1,
+        0.98,
+        0.94
+      ],
+      "angle_degrees": 18
+    },
+    "bounce": {
+      "energy": 0.44,
+      "rgb": [
+        0.91,
+        0.96,
+        1
+      ],
+      "angle_degrees": 28
+    },
+    "matte_color_family_overrides": [
+      {
+        "object": "Parking asphalt",
+        "old_prefix": "656d78",
+        "new_srgb": "78889A",
+        "roughness": 0.92,
+        "duplicates": false
+      },
+      {
+        "object": "Store walk",
+        "old_prefix": "a8a599",
+        "new_srgb": "C1C3BE",
+        "roughness": 0.84,
+        "duplicates": false
+      },
+      {
+        "object": "BASKET MARKET original built shell",
+        "old_prefix": "e4d2b4",
+        "new_srgb": "E8DDC7",
+        "roughness": 0.72,
+        "duplicates": false
+      },
+      {
+        "object": "Front fascia BASKET MARKET",
+        "old_prefix": "325d59",
+        "new_srgb": "2F9B95",
+        "roughness": 0.64,
+        "duplicates": false
+      },
+      {
+        "object": "Store soffit BASKET MARKET",
+        "old_prefix": "325d59",
+        "new_srgb": "4C9F96",
+        "roughness": 0.7,
+        "duplicates": false
+      },
+      {
+        "object": "Glazed display",
+        "old_prefix": "6b9399",
+        "new_srgb": "78ACC7",
+        "roughness": 0.68,
+        "duplicates": true
+      },
+      {
+        "object": "Toy low pink belly chassis",
+        "old_prefix": "eb7394",
+        "new_srgb": "ED63AE",
+        "roughness": 0.65,
+        "duplicates": false
+      },
+      {
+        "object": "Toy rounded pink outer threshold",
+        "old_prefix": "eb7394",
+        "new_srgb": "ED63AE",
+        "roughness": 0.65,
+        "duplicates": true
+      },
+      {
+        "object": "Toy side molded shoulder",
+        "old_prefix": "e26b8b",
+        "new_srgb": "F76AAE",
+        "roughness": 0.62,
+        "duplicates": true
+      },
+      {
+        "object": "Toy blush front beam",
+        "old_prefix": "ff91a8",
+        "new_srgb": "FF88C2",
+        "roughness": 0.58,
+        "duplicates": false
+      },
+      {
+        "object": "Toy rear bright panel",
+        "old_prefix": "d75c80",
+        "new_srgb": "DB5298",
+        "roughness": 0.68,
+        "duplicates": false
+      },
+      {
+        "object": "Warm ivory molded toy canopy",
+        "old_prefix": "f4e4c9",
+        "new_srgb": "F8EBD8",
+        "roughness": 0.66,
+        "duplicates": false
+      }
+    ]
+  },
+  "qa_limits": "Human source orientation; per owner initial focal luma ≥.80 of representative source, P10≥.75, clipped focal highlights <2%, accent saturation ≥.75 source; no pixel matching; canonical costume colors are not changed."
+}
