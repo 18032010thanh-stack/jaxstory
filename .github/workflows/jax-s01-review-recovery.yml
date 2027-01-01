@@ -1,0 +1,88 @@
+name: JAX S01 direct unencrypted review image recovery
+on:
+  push:
+    branches: [work/jax-family-scene-20270101]
+    paths: ['.github/workflows/jax-s01-review-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  scene:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    name: direct-review-${{ matrix.episode }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        episode: [PARKING, WIFE, DAD, TALL]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EP: ${{ matrix.episode }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '4'
+      LP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: jax-family-scene-runner
+      - name: Exact Blender and canonical inputs
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 xvfb xauth zstd unzip fonts-dejavu-core
+          bash jax-family-scene-runner/install_blender.sh
+          python -m pip install --quiet Pillow numpy
+          bash jax-family-scene-runner/hydrate.sh "$RUNNER_TEMP/canonical" "$EP"
+          cp jax-family-scene-runner/redhead_wardrobe.py "$RUNNER_TEMP/canonical/"
+      - name: Restore current S01 actual authored scene recipe
+        run: |
+          set -euo pipefail
+          SH="$RUNNER_TEMP/canonical"
+          JOB="$RUNNER_TEMP/job"
+          SRC="jax-family-scene-runner/$EP"
+          if [ "$EP" = PARKING ]; then
+            blender -b -t 4 --disable-autoexec --python-exit-code 1 --python "$SRC/authoring-review-recovery.py" -- --shared "$SH" --dad "$SH/Dad-Tank-V2.blend" --out "$JOB/scene.blend"
+            echo "BLEND=$JOB/scene.blend" >> "$GITHUB_ENV"
+            echo 'ORDINAL=12' >> "$GITHUB_ENV"
+          elif [ "$EP" = WIFE ]; then
+            blender -b -t 4 --disable-autoexec --python-exit-code 1 --python "$SRC/authoring-witness.py" -- "$SH" "$JOB"
+            echo "BLEND=$JOB/native.blend" >> "$GITHUB_ENV"
+            echo 'ORDINAL=60' >> "$GITHUB_ENV"
+          elif [ "$EP" = DAD ]; then
+            blender -b -t 4 --disable-autoexec --python-exit-code 1 --python "$SRC/authoring-witness.py" -- "$SH" "$SH/Dad-Tank-V2.blend" "$JOB"
+            echo "BLEND=$JOB/native.blend" >> "$GITHUB_ENV"
+            echo 'ORDINAL=62' >> "$GITHUB_ENV"
+          elif [ "$EP" = TALL ]; then
+            blender -b -t 4 --disable-autoexec --python-exit-code 1 --python "$SRC/authoring-witness.py" -- --shared "$SH" --out "$JOB" --camera-model "$SH/photo_camera.glb"
+            echo "BLEND=$JOB/native.blend" >> "$GITHUB_ENV"
+            echo 'ORDINAL=61' >> "$GITHUB_ENV"
+          fi
+      - name: Render one actual native 1080x1920 image of S01
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b -t 4 --disable-autoexec "$BLEND" --python-exit-code 1 --python jax-family-scene-runner/render_witness.py -- "$RUNNER_TEMP/witness" "$ORDINAL"
+      - name: Export direct unencrypted review image only
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib,json,os
+          temp=Path(os.environ['RUNNER_TEMP']); src=temp/'witness'; out=temp/'review';out.mkdir()
+          receipt=json.loads((src/'witness_receipt.json').read_text()); frame=receipt['frames'][0]
+          png=src/frame['file'];assert hashlib.sha256(png.read_bytes()).hexdigest()==frame['sha256']
+          im=Image.open(png);assert im.size==(1080,1920)
+          jpg=out/(os.environ['EP']+'_S01_V11_REVIEW.jpg')
+          im.convert('RGB').save(jpg,quality=96,subsampling=0)
+          receipt['review_file']=jpg.name;receipt['review_sha256']=hashlib.sha256(jpg.read_bytes()).hexdigest()
+          receipt['delivery']='direct unencrypted generated image; no native blend, source footage, audio or private inputs in uploaded artifact'
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.episode }}-S01-V11-DIRECT-IMAGE
+          path: ${{ runner.temp }}/review/
+          retention-days: 14
+          if-no-files-found: error
