@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_A5_ACTUAL_NATIVE_PHYSICAL_AUDIT_ONLY_NOT_VISUAL_OR_FINAL",
+  "binding": {
+    "schema": 1,
+    "episode": "ep01-strength",
+    "scene": "s01-home",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "8a683e89554771c02c442b2e0b5341e1c9e1b0ee",
+    "run_id": 53121755413,
+    "run_attempt": 1,
+    "job_id": 164498383210,
+    "native_sha256": "057b55b79e4b5716fd1c9bec1f6cad0cee765ba14a28d3a2fd82dfd6589c5e82",
+    "snapshot_sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1",
+    "donor_snapshot_sha256": "389f36f4a2d81fcd0cd6ab1874b2afd4562055b0b49c983e41711bca3c4ef89e",
+    "contract_sha256": "8ec7d8a6c8c0fb5f64b192cc6b0531747bc92e17d856e7790d59ff6d1a95d077",
+    "authorized_output_ordinals": [
+      25,
+      63,
+      90,
+      136
+    ],
+    "authorized_purpose": "ep01_s01_r15_bright_cartoon_witness_only",
+    "preview_only": true,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "source_diagnostic_sha256": "4dc865369eefadc04c318f236e3d17be7719276058851141baa490a517178761",
+    "owner_style_palette_sha256": "d5b2d233dc5c24e20d8acfee85acc86e9ce693c1aa0f15dc4e3df48ac0816f42"
+  },
+  "archive_sha256": "8a65ad9d1c6740e75262852601b6013849c0d56dab9f839b4c05bc96e29b1881",
+  "prior_archive_sha256": "b1ed617c4d64bd5294db25ae1e9ac7d80c5284b697692c73568f478938e0d8f3",
+  "source_sha256": "a9513999bad24335b1f974724e890994ce5ae5c1c7d3d234d8b86d756f27cef2",
+  "actor_identity_fields": 48,
+  "actual_whole_frame_fixed_149_equal": true,
+  "actual_whole_diagnostics_cinematic_equal": true,
+  "actual_whole_candidate_visibility_equal": true,
+  "current_pair_groups": 27,
+  "total_candidate_occurrences": 2102,
+  "active_occurrences": 208,
+  "hidden_occurrences": 1894,
+  "current_physical_gates": {
+    "ground_support": "Actual current same physical ground/stance rows (including exact prior grounded-gait quarter diagnostics), current 18 shoe/finish visible contacts bounded decorative thin layer. Current old pose/prop matrices exactly preserved; brisk source transfers f125/126 require real motion later, not still approval.",
+    "prop_contact_collision": "Actual current all149 candidate and visibility rows exact prior: 27 pair histories 2102 occurrences, 208 active in 10 legitimate functional grip/assembly/sole-support classes, 1894 actual hide-only. Genuine source handle approach/grip, sign release98, actual brush hand, later Redhead pull f121/122, no unidentified visible collision.",
+    "environment_collision": "Actual current full53 fridge solid head/hair and right arm/hand non-handle collision zero, 37 quarter head samples clear; 224 door and 80 board subframes zero rigid collision. Current actual diagnostics and all fixed/cinematic same original current R14; unchanged geometry/pose.",
+    "frustum": "Current all149 genuine camera/actor/prop bounds rows exactly same prior and six source cuts unchanged, min actual head/hair margin .07565, zero camera contained/near-clip. These numerical projections do not prove actual cartoon render readability.",
+    "occlusion": "Fresh actual source-cue optics same current native before palette-only changes, real hand and functional grip rays, cobalt brush and basin, eye surface f135–148. Actual lighting/color visual still needs actual GH witnesses, earlier color passes reopened.",
+    "continuity": "Exactly all149 native fixed cast, role, camera, actor anchors, prop motion and collision/camera diagnostics equal recovered actual R14. Genuine same-run donor all48 protected fields exact, source original SHA verified. Owner palette-only 125 art hashes, true 6 existing lamp changes; exact current still trial [25,63,90,136] only, no actual motion or stage/final lock."
+  },
+  "current_data_evidence": [
+    {
+      "path": "native.json",
+      "sha256": "f2dd5bf2f1c22d08a04d73aa5fc209279c27aaa09204300b01787d58e9f0b9f1"
+    },
+    {
+      "path": "donor.json",
+      "sha256": "389f36f4a2d81fcd0cd6ab1874b2afd4562055b0b49c983e41711bca3c4ef89e"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "8ec7d8a6c8c0fb5f64b192cc6b0531747bc92e17d856e7790d59ff6d1a95d077"
+    },
+    {
+      "path": "actual-face-and-prop-bounds.json",
+      "sha256": "04ae880dce232103a077a4ad8344b4a5a1d0277f32615424c9a37ced2a2a7e77"
+    },
+    {
+      "path": "actual-candidate-visibility.json",
+      "sha256": "6629cedfe6d9fb16c2efcf9bf7e0b93855e57693258fe5499c6d9c1cbdfd0067"
+    },
+    {
+      "path": "causal-frame-native.json",
+      "sha256": "ad6995f3271a7f7b174b7569bd466f6b761721ae8014b2c003d1be8e3f9e68bf"
+    },
+    {
+      "path": "causal-subframe-native.json",
+      "sha256": "b65ee06a0647591331ff9f93099b1a077534116852021f030f661f4bf5a691c0"
+    },
+    {
+      "path": "ceiling-source-cues.json",
+      "sha256": "d4c8f625cf3483cca657ed74e133237568186dc757de272fb118444554b813ee"
+    },
+    {
+      "path": "fridge-focused-native-physical.json",
+      "sha256": "ba467dd4a7630a9ea8af0d208c6a370c8ab37a29ec47d9fd352e9f2c69d92643"
+    },
+    {
+      "path": "grounded-gait-probe.json",
+      "sha256": "38a99a086c791bcff5d542118bcf7ba608fdca88f53a950278fe114638f3b97d"
+    },
+    {
+      "path": "live-misc-surface-proof.json",
+      "sha256": "77680b8fdc0544ab5ff6dd4cb2b6fa170e471f89502d8c9e7404797e5574afe8"
+    },
+    {
+      "path": "native-story-prop-proof.json",
+      "sha256": "f3c624fa7a94abbab4a99c165604b1ccac7083e118083c54af50cc5582429121"
+    },
+    {
+      "path": "owner-palette-proof.json",
+      "sha256": "d5b2d233dc5c24e20d8acfee85acc86e9ce693c1aa0f15dc4e3df48ac0816f42"
+    },
+    {
+      "path": "preview-actual-admission.json",
+      "sha256": "4dc865369eefadc04c318f236e3d17be7719276058851141baa490a517178761"
+    },
+    {
+      "path": "preview-raster-contract.json",
+      "sha256": "e560ed6c698c3c011ff602d1e252ef6ebce977d94221615ae953de9bc64c0274"
+    },
+    {
+      "path": "source-cues-native-review.json",
+      "sha256": "ae0df95d627f24b50bfff5eda429cd235881bf5e4b3ed6486fe235a0bb28a323"
+    },
+    {
+      "path": "source-roles-evidence.json",
+      "sha256": "a515d71313ef8e8040ea9465404accaf6f5ab6062c6fb843725994febcc89d31"
+    },
+    {
+      "path": "weak_section_closure.json",
+      "sha256": "090870c108441009dde2172a1aadfc5edcf3d62c3ea0ee4eb73a894e426ec4ce"
+    }
+  ],
+  "no_other_role_signatures": true
+}
