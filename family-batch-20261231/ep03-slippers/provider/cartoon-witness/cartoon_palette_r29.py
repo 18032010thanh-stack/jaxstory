@@ -37,6 +37,7 @@ P={
 for i,h in enumerate(('A43B1A','B04420','9D3217','BC4F25','953018','AD3E1D')):
  P['Honey plank series '+str(i)]=(h,.025,.69)
 for i,h in enumerate(('17632B','2A8D37','237733')):P['Fir needles '+str(i)]=(h,.025,.81)
+shared_required_original={'Gift wrap Carmine':'C72939','Gift wrap Cobalt':'1C49AF','Satin ribbon Gold':'E9AE39','Off-white calendar stock':'FAE8CE','Neutral deep ink':'242126'}
 required={'Fir green wall plaster','Mustard wallpaper lower rail','Cream joinery','Linen ceiling','Lounge deep midnight rug','Hand dark wood','Gift wrap Carmine','Gift wrap Cobalt','Satin ribbon Gold','Off-white calendar stock','Neutral deep ink'}
 def rawsha(v):return hashlib.sha256(v).hexdigest()
 def sha(p):return rawsha(Path(p).read_bytes())
@@ -100,12 +101,24 @@ def apply(out,proof):
  assert not out.exists() and not proof.exists()
  S.frame_set(0);b.context.view_layer.update()
  a,art=loaded_art();before_canonical=sigset(a);before_geometry=geometry_structure();before=scene_state()
- changed={}; skipped={}
+ changed={}; skipped={};shared_verified={}
  for n,(color,em,rough) in P.items():
   if n not in art:
    skipped[n]='not used by current scoped actual art';continue
   if n in a:
-   assert n not in required,('Required art unexpectedly shares canonical actor material',n)
+   # Actual R29 provider caught a material shared with protected actor
+   # descendants. Preserve it exactly; do not rename slots/recolor donors.
+   # Required shared materials can keep only their exact known original
+   # authored source colors. Standard view affects actual raster, not donor.
+   if n in required:
+    assert n in shared_required_original,('Required structural art unexpectedly shares canonical actor material',n)
+    m=b.data.materials[n];bs=m.node_tree.nodes.get('Principled BSDF')
+    assert bs and not bs.inputs['Base Color'].is_linked
+    actual=list(bs.inputs['Base Color'].default_value);expected=rgb(shared_required_original[n])
+    assert all(abs(x-y)<.000002 for x,y in zip(actual,expected)),('Unexpected original shared material color',n,actual,expected)
+    shared_verified[n]={'original_authored_srgb':shared_required_original[n],'actual_source_linear_rgba':actual,
+     'canonical_and_art_material_sha256':sig(m),'actual_art_object_count':len(art[n]),'actual_protected_object_count':len(a[n]),
+     'preserved_original_color_no_slot_change':True}
    skipped[n]='canonical shared material preserved';continue
   m=b.data.materials[n];bs=m.node_tree.nodes.get('Principled BSDF')
   assert bs and not bs.inputs['Base Color'].is_linked,('Linked source art not safe to recolor',n)
@@ -116,7 +129,8 @@ def apply(out,proof):
   changed[n]={'source_srgb':color,'before_linear_rgba':old,'after_linear_rgba':list(bs.inputs['Base Color'].default_value),
               'emission_strength':em,'roughness':bs.inputs['Roughness'].default_value,'before_sha256':prior_hash,'after_sha256':sig(m),
               'actual_art_object_count':len(art[n])}
- assert required<=set(changed) and all(v['before_sha256']!=v['after_sha256'] for v in changed.values())
+ assert required<=(set(changed)|set(shared_verified)) and all(v['before_sha256']!=v['after_sha256'] for v in changed.values())
+ assert set(changed).isdisjoint(shared_verified)
  # Standard retains crisp saturated color, not AgX compressed cinema.
  # Slight exposure reduction protects original light mint/pale cast.
  S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=-.18;S.view_settings.gamma=1.
@@ -128,10 +142,10 @@ def apply(out,proof):
  'approved_scope':'owner bright colorful 3D cartoon, no photoreal/dim mood','actual_geometry_structure_sha256':before_geometry,
  'canonical_actor_material_signature':before_canonical,'actual_canonical_actor_materials_unchanged':True,
  'actual_existing_area_lights_unchanged_here':True,'before_view_world':before,'after_view_world':after,
- 'palette_art_materials':changed,'nonessential_materials_preserved':skipped,
+ 'palette_art_materials':changed,'canonical_shared_required_art_preserved_exact':shared_verified,'nonessential_materials_preserved':skipped,
  'actual_required_art_materials_complete':True,'authorized_preview_only_witness_ordinals':[0,49,90,148]}
  proof.write_text(json.dumps(q,indent=2)+'\n')
- print('R29 real source art materials styled',len(changed), 'canonical protected materials',len(before_canonical),'no render',flush=True)
+ print('R29 real source art materials styled',len(changed), 'exact original shared required art',len(shared_verified),'canonical protected materials',len(before_canonical),'no render',flush=True)
 def verify(author,resolution,proof):
  q=json.loads(author.read_text());r=json.loads(resolution.read_text())
  assert r['source_full1080_native_sha256']==q['styled_full_native_sha256'] and r['actual_phone_native_sha256']==sha(b.data.filepath)
@@ -141,10 +155,16 @@ def verify(author,resolution,proof):
  assert scene_state()==q['after_view_world']
  for n,v in q['palette_art_materials'].items():
   assert n not in a and len(art[n])==v['actual_art_object_count'] and sig(b.data.materials[n])==v['after_sha256']
+ for n,v in q['canonical_shared_required_art_preserved_exact'].items():
+  assert n in a and n in art and n in shared_required_original
+  assert len(a[n])==v['actual_protected_object_count'] and len(art[n])==v['actual_art_object_count']
+  assert sig(b.data.materials[n])==v['canonical_and_art_material_sha256'] and v['preserved_original_color_no_slot_change']
+  assert v['original_authored_srgb']==shared_required_original[n]
+ assert required<=(set(q['palette_art_materials'])|set(q['canonical_shared_required_art_preserved_exact']))
  proof.write_text(json.dumps({'status':'actual reopened R29 palette and canonical identity exact; still witness permission separately required',
  'actual_current_native_sha256':sha(b.data.filepath),'actual_author_palette_sha256':sha(author),
  'actual_phone_resolution_proof_sha256':sha(resolution),'actual_geometry_structure_sha256':q['actual_geometry_structure_sha256'],
- 'actual_canonical_material_count':len(a),'actual_art_material_count':len(q['palette_art_materials']),
+ 'actual_canonical_material_count':len(a),'actual_art_material_count':len(q['palette_art_materials']),'actual_shared_required_art_preserved_count':len(q['canonical_shared_required_art_preserved_exact']),
  'actual_all_canonical_actor_materials_unchanged':True,'actual_reopened_palette_verified':True,
  'authorized_preview_only_witness_ordinals':[0,49,90,148]},indent=2)+'\n')
  print('R29 current reopened palette verified; no render')

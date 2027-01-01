@@ -143,7 +143,7 @@ assert pl['actual_current_native_sha256']==d['native_sha256'] and pl['actual_aut
 assert pl['actual_reopened_palette_verified'] and pl['actual_all_canonical_actor_materials_unchanged'] and pa['actual_required_art_materials_complete'] and pa['actual_existing_area_lights_unchanged_here']
 assert pl['authorized_preview_only_witness_ordinals']==[0,49,90,148]
 for name in ('r29-palette-author.json','r29-palette-loaded.json'):(out/name).write_bytes((p/name).read_bytes())
-summary['actual_r29_cartoon_art_candidate']={'author_palette_sha256':pl['actual_author_palette_sha256'],'loaded_palette_sha256':hashlib.sha256((p/'r29-palette-loaded.json').read_bytes()).hexdigest(),'actual_art_material_count':pl['actual_art_material_count'],'actual_canonical_material_count':pl['actual_canonical_material_count'],'current_witness_only':[0,49,90,148],'no_visual_or_motion_claim':True}
+summary['actual_r29_cartoon_art_candidate']={'author_palette_sha256':pl['actual_author_palette_sha256'],'loaded_palette_sha256':hashlib.sha256((p/'r29-palette-loaded.json').read_bytes()).hexdigest(),'actual_art_material_count':pl['actual_art_material_count'],'actual_shared_required_art_preserved_count':pl['actual_shared_required_art_preserved_count'],'actual_canonical_material_count':pl['actual_canonical_material_count'],'current_witness_only':[0,49,90,148],'no_visual_or_motion_claim':True}
 (out/'provider-native-proof.json').write_text(json.dumps(summary,indent=2)+'\n')
 actual_donor=donor_path.read_bytes(); neutral=json.loads(actual_donor)
 assert receipt['actual_neutral_snapshot_sha256']==hashlib.sha256(actual_donor).hexdigest() and receipt['actual_neutral_native_sha256']==neutral['native_sha256']
