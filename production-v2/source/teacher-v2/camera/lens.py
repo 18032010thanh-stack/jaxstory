@@ -33,8 +33,10 @@ def compose(s,c,n,f,k,i):
   P=V((-.46,-.32,4.12)).lerp(page,a)
   E=P+V((2.85-4.55*a+.72*z-.33*u-.42*v,-8.0+3.92*a+1.28*z+.42*u+.25*v,1.05+2.55*a-2.65*z+1.55*u+.27*v))
   shot(c,E,P,23.8-4.8*a+4.3*z+4.6*u+2.2*v,.46+.052*a+.04*z,-7*math.sin(a*math.pi)+3*math.sin(z*math.pi))
- if n==12 and 995<=i<1063:
-  a=smooth((i-995)/8);u=smooth((i-1003)/31);v=smooth((i-1034)/21)
+ # The old edit inserted 52 extra frames at 1620. Use the actual continuous shot.
+ if n==12 and 1610<=f<1642:
+  t=(f-1610)/2
+  a=smooth(t/4);u=smooth((t-3)/11);v=smooth((t-12)/3)
   P=V((0,.04,4.72))
   radius=5.3-1.45*a+5.7*u-.7*v
   angle=math.radians(-15+10*a+9*u+2*v)

@@ -66,6 +66,15 @@ def summarize():
         test('TEXT',0,backwards=['Math motto'])
         test('BOOKS',0,books=[])
         test('EXPOSURE',90,exposure=-4)
+        from math import dist
+        def jumps(positions):
+            # Exclude the intentional cuts either side of the dolly.
+            return [805+i for i in range(1,len(positions)) if dist(positions[i-1],positions[i])>1.2]
+        path=[r['pos'] for r in rows[805:821]]
+        if jumps(path):errors['DOLLY_STEP']=jumps(path)
+        broken=path.copy();broken[6]=[0,-9.0,4.6];broken[5]=[0,-4.0,4.6]
+        if 811 in jumps(broken):caught.append('DOLLY_STEP')
+        else:errors['MISSED_DOLLY'].append(811)
         test('NOISE',60,spp=2,denoise=False)
         test('SEED_FLICKER',60,animated=True)
         test('MIC_DETAIL',125,hardware=0)
@@ -76,7 +85,7 @@ def summarize():
     report=dict(commit=os.getenv('GITHUB_SHA'),frames=len(rows),jobs=sorted({r['n'] for r in rows}),errors=dict(errors),
                 regressions=caught,review_static_poses_from_frame=holds(rows),status='FAIL' if errors else 'PASS')
     Path('preflight.json').write_text(json.dumps(report,indent=2))
-    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/21 negative controls | static-pose warnings {holds(rows)}"
+    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/22 negative controls | static-pose warnings {holds(rows)}"
     print(summary)
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
         print('### TEACHER 39 preflight\n',summary,'\n\n',', '.join(caught),file=out)
