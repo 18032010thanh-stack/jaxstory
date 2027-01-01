@@ -1,0 +1,575 @@
+# INERT: independent coherent source scenes on ordinary standard GitHub stock v1. No activation until Root.
+name: Jax Family EP02 R18 distinct coherent 1080 source motion candidates
+on:
+  push:
+    branches:
+      - 'jax-family-ep02-r18-stock1080-coherent-inert-20270101'
+    paths:
+      - '.github/workflows/ep02-r18-coherent-stock1080-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jax-family-ep02-r18-distinct-stock1080-motion
+  cancel-in-progress: false
+jobs:
+  ep02-native:
+    name: ep02-r18-full1080-${{ matrix.scope }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scope: [setup, lot, driver]
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EP02_SCOPE: ${{ matrix.scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production-episodes/ep02-parking
+            production-v1-system
+            production-assets/tools/frame-receipt
+            batch
+      - name: Install known successful Blender runtime
+        run: |
+          set -euo pipefail
+          printf 'A2_STOCK_OFFICIAL_PATH=%s/ep02-stock\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends python3-numpy python3-pil ffmpeg zstd xz-utils fonts-dejavu-core libegl1 libgl1 libxi6 libxfixes3 libxkbcommon0 libxrender1 libsm6 libxxf86vm1 libxinerama1 libxcursor1 libxrandr2 libxkbcommon-x11-0 libxext6 libdbus-1-3
+          cd "$RUNNER_TEMP"
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 -o blender.sha256
+          curl --fail --location --retry 3 "https://download.blender.org/release/Blender4.3/$file" -o "$file"
+          grep "$file$" blender.sha256 | sha256sum -c -
+          tar xf "$file"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Hydrate approved cast, original props and fresh native, no render
+        run: |
+          set -euo pipefail
+          repo=https://github.com/18032010thanh-stack/jaxstory.git
+          pin=3cae1d3ccaf444e69d6f0fa5a22933d5932502b9
+          git -c init.defaultBranch=stage init "$RUNNER_TEMP/cast-checkout"
+          git -C "$RUNNER_TEMP/cast-checkout" sparse-checkout set batch/common_cast
+          git -C "$RUNNER_TEMP/cast-checkout" fetch --depth=1 --filter=blob:none "$repo" "$pin"
+          git -C "$RUNNER_TEMP/cast-checkout" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/cast-checkout" rev-parse HEAD)" = "$pin"
+          ep=production-episodes/ep02-parking
+          /usr/bin/python3 "$ep/prepare_parking.py" "$RUNNER_TEMP/ep02-native" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --dad-recipe "$ep/prepare_dad_approved.py" --threads 3 --variant v11 --scope s01
+      - name: Exact original input rehydration and new source intent numerics (no pixels)
+        run: |
+          set -euo pipefail
+          ep=production-episodes/ep02-parking
+          a2="$ep/s01-r15-phone-preview-inert"
+          r17="$ep/s01-r17-cartoon-witness-inert"
+          r18="$ep/s01-r18-e115-witness-inert"
+          grp="$ep/s01-r18-coherent-stock1080-inert"
+          common="$grp/common"
+          job="$RUNNER_TEMP/ep02-native"
+          out="$RUNNER_TEMP/ep02-safe-numeric"
+          stock="$RUNNER_TEMP/ep02-stock"
+          cp -a production-v1-system "$stock"
+          mkdir -p "$RUNNER_TEMP/production-assets/tools"
+          cp -a production-assets/tools/frame-receipt "$RUNNER_TEMP/production-assets/tools/"
+          base=93d240097da05f27f310f1b948bb25a47719b2d36bb1a8697d0186449a3f0dd1
+          cached=d266afa893705931f38fb8b206e8b9c06ab86f7ce54d9b1f82f24c0337d5ce4a
+          printf '%s  %s\n' "$base" "$stock/style_collect.py" | sha256sum -c -
+          printf '%s  %s\n' "$cached" "$ep/style_collect_a1_verified.py" | sha256sum -c -
+          cp "$ep/style_collect_a1_verified.py" "$stock/style_collect.py"
+          cp "$ep"/{source-clock.json,build_parking.py,parking.vi.srt,story.json,ASSET_PROVENANCE.md,r14-motion-basis.json} "$job/"
+          cp batch/language-policy-approval.json "$job/"
+          cp "$a2/r15-authored-motion.json" "$r17/r17_source_bright_cartoon_recipe.json" "$r18/r18_E115_recipe.json" "$common/accepted-r18-native-source-basis.json" "$job/"
+          echo 'bc6266ace154ebabb2e2fb219b42f906c5b5ae02a00471ff03a30ea6fb42738d  '"$job/r15-authored-motion.json" | sha256sum -c -
+          face_helper="$ep/s01_face_preflight.py"
+          old="$job/Parking_v11.blend"
+          r1080="$job/R15_Actor_And_Story_Authorized_Motion.blend"
+          styled="$job/R17_Actor_And_Source_Bright_Cartoon.blend"
+          r17phone="$job/Parking_R17_Bright_Cartoon_Witness.blend"
+          r432="$job/Parking_R18_E115_Face_Clear_Witness.blend"
+          stocknative="$job/Parking_R18_Stock1080.blend"
+          opts=(--disable-autoexec -t 3 --python-exit-code 22 --python)
+          blender -b "$old" "${opts[@]}" "$ep/stage_inventory.py" -- "$job"
+          blender -b "$old" "${opts[@]}" "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
+          /usr/bin/python3 "$ep/stage_collect_spec.py" "$job" --native Parking_v11.blend --part 1 --whole-s01-motion
+          if ! /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3; then
+            cp production-v1-system/style_collect.py "$stock/style_collect.py"
+            /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3
+          fi
+          /usr/bin/python3 "$a2/r15_verify_allowed_source_basis.py" "$job" "$job/r15-authoring-source-admission.json"
+          blender -b "$old" "${opts[@]}" "$a2/r15_replay_motion_numeric_without_geometry_substitution.py" -- "$job/r15-authored-motion.json" "$job/r15-authoring-source-admission.json" "$r1080"
+          blender -b "$r1080" "${opts[@]}" "$r17/r17_rebuild_camera_and_bright_style.py" -- "$job/r17_source_bright_cartoon_recipe.json" "$job/r15-authored-motion.json" "$styled" "$job/r17-style-native-plan.json"
+          blender -b "$styled" "${opts[@]}" "$r17/make_a2_r17_phone_profile.py" -- "$r17phone" "$job/Parking_v11.native.json"
+          blender -b "$r17phone" "${opts[@]}" "$r18/r18_apply_E_only.py" -- "$job/r18_E115_recipe.json" "$job/r17-style-native-plan.json" "$job/r18-targeted-driver-face-native.json" "$r432"
+          blender -b "$r432" "${opts[@]}" "$grp/promote_r18_native_1080.py" -- "$stocknative" "$job/r18-targeted-driver-face-native.json" "$job/r18-full1080-native-basis.json"
+          mv "$job/native.json" "$RUNNER_TEMP/ep02-stock-base-native.json"
+          blender -b "$stocknative" "${opts[@]}" "$ep/stage_inventory.py" -- "$job"
+          blender -b "$stocknative" "${opts[@]}" "$ep/locking_inputs.py" -- "$job" "$job/locked-paths.json"
+          /usr/bin/python3 "$grp/a2_full1080_collect_spec.py" "$job" --native Parking_R18_Stock1080.blend --part 1 --candidate
+          blender -b "$stocknative" "${opts[@]}" "$a2/a2_phone_true_physical_prop_sweep.py" -- "$job/r15-actual-whole-props.json"
+          cp "$job/r15-actual-whole-props.json" "$job/s01-targeted-physical.json"
+          blender -b "$stocknative" "${opts[@]}" "$grp/a2_full1080_actual_complete_optics.py" -- "$job/r15-actual-whole-optics.json" "$face_helper"
+          cp "$job/r15-actual-whole-optics.json" "$job/s01-face-preflight.json"
+          blender -b "$stocknative" "${opts[@]}" "$grp/a2_full1080_current_front_face.py" -- "$job/r18_E115_recipe.json" "$job/r18-full1080-native-basis.json" "$job/r18-full1080-current-front-face.json"
+          blender -b "$stocknative" "${opts[@]}" "$grp/a2_full1080_actual_surface_check.py" -- "$job/r18-actual-stock1080-opto-numerics.json" "$job/r17_source_bright_cartoon_recipe.json" "$job/r18-full1080-current-front-face.json"
+          blender -b "$stocknative" "${opts[@]}" "$a2/a2_phone_actual_world_sole_readback.py" -- "$job/r15-actual-world-ground.json"
+          blender -b "$job/Parking_full_v11.blend" "${opts[@]}" "$ep/r14_occupancy_preflight.py" -- "$job/r14-occupancy-full-sweep.json"
+          start=$(date +%s)
+          if ! /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3; then
+            test ! -e "$job/job.json"
+            rm -f "$job/native.json"
+            cp production-v1-system/style_collect.py "$stock/style_collect.py"
+            /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3
+          fi
+          whole_elapsed=$(( $(date +%s)-start ))
+          neutral="$RUNNER_TEMP/ep02-separate-canonical-neutral"
+          /usr/bin/python3 "$ep/prepare_exact_neutral.py" "$neutral" --common-cast "$RUNNER_TEMP/cast-checkout/batch/common_cast" --threads 3
+          blender -b "$neutral/Authorized_Cast_Only.blend" "${opts[@]}" "$a2/a2_independent_neutral_verified_opening_misc.py"
+          /usr/bin/python3 production-v1-system/v1.py style-collect "$neutral" "$neutral/donor.json" --threads 3
+          /usr/bin/python3 "$grp/prepare_a2_coherent_scope.py" "$job" "$common" "$neutral" "$stock" "$EP02_SCOPE"
+          start=$(date +%s)
+          /usr/bin/python3 "$stock/v1.py" style-collect "$job" "$job/native.json" --threads 3
+          /usr/bin/python3 "$grp/compare_a2_coherent_scope.py" "$job" "$common" "$stock"
+          printf '{"actual_stock_v1_sha256":"%s","actual_collector_sha256":"%s","full147_seconds":%s,"actual_scope_collect_seconds":%s,"scope":"%s","actual_stock_v1_only":true}\n' "$(sha256sum "$stock/v1.py"|cut -d' ' -f1)" "$(sha256sum "$stock/style_collect.py"|cut -d' ' -f1)" "$whole_elapsed" "$(( $(date +%s)-start ))" "$EP02_SCOPE" > "$job/collector-runtime.json"
+          /usr/bin/python3 "$grp/a2_group_safe_summary.py" "$job" "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-r18-full1080-${{ matrix.scope }}-provider-native-numeric-only
+          path: ${{ runner.temp }}/ep02-safe-numeric/
+          if-no-files-found: error
+          retention-days: 4
+      - name: Fresh independent A5 and Root exact stock scope motion approval, no stage
+        run: |
+          set -euo pipefail
+          grp=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 - "$RUNNER_TEMP/ep02-safe-numeric" <<'PY'
+          import json,sys
+          from pathlib import Path
+          q=Path(sys.argv[1]);r=lambda n:json.loads((q/n).read_text())
+          p=r("provider-native-proof.json");w=r("actual-scoped-native-equivalence.json");f=r("full-source-exact-equivalence.json");o=r("r18-actual-stock1080-opto-numerics.json")
+          assert p['evaluated_whole_frames']==147 and not p['camera_solid_or_near_flags'] and f['all_147_prior_source_row_fingerprints_equal'] and w['actual_all_scope_rows_exact_current_whole'] and w['all24_fresh_equal_common_current']
+          assert o['all147_loaded'] and not o['issues'],'no render if actual source numerical issues'
+          PY
+          /usr/bin/python3 "$grp/a2_group_provider_gate.py" await-review "$job" "$proof" --timeout 900
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" init "$job"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" checkpoint "$job" "$proof/private-store" "ep02-r18-full1080-$EP02_SCOPE-initial"
+          mkdir -p "$proof/outbound-only"
+          cert="$proof/checkpoint-recipient.pem"
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/1d145136ca3d4438a92657284a142c0ae66e7bfc/batch/checkpoint-recipient-20270101.pem" -o "$cert"
+          echo "f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab  $cert" | sha256sum -c -
+          tar -C "$proof" -cf "$RUNNER_TEMP/ep02-s01-private-native.tar" private-store
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/ep02-s01-private-native.tar" -outform DER -out "$proof/outbound-only/checkpoint.tar.cms" "$cert"
+          rm -f "$RUNNER_TEMP/ep02-s01-private-native.tar"
+          sha256sum "$proof/outbound-only/checkpoint.tar.cms" | cut -d' ' -f1 > "$proof/outbound-only/checkpoint.sha256"
+      - uses: actions/upload-artifact@v4
+        id: backup
+        with:
+          name: ep02-r18-full1080-${{ matrix.scope }}-initial-native-checkpoint-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.tar.cms
+            ${{ runner.temp }}/ep02-provider/outbound-only/checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - name: Read back the exact uploaded checkpoint from GitHub with bounded propagation retries
+        env:
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          a="$CHECKPOINT_ARTIFACT_ID"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = '18032010thanh-stack/jaxstory'
+          d="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          mkdir -p "$d"
+          # The upload action can return an ID before the read path has indexed it.
+          # GitHub REST readback only; same approved run/head/artifact, no local-copy fallback.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$a"
+          ready=no
+          for j in $(seq 1 12); do
+            if timeout --signal=TERM 15s gh api "$endpoint" > "$d/api.json.part" \
+              && timeout --signal=TERM 40s gh api "$endpoint/zip" > "$d/durable.zip.part"; then
+              /usr/bin/python3 - "$d" "$a" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          q=Path(sys.argv[1]); p=json.loads((q/'api.json.part').read_text())
+          assert p['id']==int(sys.argv[2]) and not p['expired']
+          assert p['name']=='ep02-r18-full1080-'+os.environ['EP02_SCOPE']+'-initial-native-checkpoint-ciphertext-only'
+          assert p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+          assert p['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+          z=q/'durable.zip.part'
+          with z.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert p['digest']=='sha256:'+digest
+          with zipfile.ZipFile(z) as a:
+              expected={'checkpoint.tar.cms','checkpoint.sha256'}
+              assert len(a.namelist())==2 and set(a.namelist())==expected
+              for n in sorted(expected):
+                  assert 0<a.getinfo(n).file_size<250_000_000
+                  with (q/n).open('wb') as out, a.open(n) as inner:
+                      import shutil
+                      shutil.copyfileobj(inner,out)
+          print('Exact GitHub artifact archive readback matched live provider digest:', digest)
+          PY
+              ready=yes
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = yes
+
+      - name: Confirm exact durable native and bind actual distinct source scope one runner
+        run: |
+          set -euo pipefail
+          grp=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          restored="$RUNNER_TEMP/ep02-retrieved-ciphertext"
+          cmp "$restored/checkpoint.tar.cms" "$proof/outbound-only/checkpoint.tar.cms"
+          cmp "$restored/checkpoint.sha256" "$proof/outbound-only/checkpoint.sha256"
+          test "$(sha256sum "$restored/checkpoint.tar.cms"|cut -d' ' -f1)" = "$(cat "$restored/checkpoint.sha256")"
+          span="$(/usr/bin/python3 -c 'import json,sys; print(":".join(map(str,json.load(open(sys.argv[1]))["output_ordinals"])))' "$job/spec.json")"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" runner-partition "$job" "$proof/capacity.json" "$proof/plan.json" --workers 1 --only "$span"
+          /usr/bin/python3 "$grp/a2_group_provider_gate.py" bind "$job" "$proof"
+          /usr/bin/python3 "$grp/a2_coherent_durable_blocks.py" preflight "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - name: Real same-runner native full1080 raw coherent source block 01, checkpoint before next block
+        id: raw01
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          span="$(/usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" range 1)"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only "$span"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" prepare 1 "$job" "$proof" "$proof/durable/part-01" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block01
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-motion-block-01-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-01/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-01/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact actual external same-run archive verification for coherent source block 01
+        id: readback01
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" readback 1 "$job" "$proof/durable/part-01" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on coherent source block 01 failure only
+        if: ${{ failure() && (steps.raw01.outcome == 'failure' || steps.block01.outcome == 'failure' || steps.readback01.outcome == 'failure') }}
+        id: emergency01
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" prepare 1 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency01.outcome == 'success' }}
+        id: emergency_upload01
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-emergency-block-01-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/emergency/part-01/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/emergency/part-01/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Independent external exact emergency raw readback for coherent source block 01
+        if: ${{ always() && steps.emergency_upload01.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload01.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" readback 1 "$proof" "$EMERGENCY_ARTIFACT_ID"
+      - name: Real same-runner native full1080 raw coherent source block 02, checkpoint before next block
+        id: raw02
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          span="$(/usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" range 2)"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only "$span"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" prepare 2 "$job" "$proof" "$proof/durable/part-02" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block02
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-motion-block-02-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-02/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-02/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact actual external same-run archive verification for coherent source block 02
+        id: readback02
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" readback 2 "$job" "$proof/durable/part-02" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on coherent source block 02 failure only
+        if: ${{ failure() && (steps.raw02.outcome == 'failure' || steps.block02.outcome == 'failure' || steps.readback02.outcome == 'failure') }}
+        id: emergency02
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" prepare 2 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency02.outcome == 'success' }}
+        id: emergency_upload02
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-emergency-block-02-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/emergency/part-02/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/emergency/part-02/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Independent external exact emergency raw readback for coherent source block 02
+        if: ${{ always() && steps.emergency_upload02.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload02.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" readback 2 "$proof" "$EMERGENCY_ARTIFACT_ID"
+      - name: Real same-runner native full1080 raw coherent source block 03, checkpoint before next block
+        id: raw03
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          span="$(/usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" range 3)"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only "$span"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" prepare 3 "$job" "$proof" "$proof/durable/part-03" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        id: block03
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-motion-block-03-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-03/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-03/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact actual external same-run archive verification for coherent source block 03
+        id: readback03
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" readback 3 "$job" "$proof/durable/part-03" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on coherent source block 03 failure only
+        if: ${{ failure() && (steps.raw03.outcome == 'failure' || steps.block03.outcome == 'failure' || steps.readback03.outcome == 'failure') }}
+        id: emergency03
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" prepare 3 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency03.outcome == 'success' }}
+        id: emergency_upload03
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-emergency-block-03-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/emergency/part-03/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/emergency/part-03/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Independent external exact emergency raw readback for coherent source block 03
+        if: ${{ always() && steps.emergency_upload03.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload03.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" readback 3 "$proof" "$EMERGENCY_ARTIFACT_ID"
+      - name: Real same-runner native full1080 raw coherent source block 04, checkpoint before next block
+        if: ${{ success() && matrix.scope != 'driver' }}
+        id: raw04
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          span="$(/usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" range 4)"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only "$span"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" prepare 4 "$job" "$proof" "$proof/durable/part-04" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && matrix.scope != 'driver' }}
+        id: block04
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-motion-block-04-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-04/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-04/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact actual external same-run archive verification for coherent source block 04
+        if: ${{ success() && matrix.scope != 'driver' }}
+        id: readback04
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block04.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" readback 4 "$job" "$proof/durable/part-04" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on coherent source block 04 failure only
+        if: ${{ failure() && (steps.raw04.outcome == 'failure' || steps.block04.outcome == 'failure' || steps.readback04.outcome == 'failure') }}
+        id: emergency04
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" prepare 4 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency04.outcome == 'success' }}
+        id: emergency_upload04
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-emergency-block-04-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/emergency/part-04/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/emergency/part-04/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Independent external exact emergency raw readback for coherent source block 04
+        if: ${{ always() && steps.emergency_upload04.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload04.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" readback 4 "$proof" "$EMERGENCY_ARTIFACT_ID"
+      - name: Real same-runner native full1080 raw coherent source block 05, checkpoint before next block
+        if: ${{ success() && matrix.scope == 'lot' }}
+        id: raw05
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          span="$(/usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" range 5)"
+          /usr/bin/python3 "$A2_STOCK_OFFICIAL_PATH/v1.py" render "$job" --threads 4 --runner-plan "$proof/plan.json" --shard shard-01 --runner-proof "$proof/runner-proof.json" --only "$span"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" prepare 5 "$job" "$proof" "$proof/durable/part-05" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && matrix.scope == 'lot' }}
+        id: block05
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-motion-block-05-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/durable/part-05/block.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/durable/part-05/block-public-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Exact actual external same-run archive verification for coherent source block 05
+        if: ${{ success() && matrix.scope == 'lot' }}
+        id: readback05
+        env:
+          BLOCK_ARTIFACT_ID: ${{ steps.block05.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" readback 5 "$job" "$proof/durable/part-05" "$BLOCK_ARTIFACT_ID"
+      - name: Emergency current raw official checkpoint on coherent source block 05 failure only
+        if: ${{ failure() && (steps.raw05.outcome == 'failure' || steps.block05.outcome == 'failure' || steps.readback05.outcome == 'failure') }}
+        id: emergency05
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          umask 077
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          job="$RUNNER_TEMP/ep02-native"
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" prepare 5 "$job" "$proof" "$proof/checkpoint-recipient.pem"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.emergency05.outcome == 'success' }}
+        id: emergency_upload05
+        with:
+          name: ep02-r18-s01-full1080-${{ matrix.scope }}-emergency-block-05-ciphertext-only
+          path: |
+            ${{ runner.temp }}/ep02-provider/emergency/part-05/emergency.tar.zst.cms
+            ${{ runner.temp }}/ep02-provider/emergency/part-05/emergency-attestation.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Independent external exact emergency raw readback for coherent source block 05
+        if: ${{ always() && steps.emergency_upload05.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          EMERGENCY_ARTIFACT_ID: ${{ steps.emergency_upload05.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          proof="$RUNNER_TEMP/ep02-provider"
+          /usr/bin/python3 "$EP/a2_coherent_emergency_raw.py" readback 5 "$proof" "$EMERGENCY_ARTIFACT_ID"
+      - name: Preserve exact actual sealed whole raw job evidence before optional full1080 candidate encoding
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          /usr/bin/python3 "$EP/a2_coherent_durable_blocks.py" final-receipts "$RUNNER_TEMP/ep02-native" "$RUNNER_TEMP/ep02-provider" "$RUNNER_TEMP/ep02-full1080-final-raw-receipts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-r18-full1080-${{ matrix.scope }}-actual-scope-raw-render-receipts-only
+          path: ${{ runner.temp }}/ep02-full1080-final-raw-receipts/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Encode and fully decode exact whole actual native1080 silent S01 candidate not final
+        run: |
+          set -euo pipefail
+          EP=production-episodes/ep02-parking/s01-r18-coherent-stock1080-inert
+          /usr/bin/python3 "$EP/a2_coherent_export_1080.py" "$RUNNER_TEMP/ep02-native" "$RUNNER_TEMP/ep02-provider" "$RUNNER_TEMP/ep02-full1080-final-raw-receipts" "$RUNNER_TEMP/ep02-full1080-final-candidate"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02-parking-R18-S01-${{ matrix.scope }}-native1080-muted-V11-candidate-NOT-FINAL
+          path: ${{ runner.temp }}/ep02-full1080-final-candidate/
+          if-no-files-found: error
+          retention-days: 7
