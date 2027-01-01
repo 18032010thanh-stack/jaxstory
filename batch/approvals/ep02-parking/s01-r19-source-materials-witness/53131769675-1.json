@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "scene": "s01",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "0651e7b9069a4d2570630633bce4a9b5804c7445",
+  "run_id": 53131769675,
+  "run_attempt": 1,
+  "job_id": 164529681792,
+  "native_sha256": "dbd1f9074b935e88c61a7c975a895ba74f6af2ec0a401d38dfe82f6b6f92e6ef",
+  "snapshot_sha256": "015e2d2a1f8753526af2feb263f9520229bb0f2aa2fd573e1894155bf6847b4c",
+  "authorized_output_ordinals": [
+    16,
+    37,
+    105,
+    115
+  ],
+  "authorization_scope": "ep02_s01_r19_stock1080_source_style_4witness_only",
+  "preview_only": false,
+  "style_witness_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "current_r19_source_style_binding_sha256": "6c1a5bb827dcf40fc9010ca0b0b9c28aaec1a3cdc0490dae5dcdeef80e6e4441",
+  "actual_r19_source_materials_recipe_sha256": "2daa2c4a082a64ab51fc9f93adc376c33ea15cac2df81f28f5dd45d1c37093fb",
+  "r15_authored_motion_sha256": "bc6266ace154ebabb2e2fb219b42f906c5b5ae02a00471ff03a30ea6fb42738d",
+  "producer": "a2-family-parking",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "ALLOW_EXACT_R19_STOCK1080_FOUR_SOURCE_STYLE_WITNESSES_ONLY_NO_STAGE_LOCK",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh actual retry full147 actor/camera/source/physical 374 groups and 53971 candidate occurrences exactly match real prior R19 except fresh native binding, all24 actual current separate canonical donor, intended 59 material and2 daylight sun change. All17 actual proof path and byte digests independently match new immutable inventory including genuine same-run donor provenance. Authorize only four actual source style 1080 diagnostic images, no real appearance, whole-motion, stage or final approval.",
+  "evidence_commit": "def097a212e06211f73d0cf5286ec4aa2b1675c3",
+  "evidence_files": {
+    "role-source-evidence.json": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3",
+    "canonical-outfit-evidence.json": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a",
+    "donor.json": "0b73e921ddbbc50bf8aac3d8ffe37c8857c2ef0bd5ef4505eba16aaad5026547",
+    "canonical-donor-evidence.json": "53df64c071049194ace140c8ff0469e1a6fed93faf5f75110a749707ba7c6cb1",
+    "contract.json": "fb9cf0f4c2e2ad881c74d908a3dff07cf54acb2fd609d3ed6ce7ab0018c4604f",
+    "camera-source-intents.json": "520baea3f0338bc86f0d9d3c4e37e4d9ff22b20c9859f08a45c7513381bd8e4c",
+    "cinematic.json": "6eefcb4e051afc4753d8224f71b5e0d32751fc7a723f693fcfa68b20c0beeec5",
+    "physical.json": "2bdce915c62aa1675df93c1c05b0ff3042e3758d5c7c1f9718e298bd4c259eb0"
+  }
+}
