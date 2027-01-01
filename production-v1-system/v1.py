@@ -114,8 +114,21 @@ def profile(spec, clock):
     a,b = spec["output_ordinals"]
     must(type(a) is int and type(b) is int and 0 <= a <= b < len(clock["output_to_source_ordinal"]), "invalid output range")
     must(type(spec["blender_first_frame"]) is int and spec["blender_first_frame"] >= 0, "invalid Blender frame origin")
-    must(spec["resolution"] == [1080,1920] or
-         (spec.get("synthetic_fixture") is True and spec["resolution"] == [96,160]), "V1 resolution is 1080x1920")
+    # Owner 2027-01-01 explicitly requested reduced resolution for these four exact Family episodes.
+    # Preserve the historical 1080 and fixture policies; all fresh owner-720 jobs use the exact scope below.
+    owner720_sources={
+        "family-four-dibs":"2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
+        "SICK":"83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e",
+        "DadGotHateComments":"682101c351c8b339fd4f8a5fe6ecded9879919c95203793a52a561416764ca2c",
+        "family-spelling":"05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb",
+    }
+    owner720=(spec.get("resolution_policy")=="family_four_owner_720_20270101" and
+              spec.get("workflow")=="stylized_stages" and spec.get("stage") in {"V1.1","V1.2"} and
+              spec.get("execution_policy")=="github_actions_only" and not spec.get("synthetic_fixture") and
+              spec.get("episode") in owner720_sources and clock.get("source_sha256")==owner720_sources[spec["episode"]])
+    must((spec["resolution"] == [720,1280] if owner720 else spec["resolution"] == [1080,1920]) or
+         (spec.get("synthetic_fixture") is True and spec["resolution"] == [96,160]), "V1 resolution must match the exact owner-approved production profile")
+    must(spec.get("resolution_policy")!="family_four_owner_720_20270101" or owner720,"owner-720 scope does not match exact allowed source episode")
     must(spec["engine"] in {"BLENDER_WORKBENCH","CYCLES","BLENDER_EEVEE_NEXT"}, "engine missing or unknown")
     must(clock["schema"]==SCHEMA and clock["output_fps"]=="30/1" and SHA.fullmatch(clock["source_sha256"]), "bad source clock")
     return a,b
