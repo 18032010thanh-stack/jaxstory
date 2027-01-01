@@ -1,0 +1,17 @@
+# Owner 2027-01-01 17:47 style correction: cancel superseded production, no render.
+name: Hold superseded production for source-style review
+on:
+  push:
+    branches: ['jax-family-ep03-r29-full1080-coherent-20270101']
+    paths: ['.github/workflows/hold-ep03-source-style-review.yml']
+permissions: {}
+concurrency:
+  group: jax-family-ep03-r29-coherent-provider
+  cancel-in-progress: true
+jobs:
+  hold:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Owner source-style review HOLD; no render or data transfer.'
