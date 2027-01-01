@@ -51,7 +51,13 @@ jobs:
         with:
           name: qa-${{ matrix.ep }}-${{ matrix.scene }}
           path: proof
-      - if: steps.qa.outputs.cache-hit != 'true'
+      - uses: actions/cache@v4
+        id: pic
+        if: inputs.phase == 'render'
+        with:
+          path: picture
+          key: duo-picture-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('proof/*.json','.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/duo-de-ch/encode.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
+      - if: steps.qa.outputs.cache-hit != 'true' && steps.pic.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
           ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
@@ -67,7 +73,7 @@ jobs:
             ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-s07-h' || 'production-assets/final-candidates/pick-dad-native1080-av-draft/recipes' }}
             ${{ matrix.ep == 'slipper' && 'production-assets/source/slipper-scene08-d' || 'production-assets/source/pick-dad/scripts' }}
             production-assets/final-candidates/slipper-v1-native1080-av/scripts
-      - if: steps.qa.outputs.cache-hit != 'true'
+      - if: steps.qa.outputs.cache-hit != 'true' && steps.pic.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
           ref: 80a4d152e7f34c38513b5b0d8279552b41dc468f
@@ -78,9 +84,9 @@ jobs:
             lab/v2
             scripts
             handoff/face
-      - if: steps.qa.outputs.cache-hit != 'true'
+      - if: steps.qa.outputs.cache-hit != 'true' && steps.pic.outputs.cache-hit != 'true'
         run: bash production-v2/source/teacher-v2/camera/install.sh blender
-      - if: steps.qa.outputs.cache-hit != 'true'
+      - if: steps.qa.outputs.cache-hit != 'true' && steps.pic.outputs.cache-hit != 'true'
         run: |
           set -eo pipefail
           xvfb-run -a python3 "$D/scene.py" "$EP" "$SC" "$PHASE" > scene.log 2>&1 || { tail -70 scene.log; exit 1; }

@@ -61,19 +61,19 @@ else:
         assert hashlib.file_digest(path.open('rb'),'sha256').hexdigest()==ref['sha256']
         tasks.append(dict(jo,tag=ref['name'],blend=str(path),photo=ref['photo']))
     font=lambda n:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
-    if scene=='S05':
-        im=Image.open(src/pkg/'recipes/props/nokia_3310/telephone_front_authored.png').convert('RGB')
+    if scene in ('S05','S06','S07'):
+        im=Image.open(src/'pick-dad-scene05/recipes/props/nokia_3310/telephone_front_authored.png').convert('RGB')
         d=ImageDraw.Draw(im)
         d.rounded_rectangle((31,154,224,293),radius=15,outline='#abcad8',width=4)
         d.rectangle((46,242,211,276),fill=(126,194,102))
         d.text((128,263),'Menü     Kontakte',font=font(13),anchor='mm',fill='#193924')
-        im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(w/'telephone_front_authored.png')
+        im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(cloth/'telephone_front_authored.png')
     im=Image.new('RGB',(512,512),'#fff6de')
     d=ImageDraw.Draw(im)
     d.text((38,27),'MATHEPRÜFUNG',font=font(31),fill='#24415b')
     for y in range(95,425,53):d.line((36,y,460,y),fill='#8da3bd',width=3)
     d.ellipse((336,353,471,488),outline='#be2738',width=8)
     d.text((404,421),'6',font=font(96),fill='#be2738',anchor='mm')
-    im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(w/'authored_worksheet.png')
+    im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(cloth/'authored_worksheet.png')
 assert tasks
 (w/'tasks.json').write_text(json.dumps(tasks))

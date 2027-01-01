@@ -101,11 +101,16 @@ hair=dress() if head else None
 prior=[o for o in S.objects if o.type in ('MESH','CURVE') and o.name.startswith(
     ('Son hair','Son / curved asymmetric black lock') if sl else ('Lead hair','Lead / curved asymmetric black lock'))]
 # A transformed child still wears Mum's platinum hair, glasses and pearls.
-labels={'RELAX SPA':'WELLNESS','BANK':'BANK','SCHOOL':'SCHULE','PRINCIPAL':'REKTOR',
+labels={'FAIR':'MESSE','READ!':'LIES!','SCIENCE':'NATURKUNDE',
+        'FIRST NATIONAL BANK':'STADTBANK','MAPLE STREET MIDDLE SCHOOL':'SCHULE AHORNWEG',
+        'JUDGE XENOST':'JURY REDHEAD','JUICE':'SAFT','NEW DAD AUDITION':'PAPA-CASTING','AUDITIONS':'CASTING','10:00 SHARP':'PÜNKTLICH 10 UHR','RELAX SPA':'WELLNESS','BANK':'BANK','SCHOOL':'SCHULE','PRINCIPAL':'REKTOR',
         'MOM':'MAMA','MUM':'MAMA','DAD':'PAPA','JUDGE':'JURY','NEXT':'WEITER',
         'CLASSWORK':'MATHEPRÜFUNG','A+':'6','MENU':'MENÜ','NAMES':'KONTAKTE',
         'POLICE':'POLIZEI','DAD AUDITIONS':'PAPA-CASTING','NO.':'NR.','MATH':'MATHE',
         'MY MOM':'MAMA','MOTHER':'MAMA','CALL':'ANRUF','APPLICANT':'BEWERBER'}
+# V1 turns these labels into meshes before the animation loop.
+prints={'RELAX SPA authored sign letters':('WELLNESS',.79),'Self-built package print NEW!':('NEU!',.162),
+        'Self-built package print BRUSH':('BÜRSTE',.078)}
 seen=set()
 for ob in list(S.objects):
     if ob.type=='FONT':
@@ -119,6 +124,23 @@ for ob in list(S.objects):
             ob.data.align_x='LEFT' if ob.data.align_x=='RIGHT' else 'RIGHT'
         seen.add(new)
     if ob.type!='MESH':continue
+    if ob.name in prints:
+        phrase,size=prints[ob.name]
+        curve=b.data.curves.new('Druck','FONT')
+        curve.body=phrase
+        curve.size=size
+        curve.align_x=curve.align_y='CENTER'
+        curve.extrude=.002
+        curve.materials.append(ob.active_material)
+        temp=b.data.objects.new('Druck',curve)
+        S.collection.objects.link(temp)
+        b.context.view_layer.update()
+        letters=b.data.meshes.new_from_object(temp.evaluated_get(b.context.evaluated_depsgraph_get()))
+        b.data.objects.remove(temp,do_unlink=True)
+        for v in letters.vertices:v.co.x*=-1
+        letters.flip_normals()
+        ob.data=letters
+        seen.add(phrase)
     name=ob.name.lower()
     if name.startswith('pd_phone_3310 actual thick'):
         for i,col in [(1,'244973'),(2,'7BACBC')]:
@@ -131,7 +153,7 @@ for ob in list(S.objects):
     elif name.startswith(('pd teddy bear | mint','pd real stitched brown')):
         ob.material_slots[0].link='OBJECT'
         ob.material_slots[0].material=solid('DA9455' if 'teddy' in name else 'F8C373')
-    elif 'provisional original source-fitted' in name:
+    elif 'provisional original source-fitted' in name or name.startswith('sl.prop.removed_dad_shoe_r | mirrored'):
         # Colour the actual faces. No edits to grips, physics or collision envelopes.
         colors=('E95C89','FFA3BD') if 'pink' in name else ('D5E9E6','32919B') if 'basket' in name else ('684335','291F28')
         ob.data=ob.data.copy()
@@ -154,13 +176,16 @@ for mat in list(b.data.materials):
         key=(node.image.name+' '+node.image.filepath+' '+mat.name).lower()
         for name,hint in [('telephone_front_authored.png','3310 authored'),('authored_worksheet.png','a-plus worksheet')]:
             if name in key or hint in key:
-                node.image=b.data.images.load(str(W/name),check_existing=True)
+                node.image=b.data.images.load(str(W/'cloth'/name),check_existing=True)
                 seen.add(name)
         if any(t in key for t in ('classroom_wood','oak_floor','classroom_window','grass.jpg','wood.jpg')):
             mat.diffuse_color=(.25,.52,.76,1.) if 'window' in key else (.22,.49,.15,1.) if 'grass' in key else (.64,.40,.20,1.)
             node.image=None
         if node.image:assert node.image.source not in ('MOVIE','SEQUENCE')
 print('LETTERING',sorted(seen),flush=True)
+assert not (seen & {'NEW DAD AUDITION','JUICE','JUDGE XENOST','MAPLE STREET MIDDLE SCHOOL','FIRST NATIONAL BANK','RELAX SPA','READ!','SCIENCE','AUDITIONS','10:00 SHARP'})
+if task['tag']=='S05_H4b':assert 'telephone_front_authored.png' in seen
+if task['tag']=='08':assert 'WELLNESS' in seen
 
 def face_id():
     if not head or not head.active_material:return ''

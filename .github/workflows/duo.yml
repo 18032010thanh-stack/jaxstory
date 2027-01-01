@@ -10,3 +10,76 @@ jobs:
     uses: ./.github/workflows/duo-scenes.yml
     with:
       phase: qa
+  speech:
+    uses: ./.github/workflows/duo-audio.yml
+  render:
+    needs: [preflight, speech]
+    uses: ./.github/workflows/duo-scenes.yml
+    with:
+      phase: render
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: [slipper, pick-dad]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/duo-de-ch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: picture-${{ matrix.ep }}-*
+          merge-multiple: true
+          path: picture
+      - uses: actions/download-artifact@v4
+        with:
+          name: dub-${{ matrix.ep }}
+          path: voice
+      - name: Join, mirror, subtitle and decode
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y ffmpeg fonts-dejavu-core python3-pil python3-numpy >/dev/null
+          /usr/bin/python3 production-v2/source/duo-de-ch/finish.py "${{ matrix.ep }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ matrix.ep }}-DE-CH
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: finish
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: production-v2/delivery/duo-de-ch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: final-*-DE-CH
+          merge-multiple: true
+          path: production-v2/delivery/duo-de-ch
+      - name: Publish verified pair on the German branch
+        run: |
+          set -eu
+          test "$GITHUB_REF_NAME" = studio/slipper-pick-dad-de-ch
+          d=production-v2/delivery/duo-de-ch
+          for ep in slipper pick-dad; do
+            p="$d/$ep/${ep^^}-DE-CH.mp4"
+            test -s "$p"
+            test -s "$d/$ep/QA.json"
+            test -s "${p%.mp4}.srt"
+            echo "[$ep](https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/$p)" >> "$GITHUB_STEP_SUMMARY"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f --sparse "$d"
+          git diff --cached --quiet && exit 0
+          git commit -m 'V1 • SLIPPER and PICK DAD DE-CH, verified 1080p pair [skip ci]'
+          git push origin HEAD:refs/heads/studio/slipper-pick-dad-de-ch
