@@ -1,6 +1,7 @@
 """Direct current actual full S01 source-look nonrender proof; fresh provider gate still required."""
 import sys,json,hashlib
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from source_look_r17 import PROFILE,PREVIOUS,SOURCE,WITNESSES,H,node_graph,protected_materials,structure
 PURPOSE='ep01_s01_r17_source_look_witness_only'; N='Strength_V11_WORKING.blend'; SCOPE=[0,148]
 def r(p):return json.loads(p.read_bytes())
@@ -14,7 +15,9 @@ def stage(job):
  assert R.engine=='CYCLES' and (R.resolution_x,R.resolution_y,R.resolution_percentage,R.fps,R.fps_base)==(1080,1920,100,30,1.0)
  assert r(j/'source-clock.json')['source_sha256']==SOURCE
  author=r(j/'source-look-r17-author-proof.json')
- assert author['profile']==s['owner_style_profile_applied']==PROFILE and author['previous_profile']==PREVIOUS and H(author)==s['owner_source_look_r17_proof_sha256'] and author['actual_requested_witnesses']==WITNESSES
+ authored_hash_record=dict(author)
+ authored_hash_record['actual_nonlight_pose_camera_prop_frame_signatures_unchanged']={int(k):v for k,v in author['actual_nonlight_pose_camera_prop_frame_signatures_unchanged'].items()}
+ assert author['profile']==s['owner_style_profile_applied']==PROFILE and author['previous_profile']==PREVIOUS and H(authored_hash_record)==s['owner_source_look_r17_proof_sha256'] and author['actual_requested_witnesses']==WITNESSES
  assert s.view_settings.view_transform=='Khronos PBR Neutral' and s.view_settings.look=='None' and abs(s.view_settings.exposure)<1e-6
  a=protected_materials(s);assert len(a)==146 and H(a)==author['protected_material_mapping_sha256']
  g,f=structure(s);assert g==author['original_geometry_and_meshUV_shape_signature_unchanged'] and {str(k):v for k,v in f.items()}==author['actual_nonlight_pose_camera_prop_frame_signatures_unchanged']

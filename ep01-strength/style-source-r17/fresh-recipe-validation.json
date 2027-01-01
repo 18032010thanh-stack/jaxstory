@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_module_sha256": "24f87e83b1c894a385ace6be68bf4de8c4e538fd01048705e817db07d7205254",
+  "actual_fresh_private_nonrender_local_native": "c89e12f051de44ba37b2a4b9e5d1d59dc5d66576bc12e495ae37b4d36e75fe66",
+  "actual_reopened_palette_proof_sha256": "1fec783404c705c00535c32270baa3f56e7fade24e5fb442dd61a19963d126ac",
+  "native_actual_current_source_shapes_poses_unchanged": 149,
+  "actual_reopened_protected_actor_brush_material_bindings": 146,
+  "actual_reopened_source_new_material_graphs": 139,
+  "actual_fresh_execution_chain": [
+    "exact old R16 builder overlay",
+    "pack current authorized original actor and source assets",
+    "new source material/light module",
+    "fresh reopened inventory 8 actors/563 art/6 cameras",
+    "independent neutral authoring",
+    "reopened actual palette and before/after source native structure"
+  ],
+  "caught_local_preflight_errors": [
+    "Blender --python did not set script directory sys.path; explicit directory added",
+    "author JSON frame hash integer key normalization; rehydrated exact author frame keys before validation"
+  ],
+  "durability_regression": {
+    "source_prior_actual_run": 53123670896,
+    "actual_stock_raw_ordinals": [
+      25,
+      63,
+      90,
+      136
+    ],
+    "source_stock_deep_receipts_verified": true,
+    "local_completed_checkpoint_fixture_only": true,
+    "fixture_native_not_original": true,
+    "actual_preexisting_public_root_cert_sha256": "f234640d7474bb9c78788aada7d76a290276a859b40246308222cd33ebbd57ab",
+    "tests": [
+      "same four raw receipt exact SHA/decode through stock verifier",
+      "completed-four checkpoint object SHA/size and same previous official renderer binding",
+      "encrypted full local fixture checkpoint archive and current wrapper exact readback transport fixture",
+      "wrong completed frame count rejected",
+      "actual source diagnostic workflow separates render + completed external backup from optional public packaging"
+    ]
+  },
+  "no_new_render_or_stage_approval": true
+}

@@ -174,6 +174,35 @@ jobs:
           /usr/bin/python3 "$V" runner-partition "$JV" "$PROOF/capacity.json" "$PROOF/plan.json" --workers 1 "${scope[@]}"
           /usr/bin/python3 "$TOOLS/provider_gate.py" bind "$JV" "$PROOF"
           /usr/bin/python3 "$V" render "$JV" --threads 4 --runner-plan "$PROOF/plan.json" --shard shard-01 --runner-proof "$PROOF/runner-proof.json" "${scope[@]}"
+      - name: Retain official current completed four raw before optional image packaging
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        run: |
+          set -euo pipefail
+          V=production-v1-system/v1.py
+          /usr/bin/python3 "$V" checkpoint "$JV" "$PROOF/private-native-store" ep01-r17-source-look-completed-four
+          /usr/bin/python3 "$TOOLS/persist_exact.py" seal-completed "$JV" "$PROOF"
+      - id: completed_native
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        with:
+          name: ep01-r17-source-look-s01-completed-four-ciphertext-only
+          path: ${{ runner.temp }}/ep01-r17-provider-proof/after-render-ciphertext/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Independently verify actual completed raw checkpoint before public witness packaging
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        env:
+          ARTIFACT_ID: ${{ steps.completed_native.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          /usr/bin/python3 "$TOOLS/persist_exact.py" readback "$PROOF" completed "$ARTIFACT_ID"
+      - name: Export exact original reviewed diagnostic raw from durable current checkpoint
+        if: github.event_name == 'push' || inputs.phase == 'witness-only'
+        run: |
+          set -euo pipefail
+          test -s "$PROOF/completed-independent-artifact-readback/verified-provider-artifact.json"
           /usr/bin/python3 "$TOOLS/safe_witness_export.py" "$JV" "$PROOF" "$PROOF/official-raw-witnesses"
       - id: original_pngs
         uses: actions/upload-artifact@v4
