@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "exact shared whole-episode source contract reference; historical actual canonical donor locked; each fresh coherent scope needs actual current native and independent approvals",
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "source_clock_sha256": "95a8f8d0dd855f4ff5923f0ddaec6ba754e046786f6e358bb50e278ab311a52e",
+  "story_sha256": "07cae98a513aa8b27d81b92640f52a4c673f5c8a3efe6814e99c77868083c3e3",
+  "actual_historical_canonical_donor_native_sha256": "1b078e789a6762fe8ab90bdacddb6079c11ccc06b0650ea71a0000d1d34b06b5",
+  "actual_historical_canonical_donor_snapshot_sha256": "dbd0f2726666d53fc5f1d13363adcec4cdd05180feeb3b6b79709a80bf88a999",
+  "whole_source_actor_roles": [
+    "older",
+    "younger",
+    "mom",
+    "dad",
+    "grandma",
+    "stranger",
+    "neighborA",
+    "neighborB",
+    "neighborC"
+  ],
+  "shared_files": {
+    "canonical-donor-evidence.json": "24dfd600a8257aee73ce10ca4362f3fcdf87210080b557fffb765620944f2f50",
+    "donor.json": "dbd0f2726666d53fc5f1d13363adcec4cdd05180feeb3b6b79709a80bf88a999",
+    "camera-source-intents.json": "f7e9a62fef8acc9fd603c6bd1862c9b573cc893965a79d87d5ba5b0c48b08dff",
+    "contract.json": "3c08cc8883cf1278e7b29506e1d0204d6553be00f2efe9afe5656bf729aba6a9",
+    "canonical-outfit-evidence.json": "0eec81dcd7296a6225bb791863a0c1e3523546265553fea8d39897bc9b071725",
+    "role-source-evidence.json": "8c28e1f792d8f56d7214ea58e1125e4ed340487390150168f644e171fc83f6c6"
+  },
+  "scopes": {
+    "setup": {
+      "scene": "s01-setup",
+      "range": [
+        0,
+        61
+      ]
+    },
+    "porch": {
+      "scene": "s01-porch",
+      "range": [
+        62,
+        101
+      ]
+    },
+    "rule": {
+      "scene": "s01-rule",
+      "range": [
+        102,
+        163
+      ]
+    }
+  },
+  "future_scene_source_role_evidence": "full actual original source ordinal identities in role-source-evidence.json; future target world positions require actual native QA; not invented in immutable common contract",
+  "no_cross_job_native_byte_equivalence_claim": true
+}

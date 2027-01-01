@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "status": "Root and A5 accepted only actual four R29 432 cartoon style witnesses; no stage or full current motion approval",
+  "actual_approved_style_provider_run": 53122692689,
+  "actual_approved_style_provider_job": 164501339072,
+  "actual_approved_style_source_commit": "1b554d3aeb66f6b45a73b75f4160c51a87ecc954",
+  "actual_approved_style_scope": [
+    0,
+    49,
+    90,
+    148
+  ],
+  "actual_prior_native_numeric_artifact_id": 18395297438,
+  "actual_prior_native_numeric_artifact_sha256": "36ee878fa1817cc913639251f18f88c65b009779644ecce569915d02e9d356f4",
+  "actual_prior_style_raw_artifact_id": 18395845393,
+  "actual_prior_style_raw_artifact_sha256": "0021b3b64410a3130a12f2de62191e4370b8c77feecb958b15b91cfed0cd3b48",
+  "actual_prior_native_sha256": "3f4f51b4adb7001771d4117a66271f2d9f4bd5648a9d85dc29234bc1f98a28e1",
+  "actual_prior_snapshot_sha256": "92d0f2e4c57810f09bd78a9a339d311abde28ed73ca4e020ee91949a49d739bd",
+  "actual_prior_palette_author_sha256": "901d420af0ad051214a12f9834b02b1b7badee973790d60f06497b1a314943cc",
+  "actual_prior_palette_loaded_sha256": "de6e21a22bab852d60c2ca10ee4911a0a67b90262f2518a74b10157ed369a373",
+  "actual_prior_canonical_material_signature": {
+    "0d0d10": "de916e8faf07785fa78cfa85e53156c7377d628b48108ac1bf25ed914e0e8859",
+    "101014": "8b853d25325d5e380ba5139e920f6932d3c2ff62a1f13a3cf421c37ce8602021",
+    "110e11": "91e26c0918340b4e19585f44348596f4501cfe39651e509fb91546a5404b5531",
+    "161316": "c7897ec61157fddc644ac3d8a6bbf73cc17acce8ed213647b8c3eece3a0416a2",
+    "162634": "8b65c88c515007fe211b78d6637ea8ebd10939ee7e271434f9f5fd96a2ab3de2",
+    "1b1517": "3dce14445c26188814d79eb186e2e9b8c5bee08005a9f3764f13c4b2c100c588",
+    "9c4820": "51db10aa8f37eb233cbd8c6aa36d28ff3130f64c78de48ff48c1e6b9c7bca52e",
+    "Black glasses soft frame": "a760a400ac45084b3c7169175ea1f004dfe6b46275f90a1ff18ba2d99f3838fc",
+    "Gift wrap Carmine": "c3e11a8d9d209aac3ab8d0d325eae7f411d05e7deec5ff929072904377869262",
+    "Grandma hand sewn autumn flower print": "9ff35727d250b02cde86148826a0347e0fa0550c9f18c3dd9a6254d9db9a7d4e",
+    "Grandma linen cream pants": "692e6ff6f272b93ecfbb577a637d87c91075954f8156abf97dd724134a607d80",
+    "Grandma silver taupe curls": "e9085bcbc9502e810abf9bca2748dbfa20da066c6a0dc8c53cdf5c9c27c33218",
+    "Mom blue gradient lens": "58915635b0b0fdebf760815107593fcdc018027d17f8ed29e0a9213653a4d7b2",
+    "Mom blue gradient lens.001": "58915635b0b0fdebf760815107593fcdc018027d17f8ed29e0a9213653a4d7b2",
+    "Neighbor warm tan matte.001": "3879ce0a1404112afc58177e6de07e993bbdf81c1a8d7bab8e2ec8b4284bd620",
+    "Reference selective / brother_arm.png": "21f2a4a8cf9ee4331a536851fb92d89cc90a074006b38ee29a2430f38b67a18f",
+    "Reference selective / brother_legs.png": "5d5cbe8a7b9cede7e58fbf3673572ba733f8142f40692e1f4021c760fdb02922",
+    "Reference selective / brother_torso.png": "5c39a319f1184be51975c5492173d153fca2e1ca8b5783352dfecd3fe1434c70",
+    "Reference selective / mint_arm.png": "c14dd19742e0a38cf1b8961e344d400efbd80dec1dcab5501efe54593293d007",
+    "Reference selective / mint_legs.png": "2d55a4141d6d20b5216c52c57adb9e7ecfe9897f2601d65f133c1b25f793c19c",
+    "Reference selective / mint_torso.png": "0735416b27124c7ff5111d5d0ba39d273110fb28dbddc84d7f8b8a3be2b81ad2",
+    "SL.CH.DAD_TANK | existing Pal Hair source textile": "147f7e155336738410aa149752890b0130e0a787f0d75fef1ee6f6320d486a0b",
+    "Warm sandstone supporting matte.001": "e36d409dfc81afa0605c01d694b706ba74f6aa9885c93e6f9f0959f516b4fb20",
+    "Warm sandstone supporting matte.002": "4eb5f7401c37faa5829894dd77263d635184e10339f20462203e3dd08e0b360b",
+    "Warm sandstone supporting matte.003": "4eb5f7401c37faa5829894dd77263d635184e10339f20462203e3dd08e0b360b",
+    "Warm sandstone supporting matte.004": "7c96a81d7319a1539bb795676fcdbc48e45c0c4dea0586cdd10d0bb146d98b0c",
+    "bd240c": "9e708de35297b9bad04ab523d1c1fe7fab9db2c1d677026267200b44d0884073",
+    "ded7c8": "acbb583738557096a338336550c5bf39880ddfe092c1229c282311818e652e3b",
+    "e6bf82.002": "7d8d6e2889b10c152928281faf376b645249d038f4f063eb6a5b3f085a41b450",
+    "e6dfd2": "50670c32677a6047635858e49cf65bb3bd59bd020a96c33e560c5a03a5098b39",
+    "e8e1d3": "ba7cb192bf3ed9647fc4f613d97605eaedab1789cc6c83785310ec022b91ba21",
+    "e9e3d7": "b8e42536cef72e4313a61eb73456d48ad0de5fe210a6abd353dc6c956ffac2f6",
+    "eebd7d.002": "8523fdf66a669b751563a60097eb9ac47e9677526c09e8dc49304dcd5a4c0fd0",
+    "eee8da": "291e8be590eeaed5c9999fbb7e9aad95c3cd59fac5f475b3318304a9e914b58f",
+    "efe8da": "a29c595c6b2819895fa3aed2243d910ee27c18d764c711d2404baccd6b31e377",
+    "f0bd80": "d847c52a1beeed74f91baa993bb14138ad1f893a23ac6da468d1e27000744b2b",
+    "f0d7ab.002": "df99b3ad297631da964d7a5feee418e99c69f43ad764af381f54e3de4811fc40",
+    "f2ebdd": "7404332f5f964064e91337d3c30ba3c6bd6fdd90a71c3e279dad0ae4f75bdf8a",
+    "f4eee3": "043d47a474784fca1d0c6c048c311a0b7058d785bb4d92bb706cfd1e9b6774f3",
+    "ffe0b2.002": "46fddfc59f7ff196738b15054cd4a55cdde5eb2a9b4034fa1f9defdfdbb7c860",
+    "neighborA cloth": "f8334badd1aaf0e513a06f89aee359263ef6434bc5bdde73b2f427ef4b67ec80",
+    "neighborA lower": "b10893361e0b23cc9c022ba12e2625a830c021584b9dd78d8913f92b2e66c7aa",
+    "neighborA swept hair": "33d15b2d90852e84e40ab0c4fd37b224d6502857b427318c9f0c59fff4c96bcb",
+    "neighborB cloth": "eeb0b51b6b25fbeb8c099d06cf12e05ea53446db4e86550f030a6a92bace373f",
+    "neighborB lower": "5529e77c0633a473e1f8c7191f463d507f004255acd0796529a2022357c3afc1",
+    "neighborB swept hair": "f0e93bac4cdcca0fa53582f8fac0387ead243d13d9cd4a2e1a8c8f8a2593fe4d",
+    "neighborC cloth": "235a74374be1af47919c31268c175ff1666add56aea78577b71d59fceaea5f88",
+    "neighborC lower": "2c8a09eca0a3ec6be487ba8e18eb0ece98658c2a9979ec1bba1fd3ebd4bb6521",
+    "neighborC swept hair": "d71e38ccc368a552e3f15afe8d72a7bf69f88c00f8bf788a153089ef378a8a55",
+    "redhead_arm.001": "12d8c63c2cc199f9fe1a6a866147256edbb2b5178c959f67c27a10d79fa6eca1",
+    "redhead_arm.002": "12d8c63c2cc199f9fe1a6a866147256edbb2b5178c959f67c27a10d79fa6eca1",
+    "redhead_leg.001": "0f74672fa7766e5ac0d96c5506eb1f2624b0231afecca8f80aa130f48699d9ab",
+    "redhead_leg.002": "72113ad49f5fed92a87fe39cb7e4f92ecb78257ebff96b4d0ab50331dda3e34f",
+    "redhead_torso.001": "39140d4a993958be470233ca1b8f73409eb98bbabaf7f6c2fa1a9c29171124ea",
+    "stranger cloth": "87afba2cc1d936fb226caa6d9088eb8eb5c2d14572c74db50591cb5a4b6963b4",
+    "stranger lower": "30aeabbcfcd07a55eac689ea44223016b59727415e27c0e55720be27c9450c02",
+    "stranger swept hair": "255fac81c0a7ce731a8dc3356f8b40b3c3a0863433b4549c831e568a075250ef"
+  },
+  "actual_prior_palette_art_materials": {
+    "Fir green wall plaster": {
+      "source_srgb": "0B5417",
+      "after_linear_rgba": [
+        0.0033465358428657055,
+        0.08865558356046677,
+        0.008568125776946545,
+        1.0
+      ],
+      "emission_strength": 0.035,
+      "roughness": 0.7599999904632568,
+      "after_sha256": "cf28b5f44fb3ec0e73aac7ce1867a9b32efc393d5810a6ea59f8354c37fea087",
+      "actual_art_object_count": 10
+    },
+    "Mustard wallpaper lower rail": {
+      "source_srgb": "DE9B19",
+      "after_linear_rgba": [
+        0.7304607629776001,
+        0.3277781009674072,
+        0.009721217676997185,
+        1.0
+      ],
+      "emission_strength": 0.035,
+      "roughness": 0.7599999904632568,
+      "after_sha256": "27b5f3c79a88f2a9c4b18f0adc9a5ce11c60ef4e210064d82fdff321ed32c5d3",
+      "actual_art_object_count": 10
+    },
+    "Cream joinery": {
+      "source_srgb": "FFF0D5",
+      "after_linear_rgba": [
+        1.0,
+        0.8713670969009399,
+        0.6653872728347778,
+        1.0
+      ],
+      "emission_strength": 0.02,
+      "roughness": 0.6600000262260437,
+      "after_sha256": "f502fa3c0b35e98f09711baa502e6ee1006d80a9940e78d0373dc1c6bcbbe13b",
+      "actual_art_object_count": 62
+    },
+    "Linen ceiling": {
+      "source_srgb": "FFF2DD",
+      "after_linear_rgba": [
+        1.0,
+        0.8879231214523315,
+        0.7230551242828369,
+        1.0
+      ],
+      "emission_strength": 0.02,
+      "roughness": 0.8199999928474426,
+      "after_sha256": "77b088b2155f74b81b8afac24b61776650a1d54784f1c8f4205998506ae3877f",
+      "actual_art_object_count": 1
+    },
+    "Lounge deep midnight rug": {
+      "source_srgb": "963918",
+      "after_linear_rgba": [
+        0.3049873113632202,
+        0.040915198624134064,
+        0.009134058840572834,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.9100000262260437,
+      "after_sha256": "0f0945d00e4cfbd80aebe48d1a8b5886b62ce298899485e293ce5a94ada8c663",
+      "actual_art_object_count": 1
+    },
+    "Hand dark wood": {
+      "source_srgb": "74301B",
+      "after_linear_rgba": [
+        0.17464740574359894,
+        0.02955683507025242,
+        0.010960093699395657,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6499999761581421,
+      "after_sha256": "feac25109a29a62cf8ea8f7ecce5417163eeb17538f49868096af054b858f701",
+      "actual_art_object_count": 7
+    },
+    "Restful navy porch door": {
+      "source_srgb": "193A62",
+      "after_linear_rgba": [
+        0.009721217676997185,
+        0.0423114113509655,
+        0.12213877588510513,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6499999761581421,
+      "after_sha256": "6628603cc05d324398d013beb65511287a2c3e2a086f65647be6e8bee99cc054",
+      "actual_art_object_count": 4
+    },
+    "Blue sage neighborhood siding": {
+      "source_srgb": "438E85",
+      "after_linear_rgba": [
+        0.05612849071621895,
+        0.27049779891967773,
+        0.2345505803823471,
+        1.0
+      ],
+      "emission_strength": 0.022,
+      "roughness": 0.6700000166893005,
+      "after_sha256": "5c85c8e2b1edf6c710718705d42e0b8dbeb113c8b8745c8593717c6fbc65ed24",
+      "actual_art_object_count": 7
+    },
+    "Bright teal standing seam roof": {
+      "source_srgb": "178DB0",
+      "after_linear_rgba": [
+        0.008568125776946545,
+        0.26635560393333435,
+        0.43415364623069763,
+        1.0
+      ],
+      "emission_strength": 0.03,
+      "roughness": 0.4399999976158142,
+      "after_sha256": "c70ba0343316dc81b06cde7c4db2cfa30f6673458ddb062a70e4defd75f57c71",
+      "actual_art_object_count": 8
+    },
+    "Neighbor muted burgundy wood trim": {
+      "source_srgb": "A43C31",
+      "after_linear_rgba": [
+        0.37123769521713257,
+        0.045186202973127365,
+        0.03071344457566738,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6499999761581421,
+      "after_sha256": "37bc00d4d9575e9a7f72d956640a76e21f6a2bbaccb6aa85d3a79843708a3912",
+      "actual_art_object_count": 2
+    },
+    "Summer short grass": {
+      "source_srgb": "38992E",
+      "after_linear_rgba": [
+        0.039546236395835876,
+        0.31854677200317383,
+        0.027320891618728638,
+        1.0
+      ],
+      "emission_strength": 0.028,
+      "roughness": 0.8899999856948853,
+      "after_sha256": "a5a34406fb56d7e7728e6a54842b171c328e41c677ec49d605504a086b62b62f",
+      "actual_art_object_count": 1
+    },
+    "Pale rolled front sidewalk": {
+      "source_srgb": "CFDACE",
+      "after_linear_rgba": [
+        0.6239603757858276,
+        0.7011018991470337,
+        0.6172065734863281,
+        1.0
+      ],
+      "emission_strength": 0.015,
+      "roughness": 0.8199999928474426,
+      "after_sha256": "220641c14812a32137864836021446213410c8b47b35b12fe74ae030c5f280a5",
+      "actual_art_object_count": 13
+    },
+    "Warm linen sofa texture": {
+      "source_srgb": "E9CE9F",
+      "after_linear_rgba": [
+        0.8148465752601624,
+        0.6172065734863281,
+        0.34670406579971313,
+        1.0
+      ],
+      "emission_strength": 0.015,
+      "roughness": 0.8199999928474426,
+      "after_sha256": "621dcc9260bd69c9c3b6af3d832c6496bc3cb6d0695c45dc85ced39a90759042",
+      "actual_art_object_count": 9
+    },
+    "Sofa self-bound edge": {
+      "source_srgb": "D0B486",
+      "after_linear_rgba": [
+        0.6307571530342102,
+        0.4564110338687897,
+        0.23839756846427917,
+        1.0
+      ],
+      "emission_strength": 0.015,
+      "roughness": 0.8199999928474426,
+      "after_sha256": "d5aab74dd6690c00584e8193375c8af0bed01b12bb595d0471c3a9699ee7a3f0",
+      "actual_art_object_count": 1
+    },
+    "Gift wrap Evergreen": {
+      "source_srgb": "219E35",
+      "after_linear_rgba": [
+        0.015208514407277107,
+        0.34191441535949707,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6100000143051147,
+      "after_sha256": "da21d60aed8557c1f8e8361a0f3151996c9f3c3f4832ea0cd5f45eb3305732a7",
+      "actual_art_object_count": 2
+    },
+    "Gift wrap Cobalt": {
+      "source_srgb": "145CCB",
+      "after_linear_rgba": [
+        0.006995410192757845,
+        0.10702310502529144,
+        0.5972017645835876,
+        1.0
+      ],
+      "emission_strength": 0.035,
+      "roughness": 0.6100000143051147,
+      "after_sha256": "d21c73b16170bde6a113c7203478e890574f22520271c1d4313adb2c9085990b",
+      "actual_art_object_count": 2
+    },
+    "Gift wrap Purple": {
+      "source_srgb": "9227B2",
+      "after_linear_rgba": [
+        0.28744083642959595,
+        0.020288562402129173,
+        0.44520118832588196,
+        1.0
+      ],
+      "emission_strength": 0.023,
+      "roughness": 0.6100000143051147,
+      "after_sha256": "0fc85c66dbd28599794a905966ccd097e3201a488fba3a3da53372c34e2fb8e3",
+      "actual_art_object_count": 2
+    },
+    "Gift wrap Copper": {
+      "source_srgb": "F39B17",
+      "after_linear_rgba": [
+        0.8962693810462952,
+        0.3277781009674072,
+        0.008568125776946545,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6100000143051147,
+      "after_sha256": "bd636f83d3f27e54896548f090178370a5318821372894fe467605225416a635",
+      "actual_art_object_count": 2
+    },
+    "Satin ribbon Gold": {
+      "source_srgb": "F6B91D",
+      "after_linear_rgba": [
+        0.9215818643569946,
+        0.48514994978904724,
+        0.012286487966775894,
+        1.0
+      ],
+      "emission_strength": 0.04,
+      "roughness": 0.47999998927116394,
+      "after_sha256": "c9defa1e6a5b3de4757175748e211897c402e0ecea6c81b80e7d08a2140454f2",
+      "actual_art_object_count": 68
+    },
+    "Off-white calendar stock": {
+      "source_srgb": "FFE8B9",
+      "after_linear_rgba": [
+        1.0,
+        0.8069522380828857,
+        0.48514994978904724,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.7799999713897705,
+      "after_sha256": "85d67de3863b9685c1169ccd53ac01c9b6564842a4ccb9b5d9dccf729bfb64d9",
+      "actual_art_object_count": 4
+    },
+    "Neutral deep ink": {
+      "source_srgb": "18161A",
+      "after_linear_rgba": [
+        0.009134058840572834,
+        0.00802319310605526,
+        0.01032982300966978,
+        1.0
+      ],
+      "emission_strength": 0,
+      "roughness": 0.699999988079071,
+      "after_sha256": "0ea267568e5886f11870017195f2a90c79c61029c5d5d8a8024631ea3172ba5b",
+      "actual_art_object_count": 4
+    },
+    "Warm gold tree star": {
+      "source_srgb": "F5BC28",
+      "after_linear_rgba": [
+        0.9130986332893372,
+        0.5028864741325378,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission_strength": 0.045,
+      "roughness": 0.3100000023841858,
+      "after_sha256": "fb0f78cd11252da1f869adcfea943032ed23eecd2ddb51949b7fc11aa21a6d64",
+      "actual_art_object_count": 20
+    },
+    "Original rear winter green lawn": {
+      "source_srgb": "41973A",
+      "after_linear_rgba": [
+        0.052860647439956665,
+        0.30946892499923706,
+        0.0423114113509655,
+        1.0
+      ],
+      "emission_strength": 0.018,
+      "roughness": 0.8799999952316284,
+      "after_sha256": "f8d3c4946e3581a34f320d2d2fc9642206c76898229a66d7ee2d6b41899d473d",
+      "actual_art_object_count": 2
+    },
+    "Rear garden original gray-green privacy wall": {
+      "source_srgb": "609A65",
+      "after_linear_rgba": [
+        0.11697066575288773,
+        0.32314321398735046,
+        0.13013647496700287,
+        1.0
+      ],
+      "emission_strength": 0.015,
+      "roughness": 0.8999999761581421,
+      "after_sha256": "01a05d3a066cd39de926baca1a6cfd00447d728d1fc6348bfeeabfe7fb727739",
+      "actual_art_object_count": 1
+    },
+    "Rear garden original capped cedar trim": {
+      "source_srgb": "56783D",
+      "after_linear_rgba": [
+        0.09305896610021591,
+        0.18782077729701996,
+        0.04666508734226227,
+        1.0
+      ],
+      "emission_strength": 0.012,
+      "roughness": 0.8999999761581421,
+      "after_sha256": "9ffc03613b4313d3d44e168c161eeb7659be29a295c94b7bdfe8e178b2546fd0",
+      "actual_art_object_count": 8
+    },
+    "Rear garden original pale stone pillars": {
+      "source_srgb": "BFBF97",
+      "after_linear_rgba": [
+        0.520995557308197,
+        0.520995557308197,
+        0.30946892499923706,
+        1.0
+      ],
+      "emission_strength": 0.012,
+      "roughness": 0.8999999761581421,
+      "after_sha256": "48bbc5442a399b1e99a1bff9d996c630299bb97570c578d42ef4e8ff58cae549",
+      "actual_art_object_count": 7
+    },
+    "Honey plank series 0": {
+      "source_srgb": "A43B1A",
+      "after_linear_rgba": [
+        0.37123769521713257,
+        0.04373503103852272,
+        0.01032982300966978,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "9d5786c07d7e7ee097304b2b3ead8c97ecb1b08dd673f23da0889b6ada793e11",
+      "actual_art_object_count": 16
+    },
+    "Honey plank series 1": {
+      "source_srgb": "B04420",
+      "after_linear_rgba": [
+        0.43415364623069763,
+        0.05780543014407158,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "47e1c03d397f7212b445c9707e4c44987de21bb3769b14ad5814e6a8ddc5a69b",
+      "actual_art_object_count": 22
+    },
+    "Honey plank series 2": {
+      "source_srgb": "9D3217",
+      "after_linear_rgba": [
+        0.33716362714767456,
+        0.03189603239297867,
+        0.008568125776946545,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "798d9e54bdbc21235b8540756bf7edd9544548f0ac751aeec212c43e894351a9",
+      "actual_art_object_count": 20
+    },
+    "Honey plank series 3": {
+      "source_srgb": "BC4F25",
+      "after_linear_rgba": [
+        0.5028864741325378,
+        0.07818742096424103,
+        0.01850022003054619,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "28945b727c2ea0f7054a0dba47de5067c4119fae610390be6b291ebc4fee57ac",
+      "actual_art_object_count": 16
+    },
+    "Honey plank series 4": {
+      "source_srgb": "953018",
+      "after_linear_rgba": [
+        0.30054378509521484,
+        0.02955683507025242,
+        0.009134058840572834,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "aff2528f0f1662e2ae98374c11f4f1791a5e68b93cb8a8384871f31feb012386",
+      "actual_art_object_count": 10
+    },
+    "Honey plank series 5": {
+      "source_srgb": "AD3E1D",
+      "after_linear_rgba": [
+        0.41788506507873535,
+        0.04817182570695877,
+        0.012286487966775894,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.6899999976158142,
+      "after_sha256": "4658628332b1453ac9715acaee38c115cb8787943c47ef227f28f0de724ffdf0",
+      "actual_art_object_count": 16
+    },
+    "Fir needles 0": {
+      "source_srgb": "17632B",
+      "after_linear_rgba": [
+        0.008568125776946545,
+        0.12477181851863861,
+        0.024157632142305374,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.8100000023841858,
+      "after_sha256": "5b877f23bfcd05bb22f190a154ecd32ba7db5edbe18b7e1bcbdff41d5dd4aeb2",
+      "actual_art_object_count": 8
+    },
+    "Fir needles 1": {
+      "source_srgb": "2A8D37",
+      "after_linear_rgba": [
+        0.023153366521000862,
+        0.26635560393333435,
+        0.0382043719291687,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.8100000023841858,
+      "after_sha256": "5d14999f7ce103ee15b528a9b3e276d306faea912c0f78c2c3beac44eddbb7b1",
+      "actual_art_object_count": 8
+    },
+    "Fir needles 2": {
+      "source_srgb": "237733",
+      "after_linear_rgba": [
+        0.016807375475764275,
+        0.18447498977184296,
+        0.03310476616024971,
+        1.0
+      ],
+      "emission_strength": 0.025,
+      "roughness": 0.8100000023841858,
+      "after_sha256": "fc87a18a0cf2ab203262d04cdb5a377b3296d9f25a40eb35ad5867e2f1869dfd",
+      "actual_art_object_count": 8
+    }
+  },
+  "actual_prior_shared_canonical_art_materials": {
+    "Gift wrap Carmine": {
+      "original_authored_srgb": "C72939",
+      "actual_source_linear_rgba": [
+        0.5711248517036438,
+        0.022173885256052017,
+        0.040915198624134064,
+        1.0
+      ],
+      "canonical_and_art_material_sha256": "c3e11a8d9d209aac3ab8d0d325eae7f411d05e7deec5ff929072904377869262",
+      "actual_art_object_count": 7,
+      "actual_protected_object_count": 3,
+      "preserved_original_color_no_slot_change": true
+    }
+  },
+  "actual_prior_after_view_world": {
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": -0.18000000715255737,
+    "gamma": 1.0,
+    "world_color": [
+      0.4300000071525574,
+      0.4000000059604645,
+      0.3499999940395355,
+      1.0
+    ],
+    "world_strength": 0.36000001430511475,
+    "keyed_lights": {
+      "Family honey ceiling softbox": [
+        728.2548217773438,
+        [
+          0.9800000190734863,
+          1.0,
+          0.9399999976158142
+        ]
+      ],
+      "Family window wash": [
+        398.6236877441406,
+        [
+          0.9399999976158142,
+          1.0,
+          0.9599999785423279
+        ]
+      ],
+      "Family soft reading edge": [
+        219.36199951171875,
+        [
+          1.0,
+          0.9900000095367432,
+          0.949999988079071
+        ]
+      ],
+      "Porch indirect fill": [
+        1034.280029296875,
+        [
+          0.9599999785423279,
+          1.0,
+          1.0
+        ]
+      ],
+      "Neighbor afternoon bounce": [
+        2137.85693359375,
+        [
+          1.0,
+          0.9800000190734863,
+          0.949999988079071
+        ]
+      ],
+      "Late afternoon broad sun": [
+        0.60371994972229,
+        [
+          1.0,
+          1.0,
+          0.9800000190734863
+        ]
+      ]
+    }
+  },
+  "actual_prior_source_flag_14": {
+    "actor_identities": "43f5ba163dfc868e5db6339de2490cbca7093cca223aa2876c5ef576f2d84236",
+    "fixed_original_outside_arm_delta": "0006f0af9184125d4e56faf19f6ea8168927ec68b4865f4cef89a7df768acf20",
+    "actual_diagnostics_outside_calendar": "8e3ef3cbf2a5d212969bd375f669e5cbc5722d7d851c14bf6bf2c23f758177ff",
+    "actual_cinematic_outside_page_rays": "335122585a9c3ddc8b32ad336d231b31c67f5788d05993b8e28062acd22abe02",
+    "source_camera_render_mapping": "60d08f0e68f24a998a34a1c69cc23c2f2770acad5454279ede1176350252bba5",
+    "all164_shade_light_exact_state_hashes": "b268f7a8eb3841bda357c68005f8ae13ed1ce64a55fc81b3d21359531ed4e365",
+    "actual112_source_optics": "6e7eab0cc5aa70817609b61c146ad669ae57759906688ad7d54cfcf5bdbb59c7",
+    "active_physical_outside_calendar": "8e3fc37d49607019356b92a6166beda1d00593e1ccfc6a73320b802a7f430c9f",
+    "official_visible_outside_calendar": "6dfa1081e86bee7afb63b548b7afc300a4d0572e2e9f1fb0d2c40d2c3c5504f0",
+    "official_hidden_outside_calendar": "2d3fc79fa449af5193fdb91e4862e2affc4b268b4e6fd26d402d88387b5b3ce0",
+    "actual_custody": "a166a9effd4856d60e5ce5afcfd2268207a64dd5f6c25eca5cc0da89a31db160",
+    "live_face": "bd071280f5ede75bc574f07afd6cdce18474c74ef5f6f798f91ef47ad4fc53d8",
+    "true_ground": "08a5ff07dff9244f9dbbf8f2dc4d73425c6506a34ad123397830279d57fe49ad",
+    "wrap_semantic": "b9c27e66d0fa669a04ada0465bcd01c1cf55eac198b18c89fd8b826c9c612aed"
+  },
+  "actual_prior_canonical54": {
+    "Brother": {
+      "face": "34516856c3961478a23ddfe80c2973368ae6dcdccd92a051992957ee393faf14",
+      "hair": "3d207a32842770d7aa655017745af81a19573c33b47104d9bd06ce443db8c1a8",
+      "rig": "bba0fc9cde448dcbfe8fe3e1af376a2656689bd43730b4a1c206846a56896156",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "412cde3360cd5ecf8690f141a004c0596ce6e90e87e59a41cc1a2395ad125db8",
+      "wardrobe_design": "3a371651910901cfe5d6a6b6d30068e17f56504f6122716ee237913c9784cb8c"
+    },
+    "DadTank": {
+      "face": "c87bd3753e9526759c6d949bebee669232f5559f4633d089a876ef4e1677457a",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "Grandma": {
+      "face": "abd610d2c85c3f4d0fc4639d5e5bfa2db72e4db13dbb3403eab415e8c5cf7718",
+      "hair": "e93941ef06643478893e87d5cfed89611e03d4e318a63f3bd363cf3201144b42",
+      "rig": "e0d89ff2e32a24a9a540a1b8d77dbbbcc3706457268f2b30da4dcaa853068b43",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "9d2bd4584a10084ea752d43fad1f5d943e5228918bff43942e967aa8bd7e4040",
+      "wardrobe_design": "988df3efbb6c3bc0f7d1910b01026213dc1f41c83d0653e1ef7c1e7ed56d92d4"
+    },
+    "Mom": {
+      "face": "919ab2d43df0a70ab93d997cfb0ecb67f110a154d8958ffb65bda9294f87e593",
+      "hair": "ce0aa611e5331f680a1aaaf87b6fc702e39fc8ca3c4473762d64a1711edbbb89",
+      "rig": "db6e5c7ae8699c1cf93d969511492e98b163531953e6245f0fa3dc2500f455d9",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "799ca77b88be98cde589b6c60c607649ddd4738ebc7213139aee4df3413a4895",
+      "wardrobe_design": "888f25ed4198378ab536d7bb318c74c1851d43a8206b9f8ce45322d41209ddfd"
+    },
+    "Redhead": {
+      "face": "da03dea2110a4986785760bf05c16d8cbaea45efe2f6d72420b79ef6365c0d86",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "37accf48d1c3e0de568ae0b6d2a9592603cece2c0e56b4a9ba287a308c0cba2f",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    },
+    "neighborA": {
+      "face": "ed6db18904d8eb2241724e269616c699ee8b9ca5a9c5591f6b4fe08f51f27323",
+      "hair": "6901b6dc8767ce98c386ee395e472a83ecdde63c3185b4c9123d588de987dbf1",
+      "rig": "1e01a7a85dcf14f98989713a7d223efbe8efaa5ededecc246afacbed87bda70b",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "331ecf4c4fc85af9af33962754a856d328754211745d321a81b1a5bac436bee3",
+      "wardrobe_design": "a1bb9554fded9273fab87e804fc57dbecafcda7ac7464c2869cfcd21748976d6"
+    },
+    "neighborB": {
+      "face": "a0b8c094c8b9906505be6ed5ebc4c75eea0815943b6fcabc131a933e49f27d96",
+      "hair": "867aa8fed912b15201478d2ce529f023d2398446ac9ab037bd9ac049f89d0baa",
+      "rig": "e2625e794282a7ebcfdce366fd578bc483062d9c252f5b7385de9a213d842a86",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "2a1751cb36ec6c3ef53c58db398b31533c7df856ec4a8b6cef60d98b1b6980e6",
+      "wardrobe_design": "9cd82c633cb2fae15faf04adb2f2823c447abb5fb6560d707a1359aa20c5543d"
+    },
+    "neighborC": {
+      "face": "73c91e474cc129e7b1f54f277ec190eaab8660f1629d881ae7fbcb1b5f8d87db",
+      "hair": "fdc7c6449769d525220e1d7ad3d43ae21c25452de382646fcf815378b0586dcc",
+      "rig": "66ef3edd8cffd7da2ee01e00f79830988039029bfc0758cccd23192a587dcb6c",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "3ae36b4d1605539ebf3a6cc249e63b9074061253a7bd51074cc329563f58847d",
+      "wardrobe_design": "be1c5dfd54aca0b2dfd329dae898b1aea9705ef20eef46844d104b91beab46c0"
+    },
+    "stranger": {
+      "face": "31eab618fafa5b0e6f707d3c314ddf1b5097be934f7a2f9f6b13d47e34c497fc",
+      "hair": "3750c03324e9aa61832d81cf3ffbceb191d5f23e6b63e802aac2a530d384c51c",
+      "rig": "5a5d85b2b671cb9f4a0557e9e8da7f761aaafe40ebad5a15627c6fd11f297bf6",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "76c9c133903aac4b579f886265e21626ba185cefb9bdb6f350f3f44170228c75",
+      "wardrobe_design": "1406f050e1051af04b30fe4000f6e6cc4347c92e39759a87b8b8e32f31edbf26"
+    }
+  },
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "palette_recipe_sha256": "231332a7bd5022370ace3cacc2d27755663f047338eaf81aeab07c2d908a3567",
+  "known_visual_note": "Strong warm colors, calendar cream clipped but readable: A5 and Root accepted direction, preserve exact R29 style; no incremental shade loop."
+}
