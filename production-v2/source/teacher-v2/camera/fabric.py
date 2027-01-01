@@ -133,3 +133,31 @@ for p in Path('.').glob('[0-9]*-*.png'):
   if sy and sx:tile=Image.new('RGB',(320,320),face.getpixel((15,12)))
   atlas.paste(tile,(sx,sy))
  atlas.save(p)
+
+# Vietnamese UI and test sheet, UV pre-compensated for the final mirrored shot.
+def ui_font(n):
+ return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+for incoming in (True,False):
+ display=Image.new('RGB',(512,1024),'#162334')
+ pen=ImageDraw.Draw(display)
+ pen.rounded_rectangle((8,8,504,1016),38,outline='#415169',width=5)
+ def circle(x,y,r,color):pen.ellipse((x-r,y-r,x+r,y+r),color)
+ pen.text((256,90),'Cuộc gọi đến' if incoming else 'Đang gọi',fill='white',font=ui_font(45),anchor='mm')
+ for x in (152,360):
+  circle(x,248,66,'#b6703c');circle(x,248,33,'#f2ac74')
+ pen.ellipse((101,213,411,466),'#db915b')
+ for x in (198,314):circle(x,321,12,'#352320')
+ pen.ellipse((183,336,329,436),'#ffd196')
+ pen.arc((220,344,292,405),0,180,fill='#513229',width=5)
+ pen.ellipse((231,343,281,375),'#352320')
+ pen.text((256,559),'GẤU CƯNG',font=ui_font(69),anchor='mm',fill='#fff4d9')
+ pen.text((256,672),'♥',font=ui_font(112),anchor='mm',fill='#ff4a70')
+ for x,col in ([(132,'#ef3548'),(380,'#26c791')] if incoming else [(256,'#ef3548')]):
+  circle(x,848,67,col)
+  pen.arc((x-42,825,x+42,886),190,350,fill='white',width=14)
+ display.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save('call_'+('incoming' if incoming else 'connected')+'.png')
+page=Image.new('RGB',(768,896),'#fffdf3');pen=ImageDraw.Draw(page)
+pen.text((384,75),'KIỂM TRA TOÁN',fill='#17253c',font=ui_font(54),anchor='mm')
+pen.text((66,136),'Họ tên: _____________________',fill='#455464',font=ui_font(28))
+for row in range(223,861,70):pen.line((72,row,696,row),fill='#617991',width=6)
+page.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save('original_math_worksheet_readable.png')

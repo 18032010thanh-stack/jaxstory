@@ -4,6 +4,7 @@ import math
 from mathutils import Vector
 from functools import lru_cache
 WORDS={'MATH = POWER':'TOÁN LÀ SỨC MẠNH','MATH TEST':'BÀI KIỂM TRA TOÁN','SEE ME':'GẶP THẦY','WESTVIEW HIGH SCHOOL':'TRƯỜNG THPT WESTVIEW','ON AIR':'ĐANG PHÁT','ANNOUNCEMENTS':'THÔNG BÁO','ON':'BẬT','MATH DEPT':'TỔ TOÁN','DIPLOMA':'BẰNG TỐT NGHIỆP','PRINCIPAL':'HIỆU TRƯỞNG','ALGEBRA':'ĐẠI SỐ','PHYSICS':'VẬT LÝ','SCIENCE':'KHOA HỌC','MATH':'TOÁN','POOKIE BEAR':'GẤU CƯNG','INCOMING CALL':'CUỘC GỌI ĐẾN','MR. DAVIS':'THẦY DAVIS','MR. DAVIS • MATH':'THẦY DAVIS • TOÁN','MATH QUIZ':'KIỂM TRA TOÁN','MATH CLASS':'LỚP TOÁN','TEST':'KIỂM TRA','SCHOOL':'TRƯỜNG HỌC','MATH TEACHER':'GIÁO VIÊN TOÁN'}
+WORDS.update({"NO PHONES":"CẤM ĐIỆN THOẠI","IN CLASS":"TRONG LỚP","MR. DAVIS · MATH":"THẦY DAVIS · TOÁN"})
 def translate(ob):
     text=ob.data.body
     vi=WORDS.get(text.strip().upper())
@@ -22,6 +23,12 @@ def metal(hexcode):
     return m
 
 def hardware(s):
+    from pathlib import Path
+    for img in list(b.data.images):
+        for key in ("call_connected.png","call_incoming.png","original_math_worksheet_readable.png"):
+            if img.name.startswith(key) or img.filepath.endswith(key):
+                localized=b.data.images.load(str(Path(__file__).parent/"cloth"/key),check_existing=True)
+                if localized!=img:img.user_remap(localized)
     blue='236699'; teal='247F90'; silver='D7E5ED'; gold='F2B75B'; steel='44637D'
     for ob in list(s.objects):
         if ob.type not in ('MESH','CURVE') or not ob.material_slots:continue
