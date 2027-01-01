@@ -1,0 +1,20 @@
+{
+  "context": {
+    "job": "scene-witness",
+    "repository": "18032010thanh-stack/jaxstory",
+    "run_attempt": "1",
+    "run_id": "53068654364",
+    "runner_name": "GitHub Actions 1000013157",
+    "workflow_commit": "91467037b93c37fe832b022034abf5e2a4d130df"
+  },
+  "phase": "render-go",
+  "basis": {
+    "job_sha256": "3d45e73a4df94b0b20ff15b01bcaa2979b80b3d574a78ed727cd8dc772f083d3",
+    "manifest_sha256": "5ce6f41284c8d82823497bdae95f32a6c7600f1a927d6ce29f40aff881cf7680"
+  },
+  "decision": "render_v11_witness_only",
+  "witness_ordinals": [
+    45
+  ],
+  "restore_verified": true
+}
