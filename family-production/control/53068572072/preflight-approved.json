@@ -1,0 +1,17 @@
+{
+  "context": {
+    "job": "scene-witness",
+    "repository": "18032010thanh-stack/jaxstory",
+    "run_attempt": "1",
+    "run_id": "53068572072",
+    "runner_name": "GitHub Actions 1000013156",
+    "workflow_commit": "25e5df886f23fac041c676205f2a2303e5d64b0a"
+  },
+  "phase": "preflight-approved",
+  "basis": {
+    "native_sha256": "c350f6332374f5ca45463ad106fd6c6e618434b21a104b0aeedecd3ce7ebd8c7",
+    "snapshot_sha256": "c78c4c19707c0c0043c8b5342c219ec81ce44f269124413dafdb24c50c37fae3"
+  },
+  "decision": "preflight_rejected_no_render",
+  "reason": "Actual generated metadata attempt is stale try-14, despite new R15 native/source recipe. Fail-closed before init: regenerate exact source-only attempt label try-15, preserve source clock and native geometry. No image rendered, no stage lock."
+}
