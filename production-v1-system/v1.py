@@ -579,7 +579,15 @@ def compose(roots,wav,out,audio_evidence=None,scene_reviews=None):
         if styled:
             cinematic_report=cinema.review_episode([j["style_state"]["cinematic_report"] for j in jobs])
             must(all(s.get("stage")=="V1.2" for s in specs),"only final V1.2 may compose")
-            must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
+            scoped=[j["style_state"].get("episode_contract_sha256") for j in jobs]
+            if any(scoped):
+                must(all(scoped) and len(set(scoped))==1,"different whole-episode cast/story contracts or mixed scene scope")
+                seen_identities={}
+                for j in jobs:
+                    for actor,identity in j["style_state"]["scene_actor_identities"].items():
+                        must(actor not in seen_identities or seen_identities[actor]==identity,f"active actor identity drift across scenes: {actor}")
+                        seen_identities[actor]=identity
+            else:must(len({j["style_state"]["contract_sha256"] for j in jobs})==1,"different source cast/story contracts")
             must(scene_reviews and len(scene_reviews)==len(jobs) and audio_evidence,"V1.2 needs QA scene reviews and audio evidence")
             for rp,root,j in zip(scene_reviews,roots,jobs):
                 r=read(rp)
