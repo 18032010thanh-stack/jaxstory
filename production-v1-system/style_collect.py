@@ -70,7 +70,7 @@ def art_images(m):
         return out
     return sorted(visit(m.node_tree),key=str)
 
-def geometry(mesh,role_by_slot=None):
+def geometry_uncached(mesh,role_by_slot=None):
     # Per-material protected regions: include actual linked vertices, topology, UV.
     ou={}
     uv=mesh.uv_layers.active
@@ -81,6 +81,27 @@ def geometry(mesh,role_by_slot=None):
         if uv:record.append([val(uv.data[k].uv) for k in poly.loop_indices])
         ou.setdefault(role,[]).append(record)
     return {r:sha(rows) for r,rows in ou.items()}
+
+# Exact cache: collect actual evaluated vertex/loop/UV/material buffers at EVERY call.
+# Same raw bytes imply same canonical output from unchanged geometry_uncached algorithm.
+_geometry_cache={}
+def geometry(mesh,role_by_slot=None):
+    h=hashlib.sha256()
+    def feed(data,prop,typ,count):
+        a=array.array(typ,[0])*count
+        if count:data.foreach_get(prop,a)
+        h.update(a.tobytes())
+    h.update(str((len(mesh.vertices),len(mesh.loops),len(mesh.polygons))).encode())
+    feed(mesh.vertices,'co','f',3*len(mesh.vertices))
+    feed(mesh.loops,'vertex_index','i',len(mesh.loops))
+    feed(mesh.polygons,'loop_start','i',len(mesh.polygons));feed(mesh.polygons,'loop_total','i',len(mesh.polygons));feed(mesh.polygons,'material_index','i',len(mesh.polygons))
+    uv=mesh.uv_layers.active
+    h.update(b'uv-active' if uv else b'uv-absent')
+    if uv:feed(uv.data,'uv','f',2*len(uv.data))
+    h.update(json.dumps(role_by_slot,sort_keys=True,separators=(',',':')).encode())
+    k=h.hexdigest()
+    if k not in _geometry_cache:_geometry_cache[k]=geometry_uncached(mesh,role_by_slot)
+    return _geometry_cache[k]
 
 def bone_rest(o):
     if o.type!="ARMATURE":return None
