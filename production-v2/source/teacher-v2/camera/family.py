@@ -111,7 +111,7 @@ def setup(scene):
    o.scale.x*=-1
    if o.data.align_x in ('LEFT','RIGHT'):
     o.data=o.data.copy();o.data.align_x='LEFT' if o.data.align_x=='RIGHT' else 'RIGHT'
-  if 'teacher_pallor_source_arm_map' in S and o.name.startswith(('Wearable live light','Wearable red inset')):continue
+  if o.name.startswith(('Wearable live light','Wearable red inset')):continue
   if o.name.startswith(('Mic pack rectangular','Mic pack antenna','Silver cable pull tab','Wearable live light','Wearable red inset')) and o.active_material:
    m=o.active_material.copy()
    m.diffuse_color= ((.016,.081,.106,1) if 'rectangular' in o.name else (.014,.028,.05,1) if 'antenna' in o.name else (.95,.54,.16,1) if 'Silver' in o.name else (1,.009,.003,1))
@@ -124,7 +124,7 @@ def setup(scene):
 def perform(s,n,f):
  global S
  S=s
- if n==12 and "teacher_pallor_source_arm_map" in s:
+ if n in (12,20) and "teacher_pallor_source_arm_map" in s:
   step=int(s["teacher_current_pallor_step"])
   if s.get("dye_step")!=step:
    s["dye_step"]=step
