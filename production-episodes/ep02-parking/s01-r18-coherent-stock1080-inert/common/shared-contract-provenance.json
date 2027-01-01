@@ -1,0 +1,41 @@
+{
+  "full_episode_source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "prior_current_R18_donor_artifact": 18395721588,
+  "schema": 1,
+  "scope_contract_rule": "Each independent same-source job copies these exact bytes, frozen prior actual independent donor; fresh per-run actual independent neutral all24 matches donor and current production cast. No crossworker same native shard union or stage approval.",
+  "scope_full_endpoint": 146,
+  "scopes": {
+    "driver": {
+      "range": [
+        108,
+        146
+      ],
+      "scene": "s01-driver"
+    },
+    "lot": {
+      "range": [
+        51,
+        107
+      ],
+      "scene": "s01-lot"
+    },
+    "setup": {
+      "range": [
+        0,
+        50
+      ],
+      "scene": "s01-setup"
+    }
+  },
+  "shared_files": {
+    "camera-source-intents.json": "07973798b7fcef27115091ab987338a09d3771ac2adfe99925b0970aaff91b4e",
+    "canonical-donor-evidence.json": "87be48c82e097725046a02915f05426fd23eb25f3ee832155d0da7610f96ad67",
+    "canonical-outfit-evidence.json": "a29f5add9345f0b412201e819fb9d208c428e675ea199244bdb2cfe0147c2f5a",
+    "contract.json": "875d300f478530e5ebcfbc4f86302ca73576d4bfaf8b585629a08bc7c45d73f8",
+    "donor.json": "162c386029e898122746f0aa79d00b959c22725acf23fa28972818d9b5408f8e",
+    "full-source-cinematic-strict.json": "a72240c0654df17975dd6e1063d4b3a7f53317807af4c66f73bf21810661e1e8",
+    "role-source-evidence.json": "293dfa9436edbb5dfe82cf1d1feb086765cbdf1bf9119533454d14516a3c71b3"
+  },
+  "source_clock_sha256": "6fa70c6b977491fa5920d690f41c8997ffd3eb7c2b640ca9d46df9d5f4459398",
+  "story_sha256": "1936d5074ca8ea747fb46ef14033bee9d6f6053fbb9daec09a7bb4a134ea1413"
+}

@@ -1,0 +1,89 @@
+{
+  "actual_visual_approval_is_not_full_motion": true,
+  "approved_actual_R17_five": [
+    16,
+    37,
+    64,
+    105,
+    138
+  ],
+  "approved_actual_R18_one": [
+    115
+  ],
+  "frozen_common_contract_sha256": "875d300f478530e5ebcfbc4f86302ca73576d4bfaf8b585629a08bc7c45d73f8",
+  "frozen_prior_actual_donor_sha256": "162c386029e898122746f0aa79d00b959c22725acf23fa28972818d9b5408f8e",
+  "historical_actual_R18_native_digest": "27c9d2470e4f2f6d2719f839e7bec501c05378b047332523834bad55c2dd0949",
+  "historical_actual_R18_numeric_archive_sha256": "e7be216db77ed822a28f5fd97eba38838008e448b5857581aca8bf40fc1f5188",
+  "historical_actual_R18_provider_job": 164507019946,
+  "historical_actual_R18_provider_run": 53124507500,
+  "historical_actual_R18_snapshot_digest": "de1a89218742b9f46c298c61550a8867270fcedff311147d9bd647a7446b4c62",
+  "historical_all24_actor_identities": {
+    "BabySister": {
+      "face": "2d6cbc27e182cff281d065e47a271e7d1d5bacdc96c1a9bc4d8a97c41663d775",
+      "hair": "2f2522b74ec6c21600fa34efcb0f9825288eff6b93eeab5060901e00834794cd",
+      "rig": "4efc9b112ad7a3bf61fe78c5a4a0c58cf3d03a44e079a6513a621061fb045699",
+      "skin": "77b2d42a287979ade2cb8dd8f2cf717ddb5035e80e6c9031956981b86ea5171b",
+      "wardrobe_appearance": "ce0e93c285d73cabcfd6fd87458cfd02073ef8e584698723dbbf3ac1ba745713",
+      "wardrobe_design": "90ba929ab95d19cdde435062fdf1fd8cfad4b849781b061dc225e43792927a18"
+    },
+    "DadTank": {
+      "face": "8b8c3c0492e0f5cd7976caa2854b0808303ce7afc73e31ba39794aa2cd707939",
+      "hair": "4d8e6ae3bab5eb398fc5f5e9999d1cfc34b016529af370a1da8879b972f4283d",
+      "rig": "6a4a5848f4458676280131026b71a6e4be05ab24e4569286a1dbf79787844cc1",
+      "skin": "a6c4ed22704a6634ca5fa62b41db0db1014ef09ab14c2c06f789a341f7eb6c29",
+      "wardrobe_appearance": "5cf65018aa874fa23478741536174ec399a444f0f1930f6fe41cecbbd15f371e",
+      "wardrobe_design": "add8a7b7fadf67d915d9b48dd4017aaf7ddee3f1d6adb55232e892c3e46fda11"
+    },
+    "KarenDriver": {
+      "face": "db88798a3f833168aac999b8ad860d7816f02f3dc939b6e6a7fe0713f1f60f12",
+      "hair": "f3169373b9558afd82ef32a183be93f2289ef0c6111fdd398a4997b0cabb60b0",
+      "rig": "4d963c0aab2200bf5076240e810f02d5f5f04c4827c511ea4c949e9257506f91",
+      "skin": "60aa8de8653a21cc498fc57016913bb97b22d659d75826ecb5802e00e2c80e13",
+      "wardrobe_appearance": "13d5d3de2302d31fa4d4035343128b8c26046478e6e16d3659ed59a44951c669",
+      "wardrobe_design": "c7adb5a78ac8c830d138d659c9070bc3f1e55c20d30147d07eb2f2eedb185556"
+    },
+    "Redhead": {
+      "face": "85eeb2d81690bcc88cf6e6c679f28724535be95039b0929e3f3c1202988d528c",
+      "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+      "rig": "d96928433cd09a352fedbceadffe657e402c2e1cdfed90e0869a436dfe0daae0",
+      "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+      "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+    }
+  },
+  "historical_full_frame_range": [
+    0,
+    146
+  ],
+  "historical_native_row_fingerprints": {
+    "actor_identities": "f7a24194555b7941a1691478ece416b48abfc589b6d7ff2dd157e62f6a81b3bf",
+    "camera_render_mapping": "60d08f0e68f24a998a34a1c69cc23c2f2770acad5454279ede1176350252bba5",
+    "cameras": "28f35816011bff9f771a7217fc9085510079b42f6b7a9f2758eec4e773623755",
+    "cinematic": "ac4922e70f0f8b8bdad7beb6e94dc5dcaa4b3845eb080ae01dc0f4685f90a2ca",
+    "diagnostics": "8a496bd1b4e633a443709111dc72a0c23dcaaee73c2eb70ad746db3bd53ded94",
+    "frames": "fde468f6299e891ee0ab1106b4de56eb0b373ab12b4230e85e972273caa37203",
+    "prop_anchors": "af70a8be0df49707f726d63192075e3234d6e816960c006909b88349f8dcf2d9",
+    "roles": "9edbe4fceafdb78945d5fb26ebb208182baf5e76a34714ee125f47c1dd7f9d5f"
+  },
+  "no_old_pixels_restored": true,
+  "r18_recipe_sha256": "192a02a8a0119833be86e489ce93641466fe5a537853174e6f68ba3b5a80bd0d",
+  "require_actual_1080_resolution_after": [
+    1080,
+    1920
+  ],
+  "resolution_before": [
+    432,
+    768
+  ],
+  "schema": 1,
+  "source_clock_sha256": "6fa70c6b977491fa5920d690f41c8997ffd3eb7c2b640ca9d46df9d5f4459398",
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "strict_source_cut_ordinals": [
+    0,
+    25,
+    51,
+    70,
+    108,
+    124
+  ]
+}
