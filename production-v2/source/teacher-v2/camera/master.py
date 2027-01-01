@@ -135,7 +135,7 @@ for i in range(1180):
   if i in sheet:
    checks[i]['decoded']=score(frame)
    sheet[i].append(cv.resize(frame,(207,368),interpolation=cv.INTER_AREA))
-  if i in (0,19,60,125,171,195,305,544,804,810,811,815,1127):cv.imwrite(str(out/(f'Khung-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
+  if i in (0,19,60,125,171,195,256,305,544,804,810,811,815,1077,1107,1127):cv.imwrite(str(out/(f'Khung-{i:04}.jpg')),cv.resize(frame,(405,720),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,94])
   if i in cuts:contact.append(cv.resize(frame,(144,256),interpolation=cv.INTER_AREA))
 assert not reader.grab() and min(contrast)>2
 reader.release()

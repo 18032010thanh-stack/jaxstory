@@ -11,6 +11,7 @@ def caption_track():
     assert len(cues)==len(locks)==38
     track=[('',0)]*1180
     end=0
+    assert any("Thầy Duy" in c["caption"] for c in cues) and all("davis" not in c["caption"].casefold() for c in cues)
     for c,lock in zip(cues,locks):
         a,b=c['start'],c['end']
         assert [str(a),c['role'],c['caption']]==lock

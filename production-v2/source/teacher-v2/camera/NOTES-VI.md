@@ -1,4 +1,4 @@
-# Thầy quên tắt mic · Bản thử tiếng Việt
+# Thầy Duy quên tắt mic · Bản thử tiếng Việt
 
 [Phim 1080p](TEACHER-39-VI.mp4) · [Phụ đề](TEACHER-39-VI.srt) · [Bản câm](TEACHER-39-VI-Mute.mp4) · [So sánh giây 2](02s-100pct.png) · [Bảng hình](Kiem-tra-VI.jpg) · [Số đo](qa-vi.json)
 
