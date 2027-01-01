@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "owner_style_revision_commit": "cf5ac1c485ed5d98295b61f7bd7e11994fe6680d",
+  "actual_r19_prior_source_style_hold": {
+    "run": 53131769675,
+    "job": 164529681792,
+    "native_sha256": "dbd1f9074b935e88c61a7c975a895ba74f6af2ec0a401d38dfe82f6b6f92e6ef",
+    "actual_source_witness_ordinals": [
+      16,
+      37,
+      105,
+      115
+    ],
+    "actual_job_sha256": "57322c156f8096d4d6732b8c8454f9f63a414bea1c43f3df922bed4994ada717",
+    "n16_sky_source": [
+      41,
+      160,
+      212
+    ],
+    "n16_sky_r19": [
+      121,
+      185,
+      209
+    ],
+    "n37_asphalt_source_y_std_mad": [
+      116,
+      18.66,
+      10.28
+    ],
+    "n37_asphalt_r19": [
+      109,
+      4.62,
+      2.72
+    ],
+    "n115_child_current_cheek_y": 144.5,
+    "source_purpose": "Owner latest source-specific actual shape/material/light. Maintain actual fixed role/rig/gait/contact anchor and readable child driver."
+  },
+  "fixed_prop_anchor_names": [
+    "BABY SIS | driver license hand anchor",
+    "TOY | genuine press anchor",
+    "CARTS | release rail anchor",
+    "MARKET | clock anchor",
+    "PARK | original stall center",
+    "Amber blinker contact anchor",
+    "TOY | bubble coupe root",
+    "TOY | front contact point",
+    "Blue sedan",
+    "Karen pickup",
+    "Toy rolling wheel anchor",
+    "Toy rolling wheel anchor.001",
+    "Toy rolling wheel anchor.002",
+    "Toy rolling wheel anchor.003"
+  ],
+  "world": {
+    "sky_horizon_srgb": "38A2D4",
+    "sky_zenith_srgb": "2598D2",
+    "soft_cloud_srgb": "C5DDE4",
+    "cloud_threshold": [
+      0.49,
+      0.59,
+      0.71
+    ],
+    "cloud_mix": [
+      0,
+      0.36,
+      0.76
+    ],
+    "ambient_strength": 0.76,
+    "key": {
+      "energy": 1.83,
+      "angle_degrees": 5.5
+    },
+    "bounce": {
+      "energy": 0.27,
+      "angle_degrees": 22
+    }
+  },
+  "vehicles": {
+    "source_creator": "RGS_Dev",
+    "creator_primary_license": "https://rgsdev.itch.io/free-low-poly-vehicles-pack",
+    "license": "CC0 1.0",
+    "pin": "027ac510f21e43fdf4ed3f8f8dd655de606e4fab",
+    "variants": [
+      "Sedan",
+      "Hatchback",
+      "SUV",
+      "Sports",
+      "Muscle"
+    ],
+    "target_vehicle_dimensions": {
+      "Sedan": [
+        2.6,
+        5.3,
+        1.99
+      ],
+      "Hatchback": [
+        2.54,
+        4.88,
+        1.98
+      ],
+      "SUV": [
+        2.62,
+        5.1,
+        2.12
+      ],
+      "Sports": [
+        2.48,
+        5.25,
+        1.7
+      ],
+      "Muscle": [
+        2.6,
+        5.4,
+        1.84
+      ]
+    },
+    "paint_palette": [
+      "A42F3D",
+      "287D93",
+      "DCE1DF",
+      "6357B1",
+      "D49639",
+      "268C79",
+      "8D9AA4"
+    ],
+    "normalize_limit": "Keep old max 2.62x5.43x2.12m and exact source bay roots, wheel floor and Blue source root trajectory."
+  },
+  "toy_source_asset_search": [
+    {
+      "url": "https://sketchfab.com/3d-models/cozy-coupe-6b083f4a6ca34d6a865371788a8774ff",
+      "result": "Source-shape candidate, no verified freely available authorized downloadable file and exact license; not used."
+    },
+    {
+      "url": "https://polymolly.dev/model/kids-toys",
+      "result": "Only pedal car, scooter, trike, wagon etc no rounded roof/cockpit shape."
+    },
+    {
+      "url": "https://mint.gg/free-3d-models/kids-ride-on-car",
+      "result": "Actual electric car no source open rounded canopy/driver fit."
+    },
+    {
+      "url": "https://www.blendkit.com/asset-gallery-detail/8652969f-c898-43ad-86ed-b06138b858e9/",
+      "result": "Actual 300,000-polygon photogrammetry blue-white police car, wrong canopy/cockpit and style; rejected."
+    },
+    {
+      "url": "https://grab3d.com/models/toys/toy-car/",
+      "result": "Small toy roadster open-top no sit-in canopy."
+    }
+  ],
+  "witness_ordinals": [
+    16,
+    37,
+    105,
+    115
+  ],
+  "no_raster_or_stage_approval": true
+}

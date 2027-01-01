@@ -1,0 +1,2598 @@
+{
+  "schema": 1,
+  "actual_current_R20_native_sha256": "044f646562d89e277d352d3cdb4e77480944dfb497c2e4be585921dd4c34f806",
+  "all_protected_pose_camera_source_prop_and_local_fill_unchanged": true,
+  "actual_fresh_1080_scene_readback": true,
+  "all16_actual_native_E_source_front_face_and_steering_evidence": [
+    {
+      "frame": 109,
+      "source_native_ordinal": 216,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 109,
+        "score": 192.51113479451848,
+        "actual_face_front_grid_visible": 15,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.311633207866173,
+          34.08397341501674
+        ],
+        "face_orientation_cos": 0.8031286112964153,
+        "full_car_uv": [
+          0.06884000640866811,
+          0.9607436137773644,
+          0.04698025394337546,
+          0.6735975856761317
+        ],
+        "palm_true_hits": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 2,
+          "Toy front steering wheel circle.001": 2,
+          "Toy front steering wheel circle.002": 2,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 5,
+          "Toy front steering wheel circle.005": 2,
+          "Toy front steering wheel circle.006": 5,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 1,
+          "Toy actual rubber wheel.003": 2
+        },
+        "face_uv": [
+          0.4313954859649341,
+          0.5295678829446124
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9426331967115402,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9426331967115402,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9426331967115402,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9226405322551727,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9226405322551727,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9226405322551727,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9226405322551727,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7999622877687216,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7999622877687216,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7999622877687216,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7999622877687216,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8500090353190899,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5807482041418552,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5807482041418552,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5807482041418552,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8745505753904581,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7010904718190432,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7999622877687216,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 110,
+      "source_native_ordinal": 218,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 110,
+        "score": 201.75098854570547,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.293853246247664,
+          46.19905703598957
+        ],
+        "face_orientation_cos": 0.8024197891354561,
+        "full_car_uv": [
+          0.06955728324808819,
+          0.9600905924681813,
+          0.04867441919044091,
+          0.6734269642802707
+        ],
+        "palm_true_hits": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 2,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 5,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 2,
+          "Toy front steering wheel circle.007": 4,
+          "Toy front steering wheel circle.008": 2
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 2,
+          "Toy actual rubber wheel.001": 2,
+          "Toy actual rubber wheel.003": 1
+        },
+        "face_uv": [
+          0.431579897227123,
+          0.5295265164827951
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9424946773797274,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9424946773797274,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9424946773797274,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9222969375550747,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9222969375550747,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9222969375550747,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9222969375550747,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4810911826789379,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7992455773055553,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7992455773055553,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7992455773055553,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7992455773055553,
+          "blocker": null
+        },
+        {
+          "lambert": 0.849563654512167,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5797448568046093,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5797448568046093,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5797448568046093,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8740120828151703,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7002172283828259,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7992455773055553,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 111,
+      "source_native_ordinal": 220,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 111,
+        "score": 202.70999804414296,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.276290875729128,
+          46.16163468257159
+        ],
+        "face_orientation_cos": 0.8017366621643305,
+        "full_car_uv": [
+          0.07061916785228445,
+          0.9594356289428533,
+          0.053092820703043664,
+          0.6732562763461793
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 2,
+          "Toy front steering wheel circle.001": 2,
+          "Toy front steering wheel circle.002": 2,
+          "Toy front steering wheel circle.003": 5,
+          "Toy front steering wheel circle.004": 2,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 4,
+          "Toy front steering wheel circle.009": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 2,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.43176078083283653,
+          0.5294857040725752
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9423612616956234,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9423612616956234,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9423612616956234,
+          "blocker": null
+        },
+        {
+          "lambert": 0.921965915709734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.921965915709734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.921965915709734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.921965915709734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4803728014230728,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7985548917204142,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7985548917204142,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7985548917204142,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7985548917204142,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8491319753229618,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5787778161466122,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5787778161466122,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5787778161466122,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.873493199236691,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6993756089359522,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7985548917204142,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 112,
+      "source_native_ordinal": 222,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 112,
+        "score": 202.01160442753516,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.25913351701106,
+          46.124388023985475
+        ],
+        "face_orientation_cos": 0.8010805584490299,
+        "full_car_uv": [
+          0.07199964316672203,
+          0.9587795958515759,
+          0.06025108098856208,
+          0.67308559060179
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 3,
+          "Toy front steering wheel circle.008": 3,
+          "Toy front steering wheel circle.009": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 4,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.4319389452681365,
+          0.5294453697563964
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9422333016991615,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9422333016991615,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9422333016991615,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9216481391340494,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9216481391340494,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9216481391340494,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9216481391340494,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47968535870313644,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7978915441781282,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7978915441781282,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7978915441781282,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7978915441781282,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8487150780856609,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5778490714728832,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5778490714728832,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5778490714728832,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8729948736727238,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6985673103481531,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7978915441781282,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 113,
+      "source_native_ordinal": 224,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 113,
+        "score": 202.95679615831503,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.242370058977997,
+          46.08745425155611
+        ],
+        "face_orientation_cos": 0.8004522565752268,
+        "full_car_uv": [
+          0.07366768848940497,
+          0.9581222877172799,
+          0.07006738652323374,
+          0.6729151719915514
+        ],
+        "palm_true_hits": {
+          "Plate.001": 11,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 4,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 2
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 4,
+          "Toy actual rubber wheel.001": 1
+        },
+        "face_uv": [
+          0.43211336696278924,
+          0.529405762070556
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.942111061885953,
+          "blocker": null
+        },
+        {
+          "lambert": 0.942111061885953,
+          "blocker": null
+        },
+        {
+          "lambert": 0.942111061885953,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9213440660387278,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9213440660387278,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9213440660387278,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9213440660387278,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47902995720505714,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7972565423697233,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7972565423697233,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7972565423697233,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7972565423697233,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8483132719993591,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5769597757607698,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5769597757607698,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5769597757607698,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.872518059797585,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6977936159819365,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7972565423697233,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 114,
+      "source_native_ordinal": 226,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 114,
+        "score": 201.69617512988927,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.2258513021314,
+          46.05084379548279
+        ],
+        "face_orientation_cos": 0.7998524121940136,
+        "full_car_uv": [
+          0.07559110564507482,
+          0.9574639700499497,
+          0.08235488351252268,
+          0.6727447266135866
+        ],
+        "palm_true_hits": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 5,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.4322845739270559,
+          0.5293667554279609
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9419948253780603,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9419948253780603,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9419948253780603,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9210541695356369,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9210541695356369,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9210541695356369,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9210541695356369,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47840696945786476,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7966504879295826,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7966504879295826,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7966504879295826,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7966504879295826,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8479272723197937,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5761107187718153,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5761107187718153,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5761107187718153,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8720630425959826,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6970549914985895,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7966504879295826,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 115,
+      "source_native_ordinal": 228,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 115,
+        "score": 201.04687633492185,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.209648483212643,
+          46.0144861010494
+        ],
+        "face_orientation_cos": 0.7992826495319605,
+        "full_car_uv": [
+          0.0754631712705221,
+          0.9568040250727203,
+          0.07638338493967484,
+          0.6725741899818853
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 6
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 3,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 2,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 4,
+          "Toy front steering wheel circle.007": 3,
+          "Toy front steering wheel circle.008": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 5,
+          "Toy actual rubber wheel.001": 2,
+          "Toy actual rubber wheel.003": 1
+        },
+        "face_uv": [
+          0.43245182829245643,
+          0.5293282739782463
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9418850559741259,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9418850559741259,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9418850559741259,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9207791015505791,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9207791015505791,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9207791015505791,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9207791015505791,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47781770303845406,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7960746604949236,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7960746604949236,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7960746604949236,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7960746604949236,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8475577533245087,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5753033645451069,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5753033645451069,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5753033645451069,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8716309275478125,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6963527239859104,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7960746604949236,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 116,
+      "source_native_ordinal": 230,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 116,
+        "score": 201.52334223843644,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.193911376921267,
+          45.97851268262269
+        ],
+        "face_orientation_cos": 0.7987429983913898,
+        "full_car_uv": [
+          0.0745260311177946,
+          0.9561433920991083,
+          0.06755284683494756,
+          0.6724039029345517
+        ],
+        "palm_true_hits": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 6
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 3,
+          "Toy front steering wheel circle.001": 4,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 4,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.4326159049594953,
+          0.5292905221870332
+        ],
+        "face_grid_raw": [
+          [
+            false,
+            [
+              0.38033128403433336,
+              0.4915676850243731
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.38069360583600037,
+              0.5015663828584007
+            ],
+            "BabySister hair",
+            0.8928551545832306
+          ],
+          [
+            false,
+            [
+              0.3810569867006842,
+              0.5116005199401654
+            ],
+            "BabySister hair",
+            0.9188810950145125
+          ],
+          [
+            false,
+            [
+              0.38142405308798055,
+              0.5217408095901074
+            ],
+            "BabySister hair",
+            0.9734817845746875
+          ],
+          [
+            false,
+            [
+              0.38179527901697463,
+              0.5319889756159587
+            ],
+            "BabySister hair",
+            0.5466479510068893
+          ],
+          [
+            false,
+            [
+              0.38217019865792956,
+              0.5423467436969962
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.38255221574247184,
+              0.5528895227521072
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.3995433280873306,
+              0.49369414034413484
+            ],
+            "Toy front steering wheel circle.006",
+            -0.22480233864081356
+          ],
+          [
+            false,
+            [
+              0.400002550452408,
+              0.5036148042144427
+            ],
+            null,
+            -1
+          ],
+          [
+            true,
+            [
+              0.4004633553576353,
+              0.5135696643542152
+            ],
+            "BabySister | Head",
+            0.8660267954692245
+          ],
+          [
+            true,
+            [
+              0.4009292095668991,
+              0.5236289201640045
+            ],
+            "BabySister | Head",
+            0.8660267954692245
+          ],
+          [
+            true,
+            [
+              0.40139977569098206,
+              0.533794211128628
+            ],
+            "BabySister | Head",
+            0.8660267954692245
+          ],
+          [
+            false,
+            [
+              0.40187525080111053,
+              0.5440672081663748
+            ],
+            "BabySister hair",
+            0.9828085824847221
+          ],
+          [
+            false,
+            [
+              0.4023591241769415,
+              0.5545226456378787
+            ],
+            "BabySister hair",
+            0.8617241913452744
+          ],
+          [
+            false,
+            [
+              0.41830546852322775,
+              0.49577082555828467
+            ],
+            "Toy front steering wheel circle.006",
+            0.8557894304394722
+          ],
+          [
+            false,
+            [
+              0.41885776604952185,
+              0.5056150750584338
+            ],
+            "Toy front steering wheel circle.005",
+            0.4207221046090126
+          ],
+          [
+            true,
+            [
+              0.41941196342794995,
+              0.5154923333751915
+            ],
+            "BabySister | Head",
+            0.9396622618660331
+          ],
+          [
+            true,
+            [
+              0.4199718515950273,
+              0.5254722754371377
+            ],
+            "BabySister | Head",
+            0.9396622618660331
+          ],
+          [
+            true,
+            [
+              0.4205376976600005,
+              0.5355564819834833
+            ],
+            "BabySister | Head",
+            0.9396622618660331
+          ],
+          [
+            true,
+            [
+              0.42110945606644207,
+              0.5457465770978978
+            ],
+            "BabySister | Head",
+            0.9396622618660331
+          ],
+          [
+            false,
+            [
+              0.4216914561574747,
+              0.5561166426880703
+            ],
+            "BabySister hair",
+            0.991501335054636
+          ],
+          [
+            true,
+            [
+              0.43685230001807496,
+              0.49782371028023553
+            ],
+            "BabySister | Head",
+            0.8324442207813263
+          ],
+          [
+            false,
+            [
+              0.4374948498556115,
+              0.507592316914673
+            ],
+            "Toy front steering wheel circle.005",
+            0.8675350695848465
+          ],
+          [
+            true,
+            [
+              0.43814008189664216,
+              0.5173926857998343
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.4387914363766676,
+              0.527294020822029
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.4394496151207368,
+              0.5372979319467548
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.44011466910858865,
+              0.5474059716350206
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.4407912537032804,
+              0.5576915653357338
+            ],
+            "BabySister | Head",
+            0.8324442245066166
+          ],
+          [
+            false,
+            [
+              0.45507875157888106,
+              0.49984117724623583
+            ],
+            "BabySister | Right Arm",
+            0.5626171603798866
+          ],
+          [
+            false,
+            [
+              0.45580849817713975,
+              0.509535126064021
+            ],
+            "Toy front steering wheel circle.004",
+            0.8880684673786163
+          ],
+          [
+            false,
+            [
+              0.4565407285931602,
+              0.5192598445662819
+            ],
+            "Plate.001",
+            0.006680600345134735
+          ],
+          [
+            true,
+            [
+              0.4572803099758365,
+              0.5290838513485427
+            ],
+            "BabySister | Head",
+            0.9396622637286782
+          ],
+          [
+            true,
+            [
+              0.45802753023831994,
+              0.5390087615872665
+            ],
+            "BabySister | Head",
+            0.9396622637286782
+          ],
+          [
+            true,
+            [
+              0.45878259465606414,
+              0.5490359661137602
+            ],
+            "BabySister | Head",
+            0.9396622637286782
+          ],
+          [
+            false,
+            [
+              0.4595509999477769,
+              0.5592384170787447
+            ],
+            "BabySister hair",
+            0.9938812721520662
+          ],
+          [
+            false,
+            [
+              0.4728862243113088,
+              0.5018122216975451
+            ],
+            "BabySister | Right Arm",
+            0.5626171603798866
+          ],
+          [
+            false,
+            [
+              0.4736999294571601,
+              0.5114331564096244
+            ],
+            "Toy front steering wheel circle.004",
+            0.9624458188191056
+          ],
+          [
+            false,
+            [
+              0.4745158393290124,
+              0.5210837484618822
+            ],
+            "Plate.001",
+            0.4005325734615326
+          ],
+          [
+            false,
+            [
+              0.4753401604861295,
+              0.5308320777051371
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.4761727309177574,
+              0.5406796079573989
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.4770138342894207,
+              0.5506277499774214
+            ],
+            "BabySister hair",
+            0.9828067980706692
+          ],
+          [
+            false,
+            [
+              0.4778695488699664,
+              0.5607488546501194
+            ],
+            "BabySister hair",
+            0.7941270265728235
+          ],
+          [
+            false,
+            [
+              0.4904978318657067,
+              0.5037616269632187
+            ],
+            "BabySister | Right Arm",
+            0.5626171603798866
+          ],
+          [
+            false,
+            [
+              0.4913924454634228,
+              0.5133100736111496
+            ],
+            "Toy front steering wheel circle.003",
+            0.914263317361474
+          ],
+          [
+            false,
+            [
+              0.492289698837109,
+              0.5228872607270564
+            ],
+            "BabySister | Right Arm",
+            0.5626171603798866
+          ],
+          [
+            false,
+            [
+              0.49319601285672515,
+              0.5325605758460915
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.49411142954990334,
+              0.5423314518413792
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.495036451462575,
+              0.5522013279205609
+            ],
+            null,
+            -1
+          ],
+          [
+            false,
+            [
+              0.49597710883538576,
+              0.5622419033383876
+            ],
+            null,
+            -1
+          ]
+        ],
+        "landmark_raw": [
+          [
+            true,
+            [
+              0.4245389273022155,
+              0.5322019875586718
+            ],
+            "BabySister | Head",
+            0.9848220031708479
+          ],
+          [
+            true,
+            [
+              0.4536694105409621,
+              0.5349355226584932
+            ],
+            "BabySister | Head",
+            0.9848220208659768
+          ],
+          [
+            true,
+            [
+              0.43815331313340644,
+              0.5175993587091148
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.4394820862919872,
+              0.5377903211128392
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ],
+          [
+            true,
+            [
+              0.4385626690276172,
+              0.5238204774959692
+            ],
+            "BabySister | Head",
+            0.9999999832361937
+          ]
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.94178188405931,
+          "blocker": null
+        },
+        {
+          "lambert": 0.94178188405931,
+          "blocker": null
+        },
+        {
+          "lambert": 0.94178188405931,
+          "blocker": null
+        },
+        {
+          "lambert": 0.920519270002842,
+          "blocker": null
+        },
+        {
+          "lambert": 0.920519270002842,
+          "blocker": null
+        },
+        {
+          "lambert": 0.920519270002842,
+          "blocker": null
+        },
+        {
+          "lambert": 0.920519270002842,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4772625006735325,
+          "blocker": null
+        },
+        {
+          "lambert": 0.795529343187809,
+          "blocker": null
+        },
+        {
+          "lambert": 0.795529343187809,
+          "blocker": null
+        },
+        {
+          "lambert": 0.795529343187809,
+          "blocker": null
+        },
+        {
+          "lambert": 0.795529343187809,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8472051359713078,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5745384879410267,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5745384879410267,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5745384879410267,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8712219847366214,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6956876013427973,
+          "blocker": null
+        },
+        {
+          "lambert": 0.795529343187809,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 117,
+      "source_native_ordinal": 232,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 117,
+        "score": 201.44064247997107,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.178414767533965,
+          45.942778988006495
+        ],
+        "face_orientation_cos": 0.7982343137264252,
+        "full_car_uv": [
+          0.07395892907992363,
+          0.9554812462320025,
+          0.060502621685490476,
+          0.6722334829758242
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 3,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.43277672526607786,
+          0.529253328565039
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9416857156902552,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9416857156902552,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9416857156902552,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9202752616256475,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9202752616256475,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9202752616256475,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9202752616256475,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47674281895160675,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7950158957391977,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7950158957391977,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7950158957391977,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7950158957391977,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8468699119985104,
+          "blocker": null
+        },
+        {
+          "lambert": 0.573817528784275,
+          "blocker": null
+        },
+        {
+          "lambert": 0.573817528784275,
+          "blocker": null
+        },
+        {
+          "lambert": 0.573817528784275,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8708372404798865,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6950609739869833,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7950158957391977,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 118,
+      "source_native_ordinal": 234,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 118,
+        "score": 201.8996554634581,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.163488046380504,
+          45.90738854015562
+        ],
+        "face_orientation_cos": 0.7977582532912493,
+        "full_car_uv": [
+          0.07376475622782747,
+          0.9548182106212375,
+          0.05549604977732692,
+          0.6720632868903798
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 2,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.43293346772989866,
+          0.5292168701411869
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9415969457477331,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9415969457477331,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9415969457477331,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9200477804988623,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9200477804988623,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9200477804988623,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9200477804988623,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4762595295906067,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7945354245603085,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7945354245603085,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7945354245603085,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7945354245603085,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8465533442795277,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5731421448290348,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5731421448290348,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5731421448290348,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8704777993261814,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6944741252809763,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7945354245603085,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 119,
+      "source_native_ordinal": 236,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 119,
+        "score": 201.25003867607882,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.148899410136888,
+          45.87239839188793
+        ],
+        "face_orientation_cos": 0.7973150964826345,
+        "full_car_uv": [
+          0.07393695417087326,
+          0.9541540064516687,
+          0.052774100437895044,
+          0.6718931171923952
+        ],
+        "palm_true_hits": {
+          "Plate.001": 10,
+          "BabySister | Right Arm": 6
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 3,
+          "Toy front steering wheel circle.006": 4,
+          "Toy front steering wheel circle.007": 3,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 2
+        },
+        "face_uv": [
+          0.43308624765258597,
+          0.529181117639682
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9415156953036785,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9415156953036785,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9415156953036785,
+          "blocker": null
+        },
+        {
+          "lambert": 0.919836837798357,
+          "blocker": null
+        },
+        {
+          "lambert": 0.919836837798357,
+          "blocker": null
+        },
+        {
+          "lambert": 0.919836837798357,
+          "blocker": null
+        },
+        {
+          "lambert": 0.919836837798357,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4758128933608532,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7940880469977856,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7940880469977856,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7940880469977856,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7940880469977856,
+          "blocker": null
+        },
+        {
+          "lambert": 0.846255075186491,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5725122839212418,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5725122839212418,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5725122839212418,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8701434573158622,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6939273532480001,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7940880469977856,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 120,
+      "source_native_ordinal": 238,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 120,
+        "score": 201.1418797900667,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.13453969100044,
+          45.837738202702624
+        ],
+        "face_orientation_cos": 0.7969057820737362,
+        "full_car_uv": [
+          0.07446219438396728,
+          0.953488618264982,
+          0.05254040993404807,
+          0.6717229665781662
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 4,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3,
+          "Toy front steering wheel circle.009": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 5,
+          "Toy actual rubber wheel.001": 2,
+          "Toy actual rubber wheel.003": 1
+        },
+        "face_uv": [
+          0.43323547334408674,
+          0.5291459486864544
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9414422400295734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9414422400295734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9414422400295734,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9196432624012232,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9196432624012232,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9196432624012232,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9196432624012232,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4754045791924,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7936753388494253,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7936753388494253,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7936753388494253,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7936753388494253,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8459762819111347,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5719301402568817,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5719301402568817,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5719301402568817,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8698355546221137,
+          "blocker": null
+        },
+        {
+          "lambert": 0.693422220647335,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7936753388494253,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 121,
+      "source_native_ordinal": 240,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 121,
+        "score": 201.57687152748105,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.120843075485546,
+          45.80343708098424
+        ],
+        "face_orientation_cos": 0.7965311165899038,
+        "full_car_uv": [
+          0.07532103891148667,
+          0.9528220671179884,
+          0.05494344992006789,
+          0.6715528556204737
+        ],
+        "palm_true_hits": {
+          "Plate.001": 9,
+          "BabySister | Right Arm": 8
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 3,
+          "Toy front steering wheel circle.001": 1,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 5,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 4,
+          "Toy actual rubber wheel.001": 1
+        },
+        "face_uv": [
+          0.4333806789625384,
+          0.5291115906632282
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9413769170641899,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9413769170641899,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9413769170641899,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9194675534963608,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9194675534963608,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9194675534963608,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9194675534963608,
+          "blocker": null
+        },
+        {
+          "lambert": 0.4750346913933754,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7932976875454187,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7932976875454187,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7932976875454187,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7932976875454187,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8457174897193909,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5713962409645319,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5713962409645319,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5713962409645319,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.86955451592803,
+          "blocker": null
+        },
+        {
+          "lambert": 0.692959513515234,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7932976875454187,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 122,
+      "source_native_ordinal": 242,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 122,
+        "score": 200.35412760296242,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.107172531274607,
+          45.76946674035848
+        ],
+        "face_orientation_cos": 0.7961924206465483,
+        "full_car_uv": [
+          0.0764892882021766,
+          0.9521541728125924,
+          0.06006119262537568,
+          0.6713828857497663
+        ],
+        "palm_true_hits": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 2,
+          "Toy front steering wheel circle.001": 2,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 4,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 3,
+          "Toy front steering wheel circle.006": 4,
+          "Toy front steering wheel circle.007": 3,
+          "Toy front steering wheel circle.008": 2
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 1
+        },
+        "face_uv": [
+          0.4335214230824708,
+          0.5290779984258311
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9413199219852686,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9413199219852686,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9413199219852686,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9193100240081549,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9193100240081549,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9193100240081549,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9193100240081549,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47470441833138466,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7929561380296946,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7929561380296946,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7929561380296946,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7929561380296946,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8454790487885475,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5709118042141199,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5709118042141199,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5709118042141199,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8693011021241546,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6925401631742716,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7929561380296946,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 123,
+      "source_native_ordinal": 244,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 123,
+        "score": 200.22619808739105,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.09420828953705,
+          45.7358935187019
+        ],
+        "face_orientation_cos": 0.7958899680525064,
+        "full_car_uv": [
+          0.07794046210341049,
+          0.9514853249724724,
+          0.06788346471009588,
+          0.6712128630568809
+        ],
+        "palm_true_hits": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 3,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 3,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 4,
+          "Toy front steering wheel circle.009": 1
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 4,
+          "Toy actual rubber wheel.001": 1
+        },
+        "face_uv": [
+          0.43365848986565725,
+          0.5290450412621164
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9412718173116446,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9412718173116446,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9412718173116446,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9191713482141495,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9191713482141495,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9191713482141495,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9191713482141495,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47441480308771133,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7926517184823751,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7926517184823751,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7926517184823751,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7926517184823751,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8452619165182114,
+          "blocker": null
+        },
+        {
+          "lambert": 0.570478355512023,
+          "blocker": null
+        },
+        {
+          "lambert": 0.570478355512023,
+          "blocker": null
+        },
+        {
+          "lambert": 0.570478355512023,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.8690761011093855,
+          "blocker": null
+        },
+        {
+          "lambert": 0.6921655535697937,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7926517184823751,
+          "blocker": null
+        }
+      ]
+    },
+    {
+      "frame": 124,
+      "source_native_ordinal": 246,
+      "actual_camera_pose_front_angle_and_direct_surface": {
+        "reason": "metrics",
+        "frame": 124,
+        "score": 200.09276756010343,
+        "actual_face_front_grid_visible": 16,
+        "actual_face_landmarks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "head_front_visible_bbox_px": [
+          25.0814554721031,
+          45.70272594618869
+        ],
+        "face_orientation_cos": 0.7956249359995127,
+        "full_car_uv": [
+          0.07964401929129078,
+          0.950815670036842,
+          0.07830129519102036,
+          0.671042757026641
+        ],
+        "palm_true_hits": {
+          "Plate.001": 8,
+          "BabySister | Right Arm": 7
+        },
+        "rim_true_hits": {
+          "Toy front steering wheel circle": 1,
+          "Toy front steering wheel circle.001": 3,
+          "Toy front steering wheel circle.002": 4,
+          "Toy front steering wheel circle.003": 3,
+          "Toy front steering wheel circle.004": 4,
+          "Toy front steering wheel circle.005": 4,
+          "Toy front steering wheel circle.006": 3,
+          "Toy front steering wheel circle.007": 2,
+          "Toy front steering wheel circle.008": 3
+        },
+        "actual_tire_true_hits": {
+          "Toy actual rubber wheel": 3,
+          "Toy actual rubber wheel.001": 1
+        },
+        "face_uv": [
+          0.4337911161982694,
+          0.5290127025768584
+        ]
+      },
+      "actual_linked_light_front_points": [
+        {
+          "lambert": 0.9412324670702219,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9412324670702219,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9412324670702219,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9190519191324711,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9190519191324711,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9190519191324711,
+          "blocker": null
+        },
+        {
+          "lambert": 0.9190519191324711,
+          "blocker": null
+        },
+        {
+          "lambert": 0.47416646033525467,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7923850901424885,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7923850901424885,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7923850901424885,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7923850901424885,
+          "blocker": null
+        },
+        {
+          "lambert": 0.8450662456452847,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5700967721641064,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5700967721641064,
+          "blocker": null
+        },
+        {
+          "lambert": 0.5700967721641064,
+          "blocker": null
+        }
+      ],
+      "actual_core_face_fill": [
+        {
+          "lambert": 0.868879996240139,
+          "blocker": null
+        },
+        {
+          "lambert": 0.691836541518569,
+          "blocker": null
+        },
+        {
+          "lambert": 0.7923850901424885,
+          "blocker": null
+        }
+      ]
+    }
+  ],
+  "metric_face_px_note": "Phone-equivalent geometry metric from same native 16:9 aspect, actual raw raster 1080x1920. No prior pixels."
+}

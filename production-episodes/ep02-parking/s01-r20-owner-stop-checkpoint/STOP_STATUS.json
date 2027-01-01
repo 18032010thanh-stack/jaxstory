@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "episode": "ep02-parking",
+  "agent": "A2",
+  "state": "STOPPED_BY_OWNER_AFTER_SYNC",
+  "owner_stop_ict": "2027-01-01 18:47 UTC+07",
+  "current_stage": "R20 SOURCE-SHAPE CANDIDATE, NON-RENDER ONLY",
+  "source_video_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "source_clock": {
+    "native_fps": 60,
+    "native_frames": 2771,
+    "output_fps": 30,
+    "output_frames": 1386
+  },
+  "latest_actual_render": {
+    "revision": "R19",
+    "status": "GITHUB SUCCESS; A5 INDEPENDENT SOURCE-STYLE HOLD",
+    "run_id": 53131769675,
+    "job_id": 164529681792,
+    "workflow_commit": "0651e7b9069a4d2570630633bce4a9b5804c7445",
+    "native_sha256": "dbd1f9074b935e88c61a7c975a895ba74f6af2ec0a401d38dfe82f6b6f92e6ef",
+    "actual_locked_job_sha256": "57322c156f8096d4d6732b8c8454f9f63a414bea1c43f3df922bed4994ada717",
+    "ordinals": [
+      16,
+      37,
+      105,
+      115
+    ],
+    "resolution": [
+      1080,
+      1920
+    ],
+    "actual_render_and_verified_receipt_seconds": 137.129,
+    "actual_output": {
+      "artifact_id": 18399480362,
+      "sha256": "75257784cb7bf43c163709d95be480a7a0f28aa36169b92123cb6b832cb543d2",
+      "bytes": 8353606
+    },
+    "actual_durable_generated_rescue": {
+      "artifact_id": 18398813755,
+      "sha256": "ca45655b6007f90cdec03a9ef757f0b1e26b1aa13c513d9a4d6ac99edd8008e4",
+      "bytes": 8351010
+    },
+    "native_private_checkpoint": {
+      "artifact_id": 18398403167,
+      "sha256": "ac79575cd6c92030594d1f01afc9f01b7571d730a4d70a0e6920b964c2efb0f0",
+      "bytes": 42878653
+    },
+    "native_numeric": {
+      "artifact_id": 18399130737,
+      "sha256": "2c2fe7146262337e91c23cb76f4c58b461d3fa064a606fea20892bc510a521df",
+      "bytes": 5939923
+    },
+    "visual_hold": "Source actual sky washed and weak directional shadows; source road needs irregular aggregate; genuine varied detailed parked vehicle body/lamp/window silhouette; rounded source pink coupe hull and white canopy absent. R19 actual matte pink/black wheels/cooler roof/steering readable improved, not full source style."
+  },
+  "r20_local_only": {
+    "native_sha256": "044f646562d89e277d352d3cdb4e77480944dfb497c2e4be585921dd4c34f806",
+    "native_bytes": 7000757,
+    "source_native_basis_sha256": "dbd1f9074b935e88c61a7c975a895ba74f6af2ec0a401d38dfe82f6b6f92e6ef",
+    "native_author_proof_sha256": "56a7ed1ba33bea6038f3d1f87792b1540fd01cbd11d7d7f9395e31dae3f19613",
+    "targeted_physical_sha256": "6e3f19676aac13cb64f7636b91ff5e2989bbaf46a158419e3ab104cbada3c01f",
+    "actual_16_front_face_sha256": "e92afff460de5ec6181bfe1b427d071be1f146b7e31cfc8c4e17f69dd5447499",
+    "actual_147_surface_optics_sha256": "5ca5c1d91a5c3a1fb72030706111813af797e62ae6225ace6822914ebe48864f",
+    "actual_fixed147_protected_actor_rig_pose_misc_material_camera_local_driver_light_and_prop_anchors_exact": true,
+    "actual_reopened_targeted_physical_147_only_four_intentional_baby_steering_seat_pairs": true,
+    "actual_reopened_full16_E_front_face_min15_rays_and_all_core_eye_mouth_visible": true,
+    "actual_reopened_surface_optics147_issues": 0,
+    "actual_independent_A5_native_actor_mesh_shader_and_vehicle_license_readback": true,
+    "actual_25_differentiated_CC0_vehicles": "6 sedan,5 hatchback,5 SUV,5 sports,4 muscle; 24 occupied bay roots unchanged; 192 obsolete box/glass/lamp overlays removed. True source body/material divisions and independent wheel meshes, max original 2.62x5.43x2.12 envelope.",
+    "actual_toy_geometry": "21 old parts replaced/repositioned + actual passive amber marker: curved front/rear hull, rounded side, curved pillars and real molded roof, closer real white eyes, tiny solid red axle cap. Exact prior baby seat/rim/hand and wheel anchors.",
+    "actual_source_style_graph": "Richer camera sky source-specific cyan gradient/cloud field, lower ambient with sharper key, source irregular asphalt mineral aggregate, real subtle storefront glass bars and source foliage detail.",
+    "full_stock_live_collector_new_R20": "NOT_RUN_STOPPED",
+    "full1386_new_R20_future_parking_clearance": "NOT_RUN_STOPPED (prior R19 result must not be applied)",
+    "full_current_GitHub_actual_style_witness": "NOT_STARTED_STOPPED",
+    "actual_stage_lock": "NONE",
+    "actual_final_mp4": "NONE"
+  },
+  "stop_policy": "No new authoring/render/dispatch; only source-safe checkpoint and owner-private native archive. No public protected raw rig/Misc/texture/source video/audio/key uploads. Resume only on explicit owner instruction."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "mode": "ep02_s01_r19_stock1080_source_style_4witness_only",
+  "github_actual_run": {
+    "job_id": 164529681792,
+    "job_key": "ep02-native",
+    "repository": "18032010thanh-stack/jaxstory",
+    "run_attempt": 1,
+    "run_id": 53131769675,
+    "runner_name": "GitHub Actions 1000013484",
+    "workflow_commit": "0651e7b9069a4d2570630633bce4a9b5804c7445"
+  },
+  "job_sha256": "57322c156f8096d4d6732b8c8454f9f63a414bea1c43f3df922bed4994ada717",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_clock": [
+    30,
+    1
+  ],
+  "verified_generated_ordinals": [
+    16,
+    37,
+    105,
+    115
+  ],
+  "raw": {
+    "16": {
+      "generated_png": "render_00000016.png",
+      "png_sha256": "a446e1c10d7fb2251d5ddd4ac8e1d58a9119e730dd8cacb3620127a968b196a6",
+      "decoded_rgb_sha256": "fe4cd78647339d6a27f3fc4d4e0b7405e1d391a813e14c770927a355417256b9",
+      "receipt": "receipt_00000016.json",
+      "receipt_sha256": "81065c383d4d5fc59faa59bf60c273edef230538630baa28e3191a41efcc1d13",
+      "source_native_ordinal_not_source_content": 32
+    },
+    "37": {
+      "generated_png": "render_00000037.png",
+      "png_sha256": "f37ae2da97ebdc43e1cfccde3d5f71b0ec3817758f8954ccb09d4811e0f0b965",
+      "decoded_rgb_sha256": "52e0ae24f3e07f151762ca67ce517ad4cdafadcb252924f3464b8e4be526260f",
+      "receipt": "receipt_00000037.json",
+      "receipt_sha256": "ebfb7a680f961744d88e69a5978de4753b7fcff3a10e85590472fbff06de39aa",
+      "source_native_ordinal_not_source_content": 74
+    },
+    "105": {
+      "generated_png": "render_00000105.png",
+      "png_sha256": "04166931a779bf32b8f8e419a1f3ef0c3ba61784396463abeac07a65e055f80c",
+      "decoded_rgb_sha256": "49f1550d1fb6552e1a8527422107308cd73b280f70be5183e3beb9595402a886",
+      "receipt": "receipt_00000105.json",
+      "receipt_sha256": "e368d03ee42c47b3593f5d985ae46c7dcfef0026ab6d6aa526cba60b5e1087dd",
+      "source_native_ordinal_not_source_content": 210
+    },
+    "115": {
+      "generated_png": "render_00000115.png",
+      "png_sha256": "ab3e210a8c8879f97cdc5bd4ffd662de2b430120d2d72921d10dae576f463d19",
+      "decoded_rgb_sha256": "45115f59687b66b3c49b474cbb7b60d075e970d6957ff684123aad16b933318e",
+      "receipt": "receipt_00000115.json",
+      "receipt_sha256": "91bd402bdfdcc981e5ecf7863156de382a6b2c99c22551bb9777d47769eb86ec",
+      "source_native_ordinal_not_source_content": 230
+    }
+  },
+  "never_approved_as_stage_or_carry": true,
+  "must_independently_review_actual_pixels": true
+}

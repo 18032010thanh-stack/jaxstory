@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "geometry_only_full_occupancy": false,
+  "actual_input_native_sha256": "dbd1f9074b935e88c61a7c975a895ba74f6af2ec0a401d38dfe82f6b6f92e6ef",
+  "actual_new_native_sha256": "044f646562d89e277d352d3cdb4e77480944dfb497c2e4be585921dd4c34f806",
+  "recipe_sha256": "1172446aaefb60734b1a2415c619ee8ae611d7ed14e0c90651bae7e1e5bf9561",
+  "no_raster_or_stage_approval": true,
+  "tested_actual_frame_count": 147,
+  "all_protected_actual_actor_meshes_materials_camera_and_true_source_prop_state_unchanged": true,
+  "protected_local_state_digest": "b62aab995297a45ae4f2a9b809a72b23ae7ee180e745e4ad755f46bec59c58f6",
+  "protected_actor_mesh_digest": "17f39100e44714da1af5d6b4114bb61f4f91b43f074417040f0893273868181f",
+  "protected_actor_material_digest": "862ffa4c2440803ef68ba8cef04d0ed346f3e630d23a504234761ec98b6a2178",
+  "fixed_parked_root_count": 24,
+  "source_toy_geometry_changes": [
+    "Toy rounded pink outer threshold",
+    "Toy rounded pink outer threshold.001",
+    "Toy side molded shoulder",
+    "Toy side molded shoulder.001",
+    "Toy blush front beam",
+    "Toy rear bright panel",
+    "Front warm ivory pillar",
+    "Front warm ivory pillar.001",
+    "Rear warm ivory pillar",
+    "Rear warm ivory pillar.001",
+    "Warm ivory molded toy canopy",
+    "Toy big white face eye",
+    "Toy round dark pupil",
+    "Toy eye catchlight",
+    "Toy big white face eye.001",
+    "Toy round dark pupil.001",
+    "Toy eye catchlight.001",
+    "Toy cream axle cap",
+    "Toy cream axle cap.001",
+    "Toy cream axle cap.002",
+    "Toy cream axle cap.003",
+    "Toy source passive amber marker"
+  ],
+  "actual_source_vehicles": [
+    {
+      "root": "Blue sedan",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "286BC6",
+      "root_local_true_bounds": [
+        [
+          -1.309999942779541,
+          -2.7149999141693115,
+          0.0
+        ],
+        [
+          1.3100000619888306,
+          2.7149999141693115,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 0
+    },
+    {
+      "root": "Occupied bay supporting car",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "A42F3D",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.6499998569488525,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.6500003337860107,
+          1.9899998903274536
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.001",
+      "variant": "Hatchback",
+      "creator": "RGS_Dev",
+      "source_sha256": "350aa3176c37af412524304e920a9b336cea4a30c63c1dd2cc547cc4c76673be",
+      "paint": "287D93",
+      "root_local_true_bounds": [
+        [
+          -1.2700001001358032,
+          -2.440000057220459,
+          0.0
+        ],
+        [
+          1.2700001001358032,
+          2.440000057220459,
+          1.9800000190734863
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 415,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.002",
+      "variant": "SUV",
+      "creator": "RGS_Dev",
+      "source_sha256": "7a1dd80445f81564d8ce352a1e31a47ca0c81f04150090052aec3c385a070eb1",
+      "paint": "DCE1DF",
+      "root_local_true_bounds": [
+        [
+          -1.309999942779541,
+          -2.549999952316284,
+          0.0
+        ],
+        [
+          1.3100000619888306,
+          2.549999952316284,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 594,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.003",
+      "variant": "Sports",
+      "creator": "RGS_Dev",
+      "source_sha256": "0f822b7dc5f211906c811319da616c5fc4aff9ec2f3f84d916460c2a10142283",
+      "paint": "6357B1",
+      "root_local_true_bounds": [
+        [
+          -1.2400001287460327,
+          -2.625000238418579,
+          0.0
+        ],
+        [
+          1.2400001287460327,
+          2.625000238418579,
+          1.7000000476837158
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 407,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.004",
+      "variant": "Muscle",
+      "creator": "RGS_Dev",
+      "source_sha256": "acc630aab7f01ab6305d8938e7d46c6c67dfc672a021682b5b7615218b43795d",
+      "paint": "D49639",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.700000047683716,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.700000047683716,
+          1.840000033378601
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 632,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.005",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "268C79",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.6500000953674316,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.6500000953674316,
+          1.9899998903274536
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.006",
+      "variant": "Hatchback",
+      "creator": "RGS_Dev",
+      "source_sha256": "350aa3176c37af412524304e920a9b336cea4a30c63c1dd2cc547cc4c76673be",
+      "paint": "8D9AA4",
+      "root_local_true_bounds": [
+        [
+          -1.2700001001358032,
+          -2.440000057220459,
+          0.0
+        ],
+        [
+          1.2700001001358032,
+          2.440000057220459,
+          1.9800000190734863
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 415,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.007",
+      "variant": "SUV",
+      "creator": "RGS_Dev",
+      "source_sha256": "7a1dd80445f81564d8ce352a1e31a47ca0c81f04150090052aec3c385a070eb1",
+      "paint": "A42F3D",
+      "root_local_true_bounds": [
+        [
+          -1.3100000619888306,
+          -2.549999952316284,
+          0.0
+        ],
+        [
+          1.309999942779541,
+          2.549999952316284,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 594,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.008",
+      "variant": "Sports",
+      "creator": "RGS_Dev",
+      "source_sha256": "0f822b7dc5f211906c811319da616c5fc4aff9ec2f3f84d916460c2a10142283",
+      "paint": "287D93",
+      "root_local_true_bounds": [
+        [
+          -1.2400001287460327,
+          -2.625000238418579,
+          0.0
+        ],
+        [
+          1.2400001287460327,
+          2.625000238418579,
+          1.7000000476837158
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 407,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.009",
+      "variant": "Muscle",
+      "creator": "RGS_Dev",
+      "source_sha256": "acc630aab7f01ab6305d8938e7d46c6c67dfc672a021682b5b7615218b43795d",
+      "paint": "DCE1DF",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.700000047683716,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.700000047683716,
+          1.840000033378601
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 632,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.010",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "6357B1",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.6500000953674316,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.6500000953674316,
+          1.9899998903274536
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.011",
+      "variant": "Hatchback",
+      "creator": "RGS_Dev",
+      "source_sha256": "350aa3176c37af412524304e920a9b336cea4a30c63c1dd2cc547cc4c76673be",
+      "paint": "D49639",
+      "root_local_true_bounds": [
+        [
+          -1.2700001001358032,
+          -2.440000057220459,
+          0.0
+        ],
+        [
+          1.2700001001358032,
+          2.440000057220459,
+          1.9800000190734863
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 415,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.012",
+      "variant": "SUV",
+      "creator": "RGS_Dev",
+      "source_sha256": "7a1dd80445f81564d8ce352a1e31a47ca0c81f04150090052aec3c385a070eb1",
+      "paint": "268C79",
+      "root_local_true_bounds": [
+        [
+          -1.309999942779541,
+          -2.549999952316284,
+          0.0
+        ],
+        [
+          1.3100000619888306,
+          2.549999952316284,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 594,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.013",
+      "variant": "Sports",
+      "creator": "RGS_Dev",
+      "source_sha256": "0f822b7dc5f211906c811319da616c5fc4aff9ec2f3f84d916460c2a10142283",
+      "paint": "8D9AA4",
+      "root_local_true_bounds": [
+        [
+          -1.2400001287460327,
+          -2.625000238418579,
+          0.0
+        ],
+        [
+          1.2400001287460327,
+          2.625000238418579,
+          1.7000000476837158
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 407,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.015",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "287D93",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.6500000953674316,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.6500000953674316,
+          1.9899998903274536
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.016",
+      "variant": "Hatchback",
+      "creator": "RGS_Dev",
+      "source_sha256": "350aa3176c37af412524304e920a9b336cea4a30c63c1dd2cc547cc4c76673be",
+      "paint": "DCE1DF",
+      "root_local_true_bounds": [
+        [
+          -1.2700001001358032,
+          -2.440000057220459,
+          0.0
+        ],
+        [
+          1.2700001001358032,
+          2.440000057220459,
+          1.9800000190734863
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 415,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.022",
+      "variant": "SUV",
+      "creator": "RGS_Dev",
+      "source_sha256": "7a1dd80445f81564d8ce352a1e31a47ca0c81f04150090052aec3c385a070eb1",
+      "paint": "287D93",
+      "root_local_true_bounds": [
+        [
+          -1.309999942779541,
+          -2.549999952316284,
+          0.0
+        ],
+        [
+          1.309999942779541,
+          2.549999952316284,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 594,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.023",
+      "variant": "Sports",
+      "creator": "RGS_Dev",
+      "source_sha256": "0f822b7dc5f211906c811319da616c5fc4aff9ec2f3f84d916460c2a10142283",
+      "paint": "DCE1DF",
+      "root_local_true_bounds": [
+        [
+          -1.2400001287460327,
+          -2.625000238418579,
+          0.0
+        ],
+        [
+          1.2400001287460327,
+          2.625000238418579,
+          1.7000000476837158
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 407,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.024",
+      "variant": "Muscle",
+      "creator": "RGS_Dev",
+      "source_sha256": "acc630aab7f01ab6305d8938e7d46c6c67dfc672a021682b5b7615218b43795d",
+      "paint": "6357B1",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.700000047683716,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.700000047683716,
+          1.840000033378601
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 632,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.036",
+      "variant": "Hatchback",
+      "creator": "RGS_Dev",
+      "source_sha256": "350aa3176c37af412524304e920a9b336cea4a30c63c1dd2cc547cc4c76673be",
+      "paint": "287D93",
+      "root_local_true_bounds": [
+        [
+          -1.2700001001358032,
+          -2.440000057220459,
+          0.0
+        ],
+        [
+          1.2700001001358032,
+          2.440000057220459,
+          1.9800000190734863
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 415,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.037",
+      "variant": "SUV",
+      "creator": "RGS_Dev",
+      "source_sha256": "7a1dd80445f81564d8ce352a1e31a47ca0c81f04150090052aec3c385a070eb1",
+      "paint": "DCE1DF",
+      "root_local_true_bounds": [
+        [
+          -1.309999942779541,
+          -2.549999952316284,
+          0.0
+        ],
+        [
+          1.309999942779541,
+          2.549999952316284,
+          2.119999885559082
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 594,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.038",
+      "variant": "Sports",
+      "creator": "RGS_Dev",
+      "source_sha256": "0f822b7dc5f211906c811319da616c5fc4aff9ec2f3f84d916460c2a10142283",
+      "paint": "6357B1",
+      "root_local_true_bounds": [
+        [
+          -1.2400001287460327,
+          -2.625000238418579,
+          0.0
+        ],
+        [
+          1.2400001287460327,
+          2.625000238418579,
+          1.7000000476837158
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 407,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.039",
+      "variant": "Muscle",
+      "creator": "RGS_Dev",
+      "source_sha256": "acc630aab7f01ab6305d8938e7d46c6c67dfc672a021682b5b7615218b43795d",
+      "paint": "D49639",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.700000047683716,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.700000047683716,
+          1.840000033378601
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 632,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    },
+    {
+      "root": "Occupied bay supporting car.040",
+      "variant": "Sedan",
+      "creator": "RGS_Dev",
+      "source_sha256": "9ed24c5ac7d248d05ef06a0f36d2a60cd212a88285097d602e48b5682df099d7",
+      "paint": "268C79",
+      "root_local_true_bounds": [
+        [
+          -1.3000000715255737,
+          -2.6500000953674316,
+          0.0
+        ],
+        [
+          1.3000000715255737,
+          2.6500000953674316,
+          1.9899998903274536
+        ]
+      ],
+      "actual_source_objects": {
+        "body": 460,
+        "front_left": 80,
+        "front_right": 80,
+        "rear_left": 80,
+        "rear_right": 80
+      },
+      "removed_redundant_box_overlays": 8
+    }
+  ],
+  "authored_set_details": [
+    "Style-matched crown cluster",
+    "Style-matched crown cluster.001",
+    "Style-matched crown cluster.002",
+    "Style-matched crown cluster.003",
+    "Style-matched crown cluster.004",
+    "Style-matched crown cluster.005",
+    "Style-matched crown cluster.006",
+    "Style-matched crown cluster.007",
+    "Style-matched crown cluster.008",
+    "Style-matched crown cluster.009",
+    "Style-matched crown cluster.010",
+    "Style-matched crown cluster.011",
+    "Style-matched crown cluster.012",
+    "Style-matched crown cluster.013",
+    "Style-matched crown cluster.014",
+    "Style-matched crown cluster.015",
+    "R20 actual glass vertical 5",
+    "R20 actual glass lower rail 5",
+    "R20 actual glass vertical 6",
+    "R20 actual glass lower rail 6",
+    "R20 actual glass vertical 7",
+    "R20 actual glass lower rail 7",
+    "R20 actual glass vertical 8",
+    "R20 actual glass lower rail 8",
+    "R20 actual glass vertical 9",
+    "R20 actual glass lower rail 9",
+    "R20 actual glass vertical 10",
+    "R20 actual glass lower rail 10",
+    "R20 actual glass vertical 11",
+    "R20 actual glass lower rail 11",
+    "R20 actual glass vertical 12",
+    "R20 actual glass lower rail 12",
+    "R20 actual glass vertical 13",
+    "R20 actual glass lower rail 13",
+    "R20 actual glass vertical 14",
+    "R20 actual glass lower rail 14",
+    "R20 actual glass vertical 15",
+    "R20 actual glass lower rail 15",
+    "R20 source parking lantern post 0",
+    "R20 source parking lantern lantern 0",
+    "R20 source parking lantern top cap 0",
+    "R20 source parking lantern bottom cap 0",
+    "R20 source parking lantern post 1",
+    "R20 source parking lantern lantern 1",
+    "R20 source parking lantern top cap 1",
+    "R20 source parking lantern bottom cap 1"
+  ],
+  "world": {
+    "sky_horizon_srgb": "38A2D4",
+    "sky_zenith_srgb": "2598D2",
+    "soft_cloud_srgb": "C5DDE4",
+    "cloud_threshold": [
+      0.49,
+      0.59,
+      0.71
+    ],
+    "cloud_mix": [
+      0,
+      0.36,
+      0.76
+    ],
+    "ambient_strength": 0.76,
+    "key": {
+      "energy": 1.83,
+      "angle_degrees": 5.5
+    },
+    "bounce": {
+      "energy": 0.27,
+      "angle_degrees": 22
+    }
+  },
+  "source_asset_creator_license_record_sha256": "dfec06146818ba78d6e7d29e4be35248ab517af691045e77906b5426c1c20b3a"
+}
