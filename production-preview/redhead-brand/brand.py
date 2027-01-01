@@ -85,6 +85,14 @@ def clothing_uv(mesh):
 def redhead(role,x,y,z,scale,show_legs=True):
     obj=make(role,x,y,z,scale,'normal','jax',None,'181521','b53722')
     obj['identity']='Approved Redhead'
+    # Use the same light, warm-neutral skin on the face, exposed wrists and hands.
+    old_skin=st.color('ffbe8a')
+    light_skin=st.color('f4d6c6')
+    for mesh in (ob for ob in obj.children_recursive if ob.type=='MESH'):
+        for slot in mesh.material_slots:
+            if slot.material==old_skin:
+                slot.link='OBJECT'
+                slot.material=light_skin
     for part,key in [('Torso','body'),('Left Arm','arm'),('Right Arm','arm'),('Left Leg','L'),('Right Leg','R')]:
         piece=b.data.objects[role+' | '+part]
         clothing_uv(piece.data)

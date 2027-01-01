@@ -33,6 +33,11 @@ if mode=='check':
     for role,expected in [('LogoRedhead',84),('Redhead',95)]:
         head=b.data.objects[role+' | Head']
         assert head['misc_index']==expected
+        skin=tuple(head.active_material.diffuse_color)
+        assert all(abs(x-y)<1e-5 for x,y in zip(skin, b.data.materials['f4d6c6'].diffuse_color))
+        for side in ('Left','Right'):
+            arm=b.data.objects[role+' | '+side+' Arm']
+            assert any(slot.material and tuple(slot.material.diffuse_color)==skin for slot in arm.material_slots)
         assert b.data.objects[role+' hair'].parent and not b.data.objects[role+' hair'].hide_render
         im=head.active_material.node_tree.nodes.active.image
         assert im.packed_file and im.name.endswith(str(expected))
