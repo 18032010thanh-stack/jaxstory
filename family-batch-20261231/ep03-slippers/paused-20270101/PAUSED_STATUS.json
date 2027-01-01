@@ -1,0 +1,34 @@
+{
+  "episode": "ep03-slippers",
+  "agent": "A3",
+  "status": "PAUSED_OWNER_STOP",
+  "owner_stop_local_time": "2027-01-01T18:47:00+07:00",
+  "new_r31_native_implemented": false,
+  "render_state": "NOT_STARTED_R31",
+  "last_actual_run": 53131460223,
+  "last_actual_job": 164528704797,
+  "last_run_conclusion": "success",
+  "last_actual_scope": [
+    0,
+    49,
+    90,
+    148
+  ],
+  "last_actual_resolution": [
+    1080,
+    1920
+  ],
+  "last_actual_render_seconds": 440.185,
+  "current_visual_gate": "HOLD",
+  "current_stage_lock": false,
+  "source_sha256": "26bebd0499d2760067a26cdc307b5ca82acd3618005fcf679bd1ed36ecd2754e",
+  "actual_public_source_commit": "55a368f2aa3906e244ae0b77ba0c09b3bc61c48e",
+  "actual_native_sha256": "ec6d0fa0e52f3ba67f7ea8874762e89e15b8ddf63a12b42e52917423af75936c",
+  "actual_snapshot_sha256": "ebf215feac8aa9890895dba2fbfcfac21ff4ba741e96a51e2739cc68170c576d",
+  "local_working_native_sha256": "4c8f57f9ee70add7d8d4ae95c21f0d85a4e1885b1f93b53e71b45e7d4a70b438",
+  "source_target_audit_sha256": "bfda520ab58905d5f625df825edd28bd62ef56362ae738e9acc5979b7e6f1ddf",
+  "source_safe_plan_sha256": "30103c4e62a102164e2f4fd69f07f21308c962fc3963c8cbd6e9c48b855411b7",
+  "actual_raw_artifact_id": 18398068788,
+  "actual_raw_artifact_sha256": "124a3855fb71a9b2c90b36d5e68532db1baee337f35847798bd4b20b895af242",
+  "next_action": "none until fresh owner authorization; no dispatch/render or source/build edits"
+}
