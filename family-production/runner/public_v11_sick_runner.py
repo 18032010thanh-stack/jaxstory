@@ -74,7 +74,16 @@ def render(stage,pub,output,url,tool):
     e=ctx();pr=read(c/'job-provider-readback.json')
     proof={'fixture_test_only':False,'provider':'github_actions','shard':'shard-01','plan_sha256':digest(plan),'repository':e['repository'],'workflow_commit':e['workflow_commit'],'run_id':int(e['run_id']),'run_attempt':int(e['run_attempt']),'job_id':int(pr['id']),'job_key':e['job'],'runner_name':e['runner_name'],'status':'in_progress','job_evidence':{'path':'job-provider-readback.json','sha256':digest(c/'job-provider-readback.json')}}
     record(c/'runner-proof.json',proof)
-    run(c/'private-stage.log',[sys.executable,tool,'render',job,'--threads','2','--runner-plan',plan,'--shard','shard-01','--runner-proof',c/'runner-proof.json'])
+    # Standard public ubuntu-24.04 has at most 4 vCPUs. Respect actual VM availability and quota.
+    affinity=len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else (os.cpu_count() or 1)
+    quota=Path('/sys/fs/cgroup/cpu.max')
+    quota_threads=affinity
+    if quota.is_file():
+        q,p=quota.read_text().split()[:2]
+        if q!='max':quota_threads=max(1,int(q)//int(p))
+    threads=max(1,min(4,affinity,quota_threads,os.cpu_count() or 1))
+    record(c/'runner-cpu-evidence.json',{'cpu_count':os.cpu_count(),'affinity':affinity,'quota_threads':quota_threads,'used_threads':threads,'standard_free':True,'source_native_quality_unchanged':True})
+    run(c/'private-stage.log',[sys.executable,tool,'render',job,'--threads',str(threads),'--runner-plan',plan,'--shard','shard-01','--runner-proof',c/'runner-proof.json'])
     run(c/'private-stage.log',[sys.executable,tool,'plan',job,'--deep'])
     receipt=read(job/'runner-receipt.json')
     record(out/'witness-public-receipt.json',{'context':ctx(),'job_sha256':digest(job/'job.json'),'runner_receipt_sha256':digest(job/'runner-receipt.json'),'frame_ordinals':[930,960,984,1026],'status':'actual rendered native witness data, QA pending'})

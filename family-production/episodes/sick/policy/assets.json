@@ -1,43 +1,43 @@
 {
-  "schema": 1,
   "assets": {
-    "room": {
-      "provenance": "All architecture, furniture, remodeled stove/hood, shelf, red wall clock and fridge are original editable 3D mesh primitives/curves defined in spaces.py, stage.py, fix_dining.py and close_architecture.py. No imported map or original picture.",
-      "category": "architecture",
+    "bowl": {
+      "category": "other",
+      "fit_note": "Hollow bowl with top rim, seated on actual tabletop and kept visible.",
       "method": "self_build",
-      "fit_note": "Ten solid individual treads, own gallery and chairs sized for six-rigid-pivot actors; 1.32-unit treads for alternating support, cushions at 2.13."
-    },
-    "slipper": {
-      "provenance": "Original sewn-looking felt slipper geometry authored directly; no mesh or source screenshot reused.",
-      "category": "specialized_small",
-      "method": "self_build",
-      "fit_note": "Oval sole and pink upper bind to the authenticated Mom Left Arm joint: the hand on the left of the frame in the source frontal shot. Actual grip contact is checked on every visible swat frame.",
-      "search_attempts": [
-        {
-          "query": "git ls-tree pinned source for slipper/shoes",
-          "outcome": "Existing production-assets/source/slipper/assets/special/flip-flops.glb represents a different open flip-flop, not a pink house slipper; file not imported."
-        }
-      ],
-      "fallback_reason": "Source-specific shape; no redistributable matching asset verified in authorized catalogue."
+      "provenance": "Original revolved solid-profile breakfast bowl and contents geometry."
     },
     "germ": {
-      "provenance": "Original green fictional cartoon spiky ball/eyes, not a biological model or stock image.",
       "category": "specialized_small",
+      "fallback_reason": "New simple stylized toy-like shape required.",
+      "fit_note": "Source-left, angry facial marks, long but stylized spikes. It remains prominent before being deflected; not hand-scale or an entering particle.",
       "method": "self_build",
-      "fit_note": "Hand-scale green recall prop, safe comedy only",
+      "provenance": "Original green fictional cartoon spiky ball/eyes, not a biological model or stock image.",
       "search_attempts": [
         {
-          "query": "git ls-tree original Family repository search germ model, mesh/glb/obj",
-          "outcome": "No matching canonical germ prop identified."
+          "outcome": "No matching canonical germ prop identified.",
+          "query": "git ls-tree original Family repository search germ model, mesh/glb/obj"
         }
-      ],
-      "fallback_reason": "New simple stylized toy-like shape required."
+      ]
     },
-    "bowl": {
-      "provenance": "Original revolved solid-profile breakfast bowl and contents geometry.",
-      "category": "other",
+    "room": {
+      "category": "architecture",
+      "fit_note": "Ten solid individual treads, own gallery and chairs sized for six-rigid-pivot actors; 1.32-unit treads for alternating support, cushions at 2.13.",
       "method": "self_build",
-      "fit_note": "Hollow bowl with top rim, seated on actual tabletop and kept visible."
+      "provenance": "All architecture, furniture, remodeled stove/hood, shelf, red wall clock and fridge are original editable 3D mesh primitives/curves defined in spaces.py, stage.py, fix_dining.py and close_architecture.py. No imported map or original picture. Retake adds a continuous paint-finished stair stringer and sloping handrail, independent original wooden-grain shader, abstract framed print, and a woven cream rug with navy edging. All are authored from new geometry/procedural material, no photographed/source pixels."
+    },
+    "slipper": {
+      "category": "specialized_small",
+      "fallback_reason": "Source-specific shape; no redistributable matching asset verified in authorized catalogue.",
+      "fit_note": "Oval sole and pink upper bind to the authenticated Mom Left Arm joint: the hand on the left of the frame in the source frontal shot. Actual grip contact is checked on every visible swat frame. Alternate saturated pink and cream felt panels; hand-to-slipper and all seventeen actually visible hair pieces checked over all twenty-four swat poses.",
+      "method": "self_build",
+      "provenance": "Original sewn-looking felt slipper geometry authored directly; no mesh or source screenshot reused.",
+      "search_attempts": [
+        {
+          "outcome": "Existing production-assets/source/slipper/assets/special/flip-flops.glb represents a different open flip-flop, not a pink house slipper; file not imported.",
+          "query": "git ls-tree pinned source for slipper/shoes"
+        }
+      ]
     }
-  }
+  },
+  "schema": 1
 }

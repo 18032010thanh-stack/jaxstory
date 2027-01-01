@@ -8,7 +8,7 @@ for f in range(1,135):
  if f<47:surfaces=[o for o in S.objects if o.name.startswith(('stair tread cap','room subfloor'))]; ws=['Mom']
  elif f<71:surfaces=[o for o in S.objects if o.name.startswith(('floorboard','room subfloor','stair tread cap'))];ws=['Mom']
  elif f<103:surfaces=[o for o in S.objects if o.name.startswith('Seat cushion')];ws=['Redhead','Mom','Grandpa']
- else:surfaces=[S.objects['passage floor']];ws=['Redhead','Mom']
+ else:surfaces=[S.objects['passage floor']];ws=['Redhead','Mom','Grandpa']
  surfaces=[o.evaluated_get(deps) for o in surfaces]
  targets=[]
  for o in surfaces:

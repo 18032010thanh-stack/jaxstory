@@ -13,9 +13,10 @@ def main():
  lacking=sorted(n for n in deps if not (j/n).is_file());allowed=set() if x.ready_for_init else {s['physical_review']};assert set(lacking)<=allowed,('missing',lacking)
  assert c['donor_snapshot_sha256']==sha(get(s['donor_snapshot'])) and c['source_clock_sha256']==sha(get(s['source_clock'])) and c['story_sha256']==sha(get(s['story_lock'])) and snap['native_sha256']==sha(get(s['native_blend'])) and snap['inventory_sha256']==sha(get(s['inventory'])) and len(snap['frames'])==134 and snap['frame_range']==[907,1040] and don['actor_identities']==snap['actor_identities']
  assert all(not f['near_clip_geometry'] and not f['camera_inside_closed_solid'] for f in snap['cinematic'].values())
- for po in (c['dialogue_script'],c['language_policy']['owner_approval'],c['project']['canonical_donor_evidence'],c['targets']['Redhead']['outfit_witness'],*[a['role_evidence'] for a in c['source_roles'].values()]):
+ for po in (*[c['verified_dry_voice_candidates'][n] for n in ('matched_cues','subtitle','cue_sheet')],c['dialogue_script'],c['language_policy']['owner_approval'],c['project']['canonical_donor_evidence'],c['targets']['Redhead']['outfit_witness'],*[a['role_evidence'] for a in c['source_roles'].values()]):
   assert po['path'] in deps and po['sha256']==sha(get(po['path']))
- for fn in ['geometry-evidence.json','quick-physical.json','interior-enclosure.json','surface-contacts.json','gait-adjustments.json']:assert fn in deps and get(fn).is_file(),fn
+ rx=json.loads(get('physical-gallery-all-actors-verify.json').read_text());assert rx['native_sha256']==sha(get(s['native_blend'])) and len(rx['rows'])==32 and min(t[3] for t in rx['rows'])>.05
+ for fn in ['physical-gallery-recess.json','physical-gallery-all-actors-verify.json','geometry-evidence.json','quick-physical.json','interior-enclosure.json','surface-contacts.json','gait-adjustments.json']:assert fn in deps and get(fn).is_file(),fn
  assert json.loads(get('interior-enclosure.json').read_text())=={'all_casts':40066,'uncovered':[],'grid':[13,23]}
  # Original numeric guards. The owner-Vietnamese contract needs the separately pinned owner-authorized VI patch; it is not the historical default policy.
  if x.ready_for_init:

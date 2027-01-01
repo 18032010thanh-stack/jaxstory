@@ -1,131 +1,131 @@
 {
-  "schema": 1,
-  "source_sha256": "83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e",
   "scene": "S05",
+  "schema": 1,
   "segments": [
     {
+      "camera_intent": "Track Mom from a source-matched three-quarter orientation while her full descending silhouette and physical diagonal railing remain readable.",
+      "continuous_path_limits": {
+        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit.",
+        "max_step_world": 0.2,
+        "max_turn_degrees": 1.0
+      },
+      "depth_context": "interior",
+      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
+      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
+      "location_id": "stair",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
       "range": [
         907,
         952
       ],
+      "reason": "scene_start",
+      "reason_detail": "Track her descent to signal the next morning and recovery.",
+      "set_reuse_reason": "",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "4b7b717536d42ae2941659c37d2c38f398c412d677053265ce4880b5109e52fb"
+      },
       "source_ordinals": [
         1814,
         1904
       ],
-      "source_evidence": {
-        "path": "source-camera-evidence.json",
-        "sha256": "9aa01a3d92f89e6be2c3d2cad4efab18aaee799e019613a13465276dbed642de"
-      },
-      "camera_intent": "Track her descent to signal the next morning and recovery.",
-      "location_id": "stair",
-      "reason": "scene_start",
-      "reason_detail": "Track her descent to signal the next morning and recovery.",
       "transition": "start",
-      "motion_expected": true,
-      "continuous_path_limits": {
-        "max_step_world": 0.2,
-        "max_turn_degrees": 1.0,
-        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit."
-      },
-      "depth_context": "interior",
-      "minimum_distinct_art_hits": 2,
-      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
-      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
-      "view_reuse_reason": "",
-      "set_reuse_reason": ""
+      "view_reuse_reason": ""
     },
     {
+      "camera_intent": "Hold already-visible, source-left germ through impact; real pink sole passes cheek and exits by F1920. Mom remains visible and happy.",
+      "continuous_path_limits": {
+        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit.",
+        "max_step_world": 0.04,
+        "max_turn_degrees": 1.0
+      },
+      "depth_context": "interior",
+      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
+      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
+      "location_id": "stair",
+      "minimum_distinct_art_hits": 1,
+      "motion_expected": true,
       "range": [
         953,
         976
       ],
+      "reason": "punchline",
+      "reason_detail": "Mom is visibly healthy enough to swat the returning stylized germ.",
+      "set_reuse_reason": "Same staircase as preceding appearance; shot cut follows recovery/germ callback",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "4b7b717536d42ae2941659c37d2c38f398c412d677053265ce4880b5109e52fb"
+      },
       "source_ordinals": [
         1906,
         1952
       ],
-      "source_evidence": {
-        "path": "source-camera-evidence.json",
-        "sha256": "9aa01a3d92f89e6be2c3d2cad4efab18aaee799e019613a13465276dbed642de"
-      },
-      "camera_intent": "Mom is visibly healthy enough to swat the returning stylized germ.",
-      "location_id": "stair",
-      "reason": "punchline",
-      "reason_detail": "Mom is visibly healthy enough to swat the returning stylized germ.",
       "transition": "cut",
-      "motion_expected": true,
-      "continuous_path_limits": {
-        "max_step_world": 0.04,
-        "max_turn_degrees": 1.0,
-        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit."
-      },
-      "depth_context": "interior",
-      "minimum_distinct_art_hits": 1,
-      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
-      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
-      "view_reuse_reason": "",
-      "set_reuse_reason": "Same staircase as preceding appearance; shot cut follows recovery/germ callback"
+      "view_reuse_reason": ""
     },
     {
+      "camera_intent": "Cut to breakfast for the offscreen bell; all three faces must remain visible.",
+      "continuous_path_limits": {
+        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit.",
+        "max_step_world": 0.03,
+        "max_turn_degrees": 1.0
+      },
+      "depth_context": "interior",
+      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
+      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
+      "location_id": "kitchen",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
       "range": [
         977,
         1008
       ],
+      "reason": "reaction",
+      "reason_detail": "Cut to breakfast for the offscreen bell; all three faces must remain visible.",
+      "set_reuse_reason": "Native job stages several rooms of a single home simultaneously. The dining room is a distinct space 51 units beyond the old staging area, with warm yellow walls, red clock, extractor, shelf, fridge and dining suite. The hashed whole-scene structure is constant, not the screen environment.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "4b7b717536d42ae2941659c37d2c38f398c412d677053265ce4880b5109e52fb"
+      },
       "source_ordinals": [
         1954,
         2016
       ],
-      "source_evidence": {
-        "path": "source-camera-evidence.json",
-        "sha256": "9aa01a3d92f89e6be2c3d2cad4efab18aaee799e019613a13465276dbed642de"
-      },
-      "camera_intent": "Cut to breakfast for the offscreen bell; all three faces must remain visible.",
-      "location_id": "kitchen",
-      "reason": "reaction",
-      "reason_detail": "Cut to breakfast for the offscreen bell; all three faces must remain visible.",
       "transition": "cut",
-      "motion_expected": true,
-      "continuous_path_limits": {
-        "max_step_world": 0.03,
-        "max_turn_degrees": 1.0,
-        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit."
-      },
-      "depth_context": "interior",
-      "minimum_distinct_art_hits": 2,
-      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
-      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
-      "view_reuse_reason": "",
-      "set_reuse_reason": "Native job stages several rooms of a single home simultaneously. The dining room is a distinct space 51 units beyond the old staging area, with warm yellow walls, red clock, extractor, shelf, fridge and dining suite. The hashed whole-scene structure is constant, not the screen environment."
+      "view_reuse_reason": ""
     },
     {
+      "camera_intent": "The two foreground runners respond to the bell, with Grandpa following right behind the older son at the left. Preserve motivated partial overlap; do not erase the third role.",
+      "continuous_path_limits": {
+        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit.",
+        "max_step_world": 0.1,
+        "max_turn_degrees": 1.0
+      },
+      "depth_context": "interior",
+      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
+      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
+      "location_id": "gallery",
+      "minimum_distinct_art_hits": 2,
+      "motion_expected": true,
       "range": [
         1009,
         1040
       ],
+      "reason": "action_follow",
+      "reason_detail": "The two foreground runners respond to the bell, with Grandpa following right behind the older son at the left. Preserve motivated partial overlap; do not erase the third role.",
+      "set_reuse_reason": "Same editable house contains physically separated gallery at X≈93. It has its own floor, green wall, gallery art and lighting rather than a renamed breakfast table or staircase.",
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "4b7b717536d42ae2941659c37d2c38f398c412d677053265ce4880b5109e52fb"
+      },
       "source_ordinals": [
         2018,
         2080
       ],
-      "source_evidence": {
-        "path": "source-camera-evidence.json",
-        "sha256": "9aa01a3d92f89e6be2c3d2cad4efab18aaee799e019613a13465276dbed642de"
-      },
-      "camera_intent": "Bell provokes the two-family-member rush into living room, hold off on revealing Dad until next scene.",
-      "location_id": "gallery",
-      "reason": "action_follow",
-      "reason_detail": "Bell provokes the two-family-member rush into living room, hold off on revealing Dad until next scene.",
       "transition": "cut",
-      "motion_expected": true,
-      "continuous_path_limits": {
-        "max_step_world": 0.1,
-        "max_turn_degrees": 1.0,
-        "basis": "Upper bound from authored shot dolly/track and focus target over this source-clock block, not a generic shared limit."
-      },
-      "depth_context": "interior",
-      "minimum_distinct_art_hits": 2,
-      "depth_reason": "Action subject in front of multiple real native floor / wall / stairs / furniture surfaces; check evaluated sample rays and sightlines.",
-      "depth_layers": "floor/tread, family actors and practical set/props, distant wall and artwork",
-      "view_reuse_reason": "Forward centered corridor chase echoes the head-on breakfast ring, but two running family actors approach in a dedicated green gallery rather than sitting at a table. Camera retreats 1.8 units to follow transformed action.",
-      "set_reuse_reason": "Same editable house contains physically separated gallery at X≈93. It has its own floor, green wall, gallery art and lighting rather than a renamed breakfast table or staircase."
+      "view_reuse_reason": "Head-on travel in the green corridor, unlike seated breakfast: Mom and Jax in foreground, trailing Grandpa partly occluded; camera slowly retreats as lead runners visibly grow."
     }
-  ]
+  ],
+  "source_sha256": "83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e"
 }

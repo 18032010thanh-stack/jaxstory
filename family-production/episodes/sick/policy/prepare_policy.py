@@ -15,7 +15,7 @@ def main():
  for old in ('physical-evidence.json','geometry-evidence.json'):files.discard(old)
  for name in ('surface-contacts.json','gait-adjustments.json'):files.add(name)
  rt=dict(os.environ,SICK_DONOR_FOLDER=str(d),SICK_SCENE_CODE=str(src),SICK_DONOR_NATIVE=str(d/'native.blend'))
- for doc,codefile in [('authoring.py','stage.py'),('face-controls.py','face_controls.py'),('inventory-recipe.py','inventory.py'),('spaces.py','spaces.py'),('fix-r03.py','fix_r03.py'),('fix-dining.py','fix_dining.py'),('fix-swat.py','fix_swat.py'),('closed-architecture.py','close_architecture.py'),('check-surfaces.py','check_surface_contacts.py'),('packed-dependencies.py','pack_inputs.py')]:shutil.copyfile(src/codefile,j/doc);files.add(doc)
+ for doc,codefile in [('gallery-gap-audit.py','verify_gallery_clearance.py'),('gallery-recess.py','recess_gallery.py'),('held_source_r13.py','hold_and_deflect_germ.py'),('projection_r13.py','s05_production_projection.py'),('source_geometry_r13.py','full_s05_geom_r13.py'),('authoring.py','stage.py'),('face-controls.py','face_controls.py'),('inventory-recipe.py','inventory.py'),('spaces.py','spaces.py'),('fix-r03.py','fix_r03.py'),('fix-dining.py','fix_dining.py'),('fix-swat.py','fix_swat.py'),('closed-architecture.py','close_architecture.py'),('check-surfaces.py','check_surface_contacts.py'),('packed-dependencies.py','pack_inputs.py')]:shutil.copyfile(src/codefile,j/doc);files.add(doc)
  # Snapshot from this run's temporary native source actors, not from final posed scene.
  (d/'donors').mkdir()
  for fp in (j/'donors').glob('*.blend'):shutil.copyfile(fp,d/'donors'/fp.name)

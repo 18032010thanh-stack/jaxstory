@@ -1,35 +1,41 @@
 {
-  "source_sha": "83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e",
-  "source_timebase": "1/15360",
+  "exact_neighborhood": {
+    "F1906_1922": "Germ initially stationary and facing the camera, left third. Pink slipper rises, visibly occludes germ cheek at F1914 and F1916; passes it by F1918/1920. Two-dimensional footage indicates action order, not exact 3D clearance; selected native hit is one plausible physical representation. Recoil starts F1923.",
+    "F1979_1980": "Local pose 83 remains relaxed, then pose 84 = source 1980 is surprised.",
+    "F2052": "Grandpa in gold, partially covered behind Jax; front two larger rush toward viewpoint.",
+    "source_sample_method": "All seventeen exact F1908..1924 source frames opened in a private unaffected player; four original full image checks against authenticated GH old V1.1 stills. No source pixels, audio or artwork in public code."
+  },
   "method": "All 2413 source frames decoded; 161 inspected whole-episode source contacts + 403 caption samples + dedicated frame neighborhoods. No source media copied into worker packet. Visual interpretation in six action-group ledger.",
   "s05_shots": [
     {
-      "source_cut": 1813,
-      "output_start": 907,
       "first_sample": 1814,
+      "intent": "Track her descent to signal the next morning and recovery.",
       "last_sample": 1904,
-      "intent": "Track her descent to signal the next morning and recovery."
+      "output_start": 907,
+      "source_cut": 1813
     },
     {
-      "source_cut": 1906,
-      "output_start": 953,
       "first_sample": 1906,
+      "intent": "Mom is visibly healthy enough to swat the returning stylized germ.",
       "last_sample": 1952,
-      "intent": "Mom is visibly healthy enough to swat the returning stylized germ."
+      "output_start": 953,
+      "source_cut": 1906
     },
     {
-      "source_cut": 1953,
-      "output_start": 977,
       "first_sample": 1954,
+      "intent": "Cut to breakfast for the offscreen bell; all three faces must remain visible.",
       "last_sample": 2016,
-      "intent": "Cut to breakfast for the offscreen bell; all three faces must remain visible."
+      "output_start": 977,
+      "source_cut": 1953
     },
     {
-      "source_cut": 2017,
-      "output_start": 1009,
       "first_sample": 2018,
+      "intent": "The two foreground runners respond to the bell, with Grandpa following right behind the older son at the left. Preserve motivated partial overlap; do not erase the third role.",
       "last_sample": 2080,
-      "intent": "Bell provokes the two-family-member rush into living room, hold off on revealing Dad until next scene."
+      "output_start": 1009,
+      "source_cut": 2017
     }
-  ]
+  ],
+  "source_sha": "83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e",
+  "source_timebase": "1/15360"
 }

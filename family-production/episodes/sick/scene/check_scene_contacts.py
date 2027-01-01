@@ -27,7 +27,7 @@ for f in range(1,135):
   if count:over.append([n,m,count])
  rec=dict(f=f,overlap=over,face={})
  eyes=s.camera.evaluated_get(d).matrix_world.translation
- for actor in (['Mom'] if f<71 else ['Redhead','Mom','Grandpa'] if f<=102 else ['Redhead','Mom']):
+ for actor in (['Mom'] if f<71 else ['Redhead','Mom','Grandpa'] if f<=102 else ['Redhead','Mom','Grandpa']):
   name=actor+' | Head';ob=s.objects[name].evaluated_get(d);hits=collections.Counter()
   for x in [-.35,-.18,0,.18,.35]:
    for z in [-.2,0,.2]:

@@ -12,8 +12,8 @@ def main():
  if os.getenv('GITHUB_ACTIONS')=='true':
   rt=Path(os.environ['RUNNER_TEMP']).resolve();assert w.is_relative_to(rt) and base.is_relative_to(rt) and w!=rt
  os.umask(0o077);w.mkdir(parents=True,exist_ok=True,mode=0o700);job=w/'job';dep=job/'donors';dep.mkdir(parents=True)
- def run(tag,fp,meth):
-  cmd=[a.blender,'-t','2','--disable-autoexec','-b']+([str(fp)] if fp else [])+['--python-exit-code','5','--python',str(kit/meth)]
+ def run(tag,fp,meth,extra=()):
+  cmd=[a.blender,'-t','2','--disable-autoexec','-b']+([str(fp)] if fp else [])+['--python-exit-code','5','--python',str(kit/meth)]+list(map(str,extra))
   with (w/(tag+'.private-log')).open('wb') as out:result=subprocess.run(cmd,cwd=w,stdout=out,stderr=subprocess.STDOUT)
   if result.returncode:raise SystemExit('native build failed: '+tag+' (private logs only)')
  idx=json.loads((base/'cast-index.local.json').read_text()); assert idx['source_pin']=='b4cb036572b96b840bb7bb04b553ddd0688717d7'
@@ -21,7 +21,8 @@ def main():
   rec=idx['actors'][who];old=(base/rec['path']).resolve(strict=True);assert old.is_relative_to(base) and hashlib.sha256(old.read_bytes()).hexdigest()==rec['sha256'];shutil.copyfile(old,dep/dest)
  run('original_geometry',None,'spaces.py');run('staging',w/'SICK-stair-dining.blend','stage.py')
  # One clean load, then versioned repair to actual structural surfaces and frozen seat geometry.
- run('repair',job/'native.blend','fix_r03.py');run('kitchen_repair',job/'native.blend','fix_dining.py');run('swat_contact',job/'native.blend','fix_swat.py');run('corrected_room_closure',job/'native.blend','close_architecture.py');run('inventory',job/'native.blend','inventory.py');run('secure_temp_dependencies',job/'native.blend','pack_inputs.py');run('surface_verification',job/'native.blend','check_surface_contacts.py')
+ run('repair',job/'native.blend','fix_r03.py');run('kitchen_repair',job/'native.blend','fix_dining.py');run('swat_contact',job/'native.blend','fix_swat.py');run('corrected_room_closure',job/'native.blend','close_architecture.py');run('source_projection_r13',job/'native.blend','s05_production_projection.py',['--',job]);run('source_swat_r13',job/'native.blend','hold_and_deflect_germ.py',['--',job]);run('recess_full_gallery_r14',job/'native.blend','recess_gallery.py',['--',job]);run('inventory',job/'native.blend','inventory.py');run('secure_temp_dependencies',job/'native.blend','pack_inputs.py');run('surface_verification',job/'native.blend','check_surface_contacts.py')
+ run('check_static_gallery_r14',job/'native.blend','verify_gallery_clearance.py');run('actual_source_geo_r13',job/'native.blend','full_s05_geom_r13.py',['--',job/'inventory.json',job/'source-geometry-r13.json'])
  verify=json.loads((job/'surface-contacts.json').read_text()); assert len(verify)==134
  for frame in verify:
   for w0,feet in frame['contacts'].items():
