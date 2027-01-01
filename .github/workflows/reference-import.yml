@@ -1,0 +1,82 @@
+name: DE-CH · reuse both German takes over the supplied pre-V1 audio
+on:
+  push:
+    branches: [studio/slipper-pick-dad-de-ch]
+    paths: ['tools/reference-import/**','.github/workflows/reference-import.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  separate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/reference-import
+            production-v2/source/teacher-v2/camera/vi
+      - name: Create a one-time recipient
+        run: |
+          set -eu
+          export SOURCE_DIR="$RUNNER_TEMP/input"
+          mkdir -m 700 "$SOURCE_DIR"
+          echo "SOURCE_DIR=$SOURCE_DIR" >> "$GITHUB_ENV"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$SOURCE_DIR/ephemeral.pem" 2>/dev/null
+          openssl pkey -in "$SOURCE_DIR/ephemeral.pem" -pubout -out "$SOURCE_DIR/public.pem"
+          blob=$(git hash-object -w "$SOURCE_DIR/public.pem")
+          tree=$(printf '100644 blob %s\tpublic.pem\n' "$blob" | git mktree)
+          key=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m 'Temporary public recipient for owner-provided audio')
+          git push origin "$key:refs/heads/transfer-de-$GITHUB_RUN_ID"
+          echo "KEY=$key" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dub-pick-dad
+          run-id: 53085681874
+          github-token: ${{ github.token }}
+          path: saved/pick-dad
+      - uses: actions/download-artifact@v4
+        with:
+          name: dub-slipper
+          run-id: 53085681874
+          github-token: ${{ github.token }}
+          path: saved/slipper
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
+          path: v1
+          sparse-checkout: |
+            production-assets/source/slipper-audio-original
+            production-assets/source/pick-dad-audio-original
+      - name: Install CPU separator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y ffmpeg zstd >/dev/null
+          pip install -q numpy scipy soundfile onnxruntime cryptography
+      - name: Authenticate the two inputs and mix without TTS
+        run: |
+          set -eu
+          ref="refs/heads/transfer-de-$GITHUB_RUN_ID"
+          for n in $(seq 1 70); do
+            if test "$(git ls-remote origin "$ref" | cut -f1)" != "$KEY"; then break; fi
+            sleep 12
+          done
+          git fetch --depth=1 origin "$ref"
+          for ep in slipper pick-dad; do
+            git show "FETCH_HEAD:$ep.enc" > "$SOURCE_DIR/$ep.enc"
+          done
+          python tools/reference-import/receive.py
+          export PYTHONPATH="$PWD/production-v2/source/teacher-v2/camera/vi"
+          for ep in slipper pick-dad; do python tools/reference-import/mix.py "$ep"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: de-ch-restored
+          path: converted/
+          retention-days: 90
+          if-no-files-found: error
+      - if: always() && env.KEY != ''
+        run: git push origin --delete "transfer-de-$GITHUB_RUN_ID"
