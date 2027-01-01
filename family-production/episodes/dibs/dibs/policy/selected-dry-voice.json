@@ -1,0 +1,195 @@
+{
+  "episode": "family-four-dibs",
+  "original_private_receipt_sha256": "35f092c1ba07edaf45db1a318fe7cf3c4333d15cdc71691d5a23db39935ca0d7",
+  "status": "draft dry cue selection with actual file hashes and timings; no human listening, scene or final approval. Do not rerender selected cues. SRT may be rewrapped and checked source semantic letter text.",
+  "rows": [
+    {
+      "cue": "1",
+      "variant": "base",
+      "start_sample48": 0,
+      "end_sample48": 182400,
+      "spoken_vi": "Nhà mình, ai xí trước thì được. Mẹ đặt luật cho khỏi cãi.",
+      "file_sha256": "ada83e224dcc4bac8473b4f1e747d7169ca578176e46f9468578913a52afcf71",
+      "required_samples48_ceil": 135419,
+      "margin_samples48": 46981,
+      "display_vi": "Nhà mình, ai xí trước thì được. Mẹ đặt luật cho khỏi cãi."
+    },
+    {
+      "cue": "2",
+      "variant": "base",
+      "start_sample48": 182400,
+      "end_sample48": 313600,
+      "spoken_vi": "Bố không nói được, nên giơ bảng “XÍ”. Chưa thua lần nào.",
+      "file_sha256": "de4e5ecf28cd77aa153abe6d2aa25786f5a54d5381cf8055c6618df301081644",
+      "required_samples48_ceil": 130404,
+      "margin_samples48": 796,
+      "display_vi": "Bố không nói được, nên giơ bảng “XÍ”. Chưa thua lần nào."
+    },
+    {
+      "cue": "3",
+      "variant": "base",
+      "start_sample48": 313600,
+      "end_sample48": 508800,
+      "spoken_vi": "Cái bánh cuối, nhà tắm, chỗ êm nhất trên ghế. Bố xí hết.",
+      "file_sha256": "7130fa6b730c8352a91385d678302bf26e36a40847f5a1b8f2ea365c8a71a7bd",
+      "required_samples48_ceil": 159382,
+      "margin_samples48": 35818,
+      "display_vi": "Cái bánh cuối, nhà tắm, chỗ êm nhất trên ghế. Bố xí hết."
+    },
+    {
+      "cue": "4",
+      "variant": "compact_r2",
+      "start_sample48": 508800,
+      "end_sample48": 644800,
+      "spoken_vi": "Em trai thử lúc trời tối. Bố ngủ vẫn giơ bảng!",
+      "file_sha256": "8d74571a52fd7c5f096475a9479f3cafa09338a1a8edfd2e30f553c0a407da67",
+      "required_samples48_ceil": 114800,
+      "margin_samples48": 21200,
+      "display_vi": "Em trai thử lúc trời tối. Bố ngủ vẫn giơ bảng!"
+    },
+    {
+      "cue": "5",
+      "variant": "base",
+      "start_sample48": 644800,
+      "end_sample48": 788800,
+      "spoken_vi": "Bố bất bại thật. Nhưng toàn thắng trẻ con.",
+      "file_sha256": "3830e20bbab803fb4ae18ef223fdca83f455ec67402475b635cccbe7de61a5b3",
+      "required_samples48_ceil": 85821,
+      "margin_samples48": 58179,
+      "display_vi": "Bố bất bại thật. Nhưng toàn thắng trẻ con."
+    },
+    {
+      "cue": "6",
+      "variant": "base",
+      "start_sample48": 788800,
+      "end_sample48": 876800,
+      "spoken_vi": "Rồi em gái út học được luật.",
+      "file_sha256": "df78f7b545eb6e06f2a2b7141e2af5e8f4a5ba2f4b54cc89124b6c7d82c0b46f",
+      "required_samples48_ceil": 73004,
+      "margin_samples48": 14996,
+      "display_vi": "Rồi em gái út học được luật."
+    },
+    {
+      "cue": "7",
+      "variant": "compact_r2",
+      "start_sample48": 876800,
+      "end_sample48": 921600,
+      "spoken_vi": "Gu ga!",
+      "file_sha256": "d1bf3bbb08f6d89b8b7ee3cd6d733b824890ef49f323ef00272690aa686d501e",
+      "required_samples48_ceil": 24521,
+      "margin_samples48": 20279,
+      "display_vi": "Gu ga!"
+    },
+    {
+      "cue": "8",
+      "variant": "base",
+      "start_sample48": 921600,
+      "end_sample48": 969600,
+      "spoken_vi": "Nghĩa là “xí” đấy.",
+      "file_sha256": "e4f8efa11aba5f790114e497759ca61add1232b8d15b04d73b9c4c9342267175",
+      "required_samples48_ceil": 38453,
+      "margin_samples48": 9547,
+      "display_vi": "Nghĩa là “xí” đấy."
+    },
+    {
+      "cue": "9",
+      "variant": "base",
+      "start_sample48": 969600,
+      "end_sample48": 1092800,
+      "spoken_vi": "Bố giơ bảng không kịp. Quả chuối cũng mất.",
+      "file_sha256": "1f60a9a8d5f1850a8508400eb5d61ebba3e3066103f8c2312e4b94335bda6a49",
+      "required_samples48_ceil": 89165,
+      "margin_samples48": 34035,
+      "display_vi": "Bố giơ bảng không kịp. Quả chuối cũng mất."
+    },
+    {
+      "cue": "10",
+      "variant": "compact_r2",
+      "start_sample48": 1092800,
+      "end_sample48": 1150400,
+      "spoken_vi": "Cả tivi lẫn xe.",
+      "file_sha256": "bb9e039c49935fdd25ac4dee792f7cd98bd326302ae8a8cea02a8ff514b18e9f",
+      "required_samples48_ceil": 45140,
+      "margin_samples48": 12460,
+      "display_vi": "Cả tivi lẫn xe."
+    },
+    {
+      "cue": "11",
+      "variant": "compact_r2",
+      "start_sample48": 1150400,
+      "end_sample48": 1256000,
+      "spoken_vi": "Xí cả bố! Đi đâu bố cũng chở.",
+      "file_sha256": "8dd33b4e4f0b6adf2dcf377511d7017205ee7b51475301cfe147e1cec219f3b6",
+      "required_samples48_ceil": 82478,
+      "margin_samples48": 23122,
+      "display_vi": "Xí cả bố! Đi đâu bố cũng chở."
+    },
+    {
+      "cue": "12",
+      "variant": "base",
+      "start_sample48": 1256000,
+      "end_sample48": 1308800,
+      "spoken_vi": "Muộn rồi bố ơi!",
+      "file_sha256": "68fcd39344f070b3d88bf962bcb73feab22cfba7260f5fe6702779159c6f24b5",
+      "required_samples48_ceil": 41796,
+      "margin_samples48": 11004,
+      "display_vi": "Muộn rồi bố ơi!"
+    },
+    {
+      "cue": "13",
+      "variant": "base",
+      "start_sample48": 1308800,
+      "end_sample48": 1398400,
+      "spoken_vi": "Mẹ bước vào, tay cầm chiếc dép.",
+      "file_sha256": "2b5f5f3124f0ded18f3a96840ad49402ff5f1c353f6ce95c78428e7d54b93910",
+      "required_samples48_ceil": 74119,
+      "margin_samples48": 15481,
+      "display_vi": "Mẹ bước vào, tay cầm chiếc dép."
+    },
+    {
+      "cue": "14",
+      "variant": "compact_r2",
+      "start_sample48": 1398400,
+      "end_sample48": 1449600,
+      "spoken_vi": "Gu ga!",
+      "file_sha256": "37a82b5643ae8433ee10e71356793a3b9b9a0d4b50911381cfad4d1c7f027432",
+      "required_samples48_ceil": 22849,
+      "margin_samples48": 28351,
+      "display_vi": "Gu ga!"
+    },
+    {
+      "cue": "15",
+      "variant": "base",
+      "start_sample48": 1449600,
+      "end_sample48": 1536000,
+      "spoken_vi": "Xí! Giờ chiếc dép thuộc về em.",
+      "file_sha256": "a96e0b49133edda1c86669d8c314c8fad4b3ac3f0d0a822b9f13b82954122512",
+      "required_samples48_ceil": 73561,
+      "margin_samples48": 12839,
+      "display_vi": "Xí! Giờ chiếc dép thuộc về em."
+    },
+    {
+      "cue": "16",
+      "variant": "compact_r2",
+      "start_sample48": 1536000,
+      "end_sample48": 1601600,
+      "spoken_vi": "Bảng bố ghi: “Cứu bố!”",
+      "file_sha256": "a4e53d123da516fdd48b340f3be33d64a2ec84ade6bbd7c5352de8b280773c2d",
+      "required_samples48_ceil": 51827,
+      "margin_samples48": 13773,
+      "display_vi": "Bảng bố ghi: “Cứu bố!”"
+    },
+    {
+      "cue": "17",
+      "variant": "compact_r2",
+      "start_sample48": 1601600,
+      "end_sample48": 1723200,
+      "spoken_vi": "Bạn xí món nào? Xí trước là thắng!",
+      "file_sha256": "c230071abaedcaaef5385a025ef922d2c0ad86b414b8cd3eb3593ae64d5d452d",
+      "required_samples48_ceil": 85264,
+      "margin_samples48": 36336,
+      "display_vi": "Bạn xí món nào? Xí trước là thắng!"
+    }
+  ],
+  "precision": "Original integer 48k samples authoritative. SRT rounded to nearest ms. No music, speech or private input bytes included."
+}

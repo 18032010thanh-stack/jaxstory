@@ -4,7 +4,7 @@
   "duration_policy": "source_clock_unchanged",
   "source_sha256": "2b8f661399442f6fef6a902b858a7264b6a800c26d171317bed59f1d70e8ecdd",
   "source_clock_sha256": "292efd324f6695fd476b02cdcac4aaa49f01dd4689fa7f338bcd0dd08516e868",
-  "story_sha256": "0da5805ae90595cadfeb31e6ac60a9711e20b6877f64c840c824aa0a781ec439",
+  "story_sha256": "c8d080fff50c63a89d628151310094c00ac07987c4a12780865b4b8dae07699f",
   "donor_snapshot_sha256": "7d8e67136622a22d034886a6a591e59d92dc0a0a46e1b353177fbb3c50eaac82",
   "source_roles": {
     "Redhead": {
@@ -188,12 +188,12 @@
       "output_ordinal": 0,
       "part_id": "root",
       "expected_world_xyz": [
-        1.79,
-        1.45,
+        1.61,
+        1.29,
         2.7136
       ],
       "tolerance": 0.002,
-      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+      "why": "Actual existing role stands on the same physical support, matched to the two reference arguments/reveal viewpoints."
     },
     {
       "scene": "s01-house-rule",
@@ -201,12 +201,12 @@
       "output_ordinal": 0,
       "part_id": "root",
       "expected_world_xyz": [
-        -1.79,
-        1.52,
+        -1.61,
+        1.65,
         2.8636
       ],
       "tolerance": 0.002,
-      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+      "why": "Actual existing role stands on the same physical support, matched to the two reference arguments/reveal viewpoints."
     },
     {
       "scene": "s01-house-rule",
@@ -214,12 +214,12 @@
       "output_ordinal": 0,
       "part_id": "root",
       "expected_world_xyz": [
-        0,
+        -0.45,
         5.11,
         2.9536
       ],
       "tolerance": 0.002,
-      "why": "The source opens with this actor left/right/upstage relative to the same contested remote; coordinate derived from approved blocking intent."
+      "why": "Actual existing role stands on the same physical support, matched to the two reference arguments/reveal viewpoints."
     }
   ],
   "project": {
@@ -246,7 +246,7 @@
   },
   "dialogue_script": {
     "path": "dialogue-script-vi.txt",
-    "sha256": "b37b9419e79bd573376e2bc85719c11f7a213cd964706db87fff34911462fd4c"
+    "sha256": "862c980f1be995a73530ce78ff99af67fad22185ab501981eaf45c6e5a76cace"
   },
-  "script_language_review": "A4 trực tiếp rà 17 cue tiếng Việt: anh Jax kể xưng mình, phân biệt em trai và em gái, bố không nói bằng lời. Giữ bảng DIBS / HELP vật lý, chuyển nghĩa xí/cứu bố ở tiếng nói và phụ đề. Chưa thu/duyệt giọng thật."
+  "script_language_review": "Đã rà 17 câu thoại cùng chính các thời điểm và người nói trong nguồn. Bảy câu rút gọn giữ đúng ý, đã đo chạy thử cùng 10 câu còn lại; chưa duyệt nghe hoặc bản phối cuối."
 }

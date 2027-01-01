@@ -11,7 +11,7 @@ for f in range(1,115):
  R=b.data.objects['SharedRemote.BodyAndKeys'].evaluated_get(dep);anchor=b.data.objects['SharedRemote.anchor'].evaluated_get(dep)
  L=b.data.objects['Redhead Left Arm'].evaluated_get(dep);B=b.data.objects['Brother Right Arm'].evaluated_get(dep)
  lp=L.matrix_world@V((-.5,0,-1.34));bp=B.matrix_world@V((.5,0,-1.34))
- lr=(lp-(anchor.matrix_world.translation+V((.4,0,0)))).length;br=(bp-(anchor.matrix_world.translation-V((.4,0,0)))).length
+ lr=(lp-(anchor.matrix_world.translation+V((.395,0,0)))).length;br=(bp-(anchor.matrix_world.translation-V((.395,0,0)))).length
  for actor,parts in sets.items():
   o=b.data.objects[parts[0]].evaluated_get(dep);center=o.matrix_world@(sum((V(c) for c in o.bound_box),V())/8);ndc=proj(S,cam,center)
   armhit=faced=0;occluded=0;hits=Counter()

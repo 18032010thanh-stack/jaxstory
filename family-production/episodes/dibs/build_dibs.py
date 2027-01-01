@@ -30,7 +30,13 @@ def main():
  ck(remote.stat().st_size==asset['original_bytes'] and h(remote)==asset['file_sha256'],'CC0 model changed')
  def blender(label,native,script,extra=[]):
   cmd=[a.blender,'--disable-autoexec','-b','-t','1']+([native] if native else ['--factory-startup'])+['--python-exit-code','3','--python',code/script,'--',*extra];run(label,cmd)
- run('wardrobe',[sys.executable,code/'wardrobe.py']);blender('set',None,'build_blocking.py');blender('baseline',s/'geography.blend','build_scene.py',['--donor']);blender('target',s/'geography.blend','build_scene.py');blender('contact',s/'native.blend','check_physics.py')
+ run('wardrobe',[sys.executable,code/'wardrobe.py']);blender('set',None,'build_blocking.py');blender('baseline',s/'geography.blend','build_scene.py',['--donor']);blender('target',s/'geography.blend','build_scene.py')
+ misc_files=list((w/'slipper'/'misc').rglob('texture.0134.png'));ck(len(misc_files)==1,'need canonical genuine Miscs')
+ for label,state in [('repair-donor',s/'donor'),('repair-target',s)]:
+  blender(label,state/'native.blend','source_framing_repair.py',[misc_files[0].parent,state])
+  blender(label+'-fixture-clearance',state/'native.blend','fit_room_clearance.py',[state])
+  blender(label+'-complete-hall',state/'native.blend','complete_hall.py',[state])
+ blender('contact',s/'native.blend','check_physics.py')
  # Non-render canonical collector; each native read in a clean Blender process.
  v=repo/'production-v1-system/v1.py'
  run('collect-baseline',[sys.executable,v,'style-collect',s/'donor',s/'donor-native.json','--threads','1']);run('collect-target',[sys.executable,v,'style-collect',s,s/'native.json','--threads','1'])
@@ -46,7 +52,7 @@ def from_state(s,w):
  ct['project']['canonical_donor_evidence']=rf('canonical-donor-evidence.json');ct['donor_snapshot_sha256']=h(s/'donor-native.json')
  outfit=j(s/'redhead-outfit-witness.json');fresh=j(w/'redhead/proof/actor-clean-reopen.json');outfit.update(file_bytes=num['actor_native_bytes'],sha256=num['actor_native_sha256'],verified_actual_reopened_rig=fresh['rig_geometry_hash'])
  write(s/'redhead-outfit-witness.json',outfit);ct['targets']['Redhead']['outfit_witness']=rf('redhead-outfit-witness.json')
- write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.add('physical.json')
+ write(s/'contract.json',ct);deps=set(spc['dependencies']);deps.update(f.name for f in s.iterdir() if f.is_file() and f.suffix in {'.txt','.json'} and f.name!='spec.json');deps.update({'physical.json','selected-vi.srt','selected-dry-voice.json','fresh-true-contact.json','fresh-snapshot-audit.json','composition-full-mesh.json','fresh-fixture-sweep.json','upper-grid-diagnostic.json','full-aperture.json','typed-preflight.json'})
  primary=['spec.json',spc['source_clock'],spc['native_blend']];deps.difference_update(primary);spc['dependencies']=sorted(deps)
  immutable=primary+spc['dependencies'];ck(len(immutable)==len(set(immutable)),'duplicate immutable scene input')
  for k in ('source_clock','native_blend','style_contract','inventory','native_evidence','donor_snapshot','story_lock','asset_ledger','cinematic_plan'):

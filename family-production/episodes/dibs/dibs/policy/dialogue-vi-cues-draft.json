@@ -1,6 +1,5 @@
 {
-  "status": "DRAFT FOR VI VO TIMING, NOT FINAL SUBTITLES; align to actual approved performance. No text in final six-frame sting.",
-  "instruction": "owner 2026-12-31 confirms four supplied tracks, wants new Vietnamese voice and Vietnamese subtitles; retain cleared source M&E/SFX without old dialogue. No copying identifiable voice and no new automated sound design.",
+  "status": "17 Vietnamese cue candidates fit the original sample windows in authenticated dry-timing runs 53009206445 and 53063301487. Listening and original M&E separation/mix still pending; not a final subtitle or audio lock.",
   "clock": "one output frame=1600 samples per channel 48k",
   "diegetic": "Characters still use the native physical DIBS / HELP! boards; Vietnamese VO/subtitles carry xí / cứu bố. Do not substitute a board with an extra speech balloon.",
   "rows": [
@@ -57,7 +56,7 @@
     },
     {
       "speaker": "Jax",
-      "text": "Em trai mình thử lúc trời còn tối. Bố đang ngủ vẫn giơ bảng!",
+      "text": "Em trai thử lúc trời tối. Bố ngủ vẫn giơ bảng!",
       "output_ordinal": [
         318,
         402
@@ -70,7 +69,7 @@
         508800,
         644800
       ],
-      "syllable_space_units": 14
+      "syllable_space_units": 11
     },
     {
       "speaker": "Jax",
@@ -108,7 +107,7 @@
     },
     {
       "speaker": "Baby Sister",
-      "text": "Gu gu, ga ga!",
+      "text": "Gu ga!",
       "output_ordinal": [
         548,
         575
@@ -121,7 +120,7 @@
         876800,
         921600
       ],
-      "syllable_space_units": 4
+      "syllable_space_units": 2
     },
     {
       "speaker": "Jax",
@@ -159,7 +158,7 @@
     },
     {
       "speaker": "Jax",
-      "text": "Rồi đến tivi, ô tô.",
+      "text": "Cả tivi lẫn xe.",
       "output_ordinal": [
         683,
         718
@@ -172,11 +171,11 @@
         1092800,
         1150400
       ],
-      "syllable_space_units": 5
+      "syllable_space_units": 4
     },
     {
       "speaker": "Jax",
-      "text": "Xí luôn cả bố! Thế là đi đâu cũng được bố chở.",
+      "text": "Xí cả bố! Đi đâu bố cũng chở.",
       "output_ordinal": [
         719,
         784
@@ -189,7 +188,7 @@
         1150400,
         1256000
       ],
-      "syllable_space_units": 12
+      "syllable_space_units": 8
     },
     {
       "speaker": "Jax",
@@ -227,7 +226,7 @@
     },
     {
       "speaker": "Baby Sister",
-      "text": "Gu gu, ga ga!",
+      "text": "Gu ga!",
       "output_ordinal": [
         874,
         905
@@ -240,7 +239,7 @@
         1398400,
         1449600
       ],
-      "syllable_space_units": 4
+      "syllable_space_units": 2
     },
     {
       "speaker": "Jax",
@@ -261,7 +260,7 @@
     },
     {
       "speaker": "Jax",
-      "text": "Còn bảng của bố? “Cứu bố!”",
+      "text": "Bảng bố ghi: “Cứu bố!”",
       "output_ordinal": [
         960,
         1000
@@ -274,11 +273,11 @@
         1536000,
         1601600
       ],
-      "syllable_space_units": 6
+      "syllable_space_units": 5
     },
     {
       "speaker": "Jax",
-      "text": "Bạn xí món nào trong video? Ai xí trước thì thắng.",
+      "text": "Bạn xí món nào? Xí trước là thắng!",
       "output_ordinal": [
         1001,
         1076
@@ -291,7 +290,7 @@
         1601600,
         1723200
       ],
-      "syllable_space_units": 11
+      "syllable_space_units": 8
     }
   ]
 }

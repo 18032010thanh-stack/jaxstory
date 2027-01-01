@@ -86,11 +86,19 @@
   "vietnamese_dialogue_policy": {
     "script": {
       "path": "dialogue-script-vi.txt",
-      "sha256": "b37b9419e79bd573376e2bc85719c11f7a213cd964706db87fff34911462fd4c"
+      "sha256": "862c980f1be995a73530ce78ff99af67fad22185ab501981eaf45c6e5a76cace"
     },
     "planned_cues": {
       "path": "dialogue-vi-cues-draft.json",
-      "sha256": "8bbf4a69a3c786a00d33779d67c785b6accf041f7b36e0e00a696310ab3b17c7"
+      "sha256": "65895b3a3e2e04501ff6e2600d539087ff95a86cae773d8caa2e974aefaf1048"
+    },
+    "dry_voice_selection": {
+      "path": "selected-dry-voice.json",
+      "sha256": "6c2927d582cf044bd5456c469b85b96a28d83d0d0be2f32807156164b8b6e162"
+    },
+    "subtitle_draft": {
+      "path": "selected-vi.srt",
+      "sha256": "d10c9e8419c9fbba90623eff96f55940e42ff226cff468fb5a2f8e4cf402a02a"
     }
   }
 }
