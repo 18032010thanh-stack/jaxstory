@@ -227,6 +227,19 @@ def camera(n,first,last,eye,at,lens,move):
    t=(fr-122)/23;off=Vector((1.02,-.22,0))*t;pos=Vector(at)+(Vector(eye)-Vector(at))*factor+off
    target=Vector(at)+off+Vector((.56,-.12,0))*t
    cam.location=pos;cam.rotation_euler=(target-pos).to_track_quat('-Z','Y').to_euler();cam.keyframe_insert('location',frame=fr);cam.keyframe_insert('rotation_euler',frame=fr)
+ # S14 only: retain original rail, point of focus, first/mid/last view and original five source cuts.
+ # The former Bezier pan exceeds its own 0.12-degree budget at three central frame transitions.
+ # Bake the actual angle curve at integer poses; locally redistribute FOUR shoulder samples, never change lens/position.
+ if first==111:
+  curves={c.array_index:c for c in cam.animation_data.action.fcurves if c.data_path=='rotation_euler'}
+  poses={f:Vector(tuple(curves[i].evaluate(f) for i in range(3))) for f in range(111,135)}
+  adjusted={f:v.copy() for f,v in poses.items()}
+  for f,other,t in [(121,122,.0120),(123,122,.0190),(124,123,.0299),(125,124,.0198)]:
+   adjusted[f]=poses[f].lerp(poses[other],t)
+  for f in range(111,135):
+   cam.rotation_euler=adjusted[f];cam.keyframe_insert('rotation_euler',frame=f)
+  for c in curves.values():
+   for kp in c.keyframe_points:kp.interpolation='LINEAR'
  mk=s.timeline_markers.new(n,frame=first);mk.camera=cam;inv['cameras'].append(cam.name);return cam
 c0=camera('Cake wish',1,31,(-1.42,-10.35,6.68),(0,1.9,6.81),38,.975)
 camera('Spell on the table',32,80,(.0,-11.65,4.71),(.24,1.50,5.71),38,.970)

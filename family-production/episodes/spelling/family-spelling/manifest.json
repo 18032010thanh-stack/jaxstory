@@ -1,9 +1,9 @@
 {
   "episode": "family-spelling",
   "stage": "V1.1",
-  "phase": "R15 data-only source-framing/floor/asset and communication QA; original source remains private; no public run or image approval.",
+  "phase": "R16 corrects FOUR sample orientations of the original S14 rightward camera pan only. No change to .12deg/.17u budgets; never use rejected R15 for rendering.",
   "source_reference_sha256": "05acb9d2396d2bfea2790c73658cde6716e25ed40852de3a5a9be644bdb1d7fb",
-  "native_candidate_sha256": "0ee0e3299d393a68322e88f557a134c7d642358162a9563974a784032d1597e5",
+  "native_candidate_sha256": "51fba7e1cdcf468ba4c13df3498654a0486a5708d4ece595ac4bd1eb6f0318eb",
   "sequence": "birthday-rake",
   "output_ordinal_range": [
     365,
@@ -90,7 +90,7 @@
   ],
   "public_text_code_sha256": {
     "README.md": "667d4d58f9bf49bd711d25e338f986813cdbb7a39f79e86a05f3a6204392ec2d",
-    "birthday_rake_authoring.py": "aff8949f7c8a5255541bd31de4750b18c915dc628c5782da2442059d2c75f875",
+    "birthday_rake_authoring.py": "be44955be9a61569ef33a4089cce77d58ec831fea58e3162a652e953f366a61a",
     "expected-neutral-actor-identities.json": "24bdc0551c59c5e96b3ceeebc96bc12d7030c1bb9eb886b8670770e33a205dff",
     "family_support_authoring.py": "94b7b53ecc29f5927971831fcc6b00cde940fb42440dab4f05df664f863fa795",
     "family_support_garments.py": "91908f46a4ed5db3796f62bd5530f8ec443f13f6ce25e607635eb336b0c61a79",
