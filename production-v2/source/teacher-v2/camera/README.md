@@ -1,12 +1,12 @@
 # TEACHER · Jax Family · 39,33 giây
 
-[Phim 1080p và báo cáo](../../../delivery/teacher39-vi/) · [Hình 11 cảnh](../../../delivery/teacher39-vi/Scenes.jpg) · [Mã kiểm tra](preflight/) · [Hướng dẫn cũ 49 giây](README-49-history.md)
+[Phim 1080p và báo cáo](../../../delivery/teacher39-de-ch/) · [Hình 11 cảnh](../../../delivery/teacher39-de-ch/Scenes.jpg) · [Mã kiểm tra](preflight/) · [Hướng dẫn cũ 49 giây](README-49-history.md)
 
 Nhánh `studio/teacher39-family` dùng Redhead, bộ sách và trang phục PA10. Cậu bé đứng ở cảnh đầu. Chuyển biểu cảm của vai chính V1 sang Redhead, giữ mã và vị trí vai phụ sau khi đổi chỗ. Dùng thời gian V2 để tra quỹ đạo máy. Tập đủ có 1.180 khung ở 30 fps và bỏ sáu đoạn thêm cả hình lẫn tiếng.
 
 ## Tự động kiểm tra, dựng và ghép
 
-Xem [cách chạy và phạm vi thay đổi](pipeline/README.md). Chỉ cần đẩy thay đổi lên nhánh. Xem [kết quả mới nhất](../../../delivery/teacher39-vi/). Không cần đợi runner hoặc chép mã lần chạy.
+Xem [cách chạy và phạm vi thay đổi](pipeline/README.md). Chỉ cần đẩy thay đổi lên nhánh. Xem [kết quả mới nhất](../../../delivery/teacher39-de-ch/). Không cần đợi runner hoặc chép mã lần chạy.
 
 ## Cách đọc kết quả
 

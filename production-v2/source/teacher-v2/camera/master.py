@@ -73,7 +73,7 @@ stats=verify_receipts()
 mirrored=True
 track=caption_track()
 assert len(track)==1180
-if kind=='master':write_srt(out/'TEACHER-39-VI.srt',track)
+if kind=='master':write_srt(out/'TEACHER-39-DE-CH.srt',track)
 # First assemble the complete clean film without a generational loss. Mirror only in finishing.
 tag='mute' if kind=='mute' else 'AV'
 filenames=[base/f'{part:02}-{tag}.mp4' for n in range(1,12) for part in parts(n)]
@@ -81,7 +81,7 @@ Path('parts.txt').write_text(''.join(f"file '{p}'\n" for p in filenames))
 sp.run(['ffmpeg','-v','error','-nostdin','-y','-f','concat','-safe','1','-i','parts.txt','-map','0:v','-c','copy','clean.mp4'],check=True)
 assert int(probe('clean.mp4')[0]['nb_frames'])==1180
 V=cap('clean.mp4')
-size,name,crf={'master':((1080,1920),'TEACHER-39-VI',16),'mute':((360,640),'TEACHER-39-VI-Mute',17)}[kind]
+size,name,crf={'master':((1080,1920),'TEACHER-39-DE-CH',16),'mute':((360,640),'TEACHER-39-DE-CH-Mute',17)}[kind]
 w,h=size
 final=out/(name+'.mp4')
 if kind!='mute':
@@ -115,9 +115,9 @@ enc.stdin.close();assert enc.wait()==0
 if kind=='mute':shutil.move('graded.mp4',final)
 else:
  S.release()
- audio=Path('voiced/teacher-vi.wav')
+ audio=Path('voiced/teacher-de-ch.wav')
  assert int(probe(audio)[0]['duration_ts'])==1180*1600
- sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-i',str(audio),'-map','0:v','-map','1:a','-metadata:s:a:0','language=vie','-c:v','copy','-c:a','aac','-b:a','224k','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],check=True)
+ sp.run(['ffmpeg','-v','error','-y','-i','graded.mp4','-i',str(audio),'-map','0:v','-map','1:a','-metadata:s:a:0','language=deu','-c:v','copy','-c:a','aac','-b:a','224k','-movie_timescale','48000','-video_track_timescale','60000','-movflags','+faststart',str(final)],check=True)
 st=probe(final)
 v=st[0];assert v['avg_frame_rate']=='30/1' and int(v['nb_frames'])==1180 and [v['width'],v['height']]==list(size)
 assert len(st)==(1 if kind=='mute' else 2)
@@ -149,13 +149,13 @@ if kind=='master':
   stack=[]
   for i in ids:
    head=np.full((34,621,3),(32,22,16),np.uint8)
-   for x,t in enumerate(['GOC','TRUOC','SAU']):
+   for x,t in enumerate(['QUELLE','VORHER','NACHHER']):
     cv.putText(head,t+'  '+str(round(i/30,2))+'s',(x*207+9,23),0,.53,(216,235,246),1,cv.LINE_AA)
    stack += [head,np.hstack(sheet[i])]
   cv.imwrite(str(out/title),np.vstack(stack),[cv.IMWRITE_JPEG_QUALITY,94])
  chart(list(trial.values()),'Light-00-03-13.jpg')
  chart([19,58,108,390,813,866],'Light-continuity.jpg')
  cv.imwrite(str(out/'Scenes.jpg'),np.vstack([np.hstack(contact[i:i+7]) for i in range(0,len(contact),7)]),[cv.IMWRITE_JPEG_QUALITY,93])
-report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'VI • lời Việt sau bước lật',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'Piper vi_VN-vais1000 CPU + original project backing (TIGER)',scenes=stats,measures=checks,trial_to_full=trial)
+report=dict(file=final.name,mirrored=mirrored,captions='none' if kind=='mute' else 'DE-CH • Schweizer Hochdeutsch',bytes=final.stat().st_size,sha256=hashlib.sha256(final.read_bytes()).hexdigest(),wh=size,frames=len(contrast),duration=float(v['duration']),min_contrast=min(contrast),audio='none' if kind=='mute' else 'Piper de_DE-thorsten-high CPU + original project backing (TIGER)',scenes=stats,measures=checks,trial_to_full=trial)
 (out/(kind+'.json')).write_text(json.dumps(report,indent=2))
 print(final,final.stat().st_size,report['sha256'])

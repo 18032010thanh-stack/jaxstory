@@ -7,7 +7,7 @@ Dùng nhánh `studio/teacher39-family`. Đẩy mã hoặc dữ liệu trong `pro
 | Sửa một nhánh camera `n == 12` trong lens.py | Kiểm tra và dựng phần 8 |
 | Đường bay tờ bài trong path.json | Phần 5 |
 | Đổi Cycles trong exterior.py | Các phần 4, 10, 11, 12, 13, 14 có ngoại cảnh |
-| Chữ ĐANG PHÁT trong bảng dịch | Phần 2 và 11 |
+| Chữ AUF SENDUNG trong bảng dịch | Phần 2 và 11 |
 | Chỉnh cách vẽ phụ đề | Chỉ ghép bản có chữ |
 | Sửa câu thoại trong vi/lines.tsv | Dùng lại bản đọc còn trong bộ nhớ đệm, phối âm và đặt lại phụ đề. Không mở Blender. |
 | Chỉnh phối âm mà không đổi lời, hình hay mốc phụ đề | Sao chép luồng hình hiện tại, thay tiếng và kiểm tra lại |

@@ -14,7 +14,7 @@ def check(label, keys=(), parts=(), audio=False, mute=False, remux=False, build=
         candidate['lens.py']+='\n'
         candidate['lens.py']=candidate['lens.py'].replace('radius=5.3-', 'radius=5.4-')
     if label=='lightbox':
-        candidate['vi_scene.py']=candidate['vi_scene.py'].replace('ĐANG PHÁT','ĐANG PHÁT SÓNG')
+        candidate['vi_scene.py']=candidate['vi_scene.py'].replace('AUF SENDUNG','LIVE')
     got=choose(base,signatures(candidate),**opts)
     expected=dict(parts=list(parts),assemble=build,audio=audio,mute=mute,remux=remux)
     assert got==expected,(label,got,expected)

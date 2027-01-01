@@ -13,6 +13,9 @@ def verify(n,rows):
     assert {r['n'] for r in rows}==set(JOBS[n]),('JOBS',n)
     for i,row in enumerate(rows):
         issues=faults(row)
+        if row['i']==60:
+            assert 'BLOCK_STYLE' in faults(dict(row,block_style=False))
+            assert 'DE_CH_TEXT' in faults(dict(row,locale_leaks=['THẦY DUY']))
         if 806<=row['i']<=820 and math.dist(rows[i-1]['pos'],row['pos'])>1.2:
             issues.append('DOLLY_STEP')
         if issues:raise ValueError(f"Part {n} frame {row['i']} {issues}")

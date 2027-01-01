@@ -1,4 +1,4 @@
-name: TEACHER VI • chỉ dựng phần thay đổi
+name: TEACHER DE-CH • chỉ dựng phần thay đổi
 on:
   push:
     branches: [studio/teacher39-family]
@@ -148,7 +148,7 @@ jobs:
         with:
           sparse-checkout: |
             production-v2/source/teacher-v2/camera
-            production-v2/delivery/teacher39-vi
+            production-v2/delivery/teacher39-de-ch
       - uses: actions/download-artifact@v4
         with:
           name: build-plan
@@ -166,6 +166,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f --sparse -- "$CI_STAGE/camera/pipeline/last.json"
-          if test -d fresh; then git add -f --sparse -- production-v2/delivery/teacher39-vi; fi
-          git commit -m 'TEACHER VI • verified incremental build [skip ci]'
+          if test -d fresh; then git add -f --sparse -- production-v2/delivery/teacher39-de-ch; fi
+          git commit -m 'TEACHER DE-CH • verified incremental build [skip ci]'
           git push origin HEAD:"refs/heads/$GITHUB_REF_NAME"

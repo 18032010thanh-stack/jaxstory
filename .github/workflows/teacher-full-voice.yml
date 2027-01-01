@@ -1,4 +1,4 @@
-name: TEACHER • offline Vietnamese dialogue on CPU
+name: TEACHER • offline German (de-CH) dialogue on CPU
 on: workflow_call
 permissions:
   contents: read
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout authorized project master and Vietnamese lines
+      - name: Checkout authorized project master and German (de-CH) lines
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -26,30 +26,30 @@ jobs:
           wheel=$(find "$RUNNER_TEMP/voice-wheels" -name '*.whl' -type f)
           echo "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002  $wheel" | sha256sum -c -
           pip -q install "$wheel"
-          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/vi/vi_VN/vais1000/medium'
-          model="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
-          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/vi_VN-vais1000-medium.onnx?download=true" -o "$model"
-          echo "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471  $model" | sha256sum -c -
-          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/vi_VN-vais1000-medium.onnx.json" -o "$model.json"
+          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/de/de_DE/thorsten/high'
+          model="$RUNNER_TEMP/voice-model/de_DE-thorsten-high.onnx"
+          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/de_DE-thorsten-high.onnx?download=true" -o "$model"
+          echo "9df1c43c61149ef9b39e618e2b861fbe41e1fcea9390b2dac62e8761573ea4f1  $model" | sha256sum -c -
+          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/de_DE-thorsten-high.onnx.json" -o "$model.json"
           curl -fLsS --retry 2 --max-time 60 "$base/MODEL_CARD" -o "$RUNNER_TEMP/cue-proof/MODEL_CARD"
           export MODEL_PATH="$model"
           python - <<'PY'
           import os,pathlib,hashlib
           p=pathlib.Path(os.environ['MODEL_PATH']+'.json'); b=p.read_bytes()
-          assert len(b)==6197 and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='69c398d741f9797dd41ed1f8c6a222d1dca912ef'
+          assert len(b)==4875 and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='2329bd2dfa0c3d7aac10f25fb8fabf754a01ffcf'
           PY
           echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
 
       - uses: actions/cache@v4
         with:
           path: speech-cache
-          key: teacher-speech-v1-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/lines.tsv') }}
+          key: teacher-speech-de-ch-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/lines.tsv') }}
           restore-keys: |
-            teacher-speech-v1-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-
-      - name: Fit Vietnamese lines to scene timing
+            teacher-speech-de-ch-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-
+      - name: Fit German (de-CH) lines to scene timing
         run: |
           set -euo pipefail
-          export MODEL_PATH="$RUNNER_TEMP/voice-model/vi_VN-vais1000-medium.onnx"
+          export MODEL_PATH="$RUNNER_TEMP/voice-model/de_DE-thorsten-high.onnx"
           sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /tmp/audio-install.log
           pip install -q scipy soundfile numpy
           mkdir -p voiced
@@ -66,6 +66,6 @@ jobs:
         run: python production-v2/source/teacher-v2/camera/vi/bed.py
       - uses: actions/upload-artifact@v4
         with:
-          name: teacher-vi-track
+          name: teacher-de-ch-track
           path: voiced/
           retention-days: 90

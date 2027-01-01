@@ -2,7 +2,7 @@
 import bpy as b, math, json, numpy as np
 from mathutils import Vector as V, Matrix
 from pathlib import Path
-from vi_scene import translate,hardware
+from vi_scene import translate,hardware,swiss_grade,block_style,style_check
 P=Path(__file__).parent
 audit=json.loads((P/'replay/teacher/cast_c1/Teacher_Cast_C6_look_audit.json').read_text())['asset_set']
 order='Lead Orange Brunette LeftStudent Sport BlondDark BlondWhite Nerd CatBlack AuburnPlaid SkyBlue Redhead Davis Principal'.split()
@@ -87,6 +87,7 @@ def setup(scene):
  if S.get('family39'):return
  S['family39']=True
  changed=[]
+ swiss_grade(S)
  if S.objects.get('Lead | Head') and S.objects.get('Redhead | Head'):books()
  for i,role in enumerate(order):
   for part,key in [('Torso','body'),('Left Arm','arm'),('Right Arm','arm')]+([('Left Leg','L'),('Right Leg','R')] if role=='Redhead' else []):
@@ -122,11 +123,13 @@ def setup(scene):
    if 'rectangular' in o.name:
     mod=o.modifiers.new('Soft shell edge','BEVEL');mod.width=.014;mod.segments=4
  hardware(S)
+ block_style(S,order)
  with open(P/'costume.jsonl','a') as out:out.write(json.dumps(dict(changed=changed))+'\n')
  b.context.view_layer.update()
 def perform(s,n,f):
  global S
  S=s
+ style_check(s,order)
  if n in (12,20) and "teacher_pallor_source_arm_map" in s:
   step=int(s["teacher_current_pallor_step"])
   if s.get("dye_step")!=step:

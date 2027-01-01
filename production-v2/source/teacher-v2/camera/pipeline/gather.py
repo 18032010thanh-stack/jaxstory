@@ -34,7 +34,7 @@ def fetch(item):
     dest=voice if key=='audio' else scenes
     dest.mkdir(exist_ok=True,parents=True)
     if key=='audio':
-        expected=['teacher-vi.wav','timing.json','MODEL_CARD']
+        expected=['teacher-de-ch.wav','timing.json','MODEL_CARD']
     else:
         prefix=f'{int(key):02d}'
         expected=[prefix+'-AV.mp4',prefix+'-mute.mp4',prefix+'.json',f'scene-{key}.jsonl',f'look-{key}.jsonl']
@@ -52,7 +52,7 @@ for n in [1,12,13,14,*range(2,12)]:
         assert (f,k,h)==(2*i,0,rows[i]['sha256'])
         proof.append(i)
 assert proof==list(range(1180))
-with wave.open(str(voice/'teacher-vi.wav')) as w:
+with wave.open(str(voice/'teacher-de-ch.wav')) as w:
     assert (w.getnframes(),w.getframerate())==(1180*1600,48000)
 assert len(json.loads((voice/'timing.json').read_text()))==38
 (base/'index.json').write_text(json.dumps(dict(signatures=plan['signatures'],files=inventory()),indent=2))

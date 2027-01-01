@@ -1,6 +1,5 @@
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np,math
-rng=np.random.default_rng(14)
 iv='#fff2d6';nav='#182840';gold='#efb347';red='#db2032'
 colors=['#254268','#8ecbc6','#f3e4bd','#722939','#26574c','#424972','#b06235','#adc6d8','#352949','#80465a','#3e7490','#111016']
 accent=['#678abb',iv,'#ac4966',iv,gold,iv,nav,nav,'#b5a0cf',iv,iv,red]
@@ -51,8 +50,8 @@ for i,c in enumerate(colors):
     if i==2:poly([(178,0),(334,0),(256,76)],a)
     rect(0,476,512,36,c);rect(0,478,512,5,a)
   elif part in ('L','R'):
-   fade=np.exp(-((x-260)/163)**2-((y-254)/197)**2)
-   q=fade*68+6*np.sin(.98*(x+y))+rng.normal(0,6,x.shape)+9*np.sin(y*.14+np.sin(x*.018)*2)*fade
+   fade=(x>60)&(x<390)&(y>110)&(y<375)
+   q=18+fade*12
    im=Image.fromarray(np.clip(q[:,:,None]+[23,31,46],0,255).astype('uint8'));d=ImageDraw.Draw(im)
    rect(0,0,512,49,'#0f1017');rect(0,49,512,5,'#ac8d6e')
    line([(4,125),(111,114),(190,53)],'#b0a28c',5);rect(101,2,38,70,'#374251')
@@ -61,7 +60,7 @@ for i,c in enumerate(colors):
    if part=='R':im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
   else:
    v=np.sin(x*.036+np.sin(y*.026)*2.4)+np.cos(y*.048+x*.013)+np.sin(x*.09+y*.04)
-   q=48+101*np.clip(.48+v*.32,0,1)+rng.normal(0,6,x.shape)
+   q=np.where(v>0,136.,91.)
    im=Image.fromarray(np.clip(np.stack((q,q*.094,q*.183),-1),0,255).astype('uint8'));d=ImageDraw.Draw(im)
    for flip in (1,-1):
     def shape(points,col):poly([(u if flip==1 else 512-u,v) for u,v in points],col)
@@ -77,7 +76,7 @@ for i,c in enumerate(colors):
       d.ellipse((u-5,v-5,u+5,v+5),'#dadbe1')
      line([(256+s*218,369),(256+s*135,430)],'#160e15',17)
     star(256,201,47,'#fff7eb');star(256,201,26,'#a40d1d')
-    text('ĐÊM',256,318,34,iv);rect(200,345,112,6,red)
+    text('NACHT',256,318,34,iv);rect(200,345,112,6,red)
     rect(0,474,512,38,'#15131a')
    else:
     rect(0,361,512,76,'#121017');rect(0,387,512,13,red)
@@ -134,7 +133,7 @@ for p in Path('.').glob('[0-9]*-*.png'):
   atlas.paste(tile,(sx,sy))
  atlas.save(p)
 
-# Vietnamese UI and test sheet, UV pre-compensated for the final mirrored shot.
+# Swiss UI and test sheet, UV pre-compensated for the final mirrored shot.
 def ui_font(n):
  return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
 for incoming in (True,False):
@@ -142,7 +141,7 @@ for incoming in (True,False):
  pen=ImageDraw.Draw(display)
  pen.rounded_rectangle((8,8,504,1016),38,outline='#415169',width=5)
  def circle(x,y,r,color):pen.ellipse((x-r,y-r,x+r,y+r),color)
- pen.text((256,90),'Cuộc gọi đến' if incoming else 'Đang gọi',fill='white',font=ui_font(45),anchor='mm')
+ pen.text((256,90),'Anruf' if incoming else 'Verbunden',fill='white',font=ui_font(45),anchor='mm')
  for x in (152,360):
   circle(x,248,66,'#b6703c');circle(x,248,33,'#f2ac74')
  pen.ellipse((101,213,411,466),'#db915b')
@@ -150,14 +149,14 @@ for incoming in (True,False):
  pen.ellipse((183,336,329,436),'#ffd196')
  pen.arc((220,344,292,405),0,180,fill='#513229',width=5)
  pen.ellipse((231,343,281,375),'#352320')
- pen.text((256,559),'GẤU CƯNG',font=ui_font(69),anchor='mm',fill='#fff4d9')
+ pen.text((256,559),'BÄRLI',font=ui_font(69),anchor='mm',fill='#fff4d9')
  pen.text((256,672),'♥',font=ui_font(112),anchor='mm',fill='#ff4a70')
  for x,col in ([(132,'#ef3548'),(380,'#26c791')] if incoming else [(256,'#ef3548')]):
   circle(x,848,67,col)
   pen.arc((x-42,825,x+42,886),190,350,fill='white',width=14)
  display.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save('call_'+('incoming' if incoming else 'connected')+'.png')
 page=Image.new('RGB',(768,896),'#fffdf3');pen=ImageDraw.Draw(page)
-pen.text((384,75),'KIỂM TRA TOÁN',fill='#17253c',font=ui_font(54),anchor='mm')
-pen.text((66,136),'Họ tên: _____________________',fill='#455464',font=ui_font(28))
+pen.text((384,75),'MATHEPRÜFUNG',fill='#17253c',font=ui_font(54),anchor='mm')
+pen.text((66,136),'Name: _____________________',fill='#455464',font=ui_font(28))
 for row in range(223,861,70):pen.line((72,row,696,row),fill='#617991',width=6)
 page.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save('original_math_worksheet_readable.png')

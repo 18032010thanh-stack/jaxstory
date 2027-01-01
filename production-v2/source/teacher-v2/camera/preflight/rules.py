@@ -16,6 +16,8 @@ def faults(r):
     if r['n'] in (12,14,17,20):
         require(bool(r['led']) and r['led'][0]=='Personal mic LED stays ON','TRANSMITTER')
     if r['source'] is not None:require(r['actor']==r['source'],'V1_FACE')
+    require(r['block_style'],'BLOCK_STYLE')
+    require(not r['locale_leaks'],'DE_CH_TEXT')
     require(not r["old_name"],"VI_NAME")
     require(not r['backwards'],'TEXT')
     for role,name in {'Redhead':'11-body.png','Davis':'12-body.png','Principal':'13-body.png'}.items():

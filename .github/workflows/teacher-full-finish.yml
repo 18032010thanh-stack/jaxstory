@@ -1,4 +1,4 @@
-name: TEACHER VI • ghép và đo nhiễu
+name: TEACHER DE-CH • ghép và đo nhiễu
 on:
   workflow_call:
     inputs:
@@ -32,7 +32,7 @@ jobs:
             production-v2/source/teacher-v2/camera
             teacher-comparison
             production-v2/delivery/teacher39-family
-            production-v2/delivery/teacher39-vi
+            production-v2/delivery/teacher39-de-ch
       - name: Prepare assembly tools
         id: source
         run: |
@@ -53,7 +53,7 @@ jobs:
       - name: Đo nhiễu thực tế, chuyển động và các câu thoại
         if: matrix.kind == 'master'
         run: |
-          cp voiced/timing.json delivery/thoai-vi.json
+          cp voiced/timing.json delivery/dialog-de-ch.json
           python "$CI_STAGE/camera/decode_vi.py"
       - uses: actions/upload-artifact@v4
         with:

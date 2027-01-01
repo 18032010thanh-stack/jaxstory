@@ -39,6 +39,9 @@ def observe(s,n,f,i,k,base,ca,heads,hs,engine):
         row['feet']=[min((o.matrix_world@Vector(v)).z for v in o.bound_box) for o in legs]
         row['angles']=[math.degrees(o.parent.matrix_basis.to_quaternion().angle) for o in legs]
         row['books']=[t for t in ('ALGEBRA','PHYSICS','SCIENCE','MATH') if s.objects.get('Westview '+t)]
+    row['block_style']=bool(s.get('block_set')) and not cam.data.dof.use_dof and not s.display.shading.show_specular_highlight
+    row['locale_leaks']=[o.name for o in s.objects if o.type=='FONT' and not o.hide_render and
+                         any(t in o.data.body.upper() for t in ('THẦY','TOÁN','ĐANG PHÁT','GẤU CƯNG','DUY','TRƯỜNG','BẬT','ĐẠI SỐ','HIỆU TRƯỞNG','KIỂM TRA'))]
     row["old_name"]=[o.name for o in s.objects if o.type=="FONT" and "DAVIS" in o.data.body.upper() and not o.hide_render]
     row['backwards']=[o.name for o in s.objects if o.type=='FONT' and not o.hide_render and o.scale.x>=0]
     row['issues']=faults(row)

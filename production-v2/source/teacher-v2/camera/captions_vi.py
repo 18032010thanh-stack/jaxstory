@@ -1,4 +1,4 @@
-"""VI test. Phrases follow the measured Piper intervals and are laid out after mirroring."""
+"""de-CH test. Phrases follow the measured Piper intervals and are laid out after mirroring."""
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 import numpy as np, json
@@ -11,7 +11,7 @@ def caption_track():
     assert len(cues)==len(locks)==38
     track=[('',0)]*1180
     end=0
-    assert any("Thầy Duy" in c["caption"] for c in cues) and all("davis" not in c["caption"].casefold() for c in cues)
+    assert any("Herr Meier" in c["caption"] for c in cues) and all(all(w not in c["caption"].lower() for w in ("davis","duy","thầy","ß")) for c in cues)
     for c,lock in zip(cues,locks):
         a,b=c['start'],c['end']
         assert [str(a),c['role'],c['caption']]==lock

@@ -1,4 +1,4 @@
-"""Time an offline Vietnamese Piper read to the locked 30 fps master; no sound synthesis for effects."""
+"""Time an offline German Piper read to the locked 30 fps master; no sound synthesis for effects."""
 from piper import PiperVoice
 import hashlib,os,json,wave,subprocess as sp
 from pathlib import Path
@@ -16,7 +16,7 @@ identity=hashlib.sha256(Path(os.environ['MODEL_PATH']).read_bytes()+Path(os.envi
 out=np.zeros(1180*1600,'f')
 report=[]
 for i,(_,role,text) in enumerate(lines):
-    spoken=text.replace('mic','mích').replace(' A!',' a!')
+    spoken=text.replace('Grüezi','Grüetzi').replace(' …','')
     take=cache/(hashlib.sha256((identity+spoken).encode()).hexdigest()+'.wav')
     if not take.exists():
         with wave.open(str(take),'wb') as w:voice.synthesize_wav(spoken,w)
@@ -26,7 +26,7 @@ for i,(_,role,text) in enumerate(lines):
     raw=raw[max(0,bounds[0]-500):bounds[-1]+900]
     a,b=starts[i]*1600,starts[i+1]*1600
     room=b-a-1000
-    rate=round(hz*{'thầy':.947,'tôi':1.045,'lớp':1.065,'sếp':.89,'kể':1}[role])
+    rate=round(hz*{'Lehrer':.947,'Schüler':1.045,'Klasse':1.065,'Rektor':.89,'Erzähler':1}[role])
     speed=max(.91,len(raw)/rate/(room/48000)*1.025)
     for attempt in range(4):
         buf=sp.check_output(['ffmpeg','-loglevel','error','-f','f32le','-ac','1','-ar',str(rate),'-i','-','-af',f'atempo={speed**.5},atempo={speed**.5},aresample=48000','-f','f32le','-'],input=raw.tobytes())
@@ -39,5 +39,5 @@ for i,(_,role,text) in enumerate(lines):
     out[a:a+len(x)]=x
     report.append(dict(start=starts[i],end=starts[i+1],role=role,caption=text,tempo=round(speed,3),spoken_seconds=round(len(x)/48000,3)))
     print(i,report[-1],flush=True)
-sf.write('vi.wav',out,48000,subtype='PCM_24')
+sf.write('de-ch.wav',out,48000,subtype='PCM_24')
 Path('timing.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

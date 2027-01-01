@@ -59,6 +59,8 @@ def summarize():
             else:errors['MISSED_'+code].append(i)
         test('LED',810,led=['Personal mic LED stays ON',[1,.009,.003,1]])
         test('CAMERA',1010,pos=[0,0,0])
+        test('BLOCK_STYLE',60,block_style=False)
+        test('DE_CH_TEXT',60,locale_leaks=['Schule'])
         test('STANDING',0,angles=[43,34])
         test('V1_FACE',19,actor='wrong expression')
         test('CAST',0,source=None)

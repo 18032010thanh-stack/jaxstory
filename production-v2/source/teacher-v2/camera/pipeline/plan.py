@@ -157,6 +157,7 @@ def main():
         changes=choose(state['signatures'],current,force,repack,missing)
     run=int(os.environ['GITHUB_RUN_ID'])
     for key in [str(i) for i in changes['parts']]+(['audio'] if changes['audio'] else []):sources[key]=run
+    if all(v==run for v in sources.values()):bundle=None
     plan=dict(**changes,seed=seed,bundle=bundle,signatures=current,sources=sources,commit=os.environ['GITHUB_SHA'])
     Path('plan.json').write_text(json.dumps(plan,indent=2))
     with open(os.environ['GITHUB_OUTPUT'],'a') as out:
@@ -169,6 +170,6 @@ def main():
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:print('### '+msg,file=out)
 
 def name(key):
-    return 'teacher-vi-track' if key=='audio' else 'scene-'+key
+    return 'teacher-de-ch-track' if key=='audio' else 'scene-'+key
 
 if __name__=='__main__':main()
