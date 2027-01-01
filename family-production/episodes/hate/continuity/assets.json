@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "assets": {
+    "home-shell": {
+      "category": "architecture",
+      "method": "self_build",
+      "provenance": "A2 original native authoring for this episode; project build.py",
+      "fit_note": "Original plaster return walls, floor, skirting and room depth; desk must fit father and shoulder line."
+    },
+    "workdesk": {
+      "category": "furniture",
+      "method": "self_build",
+      "provenance": "A2 original native authoring for this episode; project build.py",
+      "fit_note": "Custom sacrificial top/metal legs sized for key press and later collapse; opening contains intact desk."
+    },
+    "family-furniture": {
+      "category": "furniture",
+      "method": "self_build",
+      "provenance": "A2 original native authoring for this episode; project build.py",
+      "fit_note": "Original sofa/chair/picture block built for opening geography. Chair geometry authored; source silhouette/contact pending technical disposition."
+    },
+    "comment-ui": {
+      "category": "other",
+      "method": "self_build",
+      "provenance": "A2 original native authoring for this episode; project build.py",
+      "fit_note": "Diegetic colored comments and account profile; real licensed glyph contour mesh, no source picture."
+    },
+    "illumination": {
+      "category": "other",
+      "method": "self_build",
+      "provenance": "A2 original native authoring for this episode; project build.py",
+      "fit_note": "Warm window + sky card + rim; final art pending V1.2 lock."
+    },
+    "Kenney keyboard": {
+      "category": "specialized_small",
+      "method": "free_licensed",
+      "provenance": "Kenney public-domain individual Computer Keyboard",
+      "fit_note": "Uniformly fit to native desk. Original multi-mesh components all preserved by join and verified on loading. Final physical review independent.",
+      "search_attempts": [
+        {
+          "query": "Kenney Computer Keyboard Public Domain CC0 Poly Pizza",
+          "outcome": "Individual published Kenney model found, CC0; selected original licensed binary."
+        }
+      ],
+      "source_url": "https://poly.pizza/m/vsqTUPFSw6",
+      "license": "CC0 1.0 Universal",
+      "license_evidence": {
+        "path": "asset-rights-evidence.json",
+        "sha256": "b772b764dbf6de90259f4f145e475679f8f1f2c26f79ee11a0d4ce3b7a9ba664"
+      }
+    },
+    "Kenney monitor": {
+      "category": "specialized_small",
+      "method": "free_licensed",
+      "provenance": "Kenney public-domain individual Computer Screen",
+      "fit_note": "Uniformly fit to native desk. Original multi-mesh components all preserved by join and verified on loading. Final physical review independent.",
+      "search_attempts": [
+        {
+          "query": "Kenney Computer Screen Public Domain CC0 Poly Pizza",
+          "outcome": "Individual published Kenney model found, CC0; selected original licensed binary."
+        }
+      ],
+      "source_url": "https://poly.pizza/m/V5Qo141OcB",
+      "license": "CC0 1.0 Universal",
+      "license_evidence": {
+        "path": "asset-rights-evidence.json",
+        "sha256": "b772b764dbf6de90259f4f145e475679f8f1f2c26f79ee11a0d4ce3b7a9ba664"
+      }
+    }
+  }
+}

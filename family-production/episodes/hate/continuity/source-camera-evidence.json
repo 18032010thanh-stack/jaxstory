@@ -1,0 +1,62 @@
+{
+  "episode": "Dad Got Hate Comments",
+  "source_sha256": "682101c351c8b339fd4f8a5fe6ecded9879919c95203793a52a561416764ca2c",
+  "source_camera_cut_starts": [
+    0,
+    110,
+    171,
+    236,
+    301
+  ],
+  "coverage": "Source private full 3828 frames decoded; source ordinal cuts read from cut-neighbor boards, not camera guesses. Source JPEGs excluded.",
+  "exact_source_and_out": [
+    [
+      0,
+      54,
+      0,
+      108
+    ],
+    [
+      55,
+      85,
+      110,
+      170
+    ],
+    [
+      86,
+      117,
+      172,
+      234
+    ],
+    [
+      118,
+      150,
+      236,
+      300
+    ],
+    [
+      151,
+      190,
+      302,
+      380
+    ]
+  ],
+  "episode_library_private_checkpoint_ref": "Private sibling checkpoint maintained centrally; not a public output.",
+  "fresh_source_comparison": {
+    "method": "Mark normalized extents against a privately decoded original at exactly 2× output frame. No source stills or audio in public tree.",
+    "source_ordinals": [
+      54,
+      140,
+      200,
+      272,
+      380
+    ],
+    "requirements": [
+      "Older son left and muscular Dad right beneath heckles, solid desk in foreground",
+      "Seated Dad physically points his genuine hand into anonymous avatar foreground; NAME/FACE/FRIENDS appear on the true monitor",
+      "Return shot shows outstretched Dad, actual keyboard and real wooden desktop at bottom; sunny dressed window with rust curtains",
+      "PILLOWS at Dad chest not eyes",
+      "Only Dad probes his opposite bicep"
+    ]
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "scope": "52 specifically inspected named pairs on real R13 native Blender f1,f75,f191. Full fresh runner results must match by name or be held for three-role human/agent review; not itself approval.",
+  "pairs": [
+    {
+      "pair": [
+        "Chair ash leg",
+        "Dad chair support cushion"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Joined chair seat, wooden leg or back: the intended mechanically attached seating components share a boundary."
+    },
+    {
+      "pair": [
+        "Chair ash leg",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Chair ash leg.001",
+        "Dad chair support cushion"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Joined chair seat, wooden leg or back: the intended mechanically attached seating components share a boundary."
+    },
+    {
+      "pair": [
+        "Chair ash leg.001",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Chair ash leg.002",
+        "Dad chair support cushion"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Joined chair seat, wooden leg or back: the intended mechanically attached seating components share a boundary."
+    },
+    {
+      "pair": [
+        "Chair ash leg.002",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Chair ash leg.003",
+        "Dad chair support cushion"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Joined chair seat, wooden leg or back: the intended mechanically attached seating components share a boundary."
+    },
+    {
+      "pair": [
+        "Chair ash leg.003",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Chair curved back",
+        "Dad chair support cushion"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Joined chair seat, wooden leg or back: the intended mechanically attached seating components share a boundary."
+    },
+    {
+      "pair": [
+        "Dad chair support cushion",
+        "Torso | sculpt"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Seated Dad rests into the cushioned seat top; native support probe detects 28 local triangle contacts at nine distinct poses, zero back or thigh clipping."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Desk support"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Desk support.001"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Desk support.002"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Desk support.003"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Joinery right hand writing return"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Genuine desk return is butt-joined to the original tabletop and bolted to two named supports; contact is fixed cabinetry, not unintended moving overlap."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Kenney keyboard"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "The keyboard base rests on the real level writing surface at the joint of two supported slabs. No finger penetrates its keys in any current pose."
+    },
+    {
+      "pair": [
+        "Desk actual desktop",
+        "Kenney monitor"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Base of the real desktop monitor rests on the writing desk. The physical display is not a body or background plane."
+    },
+    {
+      "pair": [
+        "Desk support",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Desk support",
+        "Side desk stretcher"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk support.001",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Desk support.001",
+        "Side desk stretcher"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk support.002",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Desk support.002",
+        "Side desk stretcher.001"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Desk support.003",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Desk support.003",
+        "Side desk stretcher.001"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Rigid fixed join between the desk frame/support and its writing surface or brace; not an actor–environment contact."
+    },
+    {
+      "pair": [
+        "Front desk foot -1.49",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Front desk foot 7.72",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Joinery right hand writing return",
+        "Kenney keyboard"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "The keyboard base rests on the real level writing surface at the joint of two supported slabs. No finger penetrates its keys in any current pose."
+    },
+    {
+      "pair": [
+        "Joinery right hand writing return",
+        "Return support on oak 1"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Genuine desk return is butt-joined to the original tabletop and bolted to two named supports; contact is fixed cabinetry, not unintended moving overlap."
+    },
+    {
+      "pair": [
+        "Joinery right hand writing return",
+        "Return support on oak 2"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Genuine desk return is butt-joined to the original tabletop and bolted to two named supports; contact is fixed cabinetry, not unintended moving overlap."
+    },
+    {
+      "pair": [
+        "Left Leg | sculpt",
+        "Oak floor under family"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Visible native lower-foot surface at oak floor. Verified every real sole across all 191; world z lies between −0.000665 and 0.0, no unsupported foot."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "R6 | Left Arm"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "R6 | Left Leg"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "R6 | Right Arm"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "R6 | Right Leg"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "R6 | Torso"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "Redhead | Left Leg"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Visible native lower-foot surface at oak floor. Verified every real sole across all 191; world z lies between −0.000665 and 0.0, no unsupported foot."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "Redhead | Right Leg"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Visible native lower-foot surface at oak floor. Verified every real sole across all 191; world z lies between −0.000665 and 0.0, no unsupported foot."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "Return support on oak 1"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Oak floor under family",
+        "Return support on oak 2"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Bottom of an authored load-bearing furniture leg rests on the oak floor, not a moving actor."
+    },
+    {
+      "pair": [
+        "Picture – horizon",
+        "Picture – print"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Inset painted landscape appliqué sits on its own framed print; one item of static wall décor, not two colliding props."
+    },
+    {
+      "pair": [
+        "Picture – horizon.001",
+        "Picture – print.001"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Inset painted landscape appliqué sits on its own framed print; one item of static wall décor, not two colliding props."
+    },
+    {
+      "pair": [
+        "Picture – horizon.002",
+        "Picture – print.002"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Inset painted landscape appliqué sits on its own framed print; one item of static wall décor, not two colliding props."
+    },
+    {
+      "pair": [
+        "R6 | Left Arm",
+        "Underfloor margin"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "R6 | Left Leg",
+        "Underfloor margin"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "R6 | Right Arm",
+        "Underfloor margin"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "R6 | Right Leg",
+        "Underfloor margin"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "R6 | Torso",
+        "Underfloor margin"
+      ],
+      "status": "FALSE_POSITIVE",
+      "basis": "Original non-rendered block-body donor underlay (not sculpt, hair or head). Recorded by stock geometric BVH despite this exact donor part being masked; compare visible muscular counterpart and owner IDs. No actual leg or hand is excused."
+    },
+    {
+      "pair": [
+        "Sofa arm",
+        "Sofa back"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Cushion/arm/back upholstery meet along their intended sofa seam, all static across the opening."
+    },
+    {
+      "pair": [
+        "Sofa arm.001",
+        "Sofa back"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Cushion/arm/back upholstery meet along their intended sofa seam, all static across the opening."
+    },
+    {
+      "pair": [
+        "Sofa back",
+        "Sofa seat"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Cushion/arm/back upholstery meet along their intended sofa seam, all static across the opening."
+    },
+    {
+      "pair": [
+        "Sofa back",
+        "Sofa seat.001"
+      ],
+      "status": "INTENTIONAL_CONTACT",
+      "basis": "Cushion/arm/back upholstery meet along their intended sofa seam, all static across the opening."
+    }
+  ]
+}

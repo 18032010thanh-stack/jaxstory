@@ -1,0 +1,432 @@
+{
+  "episode_id": "DadGotHateComments",
+  "source_sha256": "682101c351c8b339fd4f8a5fe6ecded9879919c95203793a52a561416764ca2c",
+  "source_clock_sha256": "255dc26c28607c4078a9a5c9ab6af5ce7a3165277ef6a88c648032a0ed732974",
+  "frames": 1914,
+  "last_dialogue_frame_exclusive": 1908,
+  "vi_script_sha256": "5db8a8904733dedd6481bf2d66362557592b0a8cebea7c34c3a4a1ee598c7ef8",
+  "vi_subtitle_text_sha256": "b1d4dede719208fe5cffe2d84b56be7808c9050832601e1afd402ca5071c838d",
+  "source_and_delivery_timing": [
+    {
+      "cue": 1,
+      "source_first_ordinal": 0,
+      "picture_start": 0,
+      "picture_end_exclusive": 55,
+      "sample_48k_start": 0,
+      "sample_48k_end_exclusive": 88000,
+      "actual_vi": "Bố mình bị chê trên mạng.",
+      "caption_lines": [
+        "Bố mình bị chê trên mạng."
+      ],
+      "nominal_chars_per_second": 13.64
+    },
+    {
+      "cue": 2,
+      "source_first_ordinal": 110,
+      "picture_start": 55,
+      "picture_end_exclusive": 118,
+      "sample_48k_start": 88000,
+      "sample_48k_end_exclusive": 188800,
+      "actual_vi": "Không tên. Chẳng có ảnh.",
+      "caption_lines": [
+        "Không tên. Chẳng có ảnh."
+      ],
+      "nominal_chars_per_second": 11.43
+    },
+    {
+      "cue": 3,
+      "source_first_ordinal": 236,
+      "picture_start": 118,
+      "picture_end_exclusive": 191,
+      "sample_48k_start": 188800,
+      "sample_48k_end_exclusive": 305600,
+      "actual_vi": "“Cơ bắp độn gối à?” Bố sờ thử.",
+      "caption_lines": [
+        "“Cơ bắp độn gối à?” Bố sờ thử."
+      ],
+      "nominal_chars_per_second": 12.33
+    },
+    {
+      "cue": 4,
+      "source_first_ordinal": 382,
+      "picture_start": 191,
+      "picture_end_exclusive": 247,
+      "sample_48k_start": 305600,
+      "sample_48k_end_exclusive": 395200,
+      "actual_vi": "Mẹ gõ: “Mẹ cháu biết chưa?”",
+      "caption_lines": [
+        "Mẹ gõ: “Mẹ cháu biết chưa?”"
+      ],
+      "nominal_chars_per_second": 14.46
+    },
+    {
+      "cue": 5,
+      "source_first_ordinal": 494,
+      "picture_start": 247,
+      "picture_end_exclusive": 302,
+      "sample_48k_start": 395200,
+      "sample_48k_end_exclusive": 483200,
+      "actual_vi": "Hắn chặn mẹ. “Dám chặn mẹ à?”",
+      "caption_lines": [
+        "Hắn chặn mẹ. “Dám chặn mẹ à?”"
+      ],
+      "nominal_chars_per_second": 15.82
+    },
+    {
+      "cue": 6,
+      "source_first_ordinal": 604,
+      "picture_start": 302,
+      "picture_end_exclusive": 335,
+      "sample_48k_start": 483200,
+      "sample_48k_end_exclusive": 536000,
+      "actual_vi": "Cả nhà lục tìm.",
+      "caption_lines": [
+        "Cả nhà lục tìm."
+      ],
+      "nominal_chars_per_second": 13.64
+    },
+    {
+      "cue": 7,
+      "source_first_ordinal": 670,
+      "picture_start": 335,
+      "picture_end_exclusive": 399,
+      "sample_48k_start": 536000,
+      "sample_48k_end_exclusive": 638400,
+      "actual_vi": "Học làm hacker, bố trùm mũ đen.",
+      "caption_lines": [
+        "Học làm hacker, bố trùm mũ đen."
+      ],
+      "nominal_chars_per_second": 14.53
+    },
+    {
+      "cue": 8,
+      "source_first_ordinal": 798,
+      "picture_start": 399,
+      "picture_end_exclusive": 462,
+      "sample_48k_start": 638400,
+      "sample_48k_end_exclusive": 739200,
+      "actual_vi": "Ấn một phím. Bàn phím thủng bàn!",
+      "caption_lines": [
+        "Ấn một phím. Bàn phím thủng",
+        "bàn!"
+      ],
+      "nominal_chars_per_second": 15.24
+    },
+    {
+      "cue": 9,
+      "source_first_ordinal": 924,
+      "picture_start": 462,
+      "picture_end_exclusive": 526,
+      "sample_48k_start": 739200,
+      "sample_48k_end_exclusive": 841600,
+      "actual_vi": "“Theo tín hiệu!” Bố túm… sợi dây.",
+      "caption_lines": [
+        "“Theo tín hiệu!” Bố túm… sợi",
+        "dây."
+      ],
+      "nominal_chars_per_second": 15.47
+    },
+    {
+      "cue": 10,
+      "source_first_ordinal": 1052,
+      "picture_start": 526,
+      "picture_end_exclusive": 601,
+      "sample_48k_start": 841600,
+      "sample_48k_end_exclusive": 961600,
+      "actual_vi": "Bố lần dây qua tiệm rửa xe.",
+      "caption_lines": [
+        "Bố lần dây qua tiệm rửa xe."
+      ],
+      "nominal_chars_per_second": 10.8
+    },
+    {
+      "cue": 11,
+      "source_first_ordinal": 1202,
+      "picture_start": 601,
+      "picture_end_exclusive": 643,
+      "sample_48k_start": 961600,
+      "sample_48k_end_exclusive": 1028800,
+      "actual_vi": "Áo co thành khăn!",
+      "caption_lines": [
+        "Áo co thành khăn!"
+      ],
+      "nominal_chars_per_second": 12.14
+    },
+    {
+      "cue": 12,
+      "source_first_ordinal": 1286,
+      "picture_start": 643,
+      "picture_end_exclusive": 700,
+      "sample_48k_start": 1028800,
+      "sample_48k_end_exclusive": 1120000,
+      "actual_vi": "Ngồi trên vai bố, mình đọc:",
+      "caption_lines": [
+        "Ngồi trên vai bố, mình đọc:"
+      ],
+      "nominal_chars_per_second": 14.21
+    },
+    {
+      "cue": 13,
+      "source_first_ordinal": 1400,
+      "picture_start": 700,
+      "picture_end_exclusive": 774,
+      "sample_48k_start": 1120000,
+      "sample_48k_end_exclusive": 1238400,
+      "actual_vi": "“Gặp mày, tao tát!” Bố bước gấp.",
+      "caption_lines": [
+        "“Gặp mày, tao tát!” Bố bước",
+        "gấp."
+      ],
+      "nominal_chars_per_second": 12.97
+    },
+    {
+      "cue": 14,
+      "source_first_ordinal": 1548,
+      "picture_start": 774,
+      "picture_end_exclusive": 862,
+      "sample_48k_start": 1238400,
+      "sample_48k_end_exclusive": 1379200,
+      "actual_vi": "“Đố tìm ra tao!” Dây dẫn tới nhà xanh cùng phố.",
+      "caption_lines": [
+        "“Đố tìm ra tao!” Dây dẫn tới",
+        "nhà xanh cùng phố."
+      ],
+      "nominal_chars_per_second": 16.02
+    },
+    {
+      "cue": 15,
+      "source_first_ordinal": 1724,
+      "picture_start": 862,
+      "picture_end_exclusive": 926,
+      "sample_48k_start": 1379200,
+      "sample_48k_end_exclusive": 1481600,
+      "actual_vi": "Dưới hầm, hắn mặc đồ ngủ sọc.",
+      "caption_lines": [
+        "Dưới hầm, hắn mặc đồ ngủ sọc."
+      ],
+      "nominal_chars_per_second": 13.59
+    },
+    {
+      "cue": 16,
+      "source_first_ordinal": 1852,
+      "picture_start": 926,
+      "picture_end_exclusive": 1016,
+      "sample_48k_start": 1481600,
+      "sample_48k_end_exclusive": 1625600,
+      "actual_vi": "Tai nghe kín mít. Bắp tay to ghê!",
+      "caption_lines": [
+        "Tai nghe kín mít. Bắp tay to",
+        "ghê!"
+      ],
+      "nominal_chars_per_second": 11.0
+    },
+    {
+      "cue": 17,
+      "source_first_ordinal": 2032,
+      "picture_start": 1016,
+      "picture_end_exclusive": 1071,
+      "sample_48k_start": 1625600,
+      "sample_48k_end_exclusive": 1713600,
+      "actual_vi": "Hóa ra là gối nhét tay áo.",
+      "caption_lines": [
+        "Hóa ra là gối nhét tay áo."
+      ],
+      "nominal_chars_per_second": 14.18
+    },
+    {
+      "cue": 18,
+      "source_first_ordinal": 2142,
+      "picture_start": 1071,
+      "picture_end_exclusive": 1133,
+      "sample_48k_start": 1713600,
+      "sample_48k_end_exclusive": 1812800,
+      "actual_vi": "“May tao không ở đó, đồ cơ bắp giả!”",
+      "caption_lines": [
+        "“May tao không ở đó, đồ cơ bắp",
+        "giả!”"
+      ],
+      "nominal_chars_per_second": 17.42
+    },
+    {
+      "cue": 19,
+      "source_first_ordinal": 2266,
+      "picture_start": 1133,
+      "picture_end_exclusive": 1202,
+      "sample_48k_start": 1812800,
+      "sample_48k_end_exclusive": 1923200,
+      "actual_vi": "Bố đứng sau. Hắn giơ cốc:",
+      "caption_lines": [
+        "Bố đứng sau. Hắn giơ cốc:"
+      ],
+      "nominal_chars_per_second": 10.87
+    },
+    {
+      "cue": 20,
+      "source_first_ordinal": 2404,
+      "picture_start": 1202,
+      "picture_end_exclusive": 1260,
+      "sample_48k_start": 1923200,
+      "sample_48k_end_exclusive": 2016000,
+      "actual_vi": "“Mẹ, thêm nước ép!” Bố rót luôn.",
+      "caption_lines": [
+        "“Mẹ, thêm nước ép!” Bố rót",
+        "luôn."
+      ],
+      "nominal_chars_per_second": 16.55
+    },
+    {
+      "cue": 21,
+      "source_first_ordinal": 2520,
+      "picture_start": 1260,
+      "picture_end_exclusive": 1295,
+      "sample_48k_start": 2016000,
+      "sample_48k_end_exclusive": 2072000,
+      "actual_vi": "Mình nhắn: “Sợ à?”",
+      "caption_lines": [
+        "Mình nhắn: “Sợ à?”"
+      ],
+      "nominal_chars_per_second": 15.43
+    },
+    {
+      "cue": 22,
+      "source_first_ordinal": 2590,
+      "picture_start": 1295,
+      "picture_end_exclusive": 1346,
+      "sample_48k_start": 2072000,
+      "sample_48k_end_exclusive": 2153600,
+      "actual_vi": "Hắn chụp ảnh: “Tao mà sợ?”",
+      "caption_lines": [
+        "Hắn chụp ảnh: “Tao mà sợ?”"
+      ],
+      "nominal_chars_per_second": 15.29
+    },
+    {
+      "cue": 23,
+      "source_first_ordinal": 2692,
+      "picture_start": 1346,
+      "picture_end_exclusive": 1414,
+      "sample_48k_start": 2153600,
+      "sample_48k_end_exclusive": 2262400,
+      "actual_vi": "Ai cũng hỏi: “Ai sau lưng thế?”",
+      "caption_lines": [
+        "Ai cũng hỏi: “Ai sau lưng thế?”"
+      ],
+      "nominal_chars_per_second": 13.68
+    },
+    {
+      "cue": 24,
+      "source_first_ordinal": 2828,
+      "picture_start": 1414,
+      "picture_end_exclusive": 1460,
+      "sample_48k_start": 2262400,
+      "sample_48k_end_exclusive": 2336000,
+      "actual_vi": "Quay lại, hai gối văng ra!",
+      "caption_lines": [
+        "Quay lại, hai gối văng ra!"
+      ],
+      "nominal_chars_per_second": 16.96
+    },
+    {
+      "cue": 25,
+      "source_first_ordinal": 2920,
+      "picture_start": 1460,
+      "picture_end_exclusive": 1514,
+      "sample_48k_start": 2336000,
+      "sample_48k_end_exclusive": 2422400,
+      "actual_vi": "Bố giơ bảng: “Tôi đứng đây rồi.”",
+      "caption_lines": [
+        "Bố giơ bảng: “Tôi đứng đây",
+        "rồi.”"
+      ],
+      "nominal_chars_per_second": 17.78
+    },
+    {
+      "cue": 26,
+      "source_first_ordinal": 3028,
+      "picture_start": 1514,
+      "picture_end_exclusive": 1570,
+      "sample_48k_start": 2422400,
+      "sample_48k_end_exclusive": 2512000,
+      "actual_vi": "Hắn giơ tay định tát… rồi vẫy.",
+      "caption_lines": [
+        "Hắn giơ tay định tát… rồi vẫy."
+      ],
+      "nominal_chars_per_second": 16.07
+    },
+    {
+      "cue": 27,
+      "source_first_ordinal": 3140,
+      "picture_start": 1570,
+      "picture_end_exclusive": 1649,
+      "sample_48k_start": 2512000,
+      "sample_48k_end_exclusive": 2638400,
+      "actual_vi": "“Bố tôi đi xa thế, chỉ để ông vẫy chào?”",
+      "caption_lines": [
+        "“Bố tôi đi xa thế, chỉ để ông",
+        "vẫy chào?”"
+      ],
+      "nominal_chars_per_second": 15.19
+    },
+    {
+      "cue": 28,
+      "source_first_ordinal": 3298,
+      "picture_start": 1649,
+      "picture_end_exclusive": 1711,
+      "sample_48k_start": 2638400,
+      "sample_48k_end_exclusive": 2737600,
+      "actual_vi": "Mỗi tiếng, hắn phải khen bố một câu.",
+      "caption_lines": [
+        "Mỗi tiếng, hắn phải khen bố một",
+        "câu."
+      ],
+      "nominal_chars_per_second": 17.42
+    },
+    {
+      "cue": 29,
+      "source_first_ordinal": 3422,
+      "picture_start": 1711,
+      "picture_end_exclusive": 1801,
+      "sample_48k_start": 2737600,
+      "sample_48k_end_exclusive": 2881600,
+      "actual_vi": "Bố ngồi giường hắn, tựa hai cái gối.",
+      "caption_lines": [
+        "Bố ngồi giường hắn, tựa hai cái",
+        "gối."
+      ],
+      "nominal_chars_per_second": 12.0
+    },
+    {
+      "cue": 30,
+      "source_first_ordinal": 3602,
+      "picture_start": 1801,
+      "picture_end_exclusive": 1849,
+      "sample_48k_start": 2881600,
+      "sample_48k_end_exclusive": 2958400,
+      "actual_vi": "Ăn ngũ cốc, soát cả chính tả.",
+      "caption_lines": [
+        "Ăn ngũ cốc, soát cả chính tả."
+      ],
+      "nominal_chars_per_second": 18.12
+    },
+    {
+      "cue": 31,
+      "source_first_ordinal": 3698,
+      "picture_start": 1849,
+      "picture_end_exclusive": 1908,
+      "sample_48k_start": 2958400,
+      "sample_48k_end_exclusive": 3052800,
+      "actual_vi": "Khen bố một câu đi. Bố đọc hết đấy.",
+      "caption_lines": [
+        "Khen bố một câu đi. Bố đọc hết",
+        "đấy."
+      ],
+      "nominal_chars_per_second": 17.8
+    }
+  ],
+  "proof": {
+    "timing_only_github_run": 53009206445,
+    "dry_receipt_sha": "01528dea0f8b4358b636272c7a61993802b3b6d80d5ab5fcfd95364339f4ac4e",
+    "raw_fit": 31,
+    "audio_approval": false
+  }
+}

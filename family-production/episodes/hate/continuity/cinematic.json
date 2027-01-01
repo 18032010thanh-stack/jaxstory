@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "scene": "scene-01",
+  "source_sha256": "682101c351c8b339fd4f8a5fe6ecded9879919c95203793a52a561416764ca2c",
+  "segments": [
+    {
+      "range": [
+        0,
+        54
+      ],
+      "source_ordinals": [
+        0,
+        108
+      ],
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "7a75bb988719c42685772dd1b3ada803d819f01aae2b928e71ec649464475678"
+      },
+      "camera_intent": "Two-shot opening plus controlled slow drift; child at left and Dad at right.",
+      "location_id": "family-living-room",
+      "reason": "scene_start",
+      "reason_detail": "Establish shared room and two identities: outsider messages target Dad, not son. Warm desk foreground, family then mint wall.",
+      "transition": "start",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.13,
+        "max_turn_degrees": 1.4,
+        "basis": "Gentle authored push under 1.35 scene units over 30–55 frames, no whip or frame-wise actor reset. Up to .13 unit/frame (incl ease acceleration), modest tracking/aim adjustments."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Establish shared room and two identities: outsider messages target Dad, not son. Warm desk foreground, family then mint wall.",
+      "depth_layers": "Desk/chair/keyboard or profile-front panel in foreground; active family; structural rear and furniture.",
+      "view_reuse_reason": "Same living room observed from a deliberate different angle dictated by the identified story event.",
+      "set_reuse_reason": "It is consciously the same room, not a renamed location."
+    },
+    {
+      "range": [
+        55,
+        85
+      ],
+      "source_ordinals": [
+        110,
+        170
+      ],
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "7a75bb988719c42685772dd1b3ada803d819f01aae2b928e71ec649464475678"
+      },
+      "camera_intent": "All profile rows and actual glyph extents should remain visible, even with Dad behind the insert camera.",
+      "location_id": "family-living-room",
+      "reason": "reveal",
+      "reason_detail": "The sole story information now is the anonymous account identity; switch across monitor to its camera-readable screen.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.13,
+        "max_turn_degrees": 1.4,
+        "basis": "Gentle authored push under 1.35 scene units over 30–55 frames, no whip or frame-wise actor reset. Up to .13 unit/frame (incl ease acceleration), modest tracking/aim adjustments."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "The sole story information now is the anonymous account identity; switch across monitor to its camera-readable screen.",
+      "depth_layers": "Desk/chair/keyboard or profile-front panel in foreground; active family; structural rear and furniture.",
+      "view_reuse_reason": "Same living room observed from a deliberate different angle dictated by the identified story event.",
+      "set_reuse_reason": "It is consciously the same room, not a renamed location."
+    },
+    {
+      "range": [
+        86,
+        117
+      ],
+      "source_ordinals": [
+        172,
+        234
+      ],
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "7a75bb988719c42685772dd1b3ada803d819f01aae2b928e71ec649464475678"
+      },
+      "camera_intent": "Cross-return on parental face and delayed son’s reaction; monitor insert no longer full frame.",
+      "location_id": "family-living-room",
+      "reason": "reaction",
+      "reason_detail": "The family reacts to cruel anonymous insults; angle reverses to include expression.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.13,
+        "max_turn_degrees": 1.4,
+        "basis": "Gentle authored push under 1.35 scene units over 30–55 frames, no whip or frame-wise actor reset. Up to .13 unit/frame (incl ease acceleration), modest tracking/aim adjustments."
+      },
+      "depth_context": "interior",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "The family reacts to cruel anonymous insults; angle reverses to include expression.",
+      "depth_layers": "Desk/chair/keyboard or profile-front panel in foreground; active family; structural rear and furniture.",
+      "view_reuse_reason": "Same living room observed from a deliberate different angle dictated by the identified story event.",
+      "set_reuse_reason": "It is consciously the same room, not a renamed location."
+    },
+    {
+      "range": [
+        118,
+        150
+      ],
+      "source_ordinals": [
+        236,
+        300
+      ],
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "7a75bb988719c42685772dd1b3ada803d819f01aae2b928e71ec649464475678"
+      },
+      "camera_intent": "Change frame priority to bicep plus label rather than writing over Dad’s eyes.",
+      "location_id": "family-living-room",
+      "reason": "source_motivated_cut",
+      "reason_detail": "The pillow accusation is illustrated, allowing anticipation of the arm check.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.13,
+        "max_turn_degrees": 1.4,
+        "basis": "Gentle authored push under 1.35 scene units over 30–55 frames, no whip or frame-wise actor reset. Up to .13 unit/frame (incl ease acceleration), modest tracking/aim adjustments."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "The pillow accusation is illustrated, allowing anticipation of the arm check.",
+      "depth_layers": "Desk/chair/keyboard or profile-front panel in foreground; active family; structural rear and furniture.",
+      "view_reuse_reason": "Same living room observed from a deliberate different angle dictated by the identified story event.",
+      "set_reuse_reason": "It is consciously the same room, not a renamed location."
+    },
+    {
+      "range": [
+        151,
+        190
+      ],
+      "source_ordinals": [
+        302,
+        380
+      ],
+      "source_evidence": {
+        "path": "source-camera-evidence.json",
+        "sha256": "7a75bb988719c42685772dd1b3ada803d819f01aae2b928e71ec649464475678"
+      },
+      "camera_intent": "Opposite hand reaches and contacts bicep; reversal happens after established accusation.",
+      "location_id": "family-living-room",
+      "reason": "punchline",
+      "reason_detail": "Dad actually checks and touches his own densely sculpted bicep. The reaction only reads following the insult.",
+      "transition": "cut",
+      "motion_expected": true,
+      "continuous_path_limits": {
+        "max_step_world": 0.13,
+        "max_turn_degrees": 1.4,
+        "basis": "Gentle authored push under 1.35 scene units over 30–55 frames, no whip or frame-wise actor reset. Up to .13 unit/frame (incl ease acceleration), modest tracking/aim adjustments."
+      },
+      "depth_context": "closeup",
+      "minimum_distinct_art_hits": 1,
+      "depth_reason": "Dad actually checks and touches his own densely sculpted bicep. The reaction only reads following the insult.",
+      "depth_layers": "Desk/chair/keyboard or profile-front panel in foreground; active family; structural rear and furniture.",
+      "view_reuse_reason": "Same living room observed from a deliberate different angle dictated by the identified story event.",
+      "set_reuse_reason": "It is consciously the same room, not a renamed location."
+    }
+  ]
+}

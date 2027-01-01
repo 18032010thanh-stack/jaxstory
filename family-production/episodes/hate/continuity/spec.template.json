@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "workflow": "stylized_stages",
+  "stage": "V1.1",
+  "episode": "DadGotHateComments",
+  "scene": "scene-01",
+  "attempt": "v11-try-001",
+  "backend": "github-actions-cycles-linux-x86_64-cpu",
+  "source_clock": "source-clock.json",
+  "native_blend": "native.blend",
+  "style_contract": "contract.json",
+  "inventory": "inventory.json",
+  "native_evidence": "native.json",
+  "donor_snapshot": "donor.json",
+  "story_lock": "story.json",
+  "asset_ledger": "assets.json",
+  "physical_review": "physical.json",
+  "dependencies": [],
+  "output_ordinals": [
+    0,
+    190
+  ],
+  "blender_first_frame": 1,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "engine": "CYCLES",
+  "execution_policy": "github_actions_only",
+  "cinematic_plan": "cinematic.json"
+}

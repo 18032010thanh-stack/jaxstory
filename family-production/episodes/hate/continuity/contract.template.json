@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "style": "stylized_3d_roblox_cartoon",
+  "duration_policy": "source_clock_unchanged",
+  "source_sha256": "682101c351c8b339fd4f8a5fe6ecded9879919c95203793a52a561416764ca2c",
+  "source_clock_sha256": "255dc26c28607c4078a9a5c9ab6af5ce7a3165277ef6a88c648032a0ed732974",
+  "story_sha256": "f2a94366a04871745307cba7f21bd7905cb5750b611f664246b69107ce2bb27f",
+  "donor_snapshot_sha256": "81f5e17190c3674b33bf3241a249c5c48621a4b4ec22cd962fa54d54ce7495af",
+  "project": {
+    "id": "jax_family",
+    "branch": "jax-family",
+    "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "lifecycle": "new",
+    "canonical_donor_evidence": {
+      "path": "canonical-donor-evidence.json",
+      "sha256": "281f9c5e950ff2b9043d18f8ff72f0195f302d47a57c47d0f8f0db83841e47b1"
+    }
+  },
+  "language_policy": {
+    "mode": "vietnamese_family_owner_explicit",
+    "episode_id": "DadGotHateComments",
+    "script": "vi",
+    "voice": "vi",
+    "subtitle": "vi",
+    "why": "Latest owner instruction expressly requests Vietnamese narration and Vietnamese subtitles for this exact uploaded episode while keeping the supplied bed and effects; separately measured mix separation required.",
+    "owner_approval": {
+      "path": "owner-language-approval.json",
+      "sha256": "b19cf4a9b9fa28a6f213434cf0d3207bb6e7c5db664c3748d02e7bb4365e03ce"
+    }
+  },
+  "dialogue_script": {
+    "path": "dialogue-script-vi.txt",
+    "sha256": "5db8a8904733dedd6481bf2d66362557592b0a8cebea7c34c3a4a1ee598c7ef8"
+  },
+  "script_language_review": "31 Vietnamese cues. Every assigned natural dry cue fits its own original duration on GitHub. Final delivered dialogue, source-bed separation, subtitles and mix still require separate review. English computer names and heckles are source diegetic props, not narration.",
+  "source_roles": {
+    "narrator": {
+      "source_actor_id": "hate.older-black-haired-narrator",
+      "role": "First-person older son witnessing dad being trolled and later reading his phone on Dad’s shoulders.",
+      "location": "camera left at home, later shouldered, then basement",
+      "family_role": "older_black_hair_son",
+      "story_lead": true,
+      "whole_source_role_rationale": "Same narrator across home/street/basement. POV, hand-owned phone, shoulder support and closing reaction identify him independently of clothing. No younger child found.",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "d6d5e00d71e853a26043dd5458b1c35e1c6ae6d10dee834d08aa976a99f3adce"
+      }
+    },
+    "father": {
+      "source_actor_id": "hate.muscular-father",
+      "role": "Father targeted by online taunts, then pursues actual person and gently deflates threat.",
+      "location": "camera right at workdesk, then moves to carwash and basement",
+      "family_role": "muscular_dad",
+      "story_lead": false,
+      "whole_source_role_rationale": "Repeated massive native torso, Pal-hair shape, clumsy keystroke, cable ownership and scarf identify father. He is not the padded pajama figure.",
+      "role_evidence": {
+        "path": "source-roles-evidence.json",
+        "sha256": "d6d5e00d71e853a26043dd5458b1c35e1c6ae6d10dee834d08aa976a99f3adce"
+      }
+    }
+  },
+  "targets": {
+    "Redhead": {
+      "donor_id": "TCH-REDHEAD/canonical-family-star-jacket",
+      "donor_source_actor_id": null,
+      "canonical_actor_id": "Redhead",
+      "family_role": "redhead_older_main",
+      "story_assignment": "lead",
+      "wardrobe": "preserve",
+      "outfit_intent": "Exact approved red-and-black star jacket, black inner shirt and jeans from real canonical recipe.",
+      "outfit_elements": {
+        "outer": "red_black_streetwear_jacket",
+        "inner": "black_shirt",
+        "necklace": "star",
+        "pants": "jeans"
+      },
+      "outfit_witness": {
+        "path": "redhead-outfit-witness.json",
+        "sha256": "f2d07b95691f8cc95b99bf5cca399d797ada6d89bb2c8d423cdd10f7fe6dec85"
+      }
+    },
+    "Dad": {
+      "donor_id": "SL.CH.DAD_TANK",
+      "donor_source_actor_id": "hate.muscular-father",
+      "canonical_actor_id": "DAD | R6",
+      "family_role": "muscular_dad",
+      "story_assignment": "father",
+      "wardrobe": "preserve",
+      "outfit_intent": "Opening in verified muscular base, hood/scarf transitions occur later; no lighter replace."
+    }
+  },
+  "mapping": {
+    "narrator": {
+      "actor": "Redhead",
+      "change_intent": "canonical_family_recast",
+      "why": "Whole-source older son replaced by owner’s canonical Redhead."
+    },
+    "father": {
+      "actor": "Dad",
+      "change_intent": "retain_role",
+      "why": "Maintain true father and source role."
+    }
+  },
+  "beats": [
+    {
+      "source_ordinals": [
+        0,
+        381
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Redhead at Dad’s left sees anonymous insults; Dad is their target. Comments have neither profile picture nor name; they accuse his muscles of being pillows. Dad checks his own biceps.",
+      "intent": "Dad’s near hand goes to opposite arm only after pillow accusation. Wood desk, keyboard, monitor; each stays the same across reverse.",
+      "prop_ids": [
+        "anonymous-profile",
+        "keyboard",
+        "monitor"
+      ],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        382,
+        668
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Mom comes to the keyboard, types a parental rebuke, gets blocked herself, raises a flip-flop; the two search the house for the account-holder.",
+      "intent": "Flip-flop remains Mom’s; do not arm Dad with it. Raised sofa at next cut, not magically displaced.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        669,
+        1050
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Dad studies a hacking book and puts on a black hood. One keystroke drops the keyboard through the desktop. Redhead indicates the signal; Dad follows a physical cable instead.",
+      "intent": "Keyboard: resting on sacrificial desk panel → exclusive finger press → wood splits → keyboard falls below table and rests on floor. Dad retains own hands; no second identical keyboard in shot.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        1051,
+        1284
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Father carries yellow line out by the house; enters spinning carwash, foams up; emerging he finds the hoodie has shrunk to a scarf. Redhead is accompanying, not replacing him.",
+      "intent": "Yellow cable continuity. Sleeves/hood intact entering, foam occludes intended garment transition, scarf visible after. No change to body scale.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        1285,
+        1722
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Redhead sits on Dad’s shoulders and reads threats on his phone. Dad walks faster along cable, sees where it enters blue house, child dismounts.",
+      "intent": "Child, not Dad, holds phone. Dad still holds cable. Seat/lower legs supported on Dad’s shoulders, hand guide and a dismount before cellar stairs. No lifting child with phone hand.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        1723,
+        2141
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Dad comes down steps. Troll wears striped pajamas/headphones and types without hearing Dad. Swelled sleeves appear muscular until pillows show; father recognizes the irony, child witnesses.",
+      "intent": "Headset on troll throughout first half. Do not make troll another son just because hair is ginger. Cushions are inside sleeves, not muscles on Dad.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        2142,
+        2588
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Troll boasts he is not there while Dad stands immediately behind him. Troll lifts empty cup without looking and asks Mom for more juice; Dad, not Mom, fills it. Redhead replies on phone.",
+      "intent": "Same orange cup remains in troll hand. Milk/juice carton in Dad’s hand; carton lip aligns with cup opening, use visible stream; troll never turns to see who pours.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        2589,
+        2918
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Troll tries to prove courage with selfie. Dad is visibly behind him in the selfie. Followers warn him. He rotates in the chair, sees Dad, and two pillows fly out of sleeves.",
+      "intent": "Selfie phone in troll’s own hand, unlike Redhead phone. Two pillows leave corresponding sleeves only after turn. Keep same monitor, chair, orange cup.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        2919,
+        3297
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Dad raises sign reversing online dare. Troll raises hand as if to strike then gives a tiny embarrassed wave. Redhead points out how far Dad came.",
+      "intent": "No character is hit. Sign held by Dad; no floating placard over troll hand. Pillows stay on basement floor.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        3298,
+        3815
+      ],
+      "roles": [
+        "narrator",
+        "father"
+      ],
+      "event": "Hourly nice comments replace insults. Dad has not left. He perches on troll’s bed, leans on the former “muscles,” eats cereal and checks spelling. Redhead closes with phone; Dad sees compliment.",
+      "intent": "Clock visible beside screen; pillows on bed are reused from earlier gag. Dad holds cereal; no new actor. Preserve visible BEUTIFUL then correction to BEAUTIFUL, not auto-correction before red pen.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    },
+    {
+      "source_ordinals": [
+        3816,
+        3827
+      ],
+      "roles": [],
+      "event": "Reference appends 12 source frames of unrelated dust/flash. Preserve the six output frames without copying the unrelated footage; capped non-strobing graphic dust wipe using established scene palette.",
+      "intent": "No new actor, prop or music; artwork independent.",
+      "prop_ids": [],
+      "external_cast_reference": "source-roles-evidence.json holds whole-film roles beyond S01."
+    }
+  ],
+  "role_anchors": [
+    {
+      "scene": "scene-01",
+      "role": "narrator",
+      "output_ordinal": 0,
+      "part_id": "root",
+      "expected_world_xyz": [
+        -3.53,
+        -4.16,
+        2.61
+      ],
+      "tolerance": 0.0001,
+      "why": "The older son looks in from the left of the home writing desk; his actual world position is held across the five cameras. He does not become the younger sibling."
+    }
+  ],
+  "dialogue_timeline": {
+    "path": "vi-timebound-cue-map.json",
+    "sha256": "08cb5e28b3869f1b647f712b339f5f7b33431a33ac654eb5838ce6ccd1767ed3"
+  },
+  "subtitle_timeline": {
+    "path": "dad-hate-vi.srt",
+    "sha256": "b1d4dede719208fe5cffe2d84b56be7808c9050832601e1afd402ca5071c838d"
+  }
+}
