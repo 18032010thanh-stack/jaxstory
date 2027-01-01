@@ -115,9 +115,10 @@ def validate(root,s,clock):
                 scene_scope["schema"]==1 and scene_scope["scene"]==s["scene"],"invalid explicit scene actor scope")
         active=set(scene_scope["active_roles"])
         require(len(active)==len(scene_scope["active_roles"]) and active<=set(src) and active,"bad active scene roles")
-        source_first=clock["output_to_source_ordinal"][a]
-        source_last=(clock["output_to_source_ordinal"][b+1]-1 if b+1<len(clock["output_to_source_ordinal"]) else len(clock["source_pts"])-1)
-        expected_active={r for beat in c["beats"] if beat["source_ordinals"][1]>=source_first and beat["source_ordinals"][0]<=source_last for r in beat["roles"]}
+        # Use actual displayed source samples, not discarded source frames between
+        # 60→30 FPS samples at an odd-ordinal hard cut. Full beats still cover all source frames.
+        mapped=clock["output_to_source_ordinal"][a:b+1]
+        expected_active={r for beat in c["beats"] if any(beat["source_ordinals"][0]<=n<=beat["source_ordinals"][1] for n in mapped) for r in beat["roles"]}
         require(active==expected_active,"scene actors must exactly match intersecting full-source story beats")
         active_tgt={mp[r]["actor"] for r in active}
         episode_registry={"source_sha256":c["source_sha256"],"source_clock_sha256":c["source_clock_sha256"],"story_sha256":c["story_sha256"],
