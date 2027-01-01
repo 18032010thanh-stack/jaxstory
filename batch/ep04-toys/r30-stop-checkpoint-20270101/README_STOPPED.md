@@ -1,0 +1,7 @@
+# EP04 R30 frozen checkpoint — owner STOP
+
+This branch contains only source-safe Python authoring recipes, licensed CC0 source provenance, existing numerical checks and sanitized diagnostic logs. No workflow was added or enabled. No new GitHub render exists after last actual R29 source-material run 53130209684, whose visual result was HOLD. No final episode/stage/carry approval.
+
+The new detailed CC0 Mint red fire truck was physically fit at one constant carry size; pre-neck actual cold native source A/B/C/E/F 186 frames had no contact/support/structure/continuity flags, and actual 69 source role optics had no flags. D source interception remains unresolved. The latest partial neck authoring found target n196 all three true source facial UVs, 40/49 frames all three, and 49/49 genuine teeth plus at least one eye. It was saved before STOP but not independently cold revalidated and not rendered. Nine frames still have one eye hidden, and motion issues FAM04-S01-CHILD-CAUSE-READABILITY-015, FAM04-S01-INTERCEPT-GROUND-SUPPORT-016, FAM04-S01-PRONE-GRIN-CONTINUITY-017 remain OPEN.
+
+See R30_STOP_CHECKPOINT.json for exact frozen native SHA/size and status. The protected native bundle, canonical rig/face dependencies and logs with private paths are retained privately; never assume the public branch contains those binaries or raw original media. The official licensed source public URL/bytes/hash are documented in r30_source_license.json. No run/activation should follow this checkpoint without a later explicit owner request.

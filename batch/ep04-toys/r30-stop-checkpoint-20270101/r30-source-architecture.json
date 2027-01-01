@@ -1,0 +1,439 @@
+{
+  "new_room_architecture": [
+    {
+      "object": "R30 Source lounge continuous ceiling above camera",
+      "local_position": [
+        0.0,
+        -10.27,
+        9.25
+      ],
+      "physical_dimensions": [
+        16.0,
+        7.47,
+        0.25
+      ],
+      "material": "EP04 source material | R23 Lounge physically shaded ceiling",
+      "active_native_range": [
+        45,
+        171
+      ]
+    },
+    {
+      "object": "R30 Source lounge near side closure 0",
+      "local_position": [
+        -7.73,
+        -10.27,
+        4.72
+      ],
+      "physical_dimensions": [
+        0.25,
+        7.53,
+        9.44
+      ],
+      "material": "EP04 source material | R23 Lounge mint left shoulder",
+      "active_native_range": [
+        45,
+        171
+      ]
+    },
+    {
+      "object": "R30 Source lounge near side closure 1",
+      "local_position": [
+        7.73,
+        -10.27,
+        4.72
+      ],
+      "physical_dimensions": [
+        0.25,
+        7.53,
+        9.44
+      ],
+      "material": "EP04 source material | R23 Lounge mint right shoulder",
+      "active_native_range": [
+        45,
+        171
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous ceiling behind moving camera",
+      "local_position": [
+        0.0,
+        -16.23,
+        8.61
+      ],
+      "physical_dimensions": [
+        12.8,
+        9.76,
+        0.23
+      ],
+      "material": "EP04 source material | R23 Hall true low-view ceiling",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous maple floor behind camera",
+      "local_position": [
+        0.0,
+        -16.82,
+        -0.15
+      ],
+      "physical_dimensions": [
+        13.5,
+        8.45,
+        0.3
+      ],
+      "material": "EP04 source material | R23 Hall native maple floor extension",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous rich red runner behind camera",
+      "local_position": [
+        0.0,
+        -16.11,
+        0.018
+      ],
+      "physical_dimensions": [
+        8.0,
+        9.73,
+        0.036
+      ],
+      "material": "EP04 source material | R23 Hall runner foreground extension",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall near side closure 0",
+      "local_position": [
+        -6.29,
+        -16.23,
+        4.39
+      ],
+      "physical_dimensions": [
+        0.22,
+        9.76,
+        8.82
+      ],
+      "material": "EP04 source material | R23 Hall amber longitudinal side",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall crown cream strip 0",
+      "local_position": [
+        -6.13904,
+        -0.94,
+        8.4
+      ],
+      "physical_dimensions": [
+        0.18,
+        20.7,
+        0.2
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall near side closure 1",
+      "local_position": [
+        6.29,
+        -16.23,
+        4.39
+      ],
+      "physical_dimensions": [
+        0.22,
+        9.76,
+        8.82
+      ],
+      "material": "EP04 source material | R23 Hall amber longitudinal side.001",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall crown cream strip 1",
+      "local_position": [
+        6.13904,
+        -0.94,
+        8.4
+      ],
+      "physical_dimensions": [
+        0.18,
+        20.7,
+        0.2
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall lower cream wall 0",
+      "local_position": [
+        -6.13,
+        -0.94,
+        1.16
+      ],
+      "physical_dimensions": [
+        0.12,
+        20.7,
+        2.3
+      ],
+      "material": "EP04 source cream real painted wood wainscot",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall cream chair rail 0",
+      "local_position": [
+        -6.06257,
+        -0.94,
+        2.32
+      ],
+      "physical_dimensions": [
+        0.18,
+        20.7,
+        0.11
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous near baseboard 0",
+      "local_position": [
+        -6.13,
+        -16.16,
+        0.24
+      ],
+      "physical_dimensions": [
+        0.15,
+        9.65,
+        0.48
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous near lower wall 0",
+      "local_position": [
+        -6.13,
+        -16.16,
+        1.16
+      ],
+      "physical_dimensions": [
+        0.12,
+        9.65,
+        2.3
+      ],
+      "material": "EP04 source cream real painted wood wainscot",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall lower cream wall 1",
+      "local_position": [
+        6.13,
+        -0.94,
+        1.16
+      ],
+      "physical_dimensions": [
+        0.12,
+        20.7,
+        2.3
+      ],
+      "material": "EP04 source cream real painted wood wainscot",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall cream chair rail 1",
+      "local_position": [
+        6.06257,
+        -0.94,
+        2.32
+      ],
+      "physical_dimensions": [
+        0.18,
+        20.7,
+        0.11
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous near baseboard 1",
+      "local_position": [
+        6.13,
+        -16.16,
+        0.24
+      ],
+      "physical_dimensions": [
+        0.15,
+        9.65,
+        0.48
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source hall continuous near lower wall 1",
+      "local_position": [
+        6.13,
+        -16.16,
+        1.16
+      ],
+      "physical_dimensions": [
+        0.12,
+        9.65,
+        2.3
+      ],
+      "material": "EP04 source cream real painted wood wainscot",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source blue far door cream vertical casing 0",
+      "local_position": [
+        -1.62,
+        8.16,
+        3.06
+      ],
+      "physical_dimensions": [
+        0.21,
+        0.19,
+        6.14
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source blue far door cream vertical casing 1",
+      "local_position": [
+        1.62,
+        8.16,
+        3.06
+      ],
+      "physical_dimensions": [
+        0.21,
+        0.19,
+        6.14
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source left side red timber door",
+      "local_position": [
+        -5.99,
+        1.2,
+        3.04
+      ],
+      "physical_dimensions": [
+        0.14,
+        3.0,
+        6.04
+      ],
+      "material": "EP04 source rich red hall timber door",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source left red door cream vertical casing 0",
+      "local_position": [
+        -5.91,
+        -0.36,
+        3.08
+      ],
+      "physical_dimensions": [
+        0.22,
+        0.23,
+        6.17
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source left red door cream vertical casing 1",
+      "local_position": [
+        -5.91,
+        2.76,
+        3.08
+      ],
+      "physical_dimensions": [
+        0.22,
+        0.23,
+        6.17
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    },
+    {
+      "object": "R30 Source left red door cream header",
+      "local_position": [
+        -5.91,
+        1.2,
+        6.19
+      ],
+      "physical_dimensions": [
+        0.22,
+        3.3,
+        0.22
+      ],
+      "material": "EP04 source material | R23 Hall far door top rail",
+      "active_native_range": [
+        172,
+        220
+      ]
+    }
+  ],
+  "no_local_raster": true,
+  "no_actor_rig_pose_changes": true,
+  "source_style_approval": false
+}

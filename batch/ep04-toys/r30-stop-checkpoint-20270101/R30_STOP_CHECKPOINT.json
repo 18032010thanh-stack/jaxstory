@@ -1,0 +1,51 @@
+{
+  "state": "STOPPED_AT_OWNER_REQUEST_NO_NEW_RENDER_OR_WORKFLOW",
+  "scope": "EP04 current partial R30, not final, no stage approval",
+  "owner_stop_at_local": "2027-01-01T18:47:00+07:00",
+  "source_original_sha256": "bec65d22c3fa37d9287e748764ccd1527f938602351d0ecd555df628fea14e4b",
+  "last_actual_github_visual_run": 53130209684,
+  "last_actual_r29_render_scope": [
+    16,
+    143,
+    196
+  ],
+  "last_actual_r29_visual_result": "HOLD source material, vehicle shape, room lighting/framing",
+  "current_pre_neck_native_sha256": "c26603b54d604a2ae41de2826eaeecb057caa83bfdf59de453c757b0a0e2f41e",
+  "current_pre_neck_actual_cold_186_flags": 0,
+  "current_pre_neck_stock69_visual_logic_flags": 0,
+  "current_pre_neck_target3_native_flags": 0,
+  "current_pre_neck_focal_failure": "native197 left-eye true UV first hit original Pal Hair; no current raster",
+  "current_pre_neck_physical_flags_D_only": 12,
+  "current_pre_neck_E_F_actual_physical_flags": 0,
+  "current_new_CC0_engine_sha256": "c2f502f3013253a4e13739dd8e6155b40d1e6426c0f7744247143a170ffc022d",
+  "current_new_CC0_engine_license": "CC0-1.0",
+  "latest_partial_native_sha256": "cad568563856daa7131ba727c4ef425635a29a92edb121b977fa6c93edf21705",
+  "latest_partial_native_bytes": 9932336,
+  "latest_partial_authoring_target_197_all_three_true_uv": true,
+  "latest_partial_F49_teeth_and_1eye_authoring": 49,
+  "latest_partial_F49_all_three_authoring": 40,
+  "latest_partial_F49_one_eye_occluded_native_frames": [
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    187,
+    219,
+    220
+  ],
+  "latest_partial_native_cold_verified_after_save": false,
+  "latest_partial_no_actual_GH_raster": true,
+  "open_motion_issues": [
+    "FAM04-S01-CHILD-CAUSE-READABILITY-015",
+    "FAM04-S01-INTERCEPT-GROUND-SUPPORT-016",
+    "FAM04-S01-PRONE-GRIN-CONTINUITY-017"
+  ],
+  "unresolved_source_D_native": [
+    92,
+    125
+  ],
+  "style_current": "HOLD / not reviewed after new material and model",
+  "last_owner_instruction": "Only synchronize existing work to private durable owner storage and public-safe inert GitHub code/data, then stop. No active workflow or render launch."
+}

@@ -1,0 +1,246 @@
+
+===== inspect-truck-bounds.log =====
+18:29:58 | INFO: Data are loaded, start creating Blender stuff
+18:29:58 | INFO: Blender create Mesh node 0
+18:29:58 | INFO: glTF import finished in 0.11s
+RAW mesh Mesh 21419 19140 [(-0.3460763096809387, 0.34575653076171875), (-0.9531803727149963, 0.9528335928916931), (-0.4202619194984436, 0.42157673835754395)] ((1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0))
+section 0 1600 upper dark 0 red 107 maxZ 0.40403932332992554
+section 1 1600 upper dark 0 red 408 maxZ 0.40427201986312866
+section 2 1600 upper dark 0 red 104 maxZ 0.4023016095161438
+section 3 1600 upper dark 0 red 323 maxZ 0.40428656339645386
+section 4 1600 upper dark 0 red 592 maxZ 0.40387213230133057
+section 5 1600 upper dark 0 red 848 maxZ 0.4041411280632019
+section 6 1600 upper dark 0 red 410 maxZ 0.40400296449661255
+section 7 1600 upper dark 0 red 141 maxZ 0.4039302468299866
+section 8 1600 upper dark 0 red 88 maxZ 0.40360307693481445
+section 9 1600 upper dark 0 red 46 maxZ 0.42157673835754395
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r29-whole-source-candidate/work/r26-style-baseline/r29-CE-source-material-native.blend"
+
+Blender quit
+
+===== r30-all186-cold-reopened.log =====
+Current reopened continuous proof AB rows 44 flags 0
+Current reopened continuous proof C rows 91 flags 0
+Current reopened continuous proof E rows 137 flags 0
+Current reopened continuous proof F rows 186 flags 0
+Current reopened all186 actual source contacts/room [186, 0] flags sample []
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+Blender quit
+
+===== r30-focal-UV-reopened.log =====
+actual R24 focal features [('144', [('left_eye', True, 0.85976, 5), ('right_eye', True, 0.96337, 4), ('mouth', True, 0.87819, 5)]), ('197', [('left_eye', False, 0.79253, 4), ('right_eye', True, 0.89323, 5), ('teeth', True, 0.78005, 5)])]
+R24 UV/photon path failures [[197, 'actual UV/room light hard focal gate', 'left_eye', 'Pal Hair | 63690008', 0.793, 4]] elapsed 26.302
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+===== r30-raised-alignment.log =====
+old root, mesh None P01 unique carry-size fire engine <Matrix 4x4 (1.1337, 0.0000, 0.0000, -0.0004)
+            (0.0000, 1.1337, 0.0000,  0.0018)
+            (0.0000, 0.0000, 1.1337,  0.8892)
+            (0.0000, 0.0000, 0.0000,  1.0000)>
+18:35:25 | INFO: Data are loaded, start creating Blender stuff
+18:35:25 | INFO: Blender create Mesh node 0
+18:35:25 | INFO: glTF import finished in 0.09s
+new canonical truck physical dims [1.1542562246322632, 3.180000066757202, 1.4045264720916748]
+E actual f 126 accepted 240 best [{'dxdyz': [-0.9, 0, 0.15], 'actual_palm': [1.0568538904190063, 1.8924939632415771, 6.4612226486206055], 'actual_pos': [1.0568538904190063, 1.8924939632415771, 6.781222648620606], 'real_grip': {'Right Hand | sculpt': 65}, 'yaw': -1.6276526706799759, 'angle_change': 0.3106979429721832, 'q': [0.6185777187347412, -0.7635214328765869, 0.0012719020014628768, 0.18543162941932678], 'score': np.float32(0.10370344)}]
+E actual f 144 accepted 240 best [{'dxdyz': [-0.9, 0.1, 0], 'actual_palm': [1.0244865417480469, 1.9106040000915527, 6.443628787994385], 'actual_pos': [1.0244865417480469, 1.9106040000915527, 6.763628787994385], 'real_grip': {'Right Hand | sculpt': 66}, 'yaw': -1.6222905022893974, 'angle_change': 0.3266700804233551, 'q': [0.6215212345123291, -0.7610146999359131, 0.004191143438220024, 0.18568065762519836], 'score': np.float32(0.10082057)}]
+E actual f 171 accepted 240 best [{'dxdyz': [-0.9, 0, 0], 'actual_palm': [1.0394353866577148, 1.9130882024765015, 6.448489665985107], 'actual_pos': [1.0394353866577148, 1.9130882024765015, 6.768489665985108], 'real_grip': {'Right Hand | sculpt': 65}, 'yaw': -1.6142472202446323, 'angle_change': 0.3149140179157257, 'q': [0.6209582090377808, -0.7626752853393555, -0.002256934531033039, 0.18089215457439423], 'score': np.float32(0.06516906)}]
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r29-whole-source-candidate/work/r26-style-baseline/r29-CE-source-material-native.blend"
+
+Blender quit
+
+===== r30-room-material-only.log =====
+Info: Saved "r30-room-material-only.blend"
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r29-whole-source-candidate/work/r26-style-baseline/r29-CE-source-material-native.blend"
+
+Blender quit
+
+===== r30-source-architecture.log =====
+Info: Saved "r30-source-truck-material-architecture.blend"
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-fit-r2.blend"
+
+Blender quit
+
+===== r30-source-focal-neck.log =====
+Current actual source target197 genuine all-three candidate relative world corrections [(0, -12), (0, -15), (0, -18), (-3, -12), (3, -12), (-6, -12), (6, -12)]
+Actual source visual trajectory candidate 0 -12 constant_relative_source_yaw frames 15 all3 7
+Actual source visual trajectory candidate 0 -12 localized_source_ease frames 49 all3 39
+Actual source visual trajectory candidate 0 -15 constant_relative_source_yaw frames 15 all3 12
+Actual source visual trajectory candidate 0 -15 localized_source_ease frames 49 all3 40
+Actual source visual trajectory candidate 0 -18 constant_relative_source_yaw frames 14 all3 12
+Actual source visual trajectory candidate 0 -18 localized_source_ease frames 49 all3 40
+Actual source visual trajectory candidate -3 -12 constant_relative_source_yaw frames 14 all3 7
+Actual source visual trajectory candidate -3 -12 localized_source_ease frames 49 all3 39
+Actual source visual trajectory candidate 3 -12 constant_relative_source_yaw frames 49 all3 36
+Actual source visual trajectory candidate 3 -12 localized_source_ease frames 49 all3 39
+Actual source visual trajectory candidate -6 -12 constant_relative_source_yaw frames 13 all3 6
+Actual source visual trajectory candidate -6 -12 localized_source_ease frames 49 all3 40
+Actual source visual trajectory candidate 6 -12 constant_relative_source_yaw frames 49 all3 36
+Actual source visual trajectory candidate 6 -12 localized_source_ease frames 49 all3 39
+Selected source-correct coherent native gaze localized_source_ease -6 -12 real all3 40
+Info: Saved "r30-source-candidate-focal.blend"
+actual complete F49 canonical UV temporal native correction 0.23407482895745554 41.229438893000406
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+Blender quit
+
+===== r30-source-truck-fit-r2.log =====
+old root, mesh None P01 unique carry-size fire engine <Matrix 4x4 (1.1337, 0.0000, 0.0000, -0.0004)
+            (0.0000, 1.1337, 0.0000,  0.0018)
+            (0.0000, 0.0000, 1.1337,  0.8892)
+            (0.0000, 0.0000, 0.0000,  1.0000)>
+18:39:35 | INFO: Data are loaded, start creating Blender stuff
+18:39:35 | INFO: Blender create Mesh node 0
+18:39:35 | INFO: glTF import finished in 0.07s
+new canonical truck physical dims [1.1542562246322632, 3.180000066757202, 1.4045264720916748]
+A/B source native44 0 flags
+C source ground stable candidate (array([0.64 , 2.58 , 0.053]), -0.226)
+E source native46 checked 0 prop flags 0 screen flags
+F camera actual full sampled source fit 0.3821700804761803 (0, 6.8, 2.45, 0.0, 2.25, 37.0) [[[[0.21708261675317736, 0.24641923497108192], [0.323903007752966, 0.4295785730831052], [0.2292000004286418, 0.3723741695306608], [0.6829451657820851, 0.558525469872444]], [[0.21768370172859325, 0.24641924697193435], [0.34049189732146523, 0.4254841483824851], [0.2322619683719283, 0.37248733086413777], [0.6884267585422634, 0.5543269232563417]], [[0.2183860148898485, 0.24641924697193435], [0.3381801883291744, 0.4339123857656617], [0.2358062265465306, 0.3727405285415806], [0.6587410849824671, 0.547503940702435]], [[0.2190927551676024, 0.24641922297022845], [0.351148236923033, 0.42796640627123983], [0.23997661589641794, 0.3735865057323572], [0.6405165103047042, 0.544795873934514]], [[0.21943985744936706, 0.24641922297022845], [0.3328063724823209, 0.4276223521982997], [0.24238535446137677, 0.37340237517070196], [0.6307419341830977, 0.5431810642634783]]], [[[0.46528649974026726, 0.4422200422330821], [0.4697945787118362, 0.5325545121685955], [0.5745997447027856, 0.5080288004360464], [0.8200410421606382, 0.6189329708201761]], [[0.46565908549654333, 0.4422200422330821], [0.47838960581563006, 0.5183545405740888], [0.5764375362214685, 0.5076901021983056], [0.794662699819974, 0.611004293473431]], [[0.4660944269522116, 0.44222004125859526], [0.4853109391946937, 0.5315712503553822], [0.5783392521927364, 0.5073255726237655], [0.7426513723625368, 0.5968637961733776]], [[0.4665325144760264, 0.44222004125859526], [0.4750497594554592, 0.51877123025438], [0.579567772901558, 0.507035683601169], [0.7296510888090102, 0.5915020458438901]], [[0.4667476795574, 0.44222004125859526], [0.48272922255164574, 0.5333146855607801], [0.5815360757049526, 0.5066973712214389], [0.7224602994044489, 0.5882389779633402]]]]
+Full current A/B C E F actual rows 186 flags 0 first [] seconds 95.91915336399961
+Info: Saved "r30-source-truck-fit-r2.blend"
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-room-material-only.blend"
+
+Blender quit
+
+===== r30-source-truck-fit.log =====
+old root, mesh None P01 unique carry-size fire engine <Matrix 4x4 (1.1337, 0.0000, 0.0000, -0.0004)
+            (0.0000, 1.1337, 0.0000,  0.0018)
+            (0.0000, 0.0000, 1.1337,  0.8892)
+            (0.0000, 0.0000, 0.0000,  1.0000)>
+18:37:57 | INFO: Data are loaded, start creating Blender stuff
+18:37:57 | INFO: Blender create Mesh node 0
+18:37:57 | INFO: glTF import finished in 0.09s
+new canonical truck physical dims [1.1542562246322632, 3.180000066757202, 1.4045264720916748]
+A/B source native44 0 flags
+C source ground stable candidate (array([0.64 , 2.58 , 0.053]), -0.226)
+E source native46 checked 21 prop flags 46 screen flags
+F camera actual full sampled source fit 0.3821700804761803 (0, 6.8, 2.45, 0.0, 2.25, 37.0) [[[[0.21708261675317736, 0.24641923497108192], [0.323903007752966, 0.4295785730831052], [0.2292000004286418, 0.3723741695306608], [0.6829451657820851, 0.558525469872444]], [[0.21768370172859325, 0.24641924697193435], [0.34049189732146523, 0.4254841483824851], [0.2322619683719283, 0.37248733086413777], [0.6884267585422634, 0.5543269232563417]], [[0.2183860148898485, 0.24641924697193435], [0.3381801883291744, 0.4339123857656617], [0.2358062265465306, 0.3727405285415806], [0.6587410849824671, 0.547503940702435]], [[0.2190927551676024, 0.24641922297022845], [0.351148236923033, 0.42796640627123983], [0.23997661589641794, 0.3735865057323572], [0.6405165103047042, 0.544795873934514]], [[0.21943985744936706, 0.24641922297022845], [0.3328063724823209, 0.4276223521982997], [0.24238535446137677, 0.37340237517070196], [0.6307419341830977, 0.5431810642634783]]], [[[0.46528649974026726, 0.4422200422330821], [0.4697945787118362, 0.5325545121685955], [0.5745997447027856, 0.5080288004360464], [0.8200410421606382, 0.6189329708201761]], [[0.46565908549654333, 0.4422200422330821], [0.47838960581563006, 0.5183545405740888], [0.5764375362214685, 0.5076901021983056], [0.794662699819974, 0.611004293473431]], [[0.4660944269522116, 0.44222004125859526], [0.4853109391946937, 0.5315712503553822], [0.5783392521927364, 0.5073255726237655], [0.7426513723625368, 0.5968637961733776]], [[0.4665325144760264, 0.44222004125859526], [0.4750497594554592, 0.51877123025438], [0.579567772901558, 0.507035683601169], [0.7296510888090102, 0.5915020458438901]], [[0.4667476795574, 0.44222004125859526], [0.48272922255164574, 0.5333146855607801], [0.5815360757049526, 0.5066973712214389], [0.7224602994044489, 0.5882389779633402]]]]
+Full current A/B C E F actual rows 186 flags 67 first [{'f': 126, 'kind': 'E source focal frame', 'car_screen': [0.5190524458885193, 0.9944059252738953, 0.7094992995262146, 0.8516161441802979], 'sign': [0.15500502288341522, 0.6677079796791077, 0.4991892874240875, 0.6260625720024109], 'baby': [0.816112756729126, 0.9294484257698059, 0.26306578516960144, 0.32408350706100464]}, {'f': 127, 'kind': 'E source focal frame', 'car_screen': [0.5551224946975708, 1.0349329710006714, 0.7122098207473755, 0.8573325276374817], 'sign': [0.19096678495407104, 0.7025431394577026, 0.49878665804862976, 0.6249788403511047], 'baby': [0.851205587387085, 0.9662762880325317, 0.2612972557544708, 0.3227218687534332]}, {'f': 128, 'kind': 'E source focal frame', 'car_screen': [0.4932821989059448, 0.9574163556098938, 0.6999035477638245, 0.8404139876365662], 'sign': [0.22573372721672058, 0.7368045449256897, 0.49834734201431274, 0.6239508390426636], 'baby': [0.8858727812767029, 1.0028029680252075, 0.25940024852752686, 0.32126107811927795]}, {'f': 129, 'kind': 'E source focal frame', 'car_screen': [0.46783334016799927, 0.914845883846283, 0.6861643195152283, 0.8211273550987244], 'sign': [0.2593540549278259, 0.7704967260360718, 0.497873455286026, 0.6231347322463989], 'baby': [0.9201089143753052, 1.0390187501907349, 0.25738295912742615, 0.3197072148323059]}, {'f': 130, 'kind': 'E source focal frame', 'car_screen': [0.46766307950019836, 0.9004455208778381, 0.6742600798606873, 0.804527223110199], 'sign': [0.2918684482574463, 0.8036178946495056, 0.4971406161785126, 0.6229929327964783], 'baby': [0.9539031982421875, 1.0749075412750244, 0.25525394082069397, 0.31806662678718567]}, {'f': 131, 'kind': 'raised', 'hands': {'Right Hand | sculpt': 52}, 'actual': {'Pal Hair | 63690008': 49}}, {'f': 131, 'kind': 'E source focal frame', 'car_screen': [0.4818585515022278, 0.9043851494789124, 0.6650438904762268, 0.7919369339942932], 'sign': [0.32330942153930664, 0.8361612558364868, 0.49640750885009766, 0.6229018568992615], 'baby': [0.9872390031814575, 1.1104471683502197, 0.25302189588546753, 0.316345751285553]}] seconds 71.03398386599929
+Info: Saved "r30-source-truck-fit.blend"
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-room-material-only.blend"
+
+Blender quit
+
+===== r30-stock-physical-focal-before-face.log =====
+R24 true same palm, chassis underside and other body; active cervical head/Pal clearance: 60 49 [[112, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.741191029548645, 2.2540030479431152, 0.054802313446998596]}], [113, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.7413955926895142, 2.033566474914551, 0.07161414623260498]}], [114, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.711378276348114, 1.72567880153656, 0.11216285079717636]}], [115, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.696866512298584, 1.4795036315917969, 0.13365411758422852]}], [116, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.6226269602775574, 1.2106119394302368, 0.2801551818847656]}], [117, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.4845069944858551, 0.746246337890625, 0.5458893775939941]}], [118, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.3454943597316742, 0.07535859942436218, 0.9446396827697754]}], [119, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.27743783593177795, -0.7712057828903198, 1.3816781044006348]}], [120, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.4839934706687927, -1.140817642211914, 1.8658843040466309]}], [121, 'same toy reciprocal support not proven', {'same_palm_triangle_hits': 0, 'underside_vertex_contacts': 0, 'other_active_body_sign_contacts': [], 'toy_world_root': [0.8258355855941772, -1.3408660888671875, 2.3888211250305176]}]]
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+===== r30-stock-visual-logic-before-focal.log =====
+1 01A rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 87.024 baby aim 1.0
+12 01A rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 85.673 baby aim 0.9998
+17 01A rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 85.259 baby aim 0.9997
+23 01A rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 83.86 baby aim 0.9996
+24 01B rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 78.873 baby aim 0.9996
+35 01B rays: Dad:6,BabyBack:6 depth void 0 distinct 5 toy angle 78.373 baby aim 0.9998
+44 01B rays: Dad:6,BabyBack:6 depth void 0 distinct 7 toy angle 78.345 baby aim 1.0
+45 01C rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 0.662 baby aim 0.9981
+68 01C rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 0.862 baby aim 0.9997
+86 01C rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 1.021 baby aim 1.0
+91 01C rays: Dad:6,Red:6 depth void 0 distinct 3 toy angle 1.065 baby aim 0.0873
+92 01D rays: Baby:5 depth void 0 distinct 4 toy angle 37.805 baby aim 0.242
+106 01D rays: Baby:5 depth void 0 distinct 4 toy angle 38.818 baby aim 0.9963
+117 01D rays: Baby:6 depth void 0 distinct 5 toy angle 52.467 baby aim 0.7767
+125 01D rays: Baby:6 depth void 0 distinct 5 toy angle 27.376 baby aim -0.1984
+126 01E rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 4 toy angle 81.487 baby aim 0.9999
+138 01E rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 4 toy angle 81.667 baby aim 0.9997
+144 01E rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 81.792 baby aim 0.9997
+155 01E rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 82.024 baby aim 0.9999
+171 01E rays: Dad:6,Red:6,BabyBack:6 depth void 0 distinct 3 toy angle 82.433 baby aim 0.9959
+172 01F rays: Dad:6,Red:6 depth void 0 distinct 4 toy angle 7.224 baby aim 0.9651
+173 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.222 baby aim 0.966
+174 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.218 baby aim 0.9667
+175 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.215 baby aim 0.967
+176 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.212 baby aim 0.967
+177 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.21 baby aim 0.9577
+178 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.208 baby aim 0.9467
+179 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.207 baby aim 0.9346
+180 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.206 baby aim 0.9242
+181 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.205 baby aim 0.9182
+182 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.204 baby aim 0.9167
+183 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.202 baby aim 0.9191
+184 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.199 baby aim 0.9244
+185 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.197 baby aim 0.9312
+186 01F rays: Dad:5 depth void 0 distinct 4 toy angle 7.195 baby aim 0.9385
+187 01F rays: Dad:4 depth void 0 distinct 4 toy angle 7.193 baby aim 0.9453
+188 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.19 baby aim 0.9518
+189 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.186 baby aim 0.9597
+190 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.183 baby aim 0.9688
+191 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.18 baby aim 0.9783
+192 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.178 baby aim 0.987
+193 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.176 baby aim 0.9934
+194 01F rays: Dad:6,Red:6 depth void 0 distinct 5 toy angle 7.174 baby aim 0.997
+195 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.172 baby aim 0.9974
+196 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.171 baby aim 0.9976
+197 01F rays: Dad:6 depth void 0 distinct 5 toy angle 7.169 baby aim 0.9975
+198 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.168 baby aim 0.9972
+199 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.165 baby aim 0.9969
+200 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.163 baby aim 0.9949
+201 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.16 baby aim 0.9924
+202 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.156 baby aim 0.9895
+203 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.153 baby aim 0.9863
+204 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.149 baby aim 0.9831
+205 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.146 baby aim 0.98
+206 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.143 baby aim 0.9787
+207 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.141 baby aim 0.9774
+208 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.14 baby aim 0.976
+209 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.139 baby aim 0.9746
+210 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.138 baby aim 0.9732
+211 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.137 baby aim 0.9719
+212 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.136 baby aim 0.9707
+213 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.135 baby aim 0.9696
+214 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.134 baby aim 0.9686
+215 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.132 baby aim 0.9679
+216 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.131 baby aim 0.9673
+217 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.129 baby aim 0.9712
+218 01F rays: Dad:6 depth void 0 distinct 4 toy angle 7.128 baby aim 0.9761
+219 01F rays: Dad:6,Red:6 depth void 0 distinct 4 toy angle 7.126 baby aim 0.9807
+220 01F rays: Dad:6,Red:6 depth void 0 distinct 4 toy angle 7.125 baby aim 0.9848
+Targeted seconds 28.732
+Visual logic flags []
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+Blender quit
+
+===== r30-target-direct-reopened.log =====
+Actual reopened source-style pose/geometry and real surface/ray evidence 3 flags []
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r30-source-truck-private/r30-source-truck-material-architecture.blend"
+
+Blender quit
+
+===== r30-truck-fit-probe.log =====
+old root, mesh None P01 unique carry-size fire engine <Matrix 4x4 (1.1337, 0.0000, 0.0000, -0.0004)
+            (0.0000, 1.1337, 0.0000,  0.0018)
+            (0.0000, 0.0000, 1.1337,  0.8892)
+            (0.0000, 0.0000, 0.0000,  1.0000)>
+18:33:29 | INFO: Data are loaded, start creating Blender stuff
+18:33:29 | INFO: Blender create Mesh node 0
+18:33:29 | INFO: glTF import finished in 0.11s
+new canonical truck physical dims [1.1542562246322632, 3.180000066757202, 1.4045264720916748]
+f 1 mode carry good 5 tested 26 sample [{'position': [0.0001868605613708496, 6.055653800964356, 3.0806964778900148], 'yaw': -1.3177206587113834, 'contacts': {'Left Hand | sculpt': 178, 'Right Hand | sculpt': 680}, 'screen_bounds': [0.2153385877609253, 0.6397808790206909, 0.4414586126804352, 0.5468645691871643], 'tested': 13, 'cost': 0.17000000000000004}] fail [{'cost': 0.010000000000000009, 'root': [0.0001868605613708496, 6.215653800964356, 3.0806964778900148], 'yaw': -1.3177206587113834, 'touch': {'Left Hand | sculpt': 627, 'Right Hand | sculpt': 605}, 'bad': {'Right Arm | sculpt': 202}}]
+f 17 mode carry good 5 tested 46 sample [{'position': [-0.009054690599441528, 4.967676315307617, 2.971587553024292], 'yaw': -1.314499335193639, 'contacts': {'Left Hand | sculpt': 137, 'Right Hand | sculpt': 661}, 'screen_bounds': [0.14157553017139435, 0.6285458207130432, 0.42579472064971924, 0.54668790102005], 'tested': 24, 'cost': 0.25}] fail [{'cost': 0.010000000000000009, 'root': [-0.009054690599441528, 5.2076763153076175, 2.971587553024292], 'yaw': -1.314499335193639, 'touch': {'Left Hand | sculpt': 632, 'Right Hand | sculpt': 579}, 'bad': {'Right Arm | sculpt': 198}}]
+f 24 mode carry good 5 tested 214 sample [{'position': [-0.0190562903881073, 4.211637649536133, 2.955459728240967], 'yaw': -1.3121464563373775, 'contacts': {'Left Hand | sculpt': 142, 'Right Hand | sculpt': 672}, 'screen_bounds': [0.14906561374664307, 0.6233710646629333, 0.3915866017341614, 0.513767421245575], 'tested': 124, 'cost': 0.55}] fail [{'cost': 0.010000000000000009, 'root': [-0.0190562903881073, 4.451637649536133, 2.955459728240967], 'yaw': -1.2121464563373774, 'touch': {'Left Hand | sculpt': 466, 'Right Hand | sculpt': 542}, 'bad': {'Right Arm | sculpt': 240}}]
+f 44 mode carry good 5 tested 206 sample [{'position': [-0.01828134059906006, 3.658455047607422, 2.991670026779175], 'yaw': -1.3130696932516155, 'contacts': {'Left Hand | sculpt': 143, 'Right Hand | sculpt': 657}, 'screen_bounds': [0.11106200516223907, 0.635496973991394, 0.39317286014556885, 0.5287215709686279], 'tested': 124, 'cost': 0.55}] fail [{'cost': 0.010000000000000009, 'root': [-0.01828134059906006, 3.898455047607422, 2.991670026779175], 'yaw': -1.2130696932516154, 'touch': {'Left Hand | sculpt': 467, 'Right Hand | sculpt': 537}, 'bad': {'Right Arm | sculpt': 241}}]
+f 126 mode raised good 5 tested 5 sample [{'position': [1.8700757026672363, 1.6812421083450317, 6.650750408172607], 'yaw': -1.6276526706799759, 'contacts': {'Right Hand | sculpt': 158}, 'screen_bounds': [0.5774065256118774, 0.9536444544792175, 0.6603046655654907, 0.768997848033905], 'tested': 1, 'cost': 0.04499999999999996}] fail []
+f 144 mode raised good 5 tested 5 sample [{'position': [1.888714075088501, 1.7251718044281006, 6.735263118743896], 'yaw': -1.6222905022893974, 'contacts': {'Right Hand | sculpt': 149}, 'screen_bounds': [0.5770596861839294, 0.9575948119163513, 0.668498158454895, 0.7794167995452881], 'tested': 1, 'cost': 0.04499999999999996}] fail []
+f 171 mode raised good 5 tested 5 sample [{'position': [1.8754866123199463, 1.7531094551086426, 6.767624626159668], 'yaw': -1.6142472202446323, 'contacts': {'Right Hand | sculpt': 152}, 'screen_bounds': [0.5724477767944336, 0.9605845212936401, 0.6760227084159851, 0.7901934385299683], 'tested': 1, 'cost': 0.04499999999999996}] fail []
+f 172 mode prone good 5 tested 5 sample [{'position': [-0.8619908094406128, -2.773369073867798, 0.046], 'yaw': 0.0, 'contacts': {'Left Hand | sculpt': 378, 'Right Hand | sculpt': 527}, 'screen_bounds': [0.21606099605560303, 0.47937095165252686, 0.32466980814933777, 0.47878843545913696], 'tested': 1, 'cost': 0.0}] fail []
+f 197 mode prone good 5 tested 5 sample [{'position': [-0.8553608655929565, -5.401057243347168, 0.046], 'yaw': 0.0, 'contacts': {'Left Hand | sculpt': 356, 'Right Hand | sculpt': 353}, 'screen_bounds': [-0.13299208879470825, 0.4000794589519501, 0.14934034645557404, 0.4513532817363739], 'tested': 1, 'cost': 0.0}] fail []
+f 220 mode prone good 5 tested 5 sample [{'position': [-0.8500002026557922, -7.103862762451172, 0.046], 'yaw': 0.0, 'contacts': {'Left Hand | sculpt': 575, 'Right Hand | sculpt': 566}, 'screen_bounds': [-1.1144694089889526, 0.2635924220085144, -0.32185089588165283, 0.4141290485858917], 'tested': 1, 'cost': 0.0}] fail []
+Done non-render actual new mesh fit probe
+Blender 4.3.2
+Read blend: "[private-workspace]/ep04-toys-recovery/r29-whole-source-candidate/work/r26-style-baseline/r29-CE-source-material-native.blend"
+
+Blender quit

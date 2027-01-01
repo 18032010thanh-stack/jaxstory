@@ -1,0 +1,1791 @@
+{
+  "actual_output_native_sha256": "cad568563856daa7131ba727c4ef425635a29a92edb121b977fa6c93edf21705",
+  "actual_rows": [
+    {
+      "f": 172,
+      "source_frame": 342,
+      "same_native_head_q": [
+        0.8752199411392212,
+        -0.4815680682659149,
+        0.04521624743938446,
+        0.006152619607746601
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": null,
+      "actual_world_adjacent_rad": null,
+      "original_world_adjacent_rad": null,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.7581814341247082,
+          "clear_light_lanes": 1
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8061387147754431,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.687074632383883,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 173,
+      "source_frame": 344,
+      "same_native_head_q": [
+        0.8752197027206421,
+        -0.48156794905662537,
+        0.045216236263513565,
+        0.0061526172794401646
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.0,
+      "actual_world_adjacent_rad": 0.0,
+      "original_world_adjacent_rad": 0.0,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.7580420039594173,
+          "clear_light_lanes": 1
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8058699853718281,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6867944244295359,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 174,
+      "source_frame": 346,
+      "same_native_head_q": [
+        0.8752198219299316,
+        -0.48156800866127014,
+        0.04521624371409416,
+        0.006152618210762739
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.0,
+      "actual_world_adjacent_rad": 0.000690533990011923,
+      "original_world_adjacent_rad": 0.000690533990011923,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.7579252980649471,
+          "clear_light_lanes": 1
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8056020867079496,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6865362538956106,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 175,
+      "source_frame": 348,
+      "same_native_head_q": [
+        0.8752199411392212,
+        -0.4815680682659149,
+        0.04521624743938446,
+        0.006152619607746601
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.0,
+      "actual_world_adjacent_rad": 0.0,
+      "original_world_adjacent_rad": 0.0,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.7578046508133411,
+          "clear_light_lanes": 1
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.805334210395813,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6862745149992406,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 176,
+      "source_frame": 350,
+      "same_native_head_q": [
+        0.8752199411392212,
+        -0.48156803846359253,
+        0.04521624743938446,
+        0.006152620539069176
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.0,
+      "actual_world_adjacent_rad": 0.0,
+      "original_world_adjacent_rad": 0.0,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.757673267275095,
+          "clear_light_lanes": 1
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8050657585263252,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6860021981410682,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 177,
+      "source_frame": 352,
+      "same_native_head_q": [
+        0.8086318969726562,
+        -0.5868843793869019,
+        0.03887951374053955,
+        0.013021599501371384
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.25006556296261895,
+      "actual_world_adjacent_rad": 0.2497039752299273,
+      "original_world_adjacent_rad": 0.2497039752299273,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.8617203161120415,
+          "clear_light_lanes": 2
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9151846179738641,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8521283091977239,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 178,
+      "source_frame": 354,
+      "same_native_head_q": [
+        0.7342820167541504,
+        -0.6778441667556763,
+        0.03175651282072067,
+        0.018676841631531715
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.23579991735146713,
+      "actual_world_adjacent_rad": 0.2354388604130189,
+      "original_world_adjacent_rad": 0.2354388604130189,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8992227191338316,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9587901147824596,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9533546450547874,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 179,
+      "source_frame": 356,
+      "same_native_head_q": [
+        0.65533846616745,
+        -0.7545995116233826,
+        0.024030528962612152,
+        0.023096665740013123
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.2210423615745995,
+      "actual_world_adjacent_rad": 0.2206821465623193,
+      "original_world_adjacent_rad": 0.2206821465623193,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8812387129291892,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9468131507746875,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9938858468667604,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 180,
+      "source_frame": 358,
+      "same_native_head_q": [
+        0.574772834777832,
+        -0.8177369236946106,
+        0.015857307240366936,
+        0.02628808468580246
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.20555653199302287,
+      "actual_world_adjacent_rad": 0.20519484764592905,
+      "original_world_adjacent_rad": 0.20519484764592905,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8216714607551694,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8931726743467152,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9833359327167273,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 181,
+      "source_frame": 360,
+      "same_native_head_q": [
+        0.4953881502151489,
+        -0.8681800365447998,
+        0.0073628174141049385,
+        0.0282784104347229
+      ],
+      "original_native_delta_rad": 1.6858739404357617e-07,
+      "adjacent_native_delta_rad": 0.1889890971023194,
+      "actual_world_adjacent_rad": 0.18862740651534,
+      "original_world_adjacent_rad": 0.18862740651534,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7347049093805254,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8121689583640546,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9342394580598921,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 182,
+      "source_frame": 362,
+      "same_native_head_q": [
+        0.41988199949264526,
+        -0.907110869884491,
+        -0.0013579665683209896,
+        0.02910829707980156
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.17085410189102604,
+      "actual_world_adjacent_rad": 0.1704960521261877,
+      "original_world_adjacent_rad": 0.1704960521261877,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.633439315482974,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7170737758278847,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8600966911762953,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 183,
+      "source_frame": 364,
+      "same_native_head_q": [
+        0.35094088315963745,
+        -0.9358978271484375,
+        -0.010241590440273285,
+        0.028826063498854637
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.1505069664466719,
+      "actual_world_adjacent_rad": 0.15014819864693627,
+      "original_world_adjacent_rad": 0.15014819864693627,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5294142118655145,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6196245853789151,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7741320333443582,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 184,
+      "source_frame": 366,
+      "same_native_head_q": [
+        0.2913735806941986,
+        -0.956020712852478,
+        -0.019255435094237328,
+        0.027483515441417694
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.1270796185707065,
+      "actual_world_adjacent_rad": 0.1267243093217146,
+      "original_world_adjacent_rad": 0.1267243093217146,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.4326959438621998,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5300893746316433,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6887172916904092,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 185,
+      "source_frame": 368,
+      "same_native_head_q": [
+        0.24428915977478027,
+        -0.9689606428146362,
+        -0.028394047170877457,
+        0.02513374388217926
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.09947591262004463,
+      "actual_world_adjacent_rad": 0.09912282529347594,
+      "original_world_adjacent_rad": 0.09912282529347594,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.35228835232555866,
+          "clear_light_lanes": 3
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.45768660493195057,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6153157339431345,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 186,
+      "source_frame": 370,
+      "same_native_head_q": [
+        0.21332192420959473,
+        -0.9760113954544067,
+        -0.03766782581806183,
+        0.021832939237356186
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.06650259997818354,
+      "actual_world_adjacent_rad": 0.06616107391531213,
+      "original_world_adjacent_rad": 0.06616107391531213,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.29677996411919594,
+          "clear_light_lanes": 3
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.41114774346351624,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5647274907678366,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 187,
+      "source_frame": 372,
+      "same_native_head_q": [
+        0.2028641253709793,
+        -0.9779156446456909,
+        -0.047073569148778915,
+        0.01765071041882038
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.029588661448766373,
+      "actual_world_adjacent_rad": 0.029354049339804716,
+      "original_world_adjacent_rad": 0.029354049339804716,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": false,
+          "incidence": 0.2749797943979502,
+          "clear_light_lanes": 3
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.39928732067346573,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5473611457273364,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 188,
+      "source_frame": 374,
+      "same_native_head_q": [
+        0.2181519716978073,
+        -0.9741936326026917,
+        -0.05652685463428497,
+        0.012699421495199203
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.0380113129039609,
+      "actual_world_adjacent_rad": 0.038329887195604095,
+      "original_world_adjacent_rad": 0.038329887195604095,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.2961461264640093,
+          "clear_light_lanes": 3
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.431107047945261,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5728562637232244,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 189,
+      "source_frame": 376,
+      "same_native_head_q": [
+        0.26092466711997986,
+        -0.9625327587127686,
+        -0.07325290143489838,
+        0.009132998064160347
+      ],
+      "original_native_delta_rad": 0.0173460676030868,
+      "adjacent_native_delta_rad": 0.09503955729479296,
+      "actual_world_adjacent_rad": 0.09538775569151829,
+      "original_world_adjacent_rad": 0.09902893044570317,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.35618256125599146,
+          "clear_light_lanes": 3
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5117597337812185,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.639491243287921,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 190,
+      "source_frame": 378,
+      "same_native_head_q": [
+        0.33345672488212585,
+        -0.9374101161956787,
+        -0.0997958779335022,
+        0.010490801185369492
+      ],
+      "original_native_delta_rad": 0.060694722366909204,
+      "adjacent_native_delta_rad": 0.16250224016107365,
+      "actual_world_adjacent_rad": 0.16284852988950788,
+      "original_world_adjacent_rad": 0.17363559170925807,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.45020451257005334,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6402630843222141,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7389952633529902,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 191,
+      "source_frame": 380,
+      "same_native_head_q": [
+        0.4368796944618225,
+        -0.8901883959770203,
+        -0.1277395486831665,
+        0.01957886852324009
+      ],
+      "original_native_delta_rad": 0.11706986178305541,
+      "adjacent_native_delta_rad": 0.23499182452776848,
+      "actual_world_adjacent_rad": 0.23533937663413496,
+      "original_world_adjacent_rad": 0.2518164337574729,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5694734614808112,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7984278458170593,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8493206482380629,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 192,
+      "source_frame": 382,
+      "same_native_head_q": [
+        0.5614219903945923,
+        -0.8133657574653625,
+        -0.14772506058216095,
+        0.037663403898477554
+      ],
+      "original_native_delta_rad": 0.17341550659130053,
+      "adjacent_native_delta_rad": 0.2978569095372312,
+      "actual_world_adjacent_rad": 0.2982069758082487,
+      "original_world_adjacent_rad": 0.3166872519720632,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6759859852027148,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9384064916521311,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9192625600844622,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 193,
+      "source_frame": 384,
+      "same_native_head_q": [
+        0.6883262395858765,
+        -0.7065718770027161,
+        -0.152306467294693,
+        0.061368897557258606
+      ],
+      "original_native_delta_rad": 0.21674669666312676,
+      "adjacent_native_delta_rad": 0.3356092885680031,
+      "actual_world_adjacent_rad": 0.33595813281854925,
+      "original_world_adjacent_rad": 0.35139391471617604,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7170107844285667,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.999037196743302,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.89439791534096,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 194,
+      "source_frame": 386,
+      "same_native_head_q": [
+        0.8015751242637634,
+        -0.5755960941314697,
+        -0.13917654752731323,
+        0.0824437364935875
+      ],
+      "original_native_delta_rad": 0.23407476610267566,
+      "adjacent_native_delta_rad": 0.3502852082610514,
+      "actual_world_adjacent_rad": 0.35063197782161143,
+      "original_world_adjacent_rad": 0.3572617611391556,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6611712137237191,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9428879641927779,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7557270787656307,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 195,
+      "source_frame": 388,
+      "same_native_head_q": [
+        0.8004125952720642,
+        -0.5788711309432983,
+        -0.13315847516059875,
+        0.0807255208492279
+      ],
+      "original_native_delta_rad": 0.23407482895745554,
+      "adjacent_native_delta_rad": 0.014335886219993373,
+      "actual_world_adjacent_rad": 0.014151765048444155,
+      "original_world_adjacent_rad": 0.014134907598756992,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6707451064139605,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9460838476661593,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7640309445559978,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 196,
+      "source_frame": 390,
+      "same_native_head_q": [
+        0.7992089986801147,
+        -0.5821171402931213,
+        -0.12713374197483063,
+        0.07900337874889374
+      ],
+      "original_native_delta_rad": 0.23407380806903214,
+      "adjacent_native_delta_rad": 0.014319248526615373,
+      "actual_world_adjacent_rad": 0.014134908021017169,
+      "original_world_adjacent_rad": 0.014151765048444155,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6802085703238845,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9490828742273152,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7721797302365303,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 197,
+      "source_frame": 392,
+      "same_native_head_q": [
+        0.797964334487915,
+        -0.5853335857391357,
+        -0.12110263854265213,
+        0.07727742195129395
+      ],
+      "original_native_delta_rad": 0.23407278019229055,
+      "adjacent_native_delta_rad": 0.014302588047671887,
+      "actual_world_adjacent_rad": 0.014134908021017169,
+      "original_world_adjacent_rad": 0.014151765048444155,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6895674839615822,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9518859926611185,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7801783308386803,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 198,
+      "source_frame": 394,
+      "same_native_head_q": [
+        0.7966783046722412,
+        -0.5885201692581177,
+        -0.11506543308496475,
+        0.07554767280817032
+      ],
+      "original_native_delta_rad": 0.23407382203699006,
+      "adjacent_native_delta_rad": 0.014285908993822111,
+      "actual_world_adjacent_rad": 0.014134907598756992,
+      "original_world_adjacent_rad": 0.014134907598756992,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6988277435302734,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9544944018125534,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7880324684083462,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 199,
+      "source_frame": 396,
+      "same_native_head_q": [
+        0.7953514456748962,
+        -0.5916771292686462,
+        -0.10902256518602371,
+        0.0738142728805542
+      ],
+      "original_native_delta_rad": 0.23407480800561564,
+      "adjacent_native_delta_rad": 0.014319247668155888,
+      "actual_world_adjacent_rad": 0.014134907177502185,
+      "original_world_adjacent_rad": 0.014134907177502185,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7079932689666748,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9569076225161552,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.795744962990284,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 200,
+      "source_frame": 398,
+      "same_native_head_q": [
+        0.7128128409385681,
+        -0.68994140625,
+        -0.11174819618463516,
+        0.05823015421628952
+      ],
+      "original_native_delta_rad": 0.2340738290209687,
+      "adjacent_native_delta_rad": 0.2587824671936623,
+      "actual_world_adjacent_rad": 0.2584302287325101,
+      "original_world_adjacent_rad": 0.2584283707395585,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7603925514267758,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.999213888309896,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9060827996581793,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 201,
+      "source_frame": 400,
+      "same_native_head_q": [
+        0.6258135437965393,
+        -0.7715307474136353,
+        -0.1072191372513771,
+        0.04001953825354576
+      ],
+      "original_native_delta_rad": 0.22111693809660127,
+      "adjacent_native_delta_rad": 0.24162362858670738,
+      "actual_world_adjacent_rad": 0.24127220798344667,
+      "original_world_adjacent_rad": 0.24546568702375277,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7576161238830537,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9761946611106396,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9509904377628118,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 202,
+      "source_frame": 402,
+      "same_native_head_q": [
+        0.5391955971717834,
+        -0.8369467854499817,
+        -0.09166791290044785,
+        0.019626548513770103
+      ],
+      "original_native_delta_rad": 0.18769217524317025,
+      "adjacent_native_delta_rad": 0.22318071024040145,
+      "actual_world_adjacent_rad": 0.22283252844735016,
+      "original_world_adjacent_rad": 0.23222176501918432,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.719089042628184,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9038859312422574,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9433691222220659,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 203,
+      "source_frame": 404,
+      "same_native_head_q": [
+        0.45423194766044617,
+        -0.8882953524589539,
+        -0.06785010546445847,
+        0.0012181680649518967
+      ],
+      "original_native_delta_rad": 0.14197609923241708,
+      "adjacent_native_delta_rad": 0.20756842547769924,
+      "actual_world_adjacent_rad": 0.20722526162513724,
+      "original_world_adjacent_rad": 0.2185555304094946,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6533116833306849,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7970511701423675,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8934130459092557,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 204,
+      "source_frame": 406,
+      "same_native_head_q": [
+        0.3717270493507385,
+        -0.9274114370346069,
+        -0.0395975187420845,
+        -0.01262336689978838
+      ],
+      "original_native_delta_rad": 0.09215498209670427,
+      "adjacent_native_delta_rad": 0.19322476172176992,
+      "actual_world_adjacent_rad": 0.1928858812149185,
+      "original_world_adjacent_rad": 0.2042405279016369,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5674239359796047,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6685458905994892,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8110943533247337,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 205,
+      "source_frame": 408,
+      "same_native_head_q": [
+        0.2922368049621582,
+        -0.9560543298721313,
+        -0.011263759806752205,
+        -0.020757121965289116
+      ],
+      "original_native_delta_rad": 0.04642115884288206,
+      "adjacent_native_delta_rad": 0.17903465588475748,
+      "actual_world_adjacent_rad": 0.17869430913677053,
+      "original_world_adjacent_rad": 0.188957508815051,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.46762015484273434,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5297785233706236,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7063148459419608,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 206,
+      "source_frame": 410,
+      "same_native_head_q": [
+        0.30365538597106934,
+        -0.9525096416473389,
+        0.012913699261844158,
+        -0.018766505643725395
+      ],
+      "original_native_delta_rad": 0.012937171490613558,
+      "adjacent_native_delta_rad": 0.054088578030975804,
+      "actual_world_adjacent_rad": 0.054260235872090945,
+      "original_world_adjacent_rad": 0.024286928243845332,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5008205994963646,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5330198900774121,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7239888689946383,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 207,
+      "source_frame": 412,
+      "same_native_head_q": [
+        0.3108930289745331,
+        -0.9499194025993347,
+        0.028040725737810135,
+        -0.014579495415091515
+      ],
+      "original_native_delta_rad": 3.3717478808715265e-07,
+      "adjacent_native_delta_rad": 0.034952650079121586,
+      "actual_world_adjacent_rad": 0.03511598843530854,
+      "original_world_adjacent_rad": 0.024296743248037225,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5207709642127156,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5357059743255377,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7346062785945833,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 208,
+      "source_frame": 414,
+      "same_native_head_q": [
+        0.31544116139411926,
+        -0.9481616020202637,
+        0.03751372918486595,
+        -0.008905330672860146
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.02413922143755387,
+      "actual_world_adjacent_rad": 0.024296742523344118,
+      "original_world_adjacent_rad": 0.024296742523344118,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5324243130162358,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5381294582039118,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7410838385112584,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 209,
+      "source_frame": 416,
+      "same_native_head_q": [
+        0.31994327902793884,
+        -0.9462655186653137,
+        0.04698125645518303,
+        -0.0032298665028065443
+      ],
+      "original_native_delta_rad": 2.3841857910156266e-07,
+      "adjacent_native_delta_rad": 0.024119462120327343,
+      "actual_world_adjacent_rad": 0.024306552839732647,
+      "original_world_adjacent_rad": 0.024296741799235893,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5440665213391185,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5406453898176551,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7475218488834798,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 210,
+      "source_frame": 418,
+      "same_native_head_q": [
+        0.32439887523651123,
+        -0.9442318677902222,
+        0.056441955268383026,
+        0.002446066588163376
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.024129345240851235,
+      "actual_world_adjacent_rad": 0.024296742523344118,
+      "original_world_adjacent_rad": 0.024286927519444508,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5556898703798652,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5432513053528965,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7539151604287326,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 211,
+      "source_frame": 420,
+      "same_native_head_q": [
+        0.32880717515945435,
+        -0.9420604705810547,
+        0.06589442491531372,
+        0.008121642284095287
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.024129343802612866,
+      "actual_world_adjacent_rad": 0.024277108547627706,
+      "original_world_adjacent_rad": 0.024277108547627706,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5672893524169922,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5459465174935758,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7602604869753122,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 212,
+      "source_frame": 422,
+      "same_native_head_q": [
+        0.33316755294799805,
+        -0.9397517442703247,
+        0.07533728331327438,
+        0.013796033337712288
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.024129343802612866,
+      "actual_world_adjacent_rad": 0.024296742523344118,
+      "original_world_adjacent_rad": 0.024296742523344118,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5788592724129558,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5487286220304668,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7665534634143114,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 213,
+      "source_frame": 424,
+      "same_native_head_q": [
+        0.3374793827533722,
+        -0.9373061060905457,
+        0.08476916700601578,
+        0.019468417391180992
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.02413922359579481,
+      "actual_world_adjacent_rad": 0.024296742523344118,
+      "original_world_adjacent_rad": 0.024296743248037225,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5903943507000804,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5515948166139424,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7727889311499894,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 214,
+      "source_frame": 426,
+      "same_native_head_q": [
+        0.34174206852912903,
+        -0.934723973274231,
+        0.09418870508670807,
+        0.025137964636087418
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.024129345241440194,
+      "actual_world_adjacent_rad": 0.024296741799235893,
+      "original_world_adjacent_rad": 0.024296742523344118,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6018906012177467,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.554542959202081,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7789631215855479,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 215,
+      "source_frame": 428,
+      "same_native_head_q": [
+        0.34595492482185364,
+        -0.9320056438446045,
+        0.10359452664852142,
+        0.030803848057985306
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.02412934452173206,
+      "actual_world_adjacent_rad": 0.024296741799235893,
+      "original_world_adjacent_rad": 0.024296741799235893,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.613343427889049,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.5575700998306274,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.785070569254458,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 216,
+      "source_frame": 430,
+      "same_native_head_q": [
+        0.35011738538742065,
+        -0.9291514754295349,
+        0.11298523843288422,
+        0.03646524250507355
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.024139222876381185,
+      "actual_world_adjacent_rad": 0.024296741799235893,
+      "original_world_adjacent_rad": 0.024296741799235893,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.6247478807345033,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.560673629399389,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7911073006689548,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 217,
+      "source_frame": 432,
+      "same_native_head_q": [
+        0.5064931511878967,
+        -0.8540216088294983,
+        0.11309587955474854,
+        0.03634500503540039
+      ],
+      "original_native_delta_rad": 1.6858739404357617e-07,
+      "adjacent_native_delta_rad": 0.34741190686212886,
+      "actual_world_adjacent_rad": 0.3477724421844359,
+      "original_world_adjacent_rad": 0.3477724421844359,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8249606722965837,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7796346086543053,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9546892484650016,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 218,
+      "source_frame": 434,
+      "same_native_head_q": [
+        0.6496032476425171,
+        -0.7518424987792969,
+        0.1085045114159584,
+        0.031232576817274094
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.35241201976750774,
+      "actual_world_adjacent_rad": 0.3527716042923944,
+      "original_world_adjacent_rad": 0.3527716042923944,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.930158628616482,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.908591853454709,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9968096934899222,
+          "clear_light_lanes": 5
+        }
+      },
+      "all_three_visible": true,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 219,
+      "source_frame": 436,
+      "same_native_head_q": [
+        0.7672756314277649,
+        -0.6328726410865784,
+        0.10141174495220184,
+        0.02181202545762062
+      ],
+      "original_native_delta_rad": 2.3841857910156266e-07,
+      "adjacent_native_delta_rad": 0.3358925189638473,
+      "actual_world_adjacent_rad": 0.3362503535577628,
+      "original_world_adjacent_rad": 0.3362503535577628,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.9182907091453671,
+          "clear_light_lanes": 4
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9167453460395336,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.9092149585485458,
+          "clear_light_lanes": 4
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    },
+    {
+      "f": 220,
+      "source_frame": 438,
+      "same_native_head_q": [
+        0.8630747199058533,
+        -0.4961853623390198,
+        0.09396693110466003,
+        0.00850575789809227
+      ],
+      "original_native_delta_rad": 0.0,
+      "adjacent_native_delta_rad": 0.3356142948083872,
+      "actual_world_adjacent_rad": 0.3359716898891173,
+      "original_world_adjacent_rad": 0.3359716898891173,
+      "features": {
+        "left_eye": {
+          "native_actual_UV_hit": "Pal Hair | 63690008",
+          "genuine_feature": false,
+          "incidence": 0.7905571311712265,
+          "clear_light_lanes": 5
+        },
+        "right_eye": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.8005799409002066,
+          "clear_light_lanes": 5
+        },
+        "teeth": {
+          "native_actual_UV_hit": "R6 | Head",
+          "genuine_feature": true,
+          "incidence": 0.7052582707256079,
+          "clear_light_lanes": 3
+        }
+      },
+      "all_three_visible": false,
+      "genuine_teeth_and_one_eye": true
+    }
+  ],
+  "same_role_original_graph_unchanged": true,
+  "scope": "F49 real Misc59 continuous visible teeth and at least one genuine eye; target197 must be all3, report remaining hair-occluded eye frames; unresolved whole motion ID still OPEN, no visual or raster pass",
+  "whole_motion_017_OPEN": true,
+  "world_aim_adjustment_pitch_yaw_deg": [
+    -6,
+    -12
+  ],
+  "mode": "localized_source_ease",
+  "both_eyes_and_teeth_all49_count": 40,
+  "other_eye_occlusion_native_frames": [
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    187,
+    219,
+    220
+  ],
+  "max_adjacent_radian": 0.35241201976750774,
+  "elapsed_s": 41.22838116799994
+}
