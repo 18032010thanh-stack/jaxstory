@@ -119,24 +119,28 @@ def redhead(role,x,y,z,scale,show_legs=True):
     return obj
 
 # Redhead perches on the upper edge of the subscribe sign.
-solo=redhead('Redhead',0,.29,3.3,1.0)
+solo=redhead('Redhead',0,-.055,3.3,1.0)
 solo.rotation_euler.z=math.radians(-14)
 joint('Redhead','Torso').rotation_euler=(math.radians(3),math.radians(-6),0)
 joint('Redhead','Head').rotation_euler=(math.radians(-6),math.radians(9),math.radians(16))
 joint('Redhead','Left Arm').rotation_euler=(math.radians(-21),math.radians(20),0)
 joint('Redhead','Right Arm').rotation_euler=(math.radians(-36),math.radians(125),math.radians(8))
-joint('Redhead','Left Leg').rotation_euler=(math.radians(-92),0,math.radians(-8))
-joint('Redhead','Right Leg').rotation_euler=(math.radians(-80),0,math.radians(11))
+joint('Redhead','Left Leg').rotation_euler=(math.radians(-90),0,math.radians(-8))
+joint('Redhead','Right Leg').rotation_euler=(math.radians(-90),0,math.radians(11))
 
 board=st.empty('Subscribe sign assembly',(0,0,2.71))
-cube('Subscribe seat block',(0,.03,-.025),(5.27,1.04,1.17),'9f1e31',board,bevel=.13)
+cube('Subscribe seat block',(0,.095,-.025),(5.27,1.20,1.17),'9f1e31',board,bevel=.085)
 cube('Subscribe red face',(0,-.471,.006),(5.23,.185,1.11),'e52a3e',board,bevel=.13)
 b.context.view_layer.update()
 leg_parts=[b.data.objects['Redhead | '+side+' Leg'] for side in ('Left','Right')]
-low=min((ob.matrix_world @ V(co)).z for ob in leg_parts for co in ob.bound_box)
-support=board.location.z+.560
-solo.location.z+=support-low+.005
+seat= b.data.objects['Subscribe seat block']
+seat_corners=[seat.matrix_world @ V(co) for co in seat.bound_box]
+support=max(point.z for point in seat_corners)
+low=min((ob.matrix_world @ vertex.co).z for ob in leg_parts for vertex in ob.data.vertices)
+solo.location.z+=support-low-.008
 solo['seat_surface_z']=support
+# A small tonal contact shadow stays flush on the top, away from the lettering.
+st.oval(board,(0,-.085,support-board.location.z+.003),(2.21,.63,.007),'7e1828')
 label=b.data.curves.new('Subscribe lettering','FONT')
 label.body='SUBSCRIBE'
 label.align_x='CENTER'
@@ -208,7 +212,7 @@ xlo,xhi=min(p.x for p in points),max(p.x for p in points)
 zlo,zhi=min(p.z for p in points),max(p.z for p in points)
 cx,cz=(xlo+xhi)/2,(zlo+zhi)/2
 maximum=max((xhi-xlo)*2560/1543,(zhi-zlo)*2560/422)
-banner=cam('YouTube banner',(cx,-35,cz),(cx,0,cz),maximum/.86)
+banner=cam('YouTube banner',(cx,-35,cz+2.15),(cx,0,cz),maximum/.86)
 logo=cam('Square avatar',(CX,-20,2.94),(CX,0,2.94),6.22)
 S.timeline_markers.clear()
 S.camera=banner

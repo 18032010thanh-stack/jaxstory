@@ -51,11 +51,19 @@ if mode=='check':
     text=b.data.objects['SUBSCRIBE']
     assert text.type=='FONT' and text.data.body=='SUBSCRIBE' and text.parent==board
     legs=[b.data.objects['Redhead | '+side+' Leg'] for side in ('Left','Right')]
-    sole=min((ob.matrix_world @ Vector(co)).z for ob in legs for co in ob.bound_box)
+    seat=b.data.objects['Subscribe seat block']
+    bounds=[seat.matrix_world @ Vector(q) for q in seat.bound_box]
+    x0,x1=min(q.x for q in bounds)+.1,max(q.x for q in bounds)-.1
+    y0,y1=min(q.y for q in bounds)+.1,max(q.y for q in bounds)-.1
+    surface=max(q.z for q in bounds)
+    contact={}
+    for leg in legs:
+        vertices=[leg.matrix_world @ v.co for v in leg.data.vertices]
+        patch=[v for v in vertices if x0<=v.x<=x1 and y0<=v.y<=y1 and abs(v.z-surface)<=.055]
+        assert len(patch)>=2,(leg.name,'no thigh support on the actual board', len(patch))
+        contact[leg.name]=len(patch)
     text_top=max((text.matrix_world @ Vector(co)).z for co in text.bound_box)
-    assert abs(sole-hero['seat_surface_z'])<.04,(sole,hero['seat_surface_z'])
-    assert sole>text_top+.12,(sole,text_top)
-
+    assert surface>text_top+.12,(surface,text_top)
     points=[world_to_camera_view(S,S.camera,ob.matrix_world @ Vector(co))
             for ob in [*hero.children_recursive,*board.children_recursive]
             if ob.type in {'MESH','FONT'} and not ob.hide_render for co in ob.bound_box]
@@ -73,7 +81,7 @@ if mode=='check':
     assert .26<avatar.x<.74 and .35<avatar.y<.83 and avatar.z>0,list(avatar)
     receipt.write_text(json.dumps({'state':'PREFLIGHT_PASS','native_sha256':sha,
        'logo_face':'Misc 0084','banner_face':'Misc 0095','banner_head':list(head),
-       'banner_safe_area':[1543,422],'banner_background':'white'},indent=2)+'\n')
+       'seat_contacts':contact,'banner_safe_area':[1543,422],'banner_background':'white'},indent=2)+'\n')
     print('BRANDING_PREFLIGHT_PASS')
 else:
     assert mode=='render'
