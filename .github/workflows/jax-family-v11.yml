@@ -77,23 +77,30 @@ jobs:
           set -euo pipefail
           WITNESSES=$(python -c "import json; print(json.dumps(json.load(open('jax-family-scene-runner/$EP/witnesses.json'))['ranges']))")
           xvfb-run -a python jax-family-scene-runner/run_job.py "$RUNNER_TEMP/job" "$RUNNER_TEMP/runner-proof" "$EP" "$WITNESSES"
-      - name: Protect native and rendered frame receipts
+      - name: Publish direct visual review and safe receipts only
         if: always()
         run: |
           set -eu
-          mkdir -p "$RUNNER_TEMP/transport"
-          cd "$RUNNER_TEMP"
-          if test -d job; then
-            tar -czf scene.tar.gz job $(test -d runner-proof && echo runner-proof || true)
-            openssl cms -encrypt -binary -aes-256-cbc -in scene.tar.gz -outform DER -out "transport/$EP-S01-V11.cms" "$GITHUB_WORKSPACE/jax-family-scene-runner/recipient.pem"
-            sha256sum "transport/$EP-S01-V11.cms" > "transport/$EP-S01-V11.sha256"
-            rm -f scene.tar.gz
-          fi
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import os,json,hashlib,shutil
+          temp=Path(os.environ['RUNNER_TEMP']); job=temp/'job'; out=temp/'transport';out.mkdir(exist_ok=True)
+          frames=[]
+          for png in sorted((job/'chunks').rglob('render_*.png')):
+              dst=out/(png.stem+'.jpg')
+              im=Image.open(png).convert('RGB');assert im.size==(1080,1920)
+              im.save(dst,quality=96,subsampling=0)
+              frames.append({'review_file':dst.name,'native_png_sha256':hashlib.sha256(png.read_bytes()).hexdigest(),'review_sha256':hashlib.sha256(dst.read_bytes()).hexdigest()})
+          for n in ['job.json','runner-receipt.json','runner-binding.json']:
+              f=job/n
+              if f.is_file():shutil.copyfile(f,out/n)
+          (out/'direct_review_manifest.json').write_text(json.dumps({'delivery':'unencrypted generated review images, not raw source/native/audio or formal aggregate','frames':frames},indent=2))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ${{ matrix.episode }}-S01-V11-protected
+          name: ${{ matrix.episode }}-S01-V11-DIRECT-REVIEW
           path: ${{ runner.temp }}/transport/
-          retention-days: 5
+          retention-days: 14
           if-no-files-found: error
-          compression-level: 0
