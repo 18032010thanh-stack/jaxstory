@@ -25,9 +25,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 xvfb xauth zstd unzip fonts-dejavu-core
-          curl --fail --location --silent --show-error --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
-          tar xf /tmp/blender.tar.xz -C /tmp
-          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          bash jax-family-scene-runner/install_blender.sh
           python -m pip install --quiet Pillow numpy
           bash jax-family-scene-runner/hydrate.sh "$RUNNER_TEMP/canonical" DAD
           cp jax-family-scene-runner/redhead_wardrobe.py "$RUNNER_TEMP/canonical/"
