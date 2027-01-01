@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "episode": "ep01-strength",
+  "scene": "s01-home",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "1b23bbafc23f6a2ec38f45a70fea2b60380e1392",
+  "run_id": 53132178427,
+  "run_attempt": 1,
+  "job_id": 164531007079,
+  "native_sha256": "9d8f39fa6b74060d19ffb211cf83a5997ef482e25ed3ebba863deb50a1d796d4",
+  "snapshot_sha256": "7bff70f97b8179e953fec059d6afe74596f287b3e900a4ee458d63063327890d",
+  "donor_snapshot_sha256": "f2adf1313b16574167843500e599384cbf23f47e8875d571d204c76fd4c21b4c",
+  "contract_sha256": "55fb1cee85807f169641df3d5403f051169a3b135cc06002c292ee25639eab45",
+  "authorized_output_ordinals": [
+    25,
+    63,
+    90,
+    136
+  ],
+  "authorized_purpose": "ep01_s01_r17_source_look_witness_only",
+  "preview_only": true,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "source_diagnostic_sha256": "b0abb8438e0447decfe782657efd33f0b69cf29119f942800377d4c01476f75d",
+  "owner_style_palette_sha256": "734b86ddc4a95e42e7374e15ffdb515f649cf06d19fc9f5e5814425f0d488582",
+  "source_look_art_delta_sha256": "da39170cb4f3aef67cc133944aa606566cee822922d33b3b44e10c5fa308d896",
+  "fresh_current_neutral_sha256": "287db7002d91f6511a789c725b2799b079e2e9f6156057ff7adec685f7947ed0",
+  "source_look_author_proof_sha256": "95acc703440a6d5767d9e0e2bf4521b71750c9bbaf49aaa69fc10748a94f76bd",
+  "producer": "a1-family-strength",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_R17_SOURCE_LOOK_WITNESSES_ONLY",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Fresh current actual source all149 protected fixed, physical, camera, props, diagnostic and actual visibility exact prior genuine R16; 48 independently rebuilt neutral identities match, current 139 source material and 146 protected material bindings, exact 144 allowed art changes plus one real source practical and six localized light sources only. Current actual 21 proof dependencies verified, only four 1080 source-style diagnostics authorized. No current visual, whole motion stage or final approval.",
+  "evidence_commit": "bbf024f88b287b8a60982227319098e4cb1c7352",
+  "evidence_files": {
+    "physical.json": "f32470d7d302deacf6116d694acffc7f187f3e70c03036c9da4d8b0e980dadd5",
+    "physical-evidence.json": "d4a4e0793b3c6f30f95dccf9822fbcb0fd286686ea29b663cf9ac98fb016b05a"
+  }
+}
