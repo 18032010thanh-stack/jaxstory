@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "episode": "EP04",
+  "scene": "toys-01-entry",
+  "repository": "18032010thanh-stack/jaxstory",
+  "workflow_commit": "bde1ce6c9adeb3ada8b95684e6b29a927122f080",
+  "run_id": 53124909329,
+  "run_attempt": 1,
+  "job_id": 164508260459,
+  "native_sha256": "59eec3cf2139ead541050b8649c255275a7a105a4152454a7e0a3fb2d2b70f7a",
+  "snapshot_sha256": "99f77fd36d7397414fecd4096fd41681b4ffd00856e95d97334801524376cf61",
+  "same_run_neutral_snapshot_sha256": "0602266ff1dcad71af41157e45e635542840cfc30337f3d54bfd263f3160c3ff",
+  "same_run_visibility_sha256": "aebd0cabafee23a368403627618d44e28f1c9ed07cf9ff20a8cb158c8134858e",
+  "same_run_opening_motion_sha256": "3cd9a4cb49650c02c3b15ac5b54ad6d34d0523a1cb930d90a11ab5666caeef4a",
+  "same_run_whole_source_action_map_sha256": "8a445d162cd65846cfd1136d31193bded9d62487e0a97f2a7b8095a5044760c8",
+  "same_run_actual_prone_route_active_proof_sha256": "dcd0205ede6642e51bbb46f1c7a3c3b3e3df42b6d7bbd3474059e1d0fe79c81f",
+  "same_run_actual_threshold_gait_sha256": "15152719a7a7b2ce26a3483ec3fb9246a0d5bb946a3a7d2194097d41e90cfd51",
+  "source_motion_map_text_sha256": "1116f32551380b8644b8ac101432d7fec6c604ef7d90f6c43ed35a1a705cb763",
+  "preview_only": true,
+  "preview_resolution": [
+    1080,
+    1920
+  ],
+  "same_run_style_only_baseline_state_sha256": "16307b9baeac33bb131807a1e856aa5445df6bb7741281504f8298b78abbfff9",
+  "same_run_bright_cartoon_style_producer_sha256": "b066d7f641cd6ace1c37302c0358da492492e5ea29b5a3bf37b9cd9131d76e52",
+  "same_run_style_only_reopened_protected_sha256": "e240a09f1f4f34d87f27ad53d73ea9b43a153deefae76c8edf23a68944a9e488",
+  "style_only_witness_scope": [
+    143,
+    196
+  ],
+  "open_motion_issues": [
+    "FAM04-S01-CHILD-CAUSE-READABILITY-015",
+    "FAM04-S01-INTERCEPT-GROUND-SUPPORT-016",
+    "FAM04-S01-PRONE-GRIN-CONTINUITY-017"
+  ],
+  "same_run_opening_visual_logic_sha256": "a2507c51541dfb787549bdae1a8a0f33a28f7b8d79be8cf1bad4e82d70975f80",
+  "same_run_r24_focal_probe_sha256": "c3be8078068e63b6e4444982cd44037015b2769d73aabb5833ae80dfbb8edf0d",
+  "same_run_r24_physical_focal_sha256": "c97642157e475501fa3922c3c1ce692a3d1c5cf9c692e658d17c38c4b2b6fc92",
+  "current_actual_face_witness_sha256": "25eaad8f44506c4d436396ac4f5a0d6ac075f0eb7b491419b3e545d3233b1cbe",
+  "neutral_actual_face_witness_sha256": "3a8329c45bcac9cfcef519d8e0224b7c49aaa4c63cc784737724180585ead8f7",
+  "authorized_output_ordinals": [
+    143,
+    196
+  ],
+  "producer": "a4-family-toys",
+  "qa": "a5-family-qa",
+  "root": "dot-root",
+  "decision": "PASS_NATIVE_FOR_EP04_BRIGHT_CARTOON_STYLE_ONLY_TWO_WITNESSES",
+  "free_authorized": true,
+  "max_free_parallel_jobs": 1,
+  "why": "Actual current GitHub native exact neutral all54 and protected before/after two target states, producer and independent A5 scoped physical review admit only palette diagnostics at ordinals 143 and 196, no whole source motion/visual, stage or carry. Baby pose inherited exact crouch, not a fresh measured sole proof. Three prior source motion failures remain OPEN.",
+  "evidence_commit": "5148a5040619c379f74b7d96156cb693adf7bd71",
+  "evidence_files": {
+    "physical-native-review.json": "3c694156419b8e79745f81c1272355bed741f2c32ecdd04ad8ebf3f58b598282",
+    "canonical-donor-evidence.json": "c75e24e811b648b11d78a1786572ba8c73e9ef68351d1d8283bc565761b4f9d1",
+    "redhead-outfit-witness.json": "5d88589e3ba21c136fad4cf256279457990261cb53ae5d0129d538ae13cee84c",
+    "physical.json": "9b03ca8159dc54e91272409724ccba16958632fcf893f49a99ac499188a5b6bb"
+  }
+}
