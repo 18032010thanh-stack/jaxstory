@@ -1,11 +1,12 @@
-name: DE-CH · Piper CPU
+name: DE-CH · verify restored mix and original German performance
 on: workflow_call
 permissions:
   contents: read
+  actions: read
 jobs:
   speech:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -13,64 +14,48 @@ jobs:
     env:
       EP: ${{ matrix.ep }}
       D: production-v2/source/duo-de-ch
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: |
-            production-v2/source/duo-de-ch
-            .github/workflows
-      - uses: actions/checkout@v4
-        with:
-          ref: 528cd2dfec61b8ef20bd9cd8731ceacacb4be310
-          path: v1
-          persist-credentials: false
-          sparse-checkout: production-assets/source/${{ matrix.ep }}-audio-original
-      - name: Pinned CPU speech model (no source soundtrack)
-        shell: bash
+          sparse-checkout: production-v2/source/duo-de-ch
+      - name: Require the verified audio import on this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/voice-env"
-          source "$RUNNER_TEMP/voice-env/bin/activate"
-          mkdir -p "$RUNNER_TEMP/voice-wheels" "$RUNNER_TEMP/voice-model" "$RUNNER_TEMP/cue-proof"
-          pip -q download --no-deps --only-binary=:all: piper-tts==1.9.3 -d "$RUNNER_TEMP/voice-wheels"
-          wheel=$(find "$RUNNER_TEMP/voice-wheels" -name '*.whl' -type f)
-          echo "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002  $wheel" | sha256sum -c -
-          pip -q install "$wheel"
-          base='https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/de/de_DE/thorsten/high'
-          model="$RUNNER_TEMP/voice-model/de_DE-thorsten-high.onnx"
-          curl -fLsS --retry 2 --retry-all-errors --max-time 150 "$base/de_DE-thorsten-high.onnx?download=true" -o "$model"
-          echo "9df1c43c61149ef9b39e618e2b861fbe41e1fcea9390b2dac62e8761573ea4f1  $model" | sha256sum -c -
-          curl -fLsS --retry 2 --retry-all-errors --max-time 60 "$base/de_DE-thorsten-high.onnx.json" -o "$model.json"
-          curl -fLsS --retry 2 --max-time 60 "$base/MODEL_CARD" -o "$RUNNER_TEMP/cue-proof/MODEL_CARD"
-          export MODEL_PATH="$model"
-          python - <<'PY'
-          import os,pathlib,hashlib
-          p=pathlib.Path(os.environ['MODEL_PATH']+'.json'); b=p.read_bytes()
-          assert len(b)==4875 and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()=='2329bd2dfa0c3d7aac10f25fb8fabf754a01ffcf'
-          PY
-          echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+          set -eu
+          for i in $(seq 1 55); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/53098963460" --jq '.conclusion // .status')
+            case "$result" in
+              success) break ;;
+              queued|in_progress|waiting) sleep 15 ;;
+              *) echo "Audio import $result"; exit 1 ;;
+            esac
+          done
+          test "$result" = success
+      - uses: actions/download-artifact@v4
         with:
-          path: takes
-          key: duo-piper-${{ matrix.ep }}-${{ hashFiles('.github/workflows/duo-audio.yml','production-v2/source/duo-de-ch/dub.py') }}-${{ hashFiles('production-v2/source/duo-de-ch/*.tsv') }}
-          restore-keys: |
-            duo-piper-${{ matrix.ep }}-${{ hashFiles('.github/workflows/duo-audio.yml','production-v2/source/duo-de-ch/dub.py') }}-
-      - name: Fit voice over V1 master and validate all lines
+          name: de-ch-restored
+          run-id: 53098963460
+          github-token: ${{ github.token }}
+          path: restored
+      - name: Validate existing takes and source-only backing
         run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core zstd >/dev/null
+          set -eu
+          cp -r "restored/$EP" voice
+          pip install -q pillow
           python -m compileall -q "$D"
-          pip install -q soundfile numpy pillow
-          export MODEL_PATH="$RUNNER_TEMP/voice-model/de_DE-thorsten-high.onnx"
-          python "$D/dub.py" "$EP"
+          python "$D/test_motion.py"
           python "$D/check.py" "$EP"
+          python - <<'PY'
+          import json, wave
+          m=json.load(open('voice/mix.json'))
+          assert m['prior_de_run']==53085681874 and m['timing_unchanged'] and m['source']=='owner upload before V1'
+          with wave.open('voice/dub.wav') as w:assert m['samples']==w.getnframes() and w.getframerate()==48000
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: dub-${{ matrix.ep }}
           path: voice/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14

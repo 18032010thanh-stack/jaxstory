@@ -12,11 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ep: [slipper, pick-dad]
-        scene: [S01, S02, S03, S04, S05, S06, S07, S08]
-        exclude:
-          - ep: pick-dad
-            scene: S08
+        ep: [pick-dad]
+        scene: [S01, S02, S03, S04, S05, S06, S07]
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
@@ -45,7 +42,7 @@ jobs:
         if: inputs.phase == 'qa'
         with:
           path: proof
-          key: duo-qa-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
+          key: duo-qa-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/duo-de-ch/locomotion.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
       - uses: actions/download-artifact@v4
         if: inputs.phase == 'render'
         with:
@@ -56,7 +53,7 @@ jobs:
         if: inputs.phase == 'render'
         with:
           path: picture
-          key: duo-picture-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('proof/*.json','.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/duo-de-ch/encode.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
+          key: duo-picture-1-${{ matrix.ep }}-${{ matrix.scene }}-${{ hashFiles('proof/*.json','.github/workflows/duo-scenes.yml','production-v2/source/duo-de-ch/scene.py','production-v2/source/duo-de-ch/prepare.py','production-v2/source/duo-de-ch/stage_de.py','production-v2/source/duo-de-ch/locomotion.py','production-v2/source/duo-de-ch/encode.py','production-v2/source/teacher-v2/camera/fabric.py','production-v2/source/slipper-v2/prepare_slipper_v2.py','production-v2/source/pick-dad-v2/edit_plan.json') }}
       - if: steps.qa.outputs.cache-hit != 'true' && steps.pic.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
@@ -90,7 +87,7 @@ jobs:
         run: |
           set -eo pipefail
           xvfb-run -a python3 "$D/scene.py" "$EP" "$SC" "$PHASE" > scene.log 2>&1 || { tail -70 scene.log; exit 1; }
-          grep -E '^LETTERING| PASS ' scene.log | tail -12
+          grep -E '^LETTERING|^GROUND_QA| PASS ' scene.log | tail -12
       - if: inputs.phase == 'qa'
         uses: actions/upload-artifact@v4
         with:

@@ -2,9 +2,10 @@ name: SLIPPER + PICK DAD · DE-CH
 on:
   push:
     branches: [studio/slipper-pick-dad-de-ch]
-    paths: ['production-v2/source/duo-de-ch/**','.github/workflows/duo*.yml']
+    paths: ['production-v2/source/duo-de-ch/**','.github/workflows/duo.yml','.github/workflows/duo-scenes.yml','.github/workflows/duo-audio.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   preflight:
     uses: ./.github/workflows/duo-scenes.yml
@@ -29,8 +30,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: production-v2/source/duo-de-ch
+          sparse-checkout: |
+            production-v2/source/duo-de-ch
+            production-v2/delivery/duo-de-ch/slipper
       - uses: actions/download-artifact@v4
+        if: matrix.ep == 'pick-dad'
         with:
           pattern: picture-${{ matrix.ep }}-*
           merge-multiple: true
@@ -43,7 +47,11 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -qq -y ffmpeg fonts-dejavu-core python3-pil python3-numpy >/dev/null
-          /usr/bin/python3 production-v2/source/duo-de-ch/finish.py "${{ matrix.ep }}"
+          ep="${{ matrix.ep }}"
+          script=finish
+          if test "$ep" = slipper; then script=remix; fi
+          /usr/bin/python3 production-v2/source/duo-de-ch/"$script.py" "$ep"
+          cp voice/mix.json "delivery/$ep/Mix.json"
       - uses: actions/upload-artifact@v4
         with:
           name: final-${{ matrix.ep }}-DE-CH
@@ -81,5 +89,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f --sparse "$d"
           git diff --cached --quiet && exit 0
-          git commit -m 'V1 • SLIPPER and PICK DAD DE-CH, verified 1080p pair [skip ci]'
+          git commit -m 'Preserve pre-V1 music and effects with the saved German voices and fix Redhead continuity [skip ci]'
           git push origin HEAD:refs/heads/studio/slipper-pick-dad-de-ch

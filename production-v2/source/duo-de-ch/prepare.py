@@ -77,3 +77,12 @@ else:
     im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(cloth/'authored_worksheet.png')
 assert tasks
 (w/'tasks.json').write_text(json.dumps(tasks))
+
+if ep=='pick-dad':
+    # Workbench samples the original board UV. Pre-flip lettering exactly once.
+    img=Image.new('RGB',(900,440),'#E2BD7C')
+    pen=ImageDraw.Draw(img)
+    pen.rounded_rectangle((10,10,889,429),radius=18,width=8,outline='#91633E')
+    for y,size,t,c in [(89,75,'SUCH DIR EINEN','#392722'),(212,94,'NEUEN PAPA','#B41D29'),(348,76,'AUS!','#164D83')]:
+        pen.text((450,y),t,font=font(size),anchor='mm',fill=c)
+    img.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(cloth/'Casting.png')

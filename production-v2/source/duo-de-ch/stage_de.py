@@ -2,7 +2,9 @@
 from pathlib import Path
 import bpy as b
 import sys,os,math,json,runpy,hashlib
-from mathutils import Vector,Quaternion
+from mathutils import Vector,Quaternion,Matrix
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from locomotion import GroundQA
 from functools import lru_cache
 
 R=Path.cwd()
@@ -178,6 +180,9 @@ for mat in list(b.data.materials):
             if name in key or hint in key:
                 node.image=b.data.images.load(str(W/'cloth'/name),check_existing=True)
                 seen.add(name)
+        if not sl and 'sign_i.png' in key:
+            node.image=b.data.images.load(str(W/'cloth/Casting.png'),check_existing=True)
+            seen.add('Casting.png')
         if any(t in key for t in ('classroom_wood','oak_floor','classroom_window','grass.jpg','wood.jpg')):
             mat.diffuse_color=(.25,.52,.76,1.) if 'window' in key else (.22,.49,.15,1.) if 'grass' in key else (.64,.40,.20,1.)
             node.image=None
@@ -187,22 +192,70 @@ assert not (seen & {'NEW DAD AUDITION','JUICE','JUDGE XENOST','MAPLE STREET MIDD
 if task['tag']=='S05_H4b':assert 'telephone_front_authored.png' in seen
 if task['tag']=='08':assert 'WELLNESS' in seen
 
+if task['tag']=='S01_01':assert 'Casting.png' in seen
+# Every alternate face shares one physical R6 Head joint. When V1 changes
+# expression, its base mesh may be hidden while a different head remains live.
+face_slots=[ob for ob in S.objects if head and ob.parent==head.parent and ob.type=='MESH'
+            and (ob==head or ob.name.startswith(('Lead | Identical approved head','Lead | Identical head geometry')))]
+def visible_faces():
+    return [ob for ob in face_slots if not ob.hide_render]
 def face_id():
+    if not sl:return tuple(ob.name for ob in visible_faces())
+
     if not head or not head.active_material:return ''
     m=head.active_material
     return (m.name,tuple(n.image.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image)) if m.use_nodes else m.name
 
 def update():b.context.view_layer.update()
+# Small head reactions on previously frozen dialogue. No change to hands,
+# foot contacts, physical gags, facial artwork, duration or source edit points.
+beats=[
+    (111,134,'Applicant 1',-4,3),(135,164,'Applicant 1',5,-5),
+    (170,190,'Lead',-4,5),(241,265,'Applicant 2',-4,4),
+    (279,307,'Applicant 2',6,-3),(314,356,'Lead',-5,6),
+    (397,426,'Applicant 3',5,6),(490,514,'Lead',5,-7),
+    (591,614,'Applicant 4',-5,4),(614,642,'Applicant 4',4,-6),
+    (649,663,'Lead',4,3),(695,721,'Applicant 4',-6,5),
+    (761,785,'Lead',4,6),(790,811,'Applicant 5',-4,5),
+    (938,951,'Applicant 6',-4,-2),(953,974,'Applicant 6',5,4),
+    (1036,1056,'Lead',-6,5)]
+def react(i):
+    undo=[]
+    for a,z,name,nod,turn in beats:
+        if a<i<z:
+            pivot=S.objects.get(name+' Head')
+            if pivot:
+                k=math.sin(math.pi*(i-a)/(z-a))**2
+                undo.append((pivot,pivot.matrix_basis.copy()))
+                pivot.matrix_basis=pivot.matrix_basis@Matrix.Rotation(math.radians(nod*k),4,'X')@Matrix.Rotation(math.radians(turn*k),4,'Z')
+    return undo
+
+ground=GroundQA(S) if not sl else None
+clock=S.objects.get('PD_CLOCK_1020') if not sl else None
 def evaluate(i,f):
     update()
     cam=S.camera
     prior_pose=face_id()
+    adjusted=[] if sl else react(i)
+    if clock:
+        adjusted.append((clock,clock.matrix_basis.copy()))
+        clock.scale.x=-abs(clock.scale.x)
+    update()
+    if ground:ground.sample(f)
+    if clock:assert clock.scale.x<0
+    if not sl and i in (315,496):
+        assert head and hair and visible_faces(),('MISSING_LEAD',i)
     old=cam.matrix_world.copy()
     assert all(math.isfinite(x) for row in old for x in row) and 1<=cam.data.lens<=300
     saved=[(o,o.hide_render) for o in prior]
     for o,_ in saved:o.hide_render=True
     if hair:
-        hair.hide_render=head.hide_render or (next((v for o,v in saved if o==base),False) if sl else False)
+        hair.hide_render=(head.hide_render or next((v for o,v in saved if o==base),False)) if sl else not bool(visible_faces())
+        if not sl:
+            hair.hide_viewport=hair.hide_render
+            assert not visible_faces() or (not hair.hide_render and not hair.hide_viewport)
+            if task['tag'] in ('S03_10','S04_COURT_H2') and i in (315,496):
+                assert visible_faces() and not hair.hide_render,('HAIR_REGRESSION',i)
         assert hair.parent==head.parent and len(hair.data.vertices)>0
         if sl and task['tag'] in ('04','16'):
             transformed=221<=f<2661
@@ -232,6 +285,10 @@ def evaluate(i,f):
     cam.matrix_world=M
     update()
     assert (cam.matrix_world.translation-old.translation).length<.13
+    if not sl and visible_faces():
+        assert not hair.hide_render and hair.parent==head.parent
+        delta_h=(hair.matrix_world.translation-head.parent.matrix_world.translation).length
+        assert 0.12<delta_h<1.7,('DETACHED_HAIR',i,delta_h)
     assert prior_pose==face_id(),'V1 expression drift'
     assert not any(o.type=='FONT' and not o.hide_render and o.scale.x>0 for o in fonts)
     row=[i,f,task['tag'],[round(x,3) for x in cam.matrix_world.translation],round(cam.data.lens,3),
@@ -244,6 +301,7 @@ def evaluate(i,f):
             S.render.filepath=str(W/f'{i:04}.png')
             b.ops.render.render(write_still=True)
     cam.matrix_world=old
+    for pivot,basis in adjusted:pivot.matrix_basis=basis
     for o,hidden in saved:o.hide_render=hidden
     for slot,link,prev in swapped:
         slot.material=prev
@@ -265,4 +323,5 @@ for row in seq:
         S.frame_set(row['blender_local_f'])
     assert f==i*2
     evaluate(i,f)
+if ground:ground.verify()
 if phase=='qa':assert not list(out.rglob('*.png'))

@@ -61,7 +61,8 @@ for i in range(n):
     if i in photos:draw.text((540,1696),'ICH GEGEN DEN BÄREN',fill='#533628',font=font(47),anchor='mm')
     if captions[i]:
         y=294
-        if (sl and (175<=i<232 or 638<=i<751)) or (not sl and (189<=i<214 or 647<=i<731)):y=1480
+        if not sl and (70<=i<=113 or 165<=i<192 or 312<=i<365 or 490<=i<=527 or 760<=i<790 or 1034<=i<=1057):y=1370
+        if (sl and (175<=i<232 or 638<=i<751)) or (not sl and (647<=i<731)):y=1480
         text,ft=typeset(captions[i])
         draw.multiline_text((540,y),text,fill='#fffdf7',font=ft,anchor='mm',align='center',spacing=16,stroke_width=6,stroke_fill='#201813')
     enc.stdin.write(im.tobytes())
@@ -77,7 +78,7 @@ pcm=np.frombuffer(sp.check_output(ff+['-i',movie,'-vn','-f','f32le','-']),'f').r
 assert len(pcm)==n*1600 and np.isfinite(pcm).all() and np.abs(pcm).max()<1.04
 assert all(np.std(pcm[r['start']*1600:r['end']*1600])>.002 for r in timing)
 video=sp.Popen(ff+['-i',movie,'-vf','scale=216:384','-vsync','0','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=sp.PIPE)
-picks=sorted(set(starts+[min(n-1,k+10) for k in starts]+[n-8]))
+picks=sorted(set(starts+[min(n-1,k+10) for k in starts]+[n-8,0,75,195,315,337,496,605,781,948,1045]))
 board=Image.new('RGB',(4*216,384*((len(picks)+3)//4)))
 last=None
 static=[]
@@ -90,6 +91,14 @@ for i in range(n):
         k=picks.index(i)
         board.paste(im,(216*(k%4),384*(k//4)))
 assert not video.stdout.read(1) and video.wait()==0
+# Flag unplanned multi-frame holds separately from the deliberate photo cutaways.
+groups=[]
+for i in static:
+    if i in photos:continue
+    if not groups or i>groups[-1][-1]+1:groups.append([])
+    groups[-1].append(i)
+review=[[g[0],g[-1]] for g in groups if len(g)>=8]
+print('Holds to review',review)
 board.save(dst/'Review.jpg',quality=94)
 (dst/'QA.json').write_text(json.dumps(dict(frames=n,seconds=n/30,sha256=hashlib.file_digest(movie.open('rb'),'sha256').hexdigest(),
-    caption_count=len(timing),locale='de-CH',voice='Piper de_DE-thorsten-high',scene_starts=starts,static_review=static,fast_cues=[c for c in timing if c['tempo']>1.6]),indent=2,ensure_ascii=False))
+    caption_count=len(timing),locale='de-CH',voice='Piper de_DE-thorsten-high',scene_starts=starts,static_review=static,holds_excluding_photos=review,fast_cues=[c for c in timing if c['tempo']>1.6]),indent=2,ensure_ascii=False))
