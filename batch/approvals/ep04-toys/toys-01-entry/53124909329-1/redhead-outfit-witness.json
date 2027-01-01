@@ -1,0 +1,122 @@
+{
+  "scope": "actual canonical Redhead unchanged in current style-only native; earlier corrected cast review remains identity reference, no current visual raster approval",
+  "canonical_actor_id": "Redhead",
+  "family_role": "redhead_older_main",
+  "corrected_common_cast_pin": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9",
+  "prior_corrected_cast_witness_run": 53000847590,
+  "wardrobe": {
+    "outer": "red_black_streetwear_jacket",
+    "inner": "black_shirt",
+    "necklace": "star",
+    "pants": "jeans"
+  },
+  "current_actual_native_sha256": "59eec3cf2139ead541050b8649c255275a7a105a4152454a7e0a3fb2d2b70f7a",
+  "current_actual_snapshot_sha256": "99f77fd36d7397414fecd4096fd41681b4ffd00856e95d97334801524376cf61",
+  "current_actual_neutral_snapshot_sha256": "0602266ff1dcad71af41157e45e635542840cfc30337f3d54bfd263f3160c3ff",
+  "actual_target_identity": {
+    "face": "20afeacd5734c36c61d30d3736fe9fa346166aedadeb5d26f162b48018b7a670",
+    "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+    "rig": "7dd39512859000f4d2713554dfc6047998b1aba839d5d6f403d3fe5ae8a40f02",
+    "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+    "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+  },
+  "actual_separate_neutral_identity": {
+    "face": "20afeacd5734c36c61d30d3736fe9fa346166aedadeb5d26f162b48018b7a670",
+    "hair": "220180c9e13304a720b3c275350a84dc0a7582650b4c973bd8213883def97f6f",
+    "rig": "7dd39512859000f4d2713554dfc6047998b1aba839d5d6f403d3fe5ae8a40f02",
+    "skin": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wardrobe_appearance": "506a0c2facf35ba5c6cf767692bd01324ec320b3c57a7a9ec9be157b2c718289",
+    "wardrobe_design": "ce926b23afd3a6566e1fe506cba4114e8fb82230cf7ccb9f2d92f5d158b5245f"
+  },
+  "comparison": "all six actual native identity hashes exactly match",
+  "actual_target_protected_state_unchanged": true,
+  "actual_selected_source_face_route": [
+    {
+      "blender_frame": 1,
+      "source_ordinal": 0,
+      "actual": {
+        "misc_id": 47,
+        "active_surface": "EMISSION",
+        "directly_selected_source": "texture.0047.png",
+        "texture_path_from_output": [
+          "Material Output",
+          "Emission",
+          "Mix (Legacy).002",
+          "Mix (Legacy).001",
+          "Mix (Legacy)",
+          "Hue/Saturation/Value",
+          "Misc0113",
+          "Misc0102",
+          "Misc0098",
+          "Misc0052",
+          "Misc0047",
+          "Mix (Legacy).008",
+          "Image Texture.006"
+        ],
+        "packed_official_bytes_sha256": "a8e8a83147906362dd762e2ae36f5a8a260c73ca9761fef04f53fa14dd1aa298",
+        "decoded_texture_rgba32_sha256": "969401f0a8246473ff9919dda4186dee88539fdcaaf6bd65bb71b53b69d84b15",
+        "width": 420,
+        "height": 420
+      },
+      "intended_misc_id": 47
+    },
+    {
+      "blender_frame": 126,
+      "source_ordinal": 250,
+      "actual": {
+        "misc_id": 32,
+        "active_surface": "EMISSION",
+        "directly_selected_source": "texture.0032.png",
+        "texture_path_from_output": [
+          "Material Output",
+          "Emission",
+          "Mix (Legacy).002",
+          "Mix (Legacy).001",
+          "Mix (Legacy)",
+          "Hue/Saturation/Value",
+          "Misc0113",
+          "Misc0102",
+          "Misc0098",
+          "Misc0052",
+          "Misc0047",
+          "Misc0039",
+          "Misc0032",
+          "Mix (Legacy).006",
+          "Image Texture.004"
+        ],
+        "packed_official_bytes_sha256": "f7d8eb30489693e924d77f9ce45dcb31f1d6e08f4752cc6cc17953becd75920b",
+        "decoded_texture_rgba32_sha256": "083f910a6f5a6e34fc79419bb13bf958a5c3c1ddca5de9b278a975b88efe76e1",
+        "width": 420,
+        "height": 420
+      },
+      "intended_misc_id": 32
+    },
+    {
+      "blender_frame": 185,
+      "source_ordinal": 368,
+      "actual": {
+        "misc_id": 102,
+        "active_surface": "EMISSION",
+        "directly_selected_source": "texture.0102.png",
+        "texture_path_from_output": [
+          "Material Output",
+          "Emission",
+          "Mix (Legacy).002",
+          "Mix (Legacy).001",
+          "Mix (Legacy)",
+          "Hue/Saturation/Value",
+          "Misc0113",
+          "Misc0102",
+          "Mix (Legacy).011",
+          "Image Texture.009"
+        ],
+        "packed_official_bytes_sha256": "589580ef67fc9f6850b37e442e2b1ec2f3f2cc17d9362d5986d93f726f611d6b",
+        "decoded_texture_rgba32_sha256": "592eaa63d8b53eb9b2b65b250b9f43afc4b99ae3e0a50c175027432ec2d624a9",
+        "width": 1000,
+        "height": 1000
+      },
+      "intended_misc_id": 102
+    }
+  ]
+}

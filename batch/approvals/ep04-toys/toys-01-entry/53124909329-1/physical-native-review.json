@@ -1,0 +1,1585 @@
+{
+  "kind": "producer native review of actual style-only diagnostic stills; independent evaluator signs separately; NOT a full-motion approval",
+  "scope_note": "R26 whole real motion remains HOLD, not repaired by palette change",
+  "actual_provider_binding": {
+    "schema": 1,
+    "episode": "EP04",
+    "scene": "toys-01-entry",
+    "repository": "18032010thanh-stack/jaxstory",
+    "workflow_commit": "bde1ce6c9adeb3ada8b95684e6b29a927122f080",
+    "run_id": 53124909329,
+    "run_attempt": 1,
+    "job_id": 164508260459,
+    "native_sha256": "59eec3cf2139ead541050b8649c255275a7a105a4152454a7e0a3fb2d2b70f7a",
+    "snapshot_sha256": "99f77fd36d7397414fecd4096fd41681b4ffd00856e95d97334801524376cf61",
+    "same_run_neutral_snapshot_sha256": "0602266ff1dcad71af41157e45e635542840cfc30337f3d54bfd263f3160c3ff",
+    "same_run_visibility_sha256": "aebd0cabafee23a368403627618d44e28f1c9ed07cf9ff20a8cb158c8134858e",
+    "same_run_opening_motion_sha256": "3cd9a4cb49650c02c3b15ac5b54ad6d34d0523a1cb930d90a11ab5666caeef4a",
+    "same_run_whole_source_action_map_sha256": "8a445d162cd65846cfd1136d31193bded9d62487e0a97f2a7b8095a5044760c8",
+    "same_run_actual_prone_route_active_proof_sha256": "dcd0205ede6642e51bbb46f1c7a3c3b3e3df42b6d7bbd3474059e1d0fe79c81f",
+    "same_run_actual_threshold_gait_sha256": "15152719a7a7b2ce26a3483ec3fb9246a0d5bb946a3a7d2194097d41e90cfd51",
+    "source_motion_map_text_sha256": "1116f32551380b8644b8ac101432d7fec6c604ef7d90f6c43ed35a1a705cb763",
+    "preview_only": true,
+    "preview_resolution": [
+      1080,
+      1920
+    ],
+    "same_run_style_only_baseline_state_sha256": "16307b9baeac33bb131807a1e856aa5445df6bb7741281504f8298b78abbfff9",
+    "same_run_bright_cartoon_style_producer_sha256": "b066d7f641cd6ace1c37302c0358da492492e5ea29b5a3bf37b9cd9131d76e52",
+    "same_run_style_only_reopened_protected_sha256": "e240a09f1f4f34d87f27ad53d73ea9b43a153deefae76c8edf23a68944a9e488",
+    "style_only_witness_scope": [
+      143,
+      196
+    ],
+    "open_motion_issues": [
+      "FAM04-S01-CHILD-CAUSE-READABILITY-015",
+      "FAM04-S01-INTERCEPT-GROUND-SUPPORT-016",
+      "FAM04-S01-PRONE-GRIN-CONTINUITY-017"
+    ],
+    "same_run_opening_visual_logic_sha256": "a2507c51541dfb787549bdae1a8a0f33a28f7b8d79be8cf1bad4e82d70975f80",
+    "same_run_r24_focal_probe_sha256": "c3be8078068e63b6e4444982cd44037015b2769d73aabb5833ae80dfbb8edf0d",
+    "same_run_r24_physical_focal_sha256": "c97642157e475501fa3922c3c1ce692a3d1c5cf9c692e658d17c38c4b2b6fc92",
+    "current_actual_face_witness_sha256": "25eaad8f44506c4d436396ac4f5a0d6ac075f0eb7b491419b3e545d3233b1cbe",
+    "neutral_actual_face_witness_sha256": "3a8329c45bcac9cfcef519d8e0224b7c49aaa4c63cc784737724180585ead8f7",
+    "authorized_output_ordinals": [
+      143,
+      196
+    ]
+  },
+  "actual_numeric_artifact_id": 18395891523,
+  "actual_numeric_artifact_sha256": "c2bbb7fe72ec387b4e9bc29151a4ae3391a4d4f4d024020defeebc8d4b220760",
+  "verified_bound_numeric_files": {
+    "snapshot_sha256": "native-numeric.json.gz",
+    "same_run_neutral_snapshot_sha256": "independent-neutral-donor-numeric.json.gz",
+    "same_run_visibility_sha256": "same-run-candidate-visibility.json.gz",
+    "same_run_opening_motion_sha256": "same-run-opening-motion-numeric.json.gz",
+    "same_run_whole_source_action_map_sha256": "same-run-whole-action-motion.json.gz",
+    "same_run_actual_prone_route_active_proof_sha256": "same-run-opening-prone-route-active-proof.json.gz",
+    "same_run_actual_threshold_gait_sha256": "same-run-opening-threshold-gait.json.gz",
+    "same_run_style_only_baseline_state_sha256": "style-only-before.json",
+    "same_run_bright_cartoon_style_producer_sha256": "bright-cartoon-style-producer.json",
+    "same_run_style_only_reopened_protected_sha256": "style-only-reopened-protected.json",
+    "same_run_opening_visual_logic_sha256": "same-run-opening-visual-logic.json",
+    "same_run_r24_focal_probe_sha256": "same-run-r24-focal-proof.json",
+    "same_run_r24_physical_focal_sha256": "same-run-r24-physical-focal.json",
+    "current_actual_face_witness_sha256": "same-run-live-face-witness.json",
+    "neutral_actual_face_witness_sha256": "same-run-neutral-face-witness.json"
+  },
+  "style_only_witness_scope": [
+    143,
+    196
+  ],
+  "open_motion_issues": [
+    "FAM04-S01-CHILD-CAUSE-READABILITY-015",
+    "FAM04-S01-INTERCEPT-GROUND-SUPPORT-016",
+    "FAM04-S01-PRONE-GRIN-CONTINUITY-017"
+  ],
+  "actual_full_native_architecture_hit_count": 0,
+  "strict_actual_cinematic_preflight": {
+    "scene": "toys-01-entry",
+    "segments": [
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          0,
+          22
+        ],
+        "transition": "start",
+        "location_id": "front-threshold-verge",
+        "mid_camera": {
+          "active": "01A Arrival silhouette",
+          "forward": [
+            -0.252520978,
+            0.96756947,
+            -0.006510735
+          ],
+          "lens": 47.0,
+          "ortho_scale": 6.0,
+          "position": [
+            3.054999828,
+            -3.710000038,
+            3.900000095
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.001645759,
+            0.00629928,
+            0.999978781
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          23,
+          43
+        ],
+        "transition": "cut",
+        "location_id": "front-threshold-verge",
+        "mid_camera": {
+          "active": "01B Carryable toy register",
+          "forward": [
+            -0.350472569,
+            0.936251879,
+            0.024523169
+          ],
+          "lens": 40.0,
+          "ortho_scale": 6.0,
+          "position": [
+            3.325000048,
+            -2.909999847,
+            3.980000019
+          ],
+          "type": "PERSP",
+          "up": [
+            0.008598,
+            -0.022966478,
+            0.999699295
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": ""
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          44,
+          90
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01C Dad announces recipient",
+          "forward": [
+            -0.063596621,
+            0.995573759,
+            -0.069198906
+          ],
+          "lens": 27.0,
+          "ortho_scale": 6.0,
+          "position": [
+            0.324999988,
+            -6.394999981,
+            4.105000019
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.004412471,
+            0.069058113,
+            0.99760294
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          91,
+          124
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01D Small hand intercepted",
+          "forward": [
+            -0.390280426,
+            0.919218898,
+            -0.052133411
+          ],
+          "lens": 25.0,
+          "ortho_scale": 6.0,
+          "position": [
+            4.316666603,
+            -5.002222061,
+            2.643333197
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.020310402,
+            0.048014373,
+            0.99864018
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          125,
+          170
+        ],
+        "transition": "cut",
+        "location_id": "mint-family-lounge",
+        "mid_camera": {
+          "active": "01E Excuse sign and lifted toy",
+          "forward": [
+            0.049944863,
+            0.997965753,
+            -0.039623022
+          ],
+          "lens": 39.0,
+          "ortho_scale": 6.0,
+          "position": [
+            -0.937555552,
+            -8.141555786,
+            4.239555359
+          ],
+          "type": "PERSP",
+          "up": [
+            0.001973784,
+            0.039573785,
+            0.999214709
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 3,
+        "view_reuse_reason": "",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      },
+      {
+        "scene": "toys-01-entry",
+        "range": [
+          171,
+          219
+        ],
+        "transition": "cut",
+        "location_id": "amber-testing-hall",
+        "mid_camera": {
+          "active": "01F Prone push below eye level",
+          "forward": [
+            -0.200955719,
+            0.972984076,
+            -0.113659918
+          ],
+          "lens": 31.0,
+          "ortho_scale": 6.0,
+          "position": [
+            1.704999924,
+            -9.710000038,
+            2.845000029
+          ],
+          "type": "PERSP",
+          "up": [
+            -0.022986006,
+            0.111311361,
+            0.993519664
+          ]
+        },
+        "set_structure": "0679b4caa225803024cac13c181e7c43c6fe78bc77cec44d6dff5e8af52c2645",
+        "actual_distinct_art_hits": 2,
+        "view_reuse_reason": "Preserve the near-frontal established toy/corridor axis as an intentional visual rhyme with 01C: source ordinals 88–178 show Dad proudly holding the board upright; source 342–438 enter almost the same frontal relation but he is now belly-down pushing the same toy. The distinct low camera allows the grounded Dad and signed same toy to visibly come down the runner together; not repeated framing or the same camera preset.",
+        "set_reuse_reason": "The stock structural fingerprint intentionally enumerates all resident architecture—including inactive set pieces—of one integrated home. The active camera-visible physical geography actually switches at source ordinals 88 and 342 from front yard/threshold to mint lounge and then amber corridor; direct live-only depth rays independently prove three distinct locations."
+      }
+    ]
+  },
+  "true_style_only_before_after": {
+    "actual_baseline_native_sha256": "5710f4f21abe60db51ec9bf39bf3c13d73dfbe8298de51698688a3619a195601",
+    "protected_target_data_matches_before": true,
+    "actual_environment_camera_materials": [
+      [
+        "Entry rug",
+        "C8152C",
+        "Principled BSDF"
+      ],
+      [
+        "Hall rug selvedge",
+        "F2A624",
+        "Principled BSDF"
+      ],
+      [
+        "Hall rug selvedge.001",
+        "F2A624",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall amber longitudinal side",
+        "F8C646",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall amber longitudinal side.001",
+        "F8C646",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall baseboard",
+        "F9E9C8",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall baseboard.001",
+        "F9E9C8",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall far blue-grey room door",
+        "56ABC3",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall far door top rail",
+        "F4DFC0",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall native maple floor extension",
+        "D9914C",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall real amber end wall",
+        "F8BF36",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall runner foreground extension",
+        "C8152C",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Hall true low-view ceiling",
+        "FBF3DF",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge cream baseboard",
+        "F4E4CA",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge crown from actual ceiling",
+        "FFF4E2",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge mint back wall",
+        "79D5AC",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge mint left shoulder",
+        "80D5AF",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge mint right shoulder",
+        "86DBB7",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge physically shaded ceiling",
+        "F9F4E7",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge support matched rug",
+        "E8D3AA",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge terracotta sofa back",
+        "E66152",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge terracotta sofa base",
+        "BC4D42",
+        "Principled BSDF"
+      ],
+      [
+        "R23 Lounge terracotta sofa seat",
+        "E36C58",
+        "Principled BSDF"
+      ]
+    ],
+    "global_color_management": {
+      "view_transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "gamma": 1.0,
+      "exposure": 0.0,
+      "engine": "CYCLES"
+    }
+  },
+  "actual_scoped_target_reviews": {
+    "143": {
+      "actual_source_ordinal": 286,
+      "actual_blender_frame": 144,
+      "camera_name": "01E Excuse sign and lifted toy",
+      "actual_all_native_candidate_dispositions": [
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "First gate sign lacquered placard",
+          "pairs": 73,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "source Dad holding defensive sign (genuine required grip)"
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign lacquered placard",
+          "pairs": 136,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign print border",
+          "pairs": 96,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Left Leg | sculpt",
+          "art": "First claim sign neutral print",
+          "pairs": 85,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "P01 unique carry-size fire engine mesh 0",
+          "pairs": 68,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "genuine intended underpalm support at excuse witness"
+        },
+        {
+          "actor": "Right Leg | sculpt",
+          "art": "First claim sign lacquered placard",
+          "pairs": 50,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign lacquered placard",
+          "pairs": 149,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign print border",
+          "pairs": 88,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "Torso | sculpt",
+          "art": "First claim sign neutral print",
+          "pairs": 38,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "P01 unique carry-size fire engine mesh 0",
+          "art": "R23 Hall true low-view ceiling",
+          "pairs": 142,
+          "actual_visibility": "hidden",
+          "actor_hidden": false,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First claim sign lacquered placard",
+          "art": "First claim sign print border",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First claim sign print border",
+          "art": "First claim sign neutral print",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First gate sign lacquered placard",
+          "art": "First gate sign print border",
+          "pairs": 12,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "same intentionally layered 3D board assembly"
+        },
+        {
+          "actor": "First gate sign print border",
+          "art": "First gate sign neutral print",
+          "pairs": 12,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "same intentionally layered 3D board assembly"
+        }
+      ],
+      "camera_inside_solid": false,
+      "near_clip_geometry": false,
+      "native_camera_points": 81,
+      "actual_support_rays": [
+        {
+          "gap": 0.011000052,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            -4.782006741,
+            2.853062868,
+            0.047000051
+          ],
+          "probe": "Redhead Redhead | Left Leg shell vertex"
+        },
+        {
+          "gap": 0.011000052,
+          "object": "Entry rug",
+          "point": [
+            -3.933626413,
+            3.045809984,
+            0.047000051
+          ],
+          "probe": "Redhead Redhead | Right Leg shell vertex"
+        },
+        {
+          "gap": 0.010372423,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            -0.916944087,
+            4.39494133,
+            0.046372421
+          ],
+          "probe": "DadTank Left Leg | sculpt shell vertex"
+        },
+        {
+          "gap": 0.080458887,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            0.253409684,
+            3.804346561,
+            0.116458885
+          ],
+          "probe": "DadTank Right Leg | sculpt shell vertex"
+        },
+        {
+          "gap": 0.382322222,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            2.29240942,
+            2.548488617,
+            0.418322235
+          ],
+          "probe": "BabySister BabySister | Left Leg shell vertex"
+        },
+        {
+          "gap": 0.097896636,
+          "object": "BabySister | Left Leg",
+          "point": [
+            2.211080074,
+            2.409818411,
+            0.413924575
+          ],
+          "probe": "BabySister BabySister | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            86.94392395,
+            2.296876669,
+            1.19e-07
+          ],
+          "probe": "WindowMom WindowMom | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            86.1300354,
+            2.196943998,
+            1.19e-07
+          ],
+          "probe": "WindowMom WindowMom | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            157.185348511,
+            -5.641216755,
+            3.510000229
+          ],
+          "probe": "RespondingFirefighterA RespondingFirefighterA | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            157.921554565,
+            -5.498110294,
+            3.510000229
+          ],
+          "probe": "RespondingFirefighterA RespondingFirefighterA | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            159.810775757,
+            -5.61395216,
+            3.630000114
+          ],
+          "probe": "RespondingFirefighterB RespondingFirefighterB | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            160.507736206,
+            -5.478477955,
+            3.630000114
+          ],
+          "probe": "RespondingFirefighterB RespondingFirefighterB | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            111.040649414,
+            6.822848797,
+            0.195657834
+          ],
+          "probe": "Commuter0 Commuter0 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            112.12461853,
+            6.351070404,
+            -0.03875123
+          ],
+          "probe": "Commuter0 Commuter0 | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            113.987358093,
+            6.850784779,
+            0.206527725
+          ],
+          "probe": "Commuter1 Commuter1 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            115.131538391,
+            6.352796555,
+            -0.04090406
+          ],
+          "probe": "Commuter1 Commuter1 | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            116.934051514,
+            6.87872076,
+            0.217397735
+          ],
+          "probe": "Commuter2 Commuter2 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            118.138465881,
+            6.354523182,
+            -0.043056771
+          ],
+          "probe": "Commuter2 Commuter2 | Right Leg shell vertex"
+        }
+      ],
+      "genuine_dad_misc": 39,
+      "true_source_facial_feature_hits": {
+        "left_eye": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 7
+        },
+        "right_eye": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 7
+        },
+        "mouth": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 9
+        }
+      },
+      "actual_unchanged_native_target_state": {
+        "groups": {
+          "Redhead": {
+            "Redhead": "23e8ca940d5ecdd5cbe5b903b00d2c3bdd266e2194d4d59dd0c0dc51c1685dca",
+            "Redhead Head": "2cca9c9451a87199de1d408d106dba82ff120240747c113c62751e8fc9f2dd23",
+            "Face.004": "8add5e6bbd30e1099e300c191b5d8d935fc5556c2fd1cb130fbfa15b169fb78d",
+            "Redhead hair": "483d833f25dd7af3828f97b5e4a9529bf6b84c59cc1358e2e94e2020a1c3ad89",
+            "Redhead | Head": "18f3e13999c2010de4f69cb7dd6031c3b64ebc70afa986691c291712cf07ccdf",
+            "Redhead Left Arm": "01463337600fba3afcfca7b2ce43f15066a4f9ec905b6246e67fb6fc982f40e3",
+            "Redhead | Left Arm": "844e00eadd9ca17e62bc8240e6bc0fd0162dc94519486122f0cff847ae0393e2",
+            "Redhead Left Leg": "908392d900fefbacfd5cf08f090ef6af85e784481ac771f030dcd7e3011a7802",
+            "Redhead | Left Leg": "bee3e6f3edf86516287c38564de8419b33e71a5c9fc9bc1ccffcb861d2225f99",
+            "Redhead Right Arm": "f15f679af406cbd0aaee3f5359afaaa2999290f2e1af5a5032d3e9ed6e709070",
+            "Redhead | Right Arm": "4f3f672a59857556d1cd002705ba79c0d868200543c29807ce2680a9b755ce3a",
+            "Redhead Right Leg": "c2595c37bddccb98462ac272b21a08563594e747adf6c8ee99c050648cd5365d",
+            "Redhead | Right Leg": "dc77b2f7df33da4a76d805ae34abb14cfd51d5174238c521c3026fba06865252",
+            "Redhead Torso": "23e8ca940d5ecdd5cbe5b903b00d2c3bdd266e2194d4d59dd0c0dc51c1685dca",
+            "Redhead | Torso": "b818ecd5de1025b0932dbc0026eae066bfca2938404ff43247b87ca05043e311"
+          },
+          "DAD | R6": {
+            "DAD | R6": "b5fd5b8f773e208ec898766f553586895a96ca526ac68be226269b16636c01d1",
+            "Left Arm | sculpt": "8310f42d8334c646f3592157dee751418a5dcb6f21d13b2e95f38dd4c257f442",
+            "Left Hand | sculpt": "8a1979613cca70c6d361373c49e0c393debc59e98e9c058d6e325e2107031163",
+            "Left Leg | sculpt": "970fc294a57d1a42825dc0b7c72d54a3a81bbf71c0000a238f1560c9fcaf00b5",
+            "Pal Hair | 63690008": "0536e7011a3e92008de70d996a22b323141738b39cbe1ac733e1360e06dceaf5",
+            "R6 | Head": "e600065c89ee05e8b67c5132156240a4b538ab7058c46468e386d87534ed8f2c",
+            "Right Arm | sculpt": "0a6dbbe89cc7683e13aac4d8a9139aef451f8b8c95ad470d9c073b46fb2efde6",
+            "Right Hand | sculpt": "7de1d46312ac90d9015a905ba1ea8ef5d45880ab2091c5d165311324ce7ea3ee",
+            "Right Leg | sculpt": "5fb4589851592f31c24713847adaabcb5eeb539c7890b2a69c4d235b64741505",
+            "Torso | sculpt": "1b98c9095379730b1b5b5802b047d5f13862ae470f1b34a2b9dd88fb61c9d3e7"
+          },
+          "BabySister": {
+            "BabySister": "f3677035d912ab14e70dda9b237b6ead0f8be5febf4d2912d889c2fa21d8c9df",
+            "BabySister Head": "d0b591248afe6f94b70fb2667feba2dc612ae3b45b14bd04175a05d8f3cf1b21",
+            "BabySister | Head": "41d6687c4b03b21a051d595e498aed834138003c687c724da9a2d5aed481948d",
+            "Face": "9282e3ffee425e81d4a885dbba5c23b6a12153ac723bf5c1f89ff06c7009b717",
+            "BabySister hair": "37096dddbc571037d67033c36b5075d2e8df375b43809b405b62edac8566d79d",
+            "BabySister Left Arm": "6fd56e2633a1eb7c41e779bf26bc503aaa511025cfeb3c590b16f514b9ec5d06",
+            "BabySister | Left Arm": "c9f8a69e87f96bb0c9bc48ae0e52a8ae9d12c69740dedfcfad2049405f8c925a",
+            "Plate": "6c2f63d3d9c2d55da040cbce20889fdfa33e4249ef363d9eead91b902b7ed62d",
+            "BabySister Left Leg": "b1bab51d9ee9fe2199383be0ddeaf8dce4e6391ebcf0211861ee8651e4515f7f",
+            "BabySister | Left Leg": "cb0a5291801089cc455ad2f1b8d59fd4ec044cd9cefa2fd865f20f015e1c1fea",
+            "BabySister Right Arm": "10af0b1753c3b04376b9495d3290df186ce230d40855911a5d6d13f35ba0dc75",
+            "BabySister | Right Arm": "d21587a9de8e83b8f946545e76e6050d2ac6b72432528809c5fb7dc296f2ca25",
+            "Plate.001": "33f1204bf8703fa9b3467e24f5ef5b27eff2638563287f491dba1ddce2e5dd2e",
+            "BabySister Right Leg": "930bd2c39b68d6e36df132dd32e0ad2aa08d8ee71b76dfa0ea375c363b44e899",
+            "BabySister | Right Leg": "de0a7e316a5b2335e1b744017a371ec4da108873e9fdf3b5359f8a97819c48ec",
+            "BabySister Torso": "f3677035d912ab14e70dda9b237b6ead0f8be5febf4d2912d889c2fa21d8c9df",
+            "BabySister | Torso": "7d1e8b64efc5a8e54cc682ce3a544406c07ce6099b5fa22f447b8c7a005a5763"
+          },
+          "WindowMom": {
+            "WindowMom": "7e443214b0ddf96130d3860e960bf419d621e2572973c44c21433cf34225babb",
+            "WindowMom Head": "7f0831f4be5ab096d6e821b4c197d07936fb77c8a68fd0cc5bdcc0fb77f30fdb",
+            "Face.001": "5b5f9a46a1970ec21cea85a0ae049e95ba0746b04d138bffa20ef50f840e16a2",
+            "WindowMom hair": "6ed7773647e2750af01866f8bf6058bfc0ea7fdad780017df22a88e1a974e081",
+            "WindowMom | Head": "13176d169d05a95403eac45d2c40381729e7a56babdac19b74d143acf6932cdb",
+            "WindowMom Left Arm": "3e27d7b24bc860258963c68faa57bdb6faae5b751b356153e3a6237965694b10",
+            "Plate.002": "e0dee72b31f770c70b482b73ac10f943c6a0f406b29198d695c826a0a7817745",
+            "WindowMom | Left Arm": "18e243874da598f6f9cb8756a6fd873b3a13c7684e76d58080dd508201878d96",
+            "WindowMom Left Leg": "79f29ebc12ffb1c1027e2325b8e7f53571bb5cd5b7f8c347dc080e0c5afc7c0e",
+            "WindowMom | Left Leg": "cd20f4be1e2cbf04c119fd19794f7478ea44487f7785f655a002a15abb4df90c",
+            "WindowMom Right Arm": "c2f35b0591f26fe0a356aa88331961086b9b0d19f332185e405d842bfbae5458",
+            "Plate.003": "9750dd4d9899f25366db2291194311116bac4a82141ef398723d2933cb50252a",
+            "WindowMom | Right Arm": "553ff8f143fe016d20b8eefe386a62312054d09b4ef0502d039226f352ab9b6a",
+            "WindowMom Right Leg": "508696ad75aa50680fe9059abcef9fdd5778d126777511130fbbcb4c08b8251f",
+            "WindowMom | Right Leg": "380155779635c5c8b4d5988e178a68dcc5d96e8fe13c5c76d861bb5d73bde23b",
+            "WindowMom Torso": "7e443214b0ddf96130d3860e960bf419d621e2572973c44c21433cf34225babb",
+            "WindowMom | Torso": "84c77c4e92412a274e785715d37ae40fef413d490d4c652667b3701623c70274"
+          },
+          "RespondingFirefighterA": {
+            "RespondingFirefighterA": "2baf7f4cfa4a794219fa853baa5b0fd2398a9cd63b1e084edbbbd531881d1edb",
+            "RespondingFirefighterA Head": "cc87767175a43cec2aae509ef5b8ce4f448ea56f68be07cefe4b2a34f4aebfb9",
+            "Face.002": "1e3aa44536d7ee987770951d4f00bdeb6e63a356e8e1808ed58be38be6f7d343",
+            "RespondingFirefighterA hair": "6fe579dc6b31831c6d8b45e3ddec68ad5133031fd99ca001ca078870b3c46870",
+            "Responder protective bump cap": "f9ea61763561d4d3a1574451e2070fff6de8f22572b5a40f157fed83107e0dcb",
+            "RespondingFirefighterA | Head": "0992a09fe95a3a8af0903161de86dbea5409e7a2ab69527d57483b74df7c17e2",
+            "RespondingFirefighterA Left Arm": "79bfa6249f446616a6410f7de2cc99f0fc734202d3926a547cb30d695ded8efb",
+            "Plate.004": "4a0c3e8eafa734bb88cfdc6746dfeafb7ace82449899be848a3a6d94797e1cc9",
+            "RespondingFirefighterA | Left Arm": "aa67e524f2164fed153c63035c4ce901d83dff14c7b6491a083f7042c3dd848a",
+            "RespondingFirefighterA Left Leg": "5f8b14bc0f80404007ae4e7eea0bda42d639ce3a3128df141f78d14ffc1d1b48",
+            "RespondingFirefighterA | Left Leg": "ec0079e262770f94721e457b8144c0a351ad9f0a059c778a2aa0e6b889f1867c",
+            "RespondingFirefighterA Right Arm": "75ecdcb263aeb3574551ef258b48173e487bfba6324cea10e474408ad300ad96",
+            "Plate.005": "be927c6c93a81641a3b588fb19f81214e8765f210a21779253ab18fc631ecfd2",
+            "RespondingFirefighterA | Right Arm": "6391a9b8ea85929caa2aabcc1a3f13cedbab8a74ac7ba3ddc20d5ad96e7eb072",
+            "RespondingFirefighterA Right Leg": "a2b2e2f0444ed9995a80ca359c974f8529a4116561d88d4282e1fd048ff94a94",
+            "RespondingFirefighterA | Right Leg": "28cb8d19cbfbfa8863ed5a5c61f886923ac9dd980aac3d768411b563a9576a37",
+            "RespondingFirefighterA Torso": "2baf7f4cfa4a794219fa853baa5b0fd2398a9cd63b1e084edbbbd531881d1edb",
+            "RespondingFirefighterA | Torso": "b57a0ecdb74e892c5d01a4da333c706a0ad444a7276630cd30677a9cb8e87818"
+          },
+          "RespondingFirefighterB": {
+            "RespondingFirefighterB": "6810edc6894c33372d19c226e41eab9c671aed73b35eb45151d472c504ecdad1",
+            "RespondingFirefighterB Head": "5695de958d00f9a4018d48ea29161490e9a25a3745e647e1b5b571cab8c64d08",
+            "Face.003": "99e342587fcf9482d01d0f4c8de1317c1ede265581dea15adf6d73a2588d0604",
+            "RespondingFirefighterB hair": "43baadf10e0b616c2b8cf51db3b9378094fef180088d0ee83cb89cd8f8430cf2",
+            "Responder protective bump cap.001": "b5ed2eda6c40d02942d9e9ab606bbe380068aeea50672024a7fa178f6f1af113",
+            "RespondingFirefighterB | Head": "3268c4973c17231d828fbebc8163db15f9c2a0e8c67c7c1552423047680dd8a3",
+            "RespondingFirefighterB Left Arm": "b0ef449516c964df59915104f99244ce13607c2b5ff6f37887921bb6959ab3b7",
+            "Plate.006": "93dec22883a786bdc851060a6d1abe19c458f2d21875c9d5a5e82dfc61294d0b",
+            "RespondingFirefighterB | Left Arm": "f4f41b3e91aeadfa4cabd127406a486c85835803c3ede418d0a2721988cdbc12",
+            "RespondingFirefighterB Left Leg": "ad743472bdbdec7654ac7a06b89f00398144e4c92b62965a79db08f76a7ad1e9",
+            "RespondingFirefighterB | Left Leg": "dc510f26cc85cac52b4e9583a3489c16364f64ee68da70ff599f1da471d1ee13",
+            "RespondingFirefighterB Right Arm": "9cfcc5f636603d14cae3979950b578af82bbb595a642d412a6c03d6f4f11f7e3",
+            "Plate.007": "d1305a130ddc2a4ccc2bc2c1768f3e4926dd6be48f4b334bfb6169ca8249247d",
+            "RespondingFirefighterB | Right Arm": "249114ae250c63f83ac1fdac6b11fa6d3b8778442efcdf7a6baccd0828a2f660",
+            "RespondingFirefighterB Right Leg": "283318a9978efa008c16c0ddaaaa04b54f68bb6914d5cfc60d5118cc8d4dbd36",
+            "RespondingFirefighterB | Right Leg": "5911f9cdfe1479f6e4ea807f912f69bbc953bd3f4bf09a7d1896e369399fd4e6",
+            "RespondingFirefighterB Torso": "6810edc6894c33372d19c226e41eab9c671aed73b35eb45151d472c504ecdad1",
+            "RespondingFirefighterB | Torso": "4b7460f9206ea33cbad0edc86983594f76af4e9b432fa5317e30604cefe5ab31"
+          },
+          "Commuter0": {
+            "Commuter0": "465cdfc5b8b3d9386447b6071ba61942c5b517f7747d86b737016d5af4f3f1e0",
+            "Commuter0 Head": "7fbfdf7f1195c96fdd51da38336d78a17e6ba9910d8fd36316cee57e50508d87",
+            "Commuter0 | Head": "44050fa3015e62e92f71ac2b7f2c84beb23ec5b0649279622ebe9c56c477c58d",
+            "Face.005": "bbe597a487d77b2ab92512ee0a3841784a4b9e06fd122bfe26204c6f5513735c",
+            "Commuter0 hair": "ad9746a98a58bf0928b3fb5277f7bebb97fa3056eec148f14d820aad2610e21b",
+            "Commuter0 Left Arm": "6bc694b539a0a8005b3b74d25f2c7e426b2bf28d47dfdb0d6f63bde1a34c5f33",
+            "Commuter0 | Left Arm": "2ac860e134c652ae55e89f6bceccdaea64363daa54151e062ad7a3c3f4f60847",
+            "Plate.008": "91ae25c030e6853611d302440329f1ba8c34498fbad5a261536d24b0baedb555",
+            "Commuter0 Left Leg": "d784a61de0cb9ae88edd3337a5f6af8ffc5dcf05abb93a152aaf5f92adb24042",
+            "Commuter0 | Left Leg": "44db0b35abb6be02cb8c48d3e4355b8677179859542e28281af2b6422a4ab513",
+            "Commuter0 Right Arm": "f8625ca846b90688881dd057dba254971278d2e4453f7eb180e19ee371ce14ae",
+            "Commuter0 | Right Arm": "6e3d0cc1d5848cc1f90c5b2686e0d6699a2d25aa6668dfb20dafde102976dffa",
+            "Plate.009": "8e1920db38dc15f9555627d836e69e885677d0cbf351225ee616232fdef48d76",
+            "Commuter0 Right Leg": "baf030bb896df7341bc6dd6cd55a95366c0bf292013b47908b59645acbf77a08",
+            "Commuter0 | Right Leg": "2db77412a743b1f2af68b51d54b2920a22e992f82fe60d128efeca1802e5c29b",
+            "Commuter0 Torso": "465cdfc5b8b3d9386447b6071ba61942c5b517f7747d86b737016d5af4f3f1e0",
+            "Commuter0 | Torso": "e9d4b8fac2d78a6d80a10db603b2f1e050d571ffdf197ce3015d9d30b291bf6e"
+          },
+          "Commuter1": {
+            "Commuter1": "251294fef8851a4950a8f65be0ec9e2085c0195c2c09abd6e7d42b108f616a80",
+            "Commuter1 Head": "ee8d3e08409d9c7102d6340e5ba44752d231bf339f6143cb691086d78e26e857",
+            "Commuter1 | Head": "c32be80e02fc21b96b7c853aa061365723274361494422c88d8f92b3c45935f3",
+            "Face.006": "8cb3791b6da9ab2069930190d5ee9eab253beab91415921c542593d55fa8449f",
+            "Commuter1 hair": "634119ea7171f12ecbb136dcfd907f32a7cea225bc9b8435598786900831fce3",
+            "Commuter1 Left Arm": "c3d5243a2503016f09706e177147ccb67fe4bc3796d38f05f385efa33783bb1e",
+            "Commuter1 | Left Arm": "4ced505789daba2d5d05db8ba65b0dbc89193daa561b4d020ce12053675f6bad",
+            "Plate.010": "08e047b6296abad41690f5844931ed3d515ad74ce1514c7e52831f53fb180d72",
+            "Commuter1 Left Leg": "284685aeb20dd86a543e1753b050afc9609909df7f5e105f6a17db52b9f5803a",
+            "Commuter1 | Left Leg": "b7f7e369f4e84fb2cfcfdc8cb2f344344bce99d711ce50da0376f0a85296c006",
+            "Commuter1 Right Arm": "1dd282f6c6206e89e28642038290be5d2f4ff0023ee9a12f857c1afbb15bc2ea",
+            "Commuter1 | Right Arm": "61465af4a482c44458d03b4ceab290ac627cb7bcfe099422450f22bb3f6a85cb",
+            "Plate.011": "eff9c1ea04aca56516019973ebb11f8884e4de09bbf0eb7f1794e907308c9988",
+            "Commuter1 Right Leg": "6408a3606bff66dd1de0a1af69d10aae052f2ace5ed402904d776e3704294cc2",
+            "Commuter1 | Right Leg": "43f4f61a89e36aa5dbe8095b42b280bb9fe3a76e36a75ab73628502d8f036ee4",
+            "Commuter1 Torso": "251294fef8851a4950a8f65be0ec9e2085c0195c2c09abd6e7d42b108f616a80",
+            "Commuter1 | Torso": "adb530e0648110572389ec17eb42d42c4fb00bd8b04e62d2dc71b3f352d8a92c"
+          },
+          "Commuter2": {
+            "Commuter2": "43bde9a66ee2260fd9297627d1d26ca2192bb36d2a9e636f645bf3723384fe6e",
+            "Commuter2 Head": "e17a90a0781c05b21bc5847ed7dfd5a4b2a25f1606fc2f474dfcdd975e45ea5b",
+            "Commuter2 | Head": "d960080e16adf9fb5720d484ad870778a1d9c802444e71141cad92033b7c1b83",
+            "Face.007": "ba9dada6c8a486c3a82908094a2690d5b135543b23892ed5533678cfd6b55084",
+            "Commuter2 hair": "308062ee81974a7677bd98c33589e7e032c27306bbf84f2b063d55086078321e",
+            "Commuter2 Left Arm": "109d3990cb4630dd415c7f5b37aaf7ea968eee271903094f9a8b69494a46b392",
+            "Commuter2 | Left Arm": "83c81942b298f8c5f9a6575e07c1fcc7051e0cb42cad01902dc52b9648beb8b0",
+            "Plate.012": "b8b5b6300b7f7e0b4bcb5f1c1f6d76d90875a99f914f3f82019727f869275ac3",
+            "Commuter2 Left Leg": "fb421579657cb1b121393b0ae33e11bf2abb299d679b8dcbdeaa802a24c8ed89",
+            "Commuter2 | Left Leg": "5dd58ee5b32b39cdc4173b51740cc727f8bb6525d43744ec2324bd69be2c1f2d",
+            "Commuter2 Right Arm": "2c9307cf114c2a42159754c7e627e60a79f6406a0661fb85c497b51129521b90",
+            "Commuter2 | Right Arm": "2e292fd7156306a078ec22223040262272b9f1972d15478f3d31228492d7888b",
+            "Plate.013": "14ea5784ac1af87e219ae7a3f77c337457581f8de140a75f2f5150b6a8f2982f",
+            "Commuter2 Right Leg": "aeb6076e14b60c4bc2806047c4cda9c1a4422f7bb8ddb66bed92bedf0d3adbc4",
+            "Commuter2 | Right Leg": "6ad76665afec50f1c5f0453d73808ac7216b9584f02d1fc9a5bd87b02a091ab8",
+            "Commuter2 Torso": "43bde9a66ee2260fd9297627d1d26ca2192bb36d2a9e636f645bf3723384fe6e",
+            "Commuter2 | Torso": "b405ea0355fa999fc2d36f8311a3842cfbd739283ba3ed72dd8eb7cb1312bb75"
+          },
+          "P01 unique carry-size fire engine": {
+            "P01 unique carry-size fire engine": "089d4a6e3e82e2f4c1697ce589aa165b75167dff4486273f34d674f3b034ae91",
+            "P01 unique carry-size fire engine mesh 0": "c157cb1c25cd36dc05c332164bc3ab446745b01a7b32022c55aab440c738a505"
+          },
+          "First claim sign": {
+            "First claim sign": "6f16fb5360754c777bbab26e2475d9160b74f85e92b95ab4b01c1a4e708e66bb",
+            "First claim sign lacquered placard": "b723541800bd0c72e87894d0e2e1f86af8e26284bdd60d86e04afe4530ca8b20",
+            "First claim sign neutral print": "f49a189706f4e82b4f05f17cdf7e90bd7bedd5f5b818855b846dcaa7d6fcb2f0",
+            "First claim sign print border": "b6f54cec9506da6d1b5c3f062261d4e39cda270a2e9b3afa5c47df0274f4a50c",
+            "First claim sign word row 0": "937f4914055c0f3e79c88f1911b0c974f0e3c39b1d71eb72a10c4ce902fc1ffd",
+            "First claim sign word row 1": "b1e5d55e4572c73a0b1ad14b3d11d5f5086bbc8af932d98ae728a212f6ef8f4e"
+          },
+          "First gate sign": {
+            "First gate sign": "fe5533d8d3fb9b31b04f3e36aee509878f13d48547fbb48bea8f03a81e38e329",
+            "First gate sign lacquered placard": "2747a6fa638814edc1cf7175dcacc3808b6a0f774e940f2336cff985adfa57f5",
+            "First gate sign neutral print": "97665de06b11686036ed094886b49c3206648a7c251aa9367b124dfd74185301",
+            "First gate sign print border": "0d052ab5bca7ac33f891af802d5085cdca9be8b159d8a794be719bd042d14bcf",
+            "First gate sign word row 0": "f4ad1203c9289dfcfb664e91b2ddc1a990993b69fd9cc5db3ae8a20f1cba061d",
+            "First gate sign word row 1": "61c3056640bda11be7baf2e5acc1e1d2d0f33e565067fdbf04d96b24d4f4f90f"
+          }
+        },
+        "active_camera": {
+          "name": "01E Excuse sign and lifted toy",
+          "matrix": [
+            [
+              0.99867,
+              0.00201,
+              -0.05143,
+              -0.962
+            ],
+            [
+              -0.05147,
+              0.03912,
+              -0.99791,
+              -8.176
+            ],
+            [
+              1e-05,
+              0.99923,
+              0.03918,
+              4.244
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 39.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        "lights": {
+          "Distinct sequence key 0": "30ca28d0981a2f4b691758f41914b91330dd3c0466adc3c8fd428d958a3593c8",
+          "Broad soft fill 0": "7321970f2dca055bc94ee62aac6db9e08118e2b4a1a7b1ec32593b8587fc0a97",
+          "Distinct sequence key 29": "7a64f8a4b256a062e540d85315056188d1e50efd070960dd4845236041ea9fb8",
+          "Broad soft fill 29": "b184ccfac8764b88bd6897c2365967cb760489189cc4e70768dd65079229c665",
+          "Distinct sequence key 58": "572d0ded970f59b33c541e4dc8043aaa9e858ac5eb1ad6c09deaf58c9d7ed1e3",
+          "Broad soft fill 58": "f659ae39e9aee83a66baf656cee91396798717065baa13aeef4aee8f2ac485bd",
+          "Distinct sequence key 85": "7af4e61198601b479855e339c509dd52f0dbc47097333749843ffa964b0c94cc",
+          "Broad soft fill 85": "f592007447647bf0226bbf9330abfa56a8531c068fccc5df2c4ec8e6c11cc84d",
+          "Distinct sequence key 115": "0dd132f6b537c6299772ad71957e70f0d8e1a7251efbb092209b2e4e27e193b7",
+          "Broad soft fill 115": "617fd72baadbf4a0cd1693d678f42910c77d8d5f362726395a5bdabd4f2471c8",
+          "Distinct sequence key 159": "7a5914b83716383d3a9b0662e2f1355bac1f26e4c7e2062d4d3fcb22c2dbf5ad",
+          "Broad soft fill 159": "028dcb629bd65b1933b7bdc08db69e70d7370b9a72facea0cf51f5977a24559a",
+          "Exterior sun": "4a9f598f0594673a45f363021c73cee9780d5ae945281d8693e0aca8d2440849",
+          "R24 lounge warm window key": "46078ddc4be643235ed67d8a0409273d277b9f1d46af9f42801bb8d170546d43",
+          "R24 lounge wall bounce soft fill": "ebb6301ce7fd01855fd4319e444da40f8df4b4f1e1ae5bac5ef5d9016ad30afc",
+          "R24 warm hall ceiling complex bounce": "daa3c0cac1b13c017945457d8a799096d97724a061c42dbfdc83d0b02e5270fc",
+          "R24 hall frontal diffuse face fill": "d7988c316630681a4c333c8d1f081c07bc8d778dca27561cd9c9a441b91fec0d"
+        }
+      },
+      "true_excuse_support": {
+        "same_palm_triangle_hits": 68,
+        "underside_vertex_contacts": 434,
+        "other_active_body_sign_contacts": [],
+        "toy_world_root": [
+          1.912713885307312,
+          1.8681461811065674,
+          6.785881996154785
+        ]
+      },
+      "native_grasp_span": {
+        "palm_centre_in_truck_width_fraction": 0.5009169664441581,
+        "toy_full_bounds": [
+          [
+            0.6151018738746643,
+            0.8939604163169861
+          ],
+          [
+            0.6617364287376404,
+            0.8224291801452637
+          ],
+          [
+            8.827566146850586,
+            11.245525360107422
+          ]
+        ],
+        "sign_full_bounds": [
+          [
+            0.2098420113325119,
+            0.6045323610305786
+          ],
+          [
+            0.49375268816947937,
+            0.591561496257782
+          ],
+          [
+            9.707856178283691,
+            10.21106243133545
+          ]
+        ],
+        "sign_width_fraction": 0.3946903496980667
+      }
+    },
+    "196": {
+      "actual_source_ordinal": 392,
+      "actual_blender_frame": 197,
+      "camera_name": "01F Prone push below eye level",
+      "actual_all_native_candidate_dispositions": [
+        {
+          "actor": "Left Hand | sculpt",
+          "art": "P01 unique carry-size fire engine mesh 0",
+          "pairs": 522,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "genuine source both hands pushing same firetruck on ground"
+        },
+        {
+          "actor": "Right Hand | sculpt",
+          "art": "P01 unique carry-size fire engine mesh 0",
+          "pairs": 435,
+          "actual_visibility": "active",
+          "actor_hidden": false,
+          "art_hidden": false,
+          "basis": "genuine source both hands pushing same firetruck on ground"
+        },
+        {
+          "actor": "First claim sign lacquered placard",
+          "art": "First claim sign print border",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First claim sign print border",
+          "art": "First claim sign neutral print",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First gate sign lacquered placard",
+          "art": "First gate sign print border",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        },
+        {
+          "actor": "First gate sign print border",
+          "art": "First gate sign neutral print",
+          "pairs": 12,
+          "actual_visibility": "hidden",
+          "actor_hidden": true,
+          "art_hidden": true,
+          "basis": "actual evaluated hide_render at this exact ordinal; inactive in actual raster"
+        }
+      ],
+      "camera_inside_solid": false,
+      "near_clip_geometry": false,
+      "native_camera_points": 81,
+      "actual_support_rays": [
+        {
+          "gap": 0.008999959,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            1.901767015,
+            1.57706213,
+            0.044999957
+          ],
+          "probe": "Redhead Redhead | Left Leg shell vertex"
+        },
+        {
+          "gap": 0.008999959,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            2.770968676,
+            1.539799213,
+            0.044999957
+          ],
+          "probe": "Redhead Redhead | Right Leg shell vertex"
+        },
+        {
+          "gap": 0.144094497,
+          "object": "R23 Lounge support matched rug",
+          "point": [
+            -2.095859289,
+            4.069618702,
+            0.18009451
+          ],
+          "probe": "DadTank Left Leg | sculpt shell vertex"
+        },
+        {
+          "gap": 0.610964119,
+          "object": "Entry rug",
+          "point": [
+            -0.822646558,
+            4.199355602,
+            0.646964073
+          ],
+          "probe": "DadTank Right Leg | sculpt shell vertex"
+        },
+        {
+          "gap": 0.40502876,
+          "object": "Entry rug",
+          "point": [
+            1.882697105,
+            1.396752596,
+            0.441028804
+          ],
+          "probe": "BabySister BabySister | Left Leg shell vertex"
+        },
+        {
+          "gap": 0.128997594,
+          "object": "BabySister | Left Leg",
+          "point": [
+            2.038390398,
+            1.353644609,
+            0.428999633
+          ],
+          "probe": "BabySister BabySister | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            86.94392395,
+            2.296876669,
+            1.19e-07
+          ],
+          "probe": "WindowMom WindowMom | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            86.1300354,
+            2.196943998,
+            1.19e-07
+          ],
+          "probe": "WindowMom WindowMom | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            157.185348511,
+            -5.641216755,
+            3.510000229
+          ],
+          "probe": "RespondingFirefighterA RespondingFirefighterA | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            157.921554565,
+            -5.498110294,
+            3.510000229
+          ],
+          "probe": "RespondingFirefighterA RespondingFirefighterA | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            159.810775757,
+            -5.61395216,
+            3.630000114
+          ],
+          "probe": "RespondingFirefighterB RespondingFirefighterB | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            160.507736206,
+            -5.478477955,
+            3.630000114
+          ],
+          "probe": "RespondingFirefighterB RespondingFirefighterB | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            111.040649414,
+            6.822848797,
+            0.195657834
+          ],
+          "probe": "Commuter0 Commuter0 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            112.12461853,
+            6.351070404,
+            -0.03875123
+          ],
+          "probe": "Commuter0 Commuter0 | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            113.987358093,
+            6.850784779,
+            0.206527725
+          ],
+          "probe": "Commuter1 Commuter1 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            115.131538391,
+            6.352796555,
+            -0.04090406
+          ],
+          "probe": "Commuter1 Commuter1 | Right Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            116.934051514,
+            6.87872076,
+            0.217397735
+          ],
+          "probe": "Commuter2 Commuter2 | Left Leg shell vertex"
+        },
+        {
+          "gap": null,
+          "object": null,
+          "point": [
+            118.138465881,
+            6.354523182,
+            -0.043056771
+          ],
+          "probe": "Commuter2 Commuter2 | Right Leg shell vertex"
+        }
+      ],
+      "genuine_dad_misc": 59,
+      "true_source_facial_feature_hits": {
+        "left_eye": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 4
+        },
+        "right_eye": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 5
+        },
+        "teeth": {
+          "correct": true,
+          "mesh": "R6 | Head",
+          "real_light_paths": 5
+        }
+      },
+      "actual_unchanged_native_target_state": {
+        "groups": {
+          "Redhead": {
+            "Redhead": "1041937ff02bba06b5a2de058e11c99ec88edfa254347a0910f0a6301e60ddff",
+            "Redhead Head": "ab2d826f6ef3664d5002795e5bb7107d263c28a52dd8767184528025a8d45565",
+            "Face.004": "05b07a1aa9083bd0fcf4f9572000681ae20c969a58a1c8ec00ad458e3bf35cbc",
+            "Redhead hair": "6f8d3d8ca40612f82c5f290afd30dd0dd04295c9aa63ab31b371a1963ffbadd0",
+            "Redhead | Head": "d37b8b1d93184dfd6c7e4ecec982de7aeeea70a753f88cf281dd64bbd0231571",
+            "Redhead Left Arm": "0b1680b0a30c8db066f0479a66280c133c0cfa323a0def95033ee2c3e1539e4b",
+            "Redhead | Left Arm": "43456fadb23bf9884847a92b5b1fa55a72d106c18aadd57fbf12a9d03c44d854",
+            "Redhead Left Leg": "e8071093fb1c5e8d6d96b9604bd7eacc90c12d64079a4266616302e80cf40262",
+            "Redhead | Left Leg": "15576b608ce2da2ad4e5007f756db6a3ed15cef8666bd831afcd6b49bd30623d",
+            "Redhead Right Arm": "302f84f1a4af5a8933920a041773afb614adecf93193e8c56b0285d2b1164170",
+            "Redhead | Right Arm": "0b5614d62557be414266595836bc47c260f3c7699062b3395a8920fb0a2c4fd5",
+            "Redhead Right Leg": "c75f46683cc1e1144b3d761263a4de9f3a8e25d660d73521850189fc739edf63",
+            "Redhead | Right Leg": "2771af5a78ab030b59f204f7bea51d89133a337176b59412a3cb31d237069177",
+            "Redhead Torso": "1041937ff02bba06b5a2de058e11c99ec88edfa254347a0910f0a6301e60ddff",
+            "Redhead | Torso": "e422ef985e637c4a2447dcc9efbc8db168e971f33b89ba7d5b3f242d2e0bf8ac"
+          },
+          "DAD | R6": {
+            "DAD | R6": "5ba601a9f9aa21684dacf7d4b4fd40c4b14caf2fb45f3175250f72e96bf3032f",
+            "Left Arm | sculpt": "ed323b092caf7cca2fae3b2222514757c788cbc9823c10df9f84e1c1a31087d9",
+            "Left Hand | sculpt": "c8eca5f7034716f1c9332b6dcaff241cf11ccc6eaa7b5eb98afeaa99def1530d",
+            "Left Leg | sculpt": "292ce5e1becd77041d52e7a56d05954427a5f4996ef69325db54e3f363bb5f81",
+            "Pal Hair | 63690008": "7bd2d3f637b1d189caad9cab6580166efde36b92bc6352271e7f0b4acada0d91",
+            "R6 | Head": "0421cd04e3cc0033b00c5876fd0c808505719734767460f889f6464327c17632",
+            "Right Arm | sculpt": "9773e3355c683770c9e299fcc28c6222c7bf31b9ba97451b485efa5dc0d0cfca",
+            "Right Hand | sculpt": "bd30914714d5d4f0f6f963b8287e9746adea971092406d2650310630627f9884",
+            "Right Leg | sculpt": "e0aa2f4d9ff854e49fb4c4c1e012c1e0824c72ebeba61d7ded0b3d9332194916",
+            "Torso | sculpt": "61c253b48d439e5da927cffc014ad6b0d8a723c7971eb34e0163e0e4f20d8690"
+          },
+          "BabySister": {
+            "BabySister": "611017e652123e0f4ecf2f9bff4317e45cddd8eec70e0d86a051dc44b4fdc0dd",
+            "BabySister Head": "2ff0c2155dce4aec1148f2fc4f1828550e4cff590880e6b83546fe5db6d71f2d",
+            "BabySister | Head": "d317eed243564280d83a3b22135a1ee75238b7e12028ac5435696a65566ae9d8",
+            "Face": "46befdeeb0f6eaa4cc7aa2bc8ce71808453db6d87b0ce20b1cb0d6178ff72a0d",
+            "BabySister hair": "226aae8226d7ecac06738f9a2a47fa8003dcbd6d8e240e84bf4f876c42f749db",
+            "BabySister Left Arm": "65290ab46a1d7ec29691722ee6ac97d4f31a0713c7a1be4e8a79edaf9ff34036",
+            "BabySister | Left Arm": "4962809fc6044718e4b5a7d9003de5cc3225c15488e992d6cfb3cd89c1005b42",
+            "Plate": "1d02da0b3d2ab120beeb4f1b4f3ba1b721ee9fcbd91441b08a612ccc19df2dd5",
+            "BabySister Left Leg": "740bd0ddcb035255277824a22bcaa1ae068da9753614a468c0a8d68775125d8d",
+            "BabySister | Left Leg": "4756de14ddd1a3abfd6d51e59ce42f592aa6ab33677f841e1c7f6dd0536c597a",
+            "BabySister Right Arm": "0c8f3a72e86c743aaca8aeeeb17cf0727b1b565a2fdec233b19b175487925bbf",
+            "BabySister | Right Arm": "c17409c99c08df8bc94ff5c5056ca511daccc62709dc4e4540579e3f87fc3942",
+            "Plate.001": "13306ae1608ea016e6b836770534138977a17aaa0f3c3f0d7225aa119684bfab",
+            "BabySister Right Leg": "e9f4660b2aadd23a60eec476dc5a22337b593570f23e8acf9dbc7ab2d420f2bc",
+            "BabySister | Right Leg": "c08965e2d66e7cdd3815c8c9a65c5c57e6277db4a319118cb986cfcadbea29d7",
+            "BabySister Torso": "611017e652123e0f4ecf2f9bff4317e45cddd8eec70e0d86a051dc44b4fdc0dd",
+            "BabySister | Torso": "1608cc22f71f07b47e1cd252aa6e5488eb22d4ce831511a8103eb5f0b91e6da0"
+          },
+          "WindowMom": {
+            "WindowMom": "7e443214b0ddf96130d3860e960bf419d621e2572973c44c21433cf34225babb",
+            "WindowMom Head": "7f0831f4be5ab096d6e821b4c197d07936fb77c8a68fd0cc5bdcc0fb77f30fdb",
+            "Face.001": "5b5f9a46a1970ec21cea85a0ae049e95ba0746b04d138bffa20ef50f840e16a2",
+            "WindowMom hair": "6ed7773647e2750af01866f8bf6058bfc0ea7fdad780017df22a88e1a974e081",
+            "WindowMom | Head": "13176d169d05a95403eac45d2c40381729e7a56babdac19b74d143acf6932cdb",
+            "WindowMom Left Arm": "3e27d7b24bc860258963c68faa57bdb6faae5b751b356153e3a6237965694b10",
+            "Plate.002": "e0dee72b31f770c70b482b73ac10f943c6a0f406b29198d695c826a0a7817745",
+            "WindowMom | Left Arm": "18e243874da598f6f9cb8756a6fd873b3a13c7684e76d58080dd508201878d96",
+            "WindowMom Left Leg": "79f29ebc12ffb1c1027e2325b8e7f53571bb5cd5b7f8c347dc080e0c5afc7c0e",
+            "WindowMom | Left Leg": "cd20f4be1e2cbf04c119fd19794f7478ea44487f7785f655a002a15abb4df90c",
+            "WindowMom Right Arm": "c2f35b0591f26fe0a356aa88331961086b9b0d19f332185e405d842bfbae5458",
+            "Plate.003": "9750dd4d9899f25366db2291194311116bac4a82141ef398723d2933cb50252a",
+            "WindowMom | Right Arm": "553ff8f143fe016d20b8eefe386a62312054d09b4ef0502d039226f352ab9b6a",
+            "WindowMom Right Leg": "508696ad75aa50680fe9059abcef9fdd5778d126777511130fbbcb4c08b8251f",
+            "WindowMom | Right Leg": "380155779635c5c8b4d5988e178a68dcc5d96e8fe13c5c76d861bb5d73bde23b",
+            "WindowMom Torso": "7e443214b0ddf96130d3860e960bf419d621e2572973c44c21433cf34225babb",
+            "WindowMom | Torso": "84c77c4e92412a274e785715d37ae40fef413d490d4c652667b3701623c70274"
+          },
+          "RespondingFirefighterA": {
+            "RespondingFirefighterA": "2baf7f4cfa4a794219fa853baa5b0fd2398a9cd63b1e084edbbbd531881d1edb",
+            "RespondingFirefighterA Head": "cc87767175a43cec2aae509ef5b8ce4f448ea56f68be07cefe4b2a34f4aebfb9",
+            "Face.002": "1e3aa44536d7ee987770951d4f00bdeb6e63a356e8e1808ed58be38be6f7d343",
+            "RespondingFirefighterA hair": "6fe579dc6b31831c6d8b45e3ddec68ad5133031fd99ca001ca078870b3c46870",
+            "Responder protective bump cap": "f9ea61763561d4d3a1574451e2070fff6de8f22572b5a40f157fed83107e0dcb",
+            "RespondingFirefighterA | Head": "0992a09fe95a3a8af0903161de86dbea5409e7a2ab69527d57483b74df7c17e2",
+            "RespondingFirefighterA Left Arm": "79bfa6249f446616a6410f7de2cc99f0fc734202d3926a547cb30d695ded8efb",
+            "Plate.004": "4a0c3e8eafa734bb88cfdc6746dfeafb7ace82449899be848a3a6d94797e1cc9",
+            "RespondingFirefighterA | Left Arm": "aa67e524f2164fed153c63035c4ce901d83dff14c7b6491a083f7042c3dd848a",
+            "RespondingFirefighterA Left Leg": "5f8b14bc0f80404007ae4e7eea0bda42d639ce3a3128df141f78d14ffc1d1b48",
+            "RespondingFirefighterA | Left Leg": "ec0079e262770f94721e457b8144c0a351ad9f0a059c778a2aa0e6b889f1867c",
+            "RespondingFirefighterA Right Arm": "75ecdcb263aeb3574551ef258b48173e487bfba6324cea10e474408ad300ad96",
+            "Plate.005": "be927c6c93a81641a3b588fb19f81214e8765f210a21779253ab18fc631ecfd2",
+            "RespondingFirefighterA | Right Arm": "6391a9b8ea85929caa2aabcc1a3f13cedbab8a74ac7ba3ddc20d5ad96e7eb072",
+            "RespondingFirefighterA Right Leg": "a2b2e2f0444ed9995a80ca359c974f8529a4116561d88d4282e1fd048ff94a94",
+            "RespondingFirefighterA | Right Leg": "28cb8d19cbfbfa8863ed5a5c61f886923ac9dd980aac3d768411b563a9576a37",
+            "RespondingFirefighterA Torso": "2baf7f4cfa4a794219fa853baa5b0fd2398a9cd63b1e084edbbbd531881d1edb",
+            "RespondingFirefighterA | Torso": "b57a0ecdb74e892c5d01a4da333c706a0ad444a7276630cd30677a9cb8e87818"
+          },
+          "RespondingFirefighterB": {
+            "RespondingFirefighterB": "6810edc6894c33372d19c226e41eab9c671aed73b35eb45151d472c504ecdad1",
+            "RespondingFirefighterB Head": "5695de958d00f9a4018d48ea29161490e9a25a3745e647e1b5b571cab8c64d08",
+            "Face.003": "99e342587fcf9482d01d0f4c8de1317c1ede265581dea15adf6d73a2588d0604",
+            "RespondingFirefighterB hair": "43baadf10e0b616c2b8cf51db3b9378094fef180088d0ee83cb89cd8f8430cf2",
+            "Responder protective bump cap.001": "b5ed2eda6c40d02942d9e9ab606bbe380068aeea50672024a7fa178f6f1af113",
+            "RespondingFirefighterB | Head": "3268c4973c17231d828fbebc8163db15f9c2a0e8c67c7c1552423047680dd8a3",
+            "RespondingFirefighterB Left Arm": "b0ef449516c964df59915104f99244ce13607c2b5ff6f37887921bb6959ab3b7",
+            "Plate.006": "93dec22883a786bdc851060a6d1abe19c458f2d21875c9d5a5e82dfc61294d0b",
+            "RespondingFirefighterB | Left Arm": "f4f41b3e91aeadfa4cabd127406a486c85835803c3ede418d0a2721988cdbc12",
+            "RespondingFirefighterB Left Leg": "ad743472bdbdec7654ac7a06b89f00398144e4c92b62965a79db08f76a7ad1e9",
+            "RespondingFirefighterB | Left Leg": "dc510f26cc85cac52b4e9583a3489c16364f64ee68da70ff599f1da471d1ee13",
+            "RespondingFirefighterB Right Arm": "9cfcc5f636603d14cae3979950b578af82bbb595a642d412a6c03d6f4f11f7e3",
+            "Plate.007": "d1305a130ddc2a4ccc2bc2c1768f3e4926dd6be48f4b334bfb6169ca8249247d",
+            "RespondingFirefighterB | Right Arm": "249114ae250c63f83ac1fdac6b11fa6d3b8778442efcdf7a6baccd0828a2f660",
+            "RespondingFirefighterB Right Leg": "283318a9978efa008c16c0ddaaaa04b54f68bb6914d5cfc60d5118cc8d4dbd36",
+            "RespondingFirefighterB | Right Leg": "5911f9cdfe1479f6e4ea807f912f69bbc953bd3f4bf09a7d1896e369399fd4e6",
+            "RespondingFirefighterB Torso": "6810edc6894c33372d19c226e41eab9c671aed73b35eb45151d472c504ecdad1",
+            "RespondingFirefighterB | Torso": "4b7460f9206ea33cbad0edc86983594f76af4e9b432fa5317e30604cefe5ab31"
+          },
+          "Commuter0": {
+            "Commuter0": "465cdfc5b8b3d9386447b6071ba61942c5b517f7747d86b737016d5af4f3f1e0",
+            "Commuter0 Head": "7fbfdf7f1195c96fdd51da38336d78a17e6ba9910d8fd36316cee57e50508d87",
+            "Commuter0 | Head": "44050fa3015e62e92f71ac2b7f2c84beb23ec5b0649279622ebe9c56c477c58d",
+            "Face.005": "bbe597a487d77b2ab92512ee0a3841784a4b9e06fd122bfe26204c6f5513735c",
+            "Commuter0 hair": "ad9746a98a58bf0928b3fb5277f7bebb97fa3056eec148f14d820aad2610e21b",
+            "Commuter0 Left Arm": "6bc694b539a0a8005b3b74d25f2c7e426b2bf28d47dfdb0d6f63bde1a34c5f33",
+            "Commuter0 | Left Arm": "2ac860e134c652ae55e89f6bceccdaea64363daa54151e062ad7a3c3f4f60847",
+            "Plate.008": "91ae25c030e6853611d302440329f1ba8c34498fbad5a261536d24b0baedb555",
+            "Commuter0 Left Leg": "d784a61de0cb9ae88edd3337a5f6af8ffc5dcf05abb93a152aaf5f92adb24042",
+            "Commuter0 | Left Leg": "44db0b35abb6be02cb8c48d3e4355b8677179859542e28281af2b6422a4ab513",
+            "Commuter0 Right Arm": "f8625ca846b90688881dd057dba254971278d2e4453f7eb180e19ee371ce14ae",
+            "Commuter0 | Right Arm": "6e3d0cc1d5848cc1f90c5b2686e0d6699a2d25aa6668dfb20dafde102976dffa",
+            "Plate.009": "8e1920db38dc15f9555627d836e69e885677d0cbf351225ee616232fdef48d76",
+            "Commuter0 Right Leg": "baf030bb896df7341bc6dd6cd55a95366c0bf292013b47908b59645acbf77a08",
+            "Commuter0 | Right Leg": "2db77412a743b1f2af68b51d54b2920a22e992f82fe60d128efeca1802e5c29b",
+            "Commuter0 Torso": "465cdfc5b8b3d9386447b6071ba61942c5b517f7747d86b737016d5af4f3f1e0",
+            "Commuter0 | Torso": "e9d4b8fac2d78a6d80a10db603b2f1e050d571ffdf197ce3015d9d30b291bf6e"
+          },
+          "Commuter1": {
+            "Commuter1": "251294fef8851a4950a8f65be0ec9e2085c0195c2c09abd6e7d42b108f616a80",
+            "Commuter1 Head": "ee8d3e08409d9c7102d6340e5ba44752d231bf339f6143cb691086d78e26e857",
+            "Commuter1 | Head": "c32be80e02fc21b96b7c853aa061365723274361494422c88d8f92b3c45935f3",
+            "Face.006": "8cb3791b6da9ab2069930190d5ee9eab253beab91415921c542593d55fa8449f",
+            "Commuter1 hair": "634119ea7171f12ecbb136dcfd907f32a7cea225bc9b8435598786900831fce3",
+            "Commuter1 Left Arm": "c3d5243a2503016f09706e177147ccb67fe4bc3796d38f05f385efa33783bb1e",
+            "Commuter1 | Left Arm": "4ced505789daba2d5d05db8ba65b0dbc89193daa561b4d020ce12053675f6bad",
+            "Plate.010": "08e047b6296abad41690f5844931ed3d515ad74ce1514c7e52831f53fb180d72",
+            "Commuter1 Left Leg": "284685aeb20dd86a543e1753b050afc9609909df7f5e105f6a17db52b9f5803a",
+            "Commuter1 | Left Leg": "b7f7e369f4e84fb2cfcfdc8cb2f344344bce99d711ce50da0376f0a85296c006",
+            "Commuter1 Right Arm": "1dd282f6c6206e89e28642038290be5d2f4ff0023ee9a12f857c1afbb15bc2ea",
+            "Commuter1 | Right Arm": "61465af4a482c44458d03b4ceab290ac627cb7bcfe099422450f22bb3f6a85cb",
+            "Plate.011": "eff9c1ea04aca56516019973ebb11f8884e4de09bbf0eb7f1794e907308c9988",
+            "Commuter1 Right Leg": "6408a3606bff66dd1de0a1af69d10aae052f2ace5ed402904d776e3704294cc2",
+            "Commuter1 | Right Leg": "43f4f61a89e36aa5dbe8095b42b280bb9fe3a76e36a75ab73628502d8f036ee4",
+            "Commuter1 Torso": "251294fef8851a4950a8f65be0ec9e2085c0195c2c09abd6e7d42b108f616a80",
+            "Commuter1 | Torso": "adb530e0648110572389ec17eb42d42c4fb00bd8b04e62d2dc71b3f352d8a92c"
+          },
+          "Commuter2": {
+            "Commuter2": "43bde9a66ee2260fd9297627d1d26ca2192bb36d2a9e636f645bf3723384fe6e",
+            "Commuter2 Head": "e17a90a0781c05b21bc5847ed7dfd5a4b2a25f1606fc2f474dfcdd975e45ea5b",
+            "Commuter2 | Head": "d960080e16adf9fb5720d484ad870778a1d9c802444e71141cad92033b7c1b83",
+            "Face.007": "ba9dada6c8a486c3a82908094a2690d5b135543b23892ed5533678cfd6b55084",
+            "Commuter2 hair": "308062ee81974a7677bd98c33589e7e032c27306bbf84f2b063d55086078321e",
+            "Commuter2 Left Arm": "109d3990cb4630dd415c7f5b37aaf7ea968eee271903094f9a8b69494a46b392",
+            "Commuter2 | Left Arm": "83c81942b298f8c5f9a6575e07c1fcc7051e0cb42cad01902dc52b9648beb8b0",
+            "Plate.012": "b8b5b6300b7f7e0b4bcb5f1c1f6d76d90875a99f914f3f82019727f869275ac3",
+            "Commuter2 Left Leg": "fb421579657cb1b121393b0ae33e11bf2abb299d679b8dcbdeaa802a24c8ed89",
+            "Commuter2 | Left Leg": "5dd58ee5b32b39cdc4173b51740cc727f8bb6525d43744ec2324bd69be2c1f2d",
+            "Commuter2 Right Arm": "2c9307cf114c2a42159754c7e627e60a79f6406a0661fb85c497b51129521b90",
+            "Commuter2 | Right Arm": "2e292fd7156306a078ec22223040262272b9f1972d15478f3d31228492d7888b",
+            "Plate.013": "14ea5784ac1af87e219ae7a3f77c337457581f8de140a75f2f5150b6a8f2982f",
+            "Commuter2 Right Leg": "aeb6076e14b60c4bc2806047c4cda9c1a4422f7bb8ddb66bed92bedf0d3adbc4",
+            "Commuter2 | Right Leg": "6ad76665afec50f1c5f0453d73808ac7216b9584f02d1fc9a5bd87b02a091ab8",
+            "Commuter2 Torso": "43bde9a66ee2260fd9297627d1d26ca2192bb36d2a9e636f645bf3723384fe6e",
+            "Commuter2 | Torso": "b405ea0355fa999fc2d36f8311a3842cfbd739283ba3ed72dd8eb7cb1312bb75"
+          },
+          "P01 unique carry-size fire engine": {
+            "P01 unique carry-size fire engine": "85a10ae59ebed713f26abc981bd04354d8f90e51fe1cad7901ef1b2aa9b9a7cd",
+            "P01 unique carry-size fire engine mesh 0": "f638184706ae6e14b9af70d685a2bad4f3dac3ff8ab72b5eb8f368b756f813c9"
+          },
+          "First claim sign": {
+            "First claim sign": "6f16fb5360754c777bbab26e2475d9160b74f85e92b95ab4b01c1a4e708e66bb",
+            "First claim sign lacquered placard": "b723541800bd0c72e87894d0e2e1f86af8e26284bdd60d86e04afe4530ca8b20",
+            "First claim sign neutral print": "f49a189706f4e82b4f05f17cdf7e90bd7bedd5f5b818855b846dcaa7d6fcb2f0",
+            "First claim sign print border": "b6f54cec9506da6d1b5c3f062261d4e39cda270a2e9b3afa5c47df0274f4a50c",
+            "First claim sign word row 0": "937f4914055c0f3e79c88f1911b0c974f0e3c39b1d71eb72a10c4ce902fc1ffd",
+            "First claim sign word row 1": "b1e5d55e4572c73a0b1ad14b3d11d5f5086bbc8af932d98ae728a212f6ef8f4e"
+          },
+          "First gate sign": {
+            "First gate sign": "7aac3898656e537e5199cd869acabdd9122195ea14ca3ce5cb0b42e74cc19344",
+            "First gate sign lacquered placard": "3809d13f0343614e6a15b98641fd1511e80ac568fee7d3fd3bb3bd0799c30c5b",
+            "First gate sign neutral print": "6643d8b6422d8aebc39443f6bb11d0e0ab4c8c4c098ffdd1cec40c58736153d7",
+            "First gate sign print border": "ba19fd29fe818244935692e09cbd013527a30482ef95638328f3daf200b511dd",
+            "First gate sign word row 0": "fd278d4a243714125a99a76038c2886c358b0f0e307b04fa3075c9c61525e905",
+            "First gate sign word row 1": "938e375fc8d801d6039955a40d2cb5eb29d086988a0a068f81476e5cf172ae27"
+          }
+        },
+        "active_camera": {
+          "name": "01F Prone push below eye level",
+          "matrix": [
+            [
+              0.97937,
+              -0.02297,
+              0.20074,
+              1.70271
+            ],
+            [
+              0.20205,
+              0.11137,
+              -0.97302,
+              -9.70708
+            ],
+            [
+              -0.0,
+              0.99351,
+              0.11372,
+              2.84354
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 31.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        "lights": {
+          "Distinct sequence key 0": "bcbb1bf55cc3c1752ba07b8aae9ad6f606ad048f14f7bcb6ea8c4400078e63a6",
+          "Broad soft fill 0": "788b7ce024e11e822c3c154364f433240c8e7aa362b005778c36e2e897da6fb6",
+          "Distinct sequence key 29": "7a64f8a4b256a062e540d85315056188d1e50efd070960dd4845236041ea9fb8",
+          "Broad soft fill 29": "b184ccfac8764b88bd6897c2365967cb760489189cc4e70768dd65079229c665",
+          "Distinct sequence key 58": "572d0ded970f59b33c541e4dc8043aaa9e858ac5eb1ad6c09deaf58c9d7ed1e3",
+          "Broad soft fill 58": "f659ae39e9aee83a66baf656cee91396798717065baa13aeef4aee8f2ac485bd",
+          "Distinct sequence key 85": "7af4e61198601b479855e339c509dd52f0dbc47097333749843ffa964b0c94cc",
+          "Broad soft fill 85": "f592007447647bf0226bbf9330abfa56a8531c068fccc5df2c4ec8e6c11cc84d",
+          "Distinct sequence key 115": "0dd132f6b537c6299772ad71957e70f0d8e1a7251efbb092209b2e4e27e193b7",
+          "Broad soft fill 115": "617fd72baadbf4a0cd1693d678f42910c77d8d5f362726395a5bdabd4f2471c8",
+          "Distinct sequence key 159": "7a5914b83716383d3a9b0662e2f1355bac1f26e4c7e2062d4d3fcb22c2dbf5ad",
+          "Broad soft fill 159": "028dcb629bd65b1933b7bdc08db69e70d7370b9a72facea0cf51f5977a24559a",
+          "Exterior sun": "4a9f598f0594673a45f363021c73cee9780d5ae945281d8693e0aca8d2440849",
+          "R24 lounge warm window key": "2ac754f38bcb6a03f786382a083cb49fedd30519edde5340cac001d6b80c3bce",
+          "R24 lounge wall bounce soft fill": "b792bc0f910a1ed2aa3652ffea4a81dc55a6f823765924a5ee3e0b191ae32786",
+          "R24 warm hall ceiling complex bounce": "a2147176cd9e77d8c3c8a63ea8aefb94da9c9cffa0c77d4153b9f4b44fc52933",
+          "R24 hall frontal diffuse face fill": "b374e2a0c6b0c3fd453efcf3342e466b7fc44c191123b7d8bb82870b217b835c"
+        }
+      },
+      "true_prone_floor_and_contact": {
+        "blender_frame": 197,
+        "output_ordinal": 196,
+        "source_ordinal": 392,
+        "actual_mesh_floor_min": {
+          "Torso | sculpt": 0.0405,
+          "Left Leg | sculpt": 0.203709,
+          "Right Leg | sculpt": 0.616908,
+          "R6 | Head": 1.295328,
+          "Pal Hair | 63690008": 1.672118,
+          "Left Arm | sculpt": 0.222002,
+          "Right Arm | sculpt": 0.221107,
+          "Left Hand | sculpt": 0.208637,
+          "Right Hand | sculpt": 0.205117,
+          "Redhead | Left Leg": 0.045,
+          "Redhead | Right Leg": 0.045,
+          "P01 unique carry-size fire engine mesh 0": 0.046
+        },
+        "ground_or_architecture_intersections": [],
+        "nonpalm_toy_intersections": {},
+        "pusher_contact_triangles": {
+          "Left Hand | sculpt": 522,
+          "Right Hand | sculpt": 435
+        },
+        "actual_palm_to_toy_nearness": {
+          "Left Hand | sculpt": 0.0013051688438281417,
+          "Right Hand | sculpt": 0.0003273807524237782
+        },
+        "stable_older_world_root": [
+          2.789600133895874,
+          1.9744000434875488,
+          2.6549999713897705
+        ],
+        "actual_dad_world_root": [
+          -0.8883333206176758,
+          3.5735416412353516,
+          1.1685670614242554
+        ],
+        "toy_world": [
+          -0.8600000143051147,
+          -5.150625228881836,
+          0.04600000008940697
+        ]
+      }
+    }
+  }
+}
