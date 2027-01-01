@@ -1,0 +1,17 @@
+{
+  "context": {
+    "job": "scene-witness",
+    "repository": "18032010thanh-stack/jaxstory",
+    "run_attempt": "1",
+    "run_id": "53065924840",
+    "runner_name": "GitHub Actions 1000013152",
+    "workflow_commit": "af9bfe6a09155607a31b2a4d2ebd16a923f7fe7b"
+  },
+  "phase": "preflight-approved",
+  "basis": {
+    "native_sha256": "de893aa9e54a3e01f1cef512c223421c01d2d3c43b3b23a9c550a3354e76f6b3",
+    "snapshot_sha256": "47e0a3442aff1a89d8b7585cd90a896e139fcbb058cb7cf711ab2b71835d9363"
+  },
+  "decision": "preflight_rejected_no_render",
+  "reason": "Actual stock cinematic continuous move .12 degree maximum, intervals 485/486/487 peak 0.121709699; not accepted. Repair real native path preserving source endpoints and documented limits. No init, no frame, no stage lock."
+}
