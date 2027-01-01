@@ -1,0 +1,49 @@
+{
+  "source_sha256": "4dfc9cb5da47a6c7f92a0f93cca27656bcc2e17a1633163c1e08c6e2124db555",
+  "observed_full_picture_clock": "2771/60",
+  "evidence": "Full original picture inspected sequentially; no voice listening claim.",
+  "roles": {
+    "older": {
+      "watch_pts": [
+        0,
+        3.5,
+        14.25,
+        16.75,
+        42.3,
+        45.66
+      ],
+      "proof": "Older black hairstyle accompanies blue-skinned much shorter baby and muscular chestnut adult. He frames the family action and translates the child twice; the baby remains separate, with distinct physical initiative. No younger black-haired brother in these frames or throughout the source."
+    },
+    "dad": {
+      "watch_pts": [
+        0.25,
+        4.5,
+        16.75,
+        31.9
+      ],
+      "proof": "Original adult stereotypically muscular father in the family group, visual witness; no identity conflation with the independent driver."
+    },
+    "baby": {
+      "watch_pts": [
+        0.4,
+        7.05,
+        13.5,
+        22.3,
+        29.93,
+        39.8,
+        43.83
+      ],
+      "proof": "Tiny cool-pale sitter with almost white hair uses the same pink bubble toy, makes the blinker/honk and rack actions, ends holding license herself. She is not a black-haired brother or the adult truck driver."
+    },
+    "driver": {
+      "watch_pts": [
+        11.9,
+        18.9,
+        24.9,
+        34.4,
+        42.8
+      ],
+      "proof": "Blue-clad blonde adult with white pickup changes the toddler parking action. Independent role from family, not the toddler or a Mother character."
+    }
+  }
+}
