@@ -38,6 +38,7 @@ if [[ "${TEACHER_CHECK_ONLY:-0}" == 1 ]]; then
   test -z "$(find frames -type f -print -quit)"
   exit 0
 fi
+run_part() {
 case "$1" in
  2) render render_v2.py 2 ;;
  3) render render_v2.py 3; render render_v2.py 4 ;;
@@ -55,6 +56,19 @@ case "$1" in
  8) render render_v2.py 12 ;;
  *) exit 2 ;;
 esac
+}
+# A single setup serves both passes. Each Blender invocation has a fresh process.
+if [[ "${TEACHER_INCREMENTAL:-0}" == 1 ]]; then
+  python3 camera/caption_map.py . --check
+  cp render_v2.py render_native.py
+  TEACHER_CHECK_ONLY=1 python3 camera/preflight/instrument.py
+  run_part "$1"
+  test -z "$(find frames -type f -print -quit)"
+  python3 camera/pipeline/part_gate.py "$1"
+  mv render_native.py render_v2.py
+  mv costume.jsonl dry-costume.jsonl
+fi
+run_part "$1"
 JAX_STAGE="$PWD" JAX_ENCODE="$PWD/scene-out" python3 encode.py "$1"
 cat receipts/*_full.jsonl > "scene-out/scene-$1.jsonl"
 cp costume.jsonl "scene-out/look-$1.jsonl"

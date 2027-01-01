@@ -1,8 +1,5 @@
 name: TEACHER • offline Vietnamese dialogue on CPU
-on:
-  push:
-    branches: [studio/teacher39-family]
-    paths: ['.github/workflows/teacher-full-voice.yml', 'production-v2/source/teacher-v2/camera/vi/**']
+on: workflow_call
 permissions:
   contents: read
 jobs:
@@ -43,6 +40,12 @@ jobs:
           PY
           echo "$RUNNER_TEMP/voice-env/bin" >> "$GITHUB_PATH"
 
+      - uses: actions/cache@v4
+        with:
+          path: speech-cache
+          key: teacher-speech-v1-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/lines.tsv') }}
+          restore-keys: |
+            teacher-speech-v1-${{ hashFiles('production-v2/source/teacher-v2/camera/vi/voice.py') }}-
       - name: Fit Vietnamese lines to scene timing
         run: |
           set -euo pipefail
@@ -65,4 +68,4 @@ jobs:
         with:
           name: teacher-vi-track
           path: voiced/
-          retention-days: 7
+          retention-days: 90

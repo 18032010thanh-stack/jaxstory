@@ -1,6 +1,6 @@
 """Time an offline Vietnamese Piper read to the locked 30 fps master; no sound synthesis for effects."""
 from piper import PiperVoice
-import os,json,wave,subprocess as sp
+import hashlib,os,json,wave,subprocess as sp
 from pathlib import Path
 import numpy as np
 from scipy.signal import resample_poly
@@ -10,12 +10,17 @@ root=Path(__file__).parent
 voice=PiperVoice.load(Path(os.environ['MODEL_PATH']),use_cuda=False)
 lines=[line.split('\t') for line in (root/'lines.tsv').read_text().splitlines()]
 starts=[int(x[0]) for x in lines]+[1178]
+cache=Path('speech-cache')
+cache.mkdir(exist_ok=True)
+identity=hashlib.sha256(Path(os.environ['MODEL_PATH']).read_bytes()+Path(os.environ['MODEL_PATH']+'.json').read_bytes()).hexdigest()
 out=np.zeros(1180*1600,'f')
 report=[]
 for i,(_,role,text) in enumerate(lines):
     spoken=text.replace('mic','mích').replace(' A!',' a!')
-    with wave.open('read.wav','wb') as w:voice.synthesize_wav(spoken,w)
-    raw,hz=sf.read('read.wav',dtype='float32')
+    take=cache/(hashlib.sha256((identity+spoken).encode()).hexdigest()+'.wav')
+    if not take.exists():
+        with wave.open(str(take),'wb') as w:voice.synthesize_wav(spoken,w)
+    raw,hz=sf.read(take,dtype='float32')
     assert hz==22050 and raw.ndim==1
     bounds=np.flatnonzero(abs(raw)>.003)
     raw=raw[max(0,bounds[0]-500):bounds[-1]+900]

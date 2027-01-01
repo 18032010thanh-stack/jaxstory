@@ -1,10 +1,22 @@
-name: TEACHER full episode • native scenes
+name: TEACHER VI • chỉ dựng phần thay đổi
 on:
   push:
     branches: [studio/teacher39-family]
-    paths: ['production-v2/source/teacher-v2/camera/RENDER']
+    paths:
+      - 'production-v2/source/teacher-v2/**'
+      - '!production-v2/source/teacher-v2/**/*.md'
+      - '!production-v2/source/teacher-v2/camera/PREFLIGHT'
+      - 'production-v2/delivery/teacher39-family/TEACHER-JaxFamily-39.mp4'
+      - 'teacher-comparison/TEACHER-Goc-V1-V2.mp4'
+      - '.github/workflows/teacher-full.yml'
+      - '.github/workflows/teacher-full-voice.yml'
+      - '.github/workflows/teacher-full-finish.yml'
+concurrency:
+  group: teacher39-publish-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
+  actions: read
 env:
   LIBGL_ALWAYS_SOFTWARE: '1'
   LP_NUM_THREADS: '4'
@@ -14,33 +26,54 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
   CI_STAGE: production-v2/source/teacher-v2
 jobs:
-  preflight:
-    uses: ./.github/workflows/teacher-full-preflight.yml
   plan:
-    needs: preflight
     runs-on: ubuntu-24.04
     outputs:
-      ids: ${{ steps.plan.outputs.ids }}
+      parts: ${{ steps.delta.outputs.parts }}
+      audio: ${{ steps.delta.outputs.audio }}
+      assemble: ${{ steps.delta.outputs.assemble }}
+      seed: ${{ steps.delta.outputs.seed }}
+      mute: ${{ steps.delta.outputs.mute }}
+      remux: ${{ steps.delta.outputs.remux }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: production-v2/source/teacher-v2/camera
-      - id: plan
+          fetch-depth: 2
+          sparse-checkout: |
+            production-v2/source/teacher-v2
+            .github/workflows
+      - id: delta
+        name: Plan and test incremental routing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          python3 - <<'PYCODE'
-          import os,json
-          from pathlib import Path
-          ids=json.loads((Path(os.environ['CI_STAGE'])/'camera/RENDER').read_text().splitlines()[0])
-          assert isinstance(ids,list) and ids and all(type(n)==int and 1<=n<=14 for n in ids) and len(set(ids))==len(ids)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('ids='+json.dumps(ids),file=f)
-          PYCODE
+          python3 "$CI_STAGE/camera/pipeline/test_plan.py"
+          python3 "$CI_STAGE/camera/pipeline/plan.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-plan
+          path: plan.json
+          retention-days: 30
+      - name: Check active recipe
+        if: steps.delta.outputs.assemble == 'true' || steps.delta.outputs.seed == 'true'
+        run: |
+          cd "$CI_STAGE"
+          python3 camera/preflight/check.py static
+          python3 -m pip install -q ruff==0.11.12
+          ruff check --select F821,F823 render_v2.py camera/{vi_scene,family,fabric,lens,master,encode,captions_v1,captions_vi,decode_vi,exterior}.py camera/preflight/ camera/pipeline/
+  voice:
+    needs: plan
+    if: needs.plan.outputs.audio == 'true'
+    uses: ./.github/workflows/teacher-full-voice.yml
   scene:
     needs: plan
+    if: needs.plan.outputs.parts != '[]'
     strategy:
       fail-fast: false
       matrix:
-        scene: ${{ fromJSON(needs.plan.outputs.ids) }}
+        scene: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -50,16 +83,89 @@ jobs:
           sparse-checkout: production-v2/source/teacher-v2
       - name: Install Blender and FFmpeg
         run: bash "$CI_STAGE/camera/install.sh" blender
-      - name: Camera-only native scene
+      - name: Dry run and render this part using the same installation
+        env:
+          TEACHER_INCREMENTAL: '1'
         run: cd "$CI_STAGE" && bash camera/build.sh ${{ matrix.scene }}
       - uses: actions/upload-artifact@v4
         with:
           name: scene-${{ matrix.scene }}
           path: production-v2/source/teacher-v2/scene-out/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: log-${{ matrix.scene }}
           path: production-v2/source/teacher-v2/*.log
+
+  collect:
+    needs: [plan, scene, voice]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' &&
+          (needs.plan.outputs.seed == 'true' || needs.plan.outputs.assemble == 'true') &&
+          (needs.scene.result == 'success' || needs.plan.outputs.parts == '[]') &&
+          (needs.voice.result == 'success' || needs.plan.outputs.audio == 'false') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production-v2/source/teacher-v2/camera
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-plan
+      - name: Restore verified parts and overlay changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$CI_STAGE/camera/pipeline/gather.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teacher-inputs
+          path: inputs/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+  assemble:
+    needs: [plan, collect]
+    if: ${{ !cancelled() && needs.collect.result == 'success' && needs.plan.outputs.assemble == 'true' }}
+    uses: ./.github/workflows/teacher-full-finish.yml
+    with:
+      mute: ${{ needs.plan.outputs.mute == 'true' }}
+      remux: ${{ needs.plan.outputs.remux == 'true' }}
+  publish:
+    needs: [plan, collect, assemble]
+    if: >-
+      ${{ !cancelled() && needs.collect.result == 'success' &&
+          (needs.assemble.result == 'success' ||
+           (needs.plan.outputs.seed == 'true' && needs.plan.outputs.assemble == 'false')) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            production-v2/source/teacher-v2/camera
+            production-v2/delivery/teacher39-vi
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-plan
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.assemble == 'true'
+        with:
+          pattern: verified-*
+          merge-multiple: true
+          path: fresh
+      - name: Verify, record and publish together
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = studio/teacher39-family
+          python3 "$CI_STAGE/camera/pipeline/publish.py"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f --sparse -- "$CI_STAGE/camera/pipeline/last.json"
+          if test -d fresh; then git add -f --sparse -- production-v2/delivery/teacher39-vi; fi
+          git commit -m 'TEACHER VI • verified incremental build [skip ci]'
+          git push origin HEAD:"refs/heads/$GITHUB_REF_NAME"
