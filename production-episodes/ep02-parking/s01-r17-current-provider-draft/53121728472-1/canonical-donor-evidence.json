@@ -1,0 +1,72 @@
+{
+  "canonical_cast_recipes": {
+    "BabySister": "Pinned existing native JAX R6 joints/mesh, authentic Rosa hair donor shape and source-consistent Baby Sister identity.",
+    "DadTank": "fab215a8b29ad0964e01d9b3727cef7dae5b00ac/batch/ep04-toys/prepare_dad_approved.py",
+    "KarenDriver": "Pinned existing native JAX R6 joints/mesh, authentic Mom hair donor shape; adult blue-dressed independent driver.",
+    "Redhead": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9/batch/common_cast"
+  },
+  "current_source_authentic_rendered_face_route": "Current R17 actual every actor/prop/rig and all24 independent canonical actor fingerprints match prior R15; live authentic Redhead Emission Misc1/24 and exact source action. Fresh camera/lighting grade changes do not inherit visual approval.",
+  "donor_scene_policy": "Measure only immutable authorized original assembled casts with initial authentic Misc graph before episode animation, not an on-screen portrait imitation.",
+  "independent_same_provider_neutral": {
+    "approved_dad_bundle_sha256": "a504aaaf6cab73ec20d24e2098957a73d7c6530f6267594f62f31a4a08f3b666",
+    "common_cast_pin": "3cae1d3ccaf444e69d6f0fa5a22933d5932502b9",
+    "donor_sha256": "1fb265ce037c1a1633c549ab496bcff4e27967c71dfa253c84776e9b194943aa",
+    "matched_identity_fields": {
+      "BabySister": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "DadTank": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "KarenDriver": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ],
+      "Redhead": [
+        "face",
+        "hair",
+        "rig",
+        "skin",
+        "wardrobe_appearance",
+        "wardrobe_design"
+      ]
+    },
+    "method": "independent canonical cast, rebuilt truly unposed before episode action from separately rehydrated exact original inputs; stock one ordinal",
+    "mismatched_fields": {},
+    "neutral_native_sha256": "59d6bdad50651b0e846ab330abfbead0d49f18eb204d1685a90fa62f90157f7a",
+    "pillow": "10.2.0",
+    "production_native_sha256": "e09506d32fdd072840918776a39ebc5dd126db57ac94462269162579fc5f0c6d",
+    "production_snapshot_sha256": "d3272ddbd106cae07050ce32ff08de5ca45fbc993e231c45d717028f9b6c89ef",
+    "run_attempt": 1,
+    "run_id": 53121728472,
+    "schema": 1,
+    "source_actor_construction": [
+      "approved Redhead",
+      "owner-approved Slipper Cast-E Dad",
+      "pinned R6 BabySister",
+      "pinned R6 KarenDriver"
+    ],
+    "status": "EXACT_DONOR_NUMERIC_MATCH_INDEPENDENT_QA_PENDING",
+    "workflow_commit": "0e28d2f5227f2915d0173ea4fb37851c585dcad9"
+  },
+  "milestone_refs": [
+    "53000847590 cast-only GitHub Redhead corrected independent approval",
+    "Slipper Cast-E exact prior owner-approved texture and original native dad; 9 rest bones/9 meshes, SHA19573dc… producer witnessed; no shared environment."
+  ],
+  "project_branch": "jax-family",
+  "project_commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7"
+}
