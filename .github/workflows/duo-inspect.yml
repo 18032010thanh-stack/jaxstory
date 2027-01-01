@@ -1,0 +1,37 @@
+name: PICK DAD · verify source rig and placement
+on:
+  push:
+    branches: [studio/slipper-pick-dad-de-ch]
+    paths: ['tools/duo-audit/**','.github/workflows/duo-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      matrix:
+        n: ['01','02','03','04','05','06','07']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/duo-audit
+            production-v2/source/teacher-v2/camera
+            production-assets/source/pick-dad
+            production-assets/source/pick-dad-scene04
+            production-assets/source/pick-dad-scene05
+            production-assets/source/pick-dad-scene06
+            production-assets/source/pick-dad-scene07
+      - run: bash production-v2/source/teacher-v2/camera/install.sh blender
+      - env:
+          N: ${{ matrix.n }}
+        run: |
+          set -eu
+          p=production-assets/source/pick-dad
+          if (( 10#$N >= 4 )); then p="$p-scene$N"; fi
+          python3 "$p/scripts/restore_transport.py" --group "scene$N" --output work
+          for f in work/native/*.blend; do
+            blender -b --disable-autoexec "$f" --python-exit-code 97 -P tools/duo-audit/read.py | grep -E '^PART|^IMAGES|^SIGNS|^HEADS|^WALK'
+          done
