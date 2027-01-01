@@ -48,6 +48,7 @@ def main():
  shutil.copy2(auth/'camera-poses.json',w/'camera-poses.json');shutil.copy2(src/'vi-timebound-cue-map.json',s/'vi-timebound-cue-map.json');shutil.copy2(src/'source-evidence-summary.json',s/'source-evidence-summary.json')
  for script in ['rebuild.py','window.py','desk_return.py','correct_hero.py','avatar_margin.py','keyboard_wrist_clearance.py']:b(script,s/'native.blend')
  b('verify_scene_inventory.py',s/'native.blend')
+ b('reopen_packed_materials.py',s/'native.blend')
  for script,name in [('geometry_probe.py','optical-measurements.json'),('ink_and_face.py','type-and-faces.json'),('eye_avatar.py','retinal-source-check.json'),('check_current_physical.py','current-physics.json')]:
   b(script,s/'native.blend');shutil.copyfile(w/name,s/name)
  phy=json.loads((s/'current-physics.json').read_bytes());assert phy['native_sha256']==sha(s/'native.blend') and phy['frames']==191 and phy['all_four_on_actual_floor'] and not phy['actual_arms_to_desk_intersections'] and not phy['thigh_chip'] and not any(phy['torso_back'])

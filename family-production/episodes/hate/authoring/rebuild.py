@@ -68,7 +68,11 @@ for ci,(mark,pp)in enumerate(zip(marks,poses)):
  cx,cy,cz,yaw,pitch,L=pp;cam=mark.camera;cam.animation_data_clear();cam.data.lens=L
  for f,u in [(mark.frame,-.5),(ends[ci]-1,.5)]:
   ya=yaw+.004*u;pa=pitch+.004*u;cam.location=(cx+.12*u,cy+.15*u,cz+.025*u);fw=V((math.sin(ya)*math.cos(pa),math.cos(ya)*math.cos(pa),math.sin(pa)));cam.rotation_mode='QUATERNION';cam.rotation_quaternion=fw.to_track_quat('-Z','Y');cam.keyframe_insert('rotation_quaternion',frame=f);cam.keyframe_insert('location',frame=f)
-fontpath=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf');assert hashlib.sha256(fontpath.read_bytes()).hexdigest()=='a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890';fnt=b.data.fonts.load(str(fontpath));fnt.pack()
+fontpath=Path(__file__).resolve().parents[1]/'props'/'DejaVuSans-Bold.ttf'
+font_sha='a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890'
+assert fontpath.stat().st_size==708920 and hashlib.sha256(fontpath.read_bytes()).hexdigest()==font_sha,'portable shaping font changed'
+fnt=b.data.fonts.load(str(fontpath),check_existing=False);fnt.pack()
+assert fnt.packed_file and hashlib.sha256(bytes(fnt.packed_file.data)).hexdigest()==font_sha,'native font loader read different bytes'
 def ink(n,txt,mat):
  c=b.data.curves.new(n,'FONT');c.body=txt;c.font=fnt;c.align_x='CENTER';c.align_y='CENTER';c.resolution_u=8;c.fill_mode='BOTH';ob=b.data.objects.new(n+' shaping',c);s.collection.objects.link(ob);b.context.view_layer.update();e=ob.evaluated_get(dg);m=b.data.meshes.new_from_object(e,depsgraph=dg);assert len(m.vertices)>0 and len(m.polygons)>0,n
  for v in m.vertices:pass

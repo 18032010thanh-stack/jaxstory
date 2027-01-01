@@ -17,5 +17,13 @@
   }
  },
  "license": "CC0 Public Domain (Kenney). https://poly.pizza/l/NoG1sEUD1z/credits",
- "glyphs": "Outline mesh paths generated from DejaVu Sans Bold; license included. No protected character images in these shapes."
+ "glyphs": "Outline mesh paths generated from DejaVu Sans Bold; license included. No protected character images in these shapes.",
+ "shaping_font": {
+  "path": "props/DejaVuSans-Bold.ttf",
+  "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+  "bytes": 708920,
+  "license_file": "props/DejaVu-LICENSE.txt",
+  "upstream": "https://dejavu-fonts.github.io/",
+  "scope": "Exact unmodified redistributable DejaVu Sans Bold font used to build the episode lettering, no dependency on a runner distro font."
+ }
 }
