@@ -13,7 +13,7 @@ starts=[int(x[0]) for x in lines]+[1178]
 out=np.zeros(1180*1600,'f')
 report=[]
 for i,(_,role,text) in enumerate(lines):
-    spoken=text.replace('mic','mích').replace('Davis','Đây vít').replace(' A!',' a!')
+    spoken=text.replace('mic','mích').replace(' A!',' a!')
     with wave.open('read.wav','wb') as w:voice.synthesize_wav(spoken,w)
     raw,hz=sf.read('read.wav',dtype='float32')
     assert hz==22050 and raw.ndim==1

@@ -63,6 +63,7 @@ def summarize():
         test('V1_FACE',19,actor='wrong expression')
         test('CAST',0,source=None)
         test('CLOTH_Redhead',0,wardrobe={'Redhead':'0-body.png','Davis':'12-body.png'})
+        test("VI_NAME",258,old_name=["Hand authored math board heading"])
         test('TEXT',0,backwards=['Math motto'])
         test('BOOKS',0,books=[])
         test('EXPOSURE',90,exposure=-4)
@@ -85,7 +86,7 @@ def summarize():
     report=dict(commit=os.getenv('GITHUB_SHA'),frames=len(rows),jobs=sorted({r['n'] for r in rows}),errors=dict(errors),
                 regressions=caught,review_static_poses_from_frame=holds(rows),status='FAIL' if errors else 'PASS')
     Path('preflight.json').write_text(json.dumps(report,indent=2))
-    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/22 negative controls | static-pose warnings {holds(rows)}"
+    summary=f"{report['status']} | {len(rows)}/1180 frames | {len(caught)}/23 negative controls | static-pose warnings {holds(rows)}"
     print(summary)
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
         print('### TEACHER 39 preflight\n',summary,'\n\n',', '.join(caught),file=out)
