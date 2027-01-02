@@ -21,6 +21,8 @@ def actual_proof(J,scene,official=True):
   return d
  if scene=='S01':
   d=doc('source-184.json','native_sha256');y=doc('all184-actor-fixture.json','native');need(len(d['frames'])==len(y['rows'])==N and all(not v['between_actors']for v in y['rows']) and all(min(v['palms'])>0 and not v['pillow_torso']for v in d['frames']if 103<=v['k']<=140),'pillow/actor actual surface')
+  lap=doc('sickbed-152.json','native');v=doc('source-surface-two.json','native_sha256');need([z['ordinal']for z in lap['rows']]==list(range(32,184))and sum(z['total_leg_samples']for z in lap['rows'])>15000 and all(not any(z['leg_visual_samples_without_bedding_cover'].values())and not any(z['arm_quilt'])and not any(z['actual_legs_touching_top'])and not any(q for k,q in z['arm_body_joins_or_wrong'].items()if 'Torso' not in k)for z in lap['rows']),'source lap and wrist contact')
+  need(set(v['staged_frames'])=={'46','120'}and all('Mom | Left Leg' not in t and 'Mom | Right Leg' not in t and t['SICK real fabric ice bag'][0]>0 and t['Mom | Head'][0]>0 for t in v['staged_frames'].values())and v['staged_frames']['120']['Dad ivory duvet pillow'][0]>300,'source visible objects')
  else:
   body=doc('actual-scene-actor-pairs.json','native');need(body['poses']==N and body['between']==[],'actor crossings')
   if scene=='S02':
@@ -49,7 +51,7 @@ def prep(sid,ep,one,nxt,shared,repo,tools,w):
 def v12_recheck(J,sid,one,nxt,tools,log,blender='blender'):
  need(os.environ.get('GITHUB_ACTIONS')=='true'and rd(J/'spec.json')['stage']=='V1.2'and rd(J/'v11-lock.json')['status']=='LOCKED','need real stock staging lock');lo,hi,_,_=S[sid];tmp=Path(os.environ['RUNNER_TEMP']).resolve();need(J.resolve().is_relative_to(tmp),'ephemeral runner workspace only');n=lambda label,p,*v:invoke(log,[blender,'--disable-autoexec','-b',J/'native.blend','-t','4','--python-exit-code','7','-P',p,'--',*v]);n('art finish',one/'finish_scene_v12.py' if sid=='S01'else (nxt/'finish_scene_v12.py'if sid in {'S02','S03'}else nxt/'late/finish_scene_v12.py'))
  if sid=='S01':
-  n('pillow surface',one/'s01/measure_held_scene.py',J/'source-184.json');n('exact props',one/'s01/s01_every_actor_prop.py',J/'members.json')
+  n('pillow surface',one/'s01/measure_held_scene.py',J/'source-184.json');n('exact props',one/'s01/s01_every_actor_prop.py',J/'members.json');n('actual cover',one/'s01/source_full_lap.py',J/'sickbed-152.json');n('actual camera',one/'s01/actual_s01_source_surface.py',J/'source-surface-two.json')
  else:
   n('between roles',nxt/'s03/check_candidate_body_pairs.py',J/'members.json',lo,J/'actual-scene-actor-pairs.json');n('registered native',nxt/'source_dependency_audit.py',J)
   if sid in {'S02','S03'}:n('source staging',nxt/sid.lower()/'probe.py')
