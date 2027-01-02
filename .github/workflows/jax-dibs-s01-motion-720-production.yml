@@ -1,0 +1,131 @@
+name: JAX DIBS S01 source-motion correction actual 720 production stage V1.1
+on:
+  push:
+    branches: [jax-family-four-dibs-20261231]
+    paths: ['.github/workflows/jax-dibs-s01-motion-720-production.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scene-production-v11:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MOD: family-production/runner
+      TOOL: production-v1-system/v1.py
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            family-production/runner
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Pinned authorized toolchain and ephemeral public key
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/jax-python"
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3 numpy==2.3.5
+          echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/jax-python/bin/python" "$MOD/dibs_s01_motion_private_input.py" key "$RUNNER_TEMP/transport"
+      - name: Upload current public challenge only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-key-${{ github.run_id }}
+          path: ${{ runner.temp }}/transport/public/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Install exact Blender binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ok=0
+          for url in 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' 'https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz'; do
+            if curl -fLsS --retry 2 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "$url" -o "$RUNNER_TEMP/blender.tar.xz" && echo "$expected  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then ok=1; break; fi
+          done
+          test "$ok" = 1
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core fonts-dejavu-extra
+      - name: Receive exact encrypted scene and collect all 114 actual native poses
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-dibs-20261231/family-production/control/$GITHUB_RUN_ID"
+          python "$MOD/dibs_s01_motion_private_input.py" receive "$RUNNER_TEMP/transport" "$RUNNER_TEMP/current-scene" "$base" "$TOOL" "$MOD/recipient-public.pem" "$RUNNER_TEMP/jax-output"
+      - name: Actual production native identity receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-preflight-numeric-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/preflight-public.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Current private native for independent production gate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-preflight-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/prep-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Freeze exact current episode-global scene after actual QA approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-dibs-20261231/family-production/control/$GITHUB_RUN_ID"
+          python "$MOD/dibs_s01_motion_v11_gate.py" init "$RUNNER_TEMP/current-scene" "$MOD/recipient-public.pem" "$RUNNER_TEMP/jax-output" "$base" "$TOOL"
+      - name: Exact frozen current scene receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-input-lock-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-public.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Encrypted immutable scene store for external restore
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-input-lock-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Necessary source witness pair inside scene production approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-dibs-20261231/family-production/control/$GITHUB_RUN_ID"
+          python "$MOD/dibs_s01_motion_v11_gate.py" render "$RUNNER_TEMP/current-scene" "$MOD/recipient-public.pem" "$RUNNER_TEMP/jax-output" "$base" "$TOOL"
+      - name: Real current scene witness metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-witness-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-public-receipt.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restricted exact scene witnesses, encrypted
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-witness-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Private diagnostic in case of failure
+        if: failure()
+        shell: bash
+        run: |
+          python "$MOD/public_v11_runner.py" failure "$RUNNER_TEMP/current-scene" "$MOD/recipient-public.pem" "$RUNNER_TEMP/jax-output"
+      - name: Encrypted failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-dibs-s01-motion-720-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/failure-private.enc
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: ignore
+# Exact portable r02 package; r01 rejected before any transfer or render.
