@@ -86,6 +86,9 @@ jobs:
           echo "ae05a347258de55684742e950a62dec594409f8aa6d64f6ccffe1e962d0ea077  $TOOL" | sha256sum -c -
           echo "aeef3c7a6268cb90cf8447a563b81501cc4af02b55cf10cad58dfd78802f64af  $MOD/full_scene_render.py" | sha256sum -c -
           test -r "$SRC/prepare_s06.py"; test -r "$SRC/finish_scene_v12.py"; test -r "$PUB"
+          echo "36388bcde37d1deb42b2be2918346865a57d9fb9f5566f414768d04fadd84392  $MOD/public_v11_runner.py" | sha256sum -c -
+          echo "3e33033e6bfc8301f15f39b1d90e9b58cc8c8a8ff752d2ef870aa977ba9d166a  $MOD/transport_probe.py" | sha256sum -c -
+          PYTHONPATH="$MOD" python -c 'import public_v11_runner,sick_s06_v11_gate,sick_s06_production,transport_probe; print("Checked required production modules")' 
       - name: Compile canonical actors and author the actual full source scene
         shell: bash
         run: |
@@ -156,7 +159,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python "$MOD/sick_s06_production.py" failure "$PUB"
+          if ! python "$MOD/sick_s06_production.py" failure "$PUB"; then
+            # Earlier failure may itself be the missing generic runner module. Bounded metadata only.
+            PYTHONPATH="$MOD" python - "$PUB" <<'PY_SAFE'
+          import json,os,sys,pathlib
+          import transport_probe as c
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);p=root/'jax-output';p.mkdir(exist_ok=True)
+          names=['public_v11_runner.py','transport_probe.py','sick_s06_v11_gate.py','sick_s06_production.py','full_scene_render.py']
+          code=pathlib.Path(os.environ['MOD']);report={n:(code/n).is_file() for n in names}
+          (p/'failure-private.enc').write_bytes(c.encrypt(sys.argv[1],c.canonical({'missing_dependency_presence':report}),{**c.envctx(),'runner_name':os.environ['RUNNER_NAME'],'direction':'failure-private'}))
+          PY_SAFE
+          fi
       - name: Restricted failure diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -218,6 +231,9 @@ jobs:
           echo "ae05a347258de55684742e950a62dec594409f8aa6d64f6ccffe1e962d0ea077  $TOOL" | sha256sum -c -
           echo "aeef3c7a6268cb90cf8447a563b81501cc4af02b55cf10cad58dfd78802f64af  $MOD/full_scene_render.py" | sha256sum -c -
           test -r "$SRC/prepare_s06.py"; test -r "$SRC/finish_scene_v12.py"; test -r "$PUB"
+          echo "36388bcde37d1deb42b2be2918346865a57d9fb9f5566f414768d04fadd84392  $MOD/public_v11_runner.py" | sha256sum -c -
+          echo "3e33033e6bfc8301f15f39b1d90e9b58cc8c8a8ff752d2ef870aa977ba9d166a  $MOD/transport_probe.py" | sha256sum -c -
+          PYTHONPATH="$MOD" python -c 'import public_v11_runner,sick_s06_v11_gate,sick_s06_production,transport_probe; print("Checked required production modules")' 
           python "$MOD/sick_s06_production.py" key
       - name: Restricted V1.1 return transport public challenge only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -300,7 +316,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python "$MOD/sick_s06_production.py" failure "$PUB"
+          if ! python "$MOD/sick_s06_production.py" failure "$PUB"; then
+            # Earlier failure may itself be the missing generic runner module. Bounded metadata only.
+            PYTHONPATH="$MOD" python - "$PUB" <<'PY_SAFE'
+          import json,os,sys,pathlib
+          import transport_probe as c
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);p=root/'jax-output';p.mkdir(exist_ok=True)
+          names=['public_v11_runner.py','transport_probe.py','sick_s06_v11_gate.py','sick_s06_production.py','full_scene_render.py']
+          code=pathlib.Path(os.environ['MOD']);report={n:(code/n).is_file() for n in names}
+          (p/'failure-private.enc').write_bytes(c.encrypt(sys.argv[1],c.canonical({'missing_dependency_presence':report}),{**c.envctx(),'runner_name':os.environ['RUNNER_NAME'],'direction':'failure-private'}))
+          PY_SAFE
+          fi
       - name: Restricted failure diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
