@@ -1,0 +1,576 @@
+{
+  "schema": 1,
+  "scope": "Bổ sung các lỗi thực tế còn thiếu trong QA_ERROR_LOG và PROCESS_FAILURE_LOG đã công bố. Không ghi nguyên văn nguồn, media, dữ liệu cá nhân, native asset hoặc mã xác thực. Giữ lịch sử cụ thể, không suy scene pass từ native/witness; mỗi issue có phạm vi chứng cứ riêng.",
+  "existing_public_log_commit": "d9f1e20a147ce50a84e72b2322b6cb21cdfeaa5e",
+  "issues": [
+    {
+      "id": "SICK-INIT-FAMILY",
+      "episode": "SICK",
+      "scope": "S05 dependency closure",
+      "issue": "Source clock chính bị khai báo trùng, còn reference thừa trong chứng cứ; chỉ bỏ một mục không đủ.",
+      "fix_prevention": "Xóa cả khai báo trùng lẫn pointer dư, giữ exact clock/digest; kiểm unique toàn bộ implicit + explicit inputs và must_refs.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "canonical guard data-only",
+      "github_runs": [],
+      "related_ids": [
+        "PIPE-004"
+      ]
+    },
+    {
+      "id": "SICK-S05-GERM-IMPACT",
+      "episode": "SICK",
+      "scope": "S05 local f47–70; mapped source F1906–1924",
+      "issue": "Sửa vị trí germ lần đầu vẫn lỡ contact >2.7 scene unit; lần retake có contact/nhả sai nhịp và nguy cơ dép xuyên tóc/đầu.",
+      "fix_prevention": "Giữ custody trên actual palm; khóa impact F1914/1916 và release từ F1918 theo nguồn; quét grip, đế, thân, tóc toàn đoạn.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native; historical visual",
+      "github_runs": [
+        "53065403934",
+        "53069210963"
+      ],
+      "related_ids": [
+        "SICK-S05-GERM",
+        "SICK-S05-VIS-SWAT"
+      ]
+    },
+    {
+      "id": "SICK-S05-GALLERY-CLEARANCE",
+      "episode": "SICK",
+      "scope": "S05 local f103–134",
+      "issue": "Vành mũ actor mới chạy va khung ảnh; chân chạm skirting hành lang.",
+      "fix_prevention": "Dời đồng bộ tường/fixture tĩnh ra sau mà giữ động tác/camera; kiểm true mesh/fixture trên mọi pose khi xuất hiện.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native",
+      "github_runs": [
+        "53065403934",
+        "53069210963"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S01-LINEN",
+      "episode": "SICK",
+      "scope": "S01 k61–102",
+      "issue": "Linen gấp ban đầu đơn sắc, nhìn như rời khỏi tay người giữ.",
+      "fix_prevention": "Reauthor fold/source palette có thể đọc; kiểm đạo cụ được nâng/giữ bởi tay thật và không xuyên actor.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S01-PILLOW-GRIP",
+      "episode": "SICK",
+      "scope": "S01 k103–140",
+      "issue": "Pillow ở sau torso hoặc chỉ một tay giữ, không đọc được cử chỉ.",
+      "fix_prevention": "Khóa đúng two-palm support, BVH 38/38 có tiếp xúc chủ đích, không xuyên torso/leg; kiểm nguyên cảnh thực.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S01-FAMILY-COLLISION",
+      "episode": "SICK",
+      "scope": "S01 k0–31,61–183",
+      "issue": "Actor trẻ nhỏ va nhau hoặc xuyên giường/actor khi họ xuất hiện cùng lúc.",
+      "fix_prevention": "Restage bốn nhóm; all184 không có contact giữa người không chủ đích, phân biệt 80 contact props có chủ đích. Quét cả cast và fixtures.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S04-KEYHOLE-FRAMING",
+      "episode": "SICK",
+      "scope": "S04 k664–699",
+      "issue": "Góc nhìn keyhole không theo bố cục nguồn.",
+      "fix_prevention": "Reframe đúng hướng nhìn, kiểm vai/object visibility và camera toàn shot.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S04-TV-OCCLUSION",
+      "episode": "SICK",
+      "scope": "S04 k700–755",
+      "issue": "Tóc che view trên/sau TV, TV nằm sai tường; peel khó/không đọc được.",
+      "fix_prevention": "Đặt TV đúng phía, reframe camera và scale actor, tách actual peel/prop contact khỏi vật cản.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S04-FLASHBACK-SET",
+      "episode": "SICK",
+      "scope": "S04 k756–796",
+      "issue": "Flashback dùng đồng hồ quá nhỏ và lộ furniture hiện tại.",
+      "fix_prevention": "Cô lập set flashback, sửa scale và visibility đúng shot, kiểm cut boundary.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S04-FRUIT-HANDOFF",
+      "episode": "SICK",
+      "scope": "S04 k872–874 (quét toàn243 frames)",
+      "issue": "Fruit/bag/actor/room bị giao nhau, sole gap/custody sai.",
+      "fix_prevention": "Sửa fixture và grip; kiểm cả handoff: cả hai nắm k872–873 rồi người nhận giữ k874. Quét vật lý toàn243.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer actual native all-frame check",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S06-BELL-NEIGHBORS",
+      "episode": "SICK",
+      "scope": "S06 source F2160–2290",
+      "issue": "Thiếu bốn vai đúng hướng sau rèm; bell shell xuyên palm.",
+      "fix_prevention": "Đặt đủ vai thật, bell handle contact 23–118 triangle pair trên160 pose, không shell/palm intrusion; giữ identity và cue.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer actual native all-frame check",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SICK-S06-FINAL-CUT-LENS",
+      "episode": "SICK",
+      "scope": "S06 k1201–1206",
+      "issue": "Lens offset kế thừa sai ở cut dust cuối.",
+      "fix_prevention": "Reset camera chỉ tại cut thật, giữ clock toàn tập; kiểm camera marker và world transform sau cut.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "HATE-S01-DESK",
+      "episode": "HATE",
+      "scope": "S01 all191",
+      "issue": "Arm/hand xuyên desk/keyboard sau bố trí bàn ban đầu.",
+      "fix_prevention": "Di chuyển desk/keyboard/monitor và camera đúng frame, quét actual arm–fixture cả timeline; không chỉ ray center.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "HATE-S01-R13-WRIST",
+      "episode": "HATE",
+      "scope": "S01 f75 (k74), f72–78 repair",
+      "issue": "Non-pointing right hand xuyên keyboard 82 cặp tam giác sau xoay keyboard.",
+      "fix_prevention": "Điều chỉnh native right shoulder cực đại −1.5° trên neighborhood 7 frame, retest all191 zero unwanted; quét cả hai tay sau mọi retake.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native; producer retest",
+      "github_runs": [
+        "53067791029"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "HATE-S01-SHRUG-DESK",
+      "episode": "HATE",
+      "scope": "S01 10 native frames; 13 affected rows",
+      "issue": "Sửa 3/4 reaction gây left palm/forearm xuyên desktop.",
+      "fix_prevention": "Nâng actual wrist/arm ≤16° chỉ đoạn nguồn yêu cầu, all191 fixture checks zero. Quét toàn cảnh sau mỗi thay cử chỉ.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer continuous native retest",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "HATE-S01-ACTION-KEYS",
+      "episode": "HATE",
+      "scope": "S01 non-cut motion / all191",
+      "issue": "Legacy dense curve keys xen gesture mới do xóa key theo thứ tự forward; động tác xen kẽ gượng.",
+      "fix_prevention": "Xóa key theo thứ tự nghịch rồi bake lại pose liên tục; non-cut shoulder delta max1.876°/frame. Kiểm interpolation và cut boundaries.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer continuous native retest",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "HATE-S05-STANCE-SLIP",
+      "episode": "HATE",
+      "scope": "S05 gait intervals",
+      "issue": "Chân trụ trượt; median sole slide .184/.195 scene unit/frame, max .506; shape rigid đúng không đủ.",
+      "fix_prevention": "Khóa stance-foot theo nguồn, swing xen kẽ và trọng tâm, kiểm actual all-frame toe/sole drift và full-scene motion.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer native measurement",
+      "github_runs": [],
+      "related_ids": [
+        "HATE-MOTION-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "SPELL-H3-DOOR-01",
+      "episode": "SPELL",
+      "scope": "H3 local f81–88",
+      "issue": "Dad và rake giao cửa đang mở vì leaf/trajectory không đồng bộ.",
+      "fix_prevention": "Mở cửa sớm đúng shot, staging Dad lùi hợp lý; 30 doorway frames zero collision ở native retest. Kiểm tương đối door/body/tool.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H3-OFFSTAGE-WALL",
+      "episode": "SPELL",
+      "scope": "H3 local f16",
+      "issue": "Observer offscreen xuyên tường dù không vào lens.",
+      "fix_prevention": "Dời vị trí offstage vào trong giới hạn phòng; quét cả active offscreen actor/fixture, không cho phép xuyên do invisible crop.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "producer measurement; independent related checks",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H3-RAKE-TABLE",
+      "episode": "SPELL",
+      "scope": "H3 local f111–134, 24 candle poses",
+      "issue": "Rake shaft xuyên tabletop 36 pair ×24 pose; retake sau tay Dad vẫn xâm cạnh bàn .1066 scene unit.",
+      "fix_prevention": "Thu hẹp bàn, actor/rake ngoài bàn; .18u sửa clearance tay trong shot. 3120 true changed comparisons không lỗi ở GH preflight cũ. Kiểm hold/shaft/table toàn timeline.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual GH native",
+      "github_runs": [
+        "53068429169"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H3-R08-FRAMING",
+      "episode": "SPELL",
+      "scope": "H3 six source action anchors",
+      "issue": "Preflight cũ: chữ trên block thiếu thời điểm cần thiết, nhiều cast/prop scale và shot composition sai; giả định có handoff trong lúc nguồn không có.",
+      "fix_prevention": "Theo đúng chronology source, bỏ invented handoff, dựng props xuất hiện thật; kiểm full source/time/camera before photo. R16 bốn hình đọc được, exterior riêng vẫn mở.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "native source comparison plus actual GH historical witness",
+      "github_runs": [
+        "53068429169"
+      ],
+      "related_ids": [
+        "SPELL-H3-R-BLOCK",
+        "SPELL-H3-VIS-DOORWAY-EXTERIOR"
+      ]
+    },
+    {
+      "id": "SPELL-H3-CAMERA-CAP",
+      "episode": "SPELL",
+      "scope": "H3 S14 non-cut pan; adjacent k485–489",
+      "issue": "Actual GH R15 bị guard chặn trước render: .120787–.121709°/frame vượt cap .12° tại một số bước.",
+      "fix_prevention": "Sửa đúng bốn angle samples, mỗi thay đổi dưới .0037°; R16 max .11949165° và đã có hình thật. Không nới cap; chạy actual guard trên mọi frame.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "actual GITHUB failure and successful rerender",
+      "github_runs": [
+        "53065924840",
+        "53068429169"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H3-STANCE-SLIP",
+      "episode": "SPELL",
+      "scope": "H3 k445–474; local f84–89 example",
+      "issue": "Chân trụ trượt theo root khi đi qua cửa; trong một khoảng stance, tọa độ y sole 14.184→12.703.",
+      "fix_prevention": "Sửa rigid gait full timeline với planted sole thực, swing và cân bằng thân. Không pass vì support gap đẹp.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer actual native measurement",
+      "github_runs": [],
+      "related_ids": [
+        "SPELL-H3-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "SPELL-H1-ROLE-SCALE",
+      "episode": "SPELL",
+      "scope": "H1 early shots",
+      "issue": "Dad/Mom hiện sai shot; Dad quá lớn trong three-shot.",
+      "fix_prevention": "Restore active role visibility, source actor scale/camera; shared full-episode registry vẫn phải khóa trước production.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H2-SLEEP-FRAMING",
+      "episode": "SPELL",
+      "scope": "H2 final sleep-with-dog shot",
+      "issue": "Hai focal actors quá nhỏ/cắt, mất ý hành động.",
+      "fix_prevention": "Reframe cả hai cùng lens, giữ đúng vai và support, kiểm actual scene.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H4-S17-MARKER",
+      "episode": "SPELL",
+      "scope": "H4 S17",
+      "issue": "Marker/nib tách rời tay; ink progression khó đọc.",
+      "fix_prevention": "Native grip hai phần liên kết và ink progression đúng source clock; inspect contact/visibility all frames.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H4-S19-WRITING",
+      "episode": "SPELL",
+      "scope": "H4 S19",
+      "issue": "Stroke và vòng tròn chưa đúng physical; card thiếu support.",
+      "fix_prevention": "Actual writing contour và real card support; giữ semantic source và không công bố văn bản nguyên gốc.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H4-S26-CANE",
+      "episode": "SPELL",
+      "scope": "H4 S26",
+      "issue": "Camera tremor giữ trên cane thay vì người, Dad offscreen quá lớn và background clearance kém.",
+      "fix_prevention": "Tilt lên eye-level theo nguồn, sửa background clearance; kiểm đúng role/camera và non-cut motion.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H4-S27-S30-EMBRACE",
+      "episode": "SPELL",
+      "scope": "H4 S27/S30",
+      "issue": "Child không upright và cùng hướng khiến hug không đúng source; thigh/palm support không đủ ở prototype.",
+      "fix_prevention": "Pose upright và close embrace hai tay thật, đúng hướng nguồn và heart animation; kiểm support/collision toàn diễn xuất.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H5-GRIP-BLOCKS",
+      "episode": "SPELL",
+      "scope": "H5 late shots",
+      "issue": "Hai tay baby và chân Jax cần contact đúng; prior head intersection/prop timing không đúng.",
+      "fix_prevention": "Hai arm contact shallow cùng near leg, không head collision; props chữ xuất hiện staggered đúng source, sửa patch trang phục.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native evaluation",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-H6-BUS-HOUSE-OCCLUSION",
+      "episode": "SPELL",
+      "scope": "H6 six final cuts",
+      "issue": "Bus/house che camera và banner/letters.",
+      "fix_prevention": "Dời native art/camera đúng nguồn, kiểm sáu cut và readable final focal elements.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer native and source comparison",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "SPELL-VI-RATE",
+      "episode": "SPELL",
+      "scope": "36 cue draft",
+      "issue": "16 dòng draft quá nhanh đọc.",
+      "fix_prevention": "Rút gọn 16 dòng, giữ 36 source cue boundary, 0 >20 char/s. Kiểm nghe VI và literal prop meaning riêng.",
+      "status": "Đã sửa kiểm tra cục bộ; không phải visual/motion PASS",
+      "evidence_scope": "producer actual subtitle timing",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-R10-SOFA-01",
+      "episode": "DIBS",
+      "scope": "S01 k78–113 (k95 measured)",
+      "issue": "Mom forearm giao sofa arm/back, k95 có 17+11 actual triangle pairs.",
+      "fix_prevention": "Translate rigid sofa cả cụm, không thay kỹ thuật acting/camera; quét actor–fixture toàn cảnh.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "independent actual native",
+      "github_runs": [
+        "53065308694"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-S01-SILL",
+      "episode": "DIBS",
+      "scope": "S01 all114",
+      "issue": "Windowsill quá sâu cắt curtain all114, wrist một pose.",
+      "fix_prevention": "Khớp sill với real opening; broad actor–fixture sweep zero residual. Không ẩn actor để tránh collision.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "producer and independent native evaluation",
+      "github_runs": [
+        "53065308694"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-S01-ENCLOSURE",
+      "episode": "DIBS",
+      "scope": "S01 k78,88,95,113",
+      "issue": "Roof/hall mở ra WORLD; 9–11/1107 aperture rays miss ở bốn pose nguồn.",
+      "fix_prevention": "Trim roof, dựng actual dark hallway và outdoor context; 13284 aperture probes không miss ở native retake. Kiểm toàn aperture và fixture.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "producer and independent native evaluation",
+      "github_runs": [
+        "53065308694"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-S02-CABINET",
+      "episode": "DIBS",
+      "scope": "S02 k196–239, all126",
+      "issue": "Dad/Redhead tay/chân giao tabletop/counter/drawer pull; R08 còn16 hand poses va.",
+      "fix_prevention": "Narrow/reposition counter, dịch far stance+board cùng .12u, fresh cold rebuild; 66976 actual fixture comparisons zero ở WIP05. Plate/cookie support thật, giữ custody.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "producer and independent native checks",
+      "github_runs": [],
+      "related_ids": [
+        "DIBS-S02-COUNTER"
+      ]
+    },
+    {
+      "id": "DIBS-S02-COLD-PATH",
+      "episode": "DIBS",
+      "scope": "S02 cold build",
+      "issue": "R10 references trỏ ngoài job; R11 cold recipe bỏ chỉnh vị trí y+.12 nên khác native.",
+      "fix_prevention": "Cold build self-contained, 31 referenced dependencies; kiểm actual geometry/transform của đúng basis trước dispatch. Reset phải build lại còn đầy đủ evidence.",
+      "status": "Đã sửa native lịch sử; cần kiểm cảnh hiện tại",
+      "evidence_scope": "actual cold dependency checks",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-S03-CROSSED-LEGS",
+      "episode": "DIBS",
+      "scope": "S03 sofa beat",
+      "issue": "Hai rigid legs Dad va nhau ở pose crossed khi ngồi; shot có nhân vật thiếu framing.",
+      "fix_prevention": "Sửa pose ngồi/camera trong native. Kiểm leg–leg true BVH và seat support, không dễ dãi vì nhìn tĩnh.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer actual native measurement",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "DIBS-S03-GAIT-SLIP",
+      "episode": "DIBS",
+      "scope": "S03 k288–317",
+      "issue": "Root Redhead dịch1.16u, 6 frame hai chân cùng trượt, không đổi trụ.",
+      "fix_prevention": "Candidate sửa 3 bước, sole trụ +.003, chân vung max .0804u, không cả hai chân rời đất; socket translation .1026u phải kiểm kết nối hông/silhouette. Motion thực chưa duyệt.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer native gait measurements",
+      "github_runs": [],
+      "related_ids": [
+        "DIBS-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "DIBS-S04-GAIT-SLIP",
+      "episode": "DIBS",
+      "scope": "S04 k318–361",
+      "issue": "Younger root dịch2.13u, hai chân cùng trượt/cùng cao 40 bước frame, không đổi trụ.",
+      "fix_prevention": "Rebuild source-aligned stance/swing và weight shift, kiểm whole motion.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer native gait measurements",
+      "github_runs": [],
+      "related_ids": [
+        "DIBS-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "DIBS-S05B-GAIT-SLIP",
+      "episode": "DIBS",
+      "scope": "S05b C24 k683–700; C27 741–764; C28 765–784; C29 785–817",
+      "issue": "Dad trượt hai chân không chuyển trụ tại 17/23/19/32 frame tương ứng. Actor được mang trên đầu không được chẩn đoán nhầm là người đang bước.",
+      "fix_prevention": "Khóa sole/hip toàn từng đoạn đúng carrier, swing/stance và natural balance; kiểm actual motion và carried actor support.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer native gait measurements",
+      "github_runs": [],
+      "related_ids": [
+        "DIBS-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "DIBS-S06-GAIT-SLIP",
+      "episode": "DIBS",
+      "scope": "S06 k818–841",
+      "issue": "Root Mom dịch3.224u; 15 frame sole cùng trượt/cùng cao và không chuyển trụ.",
+      "fix_prevention": "Sửa từng bước nguồn, giữ planted stance/swing alternating, monitor body balance và actual complete motion.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "producer native gait measurements",
+      "github_runs": [],
+      "related_ids": [
+        "DIBS-GAIT",
+        "PIPE-013"
+      ]
+    },
+    {
+      "id": "FAMILY-ROLLOVER-RECOVERY",
+      "episode": "ALL",
+      "scope": "workflow recovery",
+      "issue": "Môi trường reset khiến một số native/ledger local chưa có backup mất; nhiều lần build mới chạy theo kinh nghiệm cũ không còn cùng byte basis.",
+      "fix_prevention": "Khôi phục checkpoint đã kiểm SHA; ghi lại reconstruction/replayed issue rõ ràng, không giả vờ byte/approval cũ còn tồn tại. Giữ mã và metadata lỗi append-only, không raw private.",
+      "status": "Đã phục hồi phần checkpoint; quy tắc ngăn tái diễn",
+      "evidence_scope": "actual environment recovery",
+      "github_runs": [],
+      "related_ids": []
+    },
+    {
+      "id": "STYLE-SOURCE-RELATIVE-METRICS",
+      "episode": "ALL",
+      "scope": "16 actual historical witnesses",
+      "issue": "Color baseline thật: SICK k930 L* median −25.6, SPELL doorway −17.2/−21.3, DIBS k45 colorful region −33.4 điểm %, HATE k100/136 saturation median −.431/−.491. K984 riêng có clipping, không phải mọi ảnh tối.",
+      "fix_prevention": "Vật liệu/ánh sáng sáng rõ hoạt hình Roblox; so meaningful regions và natural source palette. Không biến histogram thành threshold tuyệt đối vì composition/actor palette khác. Kiểm actual full-scene, không serial preview.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "actual GitHub decoded RGB comparison",
+      "github_runs": [
+        "53069210963",
+        "53067791029",
+        "53068429169",
+        "53068654364",
+        "53065308694"
+      ],
+      "related_ids": [
+        "STYLE-OWNER-CARTOON",
+        "PIPE-014"
+      ]
+    },
+    {
+      "id": "FAMILY-AUDIO-CENTER-LEAKAGE",
+      "episode": "ALL",
+      "scope": "source stereo mix and dialogue replacement",
+      "issue": "Single mixed stereo input: arithmetic giữ samples ngoài mask và stereo-side không chứng minh center SFX nguyên hoặc không còn lời cũ. ASR không thay nghe.",
+      "fix_prevention": "Giữ original bed ngoài mask, kiểm center transients và residue, không gain/clip source bed, nghe actual VI intelligibility, source sounds và sync trước FINAL.",
+      "status": "Mở, chưa duyệt cảnh 720p",
+      "evidence_scope": "actual source-audio technical review",
+      "github_runs": [],
+      "related_ids": [
+        "AUDIO-ALL",
+        "PIPE-015"
+      ]
+    },
+    {
+      "id": "SICK-VOICE-SLOT-LEVEL",
+      "episode": "SICK",
+      "scope": "all32 cue; slot04/23/29",
+      "issue": "Ba cue mix cũ voice thấp hơn bed, −2.79/−.75/−6.85 dB; không thể chứng minh lời dễ nghe.",
+      "fix_prevention": "R2 điều chỉnh riêng VO offset/gain trong exact slots, +3.52/+1.03/+3.52 dB; bed không đổi, 4x true peak .93999, không clip. Nghe thực tế vẫn bắt buộc.",
+      "status": "Sửa kỹ thuật mix; chưa duyệt nghe",
+      "evidence_scope": "actual source-derived audio technical check",
+      "github_runs": [],
+      "related_ids": [
+        "AUDIO-ALL"
+      ]
+    }
+  ]
+}
