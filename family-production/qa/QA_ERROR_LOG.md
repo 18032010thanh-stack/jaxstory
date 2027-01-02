@@ -66,3 +66,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [46 lỗi và chi tiết bổ sung từ nhật ký độc lập](QA_ERROR_LOG_ADDITIONS.md) · [Dữ liệu JSON](QA_ERROR_LOG_ADDITIONS.json). Đây là các mục bổ sung, tổng cộng 95 mã QA/điểm chặn, không đồng nghĩa 95 lỗi chưa sửa.
 
 [Hai lỗi mới phát hiện khi chuyển sang 720p](POST_RECOVERY_QA.md).
+
+[QA cảnh 720p, lỗi và tiến độ sửa ngày 02/01](QA_ERROR_LOG_POST_SCENE_GATE_ADDITIONS.md).
