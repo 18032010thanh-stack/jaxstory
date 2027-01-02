@@ -72,3 +72,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [Hai lỗi ảnh SICK S06 thực tế, cần sửa toàn cảnh](QA_ERROR_LOG_SICK_S06_ACTUAL_VISUAL_ADDITIONS.json).
 
 [Cảnh 1 DIBS: lỗi nhịp chuyển động sau khi xem đủ 114 frame](DIBS-S01-MOTION-ISSUES.md).
+
+[Hai lỗi native SICK S01 phát hiện trước render](SICK-S01-NATIVE-SOURCE-ISSUES.md).
