@@ -1,0 +1,95 @@
+name: JAX actual full 720 scene picture packaging
+on:
+  push:
+    branches: ['jax-family-four-spelling-20261231']
+    paths: ['family-production/packager/admission.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  whole-scene-packager:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      MOD: family-production/runner
+      PACK: family-production/packager
+      PYTHONPATH: family-production/runner
+      TOOL: production-v1-system/v1.py
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            family-production/runner
+            family-production/packager
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Verify completed provider and challenge for two encrypted artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/jax-python"
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -q update -o Acquire::Retries=3
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          ffmpeg -hide_banner -version > "$RUNNER_TEMP/ffmpeg-version.txt"
+          ffprobe -hide_banner -version > "$RUNNER_TEMP/ffprobe-version.txt"
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/encoders.txt" 2>&1
+          grep -E '^[[:space:]]*V[^[:space:]]*[[:space:]]+libx264[[:space:]]' "$RUNNER_TEMP/encoders.txt"
+          cat "$RUNNER_TEMP/ffmpeg-version.txt" | sed -n '1p'
+          cat "$RUNNER_TEMP/ffprobe-version.txt" | sed -n '1p'
+          echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/jax-python/bin/python" "$PACK/whole_scene_packager.py" challenge "$PACK/admission.json" "$RUNNER_TEMP/jax-picture" "$MOD/recipient-public.pem" "$TOOL"
+      - name: Publish bound public verifier and wrapped key descriptors
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-whole-scene-packager-key-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-picture/public/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restore actual input and aggregate verified GitHub raw then encode stock picture
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$PACK/whole_scene_packager.py" picture "$PACK/admission.json" "$RUNNER_TEMP/jax-picture" "$MOD/recipient-public.pem" "$TOOL"
+      - name: Publish numeric complete-scene receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-whole-scene-picture-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-picture/output/public-picture-receipt.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve only authenticated MP4 and provenance bundle for owner
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-whole-scene-picture-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-picture/output/scene-picture-private.enc
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Seal only the bounded stock packaging log on failure
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "$RUNNER_TEMP/jax-picture/packaging/package.log"; then
+            "$RUNNER_TEMP/jax-python/bin/python" "$PACK/whole_scene_packager.py" failure "$PACK/admission.json" "$RUNNER_TEMP/jax-picture" "$MOD/recipient-public.pem" "$TOOL"
+          fi
+      - name: Return authenticated packaging diagnosis only on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-whole-scene-package-diagnostic-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-picture/output/packager-diagnostic-private.enc
+          retention-days: 1
+          if-no-files-found: ignore
+
