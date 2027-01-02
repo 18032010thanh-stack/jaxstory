@@ -76,3 +76,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [Hai lỗi native SICK S01 phát hiện trước render](SICK-S01-NATIVE-SOURCE-ISSUES.md).
 
 [H4b Spelling: hai lỗi source motion sau khi xem đủ 37 frame](QA_ERROR_LOG_SPELL_H4B_ACTUAL_FULL_MOTION_ADDITIONS.json).
+
+[SICK S01 whole02: ba lỗi native mới, bản chăn/tay-cằm đã sửa riêng](QA_ERROR_LOG_SICK_S01_WHOLE02_ACTUAL_NATIVE_ADDITIONS.json).
