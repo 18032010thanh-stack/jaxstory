@@ -61,3 +61,6 @@ Phạm vi: các lỗi và điểm chặn đã có bằng chứng QA tới 01/01/
 - SPELL: [53068429169](https://github.com/18032010thanh-stack/jaxstory/actions/runs/53068429169).
 
 Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng chứng và trạng thái, không xóa lỗi cũ. Phải QA cảnh thực sau khi render đủ cả cảnh.
+
+## Bổ sung QA
+[46 lỗi và chi tiết bổ sung từ nhật ký độc lập](QA_ERROR_LOG_ADDITIONS.md) · [Dữ liệu JSON](QA_ERROR_LOG_ADDITIONS.json). Đây là các mục bổ sung, tổng cộng 95 mã QA/điểm chặn, không đồng nghĩa 95 lỗi chưa sửa.
