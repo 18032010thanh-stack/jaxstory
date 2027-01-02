@@ -1,0 +1,252 @@
+{
+  "cta": "Keep punchline + call to comment COUGH as localized HO.",
+  "scope": "Source family episodes have multiple roles. Actual S05 shows Mom, Redhead and Grandpa; remaining episode roles are documented outside this scene inventory in whole-source-roles.json. No extra unknown actors are in the native.",
+  "selected_vi_timing": {
+    "dialogue-script-vi.txt": {
+      "path": "dialogue-script-vi.txt",
+      "sha256": "94319a55006be450d4e2983d9639128b7658f987bbfe41299e81574b11ede71e"
+    },
+    "matched-32-vi-candidates.json": {
+      "path": "matched-32-vi-candidates.json",
+      "sha256": "6ffb0be8dbcefe12b3276cccfb105e08b40e7e9a1f165714a767c672ad36d471"
+    },
+    "vi-cues.json": {
+      "path": "vi-cues.json",
+      "sha256": "a8ba0c1b0fea7422c4c754cb8346af1ca0deebd58067ce4a227df0c4b7dd2cc5"
+    },
+    "vi.srt": {
+      "path": "vi.srt",
+      "sha256": "527ae419951cc770c26867a0329714080a4476594ff2efa0eca1bc085718f87e"
+    }
+  },
+  "whole_source_scenes": [
+    {
+      "acting": "Mom sniffles then flinches; Dad proud curl/swing, empty hands, guilty freeze. Jax tracks feathers.",
+      "actual_source_cuts": [
+        63,
+        122,
+        206,
+        325
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Square frontal, matchcut to tight clock/bed, pull wide; frame Dad hand/pillow until feathers release.",
+      "cause_action_reaction": "Mom repels a stylized germ. Two sons flank her. Morning: she lies with thermometer/cold pack; family circles the bed. Dad proudly fluffs pillow; it bursts.",
+      "localized_voice_cues": [
+        "SICK-VI-01",
+        "SICK-VI-02",
+        "SICK-VI-03",
+        "SICK-VI-04",
+        "SICK-VI-05"
+      ],
+      "out_frames": [
+        0,
+        183
+      ],
+      "props_and_source_anchors": "Slipper; ice pack and thermometer; Dad holds pillow→feathers. F0,63,122,206,270,285,325,360.",
+      "renderer": "NOT_RUN",
+      "scene": "S01_The_family_mobilizes",
+      "set": "Front path, then sickroom",
+      "source_frames": [
+        0,
+        367
+      ],
+      "source_pts_ticks": [
+        0,
+        93952
+      ]
+    },
+    {
+      "acting": "Baby goes up with stack; Mom visible beside it. Grandpa ticks pulse; both boys sag side by side.",
+      "actual_source_cuts": [
+        368,
+        436,
+        518,
+        610,
+        705,
+        759
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Side view of baby atop growing stack; level four-shot outside; cut to Grandpa with money jumping short fence. Widen to BOTH separate boys.",
+      "cause_action_reaction": "Baby sister stacks every blanket in the street. Four neighbors shiver in pajamas. Grandpa counts money like sheep. The brothers nod off.",
+      "localized_voice_cues": [
+        "SICK-VI-05",
+        "SICK-VI-06",
+        "SICK-VI-07",
+        "SICK-VI-08",
+        "SICK-VI-09",
+        "SICK-VI-10"
+      ],
+      "out_frames": [
+        184,
+        408
+      ],
+      "props_and_source_anchors": "Blankets and colors persist. F368,436,518,610,705,759.",
+      "renderer": "NOT_RUN",
+      "scene": "S02_Overcaring",
+      "set": "Bedroom, neighbors, bedroom",
+      "source_frames": [
+        368,
+        817
+      ],
+      "source_pts_ticks": [
+        94208,
+        209152
+      ]
+    },
+    {
+      "acting": "Laughter ONLY with closed door; second time Jax tests his theory consciously. Actor lowers at knee/waist. No camera through wall.",
+      "actual_source_cuts": [
+        818,
+        886,
+        949,
+        1022,
+        1083,
+        1094,
+        1095,
+        1096,
+        1128,
+        1162,
+        1213,
+        1266
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Tight sick face, frontal run, lateral red-door threshold: younger brother carries soup at left. Reverse on surprised faces. Over-shoulder reopen preserves hinge and screen direction.",
+      "cause_action_reaction": "Tiny cough sends family for soup. Jax closes door: laughter. Opens: coughing. Shuts again: laughter. Opens again: cough. He lowers his eye to the keyhole.",
+      "localized_voice_cues": [
+        "SICK-VI-10",
+        "SICK-VI-11",
+        "SICK-VI-12",
+        "SICK-VI-13",
+        "SICK-VI-14",
+        "SICK-VI-15",
+        "SICK-VI-16",
+        "SICK-VI-17",
+        "SICK-VI-18"
+      ],
+      "out_frames": [
+        409,
+        663
+      ],
+      "props_and_source_anchors": "F818,886,949,1022,1083,1128,1162,1213,1266. Stable keyhole, bowl, hinge.",
+      "renderer": "NOT_RUN",
+      "scene": "S03_The_door_test",
+      "set": "Bedroom and hall",
+      "source_frames": [
+        818,
+        1326
+      ],
+      "source_pts_ticks": [
+        209408,
+        339456
+      ]
+    },
+    {
+      "acting": "Mom guilty→mischievous. Jax produces blue schoolbag, accepts single banana and smiles by closed door.",
+      "actual_source_cuts": [
+        1327,
+        1400,
+        1440,
+        1512,
+        1593,
+        1675,
+        1719,
+        1760
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Actual keyhole mask to two visible hands/feet on bed; reverse TV angle; widen to labeled crate/peel. Flashback to tossed cold pack, then direct handoff visible.",
+      "cause_action_reaction": "Mom dances on bed, waving Dad’s bananas at a movie. Flashback: she was fine by nine. Jax tells her dancing means school. She hands him a banana. He quietly closes her door.",
+      "localized_voice_cues": [
+        "SICK-VI-18",
+        "SICK-VI-19",
+        "SICK-VI-20",
+        "SICK-VI-21",
+        "SICK-VI-22",
+        "SICK-VI-23",
+        "SICK-VI-24"
+      ],
+      "out_frames": [
+        664,
+        906
+      ],
+      "props_and_source_anchors": "Do not disappear banana at contact. F1327,1400,1440,1512,1593,1675,1719,1760. TV uses original animated art.",
+      "renderer": "NOT_RUN",
+      "scene": "S04_The_secret_day_off",
+      "set": "Keyhole, bedroom and door",
+      "source_frames": [
+        1327,
+        1812
+      ],
+      "source_pts_ticks": [
+        339712,
+        463872
+      ]
+    },
+    {
+      "acting": "Foot plant tread by tread; no sloping linear movement through tread. Eat→freeze→turn→run.",
+      "actual_source_cuts": [
+        1813,
+        1953,
+        2017
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Three-quarter staircase track with sloping handrail, frontal swat reveal, three seated actors and one bowl amid a warm kitchen, two front runners plus Grandpa in the background.",
+      "cause_action_reaction": "Recovered Mom descends, swats the hovering germ, releases; later she, Jax and Grandpa hear a bell at breakfast and rush in the gallery, Grandpa partly behind Jax.",
+      "localized_voice_cues": [
+        "SICK-VI-25",
+        "SICK-VI-26",
+        "SICK-VI-27",
+        "SICK-VI-28"
+      ],
+      "out_frames": [
+        907,
+        1040
+      ],
+      "props_and_source_anchors": "Slipper and hovering angry germ F1906–1922; source F1914/1916 overlap, F1920 already released. Bell facial transition F1980; source F2052 Grandpa visible behind older brother and blue-bordered rug.",
+      "renderer": "NOT_RUN",
+      "scene": "S05_The_second_alarm",
+      "set": "Stairs and kitchen",
+      "source_frames": [
+        1813,
+        2081
+      ],
+      "source_pts_ticks": [
+        464128,
+        532736
+      ]
+    },
+    {
+      "acting": "Dad weak face→assertive bell/sign. Jax smile→suspicion; Mom glances over slipper. Hold before flash.",
+      "actual_source_cuts": [
+        2082,
+        2233,
+        2294,
+        2401
+      ],
+      "approval": "NOT_APPROVED",
+      "camera_strategy": "Start tight on bell, widen slowly to pile and witnesses, show sign, foreground reaction. Final 0.2s: authored stylized flash/dust; no third-party stock.",
+      "cause_action_reaction": "Dad rings from couch under blanket pile, wearing Mom’s sick props. Pajama neighbors behind him. Dad shows a COUGH sign. Jax and suspicious Mom react: Dad wants a day off too. Last twelve source frames switch to unrelated live-action flash/dust.",
+      "localized_voice_cues": [
+        "SICK-VI-29",
+        "SICK-VI-30",
+        "SICK-VI-31",
+        "SICK-VI-32"
+      ],
+      "out_frames": [
+        1041,
+        1206
+      ],
+      "props_and_source_anchors": "Dad must be same muscular adult. F2082,2158,2233,2294,2400; F2401–2412 only flash.",
+      "renderer": "NOT_RUN",
+      "scene": "S06_Dad_takes_his_turn",
+      "set": "Living room",
+      "source_frames": [
+        2082,
+        2412
+      ],
+      "source_pts_ticks": [
+        532992,
+        617472
+      ]
+    }
+  ]
+}

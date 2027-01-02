@@ -1,0 +1,521 @@
+{
+ "scope": "32 authentic GH dry cues, preferred full phrasing wherever actual raw audio fits original slot. No final/audio/listening/stem legality+quality claim, no rendered audio here or picture clock change.",
+ "model_sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+ "episode": "SICK",
+ "picture_fps": "30/1",
+ "target_samples_per_channel": 1931200,
+ "rows": [
+  {
+   "id": "SICK-VI-01",
+   "start_sample48": 0,
+   "exclusive_end_sample48": 52800,
+   "source_F": [
+    0,
+    65
+   ],
+   "spoken_vi": "Mẹ chẳng hề ốm.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-01_compact_r2.wav",
+   "wav_sha256": "8c3f9b855935842b2ffdaeebbbf4798729b577bc3fa30664d0b7d35d2de5a52e",
+   "pcm22050_samples": 22016,
+   "raw_fit_margin_48k_samples": 4874
+  },
+  {
+   "id": "SICK-VI-02",
+   "start_sample48": 52800,
+   "exclusive_end_sample48": 104000,
+   "source_F": [
+    66,
+    129
+   ],
+   "spoken_vi": "Sáng nay lại ốm.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-02_compact_r2.wav",
+   "wav_sha256": "b190aae118ed1ece87a3c40016ada33633212d571e269fc6cfcef882b8c20341",
+   "pcm22050_samples": 20480,
+   "raw_fit_margin_48k_samples": 6617
+  },
+  {
+   "id": "SICK-VI-03",
+   "start_sample48": 104000,
+   "exclusive_end_sample48": 171200,
+   "source_F": [
+    130,
+    213
+   ],
+   "spoken_vi": "Cả nhà xúm vào chăm mẹ.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-03_base.wav",
+   "wav_sha256": "62fbaeabbc247d095f3a85634d7c7c2a5b1d8d592399b41887d5b4c358c0d700",
+   "pcm22050_samples": 23552,
+   "raw_fit_margin_48k_samples": 15930
+  },
+  {
+   "id": "SICK-VI-04",
+   "start_sample48": 171200,
+   "exclusive_end_sample48": 232000,
+   "source_F": [
+    214,
+    289
+   ],
+   "spoken_vi": "Bố vỗ gối đúng một cái.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-04_base.wav",
+   "wav_sha256": "bc33ae63cb3c0d5fa0973f875261111bda97ff4f5e7db2daa7d6e2d3daf31463",
+   "pcm22050_samples": 26368,
+   "raw_fit_margin_48k_samples": 3400
+  },
+  {
+   "id": "SICK-VI-05",
+   "start_sample48": 232000,
+   "exclusive_end_sample48": 296000,
+   "source_F": [
+    290,
+    369
+   ],
+   "spoken_vi": "Lông bay như tuyết tới trưa!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-05_base.wav",
+   "wav_sha256": "e8218061c93b3f9c0aa777acd457e8fc82e2b13ded2c144af51a2ed266872be2",
+   "pcm22050_samples": 26624,
+   "raw_fit_margin_48k_samples": 6042
+  },
+  {
+   "id": "SICK-VI-06",
+   "start_sample48": 296000,
+   "exclusive_end_sample48": 416000,
+   "source_F": [
+    370,
+    519
+   ],
+   "spoken_vi": "Em gái đắp cho mẹ hết chăn của cả phố.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-06_base.wav",
+   "wav_sha256": "e79bd537e26060b6db34acd41f57265865f2e2991dadfd9a40c9154912850ae4",
+   "pcm22050_samples": 50432,
+   "raw_fit_margin_48k_samples": 10216
+  },
+  {
+   "id": "SICK-VI-07",
+   "start_sample48": 416000,
+   "exclusive_end_sample48": 489600,
+   "source_F": [
+    520,
+    611
+   ],
+   "spoken_vi": "Hàng xóm co ro trong đồ ngủ.",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-07_compact.wav",
+   "wav_sha256": "1ba3455995ffd0d3140d3bd38f5fa842e7df0044c731a1056fc0a477a927f26f",
+   "pcm22050_samples": 33536,
+   "raw_fit_margin_48k_samples": 596
+  },
+  {
+   "id": "SICK-VI-08",
+   "start_sample48": 489600,
+   "exclusive_end_sample48": 564800,
+   "source_F": [
+    612,
+    705
+   ],
+   "spoken_vi": "Ông đếm tiền để ru mẹ ngủ.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-08_base.wav",
+   "wav_sha256": "ce5164867f83b7590c4cf2af57772b8689026c4113f8579b0e9d54e0ca2a0f8e",
+   "pcm22050_samples": 31744,
+   "raw_fit_margin_48k_samples": 6097
+  },
+  {
+   "id": "SICK-VI-09",
+   "start_sample48": 564800,
+   "exclusive_end_sample48": 611200,
+   "source_F": [
+    706,
+    763
+   ],
+   "spoken_vi": "Chín triệu lẻ một,",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-09_base.wav",
+   "wav_sha256": "9ed87b17e91eef53699acd7628f45fe5f867fa1994255d32bd4ef21cc1969572",
+   "pcm22050_samples": 19456,
+   "raw_fit_margin_48k_samples": 4046
+  },
+  {
+   "id": "SICK-VI-10",
+   "start_sample48": 611200,
+   "exclusive_end_sample48": 659200,
+   "source_F": [
+    764,
+    823
+   ],
+   "spoken_vi": "Chín triệu lẻ hai,",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-10_base.wav",
+   "wav_sha256": "822c6d7f7e694b7eaf0ec3fe1e665864ee2123b22fa44a064c80193333b53947",
+   "pcm22050_samples": 19456,
+   "raw_fit_margin_48k_samples": 5646
+  },
+  {
+   "id": "SICK-VI-11",
+   "start_sample48": 659200,
+   "exclusive_end_sample48": 710400,
+   "source_F": [
+    824,
+    887
+   ],
+   "spoken_vi": "Mẹ khẽ ho.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-11_compact_r2.wav",
+   "wav_sha256": "9b99fbd4c1d3f3d7362cbd5dc3b875218da0df8a8499e6a10e8168acf584972b",
+   "pcm22050_samples": 15360,
+   "raw_fit_margin_48k_samples": 17763
+  },
+  {
+   "id": "SICK-VI-12",
+   "start_sample48": 710400,
+   "exclusive_end_sample48": 761600,
+   "source_F": [
+    888,
+    951
+   ],
+   "spoken_vi": "Cả nhà đi lấy súp.",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-12_compact.wav",
+   "wav_sha256": "3cefcfbd32e3f76db54273cf59f66ccdcea221f008bba644fa0ba105284613e2",
+   "pcm22050_samples": 20992,
+   "raw_fit_margin_48k_samples": 5503
+  },
+  {
+   "id": "SICK-VI-13",
+   "start_sample48": 761600,
+   "exclusive_end_sample48": 824000,
+   "source_F": [
+    952,
+    1029
+   ],
+   "spoken_vi": "Nhưng cứ đóng cửa phòng mẹ,",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-13_base.wav",
+   "wav_sha256": "a2faa663aa2e0819b08b627325ee3691f447a9a468798d3dda6e5d9cdd1ce5e8",
+   "pcm22050_samples": 28160,
+   "raw_fit_margin_48k_samples": 1099
+  },
+  {
+   "id": "SICK-VI-14",
+   "start_sample48": 824000,
+   "exclusive_end_sample48": 868800,
+   "source_F": [
+    1030,
+    1085
+   ],
+   "spoken_vi": "lại có người cười!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-14_base.wav",
+   "wav_sha256": "6ba73a9e41fb1bb8c3f649295aa037b26336450f3ca619e3838688098b9fe641",
+   "pcm22050_samples": 18688,
+   "raw_fit_margin_48k_samples": 4118
+  },
+  {
+   "id": "SICK-VI-15",
+   "start_sample48": 868800,
+   "exclusive_end_sample48": 929600,
+   "source_F": [
+    1086,
+    1161
+   ],
+   "spoken_vi": "Tớ mở cửa. Mẹ ho.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-15_base.wav",
+   "wav_sha256": "9a8428a69831f2b9176c2b438eb82ed922bb834b58f3bd083d000e4b13c65674",
+   "pcm22050_samples": 21760,
+   "raw_fit_margin_48k_samples": 13431
+  },
+  {
+   "id": "SICK-VI-16",
+   "start_sample48": 929600,
+   "exclusive_end_sample48": 971200,
+   "source_F": [
+    1162,
+    1213
+   ],
+   "spoken_vi": "Đóng lại. Tiếng cười.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-16_base.wav",
+   "wav_sha256": "570cddf683442f43a9a68ea05b43a0610e51962b43078744965bdfceb73bea4e",
+   "pcm22050_samples": 18432,
+   "raw_fit_margin_48k_samples": 1475
+  },
+  {
+   "id": "SICK-VI-17",
+   "start_sample48": 971200,
+   "exclusive_end_sample48": 1017600,
+   "source_F": [
+    1214,
+    1271
+   ],
+   "spoken_vi": "Mở ra. Lại ho.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-17_base.wav",
+   "wav_sha256": "5f0a8a6e5c1c2c87a3b8f39057e7f15ea847ddf80f5f82f9594d6ce3e3014f98",
+   "pcm22050_samples": 21248,
+   "raw_fit_margin_48k_samples": 145
+  },
+  {
+   "id": "SICK-VI-18",
+   "start_sample48": 1017600,
+   "exclusive_end_sample48": 1064000,
+   "source_F": [
+    1272,
+    1329
+   ],
+   "spoken_vi": "Tớ nhòm lỗ khóa.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-18_compact_r2.wav",
+   "wav_sha256": "01663c331c23323eaa8f573545c7b2c5727950664f2fb487afb243829fc6e3a2",
+   "pcm22050_samples": 18944,
+   "raw_fit_margin_48k_samples": 5161
+  },
+  {
+   "id": "SICK-VI-19",
+   "start_sample48": 1064000,
+   "exclusive_end_sample48": 1129600,
+   "source_F": [
+    1330,
+    1411
+   ],
+   "spoken_vi": "Mẹ đang nhảy trên giường!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-19_base.wav",
+   "wav_sha256": "bc1291751f0fa7056c91f55d9dc1cedcb090ae5e8c5b8b471dbc1150ab73af54",
+   "pcm22050_samples": 24064,
+   "raw_fit_margin_48k_samples": 13215
+  },
+  {
+   "id": "SICK-VI-20",
+   "start_sample48": 1129600,
+   "exclusive_end_sample48": 1216000,
+   "source_F": [
+    1412,
+    1519
+   ],
+   "spoken_vi": "Vừa xem phim vừa ôm chuối của bố!",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-20_compact.wav",
+   "wav_sha256": "bb0ab08d327011d72c2d9dfcee44a2a8d4de0279d8029972ad4eb96a35ca8602",
+   "pcm22050_samples": 37376,
+   "raw_fit_margin_48k_samples": 5037
+  },
+  {
+   "id": "SICK-VI-21",
+   "start_sample48": 1216000,
+   "exclusive_end_sample48": 1281600,
+   "source_F": [
+    1520,
+    1601
+   ],
+   "spoken_vi": "Chín giờ, mẹ đã khỏe.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-21_compact_r2.wav",
+   "wav_sha256": "22b0ac950c764ead3558ef7e42868f92af4dd1b292375b10ba8bec6feb93b097",
+   "pcm22050_samples": 28416,
+   "raw_fit_margin_48k_samples": 3742
+  },
+  {
+   "id": "SICK-VI-22",
+   "start_sample48": 1281600,
+   "exclusive_end_sample48": 1379200,
+   "source_F": [
+    1602,
+    1723
+   ],
+   "spoken_vi": "Mẹ nhảy được thì đi học được chứ!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-22_base.wav",
+   "wav_sha256": "563652a5286a2911ce4a95829944d53fbc03382598ca96580baf7aec85ca41bf",
+   "pcm22050_samples": 35328,
+   "raw_fit_margin_48k_samples": 20695
+  },
+  {
+   "id": "SICK-VI-23",
+   "start_sample48": 1379200,
+   "exclusive_end_sample48": 1417600,
+   "source_F": [
+    1724,
+    1771
+   ],
+   "spoken_vi": "Mẹ dúi chuối.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-23_compact_r2.wav",
+   "wav_sha256": "857a320601f6980329a2ee7534cb7abfd774822e9feefcd6c61aabef84eeb516",
+   "pcm22050_samples": 16896,
+   "raw_fit_margin_48k_samples": 1619
+  },
+  {
+   "id": "SICK-VI-24",
+   "start_sample48": 1417600,
+   "exclusive_end_sample48": 1451200,
+   "source_F": [
+    1772,
+    1813
+   ],
+   "spoken_vi": "Tớ khép cửa.",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-24_base.wav",
+   "wav_sha256": "e1c6594cc4d71620ee0a9894eb66f00de492840bc9c4595b731cb84310cb1a8d",
+   "pcm22050_samples": 13312,
+   "raw_fit_margin_48k_samples": 4621
+  },
+  {
+   "id": "SICK-VI-25",
+   "start_sample48": 1451200,
+   "exclusive_end_sample48": 1524800,
+   "source_F": [
+    1814,
+    1905
+   ],
+   "spoken_vi": "Sáng sau, mẹ xuống nhà.",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-25_compact_r2.wav",
+   "wav_sha256": "0d0f758d27696bfcf965daf6976192a7e524417d8f8ec664207ad6c1b8f72f81",
+   "pcm22050_samples": 31232,
+   "raw_fit_margin_48k_samples": 5611
+  },
+  {
+   "id": "SICK-VI-26",
+   "start_sample48": 1524800,
+   "exclusive_end_sample48": 1563200,
+   "source_F": [
+    1906,
+    1953
+   ],
+   "spoken_vi": "Khỏe re!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-26_base.wav",
+   "wav_sha256": "a782966aa794c6347b5192845bcfa8673960aa3338d23941afd698914ea05c39",
+   "pcm22050_samples": 9984,
+   "raw_fit_margin_48k_samples": 16666
+  },
+  {
+   "id": "SICK-VI-27",
+   "start_sample48": 1563200,
+   "exclusive_end_sample48": 1614400,
+   "source_F": [
+    1954,
+    2017
+   ],
+   "spoken_vi": "Bỗng chuông reo.",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-27_compact.wav",
+   "wav_sha256": "0ab7a8b43c64ca304517c38ec01b7dae8360342d245f68e6ab82a29681a105d3",
+   "pcm22050_samples": 17664,
+   "raw_fit_margin_48k_samples": 12747
+  },
+  {
+   "id": "SICK-VI-28",
+   "start_sample48": 1614400,
+   "exclusive_end_sample48": 1665600,
+   "source_F": [
+    2018,
+    2081
+   ],
+   "spoken_vi": "Cả nhà chạy ra xem.",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-28_compact.wav",
+   "wav_sha256": "4d2d18694e28f41561226e46cd1b4d29efa4cf5ca286a4dd1039f02fd5a4b167",
+   "pcm22050_samples": 22528,
+   "raw_fit_margin_48k_samples": 2159
+  },
+  {
+   "id": "SICK-VI-29",
+   "start_sample48": 1665600,
+   "exclusive_end_sample48": 1723200,
+   "source_F": [
+    2082,
+    2153
+   ],
+   "spoken_vi": "Bố nằm ghế dài,",
+   "rendered_variant": "compact_r2",
+   "actual_source_run": 53063301487,
+   "file": "SICK_SICK-VI-29_compact_r2.wav",
+   "wav_sha256": "938c26372469d12b090db9f55a72d6a3f159f2dde9edd94798f2b65a702f0523",
+   "pcm22050_samples": 20480,
+   "raw_fit_margin_48k_samples": 13017
+  },
+  {
+   "id": "SICK-VI-30",
+   "start_sample48": 1723200,
+   "exclusive_end_sample48": 1790400,
+   "source_F": [
+    2154,
+    2237
+   ],
+   "spoken_vi": "trùm hết chăn của cả phố,",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-30_base.wav",
+   "wav_sha256": "fa2fc1c15787e4be35d9f78dd938e8a4aad7a19391b5702e7adfd29de61bb9f0",
+   "pcm22050_samples": 29440,
+   "raw_fit_margin_48k_samples": 3112
+  },
+  {
+   "id": "SICK-VI-31",
+   "start_sample48": 1790400,
+   "exclusive_end_sample48": 1840000,
+   "source_F": [
+    2238,
+    2299
+   ],
+   "spoken_vi": "giơ tấm biển: Ho!",
+   "rendered_variant": "base",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-31_base.wav",
+   "wav_sha256": "c6f646a1d42d6c2f888856f96434c945c7a6619e984ac76a94a4bd24694abcdf",
+   "pcm22050_samples": 21504,
+   "raw_fit_margin_48k_samples": 2788
+  },
+  {
+   "id": "SICK-VI-32",
+   "start_sample48": 1840000,
+   "exclusive_end_sample48": 1921600,
+   "source_F": [
+    2300,
+    2401
+   ],
+   "spoken_vi": "Muốn nghỉ? Bình luận “ho” nhé!",
+   "rendered_variant": "compact",
+   "actual_source_run": 53009206445,
+   "file": "SICK_SICK-VI-32_compact.wav",
+   "wav_sha256": "c3205aaca294b512db2bef8d1a5126e7ad015ff8d245853ac3cbd8ee64d03366",
+   "pcm22050_samples": 28672,
+   "raw_fit_margin_48k_samples": 19184
+  }
+ ]
+}

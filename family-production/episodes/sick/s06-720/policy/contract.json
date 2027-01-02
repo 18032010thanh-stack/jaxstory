@@ -1,0 +1,248 @@
+{
+ "beats": [
+  {
+   "event": "Mom repels a stylized germ. Two sons flank her. Morning: she lies with thermometer/cold pack; family circles the bed. Dad proudly fluffs pillow; it bursts.",
+   "intent": "Mom sniffles then flinches; Dad proud curl/swing, empty hands, guilty freeze. Jax tracks feathers.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older"
+   ],
+   "source_ordinals": [
+    0,
+    367
+   ]
+  },
+  {
+   "event": "Baby sister stacks every blanket in the street. Four neighbors shiver in pajamas. Grandpa counts money like sheep. The brothers nod off.",
+   "intent": "Baby goes up with stack; Mom visible beside it. Grandpa ticks pulse; both boys sag side by side.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older",
+    "grandfather"
+   ],
+   "source_ordinals": [
+    368,
+    817
+   ]
+  },
+  {
+   "event": "Tiny cough sends family for soup. Jax closes door: laughter. Opens: coughing. Shuts again: laughter. Opens again: cough. He lowers his eye to the keyhole.",
+   "intent": "Laughter ONLY with closed door; second time Jax tests his theory consciously. Actor lowers at knee/waist. No camera through wall.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older"
+   ],
+   "source_ordinals": [
+    818,
+    1326
+   ]
+  },
+  {
+   "event": "Mom dances on bed, waving Dad’s bananas at a movie. Flashback: she was fine by nine. Jax tells her dancing means school. She hands him a banana. He quietly closes her door.",
+   "intent": "Mom guilty→mischievous. Jax produces blue schoolbag, accepts single banana and smiles by closed door.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older"
+   ],
+   "source_ordinals": [
+    1327,
+    1812
+   ]
+  },
+  {
+   "event": "Next morning Mom comes down the stairs healthy in mint. A bell interrupts breakfast. Mom and Jax run to the living room.",
+   "intent": "Foot plant tread by tread; no sloping linear movement through tread. Eat→freeze→turn→run.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older",
+    "grandfather"
+   ],
+   "source_ordinals": [
+    1813,
+    2081
+   ]
+  },
+  {
+   "event": "Dad rings from couch under blanket pile, wearing Mom’s sick props. Pajama neighbors behind him. Dad shows a COUGH sign. Jax and suspicious Mom react: Dad wants a day off too. Last twelve source frames switch to unrelated live-action flash/dust.",
+   "intent": "Dad weak face→assertive bell/sign. Jax smile→suspicion; Mom glances over slipper. Hold before flash.",
+   "prop_ids": [],
+   "roles": [
+    "mother",
+    "older"
+   ],
+   "source_ordinals": [
+    2082,
+    2412
+   ]
+  }
+ ],
+ "dialogue_script": {
+  "path": "dialogue-script-vi.txt",
+  "sha256": "94319a55006be450d4e2983d9639128b7658f987bbfe41299e81574b11ede71e"
+ },
+ "donor_snapshot_sha256": "1cc2b8687cae4e5c97a8f372e6903d4830549c3eecd808c44350af2b796f80bf",
+ "duration_policy": "source_clock_unchanged",
+ "language_policy": {
+  "episode_id": "SICK",
+  "mode": "vietnamese_family_owner_explicit",
+  "owner_approval": {
+   "path": "owner-language-approval.json",
+   "sha256": "6951ef4f76f78e2dc40eef78901ecc978b5b4c5745deea97095f533a908c137d"
+  },
+  "script": "vi",
+  "subtitle": "vi",
+  "voice": "vi",
+  "why": "Owner explicitly revised the spoken narration and subtitles for all four named productions to Vietnamese, while preserving the authorized original non-dialogue recording."
+ },
+ "mapping": {
+  "grandfather": {
+   "actor": "Grandpa",
+   "change_intent": "retain_role",
+   "why": "Preserve original story relationship/actions, not another family member"
+  },
+  "mother": {
+   "actor": "Mom",
+   "change_intent": "retain_role",
+   "why": "Preserve original story relationship/actions, not another family member"
+  },
+  "older": {
+   "actor": "Redhead",
+   "change_intent": "canonical_family_recast",
+   "why": "Transfer older son actions/POV to authenticated Family Redhead only"
+  }
+ },
+ "project": {
+  "branch": "jax-family",
+  "canonical_donor_evidence": {
+   "path": "canonical-donors.json",
+   "sha256": "5e6256ba88ffbbc171aefc9722c357590ebec2220200d7a2d8f9ea6273e40c62"
+  },
+  "commit": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "id": "jax_family",
+  "lifecycle": "new"
+ },
+ "role_anchors": [
+  {
+   "expected_world_xyz": [
+    113.9,
+    1.12,
+    3.4349999999999996
+   ],
+   "output_ordinal": 977,
+   "part_id": "root",
+   "role": "older",
+   "scene": "S05",
+   "tolerance": 0.004,
+   "why": "Narrator alone takes center breakfast seat, Mom right and gold-hatted Grandpa left; he is taller older brother on the earlier door beat."
+  }
+ ],
+ "schema": 1,
+ "script_language_review": "All 32 lines in natural Vietnamese checked against source picture and caption timing; source mix authorized for non-dialogue only, final speech/listening QA pending; no historic-language pretext.",
+ "source_clock_sha256": "040e2721bb072458349a5e70c247be45fff8136ff1517daeadccc2ee4ff583f5",
+ "source_roles": {
+  "grandfather": {
+   "family_role": "other",
+   "location": "Left at breakfast, then trailing behind the older son in the corridor, partly occluded.",
+   "role": "gold suit and topper; his money-counting role at F610+ identifies the older man, not Dad or Redhead",
+   "role_evidence": {
+    "path": "whole-source-roles.json",
+    "sha256": "0a07ebd625fe3e0d2ebd8d5598baf5db3a2d14bc79bd8046132e82226f4f82c0"
+   },
+   "source_actor_id": "SICK-source-grandfather",
+   "story_lead": false,
+   "whole_source_role_rationale": "gold suit and topper; his money-counting role at F610+ identifies the older man, not Dad or Redhead"
+  },
+  "mother": {
+   "family_role": "other",
+   "location": "staircase first; right at breakfast and in corridor",
+   "role": "long silver hair, swats germ on stairs wearing daytime clothes; this is the same mom who had pretended illness, not the baby or a son in Mom mode",
+   "role_evidence": {
+    "path": "whole-source-roles.json",
+    "sha256": "0a07ebd625fe3e0d2ebd8d5598baf5db3a2d14bc79bd8046132e82226f4f82c0"
+   },
+   "source_actor_id": "SICK-source-mother",
+   "story_lead": false,
+   "whole_source_role_rationale": "long silver hair, swats germ on stairs wearing daytime clothes; this is the same mom who had pretended illness, not the baby or a son in Mom mode"
+  },
+  "older": {
+   "family_role": "older_black_hair_son",
+   "location": "center breakfast then left in rush",
+   "role": "tall son tests red door, investigates and accepts banana; both he and the short sibling appear in same F759–817 and F949–1021 shots, siblings not conflated",
+   "role_evidence": {
+    "path": "whole-source-roles.json",
+    "sha256": "0a07ebd625fe3e0d2ebd8d5598baf5db3a2d14bc79bd8046132e82226f4f82c0"
+   },
+   "source_actor_id": "SICK-source-older",
+   "story_lead": true,
+   "whole_source_role_rationale": "tall son tests red door, investigates and accepts banana; both he and the short sibling appear in same F759–817 and F949–1021 shots, siblings not conflated"
+  }
+ },
+ "source_sha256": "83d3294c50055bc69b656470f3f189dd805376127e070464fdddad441f42b17e",
+ "story_sha256": "26d921fa94d05c662719a7bc60859f357d4442c96bc06cac641b928bb07064cd",
+ "style": "stylized_3d_roblox_cartoon",
+ "targets": {
+  "Grandpa": {
+   "canonical_actor_id": "SICK-GRANDPA",
+   "donor_id": "SICK-GRANDPA",
+   "donor_source_actor_id": "SICK-source-grandfather",
+   "family_role": "other",
+   "identity_overrides": {},
+   "outfit_intent": "Keep authenticated original source-corresponding wardrobe; no changes for this morning scene",
+   "story_assignment": "grandfather",
+   "wardrobe": "preserve"
+  },
+  "Mom": {
+   "canonical_actor_id": "SL.CH.MOM_REAL",
+   "donor_id": "SL.CH.MOM_REAL",
+   "donor_source_actor_id": "SICK-source-mother",
+   "family_role": "other",
+   "identity_overrides": {},
+   "outfit_intent": "Keep authenticated original source-corresponding wardrobe; no changes for this morning scene",
+   "story_assignment": "mother",
+   "wardrobe": "preserve"
+  },
+  "Redhead": {
+   "canonical_actor_id": "Redhead",
+   "donor_id": "Redhead",
+   "donor_source_actor_id": null,
+   "family_role": "redhead_older_main",
+   "identity_overrides": {},
+   "outfit_elements": {
+    "inner": "black_shirt",
+    "necklace": "star",
+    "outer": "red_black_streetwear_jacket",
+    "pants": "jeans"
+   },
+   "outfit_intent": "Keep authenticated current Family jacket, necklace and jeans",
+   "outfit_witness": {
+    "path": "redhead-outfit.json",
+    "sha256": "02beefc17e726a833649cc33b7f5ba33de7ee72d82eb7fa74537eb989093a080"
+   },
+   "story_assignment": "lead",
+   "wardrobe": "preserve"
+  }
+ },
+ "verified_dry_voice_candidates": {
+  "cue_sheet": {
+   "path": "vi-cues.json",
+   "sha256": "a8ba0c1b0fea7422c4c754cb8346af1ca0deebd58067ce4a227df0c4b7dd2cc5"
+  },
+  "episode_id": "SICK",
+  "matched_cues": {
+   "path": "matched-32-vi-candidates.json",
+   "sha256": "6ffb0be8dbcefe12b3276cccfb105e08b40e7e9a1f165714a767c672ad36d471"
+  },
+  "meaning": "32/32 timing evidence for hosted dry Vietnamese speech only; not mixed-audio approval. No audio binary in public policy.",
+  "output_sample_rate": 48000,
+  "picture_clock_unmodified": true,
+  "subtitle": {
+   "path": "vi.srt",
+   "sha256": "527ae419951cc770c26867a0329714080a4476594ff2efa0eca1bc085718f87e"
+  }
+ }
+}
