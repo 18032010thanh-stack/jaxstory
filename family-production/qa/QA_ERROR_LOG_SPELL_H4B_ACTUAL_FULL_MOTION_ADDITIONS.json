@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "Sanitized genuine full-scene GitHub source-motion/emotion defects; no private assets/source media.",
+  "issues": [
+    {
+      "id": "SPELL-H4B-V12-STROKE-TIMING",
+      "episode": "SPELL",
+      "scope": "H4b k564–600 whole actual 37-frame scene",
+      "issue": "Nguồn nét đỏ thứ nhất bắt đầu k571, xong575–576; nét thứ hai từ phải-trên xuống trái-dưới k582→586. Clip thật bắt đầu nét đầu khoảng568, hoàn thành577–579; nét thứ hai đảo chiều trái-dưới→phải-trên, kéo tới592–593 mới xong. X hoàn tất trễ khoảng7 output frames (~.23s trong cảnh1.23s).",
+      "fix_prevention": "Khóa thời điểm và chiều từng nét theo source PTS, đồng bộ chuyển động thật bàn tay/bút và nét vẽ; giữ tiếp xúc bút thật, nguồn 37 frame, camera/rig. Mở V1.1 cùng toàn hành động, V1.2 giữ art đã cải thiện. Kiểm actual clip đủ timeline, không chỉ hai ảnh đầu/cuối.",
+      "status": "Actual whole scene motion FAIL, producer confirmed both defects; formal ACK pending",
+      "github_runs": [
+        "53232176059",
+        "53235489694"
+      ]
+    },
+    {
+      "id": "SPELL-H4B-V12-ANGRY-PAYOFF",
+      "episode": "SPELL",
+      "scope": "H4b k593–600 whole actual scene",
+      "issue": "Nguồn Grandpa quay nghiêng với lông mày giận và nhe răng, thể hiện thái độ chê sai chính tả. Clip thật cuối cảnh vẫn cười hiền. Đúng nhân vật/đạo cụ nhưng sai thái độ kết thúc.",
+      "fix_prevention": "Dùng biểu cảm giận thật trong bộ native Grandpa đã khóa, phối hợp quay đầu và động tác bút đúng nguồn trong cùng sửa timeline. Kiểm toàn pose và phim thực, không thay nhân vật hoặc custom rig, không chỉ đổi màu.",
+      "status": "Actual whole scene motion/emotion FAIL, producer confirmed; formal ACK pending",
+      "github_runs": [
+        "53232176059",
+        "53235489694"
+      ]
+    }
+  ]
+}
