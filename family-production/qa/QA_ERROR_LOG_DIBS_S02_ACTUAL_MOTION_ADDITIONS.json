@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "Sanitized actual complete source-mapped GitHub scene motion failures. No raw user/source/media or private dependencies.",
+  "issues": [
+    {
+      "id": "DIBS-S02-V12-DAD-CANT-TALK-GESTURE",
+      "episode": "DIBS",
+      "scope": "S02 V1.2 actual source F228–274 (output k114–137, ticks 58368–70144 at 1/15360)",
+      "issue": "Source k114–125 Dad palms/forearms held inward in front, then both arms visibly move outward at k126–137, expressing inability to speak and setting up his sign solution. Actual current full scene Dad both hands hang down unchanged with only slight incidental sway, so source action beat is missing. Re-key both genuine shoulder/hand poses and source timing without deforming muscle rigs or changing global identity.",
+      "fix_prevention": "One whole scene corrective source performance pass: restore exact source acting/props/camera, real physical and complete new GitHub scene motion check, not two stills or image-only test.",
+      "status": "Actual whole scene FAIL, genuine producer ACK; new full corrective scene pending",
+      "github_runs": [
+        "53232619711",
+        "53238447064"
+      ]
+    },
+    {
+      "id": "DIBS-S02-V12-TROPHY-LIFT-TIMING",
+      "episode": "DIBS",
+      "scope": "S02 V1.2 actual source F342–366 (output k171–183, ticks 87552–93696 at 1/15360)",
+      "issue": "Source k171 trophy low, k173 rises, k174 near face, k175–176 already high above crown then held. Actual current k174–177 stays around waist/side, k178–181 transitions, reaches high only k182–183. This is a genuine roughly 6-frame/0.2s delay on a 25-frame short story shot, despite physical grip and final pose. Preserve true right hand trophy and left DIBS grip, retime actual rise and camera readability within one scene repair.",
+      "fix_prevention": "One whole scene corrective source performance pass: restore exact source acting/props/camera, real physical and complete new GitHub scene motion check, not two stills or image-only test.",
+      "status": "Actual whole scene FAIL, genuine producer ACK; new full corrective scene pending",
+      "github_runs": [
+        "53232619711",
+        "53238447064"
+      ]
+    },
+    {
+      "id": "DIBS-S02-V12-OLDER-COOKIE-REACTION",
+      "episode": "DIBS",
+      "scope": "S02 V1.2 actual source F392–426 (output k196–213, ticks 100352–109056 at 1/15360)",
+      "issue": "Source k196–200 older child looking toward cookie in close side view, k201–202 free hand rises beside head and by k203 holds to213. Actual k196–213 child stays too small and mostly back-of-head/readability lost, arms near horizontally spread/lower chest and no meaningful head-side raise at any source beat. Actual scene still shows plate/cookie; source reaction and camera focal shift absent. Restore close profile/gaze and source-timed rigid raised hand/hold, safely clear head/counter/parent grip.",
+      "fix_prevention": "One whole scene corrective source performance pass: restore exact source acting/props/camera, real physical and complete new GitHub scene motion check, not two stills or image-only test.",
+      "status": "Actual whole scene FAIL, genuine producer ACK; new full corrective scene pending",
+      "github_runs": [
+        "53232619711",
+        "53238447064"
+      ]
+    }
+  ]
+}
