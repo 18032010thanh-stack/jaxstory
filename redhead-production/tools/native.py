@@ -89,12 +89,32 @@ def evaluate(scene, probes, motions, count):
 
 
 def main():
-    need(os.environ.get('GITHUB_ACTIONS') == 'true', 'Use the authorized GitHub Actions runner')
     mode, plan_file, scene_id, native_root, profile, output = sys.argv[sys.argv.index('--')+1:]
+    need(mode in {'audit','check','render'}, 'Unknown operation')
+    need(mode=='audit' or os.environ.get('GITHUB_ACTIONS')=='true','Use the authorized GitHub Actions runner')
+    need(bpy.app.version[:3]==(5,1,2),'Pinned Blender 5.1.2 required')
     plan_file, output = Path(plan_file).resolve(), Path(output).resolve()
+    receipt = output/('local-qa.json' if mode=='audit' else 'native-qa.json')
+    if mode!='render' and receipt.is_file():
+        receipt.unlink()
     plan, spec, path = prepare(plan_file, scene_id, Path(native_root), profile)
     need(Path(bpy.data.filepath).resolve() == path, 'Opened scene and pinned input differ')
     scene = bpy.context.scene
+    if plan['id']=='der-lautlose-snack' and scene_id=='s01':
+        need(spec.get('direction') and spec.get('environment'), 'S01 needs direction and set evidence')
+        from direction import validate_audio
+        validate_audio(plan, Path(native_root)/'Audio' if mode=='audit' else None)
+        need(scene.get('home_sha256')==spec['environment']['sha256'], 'Wrong home')
+    if scene.get('render_hold') or plan.get('render_hold'):
+        if mode!='audit':
+            from snack_preview import allow
+            allow(plan,scene_id,profile)
+        need('direction' in spec, 'Direction is mandatory for held scene')
+    if plan['id']=='der-lautlose-snack' and scene_id=='s01' and profile=='preview':
+        scene.cycles.samples=6
+        scene.cycles.max_bounces=3
+        scene.cycles.use_denoising=True
+        scene.render.use_persistent_data=True
     count = spec['frames'][1] - spec['frames'][0]
     need((scene.frame_start,scene.frame_end,scene.frame_step)==(1,count,1), 'Native range must be local, 1-based and complete')
     need(scene.render.fps==30 and scene.render.fps_base==1., 'Incorrect scene frame clock')
@@ -105,13 +125,21 @@ def main():
     w,h = LIMITS[profile]
     scene.render.resolution_x,scene.render.resolution_y,scene.render.resolution_percentage = w,h,100
     output.mkdir(parents=True,exist_ok=True)
-    receipt = output/'native-qa.json'
     identity = {'episode':plan['id'],'scene':scene_id,'plan_sha256':sha(plan_file),
                 'native_sha256':sha(path),'profile':profile,'frames':count,'size':[w,h],
                 'commit':os.environ.get('GITHUB_SHA','')}
-    if mode == 'check':
+    if mode in {'check','audit'}:
         results = evaluate(scene,spec['probes'],spec.get('motions',[]),count)
-        receipt.write_text(json.dumps({'status':'NATIVE_PREFLIGHT_PASS','input':identity,'probes':results,
+        detail={}
+        if 'direction' in spec:
+            from performance import audit
+            detail=audit(scene,spec,bpy)
+        if plan['id']=='der-lautlose-snack' and scene_id=='s01':
+            from snack_preview import compare,check_scope
+            check_scope(plan,scene_id,profile)
+            compare(detail)
+        status='LOCAL_PREFLIGHT_PASS' if mode=='audit' else 'NATIVE_PREFLIGHT_PASS'
+        receipt.write_text(json.dumps({'status':status,'performance':detail,'input':identity,'probes':results,
                                        'visual_review':'pending'},indent=2)+'\n')
     else:
         need(mode == 'render' and receipt.is_file(), 'Render needs a prior preflight on the same runner')

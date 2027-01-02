@@ -1,0 +1,195 @@
+{
+  "sources": {
+    "TEACHER": {
+      "original": "2BwIpT8956I",
+      "pin": "teacher",
+      "commit": "a6e3fdf7bc4f4c6dc36debee99873c23a06e09aa",
+      "path": "production-v2/delivery/teacher39-de-ch/TEACHER-39-DE-CH.mp4",
+      "sha256": "fbafb110c987488314d091b0d02d8e2c9b63f3f14d119741ce56113731d9e578"
+    },
+    "SLIPPER": {
+      "original": "ij9GwTzVwPg",
+      "pin": "ep01_and_pick_dad",
+      "commit": "ecc1380ced6505fc70860971da70d585047450fa",
+      "path": "production-v2/delivery/duo-de-ch/slipper/SLIPPER-DE-CH.mp4",
+      "sha256": "e83e2ed8ddaccb1579a068c336a69abfaf83eb3e72f59a7f73a65790010cef16"
+    },
+    "PICK DAD": {
+      "original": "UKGqHGuidsk",
+      "pin": "ep01_and_pick_dad",
+      "commit": "ecc1380ced6505fc70860971da70d585047450fa",
+      "path": "production-v2/delivery/duo-de-ch/pick-dad/PICK-DAD-DE-CH.mp4",
+      "sha256": "229a4a3a99a5716baf5cabeb7838f65869686015832fa4269ab3ac37a1ee5132"
+    }
+  },
+  "lessons": {
+    "foreground": {
+      "source": "SLIPPER",
+      "seconds": [
+        0,
+        3
+      ],
+      "tags": [
+        "hook",
+        "goal"
+      ],
+      "original": "Dép xanh nằm gần máy, người đứng sau ở cầu thang.",
+      "delivery": "Giữ dép và cầu thang. Redhead mặc áo đen đỏ, dây sao.",
+      "principle": "Đặt vật đích gần máy, mặt ở phía trên. Đọc được cả hai ngay giây đầu.",
+      "view": "paired",
+      "focus": "prop",
+      "measurement": {
+        "samples": 15,
+        "peak_change_s": 1.6,
+        "mean_luma_change": 33.87
+      }
+    },
+    "costume": {
+      "source": "SLIPPER",
+      "seconds": [
+        2,
+        6
+      ],
+      "tags": [
+        "identity",
+        "change"
+      ],
+      "original": "Đưa dép lên rồi đổi đầu, vẫn mặc đồ đen.",
+      "delivery": "Kính và đầu thay đổi nhưng thân áo dây sao vẫn liên tục.",
+      "principle": "Khóa thân, tóc và texture xuyên suốt. Chỉ đổi kênh mặt khi diễn.",
+      "view": "paired",
+      "focus": "face",
+      "measurement": {
+        "samples": 20,
+        "peak_change_s": 5.8,
+        "mean_luma_change": 21.03
+      }
+    },
+    "travel": {
+      "source": "SLIPPER",
+      "seconds": [
+        34,
+        40
+      ],
+      "tags": [
+        "walk",
+        "support"
+      ],
+      "original": "Dấu chân bẩn trên sàn trước khi nhân vật văng qua tường.",
+      "delivery": "Cỡ hình đổi để thấy dấu chân và đường đi.",
+      "principle": "Mở khung khi sàn giải thích hành động, kiểm cả chân trụ lẫn chân vung.",
+      "view": "wide",
+      "focus": "feet",
+      "measurement": {
+        "samples": 30,
+        "peak_change_s": 37.4,
+        "mean_luma_change": 18.35
+      }
+    },
+    "cause": {
+      "source": "TEACHER",
+      "seconds": [
+        16,
+        21
+      ],
+      "tags": [
+        "contact",
+        "cause"
+      ],
+      "original": "Tờ bài bay, điểm F trên mặt đất, rồi phản ứng học sinh.",
+      "delivery": "Điểm đổi thành 6. Vật mang thông tin vẫn nằm trước phản ứng.",
+      "principle": "Ưu tiên cận đạo cụ ngay lúc trạng thái đổi rồi mới cho mặt phản ứng.",
+      "view": "detail",
+      "focus": "prop",
+      "measurement": {
+        "samples": 25,
+        "peak_change_s": 20.8,
+        "mean_luma_change": 20.64
+      }
+    },
+    "secret": {
+      "source": "TEACHER",
+      "seconds": [
+        4,
+        9
+      ],
+      "tags": [
+        "reveal",
+        "danger"
+      ],
+      "original": "Bảng ON AIR tối đi trong khi đèn bộ phát vẫn sáng.",
+      "delivery": "AUF SENDUNG tắt nhưng đèn đỏ trên bộ phát xanh vẫn sáng.",
+      "principle": "Để nguy cơ hiện lên cùng lúc nhân vật tin mình đã an toàn.",
+      "view": "detail",
+      "focus": "reveal",
+      "measurement": {
+        "samples": 25,
+        "peak_change_s": 8.6,
+        "mean_luma_change": 24.58
+      }
+    },
+    "anchor": {
+      "source": "PICK DAD",
+      "seconds": [
+        4,
+        10
+      ],
+      "tags": [
+        "gaze",
+        "anticipation"
+      ],
+      "original": "Ứng viên đứng trên dấu X, cắt về ghế có búa rồi về dấu X.",
+      "delivery": "Dấu X, bảng số và ghế đỏ giúp nhận ra hai phía.",
+      "principle": "Giữ một mốc nhìn khi đổi hướng mắt. Tránh đổi trục theo cái liếc.",
+      "view": "paired",
+      "focus": "face",
+      "measurement": {
+        "samples": 30,
+        "peak_change_s": 6.4,
+        "mean_luma_change": 31.81
+      }
+    },
+    "reaction": {
+      "source": "PICK DAD",
+      "seconds": [
+        20,
+        27
+      ],
+      "tags": [
+        "hold",
+        "reaction"
+      ],
+      "original": "Ứng viên số 4, giám khảo cầm búa, rồi quay lại ứng viên.",
+      "delivery": "Góc ghế đỏ trở lại ở khoảng 22 và 26 giây với nét mặt khác.",
+      "principle": "Giữ vị trí máy để khán giả đọc nét mặt mới sau hành động.",
+      "view": "detail",
+      "focus": "face",
+      "measurement": {
+        "samples": 35,
+        "peak_change_s": 26.2,
+        "mean_luma_change": 23.25
+      }
+    },
+    "hands": {
+      "source": "TEACHER",
+      "seconds": [
+        25,
+        29
+      ],
+      "tags": [
+        "handling",
+        "precision"
+      ],
+      "original": "Cận công tắc ON ở thắt lưng rồi mặt thầy.",
+      "delivery": "Bộ phát có chấm đỏ nổi trên áo xanh.",
+      "principle": "Cho thấy chỗ tay tác động và khoảng trống quanh vật nhỏ khi thao tác.",
+      "view": "detail",
+      "focus": "hands",
+      "measurement": {
+        "samples": 20,
+        "peak_change_s": 26.8,
+        "mean_luma_change": 23.48
+      }
+    }
+  }
+}

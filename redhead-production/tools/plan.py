@@ -54,6 +54,9 @@ def validate(plan):
         need(scene['actors'] and set(scene['actors']) <= set(plan['cast']), f'{sid}: unknown actor')
         length = scene['frames'][1] - scene['frames'][0]
         intervals(scene['beats'], length, sid)
+        if 'direction' in scene:
+            from direction import validate_direction
+            validate_direction(scene,length)
         for beat in scene['beats']:
             for field in ('cause', 'action', 'reaction', 'mute_read'):
                 need(beat[field].strip(), f'{sid}: missing beat {field}')
@@ -70,6 +73,9 @@ def validate(plan):
             need(cue['actor'] in scene['actors'] and cue['text'].strip() and 'ß' not in cue['text'],
                  f'{sid}: dialogue requires an actor and de-CH spelling')
             last = end
+    if 'sound' in plan or plan.get('render_hold') or any('direction' in s for s in plan['scenes']):
+        from direction import validate_audio
+        validate_audio(plan)
     return plan
 
 

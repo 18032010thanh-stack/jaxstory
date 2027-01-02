@@ -1,0 +1,101 @@
+name: Redhead Snack S01 approved preview
+on:
+  push:
+    branches: [work/redhead-episode-lautlose-snack]
+    paths: [redhead-production/episodes/der-lautlose-snack/preview-s01.ready]
+permissions:
+  contents: read
+concurrency:
+  group: redhead-snack-s01-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      EP: redhead-production/episodes/der-lautlose-snack
+      T: redhead-production/tools
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SCENE: s01
+      PROFILE: preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            redhead-production
+            handoff/face
+            astra/pa10
+            production-assets/source/teacher/scripts
+            production-assets/source/teacher/parts/cast
+      - uses: actions/checkout@v4
+        with:
+          ref: ecc1380ced6505fc70860971da70d585047450fa
+          path: slipper-pin
+          persist-credentials: false
+          sparse-checkout: production-assets/source/slipper/pose_snapshots
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate plans and install the pinned Blender runtime
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s redhead-production/tests -v
+          python3 -m pip install --only-binary=:all: Pillow==13.0.0 numpy==2.3.5
+          bash "$T/setup-blender.sh"
+          echo "PLAN=$RUNNER_TEMP/redhead-native-in/plan.json" >> "$GITHUB_ENV"
+      - name: Rebuild from pinned sources in runner temporary storage
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/redhead-native-in"
+          mkdir -p "$d/panel"
+          python3 production-assets/source/teacher/scripts/restore_transport.py --group cast --output "$d"
+          unzip -q handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip -d "$d/panel"
+          (cd "$d" && python3 "$GITHUB_WORKSPACE/astra/pa10/fabric.py")
+          run_blender() {
+            local file="$1"
+            shift
+            xvfb-run -a blender -b "$file" --disable-autoexec -t 3 --python-exit-code 71 -P "$@"
+          }
+          run_blender "$d/cast/Teacher_C6_EDITABLE.blend" "$EP/prepare_actor.py" -- build "$d"
+          run_blender "$d/Redhead.blend" "$EP/prepare_actor.py" -- check "$d"
+          run_blender "$d/Redhead.blend" "$EP/build_s01.py" -- "$d"
+          native=$(python3 "$T/plan.py" "$PLAN" --native-root "$d" --scene s01 --profile preview)
+          echo "RH_NATIVE=$native" >> "$GITHUB_ENV"
+      - name: Reopen and inspect evaluated Blender scene without rendering
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead"
+          xvfb-run -a blender -b "$RH_NATIVE" --disable-autoexec -t 3 --python-exit-code 72 \
+            -P redhead-production/tools/native.py -- check "$PLAN" "$SCENE" "$RUNNER_TEMP/redhead-native-in" "$PROFILE" "$out"
+          test "$(jq -r '.status' "$out/native-qa.json")" = NATIVE_PREFLIGHT_PASS
+      - name: Render only the checked scene and validate the actual encoded frames
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead"
+          xvfb-run -a blender -b "$RH_NATIVE" --disable-autoexec -t 3 --python-exit-code 73 \
+            -P redhead-production/tools/native.py -- render "$PLAN" "$SCENE" "$RUNNER_TEMP/redhead-native-in" "$PROFILE" "$out" \
+            > "$out/render.log" 2>&1 || { tail -50 "$out/render.log"; exit 1; }
+          n=$(jq -er '.input.frames' "$out/native-qa.json")
+          test "$(find "$out/frames" -name '*.png' | wc -l)" -eq "$n"
+          mkdir -p delivery
+          video="delivery/$SCENE-$PROFILE.mp4"
+          ffmpeg -nostdin -v error -framerate 30 -i "$out/frames/%04d.png" -an -c:v libx264 -preset fast \
+            -crf 18 -pix_fmt yuv420p -movflags +faststart "$video"
+          w=$(jq -er '.input.size[0]' "$out/native-qa.json")
+          h=$(jq -er '.input.size[1]' "$out/native-qa.json")
+          ffprobe -v error -show_streams -of json "$video" | jq -e --argjson w "$w" --argjson h "$h" --arg n "$n" \
+            '.streams[0] | .width==$w and .height==$h and .avg_frame_rate=="30/1" and .nb_frames==$n'
+          ffmpeg -nostdin -v error -xerror -i "$video" -f null -
+          cp "$out/native-qa.json" delivery/
+          jq -n --arg sha "$(sha256sum "$video" | cut -d' ' -f1)" --arg commit "$GITHUB_SHA" \
+            '{picture_sha256:$sha,commit:$commit,review:"pending"}' > delivery/render-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redhead-s01-preview
+          path: delivery
+          if-no-files-found: error
+          retention-days: 30
