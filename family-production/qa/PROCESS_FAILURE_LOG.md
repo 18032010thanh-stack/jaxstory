@@ -26,3 +26,6 @@ Ngày lập: 01/01/2027. Phạm vi: bốn tập DIBS, Mom Got Sick, Dad Hate Com
 - Tạo đúng native 720×1280 30fps, khóa chứng cứ V1.1 và thực hiện sản xuất V1.2 nguyên cảnh GitHub.
 - Cảnh hoàn chỉnh: verify thực tế số frame, nguồn GitHub/receipt, màu sáng cartoon, diễn xuất, continuity, đồng bộ âm thanh; chỉ sau đó ghi PASS.
 - Lỗi phát sinh ghi mã, nguyên nhân, cách sửa, cách ngăn lặp lại, trạng thái và run/commit xác thực. Không xóa lỗi cũ hoặc đổi nhãn PASS chỉ vì render chạy thành công.
+
+## Bổ sung 02/01
+- PIPE-016: [SICK run 53225462769](https://github.com/18032010thanh-stack/jaxstory/actions/runs/53225462769) thiếu module orchestration `public_v11_runner` nên không đi tới source scene/không có ảnh; cả fallback cũ cũng không chạy. Đã thêm đúng helper hiện có và kiểm import trước dựng, fallback metadata không phụ thuộc helper. Run sau thực sự qua prep nhưng bị từ chối ở QA nội dung khác; không gộp hai lỗi.
