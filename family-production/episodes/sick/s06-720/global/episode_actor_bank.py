@@ -12,7 +12,7 @@ def image(im):
  if code not in images:im.name=name;images[code]=im
  return images[code]
 def get(n):return image(b.data.images.load(str(D/n),check_existing=True))
-states={k:get('Misc-'+str(k)+'.png')for k in (1,102,115)};pjs={k:get('mom-rainbow-'+k+'.png')for k in ('torso','leg','arm')}
+states={k:get('Misc-'+str(k)+'.png')for k in (1,98,102,115)};pjs={k:get('mom-rainbow-'+k+'.png')for k in ('torso','leg','arm')}
 def switch(t,key,x,y):
  a=t.nodes.new('ShaderNodeAttribute');a.name=key+' property';a.attribute_type='OBJECT';a.attribute_name=key;z=t.nodes.new('ShaderNodeMixRGB');z.name=key+' blend';t.links.new(a.outputs['Fac'],z.inputs[0]);t.links.new(x,z.inputs[1]);t.links.new(y,z.inputs[2]);return z.outputs[0]
 def texture(t,base,im,n):
@@ -22,7 +22,7 @@ def texture(t,base,im,n):
 def set_face(w,o):
  if not (w in ('Mom','Brother','Grandpa','Redhead')):return
  t=o.active_material.node_tree;base=next(n for n in t.nodes if n.type=='TEX_IMAGE' and n.image);old={k:[l.to_socket for l in base.outputs[k].links]for k in ['Color','Alpha']};cc,aa=base.outputs['Color'],base.outputs['Alpha']
- for k in ({'Redhead':[1,102,115],'Brother':[115],'Mom':[1,102],'Grandpa':[102]}[w]):
+ for k in ({'Redhead':[1,102,115],'Brother':[115],'Mom':[1,98,102],'Grandpa':[102]}[w]):
   z=texture(t,base,states[k],'Authentic expression '+str(k));co,al=z.outputs['Color'],z.outputs['Alpha']
   if w=='Mom' or k==115:
    m=t.nodes.new('ShaderNodeMixRGB');m.name='Original skin '+str(k);m.inputs[1].default_value=tuple(base.image.pixels[:4]);t.links.new(al,m.inputs[0]);t.links.new(co,m.inputs[2]);co=m.outputs[0]

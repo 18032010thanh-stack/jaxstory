@@ -34,10 +34,12 @@ for w,parts in rows.items():
    if n:ob.material_slots[i].link='OBJECT';ob.material_slots[i].material=mats[n]
   if w=='Mom' and row['source'] in [w+' | '+n for n in ['Torso','Right Arm','Left Arm','Right Leg','Left Leg']]:animate(ob,'sick_pajamas',[(1,0),(33,1)] if sid=='S01' else [(1,int(sid in ['S02','S03','S04']))])
   if row['source']==w+' | Head':
-   for e in {'Mom':[1,102],'Redhead':[1,102,115],'Brother':[115],'Grandpa':[102]}.get(w,[]):
+   for e in {'Mom':[1,98,102],'Redhead':[1,102,115],'Brother':[115],'Grandpa':[102]}.get(w,[]):
     pts=[(1,0)]
     if sid=='S05' and e==102:pts=[(1,0),(84,1)]
     elif sid=='S05' and w=='Redhead' and e==1:pts=[(1,0),(71,1),(84,0)]
+    elif sid=='S06' and w=='Redhead' and e==1:pts=[(1,0),(107,1),(133,0)]
+    elif sid=='S06' and w=='Mom' and e==98:pts=[(1,0),(107,1),(161,0)]
     elif sid=='S02' and e==115:pts=[(1,0),(197,1)]
     elif sid=='S04' and w=='Mom' and e==1:pts=[(1,1),(93,0),(115,1)]
     animate(ob,'sick_face_'+str(e),pts)
