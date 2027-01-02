@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "scope": "Bổ sung lỗi phát sinh và kết quả kỹ thuật mới; không công bố dữ liệu nguồn, keys, asset hay ảnh. Không đánh đồng native/ảnh V1.1 với FINAL.",
+  "issues": [
+    {
+      "id": "DIBS-S01-720-ABSOLUTE-DEPS",
+      "episode": "DIBS",
+      "scope": "S01 720 cold dependency closure",
+      "issue": "Native 720p đầu tiên dùng tên file hình ảnh đóng gói tuyệt đối, chạy đúng địa phương nhưng có thể thất bại trong runner khác.",
+      "fix_prevention": "Chuyển cả 42 tới đường dẫn tương đối thực, verify thư mục sibling và runner cold; không dùng đường dẫn máy tác giả. Verified actual current provider 42/42 references nội bộ.",
+      "status": "Đã sửa và verified actual V1.1 provider; không phải final",
+      "github_runs": [
+        "53225056452"
+      ]
+    },
+    {
+      "id": "DIBS-GAIT-ROTATION-MODE",
+      "episode": "DIBS",
+      "scope": "S03/S04/S06 gait preparation",
+      "issue": "Sửa pose chân bằng quaternion làm đổi rotation_mode của native joint gốc Euler, khiến protected rig signature đổi dù world pose tương tự.",
+      "fix_prevention": "Bake cùng pose thật trở về đúng rotation mode của từng joint gốc; verify all-frame world matrices và protected donor identity trước dispatch. Producer đã reopen S03/S04 đúng; các scene khác retest riêng.",
+      "status": "Đã sửa cục bộ S03/S04, chờ actual stock scene gates",
+      "github_runs": []
+    },
+    {
+      "id": "SPELL-H4B-MARKER-HOUSING-BOARD",
+      "episode": "SPELL",
+      "scope": "H4b source k573–575,587–590,594; actual 37 poses",
+      "issue": "Thân bút thật xuyên bảng 8 pose, họng marker 9; tay giữ thực không chứng minh bút viết đúng.",
+      "fix_prevention": "Giải two-link từ phía trước bảng, giữ source tip/ink/camera clock; dịch gốc nhân vật tĩnh .10u có chân trụ, thay điểm cầm trên thân bút. Fresh actual GH all37 barrel/throat crossings zero, grip66–92 true triangle, source tip residual <6e−6u.",
+      "status": "Đóng phạm vi native kỹ thuật trên run actual; lỗi hình camera riêng vẫn mở",
+      "github_runs": [
+        "53225832786"
+      ]
+    },
+    {
+      "id": "SPELL-H4B-VIS-FRAMING-MARKER",
+      "episode": "SPELL",
+      "scope": "H4b actual 720 k570/k597 / F1140/F1194",
+      "issue": "Cận cảnh nhân vật quá lớn và bị crop, tay foreground che nhiều phần bảng và che bút, nguồn thấy rõ toàn bảng + bút. Sau khi sửa vật lý, ảnh thật vẫn không đạt cách đọc hành động.",
+      "fix_prevention": "Một lần sửa bố cục camera theo nguồn, đủ nhân vật và toàn bảng, bút thật hiện trong tay; giữ tip/ink/custody/global contract đã xác minh. Fresh integrated stage witnesses, sau đó nguyên cảnh. Ánh sáng cháy trắng/vàng xử lý V1.2 riêng.",
+      "status": "FAIL V1.1 actual, chờ producer sửa; chưa lock/render nguyên cảnh",
+      "github_runs": [
+        "53225832786"
+      ]
+    },
+    {
+      "id": "SICK-S06-NEIGHBOR-WALL",
+      "episode": "SICK",
+      "scope": "S06 k1079–1200 actual older provider native",
+      "issue": "Tay nhân vật hàng xóm xuyên tường khung mở: actual 50–51 triangles, một số vertex vào khối sâu .16944u; không chỉ projected overlap.",
+      "fix_prevention": "Dựng vị trí và porch theo nguồn, quét actor/return/sash all126. Native mới R08 local zero các cặp này, phải lấy chứng cứ official trên current basis.",
+      "status": "FAIL old actual provider; corrected local targeted repair, chưa scene pass",
+      "github_runs": [
+        "53225663575"
+      ]
+    },
+    {
+      "id": "SICK-S06-SIGN-WRONG-CUSTODY",
+      "episode": "SICK",
+      "scope": "S06 k1117–1200 actual 84 required hold poses",
+      "issue": "0/84 palm/wood-stick correct contact; upper arm xuyên pole all84, torso và hair xuyên sign/frame (sâu .0638/.067u quanh source anchor).",
+      "fix_prevention": "Giữ sign bằng đúng palm thật, không xuyên torso/hair/arm; R08 local 534–567 triangle true intended palm, 6 cặp sai zero all84; fresh exact provider evidence.",
+      "status": "FAIL old actual provider; sửa native mới local, chưa scene pass",
+      "github_runs": [
+        "53225663575"
+      ]
+    },
+    {
+      "id": "SICK-S06-NEIGHBOR-ORDER",
+      "episode": "SICK",
+      "scope": "S06 source first reveal F2150/k1075, group F2172/k1086",
+      "issue": "Tại k1075 old actor vẫn ngoài khung; k1086 thứ tự role trái-phải đảo nguồn dù số lượng đủ.",
+      "fix_prevention": "Khóa first reveal và đúng từng role theo source, dựng porch/support theo native, kiểm all-frame visible and actual surface rays. R08 local đúng order và có actual direct face/hair rays ở thời điểm nguồn; actual full scene vẫn bắt buộc.",
+      "status": "FAIL old actual provider; corrected local source staging",
+      "github_runs": [
+        "53225663575"
+      ]
+    }
+  ]
+}
