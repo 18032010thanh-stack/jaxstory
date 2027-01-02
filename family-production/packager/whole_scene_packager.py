@@ -113,4 +113,7 @@ if __name__=='__main__':
  os.umask(0o077);mode=sys.argv[1];a,w,p,u=map(lambda z:Path(z).resolve(),sys.argv[2:6]);T=Path(os.environ['RUNNER_TEMP']).resolve();need(w!=T and w.is_relative_to(T),'disposable runner storage only')
  if mode=='challenge':key(a,w,p)
  elif mode=='picture':package(a,w,p,u)
+ elif mode=='failure':
+  # Exact stock adapter log only. Never include arbitrary keys, secrets, worker, inputs or raw frame files.
+  g,c=pin(a);log=w/'packaging/package.log';need(log.is_file() and not log.is_symlink() and log.stat().st_size<=2000000,'no eligible packager diagnostic');out=w/'output';out.mkdir(exist_ok=True,mode=0o700);r.encrypt_checkpoint(w,out/'packager-diagnostic-private.enc',p,'packager-diagnostic-private',lambda q:q.as_posix()=='packaging/package.log')
  else:raise ValueError('invalid phase')
