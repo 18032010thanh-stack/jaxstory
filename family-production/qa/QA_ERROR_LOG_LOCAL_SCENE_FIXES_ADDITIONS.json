@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "Sanitized factual local source-native defects detected before official rendering, separately from published actual pictures/clip. Current exact local repair receipts are not full visual approval.",
+  "issues": [
+    {
+      "id": "SICK-S06-FLOOR-EDGE",
+      "episode": "SICK",
+      "scope": "S06 local k1147–1200",
+      "issue": "Mặt sàn ở y=-8 kết thúc trước chân đứng của mẹ/Redhead, sole tới y=-8.269; tia thật trước đó hụt ngoài nền. Dấu hiệu support thiếu dù các vật trên tay đã đúng.",
+      "fix_prevention": "Mở rộng đúng sàn và 6 dải ván .75u về phía camera, không đổi nhân vật/gait. Independent full 166 local sau sửa: 14.688/14.688 sole samples bắt mặt hỗ trợ, 21 tường × visible cast không có overlap. Luôn kiểm giới hạn thực mặt hỗ trợ và toàn phần chân.",
+      "status": "Local exact repair confirmed; official next GH preflight and required images pending"
+    },
+    {
+      "id": "SICK-S06-QUILT-OBSERVER-CLEARANCE",
+      "episode": "SICK",
+      "scope": "S06 local k1041–1200 source bedding/window staging",
+      "issue": "Sau sửa cold-pack và bốn người xem, phát hiện cổ tay thật xuyên nếp chăn (7 va chạm) và tay NightFather xuyên tóc/thân Polka trong 55/31 pose. Không chỉ lỗi nhìn chồng lên màn hình.",
+      "fix_prevention": "Dịch đúng nếp gấp chăn thứ hai .20u và người quan sát cùng mặt porch .257678u theo chiều sâu; giữ nguồn thứ tự, tay và custody. Chạy toàn bộ BVH visible liên bộ phận/nhân vật, không chỉ vật cầm.",
+      "status": "Producer actual local repair verified and independent source optics/support correct; official current native pending"
+    },
+    {
+      "id": "DIBS-S04-CROSSED-LEGS",
+      "episode": "DIBS",
+      "scope": "S04 local k318–492; source walking k318–361",
+      "issue": "Tác vụ gait trước sửa có chân trái/phải giao thể tích trong bước đi ngang. Kiểm chân với sàn không đủ phát hiện hai khối chân tự xuyên.",
+      "fix_prevention": "Chỉnh quỹ đạo hai bước chân tách nhau, giữ rotation mode/cấu trúc cứng. Independent actual 85 active pose, 170 finite-support foot checks, 0 giao tam giác giữa chân, scale delta≤1.19e−7. Dùng triangle footprints cắt tại mép thảm thay vì chỉ soi vertex.",
+      "status": "Current exact local repair verified, official current visual/whole motion pending"
+    },
+    {
+      "id": "DIBS-S06-CROSSED-LEGS",
+      "episode": "DIBS",
+      "scope": "S06 local k818–841",
+      "issue": "Gait ban đầu có bước chân tự xuyên khi body đi chéo; nhìn điểm thấp nhất của mặt phẳng vô hạn không chứng minh support trên thảm thật.",
+      "fix_prevention": "Giữ khớp cứng và quỹ đạo tách chân, clip tam giác sole theo mặt sàn/thảm thật. Independent all24 0 giao chân; mỗi pose có một tiếp xúc xấp xỉ .003, scale delta≤1.79e−7.",
+      "status": "Current exact local repair verified; official current source images/whole scene pending"
+    },
+    {
+      "id": "DIBS-S06-SANDAL-RELEASE",
+      "episode": "DIBS",
+      "scope": "S06 local k903–936",
+      "issue": "Bản trước đạo cụ sandal lọt sâu trong tay mẹ, hiệu ứng xoay bị tay che và quỹ đạo xuyên trần khi đã ra mép. Hành động ném/đón bé không đọc rõ.",
+      "fix_prevention": "Giữ một đạo cụ thật, tách tay đúng k911, xoay/ngang qua k918 rồi ra khung, phải tới tay trái bé k934, reveal k936. Current actual independent geometry xác nhận k908/910 cầm; k911–933 không cầm; k934 bắt thật; toàn phần không giao trần. QA toàn chuỗi thay vì một ảnh.",
+      "status": "Current exact local native repair verified, actual whole clip pending"
+    },
+    {
+      "id": "SPELL-H2-BOWL-TIMING",
+      "episode": "SPELL",
+      "scope": "H2 local k276–280 / source F552–560",
+      "issue": "Bát có chữ DOG trong candidate di chuyển ngang quá muộn so với nguồn; lệch nhịp câu chuyện dù khung cuối vẫn đọc được.",
+      "fix_prevention": "Chỉnh khóa dịch vật thật theo source k276–280, giữ nhân vật và hình học. Independent true first-hit bát vào giữa x=.495 đúng k280, có glyph DOG và đúng vai. Kiểm toàn đoạn đẩy/trượt và source cut, không chỉ ảnh cuối.",
+      "status": "Current exact local corrective geometry/source optics verified; actual provider/whole scene pending"
+    }
+  ]
+}
