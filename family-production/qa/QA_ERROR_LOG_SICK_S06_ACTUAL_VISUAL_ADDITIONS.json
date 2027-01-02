@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "Sanitized new actual GitHub source visual QA failures, no raw source, private paths or data.",
+  "issues": [
+    {
+      "id": "SICK-S06-VIS-CROWD-COLD-PACK",
+      "episode": "SICK",
+      "scope": "S06 k1086, actual 720 witness",
+      "issue": "Túi chườm lạnh trên đầu Dad không đọc được, tay/nhân vật quá lớn che mặt các người hàng xóm, hai đầu giày đen thực sự thò ra dưới chăn, khác nguồn. Đúng grip và đúng registry trước render chưa đảm bảo hình nhìn đúng.",
+      "fix_prevention": "Sửa một lô toàn cảnh: đặt đúng túi chườm, giảm che mặt quan sát, chăn phải bao chân đúng nguồn và pose thật, giữ đúng tay nắm chuông. Kiểm các bề mặt nhìn thấy, prop cụ thể và actual scene; không chỉ true intersections.",
+      "status": "Actual visual FAIL, producer ACK, chưa khóa V1.1",
+      "github_runs": [
+        "53230149356"
+      ]
+    },
+    {
+      "id": "SICK-S06-VIS-FINAL-REACTION",
+      "episode": "SICK",
+      "scope": "S06 k1184, actual 720 witness",
+      "issue": "Dép hồng mẹ cầm không đọc được (mặt đế kem thay vì phần trên), mặt bị chìm trong tóc tối; tay Jax không chạm/gần cằm như phản ứng nguồn. Bảng và chuông đúng nhưng động tác kết truyện mất.",
+      "fix_prevention": "Sửa đúng mặt dép/đầu/hướng mặt và cử chỉ tay-cằm trong toàn đoạn cuối, giữ cầm bảng/chuông của Dad và đúng nhân vật. Đối chiếu hình thật với nguồn, kiểm hoạt hình cả cảnh và ánh sáng sáng rõ.",
+      "status": "Actual visual FAIL, producer ACK, chưa khóa V1.1",
+      "github_runs": [
+        "53230149356"
+      ]
+    }
+  ]
+}
