@@ -68,3 +68,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [Hai lỗi mới phát hiện khi chuyển sang 720p](POST_RECOVERY_QA.md).
 
 [QA cảnh 720p, lỗi và tiến độ sửa ngày 02/01](QA_ERROR_LOG_POST_SCENE_GATE_ADDITIONS.md).
+
+[Hai lỗi ảnh SICK S06 thực tế, cần sửa toàn cảnh](QA_ERROR_LOG_SICK_S06_ACTUAL_VISUAL_ADDITIONS.json).
