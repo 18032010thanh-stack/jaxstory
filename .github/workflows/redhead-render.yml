@@ -1,0 +1,89 @@
+name: Redhead · single scene preflight and render
+on:
+  workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+      scene:
+        required: true
+        type: string
+      profile:
+        type: string
+        default: preview
+      input_run:
+        required: true
+        type: string
+      input_artifact:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PLAN: ${{ inputs.plan }}
+      SCENE: ${{ inputs.scene }}
+      PROFILE: ${{ inputs.profile }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: redhead-production
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.input_artifact }}
+          run-id: ${{ inputs.input_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/redhead-native-in
+      - name: Check plan and native input identity
+        run: |
+          set -euo pipefail
+          [[ "$PLAN" =~ ^redhead-production/episodes/[a-z0-9-]+/plan\.json$ ]]
+          [[ "$SCENE" =~ ^[a-z0-9-]+$ ]]
+          root="$RUNNER_TEMP/redhead-native-in"
+          native=$(python3 redhead-production/tools/plan.py "$PLAN" --native-root "$root" --scene "$SCENE" --profile "$PROFILE")
+          echo "RH_NATIVE=$native" >> "$GITHUB_ENV"
+      - name: Install verified Blender 5.1.2 runtime
+        run: bash redhead-production/tools/setup-blender.sh
+      - name: Reopen and inspect evaluated Blender scene without rendering
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead"
+          xvfb-run -a blender -b "$RH_NATIVE" --disable-autoexec -t 3 --python-exit-code 72 \
+            -P redhead-production/tools/native.py -- check "$PLAN" "$SCENE" "$RUNNER_TEMP/redhead-native-in" "$PROFILE" "$out"
+          test "$(jq -r '.status' "$out/native-qa.json")" = NATIVE_PREFLIGHT_PASS
+      - name: Render only the checked scene and validate the actual encoded frames
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/redhead"
+          xvfb-run -a blender -b "$RH_NATIVE" --disable-autoexec -t 3 --python-exit-code 73 \
+            -P redhead-production/tools/native.py -- render "$PLAN" "$SCENE" "$RUNNER_TEMP/redhead-native-in" "$PROFILE" "$out" \
+            > "$out/render.log" 2>&1 || { tail -50 "$out/render.log"; exit 1; }
+          n=$(jq -er '.input.frames' "$out/native-qa.json")
+          test "$(find "$out/frames" -name '*.png' | wc -l)" -eq "$n"
+          mkdir -p delivery
+          video="delivery/$SCENE-$PROFILE.mp4"
+          ffmpeg -nostdin -v error -framerate 30 -i "$out/frames/%04d.png" -an -c:v libx264 -preset fast \
+            -crf 18 -pix_fmt yuv420p -movflags +faststart "$video"
+          w=$(jq -er '.input.size[0]' "$out/native-qa.json")
+          h=$(jq -er '.input.size[1]' "$out/native-qa.json")
+          ffprobe -v error -show_streams -of json "$video" | jq -e --argjson w "$w" --argjson h "$h" --arg n "$n" \
+            '.streams[0] | .width==$w and .height==$h and .avg_frame_rate=="30/1" and .nb_frames==$n'
+          ffmpeg -nostdin -v error -xerror -i "$video" -f null -
+          cp "$out/native-qa.json" delivery/
+          jq -n --arg sha "$(sha256sum "$video" | cut -d' ' -f1)" --arg commit "$GITHUB_SHA" \
+            '{picture_sha256:$sha,commit:$commit,review:"pending"}' > delivery/render-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redhead-${{ inputs.scene }}-${{ inputs.profile }}
+          path: delivery
+          if-no-files-found: error
+          retention-days: 30

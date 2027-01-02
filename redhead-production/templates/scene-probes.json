@@ -1,0 +1,10 @@
+{
+  "native": {"file": "S01.blend", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+  "probes": [
+    {"kind":"visible","object":"RedheadFace","frames":[0,68],"point":[0,0,0],"margin":0.08},
+    {"kind":"plant","actor":"redhead","foot":"left","object":"JaxLeftSole","support":"KitchenFloor","frames":[70,77],"point":[0,0,0],"tolerance":0.035},
+    {"kind":"plant","actor":"redhead","foot":"right","object":"JaxRightSole","support":"KitchenFloor","frames":[79,86],"point":[0,0,0],"tolerance":0.035},
+    {"kind":"contact","object":"PackGrip","target":"JaxPalm","frames":[198,205],"point":[0,0,0],"target_point":[0,0,0],"tolerance":0.05}
+  ],
+  "preview_approval": {"status":"PENDING","reviewer":"","evidence":"","native_sha256":"","preview_sha256":""}
+}

@@ -1,0 +1,744 @@
+[
+  {
+    "file": "001-climb.blend",
+    "name": "Leo",
+    "use": "Leo thang hoặc bám lên bề mặt.",
+    "duration": "1.05",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "002-crouch.blend",
+    "name": "Khom người",
+    "use": "Hạ thấp người để núp hoặc chui qua vật cản.",
+    "duration": "2.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "003-crouch-walk.blend",
+    "name": "Đi khom",
+    "use": "Tiến trong tư thế thấp.",
+    "duration": "1.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "004-default-dance.blend",
+    "name": "Điệu nhảy mặc định",
+    "use": "Dùng cho tiết mục ngắn hoặc nhóm nhảy đồng bộ.",
+    "duration": "6.70",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "005-fall.blend",
+    "name": "Rơi",
+    "use": "Diễn pha hạ xuống, ghép với tư thế tiếp đất.",
+    "duration": "1.11",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "006-freestylin.blend",
+    "name": "Nhảy tự do",
+    "use": "Nhảy trong tiệc hoặc thi nhảy.",
+    "duration": "6.17",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "007-godlike.blend",
+    "name": "Tạo dáng siêu nhiên",
+    "use": "Màn xuất hiện có hiệu ứng ánh sáng.",
+    "duration": "7.13",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "008-head-bop.blend",
+    "name": "Gật đầu theo nhịp",
+    "use": "Nhún đầu khi nghe nhạc.",
+    "duration": "1.83",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "009-hype.blend",
+    "name": "Điệu Hype",
+    "use": "Biểu diễn hoặc ăn mừng.",
+    "duration": "3.57",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "010-idle.blend",
+    "name": "Đứng chờ",
+    "use": "Tư thế nền khi nhân vật đứng yên.",
+    "duration": "7.78",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "011-idle-2.blend",
+    "name": "Đứng chờ 2",
+    "use": "Đổi dáng đứng cho nhân vật phụ.",
+    "duration": "6.27",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "012-idle-3.blend",
+    "name": "Đứng chờ 3",
+    "use": "Thêm một tư thế đứng nền.",
+    "duration": "10.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "013-idle-4.blend",
+    "name": "Đứng chờ 4",
+    "use": "Phân biệt dáng đứng khi nhiều người chung khung.",
+    "duration": "5.93",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "014-idle-5.blend",
+    "name": "Đứng chờ 5",
+    "use": "Biến thể đứng yên cho dàn nhân vật.",
+    "duration": "8.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "015-imaginaaation.blend",
+    "name": "Tưởng tượng",
+    "use": "Chuyển vào cảnh tưởng tượng hoặc màn biểu diễn.",
+    "duration": "3.83",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "016-jump.blend",
+    "name": "Bật nhảy",
+    "use": "Tư thế bật. Ghép quỹ đạo nếu cần cả rig rời sàn.",
+    "duration": "0.52",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "017-jump-2.blend",
+    "name": "Bật nhảy 2",
+    "use": "Biến thể tư thế bật nhảy.",
+    "duration": "0.60",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "018-land.blend",
+    "name": "Tiếp đất",
+    "use": "Nối ngay sau clip nhảy hoặc rơi.",
+    "duration": "0.67",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "019-let-s-drive.blend",
+    "name": "Giả lái xe",
+    "use": "Căn ghế, vô lăng và tay theo clip.",
+    "duration": "11.98",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "020-levitate.blend",
+    "name": "Lơ lửng",
+    "use": "Cảnh mơ, bay tại chỗ hoặc mất trọng lực.",
+    "duration": "5.88",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "021-orange-justice.blend",
+    "name": "Điệu Orange Justice",
+    "use": "Màn nhảy sôi động trong khung rộng.",
+    "duration": "6.17",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "022-pumpernickel.blend",
+    "name": "Điệu Pumpernickel",
+    "use": "Tiết mục nhảy ngắn hoặc nhảy nhóm.",
+    "duration": "3.37",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "023-robot.blend",
+    "name": "Nhảy rô-bốt",
+    "use": "Biểu diễn với dáng cứng và nhịp giật.",
+    "duration": "9.83",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "024-robot-2.blend",
+    "name": "Nhảy rô-bốt 2",
+    "use": "Biến thể cho tiết mục rô-bốt.",
+    "duration": "15.97",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "025-run.blend",
+    "name": "Chạy",
+    "use": "Di chuyển nhanh qua khung hình.",
+    "duration": "0.65",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "026-run-2.blend",
+    "name": "Chạy 2",
+    "use": "Biến thể chạy cho nhân vật khác.",
+    "duration": "0.65",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "027-sick-flip.blend",
+    "name": "Lộn người",
+    "use": "Pha nhào lộn khi biểu diễn hoặc chơi thể thao.",
+    "duration": "3.47",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "028-stretch.blend",
+    "name": "Vươn vai",
+    "use": "Động tác duỗi tay khi nghỉ hoặc khởi động.",
+    "duration": "5.20",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "029-swim-idle.blend",
+    "name": "Chờ dưới nước",
+    "use": "Giữ tư thế khi ở dưới nước.",
+    "duration": "3.29",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "030-walk.blend",
+    "name": "Đi bộ",
+    "use": "Đi bình thường trong cảnh.",
+    "duration": "1.01",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "031-walk-2.blend",
+    "name": "Đi bộ 2",
+    "use": "Biến thể đi bộ cho nhân vật khác.",
+    "duration": "0.98",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "032-worm.blend",
+    "name": "Điệu Con sâu",
+    "use": "Nhảy sát sàn.",
+    "duration": "0.57",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/72902007749303)"
+  },
+  {
+    "file": "033-backwardsjump2ndpart.blend",
+    "name": "Nhảy lùi, pha 2",
+    "use": "Pha giữa cú nhảy lùi.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "034-backwardsjump3rdpart.blend",
+    "name": "Nhảy lùi, pha 3",
+    "use": "Nối đoạn giữa sang pha kết.",
+    "duration": "0.50",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "035-backwardsjumpend.blend",
+    "name": "Nhảy lùi, kết thúc",
+    "use": "Kết động tác rồi chuyển sang dáng tiếp đất.",
+    "duration": "0.50",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "036-backwardsjumpstart.blend",
+    "name": "Nhảy lùi, lấy đà",
+    "use": "Pha bắt đầu bật ra sau.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "037-crouchidle.blend",
+    "name": "Khom tại chỗ",
+    "use": "Giữ thấp người khi đứng yên.",
+    "duration": "1.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "038-crouchwalk.blend",
+    "name": "Đi khom kiểu platformer",
+    "use": "Tiến dưới vật cản hoặc khi núp.",
+    "duration": "1.33",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "039-dive1.blend",
+    "name": "Lao người 1",
+    "use": "Pha lao về trước để vượt vật cản.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "040-dive2.blend",
+    "name": "Lao người 2",
+    "use": "Biến thể lao người cho cảnh vượt vật cản.",
+    "duration": "0.33",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "041-fall.blend",
+    "name": "Rơi",
+    "use": "Diễn pha hạ xuống, ghép với tư thế tiếp đất.",
+    "duration": "0.33",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "042-goincrouch.blend",
+    "name": "Vào thế khom",
+    "use": "Chuyển từ đứng sang khom.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "043-jump.blend",
+    "name": "Bật nhảy",
+    "use": "Tư thế bật. Ghép quỹ đạo nếu cần cả rig rời sàn.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "044-jumpidle.blend",
+    "name": "Tư thế trên không",
+    "use": "Giữ tư thế giữa các pha nhảy.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "045-longjump.blend",
+    "name": "Nhảy xa",
+    "use": "Vượt khoảng trống. Ghép đường bay tiến về trước.",
+    "duration": "0.67",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "046-stopgoincrouch.blend",
+    "name": "Dừng rồi khom",
+    "use": "Nối từ di chuyển sang tư thế thấp.",
+    "duration": "0.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18306424309)"
+  },
+  {
+    "file": "047-falling-animation.blend",
+    "name": "Rơi, bản Free R6",
+    "use": "Biến thể rơi trước khi tiếp đất.",
+    "duration": "1.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18218383532)"
+  },
+  {
+    "file": "048-idle-animation.blend",
+    "name": "Đứng chờ, bản Free R6",
+    "use": "Biến thể đứng nền khi chờ.",
+    "duration": "2.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18218383532)"
+  },
+  {
+    "file": "049-jumping-animation.blend",
+    "name": "Nhảy, bản Free R6",
+    "use": "Biến thể bật nhảy.",
+    "duration": "0.47",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18218383532)"
+  },
+  {
+    "file": "050-running-animation.blend",
+    "name": "Chạy, bản Free R6",
+    "use": "Biến thể chạy qua khung.",
+    "duration": "0.80",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18218383532)"
+  },
+  {
+    "file": "051-walking-animation.blend",
+    "name": "Đi bộ, bản Free R6",
+    "use": "Biến thể đi ở trường, quán hoặc đường phố.",
+    "duration": "0.93",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/18218383532)"
+  },
+  {
+    "file": "052-around-town.blend",
+    "name": "Điệu Around Town",
+    "use": "Nhảy nhóm hoặc biểu diễn ngoài phố.",
+    "duration": "7.97",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "053-baby-dance.blend",
+    "name": "Điệu nhảy em bé",
+    "use": "Tiết mục nhảy kiểu trẻ con.",
+    "duration": "0.87",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "054-bodybuilder.blend",
+    "name": "Khoe cơ",
+    "use": "Tạo dáng thể hình.",
+    "duration": "10.13",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "055-bone-chillin-pop.blend",
+    "name": "Điệu Bone Chillin’ Pop",
+    "use": "Tiết mục Halloween hoặc sân khấu ma quái.",
+    "duration": "3.38",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "056-cartwheel.blend",
+    "name": "Nhào bánh xe",
+    "use": "Thể dục, xiếc hoặc khoe nhào lộn.",
+    "duration": "2.08",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "057-checking-my-angles.blend",
+    "name": "Tìm góc lên hình",
+    "use": "Tạo dáng trước gương hoặc máy quay.",
+    "duration": "3.98",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "058-dolphin-dance.blend",
+    "name": "Điệu Cá heo",
+    "use": "Nhảy theo chủ đề biển.",
+    "duration": "1.55",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "059-dorky-dance.blend",
+    "name": "Điệu nhảy vụng",
+    "use": "Màn biểu diễn cố tình vụng về.",
+    "duration": "8.17",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "060-elevate.blend",
+    "name": "Động tác Elevate",
+    "use": "Biểu diễn hoặc cảnh có hiệu ứng nâng người.",
+    "duration": "9.08",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "061-ericdoa-dance.blend",
+    "name": "Điệu Ericdoa",
+    "use": "Nhảy solo hoặc quay clip.",
+    "duration": "4.15",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "062-face-frame.blend",
+    "name": "Tạo khung quanh mặt",
+    "use": "Chụp ảnh cận hoặc khoe mặt.",
+    "duration": "6.62",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "063-fall-back-to-float.blend",
+    "name": "Ngả rồi lơ lửng",
+    "use": "Cảnh mơ hoặc mất trọng lực.",
+    "duration": "7.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "064-fancy-feet.blend",
+    "name": "Bước chân điệu nghệ",
+    "use": "Thi nhảy hoặc quay cận bước chân.",
+    "duration": "14.17",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "065-fashion-roadkill.blend",
+    "name": "Tiết mục Fashion Roadkill",
+    "use": "Trình diễn thời trang cường điệu.",
+    "duration": "8.90",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "066-fashionable.blend",
+    "name": "Tạo dáng thời trang",
+    "use": "Giới thiệu bộ đồ mới hoặc chụp ảnh.",
+    "duration": "11.47",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "067-fast-hands.blend",
+    "name": "Tay nhanh",
+    "use": "Động tác tay khi biểu diễn. Căn lại nếu tay cần chạm vật.",
+    "duration": "2.77",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "068-festive-dance.blend",
+    "name": "Điệu nhảy lễ hội",
+    "use": "Cảnh tiệc, ngày lễ hoặc nhảy nhóm.",
+    "duration": "6.15",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "069-flex-walk.blend",
+    "name": "Đi bộ khoe dáng",
+    "use": "Bước qua khung hình với dáng phô trương.",
+    "duration": "3.63",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "070-floss-dance.blend",
+    "name": "Điệu Floss",
+    "use": "Màn nhảy vung tay qua hai bên người.",
+    "duration": "1.97",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "071-flowing-breeze.blend",
+    "name": "Điệu Gió nhẹ",
+    "use": "Đoạn biểu diễn mềm hoặc chuyển nhịp.",
+    "duration": "8.33",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "072-greatest.blend",
+    "name": "Điệu Greatest",
+    "use": "Giới thiệu nhân vật bằng một màn nhảy.",
+    "duration": "3.80",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "073-heart-shuffle.blend",
+    "name": "Điệu bước trái tim",
+    "use": "Nhảy vui theo cặp hoặc nhóm.",
+    "duration": "6.12",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "074-heart-skip.blend",
+    "name": "Điệu Heart Skip",
+    "use": "Tiết mục nhảy nhẹ trong cảnh vui.",
+    "duration": "4.63",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "075-hero-landing.blend",
+    "name": "Đáp đất kiểu siêu anh hùng",
+    "use": "Tư thế sau khi nhân vật đáp xuống.",
+    "duration": "3.43",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "076-iconic-it-grrrl.blend",
+    "name": "Điệu Iconic IT Grrrl",
+    "use": "Tiết mục thời trang hoặc biểu diễn.",
+    "duration": "2.90",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "077-imdyinggg-air-guitar-knee-slide.blend",
+    "name": "Ghita tưởng tượng và trượt gối",
+    "use": "Màn rock kết bằng trượt gối.",
+    "duration": "5.83",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "078-line-dance.blend",
+    "name": "Nhảy theo hàng",
+    "use": "Xếp nhiều nhân vật thành hàng và nhảy đồng bộ.",
+    "duration": "10.80",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "079-mean-girls-dance-break.blend",
+    "name": "Đoạn nhảy Mean Girls",
+    "use": "Biểu diễn nhóm trong trường hoặc trên sân khấu.",
+    "duration": "9.53",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "080-megan-dance.blend",
+    "name": "Điệu Megan",
+    "use": "Màn nhảy solo hoặc cảnh nhân vật quay clip.",
+    "duration": "7.50",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "081-monkey.blend",
+    "name": "Điệu Khỉ",
+    "use": "Biểu diễn bắt chước khỉ.",
+    "duration": "6.63",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "082-nba-monster-dunk.blend",
+    "name": "Úp rổ mạnh",
+    "use": "Cảnh bóng rổ. Căn bóng, rổ và quỹ đạo bật.",
+    "duration": "3.08",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "083-old-town-road-dance.blend",
+    "name": "Điệu Old Town Road",
+    "use": "Tiệc hoặc biểu diễn kiểu cao bồi.",
+    "duration": "3.50",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "084-piano-hands.blend",
+    "name": "Tay chơi piano",
+    "use": "Giả chơi đàn. Căn tay theo phím nếu có đạo cụ.",
+    "duration": "1.32",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "085-quiet-waves.blend",
+    "name": "Điệu Sóng nhẹ",
+    "use": "Biểu diễn nhẹ hoặc làm chuyển động nền.",
+    "duration": "9.58",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "086-rock-out.blend",
+    "name": "Biểu diễn rock",
+    "use": "Cảnh ban nhạc hoặc sân khấu.",
+    "duration": "6.43",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "087-samba.blend",
+    "name": "Điệu samba",
+    "use": "Lễ hội, tiệc hoặc sân khấu.",
+    "duration": "6.80",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "088-show-dem-wrists.blend",
+    "name": "Khoe cổ tay",
+    "use": "Khoe đồng hồ, vòng tay hoặc tạo dáng.",
+    "duration": "4.28",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "089-shuffle.blend",
+    "name": "Bước nhảy shuffle",
+    "use": "Cảnh cần bước chân nhịp nhàng và đồng bộ.",
+    "duration": "1.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "090-side-to-side.blend",
+    "name": "Chuyển động sang hai bên",
+    "use": "Lắc người qua lại trong cảnh ca múa.",
+    "duration": "3.97",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "091-strut.blend",
+    "name": "Sải bước tự tin",
+    "use": "Catwalk hoặc bước vào phòng tự tin.",
+    "duration": "8.25",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "092-sturdy.blend",
+    "name": "Điệu Sturdy",
+    "use": "Thi nhảy hoặc biểu diễn đường phố.",
+    "duration": "5.07",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "093-swan-dance.blend",
+    "name": "Điệu Thiên nga",
+    "use": "Múa hoặc tạo dáng sân khấu.",
+    "duration": "9.72",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "094-t-pose.blend",
+    "name": "Dáng chữ T",
+    "use": "Dang tay ngang khi tạo hình nhóm.",
+    "duration": "4.27",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "095-take-me-under.blend",
+    "name": "Điệu Take Me Under",
+    "use": "Tiết mục solo hoặc cắt xen trong montage.",
+    "duration": "1.88",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "096-the-zabb.blend",
+    "name": "Điệu The Zabb",
+    "use": "Thêm kiểu nhảy riêng cho một nhân vật.",
+    "duration": "1.00",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "097-tilt.blend",
+    "name": "Nghiêng người",
+    "use": "Tạo dáng nghiêng hoặc nối tư thế.",
+    "duration": "4.50",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "098-top-rock.blend",
+    "name": "Điệu Top Rock",
+    "use": "Mở đầu tiết mục breakdance.",
+    "duration": "7.63",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "099-twirl.blend",
+    "name": "Xoay người",
+    "use": "Xoay một vòng để khoe đồ hoặc đổi tư thế.",
+    "duration": "3.75",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "100-uprise.blend",
+    "name": "Động tác Uprise",
+    "use": "Biểu diễn hoặc xuất hiện với chuyển động đi lên.",
+    "duration": "2.83",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "101-victory-dance.blend",
+    "name": "Điệu chiến thắng",
+    "use": "Ăn mừng thắng một trò chơi.",
+    "duration": "5.47",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "102-yungblud-happier-jump.blend",
+    "name": "Cú nhảy Happier",
+    "use": "Đoạn biểu diễn có nhịp bật.",
+    "duration": "13.33",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/91551158275178)"
+  },
+  {
+    "file": "103-mo-do-uong.blend",
+    "name": "Mở đồ uống",
+    "use": "Mở nắp trước khi cầm hoặc uống.",
+    "duration": "2.08",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/11947151263)"
+  },
+  {
+    "file": "104-cam-do-uong-cho.blend",
+    "name": "Cầm đồ uống chờ",
+    "use": "Giữ ly hoặc lon giữa các ngụm hay trong lúc nói chuyện.",
+    "duration": "3.32",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/11947151263)"
+  },
+  {
+    "file": "105-uong.blend",
+    "name": "Uống",
+    "use": "Diễn một ngụm. Căn đạo cụ theo bàn tay.",
+    "duration": "2.98",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/11947151263)"
+  },
+  {
+    "file": "106-ngoi-cui-dau-nhe.blend",
+    "name": "Ngồi, cúi đầu nhẹ",
+    "use": "Ngồi chờ, nghe giảng hoặc nhìn xuống bàn.",
+    "duration": "1.73",
+    "source": "[Creator Store](https://create.roblox.com/store/asset/14304628814)"
+  }
+]

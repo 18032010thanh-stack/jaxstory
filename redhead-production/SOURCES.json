@@ -1,0 +1,76 @@
+{
+  "repo": "18032010thanh-stack/jaxstory",
+  "family": {
+    "branch": "jax-family",
+    "sha": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+    "rules": "JAX_FAMILY_MAIN.md",
+    "redhead_reference": "JAX_FAMILY_REDHEAD.jpg",
+    "rig": "assets/cast/jax/avatar.json",
+    "dad": "assets/cast/Dad-V4.blend",
+    "misc": "handoff/face/RbxFacePanelRig_v0.1_MrXen0.zip",
+    "tools": "production-v1-system"
+  },
+  "motion": {
+    "branch": "viet/jax-r6-motion",
+    "sha": "06547376c2af2385ecaaba183df4e6f8fae10133",
+    "catalog": "assets/r6-blender/README.md",
+    "fps": 60,
+    "file_count": 106,
+    "blender": "5.1.2"
+  },
+  "storytime": {
+    "branch": "studio/storytime-approved-cast-20261230",
+    "sha": "528cd2dfec61b8ef20bd9cd8731ceacacb4be310",
+    "docs": "production-docs"
+  },
+  "ep01_and_pick_dad": {
+    "branch": "studio/slipper-pick-dad-de-ch",
+    "sha": "ecc1380ced6505fc70860971da70d585047450fa",
+    "delivery": "production-v2/delivery/duo-de-ch",
+    "run": 53101208298
+  },
+  "teacher": {
+    "branch": "studio/teacher39-family",
+    "sha": "a6e3fdf7bc4f4c6dc36debee99873c23a06e09aa",
+    "delivery": "production-v2/delivery/teacher39-de-ch"
+  },
+  "voice_preview": {
+    "branch": "work/codex-voice-s01-de-ch",
+    "sha": "718a6cfa3d5c260cd034d8ecd2d0a61ef2da5737",
+    "run": 53116905631,
+    "status": "technical preview, visual review pending"
+  },
+  "codex_prompt": {
+    "branch": "docs/jax-family-dot-3-prompts",
+    "sha": "d0aac29b2ffc9b4e11b64036ffd18d16a13128e7",
+    "path": "docs/prompts/CODEX-JAX-FAMILY-1-VIDEO.txt"
+  },
+  "dot_prompt": {
+    "branch": "docs/jax-family-dot-3-prompts",
+    "sha": "d0aac29b2ffc9b4e11b64036ffd18d16a13128e7",
+    "path": "docs/prompts/DOT-JAX-FAMILY-3-VIDEOS.txt"
+  },
+  "process_log": {
+    "sha": "316ff3dc3e271ff29bf9cb7bb278178486d98b86",
+    "path": "family-production/qa/PROCESS_FAILURE_LOG.md"
+  },
+  "scene_error_log": {
+    "branch": "work/jax-family-scene-20270101",
+    "path": "jax-family-scene-runner/logs/ERROR_LOG.md"
+  },
+  "branding": {
+    "logo_artifact": 18406170570,
+    "logo_run": 53149506408,
+    "banner_artifact": 18405808416,
+    "banner_run": 53151730297
+  },
+  "runner_tools": {
+    "sha": "d0b8f43cdc25a1a6ab09b83cb881a7da26832be1",
+    "install": "production-v2/source/teacher-v2/camera/install.sh"
+  },
+  "blender_runtime": {
+    "version": "5.1.2",
+    "linux_archive_sha256": "aaccb355f50183979b698bcce7467103a76261b5fa59f4972295842662a285fb",
+    "installer": "tools/setup-blender.sh"
+  }
+}

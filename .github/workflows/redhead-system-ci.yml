@@ -1,0 +1,58 @@
+name: Redhead system · no-render tests
+on:
+  push:
+    branches: [work/redhead-production-system]
+    paths:
+      - 'redhead-production/**'
+      - '.github/workflows/redhead-*.yml'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: redhead-production
+      - name: Exercise original plan, German captions and asset lookup
+        run: |
+          set -eu
+          python3 -m unittest discover -s redhead-production/tests -v
+          python3 redhead-production/tools/plan.py redhead-production/episodes/der-lautlose-snack/plan.json --srt "$RUNNER_TEMP/pilot.srt"
+          python3 redhead-production/tools/motion.py 'đi khom'
+          bash -n redhead-production/tools/fetch-motion.sh
+  blender-no-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: redhead-production
+      - name: Install verified Blender 5.1.2 runtime
+        run: bash redhead-production/tools/setup-blender.sh
+      - name: Open the exact catalog walk on its native Blender version
+        run: |
+          set -euo pipefail
+          bash redhead-production/tools/fetch-motion.sh 030-walk.blend "$RUNNER_TEMP/redhead-motion"
+          blender -b "$RUNNER_TEMP/redhead-motion/assets/r6-blender/030-walk.blend" --disable-autoexec --python-exit-code 71 --python-expr "import bpy; s=bpy.context.scene; assert s.render.fps==60 and s.render.fps_base==1 and len(bpy.data.actions)==1; print('R6_DONOR_PASS',bpy.data.actions[0].name)"
+      - name: Check real Blender reopen and prevent a floating-foot regression
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/redhead-fixture"
+          blender -b --factory-startup --disable-autoexec --python-exit-code 72 -P redhead-production/tests/fixture.py
+          blender -b "$d/fixture.blend" --disable-autoexec --python-exit-code 72 -P redhead-production/tools/native.py -- check "$d/plan.json" s01 "$d" preview "$d/proof"
+          test "$(jq -er '.status' "$d/proof/native-qa.json")" = NATIVE_PREFLIGHT_PASS
+          if blender -b "$d/fixture.blend" --disable-autoexec --python-exit-code 72 -P redhead-production/tools/native.py -- check "$d/must-fail.json" s01 "$d" preview "$d/rejected" > "$d/negative.log" 2>&1; then
+            echo 'Expected floating-foot failure'
+            exit 1
+          fi
+          grep -F 'not on declared support' "$d/negative.log"
+          test ! -e "$d/rejected/native-qa.json"
+          test "$(find "$d" -name '*.png' | wc -l)" -eq 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redhead-test-preflight
+          path: ${{ runner.temp }}/redhead-fixture/proof/native-qa.json
+          if-no-files-found: error

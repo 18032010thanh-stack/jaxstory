@@ -1,0 +1,19 @@
+# Place on a work/redhead-episode-* branch as a new workflow file after
+# authorizing the packed native input artifact and filling the exact run ID.
+name: Redhead episode · S01 preview
+on:
+  push:
+    branches: ['work/redhead-episode-*']
+    paths: ['redhead-production/episodes/my-episode/preview-s01.ready']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    uses: ./.github/workflows/redhead-render.yml
+    with:
+      plan: redhead-production/episodes/my-episode/plan.json
+      scene: s01
+      profile: preview
+      input_run: 'REPLACE_WITH_AUTHORIZED_INPUT_RUN_ID'
+      input_artifact: redhead-my-episode-s01-native

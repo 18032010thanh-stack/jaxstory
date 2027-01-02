@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "der-lautlose-snack",
+  "mode": "original",
+  "locale": "de-CH",
+  "fps": 30,
+  "frames": 990,
+  "family_ref": "b4cb036572b96b840bb7bb04b553ddd0688717d7",
+  "cast": {"redhead":"Redhead","dad":"Dad","mom":"Mom"},
+  "premise": "Jax tries to eat crisps without being noticed after bedtime.",
+  "originality": "New kitchen plot, sound gag and ending. Historic videos inform pacing, physical props and silent staging; no copied footage, source scene or dialogue.",
+  "title": "Der leiseste Snack der Welt? 😳 | Red Head",
+  "scenes": [
+    {
+      "id":"s01",
+      "frames":[0,265],
+      "actors":["redhead"],
+      "beats":[
+        {"frames":[0,68],"cause":"The rest of the house is asleep.","action":"Jax peers around the kitchen door and signals quiet.","reaction":"He spots a crisp packet.","mute_read":"Door, hand to lips and eyeline point toward the crisps."},
+        {"frames":[68,265],"cause":"He fears the packet will rustle.","action":"He tiptoes to a counter and wraps the packet in a tea towel before opening it.","reaction":"He relaxes when he can open it.","mute_read":"Show the bare packet, then the towel covering it, and his small victory face."}
+      ],
+      "motions":[{"actor":"redhead","file":"003-crouch-walk.blend","ref":"06547376c2af2385ecaaba183df4e6f8fae10133","source_fps":60}],
+      "dialogue":[{"frames":[172,222],"actor":"redhead","text":"Ganz leise …"}]
+    },
+    {
+      "id":"s02",
+      "frames":[265,625],
+      "actors":["redhead","dad"],
+      "beats":[
+        {"frames":[0,111],"cause":"The wrapper trick worked.","action":"Jax takes a crisp out of the towel and takes a bite.","reaction":"His face freezes as a kitchen light clicks on.","mute_read":"Crisp reaches mouth before the light changes."},
+        {"frames":[111,360],"cause":"Jax thinks Dad caught him.","action":"Dad fills the doorway, holds the look, then raises his own much bigger crisp packet.","reaction":"Jax eases his shoulders and offers his Dad a chair.","mute_read":"One clear pause between the stern look and the big packet entering frame."}
+      ],
+      "dialogue":[{"frames":[213,281],"actor":"dad","text":"Hast du auch Hunger?"}]
+    },
+    {
+      "id":"s03",
+      "frames":[625,990],
+      "actors":["redhead","dad","mom"],
+      "beats":[
+        {"frames":[0,156],"cause":"Jax and Dad are about to share a secret snack.","action":"Mum appears in the doorway. The pair hide their packets.","reaction":"They exchange a worried look.","mute_read":"Two hands visibly lower the packets, then look at Mum."},
+        {"frames":[156,365],"cause":"Mum spots their failed attempt at looking innocent.","action":"She quietly sets three bowls on the counter and slides the biggest one to herself.","reaction":"Jax looks from the bowls to the camera and grins.","mute_read":"Show all three bowls in one framing; hold on her taking the biggest."}
+      ],
+      "dialogue":[{"frames":[185,288],"actor":"mom","text":"Und für mich nichts?"}]
+    }
+  ]
+}
