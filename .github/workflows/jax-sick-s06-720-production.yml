@@ -28,30 +28,6 @@ jobs:
             family-production/shared/cast-suite
             production-v1-system
             production-assets/tools/frame-receipt
-      - name: Existing authorized canonical source (ephemeral, no artifact)
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: b4cb036572b96b840bb7bb04b553ddd0688717d7
-          path: canonical
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            production-assets/source/slipper/
-            production-assets/source/teacher/TRANSPORT.json
-            production-assets/source/teacher/scripts/
-            production-assets/source/teacher/parts/cast/
-            production-assets/tools/frame-receipt/
-            production-v1-system/
-            assets/cast/dad/acc_63690008.png
-            assets/cast/jax/acc_14603381296.png
-            assets/cast/jax/avatar.json
-            scripts/stage.py
-            production-assets/source/teacher/replay/teacher/frozen_shared/shared_cast.py
-            handoff/face/
-            lab/Dad-Tank-V2.blend
-            astra/pa10/fabric.py
-            astra/pa10/stage.py
-            JAX_FAMILY_REDHEAD.jpg
       - name: Pinned free standard toolchain
         shell: bash
         run: |
@@ -75,10 +51,6 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core fonts-dejavu-extra
           test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
           test -r /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf
-          test -f family-production/shared/cast-suite/redhead/prepare_redhead.py
-          test -f canonical/assets/cast/jax/avatar.json
-          test -f canonical/scripts/stage.py
-          test -f canonical/production-assets/source/teacher/replay/teacher/frozen_shared/shared_cast.py
       - name: Verify scoped tooling and prepare restricted lock transport
         shell: bash
         run: |
@@ -89,13 +61,37 @@ jobs:
           echo "36388bcde37d1deb42b2be2918346865a57d9fb9f5566f414768d04fadd84392  $MOD/public_v11_runner.py" | sha256sum -c -
           echo "3e33033e6bfc8301f15f39b1d90e9b58cc8c8a8ff752d2ef870aa977ba9d166a  $MOD/transport_probe.py" | sha256sum -c -
           PYTHONPATH="$MOD" python -c 'import public_v11_runner,sick_s06_v11_gate,sick_s06_production,transport_probe; print("Checked required production modules")' 
-      - name: Compile canonical actors and author the actual full source scene
+      - name: Verify prior successful preparation and challenge for only its authenticated input
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           umask 077
-          python family-production/shared/cast-suite/prepare_cast.py --repo "$GITHUB_WORKSPACE/canonical" --stage "$RUNNER_TEMP/jax-cast" --actors Redhead Mom Dad Brother Grandpa BabySister --blender blender >"$RUNNER_TEMP/jax-cast.prepare.log" 2>&1
-          python "$MOD/sick_s06_production.py" prep "$SRC" "$GITHUB_WORKSPACE/canonical" production-v1-system "$PUB"
+          echo "1a690f0fa56bd0036b00c31302c303027b84307e42bdd9225b6a12b4d2829804  $MOD/sick_s06_resume.py" | sha256sum -c -
+          echo "ec126d1d7c379a70089920ea328575f2c5e3b2373db92bc4e635396f2beb6087  $MOD/sick_s06_resume_admission.json" | sha256sum -c -
+          python "$MOD/sick_s06_resume.py" challenge "$MOD/sick_s06_resume_admission.json" "$PUB" "$SRC"
+      - name: Publish current verifier public key and original sealed input scope
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-720-prep-resume-key-${{ github.run_id }}
+          path: ${{ runner.temp }}/sick-prep-resume/public/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restore exact approved prior native with corrected metadata, no Blender recollect
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_resume.py" restore "$MOD/sick_s06_resume_admission.json" "$PUB" "$SRC"
+      - name: Publish numeric-only provenance of the retained actual native
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-720-native-resume-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/prior-prep-restore-public.json
+          retention-days: 1
+          if-no-files-found: error
       - name: Actual 166-pose V1.1 native metadata
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
