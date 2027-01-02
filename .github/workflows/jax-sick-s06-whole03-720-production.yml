@@ -1,0 +1,345 @@
+name: JAX SICK S06 actual whole source 720 production with true floor support
+on:
+  push:
+    branches: [jax-family-four-sick-20261231]
+    paths: ['.github/workflows/jax-sick-s06-whole03-720-production.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  complete-source-scene-v11:
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    env:
+      MOD: family-production/runner
+      REPAIR: family-production/episodes/sick/s06-whole03
+      SRC: family-production/episodes/sick/s06-720
+      TOOL: production-v1-system/v1.py
+      PUB: family-production/runner/recipient-public.pem
+      CONTROL: https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-sick-20261231/family-production/control
+    steps:
+      - name: Checkout exact public-safe orchestration code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            family-production/runner
+            family-production/episodes/sick/s06-whole03
+            family-production/episodes/sick/s06-720
+            family-production/shared/cast-suite
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Pinned free standard toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          python3 -m venv "$RUNNER_TEMP/jax-python"
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3 numpy==2.3.5
+          "$RUNNER_TEMP/jax-python/bin/python" -c 'import numpy,PIL; print("Pinned authoring deps:",numpy.__version__,PIL.__version__)'
+          echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ok=0
+          for url in 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' 'https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz'; do
+            if curl -fLsS --retry 2 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "$url" -o "$RUNNER_TEMP/blender.tar.xz" && echo "$expected  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then
+              ok=1; break
+            fi
+          done
+          test "$ok" = 1
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core fonts-dejavu-extra
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf
+      - name: Verify scoped tooling and prepare restricted lock transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "ae05a347258de55684742e950a62dec594409f8aa6d64f6ccffe1e962d0ea077  $TOOL" | sha256sum -c -
+          echo "aeef3c7a6268cb90cf8447a563b81501cc4af02b55cf10cad58dfd78802f64af  $MOD/full_scene_render.py" | sha256sum -c -
+          test -r "$SRC/prepare_s06.py"; test -r "$SRC/finish_scene_v12.py"; test -r "$PUB"
+          echo "36388bcde37d1deb42b2be2918346865a57d9fb9f5566f414768d04fadd84392  $MOD/public_v11_runner.py" | sha256sum -c -
+          echo "3e33033e6bfc8301f15f39b1d90e9b58cc8c8a8ff752d2ef870aa977ba9d166a  $MOD/transport_probe.py" | sha256sum -c -
+          PYTHONPATH="$MOD" python -c 'import public_v11_runner,sick_s06_v11_gate,sick_s06_whole03_production,transport_probe; print("Checked required production modules")' 
+      - name: Verify prior successful preparation and challenge for only its authenticated input
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          echo "3348feb3e1c7a367784e0ef0b44ae3c21026e16cab35d43a787dafa06c146463  $MOD/sick_scene01_restore_bank.py" | sha256sum -c -
+          echo "ec126d1d7c379a70089920ea328575f2c5e3b2373db92bc4e635396f2beb6087  $MOD/sick_s06_resume_admission.json" | sha256sum -c -
+          python "$MOD/sick_scene01_restore_bank.py" challenge "$MOD/sick_s06_resume_admission.json" "$PUB" "$SRC"
+      - name: Publish current verifier public key and original sealed input scope
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-prep-resume-key-${{ github.run_id }}
+          path: ${{ runner.temp }}/sick-prep-resume/public/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Restore authenticated prior rejected S06 as an authoring input only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_scene01_restore_bank.py" restore "$MOD/sick_s06_resume_admission.json" "$PUB" "$SRC"
+      - name: Publish numeric provenance of original source bank only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-native-resume-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/source-bank-receipt.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Author corrected whole scene and collect all actual 166 native poses once
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_whole03_production.py" prep "$REPAIR" "$SRC" "$(dirname "$TOOL")" "$PUB"
+      - name: Actual 166-pose V1.1 native metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-preflight-numeric-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/preflight-public.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Restricted native and complete global contract for actual reviews
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-preflight-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/preflight-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Verify producer QA root controls and freeze current V1.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_v11_gate.py" init "$RUNNER_TEMP/current-scene" "$PUB" "$RUNNER_TEMP/jax-output" "$CONTROL/$GITHUB_RUN_ID" "$TOOL"
+      - name: V1.1 stock immutable checkpoint receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-input-lock-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-public.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: V1.1 immutable store for external restore
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-input-lock-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/input-lock-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Render only the two required source pairs within V1.1 production
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_v11_gate.py" render "$RUNNER_TEMP/current-scene" "$PUB" "$RUNNER_TEMP/jax-output" "$CONTROL/$GITHUB_RUN_ID" "$TOOL"
+      - name: Required actual source-frame metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-witness-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-public-receipt.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Restricted current witnesses for stock original-source comparison
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-witness-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/witness-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Seal diagnostic logs only if a production step failed
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python "$MOD/sick_s06_whole03_production.py" failure "$PUB"; then
+            # Earlier failure may itself be the missing generic runner module. Bounded metadata only.
+            PYTHONPATH="$MOD" python - "$PUB" <<'PY_SAFE'
+          import json,os,sys,pathlib
+          import transport_probe as c
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);p=root/'jax-output';p.mkdir(exist_ok=True)
+          names=['public_v11_runner.py','transport_probe.py','sick_s06_v11_gate.py','sick_s06_whole03_production.py','full_scene_render.py']
+          code=pathlib.Path(os.environ['MOD']);report={n:(code/n).is_file() for n in names}
+          (p/'failure-private.enc').write_bytes(c.encrypt(sys.argv[1],c.canonical({'missing_dependency_presence':report}),{**c.envctx(),'runner_name':os.environ['RUNNER_NAME'],'direction':'failure-private'}))
+          PY_SAFE
+          fi
+      - name: Restricted failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v11-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/failure-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore
+  complete-source-scene-v12:
+    needs: complete-source-scene-v11
+    if: github.repository == '18032010thanh-stack/jaxstory' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      MOD: family-production/runner
+      REPAIR: family-production/episodes/sick/s06-whole03
+      SRC: family-production/episodes/sick/s06-720
+      TOOL: production-v1-system/v1.py
+      PUB: family-production/runner/recipient-public.pem
+      CONTROL: https://raw.githubusercontent.com/18032010thanh-stack/jaxstory/jax-family-four-sick-20261231/family-production/control
+    steps:
+      - name: Checkout exact public-safe orchestration code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            family-production/runner
+            family-production/episodes/sick/s06-whole03
+            family-production/episodes/sick/s06-720
+            family-production/shared/cast-suite
+            production-v1-system
+            production-assets/tools/frame-receipt
+      - name: Pinned free standard toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          python3 -m venv "$RUNNER_TEMP/jax-python"
+          "$RUNNER_TEMP/jax-python/bin/pip" -q install Pillow==13.0.0 cryptography==46.0.3 numpy==2.3.5
+          "$RUNNER_TEMP/jax-python/bin/python" -c 'import numpy,PIL; print("Pinned authoring deps:",numpy.__version__,PIL.__version__)'
+          echo "$RUNNER_TEMP/jax-python/bin" >> "$GITHUB_PATH"
+          expected=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          ok=0
+          for url in 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' 'https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz'; do
+            if curl -fLsS --retry 2 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "$url" -o "$RUNNER_TEMP/blender.tar.xz" && echo "$expected  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then
+              ok=1; break
+            fi
+          done
+          test "$ok" = 1
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends zstd fonts-dejavu-core fonts-dejavu-extra
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf
+      - name: Verify scoped tooling and prepare restricted lock transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "ae05a347258de55684742e950a62dec594409f8aa6d64f6ccffe1e962d0ea077  $TOOL" | sha256sum -c -
+          echo "aeef3c7a6268cb90cf8447a563b81501cc4af02b55cf10cad58dfd78802f64af  $MOD/full_scene_render.py" | sha256sum -c -
+          test -r "$SRC/prepare_s06.py"; test -r "$SRC/finish_scene_v12.py"; test -r "$PUB"
+          echo "36388bcde37d1deb42b2be2918346865a57d9fb9f5566f414768d04fadd84392  $MOD/public_v11_runner.py" | sha256sum -c -
+          echo "3e33033e6bfc8301f15f39b1d90e9b58cc8c8a8ff752d2ef870aa977ba9d166a  $MOD/transport_probe.py" | sha256sum -c -
+          PYTHONPATH="$MOD" python -c 'import public_v11_runner,sick_s06_v11_gate,sick_s06_whole03_production,transport_probe; print("Checked required production modules")' 
+          python "$MOD/sick_s06_whole03_production.py" key
+      - name: Restricted V1.1 return transport public challenge only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-return-public-key-${{ github.run_id }}
+          path: ${{ runner.temp }}/lock-transport/public/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Download trusted completed V1.1 numeric witness metadata from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: jax-sick-s06-whole03-720-witness-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/prior-witness/
+      - name: Receive actual source-paired stock lock and author V1.2 full 166-frame scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_whole03_production.py" v12prep "$SRC" "$PUB" "$CONTROL/$GITHUB_RUN_ID" "$TOOL"
+      - name: Source-locked V1.2 native metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v12-preflight-numeric-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/v12-preflight-public.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Restricted V1.2 actual native for independent physical and art review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v12-preflight-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/v12-preflight-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Freeze complete V1.2 after independent current-basis review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/sick_s06_whole03_production.py" v12freeze "$PUB" "$CONTROL/$GITHUB_RUN_ID" "$TOOL"
+      - name: Stock V1.2 input-lock receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v12-input-lock-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/v12-input-lock-public.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: V1.2 immutable store for external restore
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v12-input-lock-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/v12-input-lock-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Render all 166 frames on the provider after verified V1.2 restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$MOD/full_scene_render.py" --work "$RUNNER_TEMP/v12-scene" --job "$RUNNER_TEMP/v12-scene/scene" --tool "$TOOL" --runner-modules "$MOD" --control-url "$CONTROL/$GITHUB_RUN_ID" --root-pub "$PUB" --input-manifest "$RUNNER_TEMP/v12-scene/store/snapshots/input-lock.json"
+      - name: Full scene provider numeric receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-full-scene-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/full-scene-public-receipt.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Sealed actual complete V1.2 output
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-full-scene-private-${{ github.run_id }}
+          path: ${{ runner.temp }}/v12-scene/output/full-scene-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Seal diagnostic logs only if a production step failed
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python "$MOD/sick_s06_whole03_production.py" failure "$PUB"; then
+            # Earlier failure may itself be the missing generic runner module. Bounded metadata only.
+            PYTHONPATH="$MOD" python - "$PUB" <<'PY_SAFE'
+          import json,os,sys,pathlib
+          import transport_probe as c
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);p=root/'jax-output';p.mkdir(exist_ok=True)
+          names=['public_v11_runner.py','transport_probe.py','sick_s06_v11_gate.py','sick_s06_whole03_production.py','full_scene_render.py']
+          code=pathlib.Path(os.environ['MOD']);report={n:(code/n).is_file() for n in names}
+          (p/'failure-private.enc').write_bytes(c.encrypt(sys.argv[1],c.canonical({'missing_dependency_presence':report}),{**c.envctx(),'runner_name':os.environ['RUNNER_NAME'],'direction':'failure-private'}))
+          PY_SAFE
+          fi
+      - name: Restricted failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jax-sick-s06-whole03-720-v12-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/jax-output/failure-private.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore
+
+# whole-02: actual source sign grip, neighbor order and wall corrections; prior was rejected before render.
