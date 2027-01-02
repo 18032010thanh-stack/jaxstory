@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "scope": "historical scoped QA and blockers; not final approval",
+  "issues": [
+    {
+      "id": "SICK-WITNESS-ORD",
+      "episode": "SICK",
+      "scope": "source clock",
+      "issue": "Mốc ảnh tham chiếu lẻ không ánh xạ đúng CFR30.",
+      "fix_prevention": "Chọn ordinal đích nguyên, ánh xạ source clock thật.",
+      "status": "Đã sửa kế hoạch"
+    },
+    {
+      "id": "A2-DONOR-VIS-01",
+      "episode": "HATE",
+      "scope": "donor visibility",
+      "issue": "Các object Dad/Mom bị ẩn render trong donor ngữ cảnh cũ.",
+      "fix_prevention": "Khôi phục visibility đúng vai cho cảnh mới, kiểm từng object theo donor.",
+      "status": "Đạt cấu trúc native cũ"
+    },
+    {
+      "id": "A2-S01-GLYPH-01",
+      "episode": "HATE",
+      "scope": "text",
+      "issue": "8 chuỗi chữ thiếu glyph thật trong native.",
+      "fix_prevention": "Tạo glyph có hình học và kiểm camera/ray.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "A2-S01-INK-OCC-01",
+      "episode": "HATE",
+      "scope": "text",
+      "issue": "Chữ bị che bởi thành phần khác, gồm header tài khoản.",
+      "fix_prevention": "Kiểm toàn bộ ink bằng surface ray, giữ mặt/động tác đọc được.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "HATE-REGION-REGISTRY",
+      "episode": "HATE",
+      "scope": "registry",
+      "issue": "Phân loại phần thân/tay/chân như mặt do quy tắc substring.",
+      "fix_prevention": "Phân vùng wardrobe/face theo slot và registry thật.",
+      "status": "Cần khóa lại roster toàn tập"
+    },
+    {
+      "id": "HATE-S01-SEAT",
+      "episode": "HATE",
+      "scope": "physical",
+      "issue": "Đùi xuyên ghế hoặc lưng ghế, tiếp xúc ngồi chưa đúng.",
+      "fix_prevention": "Đặt pelvis có support, kiểm giao mặt đùi/ghế.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "HATE-S01-FACE",
+      "episode": "HATE",
+      "scope": "occlusion",
+      "issue": "Bảng cáo buộc che mặt Dad; Jax bị che/cắt.",
+      "fix_prevention": "Kiểm face ray và cử chỉ theo toàn cảnh.",
+      "status": "Đã sửa native cũ; hình thực vẫn cần QA"
+    },
+    {
+      "id": "HATE-S01-VIS-OPENING",
+      "episode": "HATE",
+      "scope": "visual S01 k27",
+      "issue": "Bảng bình luận tối/chồng chữ, bàn che cánh tay.",
+      "fix_prevention": "Màu chữ đồ họa tương phản, bố cục bàn/tay đúng nguồn.",
+      "status": "Chưa duyệt cảnh"
+    },
+    {
+      "id": "HATE-S01-VIS-ACCOUNT",
+      "episode": "HATE",
+      "scope": "visual S01 k70",
+      "issue": "Góc tài khoản yếu: Dad bị cắt, bàn phím thiếu chi tiết.",
+      "fix_prevention": "Góc nhìn có vai Dad, monitor và bàn phím thật.",
+      "status": "Chưa duyệt cảnh"
+    },
+    {
+      "id": "HATE-S01-VIS-REACTION",
+      "episode": "HATE",
+      "scope": "visual S01 k100",
+      "issue": "Dad nhìn nghiêng, tay gập xuống; bàn phím tấm phẳng.",
+      "fix_prevention": "Góc ba phần tư và hai tay tách, phím thật.",
+      "status": "Chưa duyệt cảnh"
+    },
+    {
+      "id": "HATE-S01-VIS-PILLOWS",
+      "episode": "HATE",
+      "scope": "visual S01 k136",
+      "issue": "Tay phản ứng không giơ lên trên bảng cáo buộc.",
+      "fix_prevention": "Giơ tay đúng cử chỉ, giữ mặt và chữ đọc được.",
+      "status": "Chưa duyệt cảnh"
+    },
+    {
+      "id": "HATE-S01-VIS-BICEP",
+      "episode": "HATE",
+      "scope": "visual S01 k190",
+      "issue": "Tay che mặt thay vì kiểm tra bắp tay.",
+      "fix_prevention": "Đặt bàn tay quanh bắp tay, không che mặt.",
+      "status": "Chưa duyệt cảnh"
+    },
+    {
+      "id": "HATE-VI-RATE",
+      "episode": "HATE",
+      "scope": "subtitle",
+      "issue": "61 cue ban đầu, 39 vượt 20 ký tự/giây.",
+      "fix_prevention": "Rút còn 31 cue đúng source clock; max 18.125 ký tự/giây; nghe voice.",
+      "status": "Đạt text clock cũ"
+    },
+    {
+      "id": "HATE-MOTION-GAIT",
+      "episode": "HATE",
+      "scope": "S04/S05 motion",
+      "issue": "Chân Dad/Jax trượt khi được xem là chân trụ.",
+      "fix_prevention": "Giữ sole đứng, swing xen kẽ, kiểm toàn chu kỳ.",
+      "status": "Đang sửa"
+    },
+    {
+      "id": "DIBS-S01-MOM",
+      "episode": "DIBS",
+      "scope": "native visibility",
+      "issue": "Điều khiển che mặt mẹ ở đoạn reveal.",
+      "fix_prevention": "Đổi góc/tư thế và kiểm face-ray thật.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "DIBS-V11-FRAME-DIRECTION",
+      "episode": "DIBS",
+      "scope": "S01 k45 prop",
+      "issue": "Điều khiển nghiêng đứng thay vì ngang.",
+      "fix_prevention": "Đặt remote ngang, hướng kéo hai tay đúng nguồn.",
+      "status": "Đạt ảnh lịch sử"
+    },
+    {
+      "id": "DIBS-S01-VIS-C3",
+      "episode": "DIBS",
+      "scope": "visual S01 k45",
+      "issue": "Remote dày, xuyên tay hoặc tách mảnh; nhân vật quá nhỏ so nguồn.",
+      "fix_prevention": "Giữ hình remote mảnh liên tục, chân/động tác kéo và khuôn hình đúng.",
+      "status": "Đạt ảnh lịch sử, chưa duyệt 720p"
+    },
+    {
+      "id": "DIBS-S01-VIS-C4",
+      "episode": "DIBS",
+      "scope": "visual S01 k95",
+      "issue": "Mẹ bị cắt tay/chân và vật xám che foreground, biểu cảm sai.",
+      "fix_prevention": "Bố cục toàn thân, hai tay và biểu cảm quát.",
+      "status": "Đạt ảnh lịch sử, chưa duyệt 720p"
+    },
+    {
+      "id": "DIBS-S02-GLYPH",
+      "episode": "DIBS",
+      "scope": "native text",
+      "issue": "Chữ DIBS cần đúng glyph sống và không chìm phía tường.",
+      "fix_prevention": "Kiểm surface ray từng chữ.",
+      "status": "Đạt kiểm geometry cũ"
+    },
+    {
+      "id": "DIBS-S02-VISIBLE",
+      "episode": "DIBS",
+      "scope": "native prop",
+      "issue": "Board/trophy/cookie cần thấy đúng shot và cầm đúng.",
+      "fix_prevention": "Kiểm giá trị visibility, tiếp xúc và continuity.",
+      "status": "Đạt kiểm geometry cũ"
+    },
+    {
+      "id": "DIBS-S02-COUNTER",
+      "episode": "DIBS",
+      "scope": "native physical",
+      "issue": "Giao va chạm mặt bàn khi đưa đạo cụ.",
+      "fix_prevention": "Sửa geometry, kiểm cạnh/mặt bàn theo đường đi.",
+      "status": "Đã sửa kiểm native cũ"
+    },
+    {
+      "id": "DIBS-GAIT",
+      "episode": "DIBS",
+      "scope": "S03/S04/S05b/S06",
+      "issue": "Chân trụ trượt khi bước vào ghế, lẻn vào, mang bé, mẹ bước vào.",
+      "fix_prevention": "Giữ chân trụ + swing, thân cân bằng; kiểm tất cả đoạn đi.",
+      "status": "Đang sửa"
+    },
+    {
+      "id": "DIBS-RELEASE",
+      "episode": "DIBS",
+      "scope": "asset provenance",
+      "issue": "Native đóng gói có asset donor chưa xác minh quyền tái phân phối.",
+      "fix_prevention": "Không public raw; chỉ source code/asset cho phép, runner transient.",
+      "status": "Chặn công khai raw"
+    },
+    {
+      "id": "SICK-S05-STAIR",
+      "episode": "SICK",
+      "scope": "native support",
+      "issue": "Đế chân và hỗ trợ bậc thang chưa đúng.",
+      "fix_prevention": "Kiểm từng đế với hình học bậc thực.",
+      "status": "Đã sửa support native cũ"
+    },
+    {
+      "id": "SICK-S05-KNEE",
+      "episode": "SICK",
+      "scope": "native physical",
+      "issue": "Đầu gối ngồi giao với bàn/bát.",
+      "fix_prevention": "Sửa tư thế và giao mặt trong đủ đoạn ngồi.",
+      "status": "Đã sửa native cũ ở đợt enclosure"
+    },
+    {
+      "id": "SICK-S05-GERM",
+      "episode": "SICK",
+      "scope": "native action",
+      "issue": "Mẹ và germ thiếu tiếp xúc đúng hành động, lệch hơn 2.7 đơn vị.",
+      "fix_prevention": "Sửa quỹ đạo và đặt đạo cụ đúng thời điểm, giữ mặt không che.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "SICK-S05-ENCLOSURE",
+      "episode": "SICK",
+      "scope": "native room",
+      "issue": "Ranh sàn/tường và vùng đi chưa khép kín.",
+      "fix_prevention": "Kiểm ray hình học thật và toàn đoạn chân/bàn.",
+      "status": "Đạt precheck cũ"
+    },
+    {
+      "id": "SICK-S05-VIS-STAIR",
+      "episode": "SICK",
+      "scope": "visual k930",
+      "issue": "Tay che torso; bậc như khối podium, thiếu đọc được cầu thang.",
+      "fix_prevention": "Cầu thang lan can rõ, tư thế đi đọc được.",
+      "status": "Đạt ảnh bố cục lịch sử; gait chưa đạt"
+    },
+    {
+      "id": "SICK-S05-VIS-SWAT",
+      "episode": "SICK",
+      "scope": "visual k960",
+      "issue": "Germ nhỏ và hiền, dép hạ thấp; hành động khó hiểu.",
+      "fix_prevention": "Germ lớn rõ giận, dép hồng cạnh mặt, grip và quỹ đạo.",
+      "status": "Đạt ảnh lịch sử; chưa duyệt 720p"
+    },
+    {
+      "id": "SICK-S05-VIS-BREAKFAST",
+      "episode": "SICK",
+      "scope": "visual k984",
+      "issue": "Phản ứng hoảng quá sớm, mặt bàn che chân và bát.",
+      "fix_prevention": "Giữ nét cười đúng clock, bàn có chân/sàn, bát nhìn rõ.",
+      "status": "Đạt bố cục ảnh cũ; đèn chưa đạt"
+    },
+    {
+      "id": "SICK-S05-VIS-RUSH",
+      "episode": "SICK",
+      "scope": "visual k1026",
+      "issue": "Nhân vật nhỏ như đứng yên, thảm hành lang thiếu.",
+      "fix_prevention": "Góc tiến gần camera, tương quan kích cỡ/mặt sàn.",
+      "status": "Đạt ảnh lịch sử"
+    },
+    {
+      "id": "SICK-S05-VIS-STAIR-LIGHT",
+      "episode": "SICK",
+      "scope": "visual k930",
+      "issue": "Tay áo 100% clipping ở ROI, tóc 78.96%, giày 64.79%.",
+      "fix_prevention": "Điều chỉnh ánh sáng thực để còn màu/chất liệu, kiểm vùng clip.",
+      "status": "Đạt ánh sáng ảnh cũ"
+    },
+    {
+      "id": "SICK-S05-VIS-BREAKFAST-LIGHT",
+      "episode": "SICK",
+      "scope": "visual k984",
+      "issue": "Áo mẹ mất màu, gần như trắng hoàn toàn, tóc bị cháy.",
+      "fix_prevention": "Hạ đúng lamp exposure, tránh clip và giữ màu gốc.",
+      "status": "Đang sửa; chưa render cảnh 720p"
+    },
+    {
+      "id": "SICK-S05-MOTION-STAIR-GAIT",
+      "episode": "SICK",
+      "scope": "motion k930",
+      "issue": "Chân chéo/xòe bất thường, xoắn và gượng.",
+      "fix_prevention": "Giảm xòe, giữ chiều dài rigid, stance/swing tự nhiên từng bậc.",
+      "status": "Chủ dự án từ chối, đang sửa"
+    },
+    {
+      "id": "SPELLING-SEMANTICS",
+      "episode": "SPELL",
+      "scope": "story intent",
+      "issue": "Phải phân biệt chữ trong gag với thoại hoặc vai nhân vật.",
+      "fix_prevention": "Giữ chữ đúng ý đồ nguồn và thứ tự xuất hiện.",
+      "status": "Đã xác nhận ý đồ, chưa duyệt cảnh"
+    },
+    {
+      "id": "A3-H3-GLYPHS",
+      "episode": "SPELL",
+      "scope": "native glyph",
+      "issue": "Chữ trên đạo cụ phải có hình học/visibility thật.",
+      "fix_prevention": "Kiểm chữ R/A/K/E ở đúng frame.",
+      "status": "Đạt kiểm native cũ"
+    },
+    {
+      "id": "A3-H3-RAKE-JOIN-01",
+      "episode": "SPELL",
+      "scope": "native prop",
+      "issue": "Khe hở cán và đầu cào, card chạm tay.",
+      "fix_prevention": "Nối đúng hình học cào, giữ tiếp xúc có chủ đích.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "SPELL-H3-R05-FOOT",
+      "episode": "SPELL",
+      "scope": "native support",
+      "issue": "Cần hỗ trợ chân thật trên sàn khi Dad đi.",
+      "fix_prevention": "Kiểm footprint/sole vs floor, không chỉ center.",
+      "status": "Đạt support cũ; gait vẫn cần sửa"
+    },
+    {
+      "id": "SPELL-H3-RAKE-FOREARM",
+      "episode": "SPELL",
+      "scope": "native physical",
+      "issue": "Cán cào xuyên sâu cẳng tay.",
+      "fix_prevention": "Sửa grip để không xuyên cẳng tay và giữ tiếp xúc bàn tay.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "SPELL-H3-R-BLOCK",
+      "episode": "SPELL",
+      "scope": "native physical",
+      "issue": "Khối R xuyên mép/cánh tay em bé tới .176 đơn vị.",
+      "fix_prevention": "Giảm xuyên và tách khối khi release, không làm vật trôi.",
+      "status": "Đã sửa từng phần; kiểm cảnh mới"
+    },
+    {
+      "id": "SPELL-H3-OBSERVER",
+      "episode": "SPELL",
+      "scope": "native camera",
+      "issue": "Người quan sát trái bị cắt hoàn toàn khỏi khung.",
+      "fix_prevention": "Đặt tóc/thân/tay đúng phần frame tương ứng nguồn.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "SPELL-H3-FLOOR",
+      "episode": "SPELL",
+      "scope": "native support",
+      "issue": "Hai mặt sàn chưa liền, chân có thể lọt khe.",
+      "fix_prevention": "Khớp tọa độ sàn/hiên và kiểm support toàn đoạn.",
+      "status": "Đã sửa native cũ"
+    },
+    {
+      "id": "SPELL-H3-VIS-DOORWAY-EXTERIOR",
+      "episode": "SPELL",
+      "scope": "visual k451/460",
+      "issue": "Ngoài cửa chỉ có dải màu phẳng, thiếu sân/nhà/hàng rào/cây.",
+      "fix_prevention": "Mô hình exterior có chiều sâu thật, giữ hành động.",
+      "status": "Đang sửa art V1.2; không lỗi quy mô Dad"
+    },
+    {
+      "id": "SPELL-H3-GAIT",
+      "episode": "SPELL",
+      "scope": "motion H3/S16/S35",
+      "issue": "Chân trụ trượt ngang trong đoạn đi.",
+      "fix_prevention": "Kiểm và khóa stance/swing theo nguồn.",
+      "status": "Đang sửa"
+    },
+    {
+      "id": "SPELL-H3-AUDIO-A/B",
+      "episode": "SPELL",
+      "scope": "audio",
+      "issue": "Tách thoại A làm mất transient hiệu ứng hơn 10dB; B giữ side nhưng center chưa rõ.",
+      "fix_prevention": "Dùng bed nguồn có mask, đo leakage và nghe thực, không khẳng định stem sạch.",
+      "status": "Chưa duyệt âm thanh"
+    },
+    {
+      "id": "AUDIO-ALL",
+      "episode": "ALL",
+      "scope": "audio provenance",
+      "issue": "Nguồn AAC trộn BGM/SFX/thoại; không có stem riêng.",
+      "fix_prevention": "Giữ ngoài thoại, kiểm residual và nghe tiếng Việt; không sinh nhạc thay thế.",
+      "status": "Chưa duyệt âm thanh"
+    },
+    {
+      "id": "STYLE-OWNER-CARTOON",
+      "episode": "ALL",
+      "scope": "visual art",
+      "issue": "Ảnh tối hơn nguồn, màu kém bão hòa, ánh sáng quá realistic; vài vùng clipping.",
+      "fix_prevention": "Màu sáng rõ cartoon 3D, soft stylized lighting; đo source-relative và QA nguyên cảnh.",
+      "status": "Đang sửa theo chủ dự án"
+    },
+    {
+      "id": "GLOBAL-CONTRACT",
+      "episode": "ALL",
+      "scope": "assembly",
+      "issue": "Contract/cast từng cảnh không tương thích stock compose.",
+      "fix_prevention": "Canonical roster/contract chung toàn tập, vai vắng ẩn đúng, cùng clock/voice.",
+      "status": "Đang sửa trước render"
+    },
+    {
+      "id": "PIPE-720",
+      "episode": "ALL",
+      "scope": "render profile",
+      "issue": "1080p tốn CPU; chủ dự án yêu cầu giảm.",
+      "fix_prevention": "720×1280 30fps, profile owner scoped, không đổi source clock.",
+      "status": "Đã commit guard; chưa có video cảnh"
+    }
+  ]
+}
