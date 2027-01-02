@@ -74,3 +74,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [Cảnh 1 DIBS: lỗi nhịp chuyển động sau khi xem đủ 114 frame](DIBS-S01-MOTION-ISSUES.md).
 
 [Hai lỗi native SICK S01 phát hiện trước render](SICK-S01-NATIVE-SOURCE-ISSUES.md).
+
+[H4b Spelling: hai lỗi source motion sau khi xem đủ 37 frame](QA_ERROR_LOG_SPELL_H4B_ACTUAL_FULL_MOTION_ADDITIONS.json).
