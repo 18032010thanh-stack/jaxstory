@@ -3,8 +3,8 @@ from pathlib import Path
 import os,sys,json,hashlib,zipfile,io,time,urllib.request,urllib.error,re,stat
 import transport_probe as c
 import public_v11_runner as r
-EXPECTED='d145b1a17764266c1e55051522bf7cdbc0928ed6359713d7bd98b1480108e6b3'
-NATIVE='b0eac639'
+EXPECTED='556dbcb83829b74bace463f190cd9c19e1ab8d9daeffffb7a950efb95f1707e9'
+NATIVE='413cce38821f999cb693545bbc991f1d5e1b54c9aabc556a028e7cca434628e6'
 REPO='18032010thanh-stack/jaxstory'
 BRANCH='jax-family-four-dibs-20261231'
 def need(x,m):
@@ -23,12 +23,12 @@ def receive(w,stage,url,tool,rootpub,out):
  need(manifest is not None and manifest['context']==ctx and manifest['package_sha256']==EXPECTED,'missing or wrong input manifest');pieces=manifest['chunks'];need(1<=len(pieces)<=128,'chunk count');parts=[]
  for i,x in enumerate(pieces):
   name=f'input-{i:03d}.enc';need(x['name']==name and 0<x['bytes']<=2097152 and re.fullmatch('[0-9a-f]{64}',x['sha256']),'chunk manifest');data=get(url+'/'+name,x['bytes']);need(len(data)==x['bytes'] and c.digest(data)==x['sha256'],'ciphertext chunk digest mismatch');parts.append(data)
- blob=b''.join(parts);need(c.digest(blob)==manifest['ciphertext_sha256'],'ciphertext digest');raw=c.decrypt(w/'private.pem',blob,{**ctx,'direction':'scene-input'});need(len(raw)==17059135 and c.digest(raw)==EXPECTED,'exact approved input ZIP mismatch');(w/'private.pem').unlink();stage.mkdir(mode=0o700,parents=True,exist_ok=False);out.mkdir(mode=0o700,parents=True,exist_ok=False)
+ blob=b''.join(parts);need(c.digest(blob)==manifest['ciphertext_sha256'],'ciphertext digest');raw=c.decrypt(w/'private.pem',blob,{**ctx,'direction':'scene-input'});need(len(raw)==17049682 and c.digest(raw)==EXPECTED,'exact approved input ZIP mismatch');(w/'private.pem').unlink();stage.mkdir(mode=0o700,parents=True,exist_ok=False);out.mkdir(mode=0o700,parents=True,exist_ok=False)
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
-  files=z.infolist();need(len(files)==61 and sum(f.file_size for f in files)==56710976 and len(set(f.filename for f in files))==61,'wrong archive closure')
+  files=z.infolist();need(len(files)==61 and sum(f.file_size for f in files)==56701280 and len(set(f.filename for f in files))==61,'wrong archive closure')
   for f in files:
    p=Path(f.filename);need(p.parts[0]=='scene' and not p.is_absolute() and '..' not in p.parts and '\\' not in f.filename and not f.is_dir() and stat.S_IFMT(f.external_attr>>16) in (0,stat.S_IFREG) and p.suffix.lower() not in {'.key','.pem','.mp4','.wav','.mp3'},'unsafe input member');dest=stage/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(f))
- job=stage/'scene';s=r.read(job/'spec.json');need(s['episode']=='family-four-dibs' and s['scene']=='s01-house-rule' and s['attempt']=='global-five-role-scene720-r01' and s['stage']=='V1.1' and s['resolution']==[720,1280] and s['resolution_policy']=='family_four_owner_720_20270101' and s['output_ordinals']==[0,113],'wrong scene scope');need(r.digest(job/'native.blend').startswith(NATIVE),'native mismatch');r.run(stage/'collect.log',[sys.executable,tool,'style-collect',job,job/'native.json','--threads','4']);native=r.read(job/'native.json');need(native['frame_range']==[0,113] and native['resolution']==[720,1280] and native['native_sha256']==r.digest(job/'native.blend'),'collector mismatch');r.record(out/'preflight-public.json',{'context':r.ctx(),'native_sha256':r.digest(job/'native.blend'),'snapshot_sha256':r.digest(job/'native.json'),'frames':114,'resolution':[720,1280],'package_sha256':EXPECTED,'status':'actual source-bound native production gate; no visual approval'});r.encrypt_checkpoint(stage,out/'prep-private.enc',rootpub,'prep-private',lambda p:p.parts[0]=='scene' or p.name=='collect.log')
+ job=stage/'scene';s=r.read(job/'spec.json');need(s['episode']=='family-four-dibs' and s['scene']=='s01-house-rule' and s['attempt']=='global-five-role-scene720-r01' and s['stage']=='V1.1' and s['resolution']==[720,1280] and s['resolution_policy']=='family_four_owner_720_20270101' and s['output_ordinals']==[0,113],'wrong scene scope');need(r.digest(job/'native.blend')==NATIVE,'native mismatch');r.run(stage/'collect.log',[sys.executable,tool,'style-collect',job,job/'native.json','--threads','4']);native=r.read(job/'native.json');need(native['frame_range']==[0,113] and native['resolution']==[720,1280] and native['native_sha256']==r.digest(job/'native.blend'),'collector mismatch');r.record(out/'preflight-public.json',{'context':r.ctx(),'native_sha256':r.digest(job/'native.blend'),'snapshot_sha256':r.digest(job/'native.json'),'frames':114,'resolution':[720,1280],'package_sha256':EXPECTED,'status':'actual source-bound native production gate; no visual approval'});r.encrypt_checkpoint(stage,out/'prep-private.enc',rootpub,'prep-private',lambda p:p.parts[0]=='scene' or p.name=='collect.log')
 def main():
  op=sys.argv[1]
  if op=='key':key(sys.argv[2])
