@@ -70,6 +70,8 @@ def unzip_payload(w,g,gr,lab,pub,lift):
   arr=z.infolist();need(len(arr)<15000 and len({i.filename for i in arr})==len(arr)and sum(i.file_size for i in arr)<8*1024**3,'inner compressed contents cap')
   for i in arr:
    ps=PurePosixPath(i.filename);need(not ps.is_absolute() and '..'not in ps.parts and '\\'not in i.filename and i.file_size<MAX_MEMBER and stat.S_IFMT(i.external_attr>>16)in(0,stat.S_IFREG)and not i.is_dir(),'invalid native member')
+   if lab=='lock' and i.filename=='v12-store/.run.lock':
+    need(i.file_size==0 and i.CRC==0,'unexpected nonempty input lock marker');continue
    dest=lift(i.filename)
    if dest is None:continue
    need(dest.resolve().is_relative_to(w.resolve()),'unsafe target');dest.parent.mkdir(mode=0o700,exist_ok=True,parents=True)
