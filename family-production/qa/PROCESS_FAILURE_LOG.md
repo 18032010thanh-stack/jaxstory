@@ -29,3 +29,6 @@ Ngày lập: 01/01/2027. Phạm vi: bốn tập DIBS, Mom Got Sick, Dad Hate Com
 
 ## Bổ sung 02/01
 - PIPE-016: [SICK run 53225462769](https://github.com/18032010thanh-stack/jaxstory/actions/runs/53225462769) thiếu module orchestration `public_v11_runner` nên không đi tới source scene/không có ảnh; cả fallback cũ cũng không chạy. Đã thêm đúng helper hiện có và kiểm import trước dựng, fallback metadata không phụ thuộc helper. Run sau thực sự qua prep nhưng bị từ chối ở QA nội dung khác; không gộp hai lỗi.
+
+- PIPE-017: [DIBS packaging run 53232076805](https://github.com/18032010thanh-stack/jaxstory/actions/runs/53232076805) stock input store có `.run.lock` rỗng hợp lệ bị allowlist từ chối. Sửa xác nhận ZIP entry đúng size=0/CRC=0 rồi bỏ marker, không nới kiểm file khác; raw 114 frame không render lại. Bản kế thực sự restore và aggregate 114 RGB.
+- PIPE-018: [DIBS packaging run 53232596375](https://github.com/18032010thanh-stack/jaxstory/actions/runs/53232596375) host thiếu FFmpeg/ffprobe; check chuỗi shell không fail-fast. Sửa cài gói Ubuntu chính thức và check thật ffmpeg, ffprobe, libx264 trước khi nhận dữ liệu; log lỗi mã hóa có giới hạn. Chờ run mới, raw 114 frame đã verify.
