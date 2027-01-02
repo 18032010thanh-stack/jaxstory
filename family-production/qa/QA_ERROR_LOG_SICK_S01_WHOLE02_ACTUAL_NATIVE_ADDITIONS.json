@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "Actual authenticated provider source-native preflight failures, not rendered pictures, sanitized without raw source/private assets.",
+  "issues": [
+    {
+      "id": "SICK-S01-NATIVE-HARD-WALL",
+      "episode": "SICK",
+      "scope": "S01 whole02 actual k61–183",
+      "issue": "Dad tay phải xuyên hai lớp tường ngủ k61–102 (42 pose), độ sâu thật .149996; em trai tay/chân/thân xuyên tường k103–183 (81 pose), sâu .149184. Không phải vật ẩn hay chỉ giao cận bề mặt.",
+      "fix_prevention": "Mở rộng đúng cả hai lớp tường và mặt sàn liên quan, giữ mô hình tay chân và camera gốc. Chạy BVH vật thể visible + inside-depth thật đủ vùng, không tắt actor/wall hoặc nới guard.",
+      "status": "Actual native FAIL trước render; genuine producer ACK; candidate mới pending",
+      "github_runs": [
+        "53235564637"
+      ]
+    },
+    {
+      "id": "SICK-S01-NATIVE-STANDING-SUPPORT",
+      "episode": "SICK",
+      "scope": "S01 whole02 actual k61–183",
+      "issue": "Em trai cả hai bàn chân nổi khỏi sàn thật, gap +.1245 đến+.197. Chân phải anh Redhead lún vào thảm −.11250. Tất cả tia thử tới vật hỗ trợ thật đều bắt được, không phải tự chân.",
+      "fix_prevention": "Chỉnh root cứng và sắp mặt sàn/thảm phù hợp, không co méo chân. Kiểm toàn bộ exact active sole vertices trên mặt hỗ trợ thực, không chỉ ray đến chính cái chân.",
+      "status": "Actual native FAIL trước render; genuine producer ACK; candidate mới pending",
+      "github_runs": [
+        "53235564637"
+      ]
+    },
+    {
+      "id": "SICK-S01-NATIVE-THERMOMETER-CUT",
+      "episode": "SICK",
+      "scope": "S01 whole02 actual k103–183",
+      "issue": "Nhiệt kế vẫn visible cả81 pose sau đúng chuyển cảnh nguồn F205→206, và tay trái mẹ xuyên thân nhiệt kế k173–182 (55 cặp tam giác thật, sâu .02649).",
+      "fix_prevention": "Giữ nhiệt kế tới source hard cut k103 rồi tắt đúng đạo cụ, bảo toàn inventory và camera/source. Kiểm actual prop visibility và unintended intersections cả đoạn.",
+      "status": "Actual native FAIL trước render; genuine producer ACK; candidate mới pending",
+      "github_runs": [
+        "53235564637"
+      ]
+    }
+  ]
+}
