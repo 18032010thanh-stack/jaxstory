@@ -129,3 +129,5 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 # Exact portable r02 package; r01 rejected before any transfer or render.
+
+# T4 exact all-active physical corrected production input; old scope rejected before render.
