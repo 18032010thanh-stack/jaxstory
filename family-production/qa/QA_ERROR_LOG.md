@@ -78,3 +78,5 @@ Mọi lần sửa tiếp theo bổ sung lịch sử nguyên nhân, fix, bằng c
 [H4b Spelling: hai lỗi source motion sau khi xem đủ 37 frame](QA_ERROR_LOG_SPELL_H4B_ACTUAL_FULL_MOTION_ADDITIONS.json).
 
 [SICK S01 whole02: ba lỗi native mới, bản chăn/tay-cằm đã sửa riêng](QA_ERROR_LOG_SICK_S01_WHOLE02_ACTUAL_NATIVE_ADDITIONS.json).
+
+[Sáu vấn đề native phát hiện khi dựng các cảnh kế tiếp, chưa phải lỗi video đã render](QA_ERROR_LOG_LOCAL_SCENE_FIXES_ADDITIONS.json).
